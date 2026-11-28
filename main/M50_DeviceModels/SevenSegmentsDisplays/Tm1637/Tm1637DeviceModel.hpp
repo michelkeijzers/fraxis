@@ -1,8 +1,7 @@
 #pragma once
 
+#include "ITm1637DeviceModel.hpp"
 #include "../../DeviceModel.hpp"
-#include <cstdint>
-#include <array>
 
 namespace M90::Assert
 {
@@ -16,20 +15,9 @@ namespace M90::Log
 
 namespace M50::SevenSegmentsDisplays
 {
-    class Tm1637DeviceModel : public DeviceModel
+    class Tm1637DeviceModel : public DeviceModel, public ITm1637DeviceModel
     {
     public:
-        static const uint8_t MAX_NUMBER_OF_DIGITS = 8;
-        static const uint16_t NUMBER_OF_SYMBOLS = 256;
-
-        /// @brief Special symbols which are not within ASCII range.
-        enum class ESymbol : uint8_t
-        {
-            Degrees = 0x80
-        };
-
-        /// @brief Brightness of segments.
-
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Tm1637DeviceModel(
             M90::Assert::IAssert& assert,
@@ -51,46 +39,49 @@ namespace M50::SevenSegmentsDisplays
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         ~Tm1637DeviceModel() override;
 
-        [[nodiscard]] bool IsEnabled() const;
+        [[nodiscard]] bool IsEnabled() const override;
 
         void Enable(
-            bool enable);
+            bool enable) override;
 
-        [[nodiscard]] uint8_t GetBrightness() const;
+        [[nodiscard]] uint8_t GetBrightness() const override;
 
         void SetBrightness(
-            uint8_t brightness);
+            uint8_t brightness) override;
 
-        [[nodiscard]] uint8_t GetNumberOfDigits();
+        [[nodiscard]] uint8_t GetNumberOfDigits() override;
+
         void SetNumberOfDigits(
-            uint8_t numberOfDigits);
+            uint8_t numberOfDigits) override;
 
         void Initialize() override;
 
         [[nodiscard]] uint8_t GetDigit(
-            uint8_t index);
+            uint8_t index) override;
 
         void SetDigit(
             uint8_t index,
-            uint8_t value);
+            uint8_t value) override;
 
         [[nodiscard]] char GetCharacter(
-            uint8_t index);
+            uint8_t index) override;
 
         void SetCharacter(
-            uint8_t index, char character);
+            uint8_t index, 
+            char character) override;
 
         [[nodiscard]] bool GetAuxiliarySegment(
-            uint8_t index);
+            uint8_t index) override;
 
         void SetAuxiliarySegment(
-            uint8_t index, bool state);
+            uint8_t index, 
+            bool state) override;
 
         [[nodiscard]] uint8_t GetSegmentsValue(
-            uint8_t index);
+            uint8_t index) override;
 
         [[nodiscard]] bool IsCharacterDirty(
-            uint8_t index);
+            uint8_t index) override;
 
         /// @brief Clears all dirty flags.
         void ClearDirty() override;

@@ -1,8 +1,8 @@
 #include "I2sMicrophone.hpp"
-#include "../../../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
+#include "../../../M50_DeviceModels/I2s/Inmp1441/IInmp1441DeviceModel.hpp"
 
 I2sMicrophone::I2sMicrophone(
-    M50::I2s::Inmp1441DeviceModel& inmp1441DeviceModel,
+    M50::I2s::IInmp1441DeviceModel& inmp1441DeviceModel,
     M50::IDeviceModel& deviceModel,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
@@ -36,7 +36,7 @@ void I2sMicrophone::ReadSamples( // NOSONAR TODO I2S
     // NOSONAR TODO I2S
 }
 
-M50::I2s::Inmp1441DeviceModel& I2sMicrophone::GetInmp1441DeviceModel()
+M50::I2s::IInmp1441DeviceModel& I2sMicrophone::GetInmp1441DeviceModel()
 {
     return _inmp1441DeviceModel;
 }

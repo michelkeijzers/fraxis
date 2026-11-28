@@ -7,7 +7,7 @@
 
 namespace M50::I2s
 {
-    class Max53987aDeviceModel;
+    class IMax53987aDeviceModel;
 }
 
 class I2sDac : public DomainModel
@@ -22,7 +22,7 @@ public:
     static constexpr uint32_t BUFFER_SIZE = 1024;
 
     I2sDac(
-        M50::I2s::Max53987aDeviceModel& max53987aDeviceModel,
+        M50::I2s::IMax53987aDeviceModel& max53987aDeviceModel,
         M50::IDeviceModel& deviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
@@ -45,8 +45,8 @@ public:
         const int16_t* buffer,
         size_t length);
 
-    M50::I2s::Max53987aDeviceModel& GetMax53987aDeviceModel();
+    M50::I2s::IMax53987aDeviceModel& GetMax53987aDeviceModel();
 
 private:
-    M50::I2s::Max53987aDeviceModel& _max53987aDeviceModel;
+    M50::I2s::IMax53987aDeviceModel& _max53987aDeviceModel;
 };

@@ -1336,6 +1336,18 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\I2s</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s\Inmp1441</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s\Max53987a</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\IMicroSdCardDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />

@@ -7,7 +7,7 @@
 
 namespace M50::I2s
 {
-    class Inmp1441DeviceModel;
+    class IInmp1441DeviceModel;
 }
 
 class I2sMicrophone : public DomainModel
@@ -22,7 +22,7 @@ public:
     static constexpr uint32_t BUFFER_SIZE = 1024;
 
     I2sMicrophone(
-        M50::I2s::Inmp1441DeviceModel& inmp1441DeviceModel,
+        M50::I2s::IInmp1441DeviceModel& inmp1441DeviceModel,
         M50::IDeviceModel& deviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
@@ -51,10 +51,10 @@ public:
         int16_t* buffer,
         size_t length);
 
-    M50::I2s::Inmp1441DeviceModel& GetInmp1441DeviceModel();
+    M50::I2s::IInmp1441DeviceModel& GetInmp1441DeviceModel();
 
 private:
-    M50::I2s::Inmp1441DeviceModel& _inmp1441DeviceModel;
+    M50::I2s::IInmp1441DeviceModel& _inmp1441DeviceModel;
     
     bool _isRecording;
 };

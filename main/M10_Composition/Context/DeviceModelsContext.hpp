@@ -1,9 +1,13 @@
 #pragma once
 
-#include "../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
 #include <memory>
 
 // Forward declarations of device models
+
+namespace M50
+{
+    class IDeviceModel;
+}
 
 namespace M50::I2c
 {
@@ -15,28 +19,35 @@ namespace M50::I2c
 
 namespace M50::SevenSegmentsDisplays
 {
+    class ITm1637DeviceModel;
     class Tm1637DeviceModel;
 }
 
 namespace M50::Ws28xx
 {
     class IWs28xxDeviceModel;
+    class Ws28xxDeviceModel;
 }
 
 namespace M50::Spi
 {
+    class IMicroSdCardDeviceModel;
     class MicroSdCardDeviceModel;
 }
 
 namespace M50::I2s
 {
+    class II2sDeviceModel;
     class I2sDeviceModel;
+    class IInmp1441DeviceModel;
     class Inmp1441DeviceModel;
+    class IMax53987aDeviceModel;
     class Max53987aDeviceModel;
 }
 
 namespace M50::PassiveBuzzer
 {
+    class IPassiveBuzzerDeviceModel;
     class PassiveBuzzerDeviceModel;
 }
 
@@ -86,15 +97,15 @@ public:
 
     M50::IDeviceModel& GetMcp23017DeviceModel();
 
-    M50::SevenSegmentsDisplays::Tm1637DeviceModel& GetSpecificTypedTm1637DeviceModelCentralPanel();
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetSpecificTypedTm1637DeviceModelCentralPanel();
 
     M50::IDeviceModel& GetTm1637DeviceModelCentralPanel();
 
-    M50::SevenSegmentsDisplays::Tm1637DeviceModel& GetSpecificTypedTm1637DeviceModelPlayer1();
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetSpecificTypedTm1637DeviceModelPlayer1();
 
     M50::IDeviceModel& GetTm1637DeviceModelPlayer1();
 
-    M50::SevenSegmentsDisplays::Tm1637DeviceModel& GetSpecificTypedTm1637DeviceModelPlayer2();
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetSpecificTypedTm1637DeviceModelPlayer2();
 
     M50::IDeviceModel& GetTm1637DeviceModelPlayer2();
 
@@ -102,23 +113,23 @@ public:
 
     M50::IDeviceModel& GetWs28xxDeviceModel();
 
-    M50::Spi::MicroSdCardDeviceModel& GetSpecificTypedMicroSdCardDeviceModel();
+    M50::Spi::IMicroSdCardDeviceModel &GetSpecificTypedMicroSdCardDeviceModel();
 
     M50::IDeviceModel& GetMicroSdCardDeviceModel();
 
-    M50::I2s::I2sDeviceModel& GetSpecificTypedI2sDeviceModel();
+    M50::I2s::II2sDeviceModel& GetSpecificTypedI2sDeviceModel();
 
     M50::IDeviceModel& GetI2sDeviceModel();
 
-    M50::I2s::Inmp1441DeviceModel& GetSpecificTypedInmp1441DeviceModel();
+    M50::I2s::IInmp1441DeviceModel& GetSpecificTypedInmp1441DeviceModel();
 
     M50::IDeviceModel& GetInmp1441DeviceModel();
 
-    M50::I2s::Max53987aDeviceModel& GetSpecificTypedMax53987aDeviceModel();
+    M50::I2s::IMax53987aDeviceModel& GetSpecificTypedMax53987aDeviceModel();
 
     M50::IDeviceModel& GetMax53987aDeviceModel();
 
-    M50::PassiveBuzzer::PassiveBuzzerDeviceModel& GetSpecificTypedPassiveBuzzerDeviceModel();
+    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetSpecificTypedPassiveBuzzerDeviceModel();
 
     M50::IDeviceModel& GetPassiveBuzzerDeviceModel();
 

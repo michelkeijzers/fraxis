@@ -8,6 +8,7 @@
 
 namespace M50::Spi
 {
+class IMicroSdCardDeviceModel;
     class MicroSdCardDeviceModel;
 }
 
@@ -21,7 +22,7 @@ public:
     static constexpr size_t MAX_READ_BUFFER_SIZE = 512;
 
     MicroSdCard(
-        M50::Spi::MicroSdCardDeviceModel& microSdCardDeviceModel,
+        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
         M50::IDeviceModel& deviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
@@ -75,12 +76,12 @@ public:
     bool ListFiles(
         std::vector<std::string>& fileList);
 
-    M50::Spi::MicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
+    M50::Spi::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
 
 private:
     bool _isInitialized;
 
     M90::Dirty::Dirty _dirty;
 
-    M50::Spi::MicroSdCardDeviceModel& _microSdCardDeviceModel;
+    M50::Spi::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
 };

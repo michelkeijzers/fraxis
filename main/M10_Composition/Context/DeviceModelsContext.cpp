@@ -77,8 +77,8 @@ M50::IDeviceModel& DeviceModelsContext::GetMcp23017DeviceModel()
     return *_mcp23017DeviceModel; 
 }
 
-M50::SevenSegmentsDisplays::Tm1637DeviceModel&
-DeviceModelsContext::GetSpecificTypedTm1637DeviceModelCentralPanel()
+M50::SevenSegmentsDisplays::ITm1637DeviceModel&
+    DeviceModelsContext::GetSpecificTypedTm1637DeviceModelCentralPanel()
 {
     return *_tm1637DeviceModelCentralPanel;
 }
@@ -88,7 +88,7 @@ M50::IDeviceModel& DeviceModelsContext::GetTm1637DeviceModelCentralPanel()
     return *_tm1637DeviceModelCentralPanel; 
 }
 
-M50::SevenSegmentsDisplays::Tm1637DeviceModel&  
+M50::SevenSegmentsDisplays::ITm1637DeviceModel&  
     DeviceModelsContext::GetSpecificTypedTm1637DeviceModelPlayer1()
 {
     return *_tm1637DeviceModelPlayer1;
@@ -100,7 +100,7 @@ DeviceModelsContext::GetTm1637DeviceModelPlayer1()
     return *_tm1637DeviceModelPlayer1;
 }
 
-M50::SevenSegmentsDisplays::Tm1637DeviceModel&  
+M50::SevenSegmentsDisplays::ITm1637DeviceModel&  
     DeviceModelsContext::GetSpecificTypedTm1637DeviceModelPlayer2()
 {
     return *_tm1637DeviceModelPlayer2; 
@@ -122,7 +122,7 @@ M50::IDeviceModel& DeviceModelsContext::GetWs28xxDeviceModel()
     return *_ws28xxDeviceModel; 
 }
 
-M50::Spi::MicroSdCardDeviceModel& DeviceModelsContext::GetSpecificTypedMicroSdCardDeviceModel()
+M50::Spi::IMicroSdCardDeviceModel& DeviceModelsContext::GetSpecificTypedMicroSdCardDeviceModel()
 {
     return *_microSdCardDeviceModel; 
 }
@@ -132,7 +132,7 @@ M50::IDeviceModel& DeviceModelsContext::GetMicroSdCardDeviceModel()
     return *_microSdCardDeviceModel;
 }
 
-M50::I2s::I2sDeviceModel& DeviceModelsContext::GetSpecificTypedI2sDeviceModel()
+M50::I2s::II2sDeviceModel& DeviceModelsContext::GetSpecificTypedI2sDeviceModel()
 {
     return *_i2sDeviceModel;
 }
@@ -142,7 +142,7 @@ M50::IDeviceModel& DeviceModelsContext::GetI2sDeviceModel()
     return *_i2sDeviceModel;
 }
 
-M50::I2s::Inmp1441DeviceModel& DeviceModelsContext::GetSpecificTypedInmp1441DeviceModel()
+M50::I2s::IInmp1441DeviceModel& DeviceModelsContext::GetSpecificTypedInmp1441DeviceModel()
 {
     return *_inmp1441DeviceModel;
 }
@@ -152,7 +152,7 @@ M50::IDeviceModel& DeviceModelsContext::GetInmp1441DeviceModel()
     return *_inmp1441DeviceModel;
 }
 
-M50::I2s::Max53987aDeviceModel& DeviceModelsContext::GetSpecificTypedMax53987aDeviceModel()
+M50::I2s::IMax53987aDeviceModel& DeviceModelsContext::GetSpecificTypedMax53987aDeviceModel()
 {
     return *_max53987aDeviceModel;
 }
@@ -162,7 +162,7 @@ M50::IDeviceModel& DeviceModelsContext::GetMax53987aDeviceModel()
     return *_max53987aDeviceModel;
 }
 
-M50::PassiveBuzzer::PassiveBuzzerDeviceModel& 
+M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& 
     DeviceModelsContext::GetSpecificTypedPassiveBuzzerDeviceModel()
 {
     return *_passiveBuzzerDeviceModel;

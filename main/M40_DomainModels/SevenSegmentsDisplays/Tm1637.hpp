@@ -3,16 +3,21 @@
 #include "../DomainModel.hpp"
 #include <cstdint>
 
+namespace M50
+{
+    class IDeviceModel;
+}
+
 namespace M50::SevenSegmentsDisplays
 {
-    class Tm1637DeviceModel;
+    class ITm1637DeviceModel;
 }
 
 class Tm1637 : public DomainModel
 {
 public:
     Tm1637(
-        M50::SevenSegmentsDisplays::Tm1637DeviceModel& tm1637DeviceModel,
+        M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
         M50::IDeviceModel& deviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
@@ -31,7 +36,7 @@ public:
 
     ~Tm1637() override = default;
 
-    M50::SevenSegmentsDisplays::Tm1637DeviceModel& GetTm1637DeviceModel();
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetTm1637DeviceModel();
 
     void Enable(
         bool enable);
@@ -64,5 +69,5 @@ private:
     /// @brief Shows second two digits in case of format Time.
     uint8_t _second;
 
-    M50::SevenSegmentsDisplays::Tm1637DeviceModel& _tm1637DeviceModel;
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel& _tm1637DeviceModel;
 };

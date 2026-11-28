@@ -27,8 +27,8 @@
 #include "../M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
 #include "../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
-#include "../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
-#include "../M50_DeviceModels/I2s/Max53987a/Max53987aDeviceModel.hpp"
+#include "../M50_DeviceModels/I2s/Inmp1441/IInmp1441DeviceModel.hpp"
+#include "../M50_DeviceModels/I2s/Max53987a/IMax53987aDeviceModel.hpp"
 #include "../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../M60_DeviceDrivers/DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
@@ -215,19 +215,46 @@ void Orchestrator::LinkDeviceDriversToI2sTask()
 /// have two separate interfaces, two (equal) references are set.
 void Orchestrator::LinkDeviceDriversToDeviceModels()
 {
-    Context& contextRef = *_context;
+    Context &contextRef = *_context;
 
-    auto& lcd2004DeviceDriver = static_cast<M60::I2c::Lcd2004DeviceDriver&>(
+    auto &lcd2004DeviceDriver = static_cast<M60::I2c::Lcd2004DeviceDriver &>(
         contextRef.GetDeviceDrivers().GetLcd2004DeviceDriver());
-    lcd2004DeviceDriver.SetDeviceModel(_context->GetDeviceModels().GetLcd2004DeviceModel());
+    lcd2004DeviceDriver.SetDeviceModel(
+        _context->GetDeviceModels().GetLcd2004DeviceModel());
     lcd2004DeviceDriver.SetLcd2004DeviceModel(
         _context->GetDeviceModels().GetSpecificTypedLcd2004DeviceModel());
 
-    auto& mcp23017DeviceDriver = static_cast<M60::I2c::Mcp23017DeviceDriver&>(
+    auto &mcp23017DeviceDriver = static_cast<M60::I2c::Mcp23017DeviceDriver &>(
         contextRef.GetDeviceDrivers().GetMcp23017DeviceDriver());
-    mcp23017DeviceDriver.SetDeviceModel(_context->GetDeviceModels().GetMcp23017DeviceModel());
+    mcp23017DeviceDriver.SetDeviceModel(
+        _context->GetDeviceModels().GetMcp23017DeviceModel());
     mcp23017DeviceDriver.SetMcp23017DeviceModel(
         _context->GetDeviceModels().GetSpecificTypedMcp23017DeviceModel());
+
+    auto &tm1637DeviceDriverCentralPanel =
+        static_cast<M60::SevenSegmentsDisplays::Tm1637DeviceDriver &>(
+            contextRef.GetDeviceDrivers().GetTm1637DeviceDriverCentralPanel());
+    tm1637DeviceDriverCentralPanel.SetDeviceModel(
+        _context->GetDeviceModels().GetTm1637DeviceModelCentralPanel());
+    tm1637DeviceDriverCentralPanel.SetTm1637DeviceModel(
+        _context->GetDeviceModels()
+            .GetSpecificTypedTm1637DeviceModelCentralPanel());
+
+    auto &tm1637DeviceDriverPlayer1 =
+        static_cast<M60::SevenSegmentsDisplays::Tm1637DeviceDriver &>(
+            contextRef.GetDeviceDrivers().GetTm1637DeviceDriverPlayer1());
+    tm1637DeviceDriverPlayer1.SetDeviceModel(
+        _context->GetDeviceModels().GetTm1637DeviceModelPlayer1());
+    tm1637DeviceDriverPlayer1.SetTm1637DeviceModel(
+        _context->GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1());
+
+    auto &tm1637DeviceDriverPlayer2 =
+        static_cast<M60::SevenSegmentsDisplays::Tm1637DeviceDriver &>(
+            contextRef.GetDeviceDrivers().GetTm1637DeviceDriverPlayer2());
+    tm1637DeviceDriverPlayer2.SetDeviceModel(
+        _context->GetDeviceModels().GetTm1637DeviceModelPlayer2());
+    tm1637DeviceDriverPlayer2.SetTm1637DeviceModel(
+        _context->GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2());
 }
 
 void Orchestrator::LinkServicesToQueues()
@@ -305,7 +332,7 @@ void Orchestrator::InitializeDeviceModels()
     i2sDeviceModel.SetSampleRate(DeviceSettings::I2S_SAMPLE_RATE);
     i2sDeviceModel.SetBitsPerSample(DeviceSettings::I2S_BITS_PER_SAMPLE);
     i2sDeviceModel.SetChannels(DeviceSettings::I2S_CHANNELS);
-    i2sDeviceModel.Initialize();
+    deviceModels.GetI2sDeviceModel().Initialize();
 
     deviceModels.GetSpecificTypedInmp1441DeviceModel().SetI2sPort(DeviceSettings::I2S_PORT);
     deviceModels.GetInmp1441DeviceModel().Initialize();

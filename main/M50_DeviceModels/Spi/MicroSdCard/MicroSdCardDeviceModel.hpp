@@ -1,10 +1,8 @@
 #pragma once
 
+#include "IMicroSdCardDeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../../DeviceModel.hpp"
-#include <cstdint>
-#include <string>
-#include <vector>
 
 namespace M90::Assert
 {
@@ -23,7 +21,7 @@ namespace M90::String
 
 namespace M50::Spi
 {
-    class MicroSdCardDeviceModel : public DeviceModel
+    class MicroSdCardDeviceModel : public DeviceModel, public IMicroSdCardDeviceModel
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -49,45 +47,45 @@ namespace M50::Spi
 
         void Initialize() override;
 
-        [[nodiscard]] uint8_t GetSpiPort() const;
+        [[nodiscard]] uint8_t GetSpiPort() const override;
 
         void SetSpiPort(
-            uint8_t spiPort);
+            uint8_t spiPort) override;
 
-        [[nodiscard]] uint8_t GetCsPin() const;
+        [[nodiscard]] uint8_t GetCsPin() const override;
 
         void SetCsPin(
-            uint8_t csPin);
+            uint8_t csPin) override;
 
         bool OpenFile(
-            std::string_view filePath);
+            std::string_view filePath) override;
 
-        bool CloseFile();
+        bool CloseFile() override;
 
         bool ReadFile(
             uint8_t* buffer,
             size_t length,
-            size_t* bytesRead);
+            size_t* bytesRead) override;
 
         bool WriteFile(
             const uint8_t* buffer,
             size_t length,
-            size_t* bytesWritten);
+            size_t* bytesWritten) override;
 
         bool SeekFile(
             size_t offset,
-            uint8_t origin);
+            uint8_t origin) override;
 
-        size_t GetFileSize();
+        size_t GetFileSize() override;
 
         [[nodiscard]] bool FileExists(
-            std::string_view filePath);
+            std::string_view filePath) override;
 
         bool DeleteFile(
-            std::string_view filePath);
+            std::string_view filePath) override;
 
         bool ListFiles(
-            std::vector<std::string>& fileList);
+            std::vector<std::string>& fileList) override;
 
     private:
         uint8_t _spiPort;

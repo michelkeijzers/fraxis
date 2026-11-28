@@ -1,0 +1,54 @@
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace M50::Spi
+{
+    class IMicroSdCardDeviceModel
+    {
+    public:
+        virtual ~IMicroSdCardDeviceModel() = default;
+
+        [[nodiscard]] virtual uint8_t GetSpiPort() const = 0;
+
+        virtual void SetSpiPort(
+            uint8_t spiPort) = 0;
+
+        [[nodiscard]] virtual uint8_t GetCsPin() const = 0;
+
+        virtual void SetCsPin(
+            uint8_t csPin) = 0;
+
+        virtual bool OpenFile(
+            std::string_view filePath) = 0;
+
+        virtual bool CloseFile() = 0;
+
+        virtual bool ReadFile(
+            uint8_t* buffer,
+            size_t length,
+            size_t* bytesRead) = 0;
+
+        virtual bool WriteFile(
+            const uint8_t* buffer,
+            size_t length,
+            size_t* bytesWritten) = 0;
+
+        virtual bool SeekFile(
+            size_t offset,
+            uint8_t origin) = 0;
+
+        virtual size_t GetFileSize() = 0;
+
+        [[nodiscard]] virtual bool FileExists(
+            std::string_view filePath) = 0;
+
+        virtual bool DeleteFile(
+            std::string_view filePath) = 0;
+
+        virtual bool ListFiles(
+            std::vector<std::string>& fileList) = 0;
+    };
+}

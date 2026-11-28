@@ -274,11 +274,15 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\IDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\IMicroSdCardDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\IWs28xxDeviceModel.hpp" />

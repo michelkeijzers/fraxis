@@ -59,7 +59,7 @@ namespace M60::SevenSegmentsDisplays
     void Tm1637DeviceDriver::SendToDisplay()
     {
         auto& tm1637DeviceModel = 
-            static_cast<M50::SevenSegmentsDisplays::Tm1637DeviceModel&>(GetDeviceModel());
+            static_cast<M50::SevenSegmentsDisplays::ITm1637DeviceModel&>(GetTm1637DeviceModel());
 
         Start();
         WriteByte(0x40);

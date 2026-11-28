@@ -6,7 +6,7 @@ namespace M50::I2s
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
-        :
+    :
         DeviceModel(assert, log, stringUtilities),
         _i2sPort(0)
     {

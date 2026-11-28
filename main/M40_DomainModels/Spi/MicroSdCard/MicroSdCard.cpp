@@ -3,7 +3,7 @@
 #include "../../../M90_Utilities/Assert/Assert.hpp"
 
 MicroSdCard::MicroSdCard(
-    M50::Spi::MicroSdCardDeviceModel& microSdCardDeviceModel,
+    M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
     M50::IDeviceModel& deviceModel,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
@@ -87,7 +87,7 @@ bool MicroSdCard::ListFiles(
     return GetMicroSdCardDeviceModel().ListFiles(fileList);
 }
 
-M50::Spi::MicroSdCardDeviceModel& MicroSdCard::GetMicroSdCardDeviceModel()
+M50::Spi::IMicroSdCardDeviceModel& MicroSdCard::GetMicroSdCardDeviceModel()
 {
     return _microSdCardDeviceModel;
 }

@@ -14,5 +14,6 @@ void Queue::SetRtosQueue(
 
 M81::RtosQueue::IRtosQueue& Queue::GetRtosQueue() 
 {
-   return *_rtosQueue; 
+    // TODO: Check if this can be done via constructor and reference
+    return *_rtosQueue; 
 }

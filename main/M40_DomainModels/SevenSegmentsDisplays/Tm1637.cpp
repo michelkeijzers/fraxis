@@ -3,10 +3,10 @@
 #include "../../M90_Utilities/Log/Log.hpp"
 
 Tm1637::Tm1637(
-    M50::SevenSegmentsDisplays::Tm1637DeviceModel& tm1637DeviceModel,
-    M50::IDeviceModel& deviceModel,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel &tm1637DeviceModel,
+    M50::IDeviceModel &deviceModel, 
+    M90::Assert::IAssert &assert,
+    M90::Log::ILog &log)
 :   
     DomainModel(deviceModel, assert, log),
     _format(Tm1637::EFormat::Value), 
@@ -18,7 +18,7 @@ Tm1637::Tm1637(
     // No functionality required
 }
 
-M50::SevenSegmentsDisplays::Tm1637DeviceModel& Tm1637::GetTm1637DeviceModel()
+M50::SevenSegmentsDisplays::ITm1637DeviceModel& Tm1637::GetTm1637DeviceModel()
 {
     return _tm1637DeviceModel;
 }
