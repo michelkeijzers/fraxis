@@ -1,12 +1,14 @@
 #include "PassiveBuzzer.hpp"
-#include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
+#include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp" 
 
 PassiveBuzzer::PassiveBuzzer(
+    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &passiveBuzzerDeviceModel,
+    M50::IDeviceModel &deviceModel,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 :
-    DomainModel(assert, log),
-    _passiveBuzzerDeviceModel(nullptr),
+    DomainModel(deviceModel, assert, log),
+    _passiveBuzzerDeviceModel(passiveBuzzerDeviceModel),
     _frequency(0),
     _isPlaying(false)
 {
@@ -38,7 +40,7 @@ bool PassiveBuzzer::IsPlaying() const
     return _isPlaying;
 }
 
-M50::PassiveBuzzer::PassiveBuzzerDeviceModel& PassiveBuzzer::GetPassiveBuzzerDeviceModel()
+M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& PassiveBuzzer::GetPassiveBuzzerDeviceModel()
 {
-    return *_passiveBuzzerDeviceModel;
+    return _passiveBuzzerDeviceModel;
 }

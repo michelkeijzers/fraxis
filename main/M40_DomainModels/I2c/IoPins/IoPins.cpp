@@ -47,13 +47,7 @@ void IoPins::UpdateInputs()
     _joysticks[1].UpdateInputs();
 }
 
-M50::I2c::Mcp23017DeviceModel& IoPins::GetDeviceModel()
+M50::I2c::IMcp23017DeviceModel &IoPins::GetMcp23017DeviceModel()
 {
-    return *_mcp23017DeviceModel;
-}
-
-void IoPins::SetDeviceModel(
-    M50::IDeviceModel& deviceModel)
-{
-    _mcp23017DeviceModel = static_cast<M50::I2c::Mcp23017DeviceModel*>(&deviceModel);
+    return _mcp23017DeviceModel;
 }

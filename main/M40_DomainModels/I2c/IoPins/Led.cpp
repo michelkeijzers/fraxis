@@ -50,7 +50,7 @@ void Led::SetState(bool state)
         _assert.Fail(Types::ETaskId::I2cTask, "Illegal case");
     }
 
-    _ioPins.GetDeviceModel().SetOutputBit(bit, state);
+    _ioPins.GetMcp23017DeviceModel().SetOutputBit(bit, state);
 }
 
 bool Led::GetState() const

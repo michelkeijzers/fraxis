@@ -2,22 +2,18 @@
 #include "../../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 
 I2s::I2s(
+    M50::I2s::II2sDeviceModel &i2sDeviceModel,
+    M50::IDeviceModel &deviceModel,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 : 
-    DomainModel(assert, log),
-    _i2sDeviceModel(nullptr)
+    DomainModel(deviceModel, assert, log),
+    _i2sDeviceModel(i2sDeviceModel)
 {
     //  No functionality required.
 }
 
-void I2s::SetDeviceModel(
-    M50::IDeviceModel& deviceModel)
+M50::I2s::II2sDeviceModel& I2s::GetI2sDeviceModel()
 {
-    _i2sDeviceModel = static_cast<M50::I2s::I2sDeviceModel*>(&deviceModel);
-}
-
-M50::I2s::I2sDeviceModel& I2s::GetI2sDeviceModel()
-{
-    return *_i2sDeviceModel;
+    return _i2sDeviceModel;
 }

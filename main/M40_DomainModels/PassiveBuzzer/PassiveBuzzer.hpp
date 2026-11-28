@@ -6,13 +6,15 @@
 
 namespace M50::PassiveBuzzer
 {
-    class PassiveBuzzerDeviceModel;
+    class IPassiveBuzzerDeviceModel;
 }
 
 class PassiveBuzzer : public DomainModel
 {
 public:
     PassiveBuzzer(
+        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &passiveBuzzerDeviceModel,
+        M50::IDeviceModel &deviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
@@ -41,10 +43,10 @@ public:
 
     [[nodiscard]] bool IsPlaying() const;
 
-    [[nodiscard]] M50::PassiveBuzzer::PassiveBuzzerDeviceModel& GetPassiveBuzzerDeviceModel();
+    [[nodiscard]] M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetPassiveBuzzerDeviceModel();
 
 private:
-    M50::PassiveBuzzer::PassiveBuzzerDeviceModel* _passiveBuzzerDeviceModel;
+    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& _passiveBuzzerDeviceModel;
 
     uint32_t _frequency;
     

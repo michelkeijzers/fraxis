@@ -9,7 +9,7 @@ LedStrips::LedStrips(
     M90::Log::ILog& log,
     M90::Algorithm::IAlgorithm& algorithm)
 :
-    DomainModel(assert, log),
+    DomainModel(deviceModel, assert, log),
     _leds{},
     _orientation(Types::ELedStripsOrientation::Horizontal),
     _ws28xxDeviceModel(ws28xxDeviceModel),
@@ -34,7 +34,7 @@ Types::ELedStripsOrientation LedStrips::GetOrientation() const
 
 M50::Ws28xx::IWs28xxDeviceModel& LedStrips::GetWs28xxDeviceModel()
 {
-    return *_ws28xxDeviceModel;
+    return _ws28xxDeviceModel;
 }
 
 void LedStrips::SetBrightness(

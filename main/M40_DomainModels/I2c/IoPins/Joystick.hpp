@@ -12,10 +12,17 @@ public:
         IoPins& ioPins, 
         Types::EJoystickId joystickId);
 
-    Joystick(const Joystick&) = delete;
-    Joystick& operator=(const Joystick&) = delete;
-    Joystick(Joystick&&) = delete;
-    Joystick& operator=(Joystick&&) = delete;
+    Joystick(
+        const Joystick&) = delete;
+
+    Joystick& operator=(
+        const Joystick&) = delete;
+
+    Joystick(
+        Joystick&&) = delete;
+    
+    Joystick& operator=(
+        Joystick&&) = delete;
 
     [[nodiscard]] Types::EJoystickId GetId() const; 
 
@@ -31,12 +38,17 @@ public:
 
 private:
     IoPins& _ioPins;
+    
     Types::EJoystickId _id;
+    
     bool _buttonState;
     M90::Dirty::Dirty _buttonStateDirty;
+    
     Types::EJoystickDirection _direction;
+    
     M90::Dirty::Dirty _directionDirty;
 
     void UpdateButtonState();
+    
     void UpdateDirection();
 };

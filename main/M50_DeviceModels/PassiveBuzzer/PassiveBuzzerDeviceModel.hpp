@@ -1,5 +1,6 @@
 #pragma once
 
+#include "IPassiveBuzzerDeviceModel.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../DeviceModel.hpp"
 #include <cstdint>
@@ -21,7 +22,7 @@ namespace M90::String
 
 namespace M50::PassiveBuzzer
 {
-    class PassiveBuzzerDeviceModel : public DeviceModel
+    class PassiveBuzzerDeviceModel : public DeviceModel, public IPassiveBuzzerDeviceModel
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -47,20 +48,20 @@ namespace M50::PassiveBuzzer
 
         void Initialize() override;
 
-        [[nodiscard]] uint8_t GetPwmPin() const;
+        [[nodiscard]] uint8_t GetPwmPin() const override;
 
         void SetPwmPin(
             uint8_t pwmPin);
 
-        [[nodiscard]] uint32_t GetFrequency() const;
+        [[nodiscard]] uint32_t GetFrequency() const override;
 
         void SetFrequency(
-            uint32_t frequency);
+            uint32_t frequency) override;
 
-        [[nodiscard]] bool IsPlaying() const;
+        [[nodiscard]] bool IsPlaying() const override;
 
         void SetPlaying(
-            bool playing);
+            bool playing) override;
 
     private:
         uint8_t _pwmPin;

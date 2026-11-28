@@ -12,6 +12,7 @@ public:
     static constexpr uint16_t BUFFER_SIZE = 512;
 
     I2sMixer();
+
     ~I2sMixer() = default;
 
     void AddSound(

@@ -1,6 +1,7 @@
 #pragma once
 
-#include "../../M60_DeviceDrivers/I2s/I2sDeviceDriver.hpp"
+#include "II2sDeviceModel.hpp"
+#include "../../M60_DeviceDrivers/I2s/II2sDeviceDriver.hpp"
 #include "../DeviceModel.hpp"
 #include <cstdint>
 
@@ -21,7 +22,7 @@ namespace M90::String
 
 namespace M50::I2s
 {
-    class I2sDeviceModel : public DeviceModel
+    class I2sDeviceModel : public DeviceModel, public II2sDeviceModel
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -47,37 +48,45 @@ namespace M50::I2s
 
         void Initialize() override;
 
-        [[nodiscard]] uint8_t GetBclkPin() const;
+        [[nodiscard]] uint8_t GetBclkPin() const override;
+        
         void SetBclkPin(
-            uint8_t bclkPin);
+            uint8_t bclkPin) override;
 
-        [[nodiscard]] uint8_t GetWsPin() const;
+        [[nodiscard]] uint8_t GetWsPin() const override;
+
         void SetWsPin(
-            uint8_t wsPin);
+            uint8_t wsPin) override;
 
-        [[nodiscard]] uint8_t GetDinPin() const;
+        [[nodiscard]] uint8_t GetDinPin() const override;
+
         void SetDinPin(
-            uint8_t dinPin);
+            uint8_t dinPin) override;
 
-        [[nodiscard]] uint8_t GetDoutPin() const;
+        [[nodiscard]] uint8_t GetDoutPin() const override;
+
         void SetDoutPin(
-            uint8_t doutPin);
+            uint8_t doutPin) override;
 
-        [[nodiscard]] uint32_t GetSampleRate() const;
+        [[nodiscard]] uint32_t GetSampleRate() const override;
+
         void SetSampleRate(
-            uint32_t sampleRate);
+            uint32_t sampleRate) override;
 
-        [[nodiscard]] uint16_t GetBitsPerSample() const;
+        [[nodiscard]] uint16_t GetBitsPerSample() const override;
+
         void SetBitsPerSample(
-            uint16_t bitsPerSample);
+            uint16_t bitsPerSample) override;
 
-        [[nodiscard]] uint8_t GetChannels() const;
+        [[nodiscard]] uint8_t GetChannels() const override;
+ 
         void SetChannels(
-            uint8_t channels);
+            uint8_t channels) override;
 
-        [[nodiscard]] uint8_t GetPort() const;
+        [[nodiscard]] uint8_t GetPort() const override;
+
         void SetPort(
-            uint8_t port);
+            uint8_t port) override;
 
     private:
         uint8_t _port;

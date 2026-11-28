@@ -598,6 +598,9 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.cpp">
       <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -1329,6 +1332,9 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\ILcd2004DeviceModel.hpp">
       <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

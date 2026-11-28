@@ -301,9 +301,7 @@ void Builder::BuildDomainModelsContext(
             GetContext().GetDeviceModels().GetInmp1441DeviceModel(),
             assert, 
             log),
-        std::make_unique<I2sMixer>(
-            GetContext().GetDeviceModels().GetSpecificTypedI2sMixerDeviceModel(),
-            GetContext().GetDeviceModels().GetI2sMixerDeviceModel()),
+        std::make_unique<I2sMixer>(),
         std::make_unique<PassiveBuzzer>(
             GetContext().GetDeviceModels().GetSpecificTypedPassiveBuzzerDeviceModel(),
             GetContext().GetDeviceModels().GetPassiveBuzzerDeviceModel(),
