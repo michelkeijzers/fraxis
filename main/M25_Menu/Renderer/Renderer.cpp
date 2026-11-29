@@ -78,11 +78,11 @@ std::array<std::string, Renderer::NUMBER_OF_LINES> Renderer::Render()
     for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
     {
         _currentResult[index] = 
-            _stringUtilities.LeftAlign(_currentResult[index], Lcd2004::LINE_WIDTH);
+            _stringUtilities.LeftAlign(_currentResult[index], M40::I2c::Lcd2004::LINE_WIDTH);
         _assert.Equals(
             Types::ETaskId::ApplicationsTask,
             static_cast<uint8_t>(_currentResult[index].size()),
-            Lcd2004::LINE_WIDTH,
+            M40::I2c::Lcd2004::LINE_WIDTH,
             "_currentResult.line" + std::to_string(index + 1)); // NOSONAR: No std::format
     }
 

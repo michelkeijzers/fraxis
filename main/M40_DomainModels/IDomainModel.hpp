@@ -15,14 +15,17 @@ namespace M90::Log
     class ILog;
 }
 
-class IDomainModel
+namespace M40
 {
-public:
-    virtual ~IDomainModel() = default;
+    class IDomainModel
+    {
+    public:
+        virtual ~IDomainModel() = default;
 
-    virtual M50::IDeviceModel& GetDeviceModel() = 0;
+        virtual M50::IDeviceModel& GetDeviceModel() = 0;
 
-    virtual M90::Assert::IAssert& GetAssert() = 0;
+        virtual M90::Assert::IAssert& GetAssert() = 0;
 
-    virtual M90::Log::ILog& GetLog() = 0;
-};
+        virtual M90::Log::ILog& GetLog() = 0;
+    };
+}

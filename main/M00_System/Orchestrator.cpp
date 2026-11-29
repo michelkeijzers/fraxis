@@ -317,7 +317,7 @@ void Orchestrator::InitializeDeviceModels()
     auto& ws28xxDeviceModel = deviceModels.GetSpecificTypedWs28xxDeviceModel();
     ws28xxDeviceModel.SetMaxCurrentConsumption(
         DeviceSettings::MAX_LED_STRIPS_CURRENT_CONSUMPTION_IN_MA);
-    ws28xxDeviceModel.SetNumberOfLeds(LedStrips::NUMBER_OF_LEDS);
+    ws28xxDeviceModel.SetNumberOfLeds(M40::LedStrips::LedStrips::NUMBER_OF_LEDS);
     deviceModels.GetWs28xxDeviceModel().Initialize();
 
     // TODO SD Init

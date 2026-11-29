@@ -27,8 +27,8 @@ namespace M50::I2c
     {
         for (uint8_t lineIndex = 0; lineIndex < 4; lineIndex++)
         {
-            _previousLines[lineIndex] = std::string(Lcd2004::LINE_WIDTH, ' ');
-            _lines[lineIndex] = std::string(Lcd2004::LINE_WIDTH, ' ');
+            _previousLines[lineIndex] = std::string(M40::I2c::Lcd2004::LINE_WIDTH, ' ');
+            _lines[lineIndex] = std::string(M40::I2c::Lcd2004::LINE_WIDTH, ' ');
         }
     }
 
@@ -81,10 +81,11 @@ namespace M50::I2c
 
     void Lcd2004DeviceModel::SetCustomCharacterData(
         uint8_t slotIndex,
-        std::array<uint8_t, Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data)
+        std::array<uint8_t, 
+        M40::I2c::Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data)
     {
         _isPredefinedCharacter[slotIndex] = false; // Custom character
-        for (uint8_t index = 0; index < Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH; index++)
+        for (uint8_t index = 0; index < M40::I2c::Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH; index++)
         {
             _customCharacterData[slotIndex][index] = data[index];
         }

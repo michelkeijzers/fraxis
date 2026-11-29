@@ -3,52 +3,55 @@
 #include "../../../M30_Messages/Types.hpp"
 #include "../../../M90_Utilities/Dirty/Dirty.hpp"
 
-class IoPins;
-
-class Joystick
+namespace M40::I2c
 {
-public:
-    Joystick(
-        IoPins& ioPins, 
-        Types::EJoystickId joystickId);
+    class IoPins;
 
-    Joystick(
-        const Joystick&) = delete;
+    class Joystick
+    {
+    public:
+        Joystick(
+            IoPins& ioPins, 
+            Types::EJoystickId joystickId);
 
-    Joystick& operator=(
-        const Joystick&) = delete;
+        Joystick(
+            const Joystick&) = delete;
 
-    Joystick(
-        Joystick&&) = delete;
+        Joystick& operator=(
+            const Joystick&) = delete;
+
+        Joystick(
+            Joystick&&) = delete;
     
-    Joystick& operator=(
-        Joystick&&) = delete;
+        Joystick& operator=(
+            Joystick&&) = delete;
 
-    [[nodiscard]] Types::EJoystickId GetId() const; 
+        [[nodiscard]] Types::EJoystickId GetId() const; 
 
-    void UpdateInputs();
+        void UpdateInputs();
     
-    [[nodiscard]] Types::EJoystickDirection GetDirection() const;
+        [[nodiscard]] Types::EJoystickDirection GetDirection() const;
     
-    [[nodiscard]] bool GetButtonState() const;
+        [[nodiscard]] bool GetButtonState() const;
 
-    [[nodiscard]] M90::Dirty::Dirty& GetButtonStateDirty();
+        [[nodiscard]] M90::Dirty::Dirty& GetButtonStateDirty();
 
-    [[nodiscard]] M90::Dirty::Dirty& GetDirectionDirty();
+        [[nodiscard]] M90::Dirty::Dirty& GetDirectionDirty();
 
-private:
-    IoPins& _ioPins;
+    private:
+        IoPins& _ioPins;
     
-    Types::EJoystickId _id;
+        Types::EJoystickId _id;
     
-    bool _buttonState;
-    M90::Dirty::Dirty _buttonStateDirty;
+        bool _buttonState;
+        M90::Dirty::Dirty _buttonStateDirty;
     
-    Types::EJoystickDirection _direction;
+        Types::EJoystickDirection _direction;
     
-    M90::Dirty::Dirty _directionDirty;
+        M90::Dirty::Dirty _directionDirty;
 
-    void UpdateButtonState();
+        void UpdateButtonState();
     
-    void UpdateDirection();
-};
+        void UpdateDirection();
+    };
+}

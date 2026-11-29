@@ -255,54 +255,54 @@ void Builder::BuildDomainModelsContext(
     M90::Algorithm::IAlgorithm& algorithm)
 {
     GetContext().GetDomainModels().Set(
-        std::make_unique<Lcd2004>(
+        std::make_unique<M40::I2c::Lcd2004>(
             GetContext().GetDeviceModels().GetSpecificTypedLcd2004DeviceModel(),
             GetContext().GetDeviceModels().GetLcd2004DeviceModel(),
             assert, 
             log),
-        std::make_unique<Tm1637>(
+        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelCentralPanel(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelCentralPanel(),
             assert, 
             log),
-        std::make_unique<Tm1637>(
+        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer1(),
             assert,
             log),
-        std::make_unique<Tm1637>(
+        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer2(),
             assert, 
             log),
-        std::make_unique<IoPins>(
+        std::make_unique<M40::I2c::IoPins>(
             GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
             GetContext().GetDeviceModels().GetMcp23017DeviceModel(),
             assert,
             log),
-        std::make_unique<LedStrips>(
+        std::make_unique<M40::LedStrips::LedStrips>(
             GetContext().GetDeviceModels().GetSpecificTypedWs28xxDeviceModel(),
             GetContext().GetDeviceModels().GetWs28xxDeviceModel(),
             assert, 
             log, 
             algorithm),
-        std::make_unique<MicroSdCard>(
+        std::make_unique<M40::Spi::MicroSdCard>(
             GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
             GetContext().GetDeviceModels().GetMicroSdCardDeviceModel(),
             assert,
             log),
-        std::make_unique<I2sDac>(
+        std::make_unique<M40::I2s::I2sDac>(
             GetContext().GetDeviceModels().GetSpecificTypedMax53987aDeviceModel(),
             GetContext().GetDeviceModels().GetMax53987aDeviceModel(),
             assert, 
             log),
-        std::make_unique<I2sMicrophone>(
+        std::make_unique<M40::I2s::I2sMicrophone>(
             GetContext().GetDeviceModels().GetSpecificTypedInmp1441DeviceModel(),
             GetContext().GetDeviceModels().GetInmp1441DeviceModel(),
             assert, 
             log),
-        std::make_unique<I2sMixer>(),
-        std::make_unique<PassiveBuzzer>(
+        std::make_unique<M40::I2s::I2sMixer>(),
+        std::make_unique<M40::PassiveBuzzer::PassiveBuzzer>(
             GetContext().GetDeviceModels().GetSpecificTypedPassiveBuzzerDeviceModel(),
             GetContext().GetDeviceModels().GetPassiveBuzzerDeviceModel(),
             assert, 
@@ -321,18 +321,18 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
     SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
     SpiInputQueue& spiInputQueue,
     SpiOutputQueue& spiOutputQueue,
-    Lcd2004& lcd2004,
-    LedStrips& ledStrips,
-    IoPins& ioPins,
-    I2sDac& i2sDac,
-    I2sMicrophone& i2sMicrophone,
-    I2sMixer& i2sMixer,
-    Tm1637& tm1637CentralPanel,
-    Tm1637& tm1637Player1,
-    Tm1637& tm1637Player2,
+    M40::I2c::Lcd2004& lcd2004,
+    M40::LedStrips::LedStrips& ledStrips,
+    M40::I2c::IoPins& ioPins,
+    M40::I2s::I2sDac& i2sDac,
+    M40::I2s::I2sMicrophone& i2sMicrophone,
+    M40::I2s::I2sMixer& i2sMixer,
+    M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
+    M40::SevenSegmentsDisplays::Tm1637 &tm1637Player1,
+    M40::SevenSegmentsDisplays::Tm1637 &tm1637Player2,
     PassiveBuzzerQueue& passiveBuzzerQueue,
-    PassiveBuzzer& passiveBuzzer,
-    MicroSdCard& microSdCard,
+    M40::PassiveBuzzer::PassiveBuzzer& passiveBuzzer,
+    M40::Spi::MicroSdCard& microSdCard,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities)
@@ -345,26 +345,26 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             assert,
             log,
             stringUtilities),
-        std::make_unique<PassiveBuzzerQueueReader>(
+        std::make_unique<M40::PassiveBuzzer::PassiveBuzzerQueueReader>(
             passiveBuzzerQueue,
             passiveBuzzer,
             assert,
             log,
             stringUtilities),
-        std::make_unique<I2cInputQueueWriter>(
+        std::make_unique<M40::I2c::I2cInputQueueWriter>(
             assert,
             log,
             stringUtilities,
             i2cInputQueue,
             ioPins),
-        std::make_unique<I2cOutputQueueReader>(
+        std::make_unique<M40::I2c::I2cOutputQueueReader>(
             assert,
             log,
             stringUtilities,
             i2cOutputQueue,
             lcd2004,
             ioPins),
-        std::make_unique<I2sInputQueueWriter>(
+        std::make_unique<M40::I2s::I2sInputQueueWriter>(
             i2sInputQueue,
             i2sDac,
             i2sMicrophone,
@@ -372,7 +372,7 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             assert,
             log,
             stringUtilities),
-        std::make_unique<I2sOutputQueueReader>(
+        std::make_unique<M40::I2s::I2sOutputQueueReader>(
             i2sOutputQueue,
             i2sDac,
             i2sMicrophone,
@@ -380,13 +380,13 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             assert,
             log,
             stringUtilities),
-        std::make_unique<LedStripsQueueReader>(
+        std::make_unique<M40::LedStrips::LedStripsQueueReader>(
             assert,
             log,
             stringUtilities,
             ledStripsQueue,
             ledStrips),
-        std::make_unique<SevenSegmentsDisplaysQueueReader>(
+        std::make_unique<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>(
             assert,
             log,
             stringUtilities,
@@ -394,13 +394,13 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             tm1637CentralPanel,
             tm1637Player1,
             tm1637Player2),
-        std::make_unique<SpiInputQueueWriter>(
+        std::make_unique<M40::Spi::SpiInputQueueWriter>(
             assert,
             log,
             stringUtilities,
             spiInputQueue,
             microSdCard),
-        std::make_unique<SpiOutputQueueReader>(
+        std::make_unique<M40::Spi::SpiOutputQueueReader>(
             assert,
             log,
             stringUtilities,
@@ -410,8 +410,8 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
 }
 
 void Builder::BuildTaskDeviceDriversDelegates(
-    I2cInputQueueWriter& i2cInputQueueWriter, 
-    IoPins& ioPins,
+    M40::I2c::I2cInputQueueWriter& i2cInputQueueWriter, 
+    M40::I2c::IoPins& ioPins,
     M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
     M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
     M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,
@@ -550,7 +550,7 @@ void Builder::BuildDeviceDriversContext(
             stringUtilities));
 
     // WS28xx.
-    uint16_t numberOfLeds = LedStrips::NUMBER_OF_LEDS;
+    uint16_t numberOfLeds = M40::LedStrips::LedStrips::NUMBER_OF_LEDS;
     
     deviceDriversContext.SetWs2812Rmt(
         std::make_unique<M60::Ws28xx::Ws2812Rmt>(
@@ -678,12 +678,13 @@ void Builder::BuildQueuesContext(
 void Builder::BuildTasksContext(
     WatchDog& watchDog,
     DiagnosticsQueueReader& diagnosticsQueueReader,
-    I2cOutputQueueReader& i2cOutputQueueReader,
-    I2sOutputQueueReader& i2sOutputQueueReader,
-    LedStripsQueueReader& ledStripsQueueReader,
-    SevenSegmentsDisplaysQueueReader& sevenSegementsDisplaysQueueReader,
-    SpiOutputQueueReader& spiOutputQueueReader,
-    PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+    M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
+    M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
+    M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
+    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader&
+        sevenSegementsDisplaysQueueReader,
+    M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
+    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
     M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
     M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&

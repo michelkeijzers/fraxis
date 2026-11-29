@@ -5,7 +5,7 @@
 #include "../../M90_Utilities/Log/Log.hpp"
 
 PassiveBuzzerTask::PassiveBuzzerTask(
-    PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
     M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate& 
         passiveBuzzerTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,

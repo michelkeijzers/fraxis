@@ -8,80 +8,83 @@
 
 namespace M50::Spi
 {
-class IMicroSdCardDeviceModel;
+    class IMicroSdCardDeviceModel;
     class MicroSdCardDeviceModel;
 }
 
-class MicroSdCard : public DomainModel
+namespace M40::Spi
 {
-public:
-    static constexpr size_t MAX_FILE_PATH_LENGTH = 256;
+    class MicroSdCard : public DomainModel
+    {
+    public:
+        static constexpr size_t MAX_FILE_PATH_LENGTH = 256;
     
-    static constexpr size_t MAX_FILE_NAME_LENGTH = 256;
+        static constexpr size_t MAX_FILE_NAME_LENGTH = 256;
     
-    static constexpr size_t MAX_READ_BUFFER_SIZE = 512;
+        static constexpr size_t MAX_READ_BUFFER_SIZE = 512;
 
-    MicroSdCard(
-        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
-        M50::IDeviceModel& deviceModel,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+        MicroSdCard(
+            M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
+            M50::IDeviceModel& deviceModel,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
        
-    MicroSdCard(
-        const MicroSdCard&) = delete;
+        MicroSdCard(
+            const MicroSdCard&) = delete;
     
-    MicroSdCard& operator=(
-        const MicroSdCard&) = delete;
+        MicroSdCard& operator=(
+            const MicroSdCard&) = delete;
     
-    MicroSdCard(
-        MicroSdCard&&) = delete;
+        MicroSdCard(
+            MicroSdCard&&) = delete;
     
-    MicroSdCard& operator=(
-        MicroSdCard&&) = delete;
+        MicroSdCard& operator=(
+            MicroSdCard&&) = delete;
     
-    ~MicroSdCard() override = default;
+        ~MicroSdCard() override = default;
 
-    void Initialize();
-    [[nodiscard]] bool IsInitialized() const;
+        void Initialize();
+        [[nodiscard]] bool IsInitialized() const;
 
-    M90::Dirty::Dirty& GetDirty();
+        M90::Dirty::Dirty& GetDirty();
 
-    bool OpenFile(
-        std::string_view filePath);
+        bool OpenFile(
+            std::string_view filePath);
 
-    bool CloseFile();
+        bool CloseFile();
 
-    bool ReadFile(
-        uint8_t* buffer,
-        size_t length,
-        size_t* bytesRead);
+        bool ReadFile(
+            uint8_t* buffer,
+            size_t length,
+            size_t* bytesRead);
 
-    bool WriteFile(
-        const uint8_t* buffer,
-        size_t length,
-        size_t* bytesWritten);
+        bool WriteFile(
+            const uint8_t* buffer,
+            size_t length,
+            size_t* bytesWritten);
 
-    bool SeekFile(
-        size_t offset,
-        uint8_t origin);
+        bool SeekFile(
+            size_t offset,
+            uint8_t origin);
 
-    size_t GetFileSize();
+        size_t GetFileSize();
 
-    bool FileExists(
-        std::string_view filePath);
+        bool FileExists(
+            std::string_view filePath);
 
-    bool DeleteFile(
-        std::string_view filePath);
+        bool DeleteFile(
+            std::string_view filePath);
 
-    bool ListFiles(
-        std::vector<std::string>& fileList);
+        bool ListFiles(
+            std::vector<std::string>& fileList);
 
-    M50::Spi::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
+        M50::Spi::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
 
-private:
-    bool _isInitialized;
+    private:
+        bool _isInitialized;
 
-    M90::Dirty::Dirty _dirty;
+        M90::Dirty::Dirty _dirty;
 
-    M50::Spi::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
-};
+        M50::Spi::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
+    };
+}

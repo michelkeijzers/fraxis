@@ -9,46 +9,49 @@ namespace M50::PassiveBuzzer
     class IPassiveBuzzerDeviceModel;
 }
 
-class PassiveBuzzer : public DomainModel
+namespace M40::PassiveBuzzer
 {
-public:
-    PassiveBuzzer(
-        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &passiveBuzzerDeviceModel,
-        M50::IDeviceModel &deviceModel,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+    class PassiveBuzzer : public DomainModel
+    {
+    public:
+        PassiveBuzzer(
+            M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &passiveBuzzerDeviceModel,
+            M50::IDeviceModel &deviceModel,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
 
-    PassiveBuzzer(
-        const PassiveBuzzer&) = delete;
+        PassiveBuzzer(
+            const PassiveBuzzer&) = delete;
 
-    PassiveBuzzer& operator=(
-        const PassiveBuzzer&) = delete;
+        PassiveBuzzer& operator=(
+            const PassiveBuzzer&) = delete;
 
-    PassiveBuzzer(
-        PassiveBuzzer&&) = delete;
+        PassiveBuzzer(
+            PassiveBuzzer&&) = delete;
 
-    PassiveBuzzer& operator=(
-        PassiveBuzzer&&) = delete;
+        PassiveBuzzer& operator=(
+            PassiveBuzzer&&) = delete;
 
-    ~PassiveBuzzer() override = default;
+        ~PassiveBuzzer() override = default;
 
-    void SetFrequency(
-        uint32_t frequency);
+        void SetFrequency(
+            uint32_t frequency);
 
-    [[nodiscard]] uint32_t GetFrequency() const;
+        [[nodiscard]] uint32_t GetFrequency() const;
 
-    void Start();
+        void Start();
 
-    void Stop();
+        void Stop();
 
-    [[nodiscard]] bool IsPlaying() const;
+        [[nodiscard]] bool IsPlaying() const;
 
-    [[nodiscard]] M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetPassiveBuzzerDeviceModel();
+        [[nodiscard]] M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetPassiveBuzzerDeviceModel();
 
-private:
-    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& _passiveBuzzerDeviceModel;
+    private:
+        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& _passiveBuzzerDeviceModel;
 
-    uint32_t _frequency;
+        uint32_t _frequency;
     
-    bool _isPlaying;
-};
+        bool _isPlaying;
+    };
+}

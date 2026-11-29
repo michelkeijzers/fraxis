@@ -5,66 +5,62 @@
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"   
 #include "../../M90_Utilities/Log/Log.hpp" 
 
-I2cInputQueueWriter::I2cInputQueueWriter(
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::String::IStringUtilities& stringUtilities,
-    I2cInputQueue& i2cInputQueue, 
-    IoPins& ioPins)
-:  
-    QueueProcessor(assert, log, stringUtilities),
-    _ioPins(ioPins) 
+namespace M40::I2c
 {
-    SetQueue(i2cInputQueue);
-}
-
-I2cInputQueue& I2cInputQueueWriter::GetI2cInputQueue()
-{
-    return static_cast<I2cInputQueue&>(GetQueue());
-}
-
-void I2cInputQueueWriter::SendMessages()
-{
-    SendJoystickMessages(_ioPins.GetJoystick(Types::EJoystickId::Player1));
-    SendJoystickMessages(_ioPins.GetJoystick(Types::EJoystickId::Player2));
-    SendSystemButtonMessage(_ioPins.GetSystemButton());
-}
-
-void I2cInputQueueWriter::SendJoystickMessages(
-    Joystick& joystick)
-{
-    if (joystick.GetButtonStateDirty().IsDirty())
+    I2cInputQueueWriter::I2cInputQueueWriter(
+        M90::Assert::IAssert &assert, M90::Log::ILog &log,
+        M90::String::IStringUtilities &stringUtilities,
+        I2cInputQueue &i2cInputQueue, IoPins &ioPins)
+        : QueueProcessor(assert, log, stringUtilities), _ioPins(ioPins)
     {
-        I2cInputQueue::Message message {};
-        message.type = I2cInputQueue::Message::EType::JoystickButton;
-        message.joystickButton.id = joystick.GetId();
-        message.joystickButton.pressed = joystick.GetButtonState();
-        GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-        joystick.GetButtonStateDirty().ClearDirty();
+        SetQueue(i2cInputQueue);
     }
 
-    if (joystick.GetDirectionDirty().IsDirty())
+    I2cInputQueue &I2cInputQueueWriter::GetI2cInputQueue()
     {
-        I2cInputQueue::Message message {};
-        message.type = I2cInputQueue::Message::EType::JoystickDirection;
-        message.joystickDirection.id = joystick.GetId();
-        message.joystickDirection.direction = joystick.GetDirection();
-        GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-        joystick.GetDirectionDirty().ClearDirty();
+        return static_cast<I2cInputQueue &>(GetQueue());
     }
-}
 
-void I2cInputQueueWriter::SendSystemButtonMessage(
-    SystemButton& systemButton)
-{
-    M90::Dirty::Dirty& dirty = systemButton.GetStateDirty();
-    if (dirty.IsDirty())
+    void I2cInputQueueWriter::SendMessages()
     {
-        I2cInputQueue::Message message {};
-        message.type = I2cInputQueue::Message::EType::SystemButton;
-        message.systemButton.pressed = systemButton.GetState();
-        GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-        dirty.ClearDirty();
-    }    
-}
+        SendJoystickMessages(_ioPins.GetJoystick(Types::EJoystickId::Player1));
+        SendJoystickMessages(_ioPins.GetJoystick(Types::EJoystickId::Player2));
+        SendSystemButtonMessage(_ioPins.GetSystemButton());
+    }
 
+    void I2cInputQueueWriter::SendJoystickMessages(Joystick &joystick)
+    {
+        if (joystick.GetButtonStateDirty().IsDirty())
+        {
+            I2cInputQueue::Message message{};
+            message.type = I2cInputQueue::Message::EType::JoystickButton;
+            message.joystickButton.id = joystick.GetId();
+            message.joystickButton.pressed = joystick.GetButtonState();
+            GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
+            joystick.GetButtonStateDirty().ClearDirty();
+        }
+
+        if (joystick.GetDirectionDirty().IsDirty())
+        {
+            I2cInputQueue::Message message{};
+            message.type = I2cInputQueue::Message::EType::JoystickDirection;
+            message.joystickDirection.id = joystick.GetId();
+            message.joystickDirection.direction = joystick.GetDirection();
+            GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
+            joystick.GetDirectionDirty().ClearDirty();
+        }
+    }
+
+    void I2cInputQueueWriter::SendSystemButtonMessage(SystemButton &systemButton)
+    {
+        M90::Dirty::Dirty &dirty = systemButton.GetStateDirty();
+        if (dirty.IsDirty())
+        {
+            I2cInputQueue::Message message{};
+            message.type = I2cInputQueue::Message::EType::SystemButton;
+            message.systemButton.pressed = systemButton.GetState();
+            GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
+            dirty.ClearDirty();
+        }
+    }
+} // namespace M40::I2c

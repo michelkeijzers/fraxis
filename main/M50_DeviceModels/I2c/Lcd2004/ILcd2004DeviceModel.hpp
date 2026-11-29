@@ -63,7 +63,8 @@ namespace M50::I2c
 
         void virtual SetCustomCharacterData(
             uint8_t slotIndex,
-            std::array<uint8_t, Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data) = 0;
+            std::array<uint8_t,
+            M40::I2c::Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data) = 0;
 
         [[nodiscard]] virtual std::string_view GetPreviousLine(
             uint8_t lineNumber) const = 0;

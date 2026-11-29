@@ -18,7 +18,8 @@ class SevenSegmentsDisplaysTask : public M90::Task::Task
 {
 public:
     SevenSegmentsDisplaysTask(
-        SevenSegmentsDisplaysQueueReader& sevenSegmentsDisplaysQueueReader,
+        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
+            sevenSegmentsDisplaysQueueReader,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
@@ -46,7 +47,7 @@ public:
         void* param);
 
 private:
-    SevenSegmentsDisplaysQueueReader& _sevenSegmentsDisplaysQueueReader;
+    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& _sevenSegmentsDisplaysQueueReader;
 
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
         _sevenSegmentsDisplaysTaskDeviceDriversDelegate;

@@ -6,45 +6,49 @@
 #include <string>
 
 class I2cInputQueue;
-class IoPins;
-class Joystick;
-class SystemButton;
 
-class I2cInputQueueWriter : public QueueProcessor
+namespace M40::I2c
 {
-public:
+    class IoPins;
+    class Joystick;
+    class SystemButton;
 
-    I2cInputQueueWriter(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        I2cInputQueue& i2cInputQueue, 
-        IoPins& ioPins);
+    class I2cInputQueueWriter : public QueueProcessor
+    {
+    public:
 
-    I2cInputQueueWriter(
-        const I2cInputQueueWriter&) = delete;
+        I2cInputQueueWriter(
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            I2cInputQueue& i2cInputQueue, 
+            IoPins& ioPins);
+
+        I2cInputQueueWriter(
+            const I2cInputQueueWriter&) = delete;
     
-    I2cInputQueueWriter& operator=(
-        const I2cInputQueueWriter&) = delete;
+        I2cInputQueueWriter& operator=(
+            const I2cInputQueueWriter&) = delete;
     
-    I2cInputQueueWriter(
-        I2cInputQueueWriter&&) = delete;
+        I2cInputQueueWriter(
+            I2cInputQueueWriter&&) = delete;
     
-    I2cInputQueueWriter& operator=(
-        I2cInputQueueWriter&&) = delete;
+        I2cInputQueueWriter& operator=(
+            I2cInputQueueWriter&&) = delete;
 
-    ~I2cInputQueueWriter() override = default;
+        ~I2cInputQueueWriter() override = default;
 
-    void SendMessages();
+        void SendMessages();
 
-private:
-    I2cInputQueue& GetI2cInputQueue();
+    private:
+        I2cInputQueue& GetI2cInputQueue();
 
-    void SendJoystickMessages(
-        Joystick& joystick);
+        void SendJoystickMessages(
+            Joystick& joystick);
 
-    void SendSystemButtonMessage(
-        SystemButton& systemButton);
+        void SendSystemButtonMessage(
+            SystemButton& systemButton);
 
-    IoPins& _ioPins;
-};
+        IoPins& _ioPins;
+    };
+}

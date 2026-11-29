@@ -4,7 +4,10 @@
 
 class RtosTask;
 
-class PassiveBuzzerQueueReader;
+namespace M40::PassiveBuzzer
+{
+    class PassiveBuzzerQueueReader;
+}
 
 namespace M60::Buzzer
 {
@@ -30,7 +33,7 @@ class PassiveBuzzerTask : public M90::Task::Task
 {
 public:
     explicit PassiveBuzzerTask(
-        PassiveBuzzerQueueReader& passiveBuzzerQueueReader, 
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader, 
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
             passiveBuzzerTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
@@ -58,7 +61,7 @@ public:
         void* param);
 
 private:
-    PassiveBuzzerQueueReader& _passiveBuzzerQueueReader;
+    M40::PassiveBuzzer::PassiveBuzzerQueueReader& _passiveBuzzerQueueReader;
 
     M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
         _passiveBuzzerTaskDeviceDriversDelegate;

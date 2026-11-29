@@ -7,41 +7,44 @@ namespace M90::Assert
     class IAssert;
 }
 
-class IoPins;
-
-class Led
+namespace M40::I2c
 {
-public:
-    Led(
-        M90::Assert::IAssert& assert,
-        IoPins& ioPins,
-        Types::ELedId ledId);
+    class IoPins;
 
-    Led(
-        const Led&) = delete;
-    
-    Led& operator=(
-        const Led&) = delete;
-    
-    Led(
-        Led&&) = delete;
-    
-    Led& operator=(
-        Led&&) = delete;
+    class Led
+    {
+    public:
+        Led(
+            M90::Assert::IAssert& assert,
+            IoPins& ioPins,
+            Types::ELedId ledId);
 
-    ~Led() = default;
+        Led(
+            const Led&) = delete;
+    
+        Led& operator=(
+            const Led&) = delete;
+    
+        Led(
+            Led&&) = delete;
+    
+        Led& operator=(
+            Led&&) = delete;
 
-    void SetState(
-        bool state);
-    
-    [[nodiscard]] bool GetState() const;
+        ~Led() = default;
 
-private:
-    M90::Assert::IAssert& _assert;
+        void SetState(
+            bool state);
     
-    IoPins& _ioPins;
+        [[nodiscard]] bool GetState() const;
+
+    private:
+        M90::Assert::IAssert& _assert;
     
-    Types::ELedId _ledId;
+        IoPins& _ioPins;
     
-    bool _state;
-};
+        Types::ELedId _ledId;
+    
+        bool _state;
+    };
+}

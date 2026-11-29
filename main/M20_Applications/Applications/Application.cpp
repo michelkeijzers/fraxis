@@ -102,8 +102,8 @@ void Application::DisplayName()
 
     Send& send = GetSend();
     send.Line(0, _stringUtilities.LeftAlign(
-        ApplicationsInfo::GetNameById(_applicationId), Lcd2004::LINE_WIDTH));
-    send.Line(1, _stringUtilities.LeftAlign("", Lcd2004::LINE_WIDTH));
-    send.Line(2, _stringUtilities.LeftAlign("", Lcd2004::LINE_WIDTH));
-    send.Line(3, _stringUtilities.LeftAlign("", Lcd2004::LINE_WIDTH));
+        ApplicationsInfo::GetNameById(_applicationId), M40::I2c::Lcd2004::LINE_WIDTH));
+    send.Line(1, _stringUtilities.LeftAlign("", M40::I2c::Lcd2004::LINE_WIDTH));
+    send.Line(2, _stringUtilities.LeftAlign("", M40::I2c::Lcd2004::LINE_WIDTH));
+    send.Line(3, _stringUtilities.LeftAlign("", M40::I2c::Lcd2004::LINE_WIDTH));
 }

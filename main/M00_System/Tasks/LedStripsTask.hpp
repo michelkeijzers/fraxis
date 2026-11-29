@@ -32,7 +32,7 @@ class LedStripsTask : public M90::Task::Task
 {
 public:
     explicit LedStripsTask(
-        LedStripsQueueReader& ledStripsQueueReader,
+        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
         M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
@@ -59,7 +59,7 @@ public:
         void* param);
 
 private:
-    LedStripsQueueReader& _ledStripsQueueReader;
+    M40::LedStrips::LedStripsQueueReader& _ledStripsQueueReader;
 
     M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& _ws28xxTaskDeviceDriversDelegate;
 };

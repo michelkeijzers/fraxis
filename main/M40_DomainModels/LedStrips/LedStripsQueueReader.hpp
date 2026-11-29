@@ -3,41 +3,45 @@
 #include "../../M30_Messages/QueueProcessor.hpp"
 
 class LedStripsQueue;
-class LedStrips;
 
 namespace M90::Log
 {
     class ILog;
 }
 
-class LedStripsQueueReader : public QueueProcessor
+namespace M40::LedStrips
 {
-public:
-    LedStripsQueueReader(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        LedStripsQueue& ledStripsQueue,
-        LedStrips& ledStrips);
+    class LedStrips;
 
-    LedStripsQueueReader(
-        const LedStripsQueueReader&) = delete;
-    
-    LedStripsQueueReader& operator=(
-        const LedStripsQueueReader&) = delete;
-    
-    LedStripsQueueReader(
-        LedStripsQueueReader&&) = delete;
-    
-    LedStripsQueueReader& operator=(
-        LedStripsQueueReader&&) = delete;
+    class LedStripsQueueReader : public QueueProcessor
+    {
+    public:
+        LedStripsQueueReader(
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            LedStripsQueue& ledStripsQueue,
+            LedStrips& ledStrips);
 
-    ~LedStripsQueueReader() override = default;
+        LedStripsQueueReader(
+            const LedStripsQueueReader&) = delete;
     
-    bool HandleMessage();
+        LedStripsQueueReader& operator=(
+            const LedStripsQueueReader&) = delete;
+    
+        LedStripsQueueReader(
+            LedStripsQueueReader&&) = delete;
+    
+        LedStripsQueueReader& operator=(
+            LedStripsQueueReader&&) = delete;
 
-private:
-    LedStripsQueue& GetLedStripsQueue();
+        ~LedStripsQueueReader() override = default;
     
-    LedStrips& _ledStrips;
-};
+        bool HandleMessage();
+
+    private:
+        LedStripsQueue& GetLedStripsQueue();
+    
+        LedStrips& _ledStrips;
+    };
+}

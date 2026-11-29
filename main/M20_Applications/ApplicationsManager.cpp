@@ -268,9 +268,9 @@ void ApplicationsManager::ResetLeds()
 void ApplicationsManager::ClearLedStrips()
 {
     Send& send = _menuApplication.GetSend();
-    for (uint8_t x = 0; x < LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP; x++)
+    for (uint8_t x = 0; x < M40::LedStrips::LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP; x++)
     {
-        for (uint8_t y = 0; y < LedStrips::NUMBER_OF_LED_STRIPS; y++)
+        for (uint8_t y = 0; y < M40::LedStrips::LedStrips::NUMBER_OF_LED_STRIPS; y++)
         {
             send.Pixel(x, y, 0, 0, 0);
         }

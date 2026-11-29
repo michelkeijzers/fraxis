@@ -90,7 +90,8 @@ namespace M50::I2c
 
         void SetCustomCharacterData(
             uint8_t slotIndex,
-            std::array<uint8_t, Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data) override;
+            std::array<uint8_t, 
+            M40::I2c::Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data) override;
 
         [[nodiscard]] std::string_view GetPreviousLine(
             uint8_t lineNumber) const override;

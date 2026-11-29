@@ -6,42 +6,49 @@
 
 class MicroSdCard;
 
-class SdCardAudio
+namespace M40::I2s
 {
-public:
-    static constexpr uint8_t MAX_SAMPLES = 50;
-    static constexpr uint32_t MAX_SAMPLE_SIZE = 1024 * 1024; // 1MB per sample
+    class SdCardAudio
+    {
+    public:
+        static constexpr uint8_t MAX_SAMPLES = 50;
 
-    SdCardAudio();
-    ~SdCardAudio() = default;
+        static constexpr uint32_t MAX_SAMPLE_SIZE = 1024 * 1024; // 1MB per sample
 
-    void SetMicroSdCard(
-        MicroSdCard& microSdCard);
+        SdCardAudio();
 
-    bool LoadSample(
-        uint8_t sampleId,
-        const std::string& filename);
+        ~SdCardAudio() = default;
 
-    bool SaveSample(
-        uint8_t sampleId,
-        const std::string& filename,
-        const int16_t* data,
-        size_t length);
+        void SetMicroSdCard(
+            MicroSdCard& microSdCard);
 
-    const int16_t* GetSample(
-        uint8_t sampleId) const;
+        bool LoadSample(
+            uint8_t sampleId,
+            const std::string& filename);
 
-    size_t GetSampleLength(
-        uint8_t sampleId) const;
+        bool SaveSample(
+            uint8_t sampleId,
+            const std::string& filename,
+            const int16_t* data,
+            size_t length);
 
-    bool PlaySample(
-        uint8_t sampleId);
+        const int16_t* GetSample(
+            uint8_t sampleId) const;
 
-    bool StreamMusic(
-        const std::string& filename);
+        size_t GetSampleLength(
+            uint8_t sampleId) const;
 
-private:
-    MicroSdCard* _microSdCard;
-    std::vector<int16_t> _samples[MAX_SAMPLES];
-    std::string _sampleFilenames[MAX_SAMPLES];
-};
+        bool PlaySample(
+            uint8_t sampleId);
+
+        bool StreamMusic(
+            const std::string& filename);
+
+    private:
+        MicroSdCard* _microSdCard;
+
+        std::vector<int16_t> _samples[MAX_SAMPLES];
+
+        std::string _sampleFilenames[MAX_SAMPLES];
+    };
+}

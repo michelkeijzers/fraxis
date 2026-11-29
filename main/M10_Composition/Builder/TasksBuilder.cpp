@@ -25,12 +25,13 @@ TasksBuilder::TasksBuilder(
 void TasksBuilder::BuildTasksContext(
     WatchDog& watchDog,
     DiagnosticsQueueReader& diagnosticsQueueReader,
-    I2cOutputQueueReader& i2cOutputQueueReader,
-    I2sOutputQueueReader& i2sOutputQueueReader,
-    LedStripsQueueReader& ledStripsQueueReader,
-    PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
-    SevenSegmentsDisplaysQueueReader& sevenSegmentsDisplaysQueueReader,
-    SpiOutputQueueReader& spiOutputQueueReader,
+    M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
+    M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
+    M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
+    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
+        sevenSegmentsDisplaysQueueReader,
+    M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
     M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
     M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
@@ -187,7 +188,7 @@ std::unique_ptr<DiagnosticsTask> TasksBuilder::CreateDiagnosticsTask(
 }
 
 std::unique_ptr<I2cTask> TasksBuilder::CreateI2cTask(
-    I2cOutputQueueReader& i2cOutputQueueReader,
+    M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
@@ -219,7 +220,7 @@ std::unique_ptr<I2cTask> TasksBuilder::CreateI2cTask(
 }
 
 std::unique_ptr<I2sTask> TasksBuilder::CreateI2sTask(
-    I2sOutputQueueReader& i2sOutputQueueReader,
+    M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
     M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
@@ -250,7 +251,7 @@ std::unique_ptr<I2sTask> TasksBuilder::CreateI2sTask(
 }
 
 std::unique_ptr<LedStripsTask> TasksBuilder::CreateLedStripsTask(
-    LedStripsQueueReader& ledStripsQueueReader,
+    M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
     M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
@@ -281,7 +282,7 @@ std::unique_ptr<LedStripsTask> TasksBuilder::CreateLedStripsTask(
 }
 
 std::unique_ptr<PassiveBuzzerTask> TasksBuilder::CreatePassiveBuzzerTask(
-    PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
     M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate& 
         passiveBuzzerTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
@@ -313,7 +314,8 @@ std::unique_ptr<PassiveBuzzerTask> TasksBuilder::CreatePassiveBuzzerTask(
 }
 
 std::unique_ptr<SevenSegmentsDisplaysTask> TasksBuilder::CreateSevenSegmentsDisplaysTask(
-    SevenSegmentsDisplaysQueueReader& sevenSegmentsDisplaysQueueReader,
+    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
+        sevenSegmentsDisplaysQueueReader,
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
@@ -345,7 +347,7 @@ std::unique_ptr<SevenSegmentsDisplaysTask> TasksBuilder::CreateSevenSegmentsDisp
 }
 
 std::unique_ptr<SpiTask> TasksBuilder::CreateSpiTask(
-    SpiOutputQueueReader& spiOutputQueueReader,
+    M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)

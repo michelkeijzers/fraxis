@@ -10,29 +10,32 @@ namespace M90::String
     class IStringUtilities;
 }
 
-I2sInputQueueWriter::I2sInputQueueWriter(
-    I2sInputQueue& i2sInputQueue,
-    I2sDac& i2sDac,
-    I2sMicrophone& i2sMicrophone,
-    I2sMixer& i2sMixer,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::String::IStringUtilities& stringUtilities)
-:  
-    QueueProcessor(assert, log, stringUtilities),
-    _i2sDac(i2sDac),
-    _i2sMicrophone(i2sMicrophone),
-    _i2sMixer(i2sMixer)
+namespace M40::I2s
 {
-    SetQueue(i2sInputQueue);
-}
+    I2sInputQueueWriter::I2sInputQueueWriter(
+        I2sInputQueue& i2sInputQueue,
+        I2sDac& i2sDac,
+        I2sMicrophone& i2sMicrophone,
+        I2sMixer& i2sMixer,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities)
+    :  
+        QueueProcessor(assert, log, stringUtilities),
+        _i2sDac(i2sDac),
+        _i2sMicrophone(i2sMicrophone),
+        _i2sMixer(i2sMixer)
+    {
+        SetQueue(i2sInputQueue);
+    }
 
-I2sInputQueue& I2sInputQueueWriter::GetI2sInputQueue()
-{
-    return static_cast<I2sInputQueue&>(GetQueue());
-}
+    I2sInputQueue& I2sInputQueueWriter::GetI2sInputQueue()
+    {
+        return static_cast<I2sInputQueue&>(GetQueue());
+    }
 
-void I2sInputQueueWriter::SendMessages()
-{
-    // TODO
+    void I2sInputQueueWriter::SendMessages()
+    {
+        // TODO
+    }
 }

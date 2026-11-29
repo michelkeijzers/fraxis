@@ -17,7 +17,7 @@ class I2sTask : public M90::Task::Task
 {
 public:
     I2sTask(
-        I2sOutputQueueReader& i2sOutputQueueReader,
+        M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
@@ -44,7 +44,7 @@ public:
         void* param);
 
 private:
-    I2sOutputQueueReader& _i2sOutputQueueReader;
+    M40::I2s::I2sOutputQueueReader& _i2sOutputQueueReader;
 
     M60::I2s::I2sTaskDeviceDriversDelegate& _i2sTaskDeviceDriversDelegate;
 };

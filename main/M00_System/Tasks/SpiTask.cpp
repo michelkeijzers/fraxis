@@ -3,7 +3,7 @@
 #include "../../M90_Utilities/Log/ILog.hpp"
 
 SpiTask::SpiTask(
-    SpiOutputQueueReader& spiOutputQueueReader,
+    M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)

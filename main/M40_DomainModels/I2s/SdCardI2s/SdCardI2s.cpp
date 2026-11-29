@@ -1,78 +1,82 @@
 #include "SdCardI2s.hpp"
 #include "../../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 
-SdCardAudio::SdCardAudio()
-: _microSdCard(nullptr)
+namespace M40::I2s
 {
-    // No functionality required
-}
-
-void SdCardAudio::SetMicroSdCard(
-    MicroSdCard& microSdCard)
-{
-    _microSdCard = &microSdCard;
-}
-
-bool SdCardAudio::LoadSample( // NOSONAR S5817: const
-    uint8_t sampleId,
-    const std::string& /* filename */)
-{
-    // NOSONAR TODO SD
-    if (sampleId >= MAX_SAMPLES)
+    SdCardAudio::SdCardAudio()
+    : 
+        _microSdCard(nullptr)
     {
-        return true;
+        // No functionality required
     }
 
-    return false;
-}
-
-bool SdCardAudio::SaveSample( // NOSONAR S5817: const
-    uint8_t sampleId,
-    const std::string& /* filename */,
-    const int16_t* /* data */,
-    size_t /* length */)
-{
-    // NOSONAR TODO SD
-    if (sampleId >= MAX_SAMPLES)
+    void SdCardAudio::SetMicroSdCard(
+        MicroSdCard& microSdCard)
     {
-        return true;
+        _microSdCard = &microSdCard;
     }
 
-    return false;
-}
-
-const int16_t* SdCardAudio::GetSample(
-    uint8_t sampleId) const
-{
-    // NOSONAR TODO SD
-    if (sampleId >= MAX_SAMPLES)
+    bool SdCardAudio::LoadSample( // NOSONAR S5817: const
+        uint8_t sampleId,
+        const std::string& /* filename */)
     {
-        return nullptr;
-    }
-    return _samples[sampleId].data();
-}
+        // NOSONAR TODO SD
+        if (sampleId >= MAX_SAMPLES)
+        {
+            return true;
+        }
 
-size_t SdCardAudio::GetSampleLength(
-    uint8_t sampleId) const
-{
-    // NOSONAR TODO SD
-    if (sampleId >= MAX_SAMPLES)
+        return false;
+    }
+
+    bool SdCardAudio::SaveSample( // NOSONAR S5817: const
+        uint8_t sampleId,
+        const std::string& /* filename */,
+        const int16_t* /* data */,
+        size_t /* length */)
     {
-        return 0;
+        // NOSONAR TODO SD
+        if (sampleId >= MAX_SAMPLES)
+        {
+            return true;
+        }
+
+        return false;
     }
-    return _samples[sampleId].size();
-}
 
-bool SdCardAudio::PlaySample( // NOSONAR S5817: const
-    uint8_t /* sampleId */)
-{
-    // NOSONAR TODO SD
-    return false;
-}
+    const int16_t* SdCardAudio::GetSample(
+        uint8_t sampleId) const
+    {
+        // NOSONAR TODO SD
+        if (sampleId >= MAX_SAMPLES)
+        {
+            return nullptr;
+        }
+        return _samples[sampleId].data();
+    }
 
-bool SdCardAudio::StreamMusic( //  NOSONAR const TODO
-    const std::string& /* filename */)
-{
-    // NOSONAR TODO SD
-    return false;
+    size_t SdCardAudio::GetSampleLength(
+        uint8_t sampleId) const
+    {
+        // NOSONAR TODO SD
+        if (sampleId >= MAX_SAMPLES)
+        {
+            return 0;
+        }
+        return _samples[sampleId].size();
+    }
+
+    bool SdCardAudio::PlaySample( // NOSONAR S5817: const
+        uint8_t /* sampleId */)
+    {
+        // NOSONAR TODO SD
+        return false;
+    }
+
+    bool SdCardAudio::StreamMusic( //  NOSONAR const TODO
+        const std::string& /* filename */)
+    {
+        // NOSONAR TODO SD
+        return false;
+    }
 }

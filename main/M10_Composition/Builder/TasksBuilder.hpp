@@ -1,155 +1,175 @@
-#pragma once
+    #pragma once
 
-#include <memory>
+    #include <memory>
 
-class I2cOutputQueue;
-class I2cOutputQueueReader;
-class I2sOutputQueue;
-class I2sOutputQueueReader;
-class SevenSegmentsDisplaysQueueReader;
-class SpiOutputQueue;
-class SpiOutputQueueReader;
-class IoPins;
-class Lcd2004;
+    class WatchDog;
+    class Context;
 
-namespace M50::I2c
-{
-    class Mcp23017DeviceModel;
-}
+    class DiagnosticsQueue;
+    class PassiveBuzzerQueue;
+    class I2cOutputQueue;
+    class I2sOutputQueue;
+    class SpiOutputQueue;
 
-namespace M60::I2c
-{
-    class Lcd2004DeviceDriver;
-    class Mcp23017DeviceDriver;
-    class I2cTaskDeviceDriversDelegate;
-}
+    class DiagnosticsQueueReader;
 
-namespace M60::I2s
-{
-    class I2sTaskDeviceDriversDelegate;
-}
+    class ApplicationsTask;
+    class DiagnosticsTask;
+    class I2cTask;
+    class I2sTask;
+    class LedStripsTask;
+    class PassiveBuzzerTask;
+    class SevenSegmentsDisplaysTask;
+    class SpiTask;
 
-namespace M60::PassiveBuzzer
-{
-    class PassiveBuzzerTaskDeviceDriversDelegate;
-}
+    namespace M40::I2c
+    {
+        class I2cOutputQueueReader;
+        class IoPins;
+        class Lcd2004;
+    } 
 
-namespace M60::Spi
-{
-    class SpiTaskDeviceDriversDelegate;
-}
+    namespace M40::I2s
+    {
+        class I2sOutputQueueReader;
+    }
 
-namespace M60::SevenSegmentsDisplays
-{
-    class ITm1637DeviceDriver;
-    class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
-}
+    namespace M40::LedStrips
+    {
+        class LedStripsQueueReader;
+    }
 
-namespace M60::Ws28xx
-{
-    class IWs28xxDeviceDriver;
-    class Ws28xxTaskDeviceDriversDelegate;
-}
+    namespace M40::PassiveBuzzer
+    {
+        class PassiveBuzzerQueueReader;
+        class PassiveBuzzer;
+    }
 
-namespace M80::Random
-{
-    class IRandom;
-}
+    namespace M40::SevenSegmentsDisplays
+    {
+        class SevenSegmentsDisplaysQueueReader;
+    }
 
-namespace M80::Uart
-{
-    class IUart;
-}
+    namespace M40::Spi
+    {
+        class SpiInputQueueWriter;
+        class SpiOutputQueueReader;
+    }
 
-namespace M90::Assert
-{
-    class IAssert;
-}
+    namespace M50::I2c
+    {
+        class Mcp23017DeviceModel;
+    }
 
-namespace M90::Container
-{
-    class IContainerUtilities;
-}
+    namespace M60::I2c
+    {
+        class Lcd2004DeviceDriver;
+        class Mcp23017DeviceDriver;
+        class I2cTaskDeviceDriversDelegate;
+    }
 
-namespace M90::Log
-{
-    class ILog;
-}
+    namespace M60::I2s
+    {
+        class I2sTaskDeviceDriversDelegate;
+    }
 
-namespace M90::Math
-{
-    class IMathUtilities;
-}
+    namespace M60::PassiveBuzzer
+    {
+        class PassiveBuzzerTaskDeviceDriversDelegate;
+    }
 
-namespace M90::String
-{
-    class IStringUtilities;
-}
+    namespace M60::Spi
+    {
+        class SpiTaskDeviceDriversDelegate;
+    }
 
-namespace M90::Time
-{
-    class ITimeUtilities;
-}
+    namespace M60::SevenSegmentsDisplays
+    {
+        class ITm1637DeviceDriver;
+        class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
+    }
 
-class WatchDog;
-class I2cOutputQueue;
-class I2cOutputQueueReader;
-class I2sOutputQueue;
-class I2sOutputQueueReader;
-class LedStripsQueueReader;
-class SpiInputQueueWriter;
-class IoPins;
-class Lcd2004;
+    namespace M60::Ws28xx
+    {
+        class IWs28xxDeviceDriver;
+        class Ws28xxTaskDeviceDriversDelegate;
+    }
 
-namespace M50::I2c
-{
-    class Mcp23017DeviceModel;
-}
+    namespace M80::Random
+    {
+        class IRandom;
+    }
 
-class Context;
-class ApplicationsTask;
-class DiagnosticsQueue;
-class DiagnosticsQueueReader;
-class DiagnosticsTask;
-class I2cTask;
-class I2sTask;
-class LedStripsTask;
-class PassiveBuzzer;
-class PassiveBuzzerQueue;
-class PassiveBuzzerQueueReader;
-class PassiveBuzzerTask;
-class SevenSegmentsDisplaysTask;
-class SpiTask;
+    namespace M80::Uart
+    {
+        class IUart;
+    }
 
-class TasksBuilder
-{
-public:
-    explicit TasksBuilder(
-        Context& context);
+    namespace M90::Assert
+    {
+        class IAssert;
+    }
 
-    TasksBuilder(
-        const TasksBuilder&) = delete;
+    namespace M90::Container
+    {
+        class IContainerUtilities;
+    }
 
-    TasksBuilder& operator=(
-        const TasksBuilder&) = delete;
+    namespace M90::Log
+    {
+        class ILog;
+    }
 
-    TasksBuilder(
-        TasksBuilder&&) = delete;
+    namespace M90::Math
+    {
+        class IMathUtilities;
+    }
 
-    TasksBuilder& operator=(
-        TasksBuilder&&) = delete;
+    namespace M90::String
+    {
+        class IStringUtilities;
+    }
 
-    virtual ~TasksBuilder() = default;
+    namespace M90::Time
+    {
+        class ITimeUtilities;
+    }
+
+    namespace M50::I2c
+    {
+        class Mcp23017DeviceModel;
+    }
+
+    class TasksBuilder
+    {
+    public:
+        explicit TasksBuilder(
+            Context& context);
+
+        TasksBuilder(
+            const TasksBuilder&) = delete;
+
+        TasksBuilder& operator=(
+            const TasksBuilder&) = delete;
+
+        TasksBuilder(
+            TasksBuilder&&) = delete;
+
+        TasksBuilder& operator=(
+            TasksBuilder&&) = delete;
+
+        virtual ~TasksBuilder() = default;
 
     void BuildTasksContext(
         WatchDog& watchDog,
         DiagnosticsQueueReader& diagnosticsQueueReader,
-        I2cOutputQueueReader& i2cOutputQueueReader,
-        I2sOutputQueueReader& i2sOutputQueueReader,
-        LedStripsQueueReader& ledStripsQueueReader,
-        PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
-        SevenSegmentsDisplaysQueueReader& sevenSegmentsDisplaysQueueReader,
-        SpiOutputQueueReader& spiOutputQueueReader,
+        M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
+        M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
+        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
+            sevenSegmentsDisplaysQueueReader,
+        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
@@ -187,39 +207,40 @@ private:
         M90::Log::ILog& log);
 
     std::unique_ptr<I2cTask> CreateI2cTask(
-        I2cOutputQueueReader& i2cOutputQueueReader,
+        M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
     std::unique_ptr<I2sTask> CreateI2sTask(
-        I2sOutputQueueReader& i2sOutputQueueReader,
+        M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
     std::unique_ptr<LedStripsTask> CreateLedStripsTask(
-        LedStripsQueueReader& ledStripsQueueReader,
+        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
         M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
     std::unique_ptr<PassiveBuzzerTask> CreatePassiveBuzzerTask(
-        PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
         passiveBuzzerTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
     std::unique_ptr<SevenSegmentsDisplaysTask> CreateSevenSegmentsDisplaysTask(
-        SevenSegmentsDisplaysQueueReader& sevenSegmentsDisplaysQueueReader,
+        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
+            sevenSegmentsDisplaysQueueReader,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
     std::unique_ptr<SpiTask> CreateSpiTask(
-        SpiOutputQueueReader& spiOutputQueueReader,
+        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);

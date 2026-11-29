@@ -3,34 +3,38 @@
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 
-SystemButton::SystemButton(
-    IoPins& ioPins) 
-:   _ioPins(ioPins), 
-    _state(false)
+namespace M40::I2c
 {
-}
-
-/// @brief Updates the state of the system button, called after an MCP23017 interrupt by the I2c
-/// task delegate.
-/// @details The state is reversed because a button has default active low.
-void SystemButton::UpdateInput()
-{
-    bool newState = !(_ioPins.GetMcp23017DeviceModel().GetInputBit(
-        DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON));
-
-    if (newState != _state)
+    SystemButton::SystemButton(
+        IoPins& ioPins) 
+    :   _ioPins(ioPins), 
+        _state(false)
     {
-        _state = newState;
-        _dirty.MarkDirty();
+        // No functionality required
     }
-}
 
-bool SystemButton::GetState() const 
-{
-    return _state;
-}
+    /// @brief Updates the state of the system button, called after an MCP23017 interrupt by the I2c
+    /// task delegate.
+    /// @details The state is reversed because a button has default active low.
+    void SystemButton::UpdateInput()
+    {
+        bool newState = !(_ioPins.GetMcp23017DeviceModel().GetInputBit(
+            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON));
 
-M90::Dirty::Dirty& SystemButton::GetStateDirty()
-{
-    return _dirty;
+        if (newState != _state)
+        {
+            _state = newState;
+            _dirty.MarkDirty();
+        }
+    }
+
+    bool SystemButton::GetState() const 
+    {
+        return _state;
+    }
+
+    M90::Dirty::Dirty& SystemButton::GetStateDirty()
+    {
+        return _dirty;
+    }
 }

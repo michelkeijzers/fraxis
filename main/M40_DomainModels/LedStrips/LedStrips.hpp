@@ -17,60 +17,65 @@ namespace M90::Algorithm
     class IAlgorithm;
 }
 
-class LedStrips : public DomainModel
+namespace M40::LedStrips
 {
-public:
-    static constexpr uint8_t NUMBER_OF_LED_STRIPS = 5;
-    static constexpr uint8_t NUMBER_OF_LEDS_PER_LED_STRIP = 72;
-    static constexpr uint16_t NUMBER_OF_LEDS = NUMBER_OF_LED_STRIPS * NUMBER_OF_LEDS_PER_LED_STRIP;
-
-    explicit LedStrips(
-        M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
-        M50::IDeviceModel& deviceModel,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::Algorithm::IAlgorithm& algorithm);
-
-    LedStrips(
-        const LedStrips&) = delete;
-
-    LedStrips& operator=(
-        const LedStrips&) = delete;
-    
-    LedStrips(
-        LedStrips&&) = delete;
-    
-    LedStrips& operator=(
-        LedStrips&&) = delete;
-
-    ~LedStrips() override = default;
-
-    M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel();
-    
-    void SetBrightness(
-        uint8_t brightness);
+    class LedStrips : public DomainModel
+    {
+    public:
+        static constexpr uint8_t NUMBER_OF_LED_STRIPS = 5;
+ 
+        static constexpr uint8_t NUMBER_OF_LEDS_PER_LED_STRIP = 72;
         
-    void SetPixel(
-        Position position,
-        Color color);
-        
-    void SetFrameReady();
+        static constexpr uint16_t NUMBER_OF_LEDS = NUMBER_OF_LED_STRIPS * NUMBER_OF_LEDS_PER_LED_STRIP;
 
-    [[nodiscard]] Types::ELedStripsOrientation GetOrientation() const;
+        explicit LedStrips(
+            M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
+            M50::IDeviceModel& deviceModel,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::Algorithm::IAlgorithm& algorithm);
 
-private:
-    void SwapXyIfVertical(
-        Position& position) const;
+        LedStrips(
+            const LedStrips&) = delete;
 
-    uint16_t GetDeviceModelLedIndex(
-        Position& position) const;
-
-    // NOLINTNEXTLINE cppcoreguidelines-avoid-c-arrays
-    Color _leds[NUMBER_OF_LEDS_PER_LED_STRIP][NUMBER_OF_LED_STRIPS]; // NOSONAR: ESP32 preference
+        LedStrips& operator=(
+            const LedStrips&) = delete;
     
-    Types::ELedStripsOrientation _orientation;
+        LedStrips(
+            LedStrips&&) = delete;
+    
+        LedStrips& operator=(
+            LedStrips&&) = delete;
 
-    M50::Ws28xx::IWs28xxDeviceModel& _ws28xxDeviceModel;
+        ~LedStrips() override = default;
 
-    M90::Algorithm::IAlgorithm &_algorithm;
-};
+        M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel();
+    
+        void SetBrightness(
+            uint8_t brightness);
+        
+        void SetPixel(
+            Position position,
+            Color color);
+        
+        void SetFrameReady();
+
+        [[nodiscard]] Types::ELedStripsOrientation GetOrientation() const;
+
+    private:
+        void SwapXyIfVertical(
+            Position& position) const;
+
+        uint16_t GetDeviceModelLedIndex(
+            Position& position) const;
+
+        // NOLINTNEXTLINE cppcoreguidelines-avoid-c-arrays
+        Color _leds[NUMBER_OF_LEDS_PER_LED_STRIP][NUMBER_OF_LED_STRIPS]; // NOSONAR: ESP32 preference
+    
+        Types::ELedStripsOrientation _orientation;
+
+        M50::Ws28xx::IWs28xxDeviceModel& _ws28xxDeviceModel;
+
+        M90::Algorithm::IAlgorithm &_algorithm;
+    };
+}

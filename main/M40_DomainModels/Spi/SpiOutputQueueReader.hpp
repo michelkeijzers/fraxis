@@ -3,42 +3,46 @@
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/QueueProcessor.hpp"
 
+class SpiOutputQueue;
+
 namespace M90::Assert
 {
     class IAssert;
 }
 
-class SpiOutputQueue;
-class MicroSdCard;
-
-class SpiOutputQueueReader : public QueueProcessor
+namespace M40::Spi
 {
-public:
-    SpiOutputQueueReader(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        SpiOutputQueue& spiOutputQueue,  
-        MicroSdCard& microSdCard);
+    class MicroSdCard;
 
-    SpiOutputQueueReader(
-        const SpiOutputQueueReader&) = delete;
-    
-    SpiOutputQueueReader& operator=(
-        const SpiOutputQueueReader&) = delete;
-    
-    SpiOutputQueueReader(
-        SpiOutputQueueReader&&) = delete;
-    
-    SpiOutputQueueReader& operator=(
-        SpiOutputQueueReader&&) = delete;
+    class SpiOutputQueueReader : public QueueProcessor
+    {
+    public:
+        SpiOutputQueueReader(
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            SpiOutputQueue& spiOutputQueue,  
+            MicroSdCard& microSdCard);
 
-    ~SpiOutputQueueReader() override = default;
+        SpiOutputQueueReader(
+            const SpiOutputQueueReader&) = delete;
     
-    bool HandleMessage();
+        SpiOutputQueueReader& operator=(
+            const SpiOutputQueueReader&) = delete;
+    
+        SpiOutputQueueReader(
+            SpiOutputQueueReader&&) = delete;
+    
+        SpiOutputQueueReader& operator=(
+            SpiOutputQueueReader&&) = delete;
 
-private:
-    SpiOutputQueue& GetSpiOutputQueue();
+        ~SpiOutputQueueReader() override = default;
+    
+        bool HandleMessage();
 
-    MicroSdCard& _microSdCard;
-};
+    private:
+        SpiOutputQueue& GetSpiOutputQueue();
+
+        MicroSdCard& _microSdCard;
+    };
+}

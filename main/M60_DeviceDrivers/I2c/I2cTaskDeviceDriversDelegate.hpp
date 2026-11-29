@@ -5,8 +5,11 @@
 #include <cstdint>
 #include <chrono>
       
-class I2cInputQueueWriter;
-class IoPins;
+namespace M40::I2c
+{
+    class I2cInputQueueWriter;
+    class IoPins;
+}
 
 namespace M50::I2c
 {
@@ -47,8 +50,8 @@ namespace M60::I2c
         static constexpr uint32_t LCD2004_WRITE_DISPLAY_FREQUENCY = 5; // Hz
 
         explicit I2cTaskDeviceDriversDelegate(
-            I2cInputQueueWriter& inputQueueWriter,
-            IoPins& ioPins,
+            M40::I2c::I2cInputQueueWriter& inputQueueWriter,
+            M40::I2c::IoPins& ioPins,
             M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
             M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,
@@ -75,9 +78,9 @@ namespace M60::I2c
         void Run();
 
     private:
-        I2cInputQueueWriter& _i2cInputQueueWriter;
+        M40::I2c::I2cInputQueueWriter& _i2cInputQueueWriter;
 
-        IoPins& _ioPins;
+        M40::I2c::IoPins& _ioPins;
             
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
 

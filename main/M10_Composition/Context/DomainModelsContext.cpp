@@ -1,17 +1,17 @@
 #include "DomainModelsContext.hpp"
 
 void DomainModelsContext::Set( // NOSONAR S107: >= 7 parameters
-    std::unique_ptr<Lcd2004> lcd2004,
-    std::unique_ptr<Tm1637> tm1637CentralPanel,
-    std::unique_ptr<Tm1637> tm1637Player1,
-    std::unique_ptr<Tm1637> tm1637Player2,
-    std::unique_ptr<IoPins> ioPins, 
-    std::unique_ptr<LedStrips> ledStrips,
-    std::unique_ptr<MicroSdCard> microSdCard,
-    std::unique_ptr<I2sDac> i2sDac,
-    std::unique_ptr<I2sMicrophone> i2sMicrophone,
-    std::unique_ptr<I2sMixer> i2sMixer,
-    std::unique_ptr<PassiveBuzzer> passiveBuzzer)
+    std::unique_ptr<M40::I2c::Lcd2004> lcd2004,
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637CentralPanel,
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player1,
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player2,
+    std::unique_ptr<M40::I2c::IoPins> ioPins, 
+    std::unique_ptr<M40::LedStrips::LedStrips> ledStrips,
+    std::unique_ptr<M40::Spi::MicroSdCard> microSdCard,
+    std::unique_ptr<M40::I2s::I2sDac> i2sDac,
+    std::unique_ptr<M40::I2s::I2sMicrophone> i2sMicrophone,
+    std::unique_ptr<M40::I2s::I2sMixer> i2sMixer,
+    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer)
 {
     _lcd2004 = std::move(lcd2004);
     _tm1637CentralPanel = std::move(tm1637CentralPanel);
@@ -26,57 +26,57 @@ void DomainModelsContext::Set( // NOSONAR S107: >= 7 parameters
     _passiveBuzzer = std::move(passiveBuzzer);
 }
 
-Lcd2004& DomainModelsContext::GetLcd2004()
+M40::I2c::Lcd2004& DomainModelsContext::GetLcd2004()
 {
     return *_lcd2004;
 }
 
-Tm1637& DomainModelsContext::GetTm1637CentralPanel()
+M40::SevenSegmentsDisplays::Tm1637& DomainModelsContext::GetTm1637CentralPanel()
 {
     return *_tm1637CentralPanel;
 }
 
-Tm1637& DomainModelsContext::GetTm1637Player1()
+M40::SevenSegmentsDisplays::Tm1637& DomainModelsContext::GetTm1637Player1()
 {
     return *_tm1637Player1;
 }
 
-Tm1637& DomainModelsContext::GetTm1637Player2()
+M40::SevenSegmentsDisplays::Tm1637& DomainModelsContext::GetTm1637Player2()
 {
     return *_tm1637Player2;
 }
 
-IoPins& DomainModelsContext::GetIoPins()
+M40::I2c::IoPins& DomainModelsContext::GetIoPins()
 {
     return *_ioPins; 
 }
 
-LedStrips& DomainModelsContext::GetLedStrips()
+M40::LedStrips::LedStrips& DomainModelsContext::GetLedStrips()
 {
     return *_ledStrips; 
 }
 
-MicroSdCard& DomainModelsContext::GetMicroSdCard()
+M40::Spi::MicroSdCard& DomainModelsContext::GetMicroSdCard()
 {
     return *_microSdCard; 
 }
 
-I2sDac& DomainModelsContext::GetI2sDac()
+M40::I2s::I2sDac& DomainModelsContext::GetI2sDac()
 {
     return *_i2sDac;
 }
 
-I2sMicrophone& DomainModelsContext::GetI2sMicrophone()
+M40::I2s::I2sMicrophone& DomainModelsContext::GetI2sMicrophone()
 {
     return *_i2sMicrophone;
 }
 
-I2sMixer& DomainModelsContext::GetI2sMixer()
+M40::I2s::I2sMixer& DomainModelsContext::GetI2sMixer()
 {
     return *_i2sMixer;
 }
 
-PassiveBuzzer& DomainModelsContext::GetPassiveBuzzer()
+M40::PassiveBuzzer::PassiveBuzzer& DomainModelsContext::GetPassiveBuzzer()
 {
     return *_passiveBuzzer;
 }

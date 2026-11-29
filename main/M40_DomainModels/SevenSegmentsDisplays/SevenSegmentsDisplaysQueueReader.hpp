@@ -4,45 +4,49 @@
 #include "../../M30_Messages/QueueProcessor.hpp"
 
 class SevenSegmentsDisplaysQueue;
-class Tm1637;
 
-class SevenSegmentsDisplaysQueueReader : public QueueProcessor
+namespace M40::SevenSegmentsDisplays
 {
-public:
-    SevenSegmentsDisplaysQueueReader(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,  
-        Tm1637& tm1637CentralPanel,
-        Tm1637& tm1637Player1, 
-        Tm1637& tm1637Player2);
+    class Tm1637;
 
-    SevenSegmentsDisplaysQueueReader(
-        const SevenSegmentsDisplaysQueueReader&) = delete;
-    
-    SevenSegmentsDisplaysQueueReader& operator=(
-        const SevenSegmentsDisplaysQueueReader&) = delete;
-    
-    SevenSegmentsDisplaysQueueReader(
-        SevenSegmentsDisplaysQueueReader&&) = delete;
-    
-    SevenSegmentsDisplaysQueueReader& operator=(
-        SevenSegmentsDisplaysQueueReader&&) = delete;
+    class SevenSegmentsDisplaysQueueReader : public QueueProcessor
+    {
+    public:
+        SevenSegmentsDisplaysQueueReader(
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,  
+            Tm1637& tm1637CentralPanel,
+            Tm1637& tm1637Player1, 
+            Tm1637& tm1637Player2);
 
-    ~SevenSegmentsDisplaysQueueReader() override = default;
+        SevenSegmentsDisplaysQueueReader(
+            const SevenSegmentsDisplaysQueueReader&) = delete;
     
-    bool HandleMessage();
+        SevenSegmentsDisplaysQueueReader& operator=(
+            const SevenSegmentsDisplaysQueueReader&) = delete;
+    
+        SevenSegmentsDisplaysQueueReader(
+            SevenSegmentsDisplaysQueueReader&&) = delete;
+    
+        SevenSegmentsDisplaysQueueReader& operator=(
+            SevenSegmentsDisplaysQueueReader&&) = delete;
 
-private:
-    SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
+        ~SevenSegmentsDisplaysQueueReader() override = default;
     
-    Tm1637& GetTm1637ById(
-        Types::ETm1637Id tm1637Id);
+        bool HandleMessage();
 
-    Tm1637& _tm1637CentralPanel;
+    private:
+        SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
     
-    Tm1637& _tm1637Player1;
+        Tm1637& GetTm1637ById(
+            Types::ETm1637Id tm1637Id);
+
+        Tm1637& _tm1637CentralPanel;
     
-    Tm1637& _tm1637Player2;
-};
+        Tm1637& _tm1637Player1;
+    
+        Tm1637& _tm1637Player2;
+    };
+}

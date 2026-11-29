@@ -4,6 +4,12 @@
 #include "../../M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
 
+namespace M40::I2c
+{
+    class I2cOutputQueueReader;
+    class IoPins;
+}
+
 namespace M90::Assert
 {
     class IAssert;
@@ -32,8 +38,6 @@ namespace M60::I2c
 }
 
 class I2cOutputQueue;
-class I2cOutputQueueReader;
-class IoPins;
 
 namespace M50::I2c
 {
@@ -47,7 +51,7 @@ class I2cTask : public M90::Task::Task
 {
 public:
     explicit I2cTask(
-        I2cOutputQueueReader& i2cOutputQueueReader,
+        M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
@@ -74,7 +78,7 @@ public:
         void* param);
 
 private:
-    I2cOutputQueueReader& _i2cOutputQueueReader;
+    M40::I2c::I2cOutputQueueReader& _i2cOutputQueueReader;
 
     M60::I2c::I2cTaskDeviceDriversDelegate& _i2cTaskDeviceDriversDelegate;
 };

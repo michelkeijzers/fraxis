@@ -78,7 +78,7 @@ namespace M70::Components
         // Draw the LED strips background
         for (
             uint16_t ledStripIndex = 0;
-            ledStripIndex < LedStrips::NUMBER_OF_LED_STRIPS;
+            ledStripIndex < M40::LedStrips::LedStrips::NUMBER_OF_LED_STRIPS;
             ledStripIndex++)
         {
             RECT rectMain{
@@ -87,7 +87,8 @@ namespace M70::Components
             FillRect(*hdc, &rectMain, _ledBackgroundBrush);
         }
 
-        const uint16_t numberOfLedsPerLedStrip = LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP;
+        const uint16_t numberOfLedsPerLedStrip = 
+            M40::LedStrips::LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP;
 
         /// @details: See class details.
         const auto* leds = GetDeviceModel().GetLeds();

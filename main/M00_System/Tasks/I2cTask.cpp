@@ -9,7 +9,7 @@ namespace M60
 }
 
 I2cTask::I2cTask(
-    I2cOutputQueueReader& i2cOutputQueueReader,
+    M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)

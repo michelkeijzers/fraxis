@@ -6,45 +6,49 @@
 #include <string>
 
 class I2sInputQueue;
-class I2sDac;
-class I2sMicrophone;
-class I2sMixer;
 
-class I2sInputQueueWriter : public QueueProcessor
+namespace M40::I2s
 {
-public:
+    class I2sDac;
+    class I2sMicrophone;
+    class I2sMixer;
 
-    I2sInputQueueWriter(
-        I2sInputQueue& i2sInputQueue,
-        I2sDac& i2sDac,
-        I2sMicrophone& i2sMicrophone,
-        I2sMixer& i2sMixer,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities);
+    class I2sInputQueueWriter : public QueueProcessor
+    {
+    public:
 
-    I2sInputQueueWriter(
-        const I2sInputQueueWriter&) = delete;
+        I2sInputQueueWriter(
+            I2sInputQueue& i2sInputQueue,
+            I2sDac& i2sDac,
+            I2sMicrophone& i2sMicrophone,
+            I2sMixer& i2sMixer,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities);
+
+        I2sInputQueueWriter(
+            const I2sInputQueueWriter&) = delete;
     
-    I2sInputQueueWriter& operator=(
-        const I2sInputQueueWriter&) = delete;
+        I2sInputQueueWriter& operator=(
+            const I2sInputQueueWriter&) = delete;
     
-    I2sInputQueueWriter(
-        I2sInputQueueWriter&&) = delete;
+        I2sInputQueueWriter(
+            I2sInputQueueWriter&&) = delete;
     
-    I2sInputQueueWriter& operator=(
-        I2sInputQueueWriter&&) = delete;
+        I2sInputQueueWriter& operator=(
+            I2sInputQueueWriter&&) = delete;
 
-    ~I2sInputQueueWriter() override = default;
+        ~I2sInputQueueWriter() override = default;
 
-    void SendMessages();
+        void SendMessages();
 
-private:
-    I2sInputQueue& GetI2sInputQueue();
+    private:
+        I2sInputQueue& GetI2sInputQueue();
 
-    I2sDac& _i2sDac;
+        I2sDac& _i2sDac;
 
-    I2sMicrophone& _i2sMicrophone;
+        I2sMicrophone& _i2sMicrophone;
 
-    I2sMixer& _i2sMixer;
-};
+        I2sMixer& _i2sMixer;
+    };
+}

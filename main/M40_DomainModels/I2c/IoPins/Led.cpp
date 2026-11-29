@@ -5,55 +5,59 @@
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 
-Led::Led(
-    M90::Assert::IAssert& assert,
-    IoPins& ioPins, 
-    Types::ELedId ledId) 
-:   
-    _assert(assert),
-    _ioPins(ioPins),
-    _ledId(ledId),
-    _state(false)
+namespace M40::I2c
 {
-}
-
-void Led::SetState(bool state)
-{
-    using enum Types::ELedId;   // enables Player1, Player2, PlayPause, ...
-
-    _state = state;
-    uint8_t bit = 0;
-
-    switch (_ledId)
+    Led::Led(
+        M90::Assert::IAssert& assert,
+        IoPins& ioPins, 
+        Types::ELedId ledId) 
+    :   
+        _assert(assert),
+        _ioPins(ioPins),
+        _ledId(ledId),
+        _state(false)
     {
-    case Player1: 
-        bit = DeviceSettings::MCP23017_BIT_PLAYER_1_LED;
-        break;
-
-    case Player2: 
-        bit = DeviceSettings::MCP23017_BIT_PLAYER_2_LED; 
-        break;
-
-    case PlayPause:
-        bit = DeviceSettings::MCP23017_BIT_PAUSE_LED;   
-        break;
-
-    case Select:
-        bit = DeviceSettings::MCP23017_BIT_SELECT_LED;   
-        break;
-
-    case Setup: 
-        bit = DeviceSettings::MCP23017_BIT_SETUP_LED;   
-        break;
-    
-    default:  
-        _assert.Fail(Types::ETaskId::I2cTask, "Illegal case");
+        // No functionality required
     }
 
-    _ioPins.GetMcp23017DeviceModel().SetOutputBit(bit, state);
-}
+    void Led::SetState(bool state)
+    {
+        using enum Types::ELedId;   // enables Player1, Player2, PlayPause, ...
 
-bool Led::GetState() const
-{
-    return _state;
+        _state = state;
+        uint8_t bit = 0;
+
+        switch (_ledId)
+        {
+        case Player1: 
+            bit = DeviceSettings::MCP23017_BIT_PLAYER_1_LED;
+            break;
+
+        case Player2: 
+            bit = DeviceSettings::MCP23017_BIT_PLAYER_2_LED; 
+            break;
+
+        case PlayPause:
+            bit = DeviceSettings::MCP23017_BIT_PAUSE_LED;   
+            break;
+
+        case Select:
+            bit = DeviceSettings::MCP23017_BIT_SELECT_LED;   
+            break;
+
+        case Setup: 
+            bit = DeviceSettings::MCP23017_BIT_SETUP_LED;   
+            break;
+    
+        default:  
+            _assert.Fail(Types::ETaskId::I2cTask, "Illegal case");
+        }
+
+        _ioPins.GetMcp23017DeviceModel().SetOutputBit(bit, state);
+    }
+
+    bool Led::GetState() const
+    {
+        return _state;
+    }
 }

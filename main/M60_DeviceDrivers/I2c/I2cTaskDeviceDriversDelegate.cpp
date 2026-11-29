@@ -9,8 +9,8 @@
 namespace M60::I2c
 {
     I2cTaskDeviceDriversDelegate::I2cTaskDeviceDriversDelegate(
-        I2cInputQueueWriter& inputQueueWriter,
-        IoPins& ioPins,
+        M40::I2c::I2cInputQueueWriter& inputQueueWriter,
+        M40::I2c::IoPins& ioPins,
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
         M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,

@@ -4,91 +4,94 @@
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
 
-LedStripsQueueReader::LedStripsQueueReader(
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::String::IStringUtilities& stringUtilities,
-    LedStripsQueue& ledStripsQueue, 
-    LedStrips& ledStrips)
-: 
-    QueueProcessor(assert, log, stringUtilities),
-    _ledStrips(ledStrips)
+namespace M40::LedStrips
 {
-    SetQueue(ledStripsQueue);
-}
-
-LedStripsQueue& LedStripsQueueReader::GetLedStripsQueue() 
-{
-    return static_cast<LedStripsQueue&>(GetQueue());
-}
-
-bool LedStripsQueueReader::HandleMessage() 
-{
-    bool handled = false;
-
-    if (LedStripsQueue::Message ledStripsMessage; 
-        GetLedStripsQueue().GetRtosQueue().Receive(&ledStripsMessage, 0))
+    LedStripsQueueReader::LedStripsQueueReader(
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        LedStripsQueue& ledStripsQueue, 
+        LedStrips& ledStrips)
+    : 
+        QueueProcessor(assert, log, stringUtilities),
+        _ledStrips(ledStrips)
     {
-        Position position;
-        Color color;
-
-        using enum LedStripsQueue::Message::EType;
-        
-        switch (ledStripsMessage.type)
-        {
-            case Brightness:
-                _ledStrips.SetBrightness(ledStripsMessage.brightness.percentage);
-                break;
-
-            case Pixel:
-                if (_ledStrips.GetOrientation() == Types::ELedStripsOrientation::Horizontal)
-                {
-                    GetAssert().IsBetween(
-                        Types::ETaskId::LedStripsTask, 
-                        ledStripsMessage.pixel.xPosition,
-                        0, 
-                        LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP, 
-                        "Hor x");
-                    GetAssert().IsBetween(
-                        Types::ETaskId::LedStripsTask, 
-                        ledStripsMessage.pixel.yPosition,
-                        0, 
-                        LedStrips::NUMBER_OF_LED_STRIPS, 
-                        "Hor y");
-                }
-                else
-                {
-                    GetAssert().IsBetween(
-                        Types::ETaskId::LedStripsTask, 
-                        ledStripsMessage.pixel.xPosition,
-                        0, 
-                        LedStrips::NUMBER_OF_LED_STRIPS, 
-                        "Ver x");
-                    GetAssert().IsBetween(
-                        Types::ETaskId::LedStripsTask, 
-                        ledStripsMessage.pixel.yPosition,
-                        0, 
-                        LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP, 
-                        "Ver y");
-
-                }
-                position.Set(ledStripsMessage.pixel.xPosition, ledStripsMessage.pixel.yPosition);
-                color.Set(
-                    ledStripsMessage.pixel.red, 
-                    ledStripsMessage.pixel.green, 
-                    ledStripsMessage.pixel.blue);
-                _ledStrips.SetPixel(position, color);
-                break;
-
-            case FrameReady:
-                _ledStrips.SetFrameReady();
-                break;
-
-            default:
-                GetAssert().Fail(Types::ETaskId::LedStripsTask, "Unknown message type");
-                break;
-        }
-        handled = true;
+        SetQueue(ledStripsQueue);
     }
-    return handled;
+
+    LedStripsQueue& LedStripsQueueReader::GetLedStripsQueue() 
+    {
+        return static_cast<LedStripsQueue&>(GetQueue());
+    }
+
+    bool LedStripsQueueReader::HandleMessage() 
+    {
+        bool handled = false;
+
+        if (LedStripsQueue::Message ledStripsMessage; 
+            GetLedStripsQueue().GetRtosQueue().Receive(&ledStripsMessage, 0))
+        {
+            Position position;
+            Color color;
+
+            using enum LedStripsQueue::Message::EType;
+        
+            switch (ledStripsMessage.type)
+            {
+                case Brightness:
+                    _ledStrips.SetBrightness(ledStripsMessage.brightness.percentage);
+                    break;
+
+                case Pixel:
+                    if (_ledStrips.GetOrientation() == Types::ELedStripsOrientation::Horizontal)
+                    {
+                        GetAssert().IsBetween(
+                            Types::ETaskId::LedStripsTask, 
+                            ledStripsMessage.pixel.xPosition,
+                            0, 
+                            LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP, 
+                            "Hor x");
+                        GetAssert().IsBetween(
+                            Types::ETaskId::LedStripsTask, 
+                            ledStripsMessage.pixel.yPosition,
+                            0, 
+                            LedStrips::NUMBER_OF_LED_STRIPS, 
+                            "Hor y");
+                    }
+                    else
+                    {
+                        GetAssert().IsBetween(
+                            Types::ETaskId::LedStripsTask, 
+                            ledStripsMessage.pixel.xPosition,
+                            0, 
+                            LedStrips::NUMBER_OF_LED_STRIPS, 
+                            "Ver x");
+                        GetAssert().IsBetween(
+                            Types::ETaskId::LedStripsTask, 
+                            ledStripsMessage.pixel.yPosition,
+                            0, 
+                            LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP, 
+                            "Ver y");
+
+                    }
+                    position.Set(ledStripsMessage.pixel.xPosition, ledStripsMessage.pixel.yPosition);
+                    color.Set(
+                        ledStripsMessage.pixel.red, 
+                        ledStripsMessage.pixel.green, 
+                        ledStripsMessage.pixel.blue);
+                    _ledStrips.SetPixel(position, color);
+                    break;
+
+                case FrameReady:
+                    _ledStrips.SetFrameReady();
+                    break;
+
+                default:
+                    GetAssert().Fail(Types::ETaskId::LedStripsTask, "Unknown message type");
+                    break;
+            }
+            handled = true;
+        }
+        return handled;
+    }
 }

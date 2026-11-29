@@ -3,7 +3,7 @@
 #include "../../M90_Utilities/Log/ILog.hpp"
 
 I2sTask::I2sTask(
-    I2sOutputQueueReader& i2sOutputQueueReader,
+    M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
     M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)

@@ -3,7 +3,7 @@
 #include "../../M90_Utilities/Log/ILog.hpp"
 
 LedStripsTask::LedStripsTask(
-    LedStripsQueueReader& ledStripsQueueReader,
+    M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
     M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)

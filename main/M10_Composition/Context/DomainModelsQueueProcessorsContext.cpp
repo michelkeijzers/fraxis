@@ -2,15 +2,16 @@
 
 void DomainModelsQueueProcessorsContext::Set(
     std::unique_ptr< DiagnosticsQueueReader> diagnosticsQueueReader,
-    std::unique_ptr<PassiveBuzzerQueueReader> passiveBuzzerQueueReader,
-    std::unique_ptr<I2cInputQueueWriter> i2cInputQueueWriter,
-    std::unique_ptr<I2cOutputQueueReader> i2cOutputQueueReader,
-    std::unique_ptr<I2sInputQueueWriter> i2sInputQueueWriter,
-    std::unique_ptr<I2sOutputQueueReader> i2sOutputQueueReader,
-    std::unique_ptr<LedStripsQueueReader> ledStripsQueueReader,
-    std::unique_ptr<SevenSegmentsDisplaysQueueReader> sevenSegmentsDisplaysQueueReader,
-    std::unique_ptr<SpiInputQueueWriter> spiInputQueueWriter,
-    std::unique_ptr<SpiOutputQueueReader> spiOutputQueueReader)
+    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> passiveBuzzerQueueReader,
+    std::unique_ptr<M40::I2c::I2cInputQueueWriter> i2cInputQueueWriter,
+    std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
+    std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
+    std::unique_ptr<M40::I2s::I2sOutputQueueReader> i2sOutputQueueReader,
+    std::unique_ptr<M40::LedStrips::LedStripsQueueReader> ledStripsQueueReader,
+    std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>
+        sevenSegmentsDisplaysQueueReader,
+    std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
+    std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader)
 {
     _diagnosticsQueueReader = std::move(diagnosticsQueueReader);
     _passiveBuzzerQueueReader = std::move(passiveBuzzerQueueReader);
@@ -29,48 +30,49 @@ DiagnosticsQueueReader& DomainModelsQueueProcessorsContext::GetDiagnosticsQueueR
     return *_diagnosticsQueueReader;
 }
 
-PassiveBuzzerQueueReader& DomainModelsQueueProcessorsContext::GetPassiveBuzzerQueueReader()
+M40::PassiveBuzzer::PassiveBuzzerQueueReader& 
+    DomainModelsQueueProcessorsContext::GetPassiveBuzzerQueueReader()
 {
     return *_passiveBuzzerQueueReader;
 }
 
-I2cInputQueueWriter& DomainModelsQueueProcessorsContext::GetI2cInputQueueWriter()
+M40::I2c::I2cInputQueueWriter& DomainModelsQueueProcessorsContext::GetI2cInputQueueWriter()
 {
     return *_i2cInputQueueWriter;
 }
 
-I2cOutputQueueReader& DomainModelsQueueProcessorsContext::GetI2cOutputQueueReader()
+M40::I2c::I2cOutputQueueReader& DomainModelsQueueProcessorsContext::GetI2cOutputQueueReader()
 {
     return *_i2cOutputQueueReader;
 }
 
-I2sInputQueueWriter& DomainModelsQueueProcessorsContext::GetI2sInputQueueWriter()
+M40::I2s::I2sInputQueueWriter& DomainModelsQueueProcessorsContext::GetI2sInputQueueWriter()
 {
     return *_i2sInputQueueWriter;
 }
 
-I2sOutputQueueReader& DomainModelsQueueProcessorsContext::GetI2sOutputQueueReader()
+M40::I2s::I2sOutputQueueReader& DomainModelsQueueProcessorsContext::GetI2sOutputQueueReader()
 {
     return *_i2sOutputQueueReader;
 }
 
-SevenSegmentsDisplaysQueueReader& 
+M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
     DomainModelsQueueProcessorsContext::GetSevenSegmentsDisplaysQueueReader()
 {
     return *_sevenSegmentsDisplaysQueueReader;
 }
 
-LedStripsQueueReader& DomainModelsQueueProcessorsContext::GetLedStripsQueueReader()
+M40::LedStrips::LedStripsQueueReader& DomainModelsQueueProcessorsContext::GetLedStripsQueueReader()
 {
     return *_ledStripsQueueReader;
 }
 
-SpiInputQueueWriter& DomainModelsQueueProcessorsContext::GetSpiInputQueueWriter()
+M40::Spi::SpiInputQueueWriter& DomainModelsQueueProcessorsContext::GetSpiInputQueueWriter()
 {
     return *_spiInputQueueWriter;
 }
 
-SpiOutputQueueReader& DomainModelsQueueProcessorsContext::GetSpiOutputQueueReader()
+M40::Spi::SpiOutputQueueReader& DomainModelsQueueProcessorsContext::GetSpiOutputQueueReader()
 {
     return *_spiOutputQueueReader;
 }

@@ -8,21 +8,34 @@ class DiagnosticsManager;
 class DiagnosticsQueue;
 class I2cInputQueue;
 class I2cOutputQueue;
-class I2cOutputQueueReader;
-class I2cInputQueueWriter;
 class I2sInputQueue;
 class I2sOutputQueue;
-class I2sOutputQueueReader;
-class I2sInputQueueWriter;
 class SevenSegmentsDisplaysQueue;
-class SevenSegmentsDisplaysQueueReader;
 class SpiInputQueue;
 class SpiOutputQueue;
-class SpiInputQueueWriter;
-class SpiOutputQeuueReader;
-class IoPins;
-class Lcd2004;
-class MicroSdCard;
+class PassiveBuzzerQueue;
+
+namespace M40::I2c
+{
+    class I2cOutputQueueReader;
+    class I2cInputQueueWriter;
+    class IoPins;
+    class Lcd2004;
+}
+
+namespace M40::I2s
+{
+    class I2sOutputQueueReader;
+    class I2sInputQueueWriter;
+    class SevenSegmentsDisplaysQueueReader;
+}
+
+namespace M40::Spi
+{
+    class SpiInputQueueWriter;
+    class SpiOutputQeuueReader;
+    class MicroSdCard;
+}
 
 namespace M50::I2c
 {
@@ -102,8 +115,6 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class PassiveBuzzerQueue;
-
 class Builder
 {
 public:
@@ -159,25 +170,25 @@ protected:
         SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         SpiInputQueue& spiInputQueue,
         SpiOutputQueue& spiOutputQueue,
-        Lcd2004& lcd2004,
-        LedStrips& ledStrips,
-        IoPins& ioPins,
-        I2sDac& i2sDac,
-        I2sMicrophone& i2sMicrophone,
-        I2sMixer& i2sMixer,
-        Tm1637& tm1637CentralPanel,
-        Tm1637& tm1637Player1,
-        Tm1637& tm1637Player2,
+        M40::I2c::Lcd2004& lcd2004,
+        M40::LedStrips::LedStrips& ledStrips,
+        M40::I2c::IoPins& ioPins,
+        M40::I2s::I2sDac& i2sDac,
+        M40::I2s::I2sMicrophone& i2sMicrophone,
+        M40::I2s::I2sMixer& i2sMixer,
+        M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
+        M40::SevenSegmentsDisplays::Tm1637& tm1637Player1,
+        M40::SevenSegmentsDisplays::Tm1637& tm1637Player2,
         PassiveBuzzerQueue& passiveBuzzerQueue,
-        PassiveBuzzer& passiveBuzzer,
-        MicroSdCard& microSdCard,
+        M40::PassiveBuzzer::PassiveBuzzer& passiveBuzzer,
+        M40::Spi::MicroSdCard& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
 
     virtual void BuildTaskDeviceDriversDelegates(
-        I2cInputQueueWriter& i2cInputQueueWriter,
-        IoPins& ioPins,
+        M40::I2c::I2cInputQueueWriter& i2cInputQueueWriter,
+        M40::I2c::IoPins& ioPins,
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
         M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,
@@ -197,12 +208,12 @@ protected:
     virtual void BuildTasksContext(
         WatchDog& watchDog,
         DiagnosticsQueueReader& diagnosticsQueueReader,
-        I2cOutputQueueReader& i2cOutputQueueReader,
-        I2sOutputQueueReader& i2sOutputQueueReader,
-        LedStripsQueueReader& ledStripsQueueReader,
-        SevenSegmentsDisplaysQueueReader& sevenSegmentsQueueReader,
-        SpiOutputQueueReader& spiOutputQueueReader,
-        PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+        M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
+        M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
+        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
+        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& sevenSegmentsQueueReader,
+        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&

@@ -2,28 +2,41 @@
 
 #include "../../../M90_Utilities/Dirty/Dirty.hpp"
 
-class IoPins;
-
-class SystemButton
+namespace M40::I2c
 {
-public:
-    explicit SystemButton(
-        IoPins& ioPins);
+    class IoPins;
 
-    SystemButton(const SystemButton&) = delete;
-    SystemButton& operator=(const SystemButton&) = delete;
-    SystemButton(SystemButton&&) = delete;
-    SystemButton& operator=(SystemButton&&) = delete;
+    class SystemButton
+    {
+    public:
+        explicit SystemButton(
+            IoPins& ioPins);
 
-    ~SystemButton() = default;
+        SystemButton(
+            const SystemButton&) = delete;
+        
+        SystemButton& operator=(
+            const SystemButton&) = delete;
+        
+        SystemButton(
+            SystemButton&&) = delete;
+        
+        SystemButton& operator=(
+            SystemButton&&) = delete;
 
-    void UpdateInput();
-    bool GetState() const;
+        ~SystemButton() = default;
 
-    M90::Dirty::Dirty& GetStateDirty();
+        void UpdateInput();
+        
+        bool GetState() const;
 
-private:
-    IoPins& _ioPins;
-    bool _state;
-    M90::Dirty::Dirty _dirty;
-};
+        M90::Dirty::Dirty& GetStateDirty();
+
+    private:
+        IoPins& _ioPins;
+        
+        bool _state;
+        
+        M90::Dirty::Dirty _dirty;
+    };
+}

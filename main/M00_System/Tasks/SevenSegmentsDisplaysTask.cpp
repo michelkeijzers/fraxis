@@ -3,7 +3,7 @@
 #include "../../M90_Utilities/Assert/Assert.hpp"
 
 SevenSegmentsDisplaysTask::SevenSegmentsDisplaysTask(
-    SevenSegmentsDisplaysQueueReader& sevenSegmentsDisplaysQueueReader,
+    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& sevenSegmentsDisplaysQueueReader,
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M90::Assert::IAssert& assert,

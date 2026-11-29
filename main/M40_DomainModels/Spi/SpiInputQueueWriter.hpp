@@ -15,41 +15,44 @@ namespace M90::Log
     class ILog;
 }
 
-class spiInputQueue;
-class MicroSdCard;
-
-class SpiInputQueueWriter : public QueueProcessor
+namespace M40::Spi
 {
-public:
-    SpiInputQueueWriter(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        SpiInputQueue& spiInputQueue,
-        MicroSdCard& microSdCard);
+    class spiInputQueue;
+    class MicroSdCard;
 
-    SpiInputQueueWriter(
-        const SpiInputQueueWriter&) = delete;
+    class SpiInputQueueWriter : public QueueProcessor
+    {
+    public:
+        SpiInputQueueWriter(
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            SpiInputQueue& spiInputQueue,
+            MicroSdCard& microSdCard);
 
-    SpiInputQueueWriter& operator=(
-        const SpiInputQueueWriter&) = delete;
+        SpiInputQueueWriter(
+            const SpiInputQueueWriter&) = delete;
 
-    SpiInputQueueWriter(
-        SpiInputQueueWriter&&) = delete;
+        SpiInputQueueWriter& operator=(
+            const SpiInputQueueWriter&) = delete;
 
-    SpiInputQueueWriter& operator=(
-        SpiInputQueueWriter&&) = delete;
+        SpiInputQueueWriter(
+            SpiInputQueueWriter&&) = delete;
 
-    ~SpiInputQueueWriter() override = default;
+        SpiInputQueueWriter& operator=(
+            SpiInputQueueWriter&&) = delete;
 
-    // NOSONAR TODO void SendLoadedDataMessage();
+        ~SpiInputQueueWriter() override = default;
 
-    void SendWrite();
+        // NOSONAR TODO void SendLoadedDataMessage();
 
-private:
-    SpiInputQueue& GetSpiInputQueue();
+        void SendWrite();
 
-    MicroSdCard& _microSdCard;
+    private:
+        SpiInputQueue& GetSpiInputQueue();
 
-    M90::Log::ILog& _log;
-};
+        MicroSdCard& _microSdCard;
+
+        M90::Log::ILog& _log;
+    };
+}

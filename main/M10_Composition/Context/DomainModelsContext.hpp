@@ -31,60 +31,60 @@ public:
     ~DomainModelsContext() = default;
 
     void Set(
-        std::unique_ptr<Lcd2004> lcd2004,
-        std::unique_ptr<Tm1637> tm1637CentralPanel,
-        std::unique_ptr<Tm1637> tm1637Player1,
-        std::unique_ptr<Tm1637> tm1637Player2,
-        std::unique_ptr<IoPins> ioPins,
-        std::unique_ptr<LedStrips> ledStrips,
-        std::unique_ptr<MicroSdCard> microSdCard,
-        std::unique_ptr<I2sDac> i2sDac,
-        std::unique_ptr<I2sMicrophone> i2sMicrophone,
-        std::unique_ptr<I2sMixer> i2sMixere,
-        std::unique_ptr<PassiveBuzzer> passiveBuzzer);
+        std::unique_ptr<M40::I2c::Lcd2004> lcd2004,
+        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637CentralPanel,
+        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player1,
+        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player2,
+        std::unique_ptr<M40::I2c::IoPins> ioPins,
+        std::unique_ptr<M40::LedStrips::LedStrips> ledStrips,
+        std::unique_ptr<M40::Spi::MicroSdCard> microSdCard,
+        std::unique_ptr<M40::I2s::I2sDac> i2sDac,
+        std::unique_ptr<M40::I2s::I2sMicrophone> i2sMicrophone,
+        std::unique_ptr<M40::I2s::I2sMixer> i2sMixere,
+        std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer);
 
-    Lcd2004& GetLcd2004();
+    M40::I2c::Lcd2004& GetLcd2004();
     
-    Tm1637& GetTm1637CentralPanel();
+    M40::SevenSegmentsDisplays::Tm1637& GetTm1637CentralPanel();
     
-    Tm1637& GetTm1637Player1();
+    M40::SevenSegmentsDisplays::Tm1637& GetTm1637Player1();
     
-    Tm1637& GetTm1637Player2();
+    M40::SevenSegmentsDisplays::Tm1637& GetTm1637Player2();
     
-    IoPins& GetIoPins();
+    M40::I2c::IoPins& GetIoPins();
     
-    LedStrips& GetLedStrips();
+    M40::LedStrips::LedStrips& GetLedStrips();
     
-    MicroSdCard& GetMicroSdCard();
+    M40::Spi::MicroSdCard& GetMicroSdCard();
     
-    I2sDac& GetI2sDac();
+    M40::I2s::I2sDac& GetI2sDac();
     
-    I2sMicrophone& GetI2sMicrophone();
+    M40::I2s::I2sMicrophone& GetI2sMicrophone();
 
-    I2sMixer& GetI2sMixer();
+    M40::I2s::I2sMixer& GetI2sMixer();
 
-    PassiveBuzzer& GetPassiveBuzzer();
+    M40::PassiveBuzzer::PassiveBuzzer& GetPassiveBuzzer();
 
 private:
-    std::unique_ptr<Lcd2004> _lcd2004 = nullptr;
+    std::unique_ptr<M40::I2c::Lcd2004> _lcd2004 = nullptr;
     
-    std::unique_ptr<Tm1637> _tm1637CentralPanel = nullptr;
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> _tm1637CentralPanel = nullptr;
     
-    std::unique_ptr<Tm1637> _tm1637Player1 = nullptr;
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> _tm1637Player1 = nullptr;
     
-    std::unique_ptr<Tm1637> _tm1637Player2 = nullptr;
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> _tm1637Player2 = nullptr;
     
-    std::unique_ptr<IoPins> _ioPins = nullptr;
+    std::unique_ptr<M40::I2c::IoPins> _ioPins = nullptr;
     
-    std::unique_ptr<LedStrips> _ledStrips = nullptr;
+    std::unique_ptr<M40::LedStrips::LedStrips> _ledStrips = nullptr;
     
-    std::unique_ptr<MicroSdCard> _microSdCard = nullptr;
+    std::unique_ptr<M40::Spi::MicroSdCard> _microSdCard = nullptr;
     
-    std::unique_ptr<I2sDac> _i2sDac = nullptr;
+    std::unique_ptr<M40::I2s::I2sDac> _i2sDac = nullptr;
     
-    std::unique_ptr<I2sMicrophone> _i2sMicrophone = nullptr;
+    std::unique_ptr<M40::I2s::I2sMicrophone> _i2sMicrophone = nullptr;
 
-    std::unique_ptr<I2sMixer> _i2sMixer = nullptr;
+    std::unique_ptr<M40::I2s::I2sMixer> _i2sMixer = nullptr;
 
-    std::unique_ptr<PassiveBuzzer> _passiveBuzzer = nullptr;
+    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> _passiveBuzzer = nullptr;
 };

@@ -1,19 +1,22 @@
 #include "I2s.hpp"
 #include "../../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 
-I2s::I2s(
-    M50::I2s::II2sDeviceModel &i2sDeviceModel,
-    M50::IDeviceModel &deviceModel,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-: 
-    DomainModel(deviceModel, assert, log),
-    _i2sDeviceModel(i2sDeviceModel)
+namespace M40::I2s
 {
-    //  No functionality required.
-}
+    I2s::I2s(
+        M50::I2s::II2sDeviceModel &i2sDeviceModel,
+        M50::IDeviceModel &deviceModel,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
+    : 
+        DomainModel(deviceModel, assert, log),
+        _i2sDeviceModel(i2sDeviceModel)
+    {
+        //  No functionality required.
+    }
 
-M50::I2s::II2sDeviceModel& I2s::GetI2sDeviceModel()
-{
-    return _i2sDeviceModel;
+    M50::I2s::II2sDeviceModel& I2s::GetI2sDeviceModel()
+    {
+        return _i2sDeviceModel;
+    }
 }
