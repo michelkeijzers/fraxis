@@ -26,10 +26,10 @@ public:
     DomainModelsContext() = default;
 
     DomainModelsContext(
-        const DomainModelsContext&) = delete;
+        const DomainModelsContext&) = default;
     
     DomainModelsContext& operator=(
-        const DomainModelsContext&) = delete;
+        const DomainModelsContext&) = default;
     
     DomainModelsContext(
         DomainModelsContext&&) = default;
@@ -52,17 +52,13 @@ public:
         std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player2);
 
     void SetJoysticks(
-        std::array<
-            std::unique_ptr<M40::I2c::Joystick>,
-            DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS> joysticks);
+        M40::I2c::IoPins::JoystickArray& joysticks);
 
     void SetLeds(
-        std::array<
-            std::unique_ptr<M40::I2c::Led>,
-            DeviceSettings::MCP23017_NUMBER_OF_LEDS> leds);
+        M40::I2c::IoPins::LedArray& leds);
 
     void SetSystemButton(
-        std::unique_ptr<M40::I2c::ISystemButton> systemButton);
+        std::unique_ptr<M40::I2c::SystemButton> systemButton);
 
     void SetIoPins(
         std::unique_ptr<M40::I2c::IoPins> ioPins);
@@ -93,13 +89,11 @@ public:
     
     M40::SevenSegmentsDisplays::Tm1637& GetTm1637Player2();
     
-    M40::I2c::IJoystick& GetJoystick(
-        Types::EJoystickId joystickId);
+    M40::I2c::IoPins::JoystickArray& GetJoysticks();
 
-    M40::I2c::ILed& GetLed(
-        Types::ELedId ledId);
+    M40::I2c::IoPins::LedArray& GetLeds();
 
-    void SetSystemButton();
+    M40::I2c::SystemButton& GetSystemButton();
 
     M40::I2c::IoPins &GetIoPins();
 
@@ -124,13 +118,11 @@ private:
     
     std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> _tm1637Player2 = nullptr;
     
-    std::array<
-        std::unique_ptr<M40::I2c::Joystick>, 
-        DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS> _joysticks;
+    M40::I2c::IoPins::JoystickArray _joysticks;
 
-    std::array<
-        std::unique_ptr<M40::I2c::Led>,
-        DeviceSettings::MCP23017_NUMBER_OF_LEDS> _leds;
+    M40::I2c::IoPins::LedArray _leds;
+
+    std::unique_ptr<M40::I2c::SystemButton> _systemButton = nullptr;
 
     std::unique_ptr<M40::I2c::IoPins> _ioPins = nullptr;
     

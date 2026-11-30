@@ -12,8 +12,8 @@ namespace M40::I2c
     IoPins::IoPins(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M50::IDeviceModel& deviceModel,
-        JoystickArray joysticks,
-        LedArray leds,
+        JoystickArray& joysticks,
+        LedArray& leds,
         ISystemButton& systemButton,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)

@@ -258,11 +258,13 @@ void Builder::BuildDomainModelsContext(
 {
     auto &mcp23017DeviceModel =
         GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel();
+
     M40::I2c::IoPins::JoystickArray joysticks =
     {
         std::make_unique<M40::I2c::Joystick>(mcp23017DeviceModel, Types::EJoystickId::Player1),
         std::make_unique<M40::I2c::Joystick>(mcp23017DeviceModel, Types::EJoystickId::Player2)
     };
+    GetContext().GetDomainModels().SetJoysticks(joysticks);
 
     M40::I2c::IoPins::LedArray leds =
     {
@@ -273,8 +275,20 @@ void Builder::BuildDomainModelsContext(
         std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::Setup)
     };
 
-    auto systemButton =
-        std::make_unique<M40::I2c::SystemButton>(mcp23017DeviceModel);
+    GetContext().GetDomainModels().SetLeds(leds);
+
+    GetContext().GetDomainModels().SetSystemButton(
+        std::make_unique<M40::I2c::SystemButton>(mcp23017DeviceModel));
+
+    GetContext().GetDomainModels().SetIoPins(
+        std::make_unique<M40::I2c::IoPins>(
+            GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
+            GetContext().GetDeviceModels().GetMcp23017DeviceModel(),
+            GetContext().GetDomainModels().GetJoysticks(),
+            GetContext().GetDomainModels().GetLeds(),
+            GetContext().GetDomainModels().GetSystemButton(),
+            assert,
+            log));
 
     GetContext().GetDomainModels().SetLcd2004(
         std::make_unique<M40::I2c::Lcd2004>(
@@ -302,16 +316,6 @@ void Builder::BuildDomainModelsContext(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer2(),
             assert, 
-            log));
-
-    GetContext().GetDomainModels().SetIoPins(
-        std::make_unique<M40::I2c::IoPins>(
-            GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
-            GetContext().GetDeviceModels().GetMcp23017DeviceModel(),
-            std::move(joysticks),
-            std::move(leds),
-            *systemButton,
-            assert,
             log));
 
     GetContext().GetDomainModels().SetLedStrips(

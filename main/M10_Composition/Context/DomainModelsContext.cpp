@@ -25,25 +25,21 @@ void DomainModelsContext::SetTm1637Player2(
 }
 
 void DomainModelsContext::SetJoysticks(
-    std::array<
-        std::unique_ptr<M40::I2c::Joystick>,
-        DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS> joysticks)
+    M40::I2c::IoPins::JoystickArray& joysticks)
 {
     _joysticks = std::move(joysticks);
 }
 
 void DomainModelsContext::SetLeds(
-    std::array<
-        std::unique_ptr<M40::I2c::Led>,
-        DeviceSettings::MCP23017_NUMBER_OF_LEDS> leds)
+    M40::I2c::IoPins::LedArray& leds)
 {
     _leds = std::move(leds);
 }
 
 void DomainModelsContext::SetSystemButton(
-    std::unique_ptr<M40::I2c::ISystemButton> systemButton)
+    std::unique_ptr<M40::I2c::SystemButton> systemButton)
 {
-    systemButton = std::move(systemButton);
+    _systemButton = std::move(systemButton);
 }
 
 void DomainModelsContext::SetIoPins(
@@ -79,7 +75,7 @@ void DomainModelsContext::SetI2sMicrophone(
 void DomainModelsContext::SetI2sMixer(
     std::unique_ptr<M40::I2s::I2sMixer> i2sMixer)
 {
-    i2sMixer = std::move(i2sMixer);
+    _i2sMixer = std::move(i2sMixer);
 }
 
 void DomainModelsContext::SetPassiveBuzzer(
@@ -107,6 +103,22 @@ M40::SevenSegmentsDisplays::Tm1637& DomainModelsContext::GetTm1637Player2()
 {
     return *_tm1637Player2;
 }
+
+M40::I2c::IoPins::JoystickArray& DomainModelsContext::GetJoysticks()
+{
+    return _joysticks;
+}
+
+M40::I2c::IoPins::LedArray& DomainModelsContext::GetLeds()
+{
+    return _leds;
+}
+
+M40::I2c::SystemButton& DomainModelsContext::GetSystemButton()
+{
+    return *_systemButton;
+}
+
 
 M40::I2c::IoPins& DomainModelsContext::GetIoPins()
 {

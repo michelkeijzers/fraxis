@@ -90,7 +90,6 @@ set(COMPONENT_SRCS
     "M30_Messages/Queue.cpp"
     "M30_Messages/QueueProcessor.cpp"
 
-    "M40_DomainModels/IDomainModel.cpp"
     "M40_DomainModels/DomainModel.cpp"
     "M40_DomainModels/SevenSegmentsDisplays/Tm1637.cpp"
     "M40_DomainModels/I2c/Lcd2004/Lcd2004.cpp"
