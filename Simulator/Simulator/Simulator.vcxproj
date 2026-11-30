@@ -244,10 +244,17 @@
     <ClInclude Include="..\..\main\M40_DomainModels\DomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPins.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ILed.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Led.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2s.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.hpp" />

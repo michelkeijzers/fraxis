@@ -1,0 +1,38 @@
+#pragma once
+
+#include "../../../M30_Messages/Types.hpp"
+
+namespace M50
+{
+    class IDeviceModel;
+}
+
+namespace M50::I2c
+{
+    class IMcp23017DeviceModel;
+}
+
+namespace M40::I2c
+{
+    class IJoystick;
+    class ILed;
+    class ISystemButton;
+
+    class IIoPins
+    {
+    public:
+        virtual ~IIoPins() = default;
+
+        virtual IJoystick& GetJoystick(
+            Types::EJoystickId joystickId);
+    
+        virtual ILed &GetLedById(
+            Types::ELedId ledId);
+    
+        virtual ISystemButton &GetSystemButton();
+
+        virtual void UpdateInputs();
+
+        virtual M50::I2c::IMcp23017DeviceModel &GetMcp23017DeviceModel();
+    };
+}

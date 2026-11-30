@@ -1,39 +1,43 @@
 #pragma once
 
+#include "ISystemButton.hpp"
 #include "../../../M90_Utilities/Dirty/Dirty.hpp"
+
+namespace M50::I2c
+{
+    class IMcp23017DeviceModel;
+}
 
 namespace M40::I2c
 {
-    class IoPins;
-
-    class SystemButton
+    class SystemButton : public ISystemButton
     {
     public:
         explicit SystemButton(
-            IoPins& ioPins);
+            M50::I2c::IMcp23017DeviceModel &mcp23017DeviceModel);
 
         SystemButton(
-            const SystemButton&) = delete;
+            const SystemButton&) = default;
         
         SystemButton& operator=(
-            const SystemButton&) = delete;
+            const SystemButton&) = default;
         
         SystemButton(
-            SystemButton&&) = delete;
+            SystemButton&&) = default;
         
         SystemButton& operator=(
-            SystemButton&&) = delete;
+            SystemButton&&) = default;
 
         ~SystemButton() = default;
 
-        void UpdateInput();
+        void UpdateInput() override;
         
-        bool GetState() const;
+        bool GetState() const override;
 
-        M90::Dirty::Dirty& GetStateDirty();
+        M90::Dirty::Dirty& GetStateDirty() override;
 
     private:
-        IoPins& _ioPins;
+        M50::I2c::IMcp23017DeviceModel &_mcp23017DeviceModel;
         
         bool _state;
         

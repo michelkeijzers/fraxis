@@ -1,28 +1,90 @@
 #include "DomainModelsContext.hpp"
 
-void DomainModelsContext::Set( // NOSONAR S107: >= 7 parameters
-    std::unique_ptr<M40::I2c::Lcd2004> lcd2004,
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637CentralPanel,
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player1,
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player2,
-    std::unique_ptr<M40::I2c::IoPins> ioPins, 
-    std::unique_ptr<M40::LedStrips::LedStrips> ledStrips,
-    std::unique_ptr<M40::Spi::MicroSdCard> microSdCard,
-    std::unique_ptr<M40::I2s::I2sDac> i2sDac,
-    std::unique_ptr<M40::I2s::I2sMicrophone> i2sMicrophone,
-    std::unique_ptr<M40::I2s::I2sMixer> i2sMixer,
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer)
+void DomainModelsContext::SetLcd2004(
+    std::unique_ptr<M40::I2c::Lcd2004> lcd2004)
 {
     _lcd2004 = std::move(lcd2004);
+}
+    
+void DomainModelsContext::SetTm1637CentralPanel(
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637CentralPanel)
+{
     _tm1637CentralPanel = std::move(tm1637CentralPanel);
+}
+
+void DomainModelsContext::SetTm1637Player1(
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player1)
+{
     _tm1637Player1 = std::move(tm1637Player1);
+}
+
+void DomainModelsContext::SetTm1637Player2(
+    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player2)
+{
     _tm1637Player2 = std::move(tm1637Player2);
+}
+
+void DomainModelsContext::SetJoysticks(
+    std::array<
+        std::unique_ptr<M40::I2c::Joystick>,
+        DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS> joysticks)
+{
+    _joysticks = std::move(joysticks);
+}
+
+void DomainModelsContext::SetLeds(
+    std::array<
+        std::unique_ptr<M40::I2c::Led>,
+        DeviceSettings::MCP23017_NUMBER_OF_LEDS> leds)
+{
+    _leds = std::move(leds);
+}
+
+void DomainModelsContext::SetSystemButton(
+    std::unique_ptr<M40::I2c::ISystemButton> systemButton)
+{
+    systemButton = std::move(systemButton);
+}
+
+void DomainModelsContext::SetIoPins(
+    std::unique_ptr<M40::I2c::IoPins> ioPins)
+{
     _ioPins = std::move(ioPins);
+}
+
+void DomainModelsContext::SetLedStrips(
+    std::unique_ptr<M40::LedStrips::LedStrips> ledStrips)
+{
     _ledStrips = std::move(ledStrips);
+}
+
+void DomainModelsContext::SetMicroSdCard(
+    std::unique_ptr<M40::Spi::MicroSdCard> microSdCard)
+{
     _microSdCard = std::move(microSdCard);
+}
+
+void DomainModelsContext::SetI2sDac(
+    std::unique_ptr<M40::I2s::I2sDac> i2sDac)
+{
     _i2sDac = std::move(i2sDac);
+}
+
+void DomainModelsContext::SetI2sMicrophone(
+    std::unique_ptr<M40::I2s::I2sMicrophone> i2sMicrophone)
+{
     _i2sMicrophone = std::move(i2sMicrophone);
-    _i2sMixer = std::move(i2sMixer);
+}
+
+void DomainModelsContext::SetI2sMixer(
+    std::unique_ptr<M40::I2s::I2sMixer> i2sMixer)
+{
+    i2sMixer = std::move(i2sMixer);
+}
+
+void DomainModelsContext::SetPassiveBuzzer(
+    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer)
+{
     _passiveBuzzer = std::move(passiveBuzzer);
 }
 

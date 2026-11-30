@@ -10,8 +10,8 @@ class I2cInputQueue;
 namespace M40::I2c
 {
     class IoPins;
-    class Joystick;
-    class SystemButton;
+    class IJoystick;
+    class ISystemButton;
 
     class I2cInputQueueWriter : public QueueProcessor
     {
@@ -44,10 +44,10 @@ namespace M40::I2c
         I2cInputQueue& GetI2cInputQueue();
 
         void SendJoystickMessages(
-            Joystick& joystick);
+            IJoystick& joystick);
 
         void SendSystemButtonMessage(
-            SystemButton& systemButton);
+            ISystemButton& systemButton);
 
         IoPins& _ioPins;
     };

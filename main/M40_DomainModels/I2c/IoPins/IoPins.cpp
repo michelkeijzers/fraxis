@@ -1,4 +1,7 @@
 #include "IoPins.hpp"
+#include "Joystick.hpp"
+#include "Led.hpp" 
+#include "SystemButton.hpp"
 #include "../../../M30_Messages/Types.hpp"
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include <cstdint>
@@ -9,35 +12,34 @@ namespace M40::I2c
     IoPins::IoPins(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M50::IDeviceModel& deviceModel,
+        JoystickArray joysticks,
+        LedArray leds,
+        ISystemButton& systemButton,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :   
         DomainModel(deviceModel, assert, log),
-        _joysticks{ Joystick(*this, Types::EJoystickId::Player1), 
-                    Joystick(*this, Types::EJoystickId::Player2) },
-        _leds{  std::make_unique<Led>(assert, *this, Types::ELedId::Player1), 
-                std::make_unique<Led>(assert, *this, Types::ELedId::Player2),
-                std::make_unique<Led>(assert, *this, Types::ELedId::PlayPause), 
-                std::make_unique<Led>(assert, *this, Types::ELedId::Select), 
-                std::make_unique<Led>(assert, *this, Types::ELedId::Setup) },
-        _systemButton(*this),
+        _joysticks(std::move(joysticks)),
+        _leds(std::move(leds)),
+        _systemButton(systemButton),
         _mcp23017DeviceModel(mcp23017DeviceModel)
     {
+        // No functionality required.
     }
 
-    Joystick& IoPins::GetJoystick(
+    IJoystick& IoPins::GetJoystick(
         Types::EJoystickId joystickId)
     {
-        return _joysticks[static_cast<uint8_t>(joystickId)];
+        return *_joysticks[static_cast<std::size_t>(joystickId)];
     }
 
-    Led& IoPins::GetLedById(
+    ILed& IoPins::GetLedById(
         Types::ELedId ledId)
     {
-        return *_leds[static_cast<uint8_t>(ledId)];
+        return *_leds[static_cast<size_t>(ledId)];
     }
 
-    SystemButton& IoPins::GetSystemButton()
+    ISystemButton& IoPins::GetSystemButton()
     {
         return _systemButton;
     }
@@ -45,8 +47,8 @@ namespace M40::I2c
     void IoPins::UpdateInputs()
     {
         _systemButton.UpdateInput();
-        _joysticks[0].UpdateInputs();
-        _joysticks[1].UpdateInputs();
+        _joysticks[0]->UpdateInputs();
+        _joysticks[1]->UpdateInputs();
     }
 
     M50::I2c::IMcp23017DeviceModel &IoPins::GetMcp23017DeviceModel()

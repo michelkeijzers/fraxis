@@ -9,11 +9,11 @@ namespace M40::I2c
 {
     Led::Led(
         M90::Assert::IAssert& assert,
-        IoPins& ioPins, 
+        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel, 
         Types::ELedId ledId) 
     :   
         _assert(assert),
-        _ioPins(ioPins),
+        _mcp23017DeviceModel(mcp23017DeviceModel),
         _ledId(ledId),
         _state(false)
     {
@@ -53,7 +53,7 @@ namespace M40::I2c
             _assert.Fail(Types::ETaskId::I2cTask, "Illegal case");
         }
 
-        _ioPins.GetMcp23017DeviceModel().SetOutputBit(bit, state);
+        _mcp23017DeviceModel.SetOutputBit(bit, state);
     }
 
     bool Led::GetState() const

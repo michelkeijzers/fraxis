@@ -6,8 +6,9 @@
 namespace M40::I2c
 {
     SystemButton::SystemButton(
-        IoPins& ioPins) 
-    :   _ioPins(ioPins), 
+        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel)
+    :   
+        _mcp23017DeviceModel(mcp23017DeviceModel),
         _state(false)
     {
         // No functionality required
@@ -18,8 +19,8 @@ namespace M40::I2c
     /// @details The state is reversed because a button has default active low.
     void SystemButton::UpdateInput()
     {
-        bool newState = !(_ioPins.GetMcp23017DeviceModel().GetInputBit(
-            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON));
+        bool newState = !_mcp23017DeviceModel.GetInputBit(
+            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON);
 
         if (newState != _state)
         {

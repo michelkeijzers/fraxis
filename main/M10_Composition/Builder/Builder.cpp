@@ -21,13 +21,15 @@
 #include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
+#include "../../M40_DomainModels/I2c/IoPins/Joystick.hpp"
+#include "../../M40_DomainModels/I2c/IoPins/Led.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
+#include "../../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
 #include "../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStrips.hpp"
 #include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
 #include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
-
 #include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
 #include "../../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
@@ -250,58 +252,101 @@ void Builder::BuildUtilitiesContext()
 }
 
 void Builder::BuildDomainModelsContext(
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::Algorithm::IAlgorithm& algorithm)
+    M90::Assert::IAssert &assert,
+    M90::Log::ILog &log,
+    M90::Algorithm::IAlgorithm &algorithm)
 {
-    GetContext().GetDomainModels().Set(
+    auto &mcp23017DeviceModel =
+        GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel();
+    M40::I2c::IoPins::JoystickArray joysticks =
+    {
+        std::make_unique<M40::I2c::Joystick>(mcp23017DeviceModel, Types::EJoystickId::Player1),
+        std::make_unique<M40::I2c::Joystick>(mcp23017DeviceModel, Types::EJoystickId::Player2)
+    };
+
+    M40::I2c::IoPins::LedArray leds =
+    {
+        std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::Player1),
+        std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::Player2),
+        std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::PlayPause),
+        std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::Select),
+        std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::Setup)
+    };
+
+    auto systemButton =
+        std::make_unique<M40::I2c::SystemButton>(mcp23017DeviceModel);
+
+    GetContext().GetDomainModels().SetLcd2004(
         std::make_unique<M40::I2c::Lcd2004>(
             GetContext().GetDeviceModels().GetSpecificTypedLcd2004DeviceModel(),
             GetContext().GetDeviceModels().GetLcd2004DeviceModel(),
             assert, 
-            log),
-        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
+            log));
+
+     GetContext().GetDomainModels().SetTm1637CentralPanel(
+         std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelCentralPanel(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelCentralPanel(),
             assert, 
-            log),
+            log));
+
+     GetContext().GetDomainModels().SetTm1637Player1(
         std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer1(),
             assert,
-            log),
+            log));
+
+     GetContext().GetDomainModels().SetTm1637Player2(
         std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer2(),
             assert, 
-            log),
+            log));
+
+    GetContext().GetDomainModels().SetIoPins(
         std::make_unique<M40::I2c::IoPins>(
             GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
             GetContext().GetDeviceModels().GetMcp23017DeviceModel(),
+            std::move(joysticks),
+            std::move(leds),
+            *systemButton,
             assert,
-            log),
+            log));
+
+    GetContext().GetDomainModels().SetLedStrips(
         std::make_unique<M40::LedStrips::LedStrips>(
             GetContext().GetDeviceModels().GetSpecificTypedWs28xxDeviceModel(),
             GetContext().GetDeviceModels().GetWs28xxDeviceModel(),
             assert, 
             log, 
-            algorithm),
+            algorithm));
+
+    GetContext().GetDomainModels().SetMicroSdCard(
         std::make_unique<M40::Spi::MicroSdCard>(
             GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
             GetContext().GetDeviceModels().GetMicroSdCardDeviceModel(),
             assert,
-            log),
+            log));
+
+    GetContext().GetDomainModels().SetI2sDac(
         std::make_unique<M40::I2s::I2sDac>(
             GetContext().GetDeviceModels().GetSpecificTypedMax53987aDeviceModel(),
             GetContext().GetDeviceModels().GetMax53987aDeviceModel(),
             assert, 
-            log),
+            log));
+
+    GetContext().GetDomainModels().SetI2sMicrophone(
         std::make_unique<M40::I2s::I2sMicrophone>(
             GetContext().GetDeviceModels().GetSpecificTypedInmp1441DeviceModel(),
             GetContext().GetDeviceModels().GetInmp1441DeviceModel(),
             assert, 
-            log),
-        std::make_unique<M40::I2s::I2sMixer>(),
+            log));
+
+    GetContext().GetDomainModels().SetI2sMixer(
+        std::make_unique<M40::I2s::I2sMixer>());
+
+    GetContext().GetDomainModels().SetPassiveBuzzer(
         std::make_unique<M40::PassiveBuzzer::PassiveBuzzer>(
             GetContext().GetDeviceModels().GetSpecificTypedPassiveBuzzerDeviceModel(),
             GetContext().GetDeviceModels().GetPassiveBuzzerDeviceModel(),

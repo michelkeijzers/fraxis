@@ -1,6 +1,6 @@
 #include "I2cInputQueueWriter.hpp"
 #include "IoPins/IoPins.hpp"
-#include "IoPins/Joystick.hpp"
+#include "IoPins/IJoystick.hpp"
 #include "IoPins/SystemButton.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"   
 #include "../../M90_Utilities/Log/Log.hpp" 
@@ -28,7 +28,7 @@ namespace M40::I2c
         SendSystemButtonMessage(_ioPins.GetSystemButton());
     }
 
-    void I2cInputQueueWriter::SendJoystickMessages(Joystick &joystick)
+    void I2cInputQueueWriter::SendJoystickMessages(IJoystick &joystick)
     {
         if (joystick.GetButtonStateDirty().IsDirty())
         {
@@ -51,7 +51,8 @@ namespace M40::I2c
         }
     }
 
-    void I2cInputQueueWriter::SendSystemButtonMessage(SystemButton &systemButton)
+    void I2cInputQueueWriter::SendSystemButtonMessage(
+        ISystemButton &systemButton)
     {
         M90::Dirty::Dirty &dirty = systemButton.GetStateDirty();
         if (dirty.IsDirty())

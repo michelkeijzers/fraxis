@@ -1348,6 +1348,27 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp">
       <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPins.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ILed.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004.hpp">
+      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />

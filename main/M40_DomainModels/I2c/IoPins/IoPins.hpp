@@ -1,8 +1,5 @@
 #pragma once
 
-#include "Joystick.hpp"
-#include "Led.hpp"
-#include "SystemButton.hpp"
 #include "../../DomainModel.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/I2c/I2cOutputQueue.hpp"
@@ -10,23 +7,39 @@
 #include <memory>
 #include <array>
 
-namespace M50::I2c
+namespace M50
 {
-    class IMcp23017DeviceModel;
+    class IDeviceModel;
+
+    namespace I2c
+    {
+        class IMcp23017DeviceModel;
+    }
 }
 
 namespace M40::I2c
 {
+    class IJoystick;
     class Joystick;
-    class SystemButton;
+    class ILed;
+    class Led;
+    class ISystemButton;
 
     class IoPins : public DomainModel
     {
     public:
+        using JoystickArray = 
+            std::array<std::unique_ptr<Joystick>, DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS>;
+        using LedArray = 
+            std::array<std::unique_ptr<Led>, DeviceSettings::MCP23017_NUMBER_OF_LEDS>;
+
         IoPins(
             M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             M50::IDeviceModel& deviceModel,
-            M90::Assert::IAssert& assert,
+            JoystickArray joysticks,
+            LedArray leds,
+            ISystemButton& systemButton,
+            M90::Assert::IAssert & assert,
             M90::Log::ILog& log);
 
         IoPins(
@@ -39,24 +52,24 @@ namespace M40::I2c
 
         IoPins &operator=(IoPins &&) = delete;
 
-        Joystick& GetJoystick(
+        IJoystick& GetJoystick(
             Types::EJoystickId joystickId);
     
-        Led& GetLedById(
+        ILed& GetLedById(
             Types::ELedId ledId);
     
-        SystemButton& GetSystemButton();
+        ISystemButton& GetSystemButton();
 
         void UpdateInputs();
 
         M50::I2c::IMcp23017DeviceModel& GetMcp23017DeviceModel();
 
     private:
-        std::array<Joystick, DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS> _joysticks;
+        JoystickArray _joysticks;
     
-        std::array<std::unique_ptr<Led>, DeviceSettings::MCP23017_NUMBER_OF_LEDS> _leds;
+        LedArray _leds;
     
-        SystemButton _systemButton;
+        ISystemButton& _systemButton;
         
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
     };

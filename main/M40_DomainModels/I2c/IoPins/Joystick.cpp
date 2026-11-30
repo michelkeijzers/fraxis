@@ -2,13 +2,15 @@
 #include "../IoPins/IoPins.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
+#include "../../../M90_Utilities/Dirty/Dirty.hpp"
 
 namespace M40::I2c
 {
     Joystick::Joystick(
-        IoPins& ioPins, 
+        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         Types::EJoystickId joystickId)
-    :   _ioPins(ioPins), 
+    :  
+        _mcp23017DeviceModel(mcp23017DeviceModel),
         _id(joystickId),
         _buttonState(false),
         _direction(Types::EJoystickDirection::Centered)
@@ -37,8 +39,7 @@ namespace M40::I2c
         uint8_t buttonBit = isPlayer1   ? DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON 
                                         : DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON;
 
-        auto& mcp23017DeviceModel = _ioPins.GetMcp23017DeviceModel();
-        const bool newButtonState   = !(mcp23017DeviceModel.GetInputBit(buttonBit));
+        const bool newButtonState   = !(_mcp23017DeviceModel.GetInputBit(buttonBit));
         if (newButtonState != _buttonState)
         {
             _buttonState = newButtonState;
@@ -58,11 +59,10 @@ namespace M40::I2c
         uint8_t leftBit  = isPlayer1    ? DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT
                                         : DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT;
 
-        const auto& mcp23017DeviceModel = _ioPins.GetMcp23017DeviceModel();
-        const bool up               = !(mcp23017DeviceModel.GetInputBit(upBit));
-        const bool right            = !(mcp23017DeviceModel.GetInputBit(rightBit));
-        const bool down             = !(mcp23017DeviceModel.GetInputBit(downBit));
-        const bool left             = !(mcp23017DeviceModel.GetInputBit(leftBit));
+        const bool up               = !(_mcp23017DeviceModel.GetInputBit(upBit));
+        const bool right            = !(_mcp23017DeviceModel.GetInputBit(rightBit));
+        const bool down             = !(_mcp23017DeviceModel.GetInputBit(downBit));
+        const bool left             = !(_mcp23017DeviceModel.GetInputBit(leftBit));
 
         auto newDirection = Types::EJoystickDirection::Centered;
         if (up)
@@ -100,12 +100,12 @@ namespace M40::I2c
         return _buttonState;
     }
 
-    M90::Dirty::Dirty& Joystick::GetButtonStateDirty()
+    M90::Dirty::IDirty& Joystick::GetButtonStateDirty()
     {
         return _buttonStateDirty;
     }
 
-    M90::Dirty::Dirty& Joystick::GetDirectionDirty()
+    M90::Dirty::IDirty& Joystick::GetDirectionDirty()
     {
         return _directionDirty;
     }

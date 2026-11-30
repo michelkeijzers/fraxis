@@ -1,6 +1,12 @@
 #pragma once
 
+#include "ILed.hpp"
 #include "../../../M30_Messages/Types.hpp"
+
+namespace M50::I2c
+{
+    class IMcp23017DeviceModel;
+}
 
 namespace M90::Assert
 {
@@ -11,12 +17,12 @@ namespace M40::I2c
 {
     class IoPins;
 
-    class Led
+    class Led : public ILed
     {
     public:
         Led(
             M90::Assert::IAssert& assert,
-            IoPins& ioPins,
+            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             Types::ELedId ledId);
 
         Led(
@@ -31,17 +37,17 @@ namespace M40::I2c
         Led& operator=(
             Led&&) = delete;
 
-        ~Led() = default;
+        ~Led() override = default;
 
         void SetState(
-            bool state);
+            bool state) override;
     
-        [[nodiscard]] bool GetState() const;
+        [[nodiscard]] bool GetState() const override;
 
     private:
         M90::Assert::IAssert& _assert;
     
-        IoPins& _ioPins;
+        M50::I2c::IMcp23017DeviceModel &_mcp23017DeviceModel;
     
         Types::ELedId _ledId;
     
