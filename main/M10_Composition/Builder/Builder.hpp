@@ -11,11 +11,15 @@ class I2cOutputQueue;
 class I2sInputQueue;
 class I2sOutputQueue;
 class SevenSegmentsDisplaysQueue;
-class DateTimeInputQueue;
-class DateTimeOutputQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
 class PassiveBuzzerQueue;
+
+namespace M30::DateTime
+{
+    class DateTimeInputQueue;
+    class DateTimeOutputQueue;
+}
 
 namespace M40::I2c
 {
@@ -23,6 +27,13 @@ namespace M40::I2c
     class I2cInputQueueWriter;
     class IoPins;
     class Lcd2004;
+    class DateTimeModel;
+}
+
+namespace M40::I2c::DateTime
+{
+    class DateTimeOutputQueueReader;
+    class DateTimeInputQueueWriter;
 }
 
 namespace M40::I2s
@@ -31,9 +42,6 @@ namespace M40::I2s
     class I2sInputQueueWriter;
     class SevenSegmentsDisplaysQueueReader;
 }
-    class DateTimeModel;
-    class DateTimeOutputQueueReader;
-    class DateTimeInputQueueWriter;
 
 namespace M40::Spi
 {
@@ -190,7 +198,6 @@ protected:
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
-        M40::I2c::DateTimeModel& dateTimeModel,
 
     virtual void BuildTaskDeviceDriversDelegates(
         M40::I2c::I2cInputQueueWriter& i2cInputQueueWriter,
@@ -211,13 +218,6 @@ protected:
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
 
-    virtual void BuildDateTimeDomainModelsQueueProcessorsContext(
-        DateTimeInputQueue& dateTimeInputQueue,
-        DateTimeOutputQueue& dateTimeOutputQueue,
-        M40::I2c::DateTimeModel& dateTimeModel,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities);
     
     virtual void BuildTasksContext(
         WatchDog& watchDog,

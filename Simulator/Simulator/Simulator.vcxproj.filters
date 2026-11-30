@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp">
@@ -600,6 +600,23 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.cpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.cpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.cpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.cpp" />
+    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1369,6 +1386,24 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp">
       <Filter>main\M40_DomainModels\I2c</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.hpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.hpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\IDs3231DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1794,6 +1829,15 @@
     </Filter>
     <Filter Include="main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637">
       <UniqueIdentifier>{be4d0b11-4fcd-44a0-ac53-e2744ebee0fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2c\DateTime">
+      <UniqueIdentifier>{98a20762-b9ab-406e-95f5-9fdd08c58df3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2c\Ds3231">
+      <UniqueIdentifier>{b2eee9ac-4009-4b5b-ba94-433f6509869a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2c\Ds3231">
+      <UniqueIdentifier>{0f8636dc-5383-44cb-9f02-139bb4f92474}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

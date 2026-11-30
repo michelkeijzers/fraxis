@@ -2,53 +2,39 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "gtest/gtest.h"
-#include "../../../../main/M10_Composition/Context/Context.hpp"
-#include "../../../../main/M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
-#include "../../../../main/M90_Utilities/Time/TimeUtilities.hpp"
+#include <gtest/gtest.h>
+#include "../../../../main/M60_DeviceDrivers/TaskDeviceDriversDelegate.hpp"
+#include "../../../../main/M60_DeviceDrivers/ITaskDeviceDriversDelegate.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M60::I2cTests
 {
-    class MockLcd2004DeviceDriver : public M60::Lcd2004::Lcd2004DeviceDriver
+    class TestDelegate : public M60::TaskDeviceDriversDelegate
     {
     public:
-        MockLcd2004DeviceDriver() = default;
-        // Override methods as needed for verification or stubbing
+        TestDelegate(M90::Assert::IAssert& assertion, M90::Log::ILog& log)
+            : M60::TaskDeviceDriversDelegate(assertion, log)
+        {}
+
+        void Initialize() { ++initializeCalls; }
+        void Run() { ++runCalls; }
+
+        int initializeCalls = 0;
+        int runCalls = 0;
     };
 
-    class I2cTaskDeviceDriversDelegateTest : public ::testing::Test
+    TEST(TaskDeviceDriversDelegateTest, ExposesInjectedDependenciesThroughInterface)
     {
-    protected:
-        Context _context;
-        M60::I2c::I2cTaskDeviceDriversDelegate _delegate{ _context };
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        TestDelegate implementation{ assertion, log };
+        M60::ITaskDeviceDriversDelegate& delegate = implementation;
 
-        void SetUp() override
-        {
-            DeviceDriversContext& deviceDriversContext = _context.GetDeviceDrivers();
-
-            // Inject the mock Lcd2004 device driver
-            deviceDriversContext.SetLcd2004DeviceDriver(std::make_unique<MockLcd2004DeviceDriver>());
-
-            deviceDriversContext.GetLcd2004DeviceDriver().Initialize();
-            deviceDriversContext.GetMcp23017DeviceDriver().Initialize();
-
-            for (uint8_t i = 0; i < 3; ++i)
-            {
-                _context.GetDeviceDrivers().GetTm1637DeviceDriverId(static_cast<Types::ETm1637Id>(i)).Initialize();
-            }
-        }
-    };
-
-    TEST_F(I2cTaskDeviceDriversDelegateTest, Initialize_Succeeds)
-    {
-        _delegate.Initialize();
-        SUCCEED();
-    }
-
-    TEST_F(I2cTaskDeviceDriversDelegateTest, Run_ExecutesWithoutCrash)
-    {
-        _delegate.Initialize();
-        _delegate.Run();
-        SUCCEED();
+        EXPECT_EQ(&delegate.GetAssert(), &assertion);
+        EXPECT_EQ(&delegate.GetLog(), &log);
+        implementation.Initialize();
+        implementation.Run();
+        EXPECT_EQ(implementation.initializeCalls, 1);
+        EXPECT_EQ(implementation.runCalls, 1);
     }
 }

@@ -5,49 +5,41 @@
 #include "gtest/gtest.h"
 #include "../../../main/M60_DeviceDrivers/DeviceDriver.hpp"
 #include "../../../main/M50_DeviceModels/IDeviceModel.hpp"
+#include "../M90_Utilities/TestDoubles.hpp"
+#include "../../../main/M90_Utilities/String/StringUtilities.hpp"
 
 namespace M60::Tests
 {
-    // Minimal mock implementation of IDeviceModel for dependency injection testing
-    class MockDeviceModel : public IDeviceModel
+    class MockDeviceModel : public M50::IDeviceModel
     {
     public:
-        ~MockDeviceModel() override = default;
-
-        // Satisfy pure virtual Initialize() (or equivalent) inherited from IDeviceModel's base interface
-        void Initialize() override
-        {
-            // Stub implementation for testing purposes
-        }
+        void Initialize() override { MarkInitialized(); }
     };
 
-    // Concrete testable derived class to instantiate the abstract DeviceDriver base
     class TestableDeviceDriver : public M60::DeviceDriver
     {
     public:
-        void Initialize() override
-        {
-            // Stub implementation for testing purposes
-        }
-    };
-}
+        TestableDeviceDriver(M90::Assert::IAssert& assertion, M90::String::IStringUtilities& utilities)
+            : M60::DeviceDriver(assertion, utilities)
+        {}
 
-namespace M60::Tests
-{
-    class DeviceDriverTest : public ::testing::Test
-    {
-    protected:
-        TestableDeviceDriver _driver;
-        MockDeviceModel      _deviceModel;
+        void Initialize() override { MarkInitialized(); }
     };
 
-    TEST_F(DeviceDriverTest, SetAndGetDeviceModel_ReturnsCorrectReference)
+    TEST(DeviceDriverTest, ImplementsDeviceDriverContract)
     {
-        // Act
-        _driver.SetDeviceModel(_deviceModel);
+        M90::UnitTests::TestAssert assertion;
+        M90::String::StringUtilities utilities{ assertion };
+        TestableDeviceDriver implementation{ assertion, utilities };
+        M60::IDeviceDriver& driver = implementation;
+        MockDeviceModel model;
 
-        // Assert
-        IDeviceModel& retrievedModel = _driver.GetDeviceModel();
-        EXPECT_EQ(&retrievedModel, &_deviceModel);
+        EXPECT_FALSE(driver.IsInitialized());
+        driver.SetDeviceModel(model);
+        EXPECT_EQ(&driver.GetDeviceModel(), &model);
+        EXPECT_EQ(&driver.GetAssert(), &assertion);
+        EXPECT_EQ(&driver.GetStringUtilities(), &utilities);
+        driver.Initialize();
+        EXPECT_TRUE(driver.IsInitialized());
     }
 }

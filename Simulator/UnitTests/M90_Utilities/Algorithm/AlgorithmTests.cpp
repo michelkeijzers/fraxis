@@ -10,69 +10,29 @@
 #include "../../../../main/M90_Utilities/Algorithm/Algorithm.hpp"
 #include <string>
 
-namespace M90::Algorithm
+namespace M90::AlgorithmTests
 {
-    // Test fixture for Algorithm tests
-    class AlgorithmTest : public ::testing::Test {
-    protected:
-        void SetUp() override {
-            // Initialization before each test if needed
-        }
+    TEST(AlgorithmTest, SwapsSupportedIntegerTypesThroughInterface)
+    {
+        M90::Algorithm::Algorithm implementation;
+        M90::Algorithm::IAlgorithm& algorithm = implementation;
 
-        void TearDown() override {
-            // Cleanup after each test if needed
-        }
-    };
+        uint8_t byteA = 5;
+        uint8_t byteB = 10;
+        algorithm.Swap(byteA, byteB);
+        EXPECT_EQ(byteA, 10);
+        EXPECT_EQ(byteB, 5);
 
-    // Test swapping integers
-    TEST_F(AlgorithmTest, SwapIntegers) {
-        int a = 5;
-        int b = 10;
+        uint16_t wordA = 123;
+        uint16_t wordB = 456;
+        algorithm.Swap(wordA, wordB);
+        EXPECT_EQ(wordA, 456);
+        EXPECT_EQ(wordB, 123);
 
-        M90::Algorithm::Algorithm::Swap(a, b);
-
-        EXPECT_EQ(a, 10);
-        EXPECT_EQ(b, 5);
-    }
-
-    // Test swapping doubles
-    TEST_F(AlgorithmTest, SwapDoubles) {
-        double x = 3.17;
-        double y = 2.71;
-
-        M90::Algorithm::Algorithm::Swap(x, y);
-
-        EXPECT_DOUBLE_EQ(x, 2.71);
-        EXPECT_DOUBLE_EQ(y, 3.17);
-    }
-
-    // Test swapping std::string
-    TEST_F(AlgorithmTest, SwapStrings) {
-        std::string str1 = "Hello";
-        std::string str2 = "World";
-
-        M90::Algorithm::Algorithm::Swap(str1, str2);
-
-        EXPECT_EQ(str1, "World");
-        EXPECT_EQ(str2, "Hello");
-    }
-
-    // Test swapping custom structs / objects
-    struct Point {
-        int x;
-        int y;
-
-        // Equality operator to make EXPECT_EQ work seamlessly with Point
-        bool operator==(const Point& other) const = default;
-    };
-
-    TEST_F(AlgorithmTest, SwapCustomStruct) {
-        Point p1{ 1, 2 };
-        Point p2{ 3, 4 };
-
-        M90::Algorithm::Algorithm::Swap(p1, p2);
-
-        EXPECT_EQ(p1, (Point{ 3, 4 }));
-        EXPECT_EQ(p2, (Point{ 1, 2 }));
+        uint32_t dwordA = 123456;
+        uint32_t dwordB = 654321;
+        algorithm.Swap(dwordA, dwordB);
+        EXPECT_EQ(dwordA, 654321);
+        EXPECT_EQ(dwordB, 123456);
     }
 }

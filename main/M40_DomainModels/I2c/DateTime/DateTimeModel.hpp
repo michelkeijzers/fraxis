@@ -5,7 +5,7 @@
 
 namespace M50::I2c
 {
-    class IDateTimeDeviceModel;
+    class IDs3231DeviceModel;
 }
 
 namespace M40::I2c
@@ -25,7 +25,7 @@ namespace M40::I2c
         };
 
         DateTimeModel(
-            M50::I2c::IDateTimeDeviceModel& dateTimeDeviceModel,
+            M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
             M50::IDeviceModel& deviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
@@ -44,7 +44,7 @@ namespace M40::I2c
 
         ~DateTimeModel() override = default;
 
-        [[nodiscard]] M50::I2c::IDateTimeDeviceModel& GetDateTimeDeviceModel();
+        [[nodiscard]] M50::I2c::IDs3231DeviceModel& GetDs3231DeviceModel();
 
         [[nodiscard]] DateTime GetDateTime() const;
 
@@ -54,6 +54,6 @@ namespace M40::I2c
         [[nodiscard]] float GetTemperature() const;
 
     private:
-        M50::I2c::IDateTimeDeviceModel& _dateTimeDeviceModel;
+        M50::I2c::IDs3231DeviceModel& _ds3231DeviceModel;
     };
 }

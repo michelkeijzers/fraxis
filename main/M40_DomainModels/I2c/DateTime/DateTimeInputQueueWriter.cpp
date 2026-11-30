@@ -1,7 +1,7 @@
 #include "DateTimeInputQueueWriter.hpp"
 #include "../../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
 
-namespace M40::I2c
+namespace M40::I2c::DateTime
 {
     DateTimeInputQueueWriter::DateTimeInputQueueWriter(
         M30::DateTime::DateTimeInputQueue& dateTimeInputQueue,

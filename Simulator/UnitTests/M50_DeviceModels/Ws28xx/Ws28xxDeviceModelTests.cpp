@@ -1,0 +1,106 @@
+// @file Ws28xxDeviceModelTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include <gtest/gtest.h>
+#include "../../../../main/M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
+#include "../../../../main/M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
+#include "../../../../main/M50_DeviceModels/Ws28xx/GrbBufferFiller.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
+#include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
+#include <array>
+#include <vector>
+
+namespace M50::Ws28xxTests
+{
+    class Ws28xxDeviceModelTest : public ::testing::Test
+    {
+    protected:
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::Ws28xx::Ws28xxDeviceModel implementation{ assertion, log, strings };
+        M50::Ws28xx::IWs28xxDeviceModel& model = implementation;
+    };
+
+    TEST_F(Ws28xxDeviceModelTest, AllocatesLedBufferAndTracksPixelChanges)
+    {
+        EXPECT_EQ(model.GetNumberOfLeds(), 0);
+        model.SetNumberOfLeds(2);
+        model.SetMaxCurrentConsumption(60);
+        implementation.Initialize();
+        ASSERT_NE(model.GetLeds(), nullptr);
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetPixel(0, 10, 20, 30);
+        EXPECT_TRUE(implementation.IsDirty());
+        EXPECT_EQ(model.GetLeds()[0].red, 10);
+        EXPECT_EQ(model.GetLeds()[0].green, 20);
+        EXPECT_EQ(model.GetLeds()[0].blue, 30);
+        implementation.ClearDirty();
+        model.SetPixel(0, 10, 20, 30);
+        EXPECT_FALSE(implementation.IsDirty());
+        model.SetPixel(0, 11, 20, 30);
+        EXPECT_TRUE(implementation.IsDirty());
+    }
+
+    TEST_F(Ws28xxDeviceModelTest, AppliesGammaAndCurrentLimitOnlyForReadyFrames)
+    {
+        model.SetNumberOfLeds(2);
+        model.SetMaxCurrentConsumption(20);
+        implementation.Initialize();
+        model.SetPixel(0, 255, 255, 255);
+        model.SetPixel(1, 0, 128, 1);
+        model.SetBrightness(50);
+
+        std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> output(2);
+        output[0] = { 7, 8, 9 };
+        model.FillGrbBufferToSend(output);
+        EXPECT_EQ(output[0].green, 7);
+        EXPECT_EQ(output[0].red, 8);
+        EXPECT_EQ(output[0].blue, 9);
+
+        model.SetFrameReady();
+        model.FillGrbBufferToSend(output);
+        EXPECT_LT(output[0].red, 255);
+        EXPECT_EQ(output[0].red, output[0].green);
+        EXPECT_EQ(output[0].green, output[0].blue);
+        EXPECT_EQ(output[1].red, 0);
+        EXPECT_GT(output[1].green, output[1].blue);
+        EXPECT_TRUE(implementation.IsDirty());
+
+        const auto firstFrame = output;
+        model.FillGrbBufferToSend(output);
+        EXPECT_EQ(output[0].red, firstFrame[0].red);
+        EXPECT_EQ(output[0].green, firstFrame[0].green);
+        EXPECT_EQ(output[0].blue, firstFrame[0].blue);
+    }
+
+    TEST_F(Ws28xxDeviceModelTest, BrightnessControlsCurrentBudgetAndZeroLedFrames)
+    {
+        model.SetNumberOfLeds(1);
+        model.SetMaxCurrentConsumption(60);
+        implementation.Initialize();
+        model.SetPixel(0, 100, 100, 100);
+        std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> output(1);
+
+        model.SetBrightness(0);
+        model.SetFrameReady();
+        model.FillGrbBufferToSend(output);
+        EXPECT_EQ(output[0].red, 0);
+        EXPECT_EQ(output[0].green, 0);
+        EXPECT_EQ(output[0].blue, 0);
+
+        model.SetBrightness(100);
+        model.SetFrameReady();
+        model.FillGrbBufferToSend(output);
+        EXPECT_GT(output[0].red, 0);
+
+        M50::Ws28xx::Ws28xxDeviceModel emptyModel{ assertion, log, strings };
+        emptyModel.Initialize();
+        emptyModel.SetFrameReady();
+        std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> emptyOutput;
+        emptyModel.FillGrbBufferToSend(emptyOutput);
+        EXPECT_TRUE(emptyOutput.empty());
+    }
+}

@@ -1,7 +1,7 @@
 #include "DateTimeOutputQueueReader.hpp"
 #include "../../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
 
-namespace M40::I2c
+namespace M40::I2c::DateTime
 {
     DateTimeOutputQueueReader::DateTimeOutputQueueReader(
         M30::DateTime::DateTimeOutputQueue& dateTimeOutputQueue,

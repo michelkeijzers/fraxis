@@ -1,0 +1,118 @@
+// @file Ds3231DeviceModelTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include <gtest/gtest.h>
+#include "../../../../../main/M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
+#include "../../../../../main/M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
+#include "../../../../../main/M60_DeviceDrivers/I2c/II2cDeviceDriver.hpp"
+#include "../../../../../main/M80_Services/I2c/WindowsI2c.hpp"
+#include "../../../../../main/M90_Utilities/Assert/Assert.hpp"
+#include "../../../../../main/M90_Utilities/String/StringUtilities.hpp"
+#include "../../../M90_Utilities/TestDoubles.hpp"
+#include <array>
+#include <algorithm>
+#include <vector>
+
+namespace M50::Ds3231Tests
+{
+    class TestI2cDeviceDriver : public M60::I2c::II2cDeviceDriver
+    {
+    public:
+        explicit TestI2cDeviceDriver(M80::I2c::II2c& i2c) : i2cService(i2c) {}
+        M80::I2c::II2c& GetI2c() override { return i2cService; }
+        void Initialize() override {}
+        void Read(uint8_t, uint8_t*, size_t) override {}
+        void Write(uint8_t, const uint8_t*, size_t) override {}
+        uint8_t ReadRegister(uint8_t, uint8_t) override { return 0; }
+        void ReadRegister(uint8_t address, uint8_t registerAddress, uint8_t* data, size_t length) override
+        {
+            lastReadAddress = address;
+            lastReadRegister = registerAddress;
+            const uint8_t* source = nullptr;
+            size_t sourceLength = 0;
+            if (registerAddress == 0x11)
+            {
+                source = temperatureRegisters.data();
+                sourceLength = temperatureRegisters.size();
+            }
+            else
+            {
+                source = dateTimeRegisters.data();
+                sourceLength = dateTimeRegisters.size();
+            }
+            std::copy_n(source, std::min(length, sourceLength), data);
+        }
+        void WriteRegister(uint8_t, uint8_t, uint8_t) override {}
+        void WriteRegister(uint8_t address, uint8_t registerAddress, const uint8_t* data, size_t length) override
+        {
+            lastWriteAddress = address;
+            lastWriteRegister = registerAddress;
+            writtenRegisters.assign(data, data + length);
+        }
+
+        M80::I2c::II2c& i2cService;
+        std::array<uint8_t, 7> dateTimeRegisters{ 0x56, 0x34, 0x12, 3, 0x28, 0x07, 0x24 };
+        std::array<uint8_t, 2> temperatureRegisters{ 25, 0x80 };
+        std::vector<uint8_t> writtenRegisters;
+        uint8_t lastReadAddress = 0;
+        uint8_t lastReadRegister = 0;
+        uint8_t lastWriteAddress = 0;
+        uint8_t lastWriteRegister = 0;
+    };
+
+    TEST(Ds3231DeviceModelTest, StoresConfigurationAndForwardsClockOperationsToDriver)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M80::I2c::WindowsI2c i2cService{ assertion };
+        TestI2cDeviceDriver i2cDriver{ i2cService };
+        M60::I2c::DateTime::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
+        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
+        model.SetI2cAddress(0x68);
+        model.SetDs3231DeviceDriver(driver);
+        driver.SetI2cAddress(model.GetI2cAddress());
+
+        EXPECT_EQ(model.GetI2cAddress(), 0x68);
+        model.Initialize();
+        const M50::I2c::IDs3231DeviceModel::DateTime setDateTime{ 2026, 7, 28, 12, 34, 56, 3 };
+        model.SetDateTime(setDateTime);
+        EXPECT_EQ(i2cDriver.lastWriteAddress, 0x68);
+        EXPECT_EQ(i2cDriver.lastWriteRegister, 0x00);
+        EXPECT_EQ(i2cDriver.writtenRegisters, (std::vector<uint8_t>{ 0x56, 0x34, 0x12, 3, 0x28, 0x07, 0x26 }));
+
+        const auto actual = model.GetDateTime();
+        EXPECT_EQ(i2cDriver.lastReadAddress, 0x68);
+        EXPECT_EQ(i2cDriver.lastReadRegister, 0x00);
+        EXPECT_EQ(actual.year, 2024);
+        EXPECT_EQ(actual.month, 7);
+        EXPECT_EQ(actual.day, 28);
+        EXPECT_EQ(actual.hour, 12);
+        EXPECT_EQ(actual.minute, 34);
+        EXPECT_EQ(actual.second, 56);
+        EXPECT_EQ(actual.dayOfWeek, 3);
+        EXPECT_FLOAT_EQ(model.GetTemperature(), 25.5f);
+        EXPECT_EQ(i2cDriver.lastReadRegister, 0x11);
+    }
+
+    TEST(Ds3231DeviceModelTest, ReturnsCachedDefaultsBeforeDriverIsAttached)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
+        model.SetI2cAddress(0x68);
+        model.Initialize();
+
+        const auto dateTime = model.GetDateTime();
+        EXPECT_EQ(dateTime.year, 0);
+        EXPECT_EQ(dateTime.month, 0);
+        EXPECT_EQ(dateTime.day, 0);
+        EXPECT_EQ(dateTime.hour, 0);
+        EXPECT_EQ(dateTime.minute, 0);
+        EXPECT_EQ(dateTime.second, 0);
+        EXPECT_EQ(dateTime.dayOfWeek, 0);
+        EXPECT_FLOAT_EQ(model.GetTemperature(), 0.0f);
+    }
+}

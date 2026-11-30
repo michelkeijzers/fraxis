@@ -22,7 +22,7 @@ namespace M80::Nvs
     {
         bool needsFlashErase = false;
         esp_err_t err = FlashInit(needsFlashErase);
-        if (err == ESP_OK && needsFlashErase)
+        if (needsFlashErase)
         {
             err = FlashErase();
         }

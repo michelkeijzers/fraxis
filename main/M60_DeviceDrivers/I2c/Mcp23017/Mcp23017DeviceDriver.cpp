@@ -100,24 +100,25 @@ namespace M60::I2c
     {
         auto& deviceDriver = GetI2cDeviceDriver();
         const auto& mcp23017DeviceModel = GetMcp23017DeviceModel();
+        const uint8_t i2cAddress = GetI2cAddress();
         uint16_t inputPinsMask = mcp23017DeviceModel.GetInputPinsMask();
 
         deviceDriver.WriteRegister(
+            i2cAddress,
             MCP23017_GPINTENA,
-            static_cast<uint8_t>(inputPinsMask >> 8),
-            1); // Port A
+            static_cast<uint8_t>(inputPinsMask >> 8)); // Port A
         deviceDriver.WriteRegister(
+            i2cAddress,
             MCP23017_GPINTENB,
-            static_cast<uint8_t>(inputPinsMask & 0xFF),
-            1); // Port B
+            static_cast<uint8_t>(inputPinsMask & 0xFF)); // Port B
 
         // Compare against previous value (default).
-        deviceDriver.WriteRegister(MCP23017_INTCONA, 0x00, 1);
-        deviceDriver.WriteRegister(MCP23017_INTCONB, 0x00, 1);
+        deviceDriver.WriteRegister(i2cAddress, MCP23017_INTCONA, 0x00);
+        deviceDriver.WriteRegister(i2cAddress, MCP23017_INTCONB, 0x00);
 
         // Clear interrupt flags.
-        deviceDriver.ReadRegister(MCP23017_INTCAPA, 1);
-        deviceDriver.ReadRegister(MCP23017_INTCAPB, 1);
+        deviceDriver.ReadRegister(i2cAddress, MCP23017_INTCAPA);
+        deviceDriver.ReadRegister(i2cAddress, MCP23017_INTCAPB);
     }
 
     M80::Gpio::IGpio& Mcp23017DeviceDriver::GetGpio()

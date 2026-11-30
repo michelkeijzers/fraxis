@@ -11,71 +11,65 @@
 
 namespace M90::ContainerUtilitiesTests
 {
-    // --- FindFindFirstIndexOf Tests ---
-    TEST(ContainerUtilitiesTest, FindFirstIndexOf_FoundAtStart)
+    TEST(ContainerUtilitiesTest, FindsFirstValueThroughInterface)
     {
-        std::vector vec = { 10, 20, 30, 40 };
-        EXPECT_EQ(M90::Container::ContainerUtilities::FindFirstIndexOf<int>(vec, 10), 0);
+        M90::Container::ContainerUtilities implementation;
+        M90::Container::IContainerUtilities& utilities = implementation;
+        const std::vector<int> values = { 10, 20, 30, 20, 40 };
+
+        EXPECT_EQ(utilities.FindFirstIndexOf(values, 10), 0);
+        EXPECT_EQ(utilities.FindFirstIndexOf(values, 20), 1);
+        EXPECT_EQ(utilities.FindFirstIndexOf(values, 99), -1);
+        EXPECT_EQ(utilities.FindFirstIndexOf(std::span<const int>{}, 10), -1);
     }
 
-    TEST(ContainerUtilitiesTest, FindFirstIndexOf_ReturnsFirstOccurrence)
+    TEST(ContainerUtilitiesTest, FindsFirstNonEqualInteger)
     {
-        std::vector vec = { 10, 20, 30, 20, 40 };
-        // Should find the first '20' at index 1, not the second at index 3
-        EXPECT_EQ(M90::Container::ContainerUtilities::FindFirstIndexOf<int>(vec, 20), 1);
+        M90::Container::ContainerUtilities implementation;
+        M90::Container::IContainerUtilities& utilities = implementation;
+        const std::vector<int> first = { 1, 2, 3, 4 };
+        const std::vector<int> identical = { 1, 2, 3, 4 };
+        const std::vector<int> different = { 1, 2, 9, 4 };
+        const std::vector<int> shorter = { 1, 2, 3 };
+
+        EXPECT_EQ(utilities.FindFirstNonEqual(first, identical), -1);
+        EXPECT_EQ(utilities.FindFirstNonEqual(first, different), 2);
+        EXPECT_EQ(utilities.FindFirstNonEqual(first, shorter), -1);
     }
 
-    TEST(ContainerUtilitiesTest, FindFirstIndexOf_NotFound)
+    TEST(ContainerUtilitiesTest, FindsFirstNonEqualString)
     {
-        std::vector vec = { 10, 20, 30 };
-        EXPECT_EQ(M90::Container::ContainerUtilities::FindFirstIndexOf<int>(vec, 99), -1);
+        M90::Container::ContainerUtilities implementation;
+        M90::Container::IContainerUtilities& utilities = implementation;
+        const std::vector<std::string> first = { "one", "two" };
+        const std::vector<std::string> different = { "one", "three" };
+
+        EXPECT_EQ(utilities.FindFirstNonEqual(first, different), 1);
     }
 
-    TEST(ContainerUtilitiesTest, FindFirstIndexOf_EmptyContainer)
+    TEST(ContainerUtilitiesTest, CountsDifferentValuesAndRejectsDifferentSizes)
     {
-        std::vector<int> emptyVec;
-        EXPECT_EQ(M90::Container::ContainerUtilities::FindFirstIndexOf<int>(emptyVec, 10), -1);
+        M90::Container::ContainerUtilities implementation;
+        M90::Container::IContainerUtilities& utilities = implementation;
+        const std::vector<int> first = { 1, 2, 3, 4 };
+        const std::vector<int> different = { 1, 9, 3, 8 };
+        const std::vector<int> shorter = { 1, 2, 3 };
+
+        EXPECT_EQ(utilities.CountDifferent(first, different), 2);
+        EXPECT_EQ(utilities.CountDifferent(first, first), 0);
+        EXPECT_EQ(utilities.CountDifferent(first, shorter), -1);
     }
 
-    // --- FindFirstNonEqual Tests ---
-    TEST(ContainerUtilitiesTest, FindFirstNonEqual_IdenticalContainers)
+    TEST(ContainerUtilitiesTest, HandlesEmptyIntegerAndStringSpans)
     {
-        std::vector listA = { 1, 2, 3, 4 };
-        std::vector listB = { 1, 2, 3, 4 };
-        EXPECT_EQ(M90::Container::ContainerUtilities::FindFirstNonEqual(listA, listB), -1);
-    }
+        M90::Container::ContainerUtilities implementation;
+        const M90::Container::IContainerUtilities& utilities = implementation;
+        const std::span<const int> noIntegers;
+        const std::span<const std::string> noStrings;
 
-    TEST(ContainerUtilitiesTest, FindFirstNonEqual_DivergesAtIndex)
-    {
-        std::vector listA = { 1, 2, 3, 4 };
-        std::vector listB = { 1, 2, 9, 4 }; // Differs at index 2
-        EXPECT_EQ(M90::Container::ContainerUtilities::FindFirstNonEqual(listA, listB), 2);
-    }
-
-    TEST(ContainerUtilitiesTest, FindFirstNonEqual_DifferentSizesReturnsMinusOne)
-    {
-        std::vector listA = { 1, 2, 3, 4 };
-        std::vector listB = { 1, 2, 3 };
-        EXPECT_EQ(M90::Container::ContainerUtilities::FindFirstNonEqual(listA, listB), -1);
-    }
-
-    // --- CountDifferent Tests ---
-    // Note: Depending on how your span is constructed for CountDifferent 
-    // (std::span<const TContainerA&>), ensure your container/span wrapper matches.
-    TEST(ContainerUtilitiesTest, CountDifferent_MultipleDifferences)
-    {
-        std::vector listA = { 1, 2, 3, 4 };
-        std::vector listB = { 1, 9, 3, 8 }; // Differences at index 1 and 3
-
-        // If CountDifferent expects std::span, pass them as spans:
-        int diffCount = M90::Container::ContainerUtilities::CountDifferent<int, int>(listA, listB);
-        EXPECT_EQ(diffCount, 2);
-    }
-
-    TEST(ContainerUtilitiesTest, CountDifferent_NoDifferences)
-    {
-        std::vector listA = { 1, 2, 3, 4 };
-        int diffCount = M90::Container::ContainerUtilities::CountDifferent<int, int>(listA, listA);
-        EXPECT_EQ(diffCount, 0);
+        EXPECT_EQ(utilities.FindFirstIndexOf(noIntegers, 0), -1);
+        EXPECT_EQ(utilities.FindFirstNonEqual(noIntegers, noIntegers), -1);
+        EXPECT_EQ(utilities.CountDifferent(noIntegers, noIntegers), 0);
+        EXPECT_EQ(utilities.FindFirstNonEqual(noStrings, noStrings), -1);
     }
 }

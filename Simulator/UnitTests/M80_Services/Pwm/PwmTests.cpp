@@ -4,155 +4,111 @@
 
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/Pwm/Pwm.hpp"
+#include "../../../../main/M80_Services/Pwm/IPwm.hpp"
+#include "../../../../main/M80_Services/Pwm/WindowsPwm.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::PwmTests
 {
     class TestablePwm : public M80::Pwm::Pwm
     {
     public:
-        // Track calls to pure virtual methods for verification in tests
-        int configTimerCallCount = 0;
-        int adjustFrequencyCallCount = 0;
-        int adjustDutyCycleCallCount = 0;
-        int ledcStopCallCount = 0;
+        explicit TestablePwm(M90::Assert::IAssert& assertion)
+            : M80::Pwm::Pwm(assertion)
+        {}
 
-        esp_err_t configTimerReturn = ESP_OK;
-        esp_err_t adjustFrequencyReturn = ESP_OK;
-        esp_err_t adjustDutyCycleReturn = ESP_OK;
-        esp_err_t ledcStopReturn = ESP_OK;
+        esp_err_t ConfigTimer() override { ++configTimerCalls; return configTimerResult; }
+        esp_err_t AdjustFrequency() override { ++adjustFrequencyCalls; return adjustFrequencyResult; }
+        esp_err_t AdjustDutyCycle() override { ++adjustDutyCycleCalls; return adjustDutyCycleResult; }
+        esp_err_t LedcStop() override { ++ledcStopCalls; return ledcStopResult; }
 
-        // Implement pure virtual methods from Pwm (stubs for testing)
-        esp_err_t ConfigTimer() override
-        {
-            configTimerCallCount++;
-            return configTimerReturn;
-        }
-
-        esp_err_t AdjustFrequency() override
-        {
-            adjustFrequencyCallCount++;
-            return adjustFrequencyReturn;
-        }
-
-        esp_err_t AdjustDutyCycle() override
-        {
-            adjustDutyCycleCallCount++;
-            return adjustDutyCycleReturn;
-        }
-
-        esp_err_t LedcStop() override
-        {
-            ledcStopCallCount++;
-            return ledcStopReturn;
-        }
+        int configTimerCalls = 0;
+        int adjustFrequencyCalls = 0;
+        int adjustDutyCycleCalls = 0;
+        int ledcStopCalls = 0;
+        esp_err_t configTimerResult = ESP_OK;
+        esp_err_t adjustFrequencyResult = ESP_OK;
+        esp_err_t adjustDutyCycleResult = ESP_OK;
+        esp_err_t ledcStopResult = ESP_OK;
     };
 
     class PwmTest : public ::testing::Test
     {
     protected:
-        void SetUp() override
-        {
-            // No actions required.
-        }
-
-        void TearDown() override
-        {
-            // No actions required.
-        }
-
-        TestablePwm pwm;
+        M90::UnitTests::TestAssert assertion;
+        TestablePwm implementation{ assertion };
+        M80::Pwm::IPwm& pwm = implementation;
     };
 
-    // Test initial default state
-    TEST_F(PwmTest, InitialState)
+    TEST_F(PwmTest, ConfigAndMutationsUseInterface)
     {
         EXPECT_EQ(pwm.GetPin(), 0);
         EXPECT_EQ(pwm.GetFrequency(), 0);
         EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 0.0f);
         EXPECT_FALSE(pwm.GetStarted());
-    }
 
-    // Test Config method
-    TEST_F(PwmTest, ConfigSetsValuesCorrectly)
-    {
-        uint8_t expectedPin = 18;
-        uint32_t expectedFreq = 1000;
-        float expectedDuty = 50.5f;
-
-        pwm.Config(expectedPin, expectedFreq, expectedDuty);
-
-        EXPECT_EQ(pwm.GetPin(), expectedPin);
-        EXPECT_EQ(pwm.GetFrequency(), expectedFreq);
-        EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), expectedDuty);
-    }
-
-    // Test SetFrequency when frequency changes
-    TEST_F(PwmTest, SetFrequencyChangesAndAdjusts)
-    {
         pwm.Config(18, 1000, 50.0f);
-        pwm.adjustFrequencyReturn = ESP_OK;
-
-        esp_err_t err = pwm.SetFrequency(2000);
-
-        EXPECT_EQ(err, ESP_OK);
-        EXPECT_EQ(pwm.GetFrequency(), 2000);
-        EXPECT_EQ(pwm.adjustFrequencyCallCount, 1);
-    }
-
-    // Test SetFrequency when frequency does not change
-    TEST_F(PwmTest, SetFrequencyUnchangedDoesNotAdjust)
-    {
-        pwm.Config(18, 1000, 50.0f);
-
-        esp_err_t err = pwm.SetFrequency(1000);
-
-        EXPECT_EQ(err, ESP_OK);
+        EXPECT_EQ(pwm.GetPin(), 18);
         EXPECT_EQ(pwm.GetFrequency(), 1000);
-        EXPECT_EQ(pwm.adjustFrequencyCallCount, 0);
-    }
-
-    // Test SetDutyCycle when duty cycle changes
-    TEST_F(PwmTest, SetDutyCycleChangesAndAdjusts)
-    {
-        pwm.Config(18, 1000, 50.0f);
-        pwm.adjustDutyCycleReturn = ESP_OK;
-
-        esp_err_t err = pwm.SetDutyCycle(75.0f);
-
-        EXPECT_EQ(err, ESP_OK);
-        EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 75.0f);
-        EXPECT_EQ(pwm.adjustDutyCycleCallCount, 1);
-    }
-
-    // Test SetDutyCycle when duty cycle does not change
-    TEST_F(PwmTest, SetDutyCycleUnchangedDoesNotAdjust)
-    {
-        pwm.Config(18, 1000, 50.0f);
-
-        esp_err_t err = pwm.SetDutyCycle(50.0f);
-
-        EXPECT_EQ(err, ESP_OK);
         EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 50.0f);
-        EXPECT_EQ(pwm.adjustDutyCycleCallCount, 0);
+
+        EXPECT_EQ(pwm.SetFrequency(2000), ESP_OK);
+        EXPECT_EQ(pwm.GetFrequency(), 2000);
+        EXPECT_EQ(implementation.adjustFrequencyCalls, 1);
+        EXPECT_EQ(pwm.SetFrequency(2000), ESP_OK);
+        EXPECT_EQ(implementation.adjustFrequencyCalls, 1);
+
+        EXPECT_EQ(pwm.SetDutyCycle(75.0f), ESP_OK);
+        EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 75.0f);
+        EXPECT_EQ(implementation.adjustDutyCycleCalls, 1);
+        EXPECT_EQ(pwm.SetDutyCycle(75.0f), ESP_OK);
+        EXPECT_EQ(implementation.adjustDutyCycleCalls, 1);
     }
 
-    // Test Start method calls ConfigTimer
-    TEST_F(PwmTest, StartCallsConfigTimer)
+    TEST_F(PwmTest, StartAndStopDelegateToHardwareHooks)
     {
-        pwm.configTimerReturn = ESP_OK;
-
-        esp_err_t err = pwm.Start();
-
-        EXPECT_EQ(err, ESP_OK);
-        EXPECT_EQ(pwm.configTimerCallCount, 1);
+        EXPECT_EQ(pwm.Start(), ESP_OK);
+        EXPECT_EQ(implementation.configTimerCalls, 1);
+        EXPECT_TRUE(pwm.GetStarted());
+        EXPECT_EQ(pwm.Stop(), ESP_OK);
+        EXPECT_EQ(implementation.ledcStopCalls, 1);
+        EXPECT_FALSE(pwm.GetStarted());
     }
 
-    // Test Stop method when not started returns ESP_OK without calling LedcStop
-    TEST_F(PwmTest, StopWhenNotStartedReturnsOk)
+    TEST_F(PwmTest, PropagatesHardwareConfigurationErrors)
     {
-        esp_err_t err = pwm.Stop();
+        implementation.adjustFrequencyResult = ESP_FAIL;
+        EXPECT_EQ(pwm.SetFrequency(1234), ESP_FAIL);
+        EXPECT_EQ(pwm.GetFrequency(), 1234U);
 
-        EXPECT_EQ(err, ESP_OK);
-        EXPECT_EQ(pwm.ledcStopCallCount, 0);
+        implementation.adjustDutyCycleResult = ESP_FAIL;
+        EXPECT_EQ(pwm.SetDutyCycle(12.5f), ESP_FAIL);
+        EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 12.5f);
+
+        implementation.configTimerResult = ESP_FAIL;
+        EXPECT_EQ(pwm.Start(), ESP_FAIL);
+        EXPECT_FALSE(pwm.GetStarted());
+
+        implementation.configTimerResult = ESP_OK;
+        ASSERT_EQ(pwm.Start(), ESP_OK);
+        implementation.ledcStopResult = ESP_FAIL;
+        EXPECT_EQ(pwm.Stop(), ESP_FAIL);
+        EXPECT_TRUE(pwm.GetStarted());
+        implementation.ledcStopResult = ESP_OK;
+        EXPECT_EQ(pwm.Stop(), ESP_OK);
+        EXPECT_FALSE(pwm.GetStarted());
+    }
+
+    TEST(WindowsPwmTest, ImplementsInterfaceAndHardwareHooks)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::Pwm::WindowsPwm implementation{ assertion };
+        M80::Pwm::IPwm& pwm = implementation;
+
+        pwm.Config(18, 1000, 25.0f);
+        EXPECT_EQ(pwm.SetFrequency(2000), ESP_OK);
+        EXPECT_EQ(pwm.SetDutyCycle(50.0f), ESP_OK);
+        EXPECT_EQ(pwm.Start(), ESP_OK);
+        EXPECT_EQ(pwm.Stop(), ESP_OK);
     }
 }

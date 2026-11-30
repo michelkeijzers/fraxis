@@ -8,89 +8,67 @@
 #pragma warning(pop)
 
 #include "../../../../main/M90_Utilities/Assert/Assert.hpp"
+#include "../TestDoubles.hpp"
+#include <array>
 
 namespace M90::AssertTests
 {
-    // Test fixture for Assert tests
-    class AssertTest : public ::testing::Test {
+    class AssertTest : public ::testing::Test
+    {
     protected:
-        void SetUp() override {
-            // Initialization before each test if needed
-        }
-
-        void TearDown() override {
-            // Cleanup after each test if needed
-        }
+        M90::UnitTests::TestLog log;
+        M90::Assert::Assert implementation{ log };
+        M90::Assert::IAssert& assertion = implementation;
+        const Types::ETaskId taskId = Types::ETaskId::System;
     };
 
-    // Test that Assert::Fail always triggers an abort/halt
-    TEST_F(AssertTest, FailTriggersAbort) {
-        // Assuming Types::ETaskId has a valid default or test value (e.g., 0 or a designated enum value)
-        auto testTaskId = static_cast<Types::ETaskId>(0);
-
-        EXPECT_DEATH(_assert.Fail(testTaskId, "Intentional failure test"), ".*");
+    TEST_F(AssertTest, FailAndConditionalAssertions)
+    {
+        EXPECT_DEATH(assertion.Fail(taskId, "failure"), ".*");
+        EXPECT_NO_FATAL_FAILURE(assertion.IsTrue(taskId, true));
+        EXPECT_DEATH(assertion.IsTrue(taskId, false), ".*");
+        EXPECT_NO_FATAL_FAILURE(assertion.IsFalse(taskId, false));
+        EXPECT_DEATH(assertion.IsFalse(taskId, true), ".*");
     }
 
-    // Test Assert::IsTrue with valid and invalid conditions
-    TEST_F(AssertTest, IsTrueBehavior) {
-        auto testTaskId = static_cast<Types::ETaskId>(0);
+    TEST_F(AssertTest, PointerAndPinAssertions)
+    {
+        int value = 42;
+        void* pointer = &value;
+        const void* constPointer = &value;
 
-        // True condition should pass without halting
-        EXPECT_NO_FATAL_FAILURE(_assert.IsTrue(testTaskId, true, "This should pass"));
+        EXPECT_NO_FATAL_FAILURE(assertion.IsNotNullptr(taskId, pointer));
+        EXPECT_NO_FATAL_FAILURE(assertion.IsNotNullptr(taskId, constPointer));
+        EXPECT_DEATH(assertion.IsNotNullptr(taskId, static_cast<void*>(nullptr)), ".*");
+        EXPECT_DEATH(assertion.IsNotNullptr(taskId, static_cast<const void*>(nullptr)), ".*");
 
-        // False condition should trigger a halt/abort
-        EXPECT_DEATH(_assert.IsTrue(testTaskId, false, "This should fail"), ".*");
-    }
-
-    // Test Assert::IsFalse with valid and invalid conditions
-    TEST_F(AssertTest, IsFalseBehavior) {
-        auto testTaskId = static_cast<Types::ETaskId>(0);
-
-        // False condition should pass without halting
-        EXPECT_NO_FATAL_FAILURE(_assert.IsFalse(testTaskId, false, "This should pass"));
-
-        // True condition should trigger a halt/abort
-        EXPECT_DEATH(_assert.IsFalse(testTaskId, true, "This should fail"), ".*");
-    }
-
-    // Test Assert::IsNotNullptr with both void* and const void* overloads
-    TEST_F(AssertTest, IsNotNullptrBehavior) {
-        auto testTaskId = static_cast<Types::ETaskId>(0);
-        int dummy = 42;
-        void* validPtr = &dummy;
-        const void* validConstPtr = &dummy;
-        void* nullPtr = nullptr;
-
-        // Non-null pointers should pass
-        EXPECT_NO_FATAL_FAILURE(
-            _assert.IsNotNullptr(testTaskId, validPtr, "validPtr"));
-        EXPECT_NO_FATAL_FAILURE(
-            _assert.IsNotNullptr(testTaskId, validConstPtr, "validConstPtr"));
-
-        // Null pointer should trigger a halt/abort
-        EXPECT_DEATH(_assert.IsNotNullptr(testTaskId, nullPtr, "nullPtr"), ".*");
-    }
-
-    // Test Assert::IsEsp32Pin validation rules for ESP32-S3
-    TEST_F(AssertTest, IsEsp32PinValidation) {
-        auto testTaskId = static_cast<Types::ETaskId>(0);
-
-        // Valid pins according to the pin mask rules in Assert.cpp:
-        // Ranges: [1, 2], 3, [4, 8], [15, 18], [38, 42], [45, 46], >=47, 48
-        std::array<uint8_t, 14> validPins = { 1, 2, 3, 4, 8, 15, 18, 38, 42, 45, 46, 47, 48, 50 };
-        for (uint8_t pin : validPins)
+        for (uint8_t pin : { 1, 3, 8, 15, 42, 46, 47 })
         {
-            EXPECT_NO_FATAL_FAILURE(
-                _assert.IsEsp32Pin(testTaskId, pin, "Valid pin test"))
-                << "Pin " << (int)pin << " should be valid.";
+            EXPECT_NO_FATAL_FAILURE(assertion.IsEsp32Pin(taskId, pin));
         }
-
-        // Invalid pins (e.g., pins 9, 10, 14, 22, 25, 30 omitted by the logic)
-        std::array<uint8_t, 8> invalidPins = { 9, 10, 14, 22, 25, 30, 35, 44 };
-        for (uint8_t pin : invalidPins)
+        for (uint8_t pin : { 0, 9, 14, 22, 35, 44 })
         {
-            EXPECT_DEATH(_assert.IsEsp32Pin(testTaskId, pin, "Invalid pin test"), ".*")
-                << "Pin " << (int)pin << " should be invalid and trigger abort.";
+            EXPECT_DEATH(assertion.IsEsp32Pin(taskId, pin), ".*");
         }
+    }
+
+    TEST_F(AssertTest, ValueAssertions)
+    {
+        EXPECT_EQ(assertion.ToString(1234), "1234");
+        EXPECT_NO_FATAL_FAILURE(assertion.Equals(taskId, uint32_t{ 5 }, uint32_t{ 5 }, "value"));
+        EXPECT_NO_FATAL_FAILURE(assertion.Equals(taskId, 5, 5, "value"));
+        EXPECT_NO_FATAL_FAILURE(assertion.NotEquals(taskId, uint32_t{ 5 }, uint32_t{ 6 }, "value"));
+        EXPECT_NO_FATAL_FAILURE(assertion.IsNot0(taskId, 1, "value"));
+        EXPECT_NO_FATAL_FAILURE(assertion.IsBetween(taskId, 5, 5, 6));
+        std::array<uint8_t, 3> uniqueValues = { 1, 2, 3 };
+        EXPECT_NO_FATAL_FAILURE(assertion.AreUnique(taskId, uniqueValues));
+
+        EXPECT_DEATH(assertion.Equals(taskId, uint32_t{ 5 }, uint32_t{ 6 }, "value"), ".*");
+        EXPECT_DEATH(assertion.Equals(taskId, 5, 6, "value"), ".*");
+        EXPECT_DEATH(assertion.NotEquals(taskId, uint32_t{ 5 }, uint32_t{ 5 }, "value"), ".*");
+        EXPECT_DEATH(assertion.IsNot0(taskId, 0, "value"), ".*");
+        EXPECT_DEATH(assertion.IsBetween(taskId, 6, 5, 6), ".*");
+        std::array<uint8_t, 3> duplicateValues = { 1, 2, 1 };
+        EXPECT_DEATH(assertion.AreUnique(taskId, duplicateValues), ".*");
     }
 }

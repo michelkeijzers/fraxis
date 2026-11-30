@@ -8,78 +8,39 @@
 
 namespace M90::MathTests
 {
-    class BitUtilitiesTest : public ::testing::Test
+    TEST(BitUtilitiesTest, SetsAndReadsBits)
     {
-    protected:
-        void SetUp() override
-        {
-            // No actions needed.
-        }
+        M90::Math::BitUtilities utilities;
 
-        void TearDown() override
-        {
-            // No actions needed.
-        }
-    };
+        int value = 0;
+        value = utilities.SetBit(value, 3, true);
+        EXPECT_EQ(value, 0x08);
+        EXPECT_TRUE(utilities.IsBitSet(value, 3));
+        EXPECT_FALSE(utilities.IsBitSet(value, 2));
 
-    TEST_F(BitUtilitiesTest, SetBitTurnsBitOn)
-    {
-        uint32_t value = 0x00000000;
-        uint32_t result = M90::Math::BitUtilities::SetBit(value, 3, true);
-        EXPECT_EQ(result, 0x00000008); // Bit 3 set (2^3 = 8)
+        value = utilities.SetBit(value, 3, false);
+        EXPECT_EQ(value, 0);
+        EXPECT_FALSE(utilities.IsBitSet(value, 3));
     }
 
-    TEST_F(BitUtilitiesTest, SetBitTurnsBitOff)
+    TEST(BitUtilitiesTest, LeavesOtherBitsUntouched)
     {
-        uint32_t value = 0x00000008;
-        uint32_t result = M90::Math::BitUtilities::SetBit(value, 3, false);
-        EXPECT_EQ(result, 0x00000000); // Bit 3 cleared
+        M90::Math::BitUtilities utilities;
+        const int value = 0xF0;
+
+        EXPECT_EQ(utilities.SetBit(value, 0, true), 0xF1);
+        EXPECT_EQ(utilities.SetBit(value, 4, false), 0xE0);
     }
 
-    TEST_F(BitUtilitiesTest, SetBitLeavesOtherBitsUntouched)
+    TEST(BitUtilitiesTest, HandlesHighBitsAndIdempotentUpdates)
     {
-        uint32_t value = 0x000000F0;
+        M90::Math::BitUtilities utilities;
+        const int highBit = 1 << 30;
 
-        uint32_t resultOn = M90::Math::BitUtilities::SetBit(value, 0, true);
-        EXPECT_EQ(resultOn, 0x000000F1);
-
-        uint32_t resultOff = M90::Math::BitUtilities::SetBit(value, 4, false);
-        EXPECT_EQ(resultOff, 0x000000E0);
-    }
-
-    TEST_F(BitUtilitiesTest, IsBitSetReturnsCorrectState)
-    {
-        using namespace M90::Math;
-        uint32_t value = 0b00001010; // Bits 1 and 3 are set
-
-        EXPECT_TRUE(BitUtilities::IsBitSet(value, 1));
-        EXPECT_TRUE(BitUtilities::IsBitSet(value, 3));
-        EXPECT_FALSE(BitUtilities::IsBitSet(value, 0));
-        EXPECT_FALSE(BitUtilities::IsBitSet(value, 2));
-    }
-
-    TEST_F(BitUtilitiesTest, WorksWithDifferentTypes)
-    {
-        using namespace M90::Math;
-        // Test with uint8_t
-        uint8_t val8 = 0x00;
-        val8 = BitUtilities::SetBit(val8, 7, true);
-        EXPECT_TRUE(BitUtilities::IsBitSet(val8, 7));
-        EXPECT_EQ(val8, 0x80);
-
-        // Test with wider types (uint64_t)
-        uint64_t val64 = 0;
-        val64 = BitUtilities::SetBit(val64, 40, true);
-        EXPECT_TRUE(BitUtilities::IsBitSet(val64, 40));
-    }
-
-    TEST_F(BitUtilitiesTest, IsBitSetIsConstexpr)
-    {
-        using namespace M90::Math;
-
-        // Verify compile-time evaluation capability of IsBitSet
-        static_assert(BitUtilities::IsBitSet(0x04, 2), "Constexpr check failed for set bit");
-        static_assert(!BitUtilities::IsBitSet(0x04, 0), "Constexpr check failed for unset bit");
-        SUCCEED();
+        EXPECT_EQ(utilities.SetBit(0, 30, true), highBit);
+        EXPECT_TRUE(utilities.IsBitSet(highBit, 30));
+        EXPECT_EQ(utilities.SetBit(highBit, 30, true), highBit);
+        EXPECT_EQ(utilities.SetBit(highBit, 30, false), 0);
+        EXPECT_FALSE(utilities.IsBitSet(0, 30));
     }
 }

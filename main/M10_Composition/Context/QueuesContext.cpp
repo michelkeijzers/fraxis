@@ -47,8 +47,8 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
     std::unique_ptr<PassiveBuzzerQueue> passiveBuzzerQueue,
     std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
-    std::unique_ptr<DateTimeInputQueue> dateTimeInputQueue,
-    std::unique_ptr<DateTimeOutputQueue> dateTimeOutputQueue)
+    std::unique_ptr<M30::DateTime::DateTimeInputQueue> dateTimeInputQueue,
+    std::unique_ptr<M30::DateTime::DateTimeOutputQueue> dateTimeOutputQueue)
 {
     _i2cInputQueue = std::move(i2cInputQueue);
     _i2cOutputQueue = std::move(i2cOutputQueue);
@@ -121,12 +121,12 @@ SevenSegmentsDisplaysQueue& QueuesContext::GetSevenSegmentsDisplaysQueue()
     return *_sevenSegmentsDisplaysQueue;
 }
 
-DateTimeInputQueue& QueuesContext::GetDateTimeInputQueue()
+M30::DateTime::DateTimeInputQueue& QueuesContext::GetDateTimeInputQueue()
 {
     return *_dateTimeInputQueue;
 }
 
-DateTimeOutputQueue& QueuesContext::GetDateTimeOutputQueue()
+M30::DateTime::DateTimeOutputQueue& QueuesContext::GetDateTimeOutputQueue()
 {
     return *_dateTimeOutputQueue;
 }

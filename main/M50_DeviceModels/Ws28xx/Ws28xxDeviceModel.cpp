@@ -89,7 +89,7 @@ namespace M50::Ws28xx
         uint8_t green,
         uint8_t blue) const
     {
-        return { red, green, blue };
+        return { green, red, blue };
     }
 
     void Ws28xxDeviceModel::FillGrbBufferToSend(

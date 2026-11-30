@@ -7,61 +7,17 @@
 
 namespace M90::DirtyTests
 {
-    class DirtyTest : public ::testing::Test
+    TEST(DirtyTest, StateTransitionsThroughInterface)
     {
-    protected:
-        // Setup can be used if common initialization is needed
-        void SetUp() override
-        {
-            // No specific setup required for these tests
-        }
+        M90::Dirty::Dirty implementation;
+        M90::Dirty::IDirty& dirty = implementation;
 
-        void TearDown() override
-        {
-            // No specific teardown required for these tests
-        }
-    };
-
-    TEST_F(DirtyTest, InitialStateIsNotDirty)
-    {
-        M90::Dirty::Dirty dirtyObj;
-        EXPECT_FALSE(dirtyObj.IsDirty());
-    }
-
-    TEST_F(DirtyTest, MarkDirtySetsStateToDirty)
-    {
-        M90::Dirty::Dirty dirtyObj;
-
-        dirtyObj.MarkDirty();
-
-        EXPECT_TRUE(dirtyObj.IsDirty());
-    }
-
-    TEST_F(DirtyTest, ClearDirtyResetsStateToNotDirty)
-    {
-        M90::Dirty::Dirty dirtyObj;
-
-        dirtyObj.MarkDirty();
-        ASSERT_TRUE(dirtyObj.IsDirty()); // Verify it was marked dirty first
-
-        dirtyObj.ClearDirty();
-
-        EXPECT_FALSE(dirtyObj.IsDirty());
-    }
-
-    TEST_F(DirtyTest, MultipleTransitionsWorkCorrectly)
-    {
-        M90::Dirty::Dirty dirtyObj;
-
-        EXPECT_FALSE(dirtyObj.IsDirty());
-
-        dirtyObj.MarkDirty();
-        EXPECT_TRUE(dirtyObj.IsDirty());
-
-        dirtyObj.ClearDirty();
-        EXPECT_FALSE(dirtyObj.IsDirty());
-
-        dirtyObj.MarkDirty();
-        EXPECT_TRUE(dirtyObj.IsDirty());
+        EXPECT_FALSE(dirty.IsDirty());
+        dirty.MarkDirty();
+        EXPECT_TRUE(dirty.IsDirty());
+        dirty.ClearDirty();
+        EXPECT_FALSE(dirty.IsDirty());
+        dirty.MarkDirty();
+        EXPECT_TRUE(dirty.IsDirty());
     }
 }

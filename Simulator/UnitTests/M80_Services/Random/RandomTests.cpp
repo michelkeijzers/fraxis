@@ -4,84 +4,62 @@
 
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/Random/Random.hpp"
+#include "../../../../main/M80_Services/Random/IRandom.hpp"
+#include "../../../../main/M80_Services/Random/WindowsRandom.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::RandomTests
 {
     class TestableRandom : public M80::Random::Random
     {
     public:
-        uint32_t mockRandomValue = 0;
+        explicit TestableRandom(M90::Assert::IAssert& assertion)
+            : M80::Random::Random(assertion)
+        {}
 
-        // Implement pure virtual method from Random (stub for testing)
-        uint32_t GetRandom() override
-        {
-            return mockRandomValue;
-        }
+        uint32_t GetRandom() override { return randomValue; }
+        uint32_t randomValue = 0;
     };
 
     class RandomTest : public ::testing::Test
     {
     protected:
-        void SetUp() override
-        {
-            // No actions required.
-        }
-
-        void TearDown() override
-        {
-            // No actions required.
-        }
-
-        TestableRandom random;
+        M90::UnitTests::TestAssert assertion;
+        TestableRandom implementation{ assertion };
+        M80::Random::IRandom& random = implementation;
     };
 
-    // Test GetNext8 masks correctly
-    TEST_F(RandomTest, GetNext8MasksToByte)
+    TEST_F(RandomTest, ReturnsFullAndTruncatedValuesThroughInterface)
     {
-        random.mockRandomValue = 0x12345678;
+        implementation.randomValue = 0x12345678;
+        EXPECT_EQ(random.GetRandom(), 0x12345678);
+        EXPECT_EQ(random.GetNext(), 0x12345678);
         EXPECT_EQ(random.GetNext8(), 0x78);
-    }
-
-    // Test GetNext16 masks correctly
-    TEST_F(RandomTest, GetNext16MasksToWord)
-    {
-        random.mockRandomValue = 0x12345678;
         EXPECT_EQ(random.GetNext16(), 0x5678);
     }
 
-    // Test GetNext returns full 32-bit value
-    TEST_F(RandomTest, GetNextReturnsFullValue)
+    TEST_F(RandomTest, BoundsValuesAndHandlesDegenerateRanges)
     {
-        random.mockRandomValue = 0x12345678;
-        EXPECT_EQ(random.GetNext(), 0x12345678);
-    }
-
-    // Test GetNext with max limit
-    TEST_F(RandomTest, GetNextWithMaxLimit)
-    {
-        random.mockRandomValue = 105;
-        EXPECT_EQ(random.GetNext(10), 5); // 105 % 10 = 5
-    }
-
-    // Test GetNext with max equal to zero returns zero
-    TEST_F(RandomTest, GetNextWithZeroMaxReturnsZero)
-    {
-        random.mockRandomValue = 105;
+        implementation.randomValue = 105;
+        EXPECT_EQ(random.GetNext(10), 5);
         EXPECT_EQ(random.GetNext(0), 0);
-    }
 
-    // Test GetNextBetween within valid range
-    TEST_F(RandomTest, GetNextBetweenValidRange)
-    {
-        random.mockRandomValue = 2; // range = max - min + 1 = 10 - 5 + 1 = 6. 2 % 6 = 2
-        EXPECT_EQ(random.GetNextBetween(5, 10), 7); // 5 + 2 = 7
-    }
-
-    // Test GetNextBetween when min >= max returns min
-    TEST_F(RandomTest, GetNextBetweenInvalidRangeReturnsMin)
-    {
-        random.mockRandomValue = 50;
+        implementation.randomValue = 2;
+        EXPECT_EQ(random.GetNextBetween(5, 10), 7);
         EXPECT_EQ(random.GetNextBetween(10, 5), 10);
         EXPECT_EQ(random.GetNextBetween(5, 5), 5);
+    }
+
+    TEST(WindowsRandomTest, GeneratesValuesWithinRequestedBounds)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::Random::WindowsRandom implementation{ assertion };
+        M80::Random::IRandom& random = implementation;
+
+        static_cast<void>(random.GetRandom());
+        EXPECT_LT(random.GetNext(100), 100U);
+        const uint32_t bounded = random.GetNextBetween(20, 40);
+        EXPECT_GE(bounded, 20U);
+        EXPECT_LT(bounded, 40U);
     }
 }

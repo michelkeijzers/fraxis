@@ -4,11 +4,14 @@
 
 #include "gtest/gtest.h"
 #include "../../../../main/M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
-#include "../../../../main/M80_Services/I2c/I2c.hpp"
+#include "../../../../main/M60_DeviceDrivers/I2c/II2cDeviceDriver.hpp"
+#include "../../../../main/M80_Services/I2c/II2c.hpp"
+#include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace
 {
-    class MockI2c : public M80::I2c::I2c
+    class MockI2c : public M80::I2c::II2c
     {
     public:
         MockI2c() = default;
@@ -153,99 +156,56 @@ namespace
     class StandaloneI2cDeviceDriverTest : public ::testing::Test
     {
     protected:
-        M60::I2c::I2cDeviceDriver _driver;
-        MockI2c                   _mockI2c;
-
-        void SetUp() override
-        {
-            _driver.SetI2c(_mockI2c);
-        }
+        MockI2c mockI2c;
+        M90::UnitTests::TestAssert assertion;
+        M90::String::StringUtilities stringUtilities{ assertion };
+        M60::I2c::I2cDeviceDriver implementation{
+            0, 21, 22, 100'000, mockI2c, assertion, stringUtilities };
+        M60::I2c::II2cDeviceDriver& driver = implementation;
     };
 }
 
 namespace M60::I2cTests
 {
-    TEST_F(StandaloneI2cDeviceDriverTest, SetConfiguration_ValidatesParameters)
+    TEST_F(StandaloneI2cDeviceDriverTest, InitializesAndDelegatesThroughInterfaces)
     {
-        _driver.SetConfiguration(0, 21, 22, 100'000);
-        SUCCEED();
+        EXPECT_EQ(&driver.GetI2c(), &mockI2c);
+        driver.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
+        EXPECT_EQ(mockI2c.ParamConfigCallCount, 1U);
+        EXPECT_EQ(mockI2c.DriverInstallCallCount, 1U);
+
+        const uint8_t data[] = { 0x01, 0x02 };
+        driver.Write(0x38, data, sizeof(data));
+        EXPECT_EQ(mockI2c.MasterWriteCallCount, 1U);
+
+        uint8_t buffer[2] = {};
+        driver.Read(0x38, buffer, sizeof(buffer));
+        EXPECT_EQ(mockI2c.MasterReadCallCount, 1U);
+
+        EXPECT_EQ(driver.ReadRegister(0x38, 0x10), 0x55);
+        EXPECT_EQ(mockI2c.CmdLinkCreateCallCount, 1U);
+        EXPECT_EQ(mockI2c.CmdLinkDeleteCallCount, 1U);
+
+        driver.WriteRegister(0x38, 0x10, 0xFF);
+        EXPECT_EQ(mockI2c.MasterWriteByteCallCount, 1U);
+        EXPECT_EQ(mockI2c.CmdLinkDeleteCallCount, 2U);
     }
 
-    TEST_F(StandaloneI2cDeviceDriverTest, Initialize_CallsParamConfigAndDriverInstall)
+    TEST_F(StandaloneI2cDeviceDriverTest, ReadsAndWritesMultipleRegisterBytes)
     {
-        _driver.SetConfiguration(0, 21, 22, 400'000);
-        _driver.Initialize();
+        driver.Initialize();
+        uint8_t readBuffer[3] = {};
+        driver.ReadRegister(0x20, 0x09, readBuffer, sizeof(readBuffer));
+        EXPECT_EQ(readBuffer[0], 0xAA);
+        EXPECT_EQ(mockI2c.MasterReadCmdCallCount, 1U);
+        EXPECT_EQ(mockI2c.MasterCmdBeginCallCount, 1U);
+        EXPECT_EQ(mockI2c.CmdLinkDeleteCallCount, 1U);
 
-        EXPECT_EQ(_mockI2c.ParamConfigCallCount, 1U);
-        EXPECT_EQ(_mockI2c.DriverInstallCallCount, 1U);
-        EXPECT_TRUE(_driver.IsInitialized());
-    }
-
-    TEST_F(StandaloneI2cDeviceDriverTest, Write_PerformsMasterWrite)
-    {
-        _driver.SetConfiguration(0, 21, 22, 100'000);
-        _driver.Initialize();
-
-        uint8_t data[] = { 0x01, 0x02 };
-        _driver.Write(0x38, data, 2);
-
-        EXPECT_EQ(_mockI2c.MasterWriteCallCount, 1U);
-    }
-
-    TEST_F(StandaloneI2cDeviceDriverTest, Read_PerformsMasterRead)
-    {
-        _driver.SetConfiguration(0, 21, 22, 100'000);
-        _driver.Initialize();
-
-        uint8_t data[2] = { 0 };
-        _driver.Read(0x38, data, 2);
-
-        EXPECT_EQ(_mockI2c.MasterReadCallCount, 1U);
-    }
-
-    TEST_F(StandaloneI2cDeviceDriverTest, ReadRegister_ReturnsExpectedByte)
-    {
-        _driver.SetConfiguration(0, 21, 22, 100'000);
-        _driver.Initialize();
-
-        uint8_t val = _driver.ReadRegister(0x38, 0x10);
-        EXPECT_EQ(val, 0x55);
-        EXPECT_EQ(_mockI2c.CmdLinkCreateCallCount, 1U);
-        EXPECT_EQ(_mockI2c.CmdLinkDeleteCallCount, 1U);
-    }
-
-    TEST_F(StandaloneI2cDeviceDriverTest, ReadRegister_Buffer_Succeeds)
-    {
-        _driver.SetConfiguration(0, 21, 22, 100'000);
-        _driver.Initialize();
-
-        uint8_t buffer[2] = { 0 };
-        _driver.ReadRegister(0x38, 0x10, buffer, 2);
-
-        EXPECT_EQ(buffer[0], 0xAA);
-        EXPECT_EQ(_mockI2c.MasterReadCmdCallCount, 1U);
-        EXPECT_EQ(_mockI2c.CmdLinkDeleteCallCount, 1U);
-    }
-
-    TEST_F(StandaloneI2cDeviceDriverTest, WriteRegister_Byte_Succeeds)
-    {
-        _driver.SetConfiguration(0, 21, 22, 100'000);
-        _driver.Initialize();
-
-        _driver.WriteRegister(0x38, 0x10, 0xFF);
-        EXPECT_EQ(_mockI2c.MasterWriteByteCallCount, 1U);
-        EXPECT_EQ(_mockI2c.CmdLinkDeleteCallCount, 1U);
-    }
-
-    TEST_F(StandaloneI2cDeviceDriverTest, WriteRegister_Buffer_Succeeds)
-    {
-        _driver.SetConfiguration(0, 21, 22, 100'000);
-        _driver.Initialize();
-
-        uint8_t data[] = { 0x11, 0x22 };
-        _driver.WriteRegister(0x38, 0x10, data, 2);
-
-        EXPECT_EQ(_mockI2c.MasterWriteCmdCallCount, 1U);
-        EXPECT_EQ(_mockI2c.CmdLinkDeleteCallCount, 1U);
+        const uint8_t writeBuffer[] = { 0x12, 0x34, 0x56 };
+        driver.WriteRegister(0x20, 0x0A, writeBuffer, sizeof(writeBuffer));
+        EXPECT_EQ(mockI2c.MasterWriteCmdCallCount, 1U);
+        EXPECT_EQ(mockI2c.MasterCmdBeginCallCount, 2U);
+        EXPECT_EQ(mockI2c.CmdLinkDeleteCallCount, 2U);
     }
 }

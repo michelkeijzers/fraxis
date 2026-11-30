@@ -2,16 +2,16 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "gtest/gtest.h"
+#include <gtest/gtest.h>
 #include "../../../../main/M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
-#include "../../../../main/M80_Services/Rmt/Rmt.hpp"
+#include "../../../../main/M80_Services/Rmt/IRmt.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M60::Ws28xxTests
 {
-    class MockRmt : public M80::Rmt::Rmt
+    class MockRmt : public M80::Rmt::IRmt
     {
     public:
-        MockRmt() = default;
 
         esp_err_t NewTxChannel(uint8_t gpio_num) override
         {
@@ -85,24 +85,24 @@ namespace M60::Ws28xxTests
     class Ws2812RmtTest : public ::testing::Test
     {
     protected:
-        MockRmt _mockRmt;
+        M90::UnitTests::TestAssert assertion;
+        MockRmt mockRmt;
     };
 
     TEST_F(Ws2812RmtTest, Initialize_ConfiguresAndEnablesRmtChannel)
     {
         {
-            M60::Ws28xx::Ws2812Rmt ledStrip(4, 8, _mockRmt);
+            M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 8, mockRmt);
             ledStrip.Initialize();
 
-            EXPECT_EQ(_mockRmt.NewTxChannelCallCount, 1U);
-            EXPECT_EQ(_mockRmt.LastPin, 4U);
-            EXPECT_EQ(_mockRmt.EnableCallCount, 1U);
-            EXPECT_EQ(_mockRmt.NewSimpleEncoderCallCount, 1U);
-        } // Destructor runs here
+            EXPECT_EQ(mockRmt.NewTxChannelCallCount, 1U);
+            EXPECT_EQ(mockRmt.LastPin, 4U);
+            EXPECT_EQ(mockRmt.EnableCallCount, 1U);
+            EXPECT_EQ(mockRmt.NewSimpleEncoderCallCount, 1U);
+        }
 
-        // Verify lifecycle cleanup in destructor
-        EXPECT_EQ(_mockRmt.DelEncoderCallCount, 1U);
-        EXPECT_EQ(_mockRmt.DelChannelCallCount, 1U);
+        EXPECT_EQ(mockRmt.DelEncoderCallCount, 1U);
+        EXPECT_EQ(mockRmt.DelChannelCallCount, 1U);
     }
 
 #ifndef ESP_PLATFORM
@@ -117,7 +117,7 @@ namespace M60::Ws28xxTests
 
     TEST_F(Ws2812RmtTest, Send_TransmitsEncodedSymbolsAndWaits)
     {
-        M60::Ws28xx::Ws2812Rmt ledStrip(4, 2, _mockRmt); // 2 LEDs = (2 * 24 + 1) symbols
+        M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, mockRmt);
         ledStrip.Initialize();
 
         // Sample GRB data for 2 LEDs (Green, Red, Blue)
@@ -128,10 +128,10 @@ namespace M60::Ws28xxTests
 
         ledStrip.Send(grbData);
 
-        EXPECT_EQ(_mockRmt.TransmitCallCount, 1U);
-        EXPECT_EQ(_mockRmt.TxWaitAllDoneCallCount, 1U);
+        EXPECT_EQ(mockRmt.TransmitCallCount, 1U);
+        EXPECT_EQ(mockRmt.TxWaitAllDoneCallCount, 1U);
         // Expected buffer size: (2 LEDs * 24 bits + 1 reset symbol) * sizeof(rmt_symbol_word_t)
         size_t expectedSymbols = (2 * 24 + 1);
-        EXPECT_EQ(_mockRmt.LastBufferSize, expectedSymbols * sizeof(rmt_symbol_word_t));
+        EXPECT_EQ(mockRmt.LastBufferSize, expectedSymbols * sizeof(rmt_symbol_word_t));
     }
 }

@@ -75,7 +75,12 @@ namespace M80::Pwm
 
     esp_err_t Pwm::Start()
     {
-        return ConfigTimer();
+        esp_err_t err = ConfigTimer();
+        if (err == ESP_OK)
+        {
+            _started = true;
+        }
+        return err;
     }
 
     esp_err_t Pwm::Stop()
@@ -85,6 +90,11 @@ namespace M80::Pwm
             return ESP_OK;
         }
 
-        return LedcStop();
+        esp_err_t err = LedcStop();
+        if (err == ESP_OK)
+        {
+            _started = false;
+        }
+        return err;
     }
 }

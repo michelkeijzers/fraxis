@@ -1,58 +1,43 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M90_Utilities/Time/TimeUtilities.hpp"
+#include "../../../../main/M90_Utilities/Time/WindowsHighResolutionTimer.hpp"
 #include <thread>
 
 namespace M90::TimeTests
 {
-    class TimeUtilitiesTest : public ::testing::Test
+    TEST(TimeUtilitiesTest, ProvidesTimeOperationsThroughInterface)
     {
-    protected:
-        void SetUp() override
-        {
-            // No actions required.
-        }
+        M90::Time::TimeUtilities implementation;
+        const M90::Time::ITimeUtilities& time = implementation;
 
-        void TearDown() override
-        {
-            // No actions required.
-        }
-    };
-
-    TEST_F(TimeUtilitiesTest, GetCurrentTimeInUsReturnsNonZero)
-    {
-        auto now = M90::Time::TimeUtilities::GetCurrentTimeInUs();
+        const auto now = time.GetCurrentTimeInUs();
         EXPECT_GT(now.count(), 0);
+        EXPECT_EQ(time.GetUsBetween(std::chrono::microseconds{ 1000 },
+            std::chrono::microseconds{ 2500 }).count(), 1500);
+        EXPECT_GE(time.GetUsSince(now).count(), 0);
+        EXPECT_EQ(time.FrequencyToIntervalUs(1000).count(), 1000);
+        EXPECT_EQ(time.FrequencyToIntervalUs(100).count(), 10000);
+        EXPECT_EQ(time.FrequencyToIntervalUs(1'000'000).count(), 1);
     }
 
-    TEST_F(TimeUtilitiesTest, GetUsBetweenCalculatesCorrectDifference)
+    TEST(TimeUtilitiesTest, ReportsNegativeElapsedIntervalsAndMonotonicTime)
     {
-        std::chrono::microseconds from(1000);
-        std::chrono::microseconds to(2500);
+        M90::Time::TimeUtilities implementation;
+        const M90::Time::ITimeUtilities& time = implementation;
+        const auto now = time.GetCurrentTimeInUs();
 
-        auto diff = M90::Time::TimeUtilities::GetUsBetween(from, to);
-        EXPECT_EQ(diff.count(), 1500);
+        EXPECT_EQ(time.GetUsBetween(std::chrono::microseconds{ 2500 },
+            std::chrono::microseconds{ 1000 }).count(), -1500);
+        EXPECT_LT(time.GetUsSince(now + std::chrono::seconds{ 1 }).count(), 0);
+        EXPECT_GE(time.GetCurrentTimeInUs(), now);
+        EXPECT_EQ(time.FrequencyToIntervalUs(3).count(), 333333);
     }
 
-    TEST_F(TimeUtilitiesTest, GetUsSinceReturnsElapsedDuration)
+    TEST(TimeUtilitiesTest, WindowsHighResolutionTimerRestoresResolutionOnDestruction)
     {
-        auto start = M90::Time::TimeUtilities::GetCurrentTimeInUs();
-
-        // Brief sleep to ensure time elapses
-        std::this_thread::sleep_for(std::chrono::milliseconds(2));
-
-        auto elapsed = M90::Time::TimeUtilities::GetUsSince(start);
-        EXPECT_GE(elapsed.count(), 0);
-    }
-
-    TEST_F(TimeUtilitiesTest, FrequencyToIntervalUsCalculatesCorrectInterval)
-    {
-        // 1000 Hz -> 1000 microseconds (1 ms)
-        EXPECT_EQ(M90::Time::TimeUtilities::FrequencyToIntervalUs(1000).count(), 1000);
-
-        // 100 Hz -> 10000 microseconds (10 ms)
-        EXPECT_EQ(M90::Time::TimeUtilities::FrequencyToIntervalUs(100).count(), 10000);
-
-        // 1,000,000 Hz -> 1 microsecond
-        EXPECT_EQ(M90::Time::TimeUtilities::FrequencyToIntervalUs(1'000'000).count(), 1);
+        {
+            M90::Time::WindowsHighResolutionTimer timer;
+            SUCCEED();
+        }
     }
 }

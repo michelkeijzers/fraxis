@@ -2,65 +2,54 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "gtest/gtest.h"
+#include <gtest/gtest.h>
 #include "../../../../main/M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
-#include "../../../../main/M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
+#include "../../../../main/M60_DeviceDrivers/IDeviceDriver.hpp"
 #include "../../../../main/M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
-#include <vector>
-#include <memory>
+#include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M60::Ws28xxTests
 {
-    class MockWs28xxDeviceModel : public Ws28xxDeviceModel
+    class TestRmt : public M60::Ws28xx::IWs2812Rmt
     {
     public:
-        uint16_t NumberOfLeds = 10;
-        size_t FillGrbBufferCallCount = 0;
-        std::vector<RgbStruct> LastFilledBuffer;
-
-        uint16_t GetNumberOfLeds() const { return NumberOfLeds; }
-
-        void FillGrbBufferToSend(std::vector<RgbStruct>& destinationBuffer)
+        void Initialize() override { ++initializeCalls; }
+        void Send(const uint8_t* data) override
         {
-            FillGrbBufferCallCount++;
-            destinationBuffer.resize(NumberOfLeds);
-            LastFilledBuffer = destinationBuffer;
+            ++sendCalls;
+            lastData = data;
         }
+
+        int initializeCalls = 0;
+        int sendCalls = 0;
+        const uint8_t* lastData = nullptr;
     };
 
-    class MockRmt
+    TEST(Ws28xxDeviceDriverTest, InitializesAndSendsThroughDriverInterfaces)
     {
-        // Dummy mock for M80::Rmt::Rmt reference
-    };
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities stringUtilities{ assertion };
+        M50::Ws28xx::Ws28xxDeviceModel model{ assertion, log, stringUtilities };
+        model.SetNumberOfLeds(2);
+        model.Initialize();
+        model.SetFrameReady();
+        TestRmt rmt;
+        M60::Ws28xx::Ws28xxDeviceDriver implementation{
+            2, rmt, assertion, stringUtilities };
+        M60::Ws28xx::IWs28xxDeviceDriver& strip = implementation;
+        M60::IDeviceDriver& deviceDriver = implementation;
 
-    class Ws28xxDeviceDriverTest : public ::testing::Test
-    {
-    protected:
-        MockWs28xxDeviceModel _mockDeviceModel;
-        MockRmt _mockRmt;
-        M60::Ws28xx::Ws28xxDeviceDriver _driver;
+        strip.SetWs28xxDeviceModel(model);
+        deviceDriver.SetDeviceModel(model);
+        EXPECT_EQ(&strip.GetWs28xxDeviceModel(), &model);
+        deviceDriver.Initialize();
+        strip.WriteToLedStrip();
 
-        void SetUp() override
-        {
-        }
-    };
-
-    TEST_F(Ws28xxDeviceDriverTest, SetAndGetDataPin)
-    {
-        _driver.SetDataPin(15);
-        EXPECT_EQ(_driver.GetDataPin(), 15);
-    }
-
-    TEST_F(Ws28xxDeviceDriverTest, SetRmtReference)
-    {
-        _driver.SetRmt(reinterpret_cast<M80::Rmt::IRmt&>(_mockRmt));
-        // Verifieer dat setten zonder problemen verloopt
-        SUCCEED();
-    }
-
-    TEST_F(Ws28xxDeviceDriverTest, Initialize_ConfiguresDriver)
-    {
-        _driver.SetDataPin(4);
-        _driver.SetRmt(reinterpret_cast<M80::Rmt::Rmt&>(_mockRmt));
+        EXPECT_TRUE(deviceDriver.IsInitialized());
+        EXPECT_EQ(rmt.initializeCalls, 1);
+        EXPECT_EQ(rmt.sendCalls, 1);
+        EXPECT_NE(rmt.lastData, nullptr);
     }
 }

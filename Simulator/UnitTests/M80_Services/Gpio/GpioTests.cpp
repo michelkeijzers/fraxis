@@ -4,72 +4,63 @@
 
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/Gpio/Gpio.hpp"
-#include  "../../../../main/M80_Services/WindowsEspErr.hpp"
+#include "../../../../main/M80_Services/Gpio/IGpio.hpp"
+#include "../../../../main/M80_Services/Gpio/WindowsGpio.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::GpioTests
 {
-    // Subclass to expose/test Gpio while satisfying abstract methods
-    class MockGpio : public M80::Gpio::Gpio
+    class TestGpio : public M80::Gpio::Gpio
     {
     public:
-        esp_err_t ConfigAsOutput(uint8_t pin) override { return ESP_OK; }
-        esp_err_t ConfigAsInterruptInput(uint8_t pin) override { return ESP_OK; }
-        esp_err_t SetLevel(uint8_t pin, bool level) override { return ESP_OK; }
-        esp_err_t AddInterruptHandler(
-            int pin, void (*interruptCallbackFunction)(void*), void* arg) override {
-            return ESP_OK;
-        }
-        void DelayUs(uint32_t microSeconds) override
-        {
-            // No action needed.
-        }
+        explicit TestGpio(M90::Assert::IAssert& assertion)
+            : M80::Gpio::Gpio(assertion)
+        {}
 
-        bool InstallIsrServiceWhenNotInstalledYetCalled = false;
-        bool ShouldInstallationSucceed = true;
+        esp_err_t ConfigAsOutput(uint8_t) override { return ESP_OK; }
+        esp_err_t ConfigAsInterruptInput(uint8_t) override { return ESP_OK; }
+        esp_err_t SetLevel(uint8_t, bool) override { return ESP_OK; }
+        esp_err_t AddMcp23017InterruptHandler(int, void (*)(void*), void*) override { return ESP_OK; }
+        void DelayUs(uint32_t) override {}
 
-    protected:
         esp_err_t InstallIsrServiceWhenNotInstalledYet() override
         {
-            InstallIsrServiceWhenNotInstalledYetCalled = true;
-            return ShouldInstallationSucceed ? ESP_OK : ESP_FAIL;
+            ++installCalls;
+            return installResult;
         }
+
+        int installCalls = 0;
+        esp_err_t installResult = ESP_OK;
     };
 
-    class GpioTest : public ::testing::Test
+    TEST(GpioTest, InstallsIsrServiceOnceAndRetriesFailure)
     {
-    protected:
-        void SetUp() override
-        {
-            // Note: If _isIsrServiceInstalled is static, it persists across tests.
-            // To ensure a clean slate, you can either add a friend test hook in Gpio.hpp 
-            // to reset the static flag, or test the sequential behavior within a single test case.
-        }
+        M90::UnitTests::TestAssert assertion;
+        TestGpio gpio(assertion);
+        M80::Gpio::IGpio& service = gpio;
 
-        void TearDown() override
-        {
-            //  No actions required.
-        }
-    };
+        gpio.installResult = ESP_FAIL;
+        EXPECT_EQ(service.InstallIsrService(), ESP_FAIL);
+        EXPECT_EQ(gpio.installCalls, 1);
 
-    // Combining the sequential state checks into a single test prevents 
-    // static cross-test contamination issues.
-    TEST_F(GpioTest, InstallIsrServiceSequentialBehavior)
+        gpio.installResult = ESP_OK;
+        EXPECT_EQ(service.InstallIsrService(), ESP_OK);
+        EXPECT_EQ(gpio.installCalls, 2);
+        EXPECT_EQ(service.InstallIsrService(), ESP_OK);
+        EXPECT_EQ(gpio.installCalls, 2);
+    }
+
+    TEST(GpioTest, WindowsImplementationSupportsNonDisplayOperations)
     {
-        MockGpio gpio1;
-        gpio1.ShouldInstallationSucceed = true;
+        M90::UnitTests::TestAssert assertion;
+        M80::Gpio::WindowsGpio implementation{ assertion };
+        M80::Gpio::IGpio& gpio = implementation;
 
-        // 1. First call: service is not installed yet, should delegate and return true
-        esp_err_t firstResult = gpio1.InstallIsrService();
-        EXPECT_EQ(firstResult, ESP_OK);
-        EXPECT_TRUE(gpio1.InstallIsrServiceWhenNotInstalledYetCalled);
-
-        // 2. Second call (using a fresh mock instance, but static flag is now true):
-        MockGpio gpio2;
-        gpio2.InstallIsrServiceWhenNotInstalledYetCalled = false;
-
-        esp_err_t secondResult = gpio2.InstallIsrService();
-        EXPECT_EQ(secondResult, ESP_OK);
-        // Since static _isIsrServiceInstalled is now true, it should bypass installation
-        EXPECT_FALSE(gpio2.InstallIsrServiceWhenNotInstalledYetCalled);
+        EXPECT_EQ(gpio.ConfigAsOutput(18), ESP_OK);
+        EXPECT_EQ(gpio.ConfigAsInterruptInput(19), ESP_OK);
+        EXPECT_EQ(gpio.SetLevel(0, true), ESP_OK);
+        EXPECT_EQ(gpio.InstallIsrService(), ESP_OK);
+        EXPECT_EQ(gpio.AddMcp23017InterruptHandler(4, nullptr, nullptr), ESP_OK);
+        gpio.DelayUs(25);
     }
 }

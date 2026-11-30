@@ -4,11 +4,23 @@
 
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/Nvs/Nvs.hpp"
+#include "../../../../main/M80_Services/Nvs/INvs.hpp"
+#include "../../../../main/M80_Services/Nvs/WindowsNvs.hpp"
+#include "../../M90_Utilities/TestDoubles.hpp"
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <filesystem>
+#include <vector>
 
 namespace M80::NvsTests
 {
     class TestableNvs : public M80::Nvs::Nvs {
     public:
+        explicit TestableNvs(M90::Assert::IAssert& assertion)
+            : M80::Nvs::Nvs(assertion)
+        {}
+
         // Expose the protected enum for unit testing
         using ReadWriteMode = Nvs::EReadWriteMode;
 
@@ -24,22 +36,25 @@ namespace M80::NvsTests
         // Implement pure virtual methods from Nvs (stubs for testing)
         esp_err_t FlashInit() override
         {
-            return ESP_OK;
+            return flashInitResult;
         }
 
         esp_err_t FlashErase() override
         {
-            return ESP_OK;
+            ++flashEraseCalls;
+            return flashEraseResult;
         }
 
         esp_err_t Open(EReadWriteMode mode) override
         {
+            lastMode = mode;
             SetReadWriteMode(mode);
             return ESP_OK;
         }
 
-        esp_err_t EraseKey(std::string_view key) override
+        esp_err_t EraseKey(std::string_view) override
         {
+            value.clear();
             return ESP_OK;
         }
 
@@ -57,70 +72,95 @@ namespace M80::NvsTests
 
         // Add stubs for any other pure virtual methods your Nvs class defines:
         // Read/Write worker stubs...
-        esp_err_t ReadStringWhileInReadOnlyMode(std::string_view, std::string&) override
+        esp_err_t ReadStringWhileInReadOnlyMode(std::string_view, std::string& result) override
         {
+            result = value;
             return ESP_OK;
         }
 
-        esp_err_t WriteStringWhileInReadWriteMode(std::string_view, std::string_view) override
+        esp_err_t WriteStringWhileInReadWriteMode(std::string_view, std::string_view newValue) override
         {
+            value = newValue;
             return ESP_OK;
         }
 
-        esp_err_t ReadUint8WhileInReadOnlyMode(std::string_view, uint8_t&) override
+        esp_err_t ReadUint8WhileInReadOnlyMode(std::string_view, uint8_t& result) override
         {
+            result = uint8Value;
             return ESP_OK;
         }
 
-        esp_err_t WriteUint8WhileInReadWriteMode(std::string_view, uint8_t) override
+        esp_err_t WriteUint8WhileInReadWriteMode(std::string_view, uint8_t newValue) override
         {
+            uint8Value = newValue;
             return ESP_OK;
         }
 
-        esp_err_t ReadUint16WhileInReadOnlyMode(std::string_view, uint16_t&) override
+        esp_err_t ReadUint16WhileInReadOnlyMode(std::string_view, uint16_t& result) override
         {
+            result = uint16Value;
             return ESP_OK;
         }
 
-        esp_err_t WriteUint16WhileInReadWriteMode(std::string_view, uint16_t) override
+        esp_err_t WriteUint16WhileInReadWriteMode(std::string_view, uint16_t newValue) override
         {
+            uint16Value = newValue;
             return ESP_OK;
         }
 
-        esp_err_t ReadUint32WhileInReadOnlyMode(std::string_view, uint32_t&) override
+        esp_err_t ReadUint32WhileInReadOnlyMode(std::string_view, uint32_t& result) override
         {
+            result = uint32Value;
             return ESP_OK;
         }
 
-        esp_err_t WriteUint32WhileInReadWriteMode(std::string_view, uint32_t) override
+        esp_err_t WriteUint32WhileInReadWriteMode(std::string_view, uint32_t newValue) override
         {
+            uint32Value = newValue;
             return ESP_OK;
         }
 
-        esp_err_t ReadBlobWhileInReadOnlyMode(std::string_view, uint8_t*, size_t&) override
+        esp_err_t ReadBlobWhileInReadOnlyMode(std::string_view, uint8_t* result, size_t& length) override
         {
+            if (length < blob.size())
+            {
+                length = blob.size();
+                return ESP_ERR_NVS_INVALID_LENGTH;
+            }
+            std::copy(blob.begin(), blob.end(), result);
+            length = blob.size();
             return ESP_OK;
         }
 
-        esp_err_t WriteBlobWhileInReadWriteMode(std::string_view, const uint8_t*, size_t) override
+        esp_err_t WriteBlobWhileInReadWriteMode(std::string_view, const uint8_t* data, size_t length) override
         {
+            blob.assign(data, data + length);
             return ESP_OK;
         }
+
+        EReadWriteMode lastMode = EReadWriteMode::ReadOnly;
+        esp_err_t flashInitResult = ESP_OK;
+        esp_err_t flashEraseResult = ESP_OK;
+        size_t flashEraseCalls = 0;
+        uint8_t uint8Value = 0;
+        uint16_t uint16Value = 0;
+        uint32_t uint32Value = 0;
+        std::vector<uint8_t> blob;
+        std::string value;
     };
 
     class NvsTest : public ::testing::Test {
     protected:
-        void SetUp() override
-        {
-            // No actions required.
-        }
+        M90::UnitTests::TestAssert assertion;
+        TestableNvs nvs{ assertion };
+        M80::Nvs::INvs& service = nvs;
+    };
 
-        void TearDown() override
-        {
-            // No actions required.
-        }
-
-        TestableNvs nvs;
+    class TestWindowsNvs : public M80::Nvs::WindowsNvs
+    {
+    public:
+        using M80::Nvs::WindowsNvs::WindowsNvs;
+        using M80::Nvs::WindowsNvs::FlashErase;
     };
 
     // Test initial default state
@@ -155,22 +195,130 @@ namespace M80::NvsTests
 
     // Test transition check: GoingFromReadOnlyToReadWrite
     TEST_F(NvsTest, GoingFromReadOnlyToReadWriteTransition) {
-        // Default is ReadOnly
         EXPECT_EQ(nvs.GetReadWriteMode(), TestableNvs::ReadWriteMode::ReadOnly);
-
-        // Transition from ReadOnly to ReadWrite should return true
         EXPECT_TRUE(nvs.GoingFromReadOnlyToReadWrite(TestableNvs::ReadWriteMode::ReadWrite));
-
-        // Transition from ReadOnly to ReadOnly should return false
         EXPECT_FALSE(nvs.GoingFromReadOnlyToReadWrite(TestableNvs::ReadWriteMode::ReadOnly));
 
-        // Change current state to ReadWrite
         nvs.SetReadWriteMode(TestableNvs::ReadWriteMode::ReadWrite);
-
-        // Transition from ReadWrite to ReadWrite should return false
         EXPECT_FALSE(nvs.GoingFromReadOnlyToReadWrite(TestableNvs::ReadWriteMode::ReadWrite));
-
-        // Transition from ReadWrite to ReadOnly should return false
         EXPECT_FALSE(nvs.GoingFromReadOnlyToReadWrite(TestableNvs::ReadWriteMode::ReadOnly));
+    }
+
+    TEST_F(NvsTest, ReadsAndWritesThroughInterface)
+    {
+        service.SetPartition("partition");
+        service.SetNamespace("settings");
+        EXPECT_EQ(service.WriteString("key", "value"), ESP_OK);
+        EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadWrite);
+
+        std::string result;
+        EXPECT_EQ(service.ReadString("key", result), ESP_OK);
+        EXPECT_EQ(result, "value");
+        EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadOnly);
+    }
+
+    TEST_F(NvsTest, ErasesFlashAfterRecoverableInitializationErrors)
+    {
+        nvs.flashInitResult = ESP_ERR_NVS_NO_FREE_PAGES;
+        EXPECT_EQ(service.Initialize(), ESP_OK);
+        EXPECT_EQ(nvs.flashEraseCalls, 1U);
+    }
+
+    TEST_F(NvsTest, ReadsAndWritesEveryNumericAndBlobTypeThroughInterface)
+    {
+        EXPECT_EQ(service.WriteUint8("u8", 0xA5), ESP_OK);
+        EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadWrite);
+        EXPECT_EQ(service.WriteUint16("u16", 0x1234), ESP_OK);
+        EXPECT_EQ(service.WriteUint32("u32", 0x12345678), ESP_OK);
+
+        uint8_t value8 = 0;
+        uint16_t value16 = 0;
+        uint32_t value32 = 0;
+        EXPECT_EQ(service.ReadUint8("u8", value8), ESP_OK);
+        EXPECT_EQ(value8, 0xA5);
+        EXPECT_EQ(service.ReadUint16("u16", value16), ESP_OK);
+        EXPECT_EQ(value16, 0x1234);
+        EXPECT_EQ(service.ReadUint32("u32", value32), ESP_OK);
+        EXPECT_EQ(value32, 0x12345678U);
+        EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadOnly);
+
+        const std::array<uint8_t, 3> written{ 1, 2, 3 };
+        EXPECT_EQ(service.WriteBlob("blob", written.data(), written.size()), ESP_OK);
+        std::array<uint8_t, 3> read{};
+        size_t length = read.size();
+        EXPECT_EQ(service.ReadBlob("blob", read.data(), length), ESP_OK);
+        EXPECT_EQ(read, written);
+        EXPECT_EQ(length, written.size());
+        EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadOnly);
+    }
+
+    TEST(WindowsNvsTest, PersistsTypedValuesAndReportsBlobLengthErrors)
+    {
+        M90::UnitTests::TestAssert assertion;
+        TestWindowsNvs implementation{ assertion };
+        M80::Nvs::INvs& nvs = implementation;
+        const std::string partition = "UnitTests";
+        const std::string nameSpace = "case_" + std::to_string(
+            std::chrono::steady_clock::now().time_since_epoch().count());
+        nvs.SetPartition(partition);
+        nvs.SetNamespace(nameSpace);
+
+        ASSERT_EQ(nvs.Initialize(), ESP_OK);
+        ASSERT_EQ(nvs.WriteString("text", "value"), ESP_OK);
+        ASSERT_EQ(nvs.WriteUint8("u8", 0xA5), ESP_OK);
+        ASSERT_EQ(nvs.WriteUint16("u16", 0x1234), ESP_OK);
+        ASSERT_EQ(nvs.WriteUint32("u32", 0x12345678), ESP_OK);
+        const std::array<uint8_t, 4> expectedBlob{ 1, 2, 0x80, 0xFF };
+        ASSERT_EQ(nvs.WriteBlob("blob", expectedBlob.data(), expectedBlob.size()), ESP_OK);
+
+        std::string text;
+        uint8_t value8 = 0;
+        uint16_t value16 = 0;
+        uint32_t value32 = 0;
+        EXPECT_EQ(nvs.ReadString("text", text), ESP_OK);
+        EXPECT_EQ(text, "value");
+        EXPECT_EQ(nvs.ReadString("missing", text), ESP_ERR_NVS_NOT_FOUND);
+        EXPECT_TRUE(text.empty());
+        ASSERT_EQ(nvs.WriteString("empty", ""), ESP_OK);
+        EXPECT_EQ(nvs.ReadString("empty", text), ESP_OK);
+        EXPECT_TRUE(text.empty());
+        EXPECT_EQ(nvs.ReadUint8("u8", value8), ESP_OK);
+        EXPECT_EQ(value8, 0xA5);
+        EXPECT_EQ(nvs.ReadUint16("u16", value16), ESP_OK);
+        EXPECT_EQ(value16, 0x1234);
+        EXPECT_EQ(nvs.ReadUint32("u32", value32), ESP_OK);
+        EXPECT_EQ(value32, 0x12345678U);
+
+        std::array<uint8_t, 2> tooSmall{};
+        size_t length = tooSmall.size();
+        EXPECT_EQ(nvs.ReadBlob("blob", tooSmall.data(), length), ESP_ERR_NVS_INVALID_LENGTH);
+        EXPECT_EQ(length, expectedBlob.size());
+        std::array<uint8_t, 4> readBlob{};
+        length = readBlob.size();
+        EXPECT_EQ(nvs.ReadBlob("blob", readBlob.data(), length), ESP_OK);
+        EXPECT_EQ(readBlob, expectedBlob);
+        length = 1;
+        EXPECT_EQ(nvs.ReadBlob("missing", readBlob.data(), length), ESP_ERR_NVS_NOT_FOUND);
+        EXPECT_EQ(length, 0U);
+
+        ASSERT_EQ(nvs.WriteBlob("short", expectedBlob.data(), 2), ESP_OK);
+        EXPECT_EQ(nvs.ReadUint32("short", value32), ESP_FAIL);
+        ASSERT_EQ(nvs.WriteBlob("short", expectedBlob.data(), 1), ESP_OK);
+        EXPECT_EQ(nvs.ReadUint16("short", value16), ESP_FAIL);
+        ASSERT_EQ(nvs.WriteBlob("short", expectedBlob.data(), 0), ESP_OK);
+        EXPECT_EQ(nvs.ReadUint8("short", value8), ESP_FAIL);
+
+        const auto blockedPath = std::filesystem::path("Storage") / partition / nameSpace / "blocked";
+        ASSERT_TRUE(std::filesystem::create_directory(blockedPath));
+        EXPECT_EQ(nvs.WriteBlob("blocked", expectedBlob.data(), expectedBlob.size()), ESP_FAIL);
+
+        EXPECT_EQ(nvs.EraseKey("blob"), ESP_OK);
+        EXPECT_EQ(nvs.EraseKey("blob"), ESP_FAIL);
+        EXPECT_EQ(nvs.EraseNamespace(), ESP_OK);
+        EXPECT_EQ(implementation.FlashErase(), ESP_OK);
+        EXPECT_EQ(nvs.Close(), ESP_OK);
+        EXPECT_EQ(nvs.CommitAndClose(), ESP_OK);
+        std::error_code error;
+        std::filesystem::remove(std::filesystem::path("Storage") / partition, error);
     }
 }

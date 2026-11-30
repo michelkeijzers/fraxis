@@ -15,7 +15,7 @@
 #include "../../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/I2c/DateTime/Ds3231DeviceDriver.hpp"
+#include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 
 
 namespace M60::I2s

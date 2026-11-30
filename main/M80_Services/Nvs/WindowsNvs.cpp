@@ -46,7 +46,7 @@ namespace M80::Nvs
         auto path = GetKeyPath(key);
         if (!std::filesystem::exists(path))
         {
-            return false;
+            return ESP_ERR_NVS_NOT_FOUND;
         }
 
         const auto size = static_cast<size_t>(std::filesystem::file_size(path));
@@ -54,11 +54,11 @@ namespace M80::Nvs
         std::ifstream file(path, std::ios::binary);
         if (!file.is_open())
         {
-            return false;
+            return ESP_FAIL;
         }
 
         file.read(value.data(), static_cast<std::streamsize>(size));
-        return static_cast<bool>(file);
+        return file.gcount() == static_cast<std::streamsize>(size) ? ESP_OK : ESP_FAIL;
     }
 
     esp_err_t WindowsNvs::WriteStringWhileInReadWriteMode(

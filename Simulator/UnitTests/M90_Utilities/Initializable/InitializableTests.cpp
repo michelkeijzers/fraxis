@@ -7,7 +7,6 @@
 
 namespace M90::InitializableTests
 {
-    // Concrete test subclass matching the void Initialize() signature from IInitializable
     class TestInitializable : public M90::Initializable::Initializable
     {
     public:
@@ -17,32 +16,15 @@ namespace M90::InitializableTests
         }
     };
 
-    class InitializableTest : public ::testing::Test
+    TEST(InitializableTest, InitializeAndStateAreAccessibleThroughInterface)
     {
-    protected:
-        void SetUp() override
-        {
-            // No specific setup required for these tests
-        }
+        TestInitializable implementation;
+        M90::Initializable::IInitializable& initializable = implementation;
 
-        void TearDown() override
-        {
-            // No specific teardown required for these tests
-        }
-    };
-
-    TEST_F(InitializableTest, InitialStateIsNotInitialized)
-    {
-        TestInitializable initObj;
-        EXPECT_FALSE(initObj.IsInitialized());
-    }
-
-    TEST_F(InitializableTest, MarkInitializedSetsStateToInitialized)
-    {
-        TestInitializable initObj;
-
-        initObj.MarkInitialized();
-
-        EXPECT_TRUE(initObj.IsInitialized());
+        EXPECT_FALSE(initializable.IsInitialized());
+        initializable.Initialize();
+        EXPECT_TRUE(initializable.IsInitialized());
+        initializable.MarkInitialized();
+        EXPECT_TRUE(initializable.IsInitialized());
     }
 }

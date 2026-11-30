@@ -48,9 +48,9 @@
 #include "../../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Max53987a/Max53987aDeviceModel.hpp"
 #include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
-#include "../../M50_DeviceModels/I2c/DateTime/DateTimeDeviceModel.hpp"
+#include "../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
-#include "../../M60_DeviceDrivers/I2c/DateTime/Ds3231DeviceDriver.hpp"
+#include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M81_RtosServices/Rtos/Rtos.hpp"
@@ -186,7 +186,6 @@ void Builder::Build()
         GetContext().GetQueues().GetPassiveBuzzerQueue(),
         GetContext().GetDomainModels().GetPassiveBuzzer(),
         GetContext().GetDomainModels().GetMicroSdCard(),
-        GetContext().GetDomainModels().GetDateTimeModel(),
         assert,
         log,
         stringUtilities);
@@ -365,8 +364,8 @@ void Builder::BuildDomainModelsContext(
 
     GetContext().GetDomainModels().SetDateTimeModel(
         std::make_unique<M40::I2c::DateTimeModel>(
-            GetContext().GetDeviceModels().GetSpecificTypedDateTimeDeviceModel(),
-            GetContext().GetDeviceModels().GetDateTimeDeviceModel(),
+            GetContext().GetDeviceModels().GetSpecificTypedDs3231DeviceModel(),
+            GetContext().GetDeviceModels().GetDs3231DeviceModel(),
             assert,
             log));
 }
@@ -395,7 +394,6 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
     PassiveBuzzerQueue& passiveBuzzerQueue,
     M40::PassiveBuzzer::PassiveBuzzer& passiveBuzzer,
     M40::Spi::MicroSdCard& microSdCard,
-    M40::I2c::DateTimeModel& dateTimeModel,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities)
@@ -468,16 +466,15 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             log,
             stringUtilities,
             spiOutputQueue,
-            microSdCard)
-
+            microSdCard),
         std::make_unique<M40::I2c::DateTime::DateTimeInputQueueWriter>(
             GetContext().GetQueues().GetDateTimeInputQueue(),
-            dateTimeModel,
+            GetContext().GetDeviceModels().GetDs3231DeviceModel(),
             assert,
             log),
         std::make_unique<M40::I2c::DateTime::DateTimeOutputQueueReader>(
             GetContext().GetQueues().GetDateTimeOutputQueue(),
-            dateTimeModel,
+            GetContext().GetDeviceModels().GetDs3231DeviceModel(),
             assert,
             log)
     );
@@ -559,10 +556,10 @@ void Builder::BuildDeviceModelsContext(
         std::make_unique<M50::Spi::MicroSdCardDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2s::I2sDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2s::Inmp1441DeviceModel>(assert, log, stringUtilities),
-        std::make_unique<M50::I2c::DateTimeDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2s::Max53987aDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>(
-            assert, log, stringUtilities));
+            assert, log, stringUtilities),
+        std::make_unique<M50::I2c::Ds3231DeviceModel>(assert, log, stringUtilities));
 }
 
 void Builder::BuildDeviceDriversContext(
@@ -671,14 +668,15 @@ void Builder::BuildDeviceDriversContext(
     
     // Passive buzzer.
     deviceDriversContext.SetPassiveBuzzerDeviceDriver(
+        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(assert, stringUtilities));
 
     // DS3231 RTC.
     deviceDriversContext.SetDs3231DeviceDriver(
         std::make_unique<M60::I2c::DateTime::Ds3231DeviceDriver>(
             i2cDeviceDriver,
             assert,
-            GetContext().GetServices().GetLog()));
-        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(assert, stringUtilities));
+            GetContext().GetUtilities().GetLog(),
+            stringUtilities));
 }
 
 void Builder::BuildQueuesContext(
@@ -698,8 +696,8 @@ void Builder::BuildQueuesContext(
     auto sevenSegmentsDisplaysQueue = std::make_unique<SevenSegmentsDisplaysQueue>();
 
     ServicesContext& servicesContext = GetContext().GetServices();
-    auto dateTimeInputQueue = std::make_unique<DateTimeInputQueue>();
-    auto dateTimeOutputQueue = std::make_unique<DateTimeOutputQueue>();
+    auto dateTimeInputQueue = std::make_unique<M30::DateTime::DateTimeInputQueue>();
+    auto dateTimeOutputQueue = std::make_unique<M30::DateTime::DateTimeOutputQueue>();
     auto* i2cInputRtosQueue  = servicesContext.GetRtos().CreateQueue(
         I2cInputQueue::MESSAGE_QUEUE_LENGTH,
         I2cInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
@@ -725,18 +723,16 @@ void Builder::BuildQueuesContext(
         I2sOutputQueue::MESSAGE_QUEUE_LENGTH, 
         I2sOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* dateTimeInputRtosQueue = servicesContext.GetRtos().CreateQueue(
-        DateTimeInputQueue::MESSAGE_QUEUE_LENGTH,
-        DateTimeInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+        M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_LENGTH,
+        M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* dateTimeOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
-        DateTimeOutputQueue::MESSAGE_QUEUE_LENGTH,
-        DateTimeOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+        M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_LENGTH,
+        M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* passiveBuzzerRtosQueue = servicesContext.GetRtos().CreateQueue(
         PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH, 
         PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* sevenSegmentsDisplaysRtosQueue = servicesContext.GetRtos().CreateQueue(
-    dateTimeInputQueue->SetRtosQueue(*dateTimeInputRtosQueue);
-    dateTimeOutputQueue->SetRtosQueue(*dateTimeOutputRtosQueue);
-        I2sOutputQueue::MESSAGE_QUEUE_LENGTH, 
+        SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH,
         SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE);
 
     i2cInputQueue->SetRtosQueue(*i2cInputRtosQueue);
@@ -747,6 +743,8 @@ void Builder::BuildQueuesContext(
     diagnosticsQueue->SetRtosQueue(*diagnosticsRtosQueue);
     i2sInputQueue->SetRtosQueue(*i2sInputRtosQueue);
     i2sOutputQueue->SetRtosQueue(*i2sOutputRtosQueue);
+    dateTimeInputQueue->SetRtosQueue(*dateTimeInputRtosQueue);
+    dateTimeOutputQueue->SetRtosQueue(*dateTimeOutputRtosQueue);
     passiveBuzzerQueue->SetRtosQueue(*passiveBuzzerRtosQueue);
     sevenSegmentsDisplaysQueue->SetRtosQueue(*sevenSegmentsDisplaysRtosQueue);
 
@@ -764,9 +762,9 @@ void Builder::BuildQueuesContext(
         std::move(diagnosticsQueue),
         std::move(diagnosticsQueueWriter),
         std::move(passiveBuzzerQueue),
+        std::move(sevenSegmentsDisplaysQueue),
         std::move(dateTimeInputQueue),
-        std::move(dateTimeOutputQueue),
-        std::move(sevenSegmentsDisplaysQueue));
+        std::move(dateTimeOutputQueue));
 }
 
 void Builder::BuildTasksContext(

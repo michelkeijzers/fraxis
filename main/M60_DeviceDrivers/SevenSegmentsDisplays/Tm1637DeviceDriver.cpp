@@ -13,8 +13,8 @@ namespace M60::SevenSegmentsDisplays
         M90::String::IStringUtilities& stringUtilities)
     :
         DeviceDriver(assert, stringUtilities),
-        _dataPin(0),
-        _clockPin(0),
+        _dataPin(dataPin),
+        _clockPin(clockPin),
         _gpio(gpio)
     {
         assert.IsEsp32Pin(Types::ETaskId::I2cTask, uint8_t(clockPin), "Clock pin");

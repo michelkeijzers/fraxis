@@ -391,6 +391,15 @@
     <ClCompile Include="M80_Services\I2s\I2sTests.cpp">
       <Filter>M80_Services\I2s</Filter>
     </ClCompile>
+    <ClCompile Include="M80_Services\Rmt\RmtTests.cpp">
+      <Filter>M80_Services\Rmt</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Spi\SpiTests.cpp">
+      <Filter>M80_Services\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Uart\UartTests.cpp">
+      <Filter>M80_Services\Uart</Filter>
+    </ClCompile>
     <ClCompile Include="M80_Services\Nvs\NvsTests.cpp">
       <Filter>M80_Services\Nvs</Filter>
     </ClCompile>
@@ -581,6 +590,27 @@
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\I2c\Lcd2004</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\I2s\I2sDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\Ws28xx\Ws28xxDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\Ws28xx</Filter>
+    </ClCompile>
     <ClCompile Include="M60_DeviceDrivers\DeviceDriverTests.cpp">
       <Filter>M60_DeviceDrivers</Filter>
     </ClCompile>
@@ -589,6 +619,12 @@
     </ClCompile>
     <ClCompile Include="M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegateTests.cpp">
       <Filter>M60_DeviceDrivers\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2s\I2sDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\PassiveBuzzer</Filter>
     </ClCompile>
     <ClCompile Include="M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriverTests.cpp">
       <Filter>M60_DeviceDrivers\I2c\Lcd2004</Filter>
@@ -617,6 +653,215 @@
     <ClCompile Include="M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriverTests.cpp">
       <Filter>M60_DeviceDrivers\Spi\MicroSdCard</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp" />
+    <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />
+    <ClCompile Include="M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriverTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Unittests.h" />
@@ -1185,6 +1430,272 @@
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
+    <ClInclude Include="..\..\main\**\*.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="M90_Utilities">
@@ -1268,6 +1779,12 @@
     <Filter Include="M60_DeviceDrivers\I2c">
       <UniqueIdentifier>{1db5633a-d8c2-49c0-9073-38870b6b6e1d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="M60_DeviceDrivers\I2s">
+      <UniqueIdentifier>{b85d8d2a-9683-4f69-89fa-53c6c54f7d8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\PassiveBuzzer">
+      <UniqueIdentifier>{dbe93423-2853-41bd-9a9f-d143f7637754}</UniqueIdentifier>
+    </Filter>
     <Filter Include="M60_DeviceDrivers\Spi">
       <UniqueIdentifier>{14f0a89a-08b1-436b-b3ec-c0bf0f01530f}</UniqueIdentifier>
     </Filter>
@@ -1288,6 +1805,39 @@
     </Filter>
     <Filter Include="M60_DeviceDrivers\Spi\MicroSdCard">
       <UniqueIdentifier>{af85017d-1bd7-4b36-8345-a75ef80da16e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels">
+      <UniqueIdentifier>{0b74cdb9-237c-43f5-a835-51f51ba38d64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2s">
+      <UniqueIdentifier>{a5026bc2-943a-4f20-8ea9-f0f84072c521}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\PassiveBuzzer">
+      <UniqueIdentifier>{b0e57574-5dda-4c3a-9181-fcd3d80de388}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2c">
+      <UniqueIdentifier>{caa5d2fd-56c5-48a2-bc54-21b8c2c32c4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2c\Mcp23017">
+      <UniqueIdentifier>{17dbe81f-4200-4fc7-b1c6-3555139de814}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2c\Lcd2004">
+      <UniqueIdentifier>{e8c45764-f764-498a-b150-d852719df6a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\SevenSegmentsDisplays">
+      <UniqueIdentifier>{781a07c6-9bd0-4de5-8e10-8020d8c31e5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637">
+      <UniqueIdentifier>{5c7eec67-e872-4468-a682-4d02f725fa7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\Ws28xx">
+      <UniqueIdentifier>{f3e86e34-b784-4be6-9903-d947685006a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\Spi">
+      <UniqueIdentifier>{fe3f0714-9877-4d5e-a5c8-f89df7ba5775}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\Spi\MicroSdCard">
+      <UniqueIdentifier>{2f67b0a7-a325-41c5-8a8b-03d4989feaca}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

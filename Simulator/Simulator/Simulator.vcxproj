@@ -242,6 +242,9 @@
     <ClInclude Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\Types.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\DomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp" />
@@ -275,6 +278,8 @@
     <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\IDs3231DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\ILcd2004DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\IMcp23017DeviceModel.hpp" />
@@ -295,6 +300,7 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\IWs28xxDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\II2cDeviceDriver.hpp" />
@@ -483,6 +489,8 @@
     <ClCompile Include="..\..\main\M25_Menu\States\HighscoresStates.cpp" />
     <ClCompile Include="..\..\main\M25_Menu\States\SettingsStates.cpp" />
     <ClCompile Include="..\..\main\M25_Menu\States\States.cpp" />
+    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.cpp" />
+    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\I2c\I2cInputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.cpp" />
@@ -498,6 +506,9 @@
     <ClCompile Include="..\..\main\M30_Messages\Spi\SpiInputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\DomainModel.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.cpp" />
@@ -523,6 +534,7 @@
     <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\DeviceModel.cpp" />
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.cpp" />
@@ -535,6 +547,7 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\DeviceDriver.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.cpp" />

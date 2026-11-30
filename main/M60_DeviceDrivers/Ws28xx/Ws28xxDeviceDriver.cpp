@@ -24,6 +24,7 @@ namespace M60::Ws28xx
     void Ws28xxDeviceDriver::Initialize()
     {
         _ws2812Rmt.Initialize();
+        MarkInitialized();
     }
 
     void Ws28xxDeviceDriver::SetWs28xxDeviceModel(

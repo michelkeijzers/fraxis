@@ -152,7 +152,11 @@ namespace M50::SevenSegmentsDisplays
 
         if (_auxiliarySegments[index])
         {
-            segmentsValue &= 0x80;
+            segmentsValue &= 0x7F;
+        }
+        else
+        {
+            segmentsValue |= 0x80;
         }
         return segmentsValue;
     }

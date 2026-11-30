@@ -14,7 +14,7 @@ namespace M90::Log
     class ILog;
 }
 
-namespace M40::I2c
+namespace M40::I2c::DateTime
 {
     class DateTimeInputQueueWriter : public DomainModel
     {
