@@ -10,6 +10,8 @@
 #include "../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
 #include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
 #include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
+#include "../../M40_DomainModels/I2c/DateTime/DateTimeInputQueueWriter.hpp"
+#include "../../M40_DomainModels/I2c/DateTime/DateTimeOutputQueueReader.hpp"
 #include <memory>
 
 class DomainModelsQueueProcessorsContext
@@ -42,7 +44,9 @@ public:
         std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> 
             sevenSegmentsDisplaysQueueReader,
         std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
-        std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader);
+        std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader,
+        std::unique_ptr<M40::I2c::DateTime::DateTimeInputQueueWriter> dateTimeInputQueueWriter,
+        std::unique_ptr<M40::I2c::DateTime::DateTimeOutputQueueReader> dateTimeOutputQueueReader);
 
     DiagnosticsQueueReader& GetDiagnosticsQueueReader();
 
@@ -64,6 +68,10 @@ public:
     M40::Spi::SpiInputQueueWriter& GetSpiInputQueueWriter();
 
     M40::Spi::SpiOutputQueueReader& GetSpiOutputQueueReader();
+
+    M40::I2c::DateTime::DateTimeInputQueueWriter& GetDateTimeInputQueueWriter();
+
+    M40::I2c::DateTime::DateTimeOutputQueueReader& GetDateTimeOutputQueueReader();
 
 private:
     std::unique_ptr< DiagnosticsQueueReader> _diagnosticsQueueReader = nullptr;
@@ -87,4 +95,10 @@ private:
     std::unique_ptr<M40::Spi::SpiInputQueueWriter> _spiInputQueueWriter = nullptr;
 
     std::unique_ptr<M40::Spi::SpiOutputQueueReader> _spiOutputQueueReader = nullptr;
+
+    std::unique_ptr<M40::I2c::DateTime::DateTimeInputQueueWriter> 
+        _dateTimeInputQueueWriter = nullptr;
+
+    std::unique_ptr<M40::I2c::DateTime::DateTimeOutputQueueReader> 
+        _dateTimeOutputQueueReader = nullptr;
 };

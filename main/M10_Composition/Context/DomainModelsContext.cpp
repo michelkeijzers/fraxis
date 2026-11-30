@@ -84,6 +84,12 @@ void DomainModelsContext::SetPassiveBuzzer(
     _passiveBuzzer = std::move(passiveBuzzer);
 }
 
+void DomainModelsContext::SetDateTimeModel(
+    std::unique_ptr<M40::I2c::DateTimeModel> dateTimeModel)
+{
+    _dateTimeModel = std::move(dateTimeModel);
+}
+
 M40::I2c::Lcd2004& DomainModelsContext::GetLcd2004()
 {
     return *_lcd2004;
@@ -153,4 +159,9 @@ M40::I2s::I2sMixer& DomainModelsContext::GetI2sMixer()
 M40::PassiveBuzzer::PassiveBuzzer& DomainModelsContext::GetPassiveBuzzer()
 {
     return *_passiveBuzzer;
+}
+
+M40::I2c::DateTimeModel& DomainModelsContext::GetDateTimeModel()
+{
+    return *_dateTimeModel;
 }

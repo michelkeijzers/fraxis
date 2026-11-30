@@ -52,6 +52,7 @@ public:
 
     static constexpr uint32_t I2C_FREQUENCY        = DeviceConstants::I2C_FREQUENCY_STANDARD_MODE;
     static constexpr uint8_t  I2C_ADDRESS_MCP23017 = 0x20;
+    static constexpr uint8_t  I2C_ADDRESS_DS3231   = 0x68;
     static constexpr uint8_t  I2C_ADDRESS_LCD2004  = 0x27;
 
     // I2S

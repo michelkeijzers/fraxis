@@ -7,6 +7,7 @@
 #include "../../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Max53987a/Max53987aDeviceModel.hpp"
 #include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
+#include "../../M50_DeviceModels/I2c/DateTime/DateTimeDeviceModel.hpp"
 #include "DeviceModelsContext.hpp"
 
 DeviceModelsContext::DeviceModelsContext()
@@ -21,7 +22,8 @@ DeviceModelsContext::DeviceModelsContext()
     _i2sDeviceModel(nullptr),
     _inmp1441DeviceModel(nullptr),
     _max53987aDeviceModel(nullptr),
-    _passiveBuzzerDeviceModel(nullptr)
+    _passiveBuzzerDeviceModel(nullptr),
+    _dateTimeDeviceModel(nullptr)
 {
     // No functionality required
 }
@@ -42,7 +44,8 @@ void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
     std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
     std::unique_ptr<M50::I2s::Max53987aDeviceModel> max53987aDeviceModel,
-    std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> passiveBuzzerDeviceModel)
+    std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> passiveBuzzerDeviceModel,
+    std::unique_ptr<M50::I2c::DateTimeDeviceModel> dateTimeDeviceModel)
 {
     _lcd2004DeviceModel = std::move(lcd2004DeviceModel);
     _mcp23017DeviceModel = std::move(mcp23017DeviceModel);
@@ -55,6 +58,7 @@ void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
     _inmp1441DeviceModel = std::move(inmp1441DeviceModel);
     _max53987aDeviceModel = std::move(max53987aDeviceModel);
     _passiveBuzzerDeviceModel = std::move(passiveBuzzerDeviceModel);
+    _dateTimeDeviceModel = std::move(dateTimeDeviceModel);
 }
 
 M50::I2c::ILcd2004DeviceModel& DeviceModelsContext::GetSpecificTypedLcd2004DeviceModel()
@@ -171,4 +175,14 @@ M50::PassiveBuzzer::IPassiveBuzzerDeviceModel&
 M50::IDeviceModel& DeviceModelsContext::GetPassiveBuzzerDeviceModel()
 {
     return *_passiveBuzzerDeviceModel;
+}
+
+M50::I2c::IDateTimeDeviceModel& DeviceModelsContext::GetSpecificTypedDateTimeDeviceModel()
+{
+    return *_dateTimeDeviceModel;
+}
+
+M50::IDeviceModel& DeviceModelsContext::GetDateTimeDeviceModel()
+{
+    return *_dateTimeDeviceModel;
 }

@@ -10,6 +10,8 @@
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
+#include "../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
+#include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
 #include "../../M81_RtosServices/RtosTask/RtosTask.hpp"
 
 QueuesContext::QueuesContext()
@@ -24,7 +26,9 @@ QueuesContext::QueuesContext()
     _passiveBuzzerQueue(nullptr),
     _sevenSegmentsDisplaysQueue(nullptr),
     _spiInputQueue(nullptr),
-    _spiOutputQueue(nullptr)
+    _spiOutputQueue(nullptr),
+    _dateTimeInputQueue(nullptr),
+    _dateTimeOutputQueue(nullptr)
 {
     // No functionality required.
 }
@@ -42,7 +46,9 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
     std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
     std::unique_ptr<PassiveBuzzerQueue> passiveBuzzerQueue,
-    std::unique_ptr< SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue)
+    std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
+    std::unique_ptr<DateTimeInputQueue> dateTimeInputQueue,
+    std::unique_ptr<DateTimeOutputQueue> dateTimeOutputQueue)
 {
     _i2cInputQueue = std::move(i2cInputQueue);
     _i2cOutputQueue = std::move(i2cOutputQueue);
@@ -55,6 +61,8 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     _diagnosticsQueueWriter = std::move(diagnosticsQueueWriter);
     _passiveBuzzerQueue = std::move(passiveBuzzerQueue);
     _sevenSegmentsDisplaysQueue = std::move(sevenSegmentsDisplaysQueue);
+    _dateTimeInputQueue = std::move(dateTimeInputQueue);
+    _dateTimeOutputQueue = std::move(dateTimeOutputQueue);
 }
 
 I2cInputQueue& QueuesContext::GetI2cInputQueue()
@@ -111,4 +119,14 @@ PassiveBuzzerQueue& QueuesContext::GetPassiveBuzzerQueue()
 SevenSegmentsDisplaysQueue& QueuesContext::GetSevenSegmentsDisplaysQueue()
 {
     return *_sevenSegmentsDisplaysQueue;
+}
+
+DateTimeInputQueue& QueuesContext::GetDateTimeInputQueue()
+{
+    return *_dateTimeInputQueue;
+}
+
+DateTimeOutputQueue& QueuesContext::GetDateTimeOutputQueue()
+{
+    return *_dateTimeOutputQueue;
 }

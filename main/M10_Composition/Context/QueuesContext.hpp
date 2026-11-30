@@ -14,6 +14,8 @@ class DiagnosticsQueue;
 class DiagnosticsQueueWriter;
 class PassiveBuzzerQueue;
 class SevenSegmentsDisplaysQueue;
+class DateTimeInputQueue;
+class DateTimeOutputQueue;
 
 class QueuesContext
 {
@@ -45,7 +47,9 @@ public:
         std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
         std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
         std::unique_ptr<PassiveBuzzerQueue> passiveBuzzerQueue,
-        std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue);
+        std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
+        std::unique_ptr<DateTimeInputQueue> dateTimeInputQueue,
+        std::unique_ptr<DateTimeOutputQueue> dateTimeOutputQueue);
 
     DiagnosticsQueue& GetDiagnosticsQueue();
 
@@ -69,6 +73,10 @@ public:
 
     SpiOutputQueue& GetSpiOutputQueue();
 
+    DateTimeInputQueue& GetDateTimeInputQueue();
+
+    DateTimeOutputQueue& GetDateTimeOutputQueue();
+
 private:
     std::unique_ptr<DiagnosticsQueue> _diagnosticsQueue;
 
@@ -91,4 +99,8 @@ private:
     std::unique_ptr<SpiInputQueue> _spiInputQueue;
 
     std::unique_ptr<SpiOutputQueue> _spiOutputQueue;
+
+    std::unique_ptr<DateTimeInputQueue> _dateTimeInputQueue;
+
+    std::unique_ptr<DateTimeOutputQueue> _dateTimeOutputQueue;
 };

@@ -1,0 +1,106 @@
+#include "Ds3231DeviceDriver.hpp"
+#include "../../I2c/I2cDeviceDriver.hpp"
+#include "../../../M81_RtosServices/RtosTask/IRtosTask.hpp"
+
+namespace M60::I2c::DateTime
+{
+    Ds3231DeviceDriver::Ds3231DeviceDriver(
+        M60::I2c::I2cDeviceDriver& i2cDeviceDriver,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
+    : _i2cAddress(0),
+      _i2cDeviceDriver(i2cDeviceDriver),
+      _rtosTask(nullptr),
+      _assert(assert),
+      _log(log),
+      _dateTimeDeviceModel(nullptr)
+    {
+    }
+
+    void Ds3231DeviceDriver::SetRtosTask(
+        M81::IRtosTask& rtosTask)
+    {
+        _rtosTask = &rtosTask;
+    }
+
+    void Ds3231DeviceDriver::SetI2cAddress(
+        uint8_t i2cAddress)
+    {
+        _i2cAddress = i2cAddress;
+    }
+
+    void Ds3231DeviceDriver::SetDateTimeDeviceModel(
+        M50::I2c::IDateTimeDeviceModel& dateTimeDeviceModel)
+    {
+        _dateTimeDeviceModel = &dateTimeDeviceModel;
+    }
+
+    void Ds3231DeviceDriver::Initialize()
+    {
+        // DS3231 initialization is minimal - just needs I2C to be initialized
+        MarkInitialized();
+    }
+
+    void Ds3231DeviceDriver::GetDateTime(
+        DateTime& dateTime)
+    {
+        uint8_t data[7];
+        ReadDateTimeRegisters(data);
+
+        dateTime.second = BcdToDecimal(data[0]);
+        dateTime.minute = BcdToDecimal(data[1]);
+        dateTime.hour = BcdToDecimal(data[2]);
+        dateTime.dayOfWeek = data[3];
+        dateTime.day = BcdToDecimal(data[4]);
+        dateTime.month = BcdToDecimal(data[5]);
+        dateTime.year = BcdToDecimal(data[6]) + 2000;
+    }
+
+    void Ds3231DeviceDriver::SetDateTime(
+        const DateTime& dateTime)
+    {
+        uint8_t data[7];
+        data[0] = DecimalToBcd(dateTime.second);
+        data[1] = DecimalToBcd(dateTime.minute);
+        data[2] = DecimalToBcd(dateTime.hour);
+        data[3] = dateTime.dayOfWeek;
+        data[4] = DecimalToBcd(dateTime.day);
+        data[5] = DecimalToBcd(dateTime.month);
+        data[6] = DecimalToBcd(dateTime.year - 2000);
+
+        WriteDateTimeRegisters(data);
+    }
+
+    float Ds3231DeviceDriver::GetTemperature()
+    {
+        uint8_t data[2];
+        _i2cDeviceDriver.ReadRegister(_i2cAddress, 0x11, data, 2);
+
+        int16_t rawTemp = (data[0] << 8) | data[1];
+        return rawTemp / 256.0f;
+    }
+
+    void Ds3231DeviceDriver::ReadDateTimeRegisters(
+        uint8_t* data)
+    {
+        _i2cDeviceDriver.ReadRegister(_i2cAddress, 0x00, data, 7);
+    }
+
+    void Ds3231DeviceDriver::WriteDateTimeRegisters(
+        const uint8_t* data)
+    {
+        _i2cDeviceDriver.WriteRegister(_i2cAddress, 0x00, data, 7);
+    }
+
+    uint8_t Ds3231DeviceDriver::DecimalToBcd(
+        uint8_t value)
+    {
+        return ((value / 10) << 4) + (value % 10);
+    }
+
+    uint8_t Ds3231DeviceDriver::BcdToDecimal(
+        uint8_t value)
+    {
+        return ((value >> 4) * 10) + (value & 0x0F);
+    }
+}

@@ -15,6 +15,7 @@
 #include "../../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
+#include "../../M60_DeviceDrivers/I2c/DateTime/Ds3231DeviceDriver.hpp"
 
 
 namespace M60::I2s
@@ -41,6 +42,14 @@ namespace M60
     namespace Ws28xx
     {
         class IWs2812Rmt;
+    }
+
+    namespace I2c
+    {
+        namespace DateTime
+        {
+            class Ds3231DeviceDriver;
+        }
     }
 }
 
@@ -112,6 +121,9 @@ public:
     void SetPassiveBuzzerDeviceDriver(
         std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> passiveBuzzerDeviceDriver);
     
+    void SetDs3231DeviceDriver(
+        std::unique_ptr<M60::I2c::DateTime::Ds3231DeviceDriver> ds3231DeviceDriver);
+    
     M60::I2c::II2cDeviceDriver& GetI2cTypedI2cDeviceDriver();
 
     M60::IDeviceDriver& GetI2cDeviceDriver();
@@ -179,6 +191,10 @@ public:
 
     M60::IDeviceDriver& GetPassiveBuzzerDeviceDriver();
 
+    M60::I2c::DateTime::Ds3231DeviceDriver& GetSpecificTypedDs3231DeviceDriver();
+
+    M60::IDeviceDriver& GetDs3231DeviceDriver();
+
 private:
     std::unique_ptr<M60::I2c::I2cDeviceDriver> _i2cDeviceDriver;
 
@@ -207,6 +223,8 @@ private:
     std::unique_ptr<M60::I2s::Max53987aDeviceDriver> _max53987aDeviceDriver;
 
     std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> _passiveBuzzerDeviceDriver;
+
+    std::unique_ptr<M60::I2c::DateTime::Ds3231DeviceDriver> _ds3231DeviceDriver;
 
     M90::Assert::IAssert &_assert;
 };

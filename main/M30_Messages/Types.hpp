@@ -65,6 +65,11 @@ public:
         Player2 = 2
     };
 
+    enum class EDateTimeId : uint8_t
+    {
+        Rtc = 0
+    };
+
     /// @brief Orientation of the led strips.
     /// @details The default is Horizontal.
     enum class ELedStripsOrientation : uint8_t

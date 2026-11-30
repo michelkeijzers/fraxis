@@ -15,6 +15,8 @@ namespace M50::I2c
     class Lcd2004DeviceModel;
     class IMcp23017DeviceModel;
     class Mcp23017DeviceModel;
+    class IDateTimeDeviceModel;
+    class DateTimeDeviceModel;
 }
 
 namespace M50::SevenSegmentsDisplays
@@ -86,7 +88,8 @@ public:
         std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
         std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
         std::unique_ptr<M50::I2s::Max53987aDeviceModel> max53987aDeviceModel,
-        std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> passiveBuzzerDeviceModel
+        std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> passiveBuzzerDeviceModel,
+        std::unique_ptr<M50::I2c::DateTimeDeviceModel> dateTimeDeviceModel
     );
 
     M50::I2c::ILcd2004DeviceModel& GetSpecificTypedLcd2004DeviceModel();
@@ -133,6 +136,10 @@ public:
 
     M50::IDeviceModel& GetPassiveBuzzerDeviceModel();
 
+    M50::I2c::IDateTimeDeviceModel& GetSpecificTypedDateTimeDeviceModel();
+
+    M50::IDeviceModel& GetDateTimeDeviceModel();
+
 private:
     std::unique_ptr<M50::I2c::Lcd2004DeviceModel> _lcd2004DeviceModel;
 
@@ -155,4 +162,6 @@ private:
     std::unique_ptr<M50::I2s::Max53987aDeviceModel> _max53987aDeviceModel;
 
     std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> _passiveBuzzerDeviceModel;
+
+    std::unique_ptr<M50::I2c::DateTimeDeviceModel> _dateTimeDeviceModel;
 };

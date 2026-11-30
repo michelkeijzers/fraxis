@@ -19,6 +19,7 @@ DeviceDriversContext::DeviceDriversContext(
     _inmp1441DeviceDriver(nullptr),
     _max53987aDeviceDriver(nullptr),
     _passiveBuzzerDeviceDriver(nullptr),
+    _ds3231DeviceDriver(nullptr),
     _assert(assert)
 {
     // No actions required.
@@ -109,6 +110,12 @@ void DeviceDriversContext::SetPassiveBuzzerDeviceDriver(
     std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> passiveBuzzerDeviceDriver)
 {
     _passiveBuzzerDeviceDriver = std::move(passiveBuzzerDeviceDriver);
+}
+
+void DeviceDriversContext::SetDs3231DeviceDriver(
+    std::unique_ptr<M60::I2c::DateTime::Ds3231DeviceDriver> ds3231DeviceDriver)
+{
+    _ds3231DeviceDriver = std::move(ds3231DeviceDriver);
 }
 
 M60::I2c::II2cDeviceDriver& DeviceDriversContext::GetI2cTypedI2cDeviceDriver()
@@ -263,4 +270,14 @@ M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver&
 M60::IDeviceDriver& DeviceDriversContext::GetPassiveBuzzerDeviceDriver()
 {
     return *_passiveBuzzerDeviceDriver;
+}
+
+M60::I2c::DateTime::Ds3231DeviceDriver& DeviceDriversContext::GetSpecificTypedDs3231DeviceDriver()
+{
+    return *_ds3231DeviceDriver;
+}
+
+M60::IDeviceDriver& DeviceDriversContext::GetDs3231DeviceDriver()
+{
+    return *_ds3231DeviceDriver;
 }

@@ -11,6 +11,8 @@ class I2cOutputQueue;
 class I2sInputQueue;
 class I2sOutputQueue;
 class SevenSegmentsDisplaysQueue;
+class DateTimeInputQueue;
+class DateTimeOutputQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
 class PassiveBuzzerQueue;
@@ -29,6 +31,9 @@ namespace M40::I2s
     class I2sInputQueueWriter;
     class SevenSegmentsDisplaysQueueReader;
 }
+    class DateTimeModel;
+    class DateTimeOutputQueueReader;
+    class DateTimeInputQueueWriter;
 
 namespace M40::Spi
 {
@@ -185,6 +190,7 @@ protected:
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
+        M40::I2c::DateTimeModel& dateTimeModel,
 
     virtual void BuildTaskDeviceDriversDelegates(
         M40::I2c::I2cInputQueueWriter& i2cInputQueueWriter,
@@ -201,6 +207,14 @@ protected:
         M90::Time::ITimeUtilities& timeUtilities);
 
     virtual void BuildQueuesContext(
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities);
+
+    virtual void BuildDateTimeDomainModelsQueueProcessorsContext(
+        DateTimeInputQueue& dateTimeInputQueue,
+        DateTimeOutputQueue& dateTimeOutputQueue,
+        M40::I2c::DateTimeModel& dateTimeModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);

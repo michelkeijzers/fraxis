@@ -29,6 +29,8 @@
 #include "../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 #include "../M50_DeviceModels/I2s/Inmp1441/IInmp1441DeviceModel.hpp"
 #include "../M50_DeviceModels/I2s/Max53987a/IMax53987aDeviceModel.hpp"
+#include "../M50_DeviceModels/I2c/DateTime/IDateTimeDeviceModel.hpp"
+#include "../M50_DeviceModels/I2c/DateTime/DateTimeDeviceModel.hpp"
 #include "../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../M60_DeviceDrivers/DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
@@ -40,6 +42,7 @@
 #include "../M60_DeviceDrivers/I2s/I2sDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
+#include "../M60_DeviceDrivers/I2c/DateTime/Ds3231DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../M80_Services/Nvs/INvs.hpp"
 #include "../M80_Services/Pwm/IPwm.hpp"
@@ -166,8 +169,9 @@ void Orchestrator::LinkDeviceModelsToDeviceDrivers()
         contextRef.GetDeviceModels().GetInmp1441DeviceModel());
 
     deviceDriversContext.GetMax53987aDeviceDriver().SetDeviceModel(
-        contextRef.GetDeviceModels().GetMax53987aDeviceModel());
 
+    deviceDriversContext.GetSpecificTypedDs3231DeviceDriver().SetDateTimeDeviceModel(
+        contextRef.GetDeviceModels().GetSpecificTypedDateTimeDeviceModel());
     deviceDriversContext.GetPassiveBuzzerDeviceDriver().SetDeviceModel(
         contextRef.GetDeviceModels().GetPassiveBuzzerDeviceModel());
 }
@@ -207,7 +211,8 @@ void Orchestrator::LinkDeviceDriversToI2sTask()
     deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetRtosTask(
         contextRef.GetTasks().GetI2sTask().GetRtosTask());
     deviceDriversContext.GetSpecificTypedPassiveBuzzerDeviceDriver().SetRtosTask(
-        contextRef.GetTasks().GetI2sTask().GetRtosTask());
+        contextRef.GetTasks().GetPassiveBuzzerTask().GetRtosTask());
+
 }
 
 /// @brief Links device drivers to device models.
@@ -255,6 +260,11 @@ void Orchestrator::LinkDeviceDriversToDeviceModels()
         _context->GetDeviceModels().GetTm1637DeviceModelPlayer2());
     tm1637DeviceDriverPlayer2.SetTm1637DeviceModel(
         _context->GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2());
+
+    auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
+    auto& dateTimeDeviceModel = static_cast<M50::I2c::DateTimeDeviceModel&>(
+        contextRef.GetDeviceModels().GetDateTimeDeviceModel());
+    dateTimeDeviceModel.SetDs3231DeviceDriver(ds3231DeviceDriver);
 }
 
 void Orchestrator::LinkServicesToQueues()
@@ -405,6 +415,12 @@ void Orchestrator::InitializeDevicesDrivers()
 
     deviceDriversContext.GetSpecificTypedPassiveBuzzerDeviceDriver().SetConfiguration(
         DeviceSettings::PIN_PASSIVE_BUZZER);
+
+    // DS3231 RTC.
+    auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
+    ds3231DeviceDriver.SetI2cAddress(DeviceSettings::I2C_ADDRESS_DS3231);
+    ds3231DeviceDriver.SetRtosTask(contextRef.GetTasks().GetI2cTask().GetRtosTask());
+    ds3231DeviceDriver.Initialize();
     deviceDriversContext.GetPassiveBuzzerDeviceDriver().Initialize();
 }
 
