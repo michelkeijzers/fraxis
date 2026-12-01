@@ -242,9 +242,8 @@
     <ClInclude Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\Types.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\DomainModel.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTime.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp" />
@@ -506,9 +505,7 @@
     <ClCompile Include="..\..\main\M30_Messages\Spi\SpiInputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\DomainModel.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.cpp" />

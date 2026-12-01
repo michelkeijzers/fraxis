@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../../../M30_Messages/Types.hpp"
 #include <cstdint>
 
 namespace M50::I2c
@@ -14,22 +15,11 @@ namespace M50::I2c
         virtual void SetI2cAddress(
             uint8_t i2cAddress) = 0;
 
-        struct DateTime
-        {
-            uint16_t year;
-            uint8_t month;
-            uint8_t day;
-            uint8_t hour;
-            uint8_t minute;
-            uint8_t second;
-            uint8_t dayOfWeek; // 1-7 (Sunday = 1)
-        };
-
-        [[nodiscard]] virtual DateTime GetDateTime() const = 0;
+        [[nodiscard]] virtual Types::DateTimeStamp GetDateTime() = 0;
 
         virtual void SetDateTime(
-            const DateTime& dateTime) = 0;
+            const Types::DateTimeStamp dateTimeStamp) = 0;
 
-        [[nodiscard]] virtual float GetTemperature() const = 0;
+        [[nodiscard]] virtual float GetTemperature() = 0;
     };
 }

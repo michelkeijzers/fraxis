@@ -68,7 +68,7 @@ namespace M50::Ds3231Tests
         M90::String::StringUtilities strings{ assertion };
         M80::I2c::WindowsI2c i2cService{ assertion };
         TestI2cDeviceDriver i2cDriver{ i2cService };
-        M60::I2c::DateTime::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
+        M60::I2c::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
         M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
         model.SetI2cAddress(0x68);
         model.SetDs3231DeviceDriver(driver);
@@ -76,7 +76,7 @@ namespace M50::Ds3231Tests
 
         EXPECT_EQ(model.GetI2cAddress(), 0x68);
         model.Initialize();
-        const M50::I2c::IDs3231DeviceModel::DateTime setDateTime{ 2026, 7, 28, 12, 34, 56, 3 };
+        const Types::DateTimeStamp setDateTime{ 2026, 7, 28, 12, 34, 56, 3 };
         model.SetDateTime(setDateTime);
         EXPECT_EQ(i2cDriver.lastWriteAddress, 0x68);
         EXPECT_EQ(i2cDriver.lastWriteRegister, 0x00);

@@ -1,4 +1,5 @@
 #include "Ds3231DeviceModel.hpp"
+#include "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
 #include "../../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 
 namespace M50::I2c
@@ -7,17 +8,17 @@ namespace M50::I2c
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
-    : DeviceModel(assert, log, stringUtilities),
-      _i2cAddress(0),
-      _dateTime({0, 0, 0, 0, 0, 0, 0}),
-      _temperature(0.0f),
-      _ds3231DeviceDriver(nullptr)
+    : 
+        DeviceModel(assert, log, stringUtilities),
+        _i2cAddress(0),
+        _dateTimeStamp(),
+        _temperature(0.0f),
+        _ds3231DeviceDriver(nullptr)
     {
+        // No functionality required.
     }
 
-    Ds3231DeviceModel::~Ds3231DeviceModel()
-    {
-    }
+    Ds3231DeviceModel::~Ds3231DeviceModel() = default;
 
     uint8_t Ds3231DeviceModel::GetI2cAddress() const
     {
@@ -30,44 +31,35 @@ namespace M50::I2c
     }
 
     void Ds3231DeviceModel::SetDs3231DeviceDriver(
-        M60::I2c::DateTime::Ds3231DeviceDriver& ds3231DeviceDriver)
+        M60::I2c::Ds3231DeviceDriver& ds3231DeviceDriver)
     {
         _ds3231DeviceDriver = &ds3231DeviceDriver;
     }
 
     void Ds3231DeviceModel::Initialize()
     {
+        // No functionality required.
     }
 
-    IDs3231DeviceModel::DateTime Ds3231DeviceModel::GetDateTime() const
+    Types::DateTimeStamp Ds3231DeviceModel::GetDateTime()
     {
-        if (_ds3231DeviceDriver != nullptr)
-        {
-            M60::I2c::DateTime::Ds3231DeviceDriver::DateTime dt;
-            _ds3231DeviceDriver->GetDateTime(dt);
-            _dateTime.year = dt.year;
-            _dateTime.month = dt.month;
-            _dateTime.day = dt.day;
-            _dateTime.hour = dt.hour;
-            _dateTime.minute = dt.minute;
-            _dateTime.second = dt.second;
-            _dateTime.dayOfWeek = dt.dayOfWeek;
-        }
-        return _dateTime;
+        _dateTimeStamp = _ds3231DeviceDriver->GetDateTime();
+        return _dateTimeStamp;
     }
 
-    void Ds3231DeviceModel::SetDateTime(const DateTime& dateTime)
+    void Ds3231DeviceModel::SetDateTime(
+        const Types::DateTimeStamp dateTime)
     {
-        _dateTime.year = dateTime.year;
-        _dateTime.month = dateTime.month;
-        _dateTime.day = dateTime.day;
-        _dateTime.hour = dateTime.hour;
-        _dateTime.minute = dateTime.minute;
-        _dateTime.second = dateTime.second;
-        _dateTime.dayOfWeek = dateTime.dayOfWeek;
+        _dateTimeStamp.year = dateTime.year;
+        _dateTimeStamp.month = dateTime.month;
+        _dateTimeStamp.day = dateTime.day;
+        _dateTimeStamp.hour = dateTime.hour;
+        _dateTimeStamp.minute = dateTime.minute;
+        _dateTimeStamp.second = dateTime.second;
+        _dateTimeStamp.dayOfWeek = dateTime.dayOfWeek;
         if (_ds3231DeviceDriver != nullptr)
         {
-            M60::I2c::DateTime::Ds3231DeviceDriver::DateTime dt;
+            Types::DateTimeStamp dt;
             dt.year = dateTime.year;
             dt.month = dateTime.month;
             dt.day = dateTime.day;
@@ -79,7 +71,7 @@ namespace M50::I2c
         }
     }
 
-    float Ds3231DeviceModel::GetTemperature() const
+    float Ds3231DeviceModel::GetTemperature()
     {
         if (_ds3231DeviceDriver != nullptr)
         {

@@ -27,13 +27,7 @@ namespace M40::I2c
     class I2cInputQueueWriter;
     class IoPins;
     class Lcd2004;
-    class DateTimeModel;
-}
-
-namespace M40::I2c::DateTime
-{
-    class DateTimeOutputQueueReader;
-    class DateTimeInputQueueWriter;
+    class DateTime;
 }
 
 namespace M40::I2s

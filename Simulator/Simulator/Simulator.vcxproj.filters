@@ -601,15 +601,6 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.cpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.cpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.cpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp">
@@ -617,6 +608,9 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp">
       <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.cpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1386,15 +1380,6 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp">
       <Filter>main\M40_DomainModels\I2c</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeInputQueueWriter.hpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeModel.hpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeOutputQueueReader.hpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
     </ClInclude>
@@ -1403,6 +1388,12 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\IDs3231DeviceModel.hpp">
       <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.hpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTime.hpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

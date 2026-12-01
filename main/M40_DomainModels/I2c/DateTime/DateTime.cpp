@@ -1,0 +1,47 @@
+#include "DateTime.hpp"
+#include "../../../M50_DeviceModels/I2c/Ds3231/IDs3231DeviceModel.hpp"
+
+namespace M40::I2c
+{
+    DateTime::DateTime(
+        M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
+        M50::IDeviceModel& deviceModel,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
+    : 
+        DomainModel(deviceModel, assert, log),
+        _ds3231DeviceModel(ds3231DeviceModel)
+    {
+        // No functionality required.
+    }
+
+    M50::I2c::IDs3231DeviceModel& DateTime::GetDs3231DeviceModel()
+    {
+        return _ds3231DeviceModel;
+    }
+
+    Types::DateTimeStamp DateTime::GetDateTime() const
+    {
+        Types::DateTimeStamp dateTimeStamp = _ds3231DeviceModel.GetDateTime();
+        return dateTimeStamp;
+    }
+
+    void DateTime::SetDateTime(
+        const Types::DateTimeStamp dateTime)
+    {
+        Types::DateTimeStamp dateTimeStamp;
+        dateTimeStamp.year = dateTime.year;
+        dateTimeStamp.month = dateTime.month;
+        dateTimeStamp.day = dateTime.day;
+        dateTimeStamp.hour = dateTime.hour;
+        dateTimeStamp.minute = dateTime.minute;
+        dateTimeStamp.second = dateTime.second;
+        dateTimeStamp.dayOfWeek = dateTime.dayOfWeek;
+        _ds3231DeviceModel.SetDateTime(dateTimeStamp);
+    }
+
+    float DateTime::GetTemperature() const
+    {
+        return _ds3231DeviceModel.GetTemperature();
+    }
+}

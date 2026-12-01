@@ -1,8 +1,9 @@
 #include "Ds3231DeviceDriver.hpp"
 #include "../../I2c/I2cDeviceDriver.hpp"
+#include "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
 #include "../../../M81_RtosServices/RtosTask/IRtosTask.hpp"
 
-namespace M60::I2c::DateTime
+namespace M60::I2c
 {
     Ds3231DeviceDriver::Ds3231DeviceDriver(
         M60::I2c::II2cDeviceDriver& i2cDeviceDriver,
@@ -43,23 +44,23 @@ namespace M60::I2c::DateTime
         MarkInitialized();
     }
 
-    void Ds3231DeviceDriver::GetDateTime(
-        DateTime& dateTime)
+    const Types::DateTimeStamp Ds3231DeviceDriver::GetDateTime()
     {
         uint8_t data[7];
         ReadDateTimeRegisters(data);
 
-        dateTime.second = BcdToDecimal(data[0]);
-        dateTime.minute = BcdToDecimal(data[1]);
-        dateTime.hour = BcdToDecimal(data[2]);
-        dateTime.dayOfWeek = data[3];
-        dateTime.day = BcdToDecimal(data[4]);
-        dateTime.month = BcdToDecimal(data[5]);
-        dateTime.year = BcdToDecimal(data[6]) + 2000;
+        _dateTimeStamp.second = BcdToDecimal(data[0]);
+        _dateTimeStamp.minute = BcdToDecimal(data[1]);
+        _dateTimeStamp.hour = BcdToDecimal(data[2]);
+        _dateTimeStamp.dayOfWeek = data[3];
+        _dateTimeStamp.day = BcdToDecimal(data[4]);
+        _dateTimeStamp.month = BcdToDecimal(data[5]);
+        _dateTimeStamp.year = BcdToDecimal(data[6]) + 2000;
+        return _dateTimeStamp;
     }
 
     void Ds3231DeviceDriver::SetDateTime(
-        const DateTime& dateTime)
+        const Types::DateTimeStamp dateTime)
     {
         uint8_t data[7];
         data[0] = DecimalToBcd(dateTime.second);

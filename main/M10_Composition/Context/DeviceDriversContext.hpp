@@ -122,7 +122,7 @@ public:
         std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> passiveBuzzerDeviceDriver);
     
     void SetDs3231DeviceDriver(
-        std::unique_ptr<M60::I2c::DateTime::Ds3231DeviceDriver> ds3231DeviceDriver);
+        std::unique_ptr<M60::I2c::Ds3231DeviceDriver> ds3231DeviceDriver);
     
     M60::I2c::II2cDeviceDriver& GetI2cTypedI2cDeviceDriver();
 
@@ -191,7 +191,7 @@ public:
 
     M60::IDeviceDriver& GetPassiveBuzzerDeviceDriver();
 
-    M60::I2c::DateTime::Ds3231DeviceDriver& GetSpecificTypedDs3231DeviceDriver();
+    M60::I2c::Ds3231DeviceDriver& GetSpecificTypedDs3231DeviceDriver();
 
     M60::IDeviceDriver& GetDs3231DeviceDriver();
 
@@ -224,7 +224,7 @@ private:
 
     std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> _passiveBuzzerDeviceDriver;
 
-    std::unique_ptr<M60::I2c::DateTime::Ds3231DeviceDriver> _ds3231DeviceDriver;
+    std::unique_ptr<M60::I2c::Ds3231DeviceDriver> _ds3231DeviceDriver;
 
     M90::Assert::IAssert &_assert;
 };

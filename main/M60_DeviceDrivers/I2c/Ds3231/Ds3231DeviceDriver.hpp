@@ -1,5 +1,6 @@
 #pragma once
 
+#include  "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
 #include "../../DeviceDriver.hpp"
 #include <cstdint>
 
@@ -33,22 +34,11 @@ namespace M90::String
     class IStringUtilities;
 }
 
-namespace M60::I2c::DateTime
+namespace M60::I2c
 {
     class Ds3231DeviceDriver : public DeviceDriver
     {
     public:
-        struct DateTime
-        {
-            uint16_t year;
-            uint8_t month;
-            uint8_t day;
-            uint8_t hour;
-            uint8_t minute;
-            uint8_t second;
-            uint8_t dayOfWeek; // 1-7 (Sunday = 1)
-        };
-
         Ds3231DeviceDriver(
             M60::I2c::II2cDeviceDriver& i2cDeviceDriver,
             M90::Assert::IAssert& assert,
@@ -80,20 +70,26 @@ namespace M60::I2c::DateTime
 
         void Initialize() override;
 
-        void GetDateTime(
-            DateTime& dateTime);
+        const Types::DateTimeStamp GetDateTime();
 
         void SetDateTime(
-            const DateTime& dateTime);
+            const Types::DateTimeStamp dateTime);
 
         float GetTemperature();
 
     private:
         uint8_t _i2cAddress;
+
         M60::I2c::II2cDeviceDriver& _i2cDeviceDriver;
+
+        Types::DateTimeStamp _dateTimeStamp;
+
         M81::RtosTask::IRtosTask* _rtosTask;
+
         M90::Assert::IAssert& _assert;
+
         M90::Log::ILog& _log;
+
         M50::I2c::IDs3231DeviceModel* _ds3231DeviceModel;
 
         void ReadDateTimeRegisters(

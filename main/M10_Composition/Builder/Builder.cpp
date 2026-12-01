@@ -36,9 +36,7 @@
 #include "../../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
-#include "../../M40_DomainModels/I2c/DateTime/DateTimeModel.hpp"
-#include "../../M40_DomainModels/I2c/DateTime/DateTimeInputQueueWriter.hpp"
-#include "../../M40_DomainModels/I2c/DateTime/DateTimeOutputQueueReader.hpp"
+#include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
@@ -362,8 +360,8 @@ void Builder::BuildDomainModelsContext(
             assert, 
             log));
 
-    GetContext().GetDomainModels().SetDateTimeModel(
-        std::make_unique<M40::I2c::DateTimeModel>(
+    GetContext().GetDomainModels().SetDateTime(
+        std::make_unique<M40::I2c::DateTime>(
             GetContext().GetDeviceModels().GetSpecificTypedDs3231DeviceModel(),
             GetContext().GetDeviceModels().GetDs3231DeviceModel(),
             assert,
@@ -466,17 +464,7 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             log,
             stringUtilities,
             spiOutputQueue,
-            microSdCard),
-        std::make_unique<M40::I2c::DateTime::DateTimeInputQueueWriter>(
-            GetContext().GetQueues().GetDateTimeInputQueue(),
-            GetContext().GetDeviceModels().GetDs3231DeviceModel(),
-            assert,
-            log),
-        std::make_unique<M40::I2c::DateTime::DateTimeOutputQueueReader>(
-            GetContext().GetQueues().GetDateTimeOutputQueue(),
-            GetContext().GetDeviceModels().GetDs3231DeviceModel(),
-            assert,
-            log)
+            microSdCard)
     );
 }
 
@@ -672,7 +660,7 @@ void Builder::BuildDeviceDriversContext(
 
     // DS3231 RTC.
     deviceDriversContext.SetDs3231DeviceDriver(
-        std::make_unique<M60::I2c::DateTime::Ds3231DeviceDriver>(
+        std::make_unique<M60::I2c::Ds3231DeviceDriver>(
             i2cDeviceDriver,
             assert,
             GetContext().GetUtilities().GetLog(),

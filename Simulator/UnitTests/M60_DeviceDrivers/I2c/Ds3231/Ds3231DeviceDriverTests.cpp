@@ -69,13 +69,12 @@ namespace M60::Ds3231Tests
         M90::String::StringUtilities strings{ assertion };
         M80::I2c::WindowsI2c i2cService{ assertion };
         TestI2cDeviceDriver i2cDriver{ i2cService };
-        M60::I2c::DateTime::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
+        M60::I2c::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
         driver.SetI2cAddress(0x68);
         driver.Initialize();
 
         EXPECT_TRUE(driver.IsInitialized());
-        M60::I2c::DateTime::Ds3231DeviceDriver::DateTime dateTime{};
-        driver.GetDateTime(dateTime);
+        Types::DateTimeStamp dateTime = driver.GetDateTime();
         EXPECT_EQ(i2cDriver.lastReadAddress, 0x68);
         EXPECT_EQ(i2cDriver.lastReadRegister, 0x00);
         EXPECT_EQ(i2cDriver.lastReadLength, 7U);
@@ -95,10 +94,10 @@ namespace M60::Ds3231Tests
         M90::String::StringUtilities strings{ assertion };
         M80::I2c::WindowsI2c i2cService{ assertion };
         TestI2cDeviceDriver i2cDriver{ i2cService };
-        M60::I2c::DateTime::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
+        M60::I2c::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
         driver.SetI2cAddress(0x68);
 
-        const M60::I2c::DateTime::Ds3231DeviceDriver::DateTime dateTime{ 2026, 7, 28, 12, 34, 56, 3 };
+        const Types::DateTimeStamp dateTime{ 2026, 7, 28, 12, 34, 56, 3 };
         driver.SetDateTime(dateTime);
         EXPECT_EQ(i2cDriver.lastWriteAddress, 0x68);
         EXPECT_EQ(i2cDriver.lastWriteRegister, 0x00);

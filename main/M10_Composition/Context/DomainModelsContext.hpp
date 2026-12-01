@@ -13,7 +13,7 @@
 #include "../../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../../M40_DomainModels/I2s/I2sMixer/I2sMixer.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
-#include "../../M40_DomainModels/I2c/DateTime/DateTimeModel.hpp"
+#include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
 #include <memory>
 
 namespace M40::I2c
@@ -82,8 +82,8 @@ public:
     void SetPassiveBuzzer(
         std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer);
 
-    void SetDateTimeModel(
-        std::unique_ptr<M40::I2c::DateTimeModel> dateTimeModel);
+    void SetDateTime(
+        std::unique_ptr<M40::I2c::DateTime> dateTime);
 
     M40::I2c::Lcd2004& GetLcd2004();
     
@@ -113,7 +113,7 @@ public:
 
     M40::PassiveBuzzer::PassiveBuzzer& GetPassiveBuzzer();
 
-    M40::I2c::DateTimeModel& GetDateTimeModel();
+    M40::I2c::DateTime& GetDateTime();
 
 private:
     std::unique_ptr<M40::I2c::Lcd2004> _lcd2004 = nullptr;
@@ -144,5 +144,5 @@ private:
 
     std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> _passiveBuzzer = nullptr;
 
-    std::unique_ptr<M40::I2c::DateTimeModel> _dateTimeModel = nullptr;
+    std::unique_ptr<M40::I2c::DateTime> _dateTimeStamp = nullptr;
 };

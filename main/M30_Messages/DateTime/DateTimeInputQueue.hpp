@@ -8,7 +8,8 @@ namespace M30::DateTime
     class DateTimeInputQueue : public Queue
     {
     public:
-        DateTimeInputQueue();
+        DateTimeInputQueue() = default;
+
         ~DateTimeInputQueue() override = default;
 
         struct Message

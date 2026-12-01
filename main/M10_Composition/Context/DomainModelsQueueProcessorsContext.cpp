@@ -11,9 +11,7 @@ void DomainModelsQueueProcessorsContext::Set(
     std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>
         sevenSegmentsDisplaysQueueReader,
     std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
-    std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader,
-    std::unique_ptr<M40::I2c::DateTime::DateTimeInputQueueWriter> dateTimeInputQueueWriter,
-    std::unique_ptr<M40::I2c::DateTime::DateTimeOutputQueueReader> dateTimeOutputQueueReader)
+    std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader)
 {
     _diagnosticsQueueReader = std::move(diagnosticsQueueReader);
     _passiveBuzzerQueueReader = std::move(passiveBuzzerQueueReader);
@@ -25,8 +23,6 @@ void DomainModelsQueueProcessorsContext::Set(
     _sevenSegmentsDisplaysQueueReader = std::move(sevenSegmentsDisplaysQueueReader);
     _spiInputQueueWriter = std::move(spiInputQueueWriter);
     _spiOutputQueueReader = std::move(spiOutputQueueReader);
-    _dateTimeInputQueueWriter = std::move(dateTimeInputQueueWriter);
-    _dateTimeOutputQueueReader = std::move(dateTimeOutputQueueReader);
 }
 
 DiagnosticsQueueReader& DomainModelsQueueProcessorsContext::GetDiagnosticsQueueReader()
@@ -79,16 +75,4 @@ M40::Spi::SpiInputQueueWriter& DomainModelsQueueProcessorsContext::GetSpiInputQu
 M40::Spi::SpiOutputQueueReader& DomainModelsQueueProcessorsContext::GetSpiOutputQueueReader()
 {
     return *_spiOutputQueueReader;
-}
-
-M40::I2c::DateTime::DateTimeInputQueueWriter& 
-    DomainModelsQueueProcessorsContext::GetDateTimeInputQueueWriter()
-{
-    return *_dateTimeInputQueueWriter;
-}
-
-M40::I2c::DateTime::DateTimeOutputQueueReader& 
-    DomainModelsQueueProcessorsContext::GetDateTimeOutputQueueReader()
-{
-    return *_dateTimeOutputQueueReader;
 }
