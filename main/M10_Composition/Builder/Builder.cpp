@@ -547,7 +547,11 @@ void Builder::BuildDeviceModelsContext(
         std::make_unique<M50::I2s::Max53987aDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>(
             assert, log, stringUtilities),
-        std::make_unique<M50::I2c::Ds3231DeviceModel>(assert, log, stringUtilities));
+        std::make_unique<M50::I2c::Ds3231DeviceModel>(
+            GetContext().GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver(), 
+            assert, 
+            log, 
+            stringUtilities));
 }
 
 void Builder::BuildDeviceDriversContext(

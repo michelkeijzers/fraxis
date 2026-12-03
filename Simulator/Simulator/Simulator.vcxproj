@@ -300,6 +300,7 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\IDs3231DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\II2cDeviceDriver.hpp" />

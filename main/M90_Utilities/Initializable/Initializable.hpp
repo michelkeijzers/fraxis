@@ -27,6 +27,8 @@ namespace M90::Initializable
 
         ~Initializable() override;
 
+        virtual void Initialize() override = 0;
+
         [[nodiscard]] bool IsInitialized() const override;
 
         void MarkInitialized() override;

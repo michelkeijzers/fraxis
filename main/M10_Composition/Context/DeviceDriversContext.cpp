@@ -247,7 +247,7 @@ M60::IDeviceDriver& DeviceDriversContext::GetPassiveBuzzerDeviceDriver()
     return *_passiveBuzzerDeviceDriver;
 }
 
-M60::I2c::Ds3231DeviceDriver& DeviceDriversContext::GetSpecificTypedDs3231DeviceDriver()
+M60::I2c::IDs3231DeviceDriver& DeviceDriversContext::GetSpecificTypedDs3231DeviceDriver()
 {
     return *_ds3231DeviceDriver;
 }

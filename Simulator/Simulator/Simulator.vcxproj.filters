@@ -1395,6 +1395,9 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTime.hpp">
       <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\IDs3231DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />

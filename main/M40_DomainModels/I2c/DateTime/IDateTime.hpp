@@ -1,7 +1,6 @@
 #pragma once
 
 #include "../../../M30_Messages/Types.hpp"
-#include <cstdint>
 
 namespace M50::I2c
 {

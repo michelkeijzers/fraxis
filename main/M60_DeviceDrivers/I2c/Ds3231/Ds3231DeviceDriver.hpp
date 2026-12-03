@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../../M30_Messages/Types.hpp"
-#include  "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
+#include "IDs3231DeviceDriver.hpp"
 #include "../../DeviceDriver.hpp"
+#include  "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
 #include <cstdint>
 
 namespace M50::I2c
@@ -13,11 +13,6 @@ namespace M50::I2c
 namespace M60::I2c
 {
     class II2cDeviceDriver;
-}
-
-namespace M81::RtosTask
-{
-    class IRtosTask;
 }
 
 namespace M90::Assert
@@ -37,7 +32,7 @@ namespace M90::String
 
 namespace M60::I2c
 {
-    class Ds3231DeviceDriver : public DeviceDriver
+    class Ds3231DeviceDriver : public DeviceDriver, public IDs3231DeviceDriver
     {
     public:
         Ds3231DeviceDriver(
@@ -64,16 +59,16 @@ namespace M60::I2c
         ~Ds3231DeviceDriver() override = default;
 
         void SetRtosTask(
-            M81::RtosTask::IRtosTask& rtosTask);
+            M81::RtosTask::IRtosTask& rtosTask) override;
 
         void Initialize() override;
 
-        const Types::DateTimeStamp GetDateTime();
+        const Types::DateTimeStamp GetDateTime() override;
 
         void SetDateTime(
-            const Types::DateTimeStamp dateTime);
+            const Types::DateTimeStamp dateTime) override;
 
-        float GetTemperature();
+        float GetTemperature() override;
 
     private:
         M50::I2c::IDs3231DeviceModel& _ds3231DeviceModel;

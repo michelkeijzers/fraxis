@@ -139,7 +139,6 @@ public:
     M60::SevenSegmentsDisplays::ITm1637DeviceDriver&
         GetSpecificTypedTm1637DeviceDriverCentralPanel();
 
-
     M60::IDeviceDriver& GetTm1637DeviceDriverCentralPanel();
 
     M60::SevenSegmentsDisplays::ITm1637DeviceDriver&
@@ -185,7 +184,7 @@ public:
 
     M60::IDeviceDriver& GetPassiveBuzzerDeviceDriver();
 
-    M60::I2c::Ds3231DeviceDriver& GetSpecificTypedDs3231DeviceDriver();
+    M60::I2c::IDs3231DeviceDriver& GetSpecificTypedDs3231DeviceDriver();
 
     M60::IDeviceDriver& GetDs3231DeviceDriver();
 

@@ -5,6 +5,7 @@
 namespace M50::I2c
 {
     Ds3231DeviceModel::Ds3231DeviceModel(
+        M60::I2c::IDs3231DeviceDriver& ds3231DeviceDriver,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
@@ -13,7 +14,7 @@ namespace M50::I2c
         _i2cAddress(0),
         _dateTimeStamp(),
         _temperature(0.0f),
-        _ds3231DeviceDriver(nullptr)
+        _ds3231DeviceDriver(ds3231DeviceDriver)
     {
         // No functionality required.
     }
@@ -25,17 +26,6 @@ namespace M50::I2c
         return _i2cAddress;
     }
 
-    void Ds3231DeviceModel::SetI2cAddress(uint8_t i2cAddress)
-    {
-        _i2cAddress = i2cAddress;
-    }
-
-    void Ds3231DeviceModel::SetDs3231DeviceDriver(
-        M60::I2c::Ds3231DeviceDriver& ds3231DeviceDriver)
-    {
-        _ds3231DeviceDriver = &ds3231DeviceDriver;
-    }
-
     void Ds3231DeviceModel::Initialize()
     {
         // No functionality required.
@@ -43,7 +33,7 @@ namespace M50::I2c
 
     Types::DateTimeStamp Ds3231DeviceModel::GetDateTime()
     {
-        _dateTimeStamp = _ds3231DeviceDriver->GetDateTime();
+        _dateTimeStamp = _ds3231DeviceDriver.GetDateTime();
         return _dateTimeStamp;
     }
 
@@ -57,26 +47,21 @@ namespace M50::I2c
         _dateTimeStamp.minute = dateTime.minute;
         _dateTimeStamp.second = dateTime.second;
         _dateTimeStamp.dayOfWeek = dateTime.dayOfWeek;
-        if (_ds3231DeviceDriver != nullptr)
-        {
-            Types::DateTimeStamp dt;
-            dt.year = dateTime.year;
-            dt.month = dateTime.month;
-            dt.day = dateTime.day;
-            dt.hour = dateTime.hour;
-            dt.minute = dateTime.minute;
-            dt.second = dateTime.second;
-            dt.dayOfWeek = dateTime.dayOfWeek;
-            _ds3231DeviceDriver->SetDateTime(dt);
-        }
+
+        Types::DateTimeStamp dt;
+        dt.year = dateTime.year;
+        dt.month = dateTime.month;
+        dt.day = dateTime.day;
+        dt.hour = dateTime.hour;
+        dt.minute = dateTime.minute;
+        dt.second = dateTime.second;
+        dt.dayOfWeek = dateTime.dayOfWeek;
+        _ds3231DeviceDriver.SetDateTime(dt);
     }
 
     float Ds3231DeviceModel::GetTemperature()
     {
-        if (_ds3231DeviceDriver != nullptr)
-        {
-            _temperature = _ds3231DeviceDriver->GetTemperature();
-        }
+        _temperature = _ds3231DeviceDriver.GetTemperature();
         return _temperature;
     }
 }

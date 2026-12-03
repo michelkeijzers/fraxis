@@ -12,9 +12,6 @@ namespace M50::I2c
 
         [[nodiscard]] virtual uint8_t GetI2cAddress() const = 0;
 
-        virtual void SetI2cAddress(
-            uint8_t i2cAddress) = 0;
-
         [[nodiscard]] virtual Types::DateTimeStamp GetDateTime() = 0;
 
         virtual void SetDateTime(

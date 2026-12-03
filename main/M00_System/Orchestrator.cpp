@@ -329,7 +329,7 @@ void Orchestrator::InitializeDevicesDrivers()
     // DS3231 RTC.
     auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
     ds3231DeviceDriver.SetRtosTask(contextRef.GetTasks().GetI2cTask().GetRtosTask());
-    ds3231DeviceDriver.Initialize();
+    contextRef.GetDeviceDrivers().GetDs3231DeviceDriver().Initialize();
     deviceDriversContext.GetPassiveBuzzerDeviceDriver().Initialize();
 }
 

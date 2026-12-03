@@ -29,7 +29,7 @@ namespace M60
     class IDeviceDriver : public M90::Initializable::Initializable
     {
     public:
-        virtual ~IDeviceDriver() override = default;
+        virtual ~IDeviceDriver() = default;
 
         [[nodiscard]] virtual M50::IDeviceModel& GetDeviceModel() const = 0;
 
