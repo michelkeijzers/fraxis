@@ -37,13 +37,10 @@ namespace M60::Ws28xxTests
         model.SetFrameReady();
         TestRmt rmt;
         M60::Ws28xx::Ws28xxDeviceDriver implementation{
-            2, rmt, assertion, stringUtilities };
+            model, model, 2, rmt, assertion, stringUtilities };
         M60::Ws28xx::IWs28xxDeviceDriver& strip = implementation;
         M60::IDeviceDriver& deviceDriver = implementation;
 
-        strip.SetWs28xxDeviceModel(model);
-        deviceDriver.SetDeviceModel(model);
-        EXPECT_EQ(&strip.GetWs28xxDeviceModel(), &model);
         deviceDriver.Initialize();
         strip.WriteToLedStrip();
 

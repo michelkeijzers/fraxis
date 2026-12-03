@@ -6,10 +6,8 @@
 namespace M60::I2s
 {
     I2sDeviceDriver::I2sDeviceDriver(
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
+        M90::Assert::IAssert& assert)
     : 
-        DeviceDriver(assert, stringUtilities),
         _port(0),
         _bclkPin(0),
         _wsPin(0),
@@ -19,8 +17,10 @@ namespace M60::I2s
         _bitsPerSample(16),
         _channels(1),
         _i2s(nullptr),
-        _rtosTask(nullptr)
+        _rtosTask(nullptr),
+        _assert(assert)
     {
+        // No functionality required.
     }
 
     // Do not make =default because of unique_ptr needing complete (sub) types.
@@ -65,11 +65,11 @@ namespace M60::I2s
 
     void I2sDeviceDriver::Initialize()
     {
-        GetAssert().IsTrue(
+        _assert.IsTrue(
             Types::ETaskId::I2sTask,
             GetI2s().ParamConfig(_port, _bclkPin, _wsPin, _dinPin, _doutPin, _sampleRate, _bitsPerSample, _channels),
             "Failed to param config");
-        GetAssert().IsTrue(
+        _assert.IsTrue(
             Types::ETaskId::I2sTask,
             GetI2s().DriverInstall(_port),
             "Failed to install I2S driver");
@@ -81,7 +81,7 @@ namespace M60::I2s
         size_t length,
         uint32_t timeoutInMs)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2sTask, IsInitialized());
+        _assert.IsTrue(Types::ETaskId::I2sTask, IsInitialized());
         return GetI2s().Read(_port, buffer, length, timeoutInMs);
     }
 
@@ -90,7 +90,7 @@ namespace M60::I2s
         size_t length,
         uint32_t timeoutInMs)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2sTask, IsInitialized());
+        _assert.IsTrue(Types::ETaskId::I2sTask, IsInitialized());
         return GetI2s().Write(_port, buffer, length, timeoutInMs);
     }
 

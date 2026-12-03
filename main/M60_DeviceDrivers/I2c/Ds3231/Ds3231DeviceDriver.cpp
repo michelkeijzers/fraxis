@@ -6,36 +6,29 @@
 namespace M60::I2c
 {
     Ds3231DeviceDriver::Ds3231DeviceDriver(
+        uint8_t i2cAddress,
+        M50::IDeviceModel& deviceModel,
+        M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
         M60::I2c::II2cDeviceDriver& i2cDeviceDriver,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
-    : DeviceDriver(assert, stringUtilities),
-      _i2cAddress(0),
-      _i2cDeviceDriver(i2cDeviceDriver),
-      _rtosTask(nullptr),
-      _assert(assert),
-      _log(log),
-      _ds3231DeviceModel(nullptr)
+    : 
+        DeviceDriver(deviceModel, assert, stringUtilities),
+        _ds3231DeviceModel(ds3231DeviceModel),
+        _i2cAddress(i2cAddress),
+        _i2cDeviceDriver(i2cDeviceDriver),
+        _rtosTask(nullptr),
+        _assert(assert),
+        _log(log)
     {
+        // No functionality required.
     }
 
     void Ds3231DeviceDriver::SetRtosTask(
         M81::RtosTask::IRtosTask& rtosTask)
     {
         _rtosTask = &rtosTask;
-    }
-
-    void Ds3231DeviceDriver::SetI2cAddress(
-        uint8_t i2cAddress)
-    {
-        _i2cAddress = i2cAddress;
-    }
-
-    void Ds3231DeviceDriver::SetDs3231DeviceModel(
-        M50::I2c::IDs3231DeviceModel& ds3231DeviceModel)
-    {
-        _ds3231DeviceModel = &ds3231DeviceModel;
     }
 
     void Ds3231DeviceDriver::Initialize()

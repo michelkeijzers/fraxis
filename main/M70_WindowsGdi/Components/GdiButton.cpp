@@ -14,12 +14,14 @@ namespace M70::Components
     const int HEIGHT = 20;
 
     GdiButton::GdiButton(
+        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M90::Assert::IAssert& assert,
         std::string_view text,
         uint8_t bitNumber,
         int x,
         int y)
     :
+        _mcp23017DeviceModel(mcp23017DeviceModel),
         _assert(assert),
         _text(text),
         _bitNumber(bitNumber),
@@ -136,7 +138,7 @@ namespace M70::Components
     void GdiButton::SimulateBit(
         bool on)
     {
-        uint16_t gpioStates = GetDeviceDriver().GetMcp23017DeviceModel().GetGpioStates();
+        uint16_t gpioStates = _mcp23017DeviceModel.GetGpioStates();
         gpioStates = static_cast<uint16_t>(
             _bitUtilities.SetBit(gpioStates, _bitNumber, !on)); // Active low
         M80::I2c::II2c& i2c = GetDeviceDriver().GetI2cDeviceDriver().GetI2c();

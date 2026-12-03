@@ -4,6 +4,11 @@
 #include "../I2sDeviceDriver.hpp"
 #include <cstdint>
 
+namespace M50::I2s
+{
+    class IInmp1441DeviceModel;
+}
+
 namespace M90::Assert
 {
     class IAssert;
@@ -21,8 +26,8 @@ namespace M60::I2s
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Inmp1441DeviceDriver(
-           M90::Assert::IAssert& assert,
-           M90::String::IStringUtilities& stringUtilities);
+            M50::I2s::IInmp1441DeviceModel& _inmp1441DeviceModel,
+            M90::Assert::IAssert& assert);
 
         Inmp1441DeviceDriver(
             const Inmp1441DeviceDriver&) = delete;
@@ -47,13 +52,8 @@ namespace M60::I2s
             int16_t* buffer,
             size_t length) override;
 
-        void SetInmp1441DeviceModel(
-            M50::I2s::IInmp1441DeviceModel& inmp1441DeviceModel) override;
-
-        M50::I2s::IInmp1441DeviceModel& GetInmp1441DeviceModel() override;
-
     private:
-        M50::I2s::IInmp1441DeviceModel* _inmp1441DeviceModel;
+        M50::I2s::IInmp1441DeviceModel& _inmp1441DeviceModel;
 
         bool _isRecording;
     };

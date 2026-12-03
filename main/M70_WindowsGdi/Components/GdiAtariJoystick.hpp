@@ -7,6 +7,11 @@
 #include <Windows.h>
 #include <string>
 
+namespace M50::I2c
+{
+    class IMcp23017DeviceModel;
+}
+
 namespace M60::I2c
 {
     class IMcp23017DeviceDriver;
@@ -52,6 +57,7 @@ namespace M70::Components
         };
 
         GdiAtariJoystick(
+            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             M90::Assert::IAssert& assert,
             M70::GdiScreen& gdiScreen,
             Types::EJoystickId id,
@@ -90,6 +96,8 @@ namespace M70::Components
             bool state);
 
     private:
+        M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
+
         M90::Assert::IAssert& _assert;
 
         HBRUSH BrushFor(

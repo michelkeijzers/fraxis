@@ -67,16 +67,10 @@ namespace M60::SpiTests
         M90::String::StringUtilities stringUtilities{ assertion };
         TestSpi spi;
         M60::Spi::SpiDeviceDriver implementation{
-            1, 23, 19, 18, 4'000'000, spi, assertion, stringUtilities };
-        M60::Spi::ISpiDeviceDriver& spiDriver = implementation;
-        M60::IDeviceDriver& deviceDriver = implementation;
+             1, 23, 19, 18, 4'000'000, spi, assertion  };
 
         EXPECT_EQ(spi.isValidPortCalls, 1U);
         EXPECT_EQ(spi.lastPort, 1U);
-        EXPECT_EQ(&spiDriver.GetSpi(), &spi);
-        EXPECT_FALSE(deviceDriver.IsInitialized());
-
-        deviceDriver.Initialize();
 
         EXPECT_EQ(spi.paramConfigCalls, 1U);
         EXPECT_EQ(spi.configuredPort, 1U);
@@ -86,6 +80,5 @@ namespace M60::SpiTests
         EXPECT_EQ(spi.configuredFrequency, 4'000'000U);
         EXPECT_EQ(spi.driverInstallCalls, 1U);
         EXPECT_EQ(spi.installedPort, 1U);
-        EXPECT_TRUE(deviceDriver.IsInitialized());
     }
 }

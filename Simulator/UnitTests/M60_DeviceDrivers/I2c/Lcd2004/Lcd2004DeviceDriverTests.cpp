@@ -63,14 +63,11 @@ namespace M60::Lcd2004Tests
         MockI2cDeviceDriver i2cDriver{ i2cService };
         MockRtosTask rtosTask;
         M60::I2c::Lcd2004DeviceDriver implementation{
-            i2cDriver, assertion, stringUtilities };
+            model, model, i2cDriver, assertion, stringUtilities };
         M60::I2c::ILcd2004DeviceDriver& display = implementation;
         M60::IDeviceDriver& deviceDriver = implementation;
 
-        display.SetLcd2004DeviceModel(model);
         display.SetRtosTask(rtosTask);
-        deviceDriver.SetDeviceModel(model);
-        EXPECT_EQ(&display.GetLcd2004DeviceModel(), &model);
         EXPECT_EQ(&display.GetRtosTask(), &rtosTask);
 
         deviceDriver.Initialize();
@@ -96,12 +93,10 @@ namespace M60::Lcd2004Tests
         MockI2cDeviceDriver i2cDriver{ i2cService };
         MockRtosTask rtosTask;
         M60::I2c::Lcd2004DeviceDriver implementation{
-            i2cDriver, assertion, stringUtilities };
+            model, model, i2cDriver, assertion, stringUtilities };
         M60::I2c::ILcd2004DeviceDriver& display = implementation;
         M60::IDeviceDriver& deviceDriver = implementation;
-        display.SetLcd2004DeviceModel(model);
         display.SetRtosTask(rtosTask);
-        deviceDriver.SetDeviceModel(model);
         deviceDriver.Initialize();
 
         model.SetPredefinedCharacterIndex(0, 0);

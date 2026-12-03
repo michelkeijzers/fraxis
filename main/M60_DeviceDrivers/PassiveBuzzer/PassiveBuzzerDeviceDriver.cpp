@@ -9,10 +9,13 @@
 namespace M60::PassiveBuzzer
 {
     PassiveBuzzerDeviceDriver::PassiveBuzzerDeviceDriver(
+        M50::IDeviceModel& deviceModel,
+        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)
     : 
-        DeviceDriver(assert, stringUtilities),
+        DeviceDriver(deviceModel, assert, stringUtilities),
+        _passiveBuzzerDeviceModel(passiveBuzzerDeviceModel),
         _pwmPin(0),
         _frequency(0),
         _pwm(nullptr),
@@ -33,19 +36,6 @@ namespace M60::PassiveBuzzer
     {
         //_pwm = new M80::Pwm::Pwm(_pwmPin, _rtosTask);  // NOSONAR TODO: no new, as member
         /// _pwm->Config()
-    }
-
-
-    void PassiveBuzzerDeviceDriver::SetPassiveBuzzerDeviceModel(
-        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel)
-    {
-        _passiveBuzzerDeviceModel = &passiveBuzzerDeviceModel;
-    }
-
-    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& 
-        PassiveBuzzerDeviceDriver::GetPassiveBuzzerDeviceModel()
-    {
-        return *_passiveBuzzerDeviceModel;
     }
 
     M80::Pwm::IPwm& PassiveBuzzerDeviceDriver::GetPwm()

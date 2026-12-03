@@ -123,17 +123,7 @@ M60::I2c::II2cDeviceDriver& DeviceDriversContext::GetI2cTypedI2cDeviceDriver()
     return *_i2cDeviceDriver;
 }
 
-M60::IDeviceDriver& DeviceDriversContext::GetI2cDeviceDriver()
-{
-    return *_i2cDeviceDriver;
-}
-
 M60::Spi::ISpiDeviceDriver& DeviceDriversContext::GetSpiTypedSpiDeviceDriver()
-{
-    return *_spiDeviceDriver;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetSpiDeviceDriver()
 {
     return *_spiDeviceDriver;
 }
@@ -226,11 +216,6 @@ M60::I2s::II2sDeviceDriver& DeviceDriversContext::GetI2sTypedI2sDeviceDriver()
     return *_i2sDeviceDriver;
 }
 
-M60::IDeviceDriver& DeviceDriversContext::GetI2sDeviceDriver()
-{
-    return *_i2sDeviceDriver;
-}
-
 M60::I2s::IInmp1441DeviceDriver& DeviceDriversContext::GetSpecificTypedInmp1441DeviceDriver()
 {
     return *_inmp1441DeviceDriver;
@@ -241,22 +226,12 @@ M60::I2s::II2sDeviceDriver& DeviceDriversContext::GetI2sTypedInmp1441DeviceDrive
     return *_inmp1441DeviceDriver;
 }
 
-M60::IDeviceDriver& DeviceDriversContext::GetInmp1441DeviceDriver()
-{
-    return *_inmp1441DeviceDriver;
-}
-
 M60::I2s::IMax53987aDeviceDriver& DeviceDriversContext::GetSpecificTypedMax53987aDeviceDriver()
 {
     return *_max53987aDeviceDriver;
 }
 
 M60::I2s::II2sDeviceDriver& DeviceDriversContext::GetI2sTypedMax53987aDeviceDriver()
-{
-    return *_max53987aDeviceDriver;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetMax53987aDeviceDriver()
 {
     return *_max53987aDeviceDriver;
 }

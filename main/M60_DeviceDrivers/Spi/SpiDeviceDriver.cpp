@@ -11,16 +11,15 @@ namespace M60::Spi
         uint8_t sclkPin,
         uint32_t frequency,
         M80::Spi::ISpi& spi,
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
+        M90::Assert::IAssert& assert)
     :
-        DeviceDriver(assert, stringUtilities),
         _port(port),
         _mosiPin(mosiPin),
         _misoPin(misoPin),
         _sclkPin(sclkPin),
         _frequency(frequency),
-        _spi(spi)
+        _spi(spi),
+        _assert(assert)
     {
         AssertValidPort(port);
     }
@@ -36,7 +35,7 @@ namespace M60::Spi
     void SpiDeviceDriver::AssertValidPort(
         uint8_t port)
     {
-        GetAssert().IsTrue(
+        _assert.IsTrue(
             Types::ETaskId::SpiTask, GetSpi().IsValidPort(port), "SPI Port should be xxx");
         // NOSONAR TODO SPI
     }
@@ -44,11 +43,11 @@ namespace M60::Spi
     void SpiDeviceDriver::Initialize()
     {
         //_csPin = -1; // NOSONAR TODO SPI
-        GetAssert().IsTrue(
+        _assert.IsTrue(
             Types::ETaskId::SpiTask,
             GetSpi().ParamConfig(_port, _mosiPin, _misoPin, _sclkPin, _frequency),
             "Failed to param config");
-        GetAssert().IsTrue(
+        _assert.IsTrue(
             Types::ETaskId::SpiTask,
             GetSpi().DriverInstall(_port),
             "Failed to install SPI driver");
@@ -62,9 +61,9 @@ namespace M60::Spi
     //     const uint8_t* data, 
     //     size_t length)
     // {
-    //     Assert::IsTrue(
+    //     _assertIsTrue(
     //         Types::ETaskId::SpiTask, IsInitialized());
-    //     Assert::IsTrue(
+    //     _assertIsTrue(
     //         Types::ETaskId::SpiTask, 
     //         //GetI2c().MasterWriteToDevice(_port, deviceAddress, data, length, 1000), 
     //         "Failed to write to device");
@@ -75,9 +74,9 @@ namespace M60::Spi
     //     uint8_t* data,
     //     size_t length)
     // {
-    //     Assert::IsTrue(
+    //     _assertIsTrue(
     //         Types::ETaskId::I2cTask, IsInitialized());
-    //     Assert::IsTrue(
+    //     _assertIsTrue(
     //         Types::ETaskId::I2cTask, 
     //         GetI2c().MasterReadFromDevice(_port, deviceAddress, data, length, 1000), 
     //         "Failed to read from device");

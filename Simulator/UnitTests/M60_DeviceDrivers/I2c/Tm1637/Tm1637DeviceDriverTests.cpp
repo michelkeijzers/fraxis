@@ -42,13 +42,12 @@ namespace M60::Tm1637::Tests
         M90::String::StringUtilities stringUtilities{ assertion };
         M50::SevenSegmentsDisplays::Tm1637DeviceModel model{ assertion, log, stringUtilities };
         TestGpio gpio;
+
         M60::SevenSegmentsDisplays::Tm1637DeviceDriver implementation{
-            4, 5, gpio, assertion, stringUtilities };
+            model, model, 4, 5, gpio, assertion, stringUtilities };
         M60::SevenSegmentsDisplays::ITm1637DeviceDriver& display = implementation;
         M60::IDeviceDriver& deviceDriver = implementation;
 
-        display.SetTm1637DeviceModel(model);
-        EXPECT_EQ(&display.GetTm1637DeviceModel(), &model);
         deviceDriver.Initialize();
 
         EXPECT_TRUE(deviceDriver.IsInitialized());
@@ -84,12 +83,6 @@ namespace M60::Tm1637::Tests
         explicit TestTm1637Driver(M50::SevenSegmentsDisplays::ITm1637DeviceModel& model)
             : model{ model }
         {}
-        void SetTm1637DeviceModel(
-            M50::SevenSegmentsDisplays::ITm1637DeviceModel& value) override { model = value; }
-        M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetTm1637DeviceModel() override
-        {
-            return model;
-        }
         void SendToDisplay() override { ++sendCalls; }
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& model;
         size_t sendCalls = 0;
@@ -141,9 +134,8 @@ namespace M60::Tm1637::Tests
 
         TestGpio gpio;
         M60::SevenSegmentsDisplays::Tm1637DeviceDriver implementation{
-            4, 5, gpio, assertion, stringUtilities };
+            model, model, 4, 5, gpio, assertion, stringUtilities };
         M60::SevenSegmentsDisplays::ITm1637DeviceDriver& display = implementation;
-        display.SetTm1637DeviceModel(model);
         display.SendToDisplay();
 
         EXPECT_FALSE(model.IsCharacterDirty(0));

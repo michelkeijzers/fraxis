@@ -8,6 +8,11 @@
 #include "../DeviceDriver.hpp"
 #include <cstdint>
 
+namespace M50::PassiveBuzzer
+{
+    class IPassiveBuzzerDeviceModel;
+}
+
 namespace M80::Pwm
 {
     class IPwm;
@@ -25,6 +30,8 @@ namespace M60::PassiveBuzzer
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         PassiveBuzzerDeviceDriver(
+            M50::IDeviceModel& deviceModel,
+            M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities);
 
@@ -63,13 +70,8 @@ namespace M60::PassiveBuzzer
 
         void Stop() override;
 
-        void SetPassiveBuzzerDeviceModel(
-            M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel) override;
-
-        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetPassiveBuzzerDeviceModel() override;
-
     private:
-        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel* _passiveBuzzerDeviceModel;
+        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& _passiveBuzzerDeviceModel;
 
         uint8_t _pwmPin;
 

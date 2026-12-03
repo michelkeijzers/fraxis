@@ -1,6 +1,6 @@
 #include "GdiAtariJoystick.hpp"
 #include "../GdiScreen.hpp" 
-#include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
+#include "../../M50_DeviceModels/I2c/Mcp23017/IMcp23017DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/IMcp23017DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
@@ -20,6 +20,7 @@ namespace M70::Components
     const int HEIGHT = 35;
 
     GdiAtariJoystick::GdiAtariJoystick(
+        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M90::Assert::IAssert &assert,
         M70::GdiScreen& gdiScreen,
         Types::EJoystickId id,
@@ -27,6 +28,7 @@ namespace M70::Components
         uint16_t x,
         uint16_t y)
     :
+        _mcp23017DeviceModel(mcp23017DeviceModel),
         _assert(assert),
         _gdiScreen(gdiScreen),
         _id(id),
@@ -227,7 +229,7 @@ namespace M70::Components
     {
         using namespace M90::Math;
 
-        uint16_t gpioStates = GetDeviceDriver().GetMcp23017DeviceModel().GetGpioStates();
+        uint16_t gpioStates = _mcp23017DeviceModel.GetGpioStates();
         gpioStates = static_cast<uint16_t>(_bitUtilities.SetBit(
             gpioStates, _bitNumbers.Up,
             !(_pressedSwitches & (1 << static_cast<uint8_t>(ESwitchBitNumber::Up)))));

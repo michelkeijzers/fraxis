@@ -6,6 +6,10 @@
 #include <Windows.h>
 #include <string>
 
+namespace M50::I2c
+{
+    class IMcp23017DeviceModel;
+}
 
 namespace M60::I2c
 {
@@ -23,6 +27,7 @@ namespace M70::Components
     {
     public:
         GdiButton(
+            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             M90::Assert::IAssert& assert,
             std::string_view text,
             uint8_t bitNumber,
@@ -50,6 +55,8 @@ namespace M70::Components
         void Update(HDC* hdc);
 
     private:
+        M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
+
         M90::Assert::IAssert& _assert;
 
         void SimulateBit(

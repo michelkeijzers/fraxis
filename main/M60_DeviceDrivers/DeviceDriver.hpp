@@ -26,6 +26,7 @@ namespace M60
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         DeviceDriver(
+            M50::IDeviceModel& deviceModel,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities);
 
@@ -44,9 +45,6 @@ namespace M60
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         virtual ~DeviceDriver() override;
 
-        void SetDeviceModel(
-            M50::IDeviceModel& deviceModel) override;
-
         [[nodiscard]] M50::IDeviceModel& GetDeviceModel() const override;
 
     protected:
@@ -55,7 +53,7 @@ namespace M60
         [[nodiscard]] M90::String::IStringUtilities& GetStringUtilities() const override;
 
     private:
-        M50::IDeviceModel* _deviceModel;
+        M50::IDeviceModel& _deviceModel;
 
         M90::Assert::IAssert& _assert;
 

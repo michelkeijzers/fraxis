@@ -2,11 +2,6 @@
 
 #include <cstdint>
 
-namespace M50::I2c
-{
-    class IMcp23017DeviceModel;
-}
-
 namespace M80::Gpio
 {
     class IGpio;
@@ -22,11 +17,6 @@ namespace M60::I2c
     {
     public:
         virtual ~IMcp23017DeviceDriver() = default;
-
-        virtual void SetMcp23017DeviceModel(
-            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel) = 0;
-
-        virtual M50::I2c::IMcp23017DeviceModel& GetMcp23017DeviceModel() = 0;
 
         virtual I2c::II2cDeviceDriver& GetI2cDeviceDriver() = 0;
         

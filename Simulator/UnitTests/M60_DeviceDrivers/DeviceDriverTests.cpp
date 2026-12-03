@@ -19,11 +19,16 @@ namespace M60::Tests
     class TestableDeviceDriver : public M60::DeviceDriver
     {
     public:
-        TestableDeviceDriver(M90::Assert::IAssert& assertion, M90::String::IStringUtilities& utilities)
-            : M60::DeviceDriver(assertion, utilities)
+        TestableDeviceDriver(
+            M90::Assert::IAssert& assertion, 
+            M90::String::IStringUtilities& utilities)
+        : M60::DeviceDriver(_deviceModel, assertion, utilities)
         {}
 
         void Initialize() override { MarkInitialized(); }
+
+    private:
+        MockDeviceModel _deviceModel;
     };
 
     TEST(DeviceDriverTest, ImplementsDeviceDriverContract)
@@ -32,11 +37,8 @@ namespace M60::Tests
         M90::String::StringUtilities utilities{ assertion };
         TestableDeviceDriver implementation{ assertion, utilities };
         M60::IDeviceDriver& driver = implementation;
-        MockDeviceModel model;
 
         EXPECT_FALSE(driver.IsInitialized());
-        driver.SetDeviceModel(model);
-        EXPECT_EQ(&driver.GetDeviceModel(), &model);
         EXPECT_EQ(&driver.GetAssert(), &assertion);
         EXPECT_EQ(&driver.GetStringUtilities(), &utilities);
         driver.Initialize();

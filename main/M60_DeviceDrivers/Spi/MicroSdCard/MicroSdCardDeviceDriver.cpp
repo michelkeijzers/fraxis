@@ -4,11 +4,14 @@
 namespace M60::Spi
 {
     MicroSdCardDeviceDriver::MicroSdCardDeviceDriver(
+        M50::IDeviceModel& deviceModel,
+        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
         ISpiDeviceDriver& spiDeviceDriver,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)
     :
-        DeviceDriver(assert, stringUtilities),
+        DeviceDriver(deviceModel,assert, stringUtilities),
+        _microSdCardDeviceModel(microSdCardDeviceModel),
         _spiDeviceDriver(spiDeviceDriver)
     {
         // No actions required.
@@ -20,17 +23,6 @@ namespace M60::Spi
     void MicroSdCardDeviceDriver::Initialize()
     {
         // No functionality required.
-    }
-
-    void MicroSdCardDeviceDriver::SetMicroSdCardDeviceModel(
-        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel)
-    {
-        _microSdCardDeviceModel = &microSdCardDeviceModel;
-    }
-
-    M50::Spi::IMicroSdCardDeviceModel& MicroSdCardDeviceDriver::GetMicroSdCardDeviceModel()
-    {
-        return *_microSdCardDeviceModel;
     }
 
     bool MicroSdCardDeviceDriver::OpenFile( // NOSONAR S5817: const

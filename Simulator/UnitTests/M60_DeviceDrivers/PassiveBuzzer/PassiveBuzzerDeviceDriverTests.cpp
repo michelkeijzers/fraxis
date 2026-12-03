@@ -26,7 +26,7 @@ namespace M60::PassiveBuzzerTests
         size_t startCalls = 0, frequencyCalls = 0, stopCalls = 0;
     };
 
-    class TestBuzzerModel : public M50::PassiveBuzzer::IPassiveBuzzerDeviceModel
+    class TestBuzzerModel : public M50::PassiveBuzzer::IPassiveBuzzerDeviceModel, public M50::IDeviceModel
     {
     public:
         uint8_t GetPwmPin() const override { return pin; }
@@ -35,6 +35,7 @@ namespace M60::PassiveBuzzerTests
         void SetFrequency(uint32_t value) override { frequency = value; }
         bool IsPlaying() const override { return playing; }
         void SetPlaying(bool value) override { playing = value; }
+        void Initialize() override { MarkInitialized(); }
         uint8_t pin = 0;
         uint32_t frequency = 0;
         bool playing = false;
@@ -44,17 +45,15 @@ namespace M60::PassiveBuzzerTests
     {
         M90::UnitTests::TestAssert assertion;
         M90::String::StringUtilities stringUtilities{ assertion };
-        M60::PassiveBuzzer::PassiveBuzzerDeviceDriver implementation{ assertion, stringUtilities };
+        TestBuzzerModel model;
+        M60::PassiveBuzzer::PassiveBuzzerDeviceDriver implementation { model, model, assertion, stringUtilities };
         M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver& driver = implementation;
         TestPwm pwm{ assertion };
-        TestBuzzerModel model;
         model.SetPwmPin(18);
         model.SetFrequency(440);
-        driver.SetPassiveBuzzerDeviceModel(model);
         driver.SetConfiguration(model.GetPwmPin());
         driver.SetPwm(pwm);
 
-        EXPECT_EQ(&driver.GetPassiveBuzzerDeviceModel(), &model);
         EXPECT_EQ(&driver.GetPwm(), &pwm);
         EXPECT_TRUE(implementation.IsInitialized());
         driver.Start();

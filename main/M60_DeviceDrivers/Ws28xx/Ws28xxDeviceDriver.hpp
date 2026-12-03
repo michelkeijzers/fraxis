@@ -6,6 +6,11 @@
 #include <cstdint>
 #include <memory>
 
+namespace M50::Ws28xx
+{
+    class IWs28xxDeviceModel;
+}
+
 namespace M90::Assert
 {
     class IAssert;
@@ -29,6 +34,8 @@ namespace M60::Ws28xx
     {
     public:
         Ws28xxDeviceDriver(
+            M50::IDeviceModel& deviceModel,
+            M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
             uint16_t numberOfLeds,
             IWs2812Rmt& ws2812rmt,
             M90::Assert::IAssert& assert,
@@ -52,13 +59,8 @@ namespace M60::Ws28xx
 
         void WriteToLedStrip() override;
 
-        void SetWs28xxDeviceModel(
-            M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel) override;
-
-        M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel() override;
-
     private:
-        M50::Ws28xx::IWs28xxDeviceModel* _ws28xxDeviceModel;
+        M50::Ws28xx::IWs28xxDeviceModel& _ws28xxDeviceModel;
 
         uint16_t _numberOfLeds;
 

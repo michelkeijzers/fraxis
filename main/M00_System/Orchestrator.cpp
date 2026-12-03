@@ -129,52 +129,13 @@ void Orchestrator::ValidateDeviceSettings(
 void Orchestrator::CreateLinks()
 {
     // TODO: All following methods should be removed (top to bottom).
-    LinkDeviceModelsToDeviceDrivers();
     LinkDeviceDriversToServices();
     LinkDeviceDriversToI2cTask();
     LinkDeviceDriversToI2sTask();
 
     // Link all instances from bottom to top. 
     // All other instances have been coupled in the constructors in the build phase.
-    LinkDeviceDriversToDeviceModels();
     LinkServicesToQueues();
-}
-
-void Orchestrator::LinkDeviceModelsToDeviceDrivers()
-{
-    Context& contextRef = *_context;
-    DeviceDriversContext& deviceDriversContext = contextRef.GetDeviceDrivers();
-   
-    deviceDriversContext.GetTm1637DeviceDriverCentralPanel().SetDeviceModel(
-        contextRef.GetDeviceModels().GetTm1637DeviceModelCentralPanel());
-
-    deviceDriversContext.GetTm1637DeviceDriverPlayer1().SetDeviceModel(
-        contextRef.GetDeviceModels().GetTm1637DeviceModelPlayer1());
-
-    deviceDriversContext.GetTm1637DeviceDriverPlayer2().SetDeviceModel(
-        contextRef.GetDeviceModels().GetTm1637DeviceModelPlayer2());
-
-    deviceDriversContext.GetWs28xxDeviceDriver().SetDeviceModel(
-        contextRef.GetDeviceModels().GetWs28xxDeviceModel());
-    deviceDriversContext.GetSpecificTypedWs28xxDeviceDriver().SetWs28xxDeviceModel(
-        contextRef.GetDeviceModels().GetSpecificTypedWs28xxDeviceModel());
-
-    deviceDriversContext.GetWs28xxDeviceDriver().SetDeviceModel(
-        contextRef.GetDeviceModels().GetWs28xxDeviceModel());
-
-    deviceDriversContext.GetI2sDeviceDriver().SetDeviceModel(
-        contextRef.GetDeviceModels().GetI2sDeviceModel());
-
-    deviceDriversContext.GetInmp1441DeviceDriver().SetDeviceModel(
-        contextRef.GetDeviceModels().GetInmp1441DeviceModel());
-
-    deviceDriversContext.GetMax53987aDeviceDriver().SetDeviceModel(
-        contextRef.GetDeviceModels().GetDs3231DeviceModel());
-
-    deviceDriversContext.GetSpecificTypedDs3231DeviceDriver().SetDs3231DeviceModel(
-        contextRef.GetDeviceModels().GetSpecificTypedDs3231DeviceModel());
-    deviceDriversContext.GetPassiveBuzzerDeviceDriver().SetDeviceModel(
-        contextRef.GetDeviceModels().GetPassiveBuzzerDeviceModel());
 }
 
 void Orchestrator::LinkDeviceDriversToServices()
@@ -214,58 +175,6 @@ void Orchestrator::LinkDeviceDriversToI2sTask()
     deviceDriversContext.GetSpecificTypedPassiveBuzzerDeviceDriver().SetRtosTask(
         contextRef.GetTasks().GetPassiveBuzzerTask().GetRtosTask());
 
-}
-
-/// @brief Links device drivers to device models.
-/// @remarks Because each device driver needs to retrieve information from the device models which 
-/// have two separate interfaces, two (equal) references are set.
-void Orchestrator::LinkDeviceDriversToDeviceModels()
-{
-    Context &contextRef = *_context;
-
-    auto &lcd2004DeviceDriver = static_cast<M60::I2c::Lcd2004DeviceDriver &>(
-        contextRef.GetDeviceDrivers().GetLcd2004DeviceDriver());
-    lcd2004DeviceDriver.SetDeviceModel(
-        _context->GetDeviceModels().GetLcd2004DeviceModel());
-    lcd2004DeviceDriver.SetLcd2004DeviceModel(
-        _context->GetDeviceModels().GetSpecificTypedLcd2004DeviceModel());
-
-    auto &mcp23017DeviceDriver = static_cast<M60::I2c::Mcp23017DeviceDriver &>(
-        contextRef.GetDeviceDrivers().GetMcp23017DeviceDriver());
-    mcp23017DeviceDriver.SetDeviceModel(
-        _context->GetDeviceModels().GetMcp23017DeviceModel());
-    mcp23017DeviceDriver.SetMcp23017DeviceModel(
-        _context->GetDeviceModels().GetSpecificTypedMcp23017DeviceModel());
-
-    auto &tm1637DeviceDriverCentralPanel =
-        static_cast<M60::SevenSegmentsDisplays::Tm1637DeviceDriver &>(
-            contextRef.GetDeviceDrivers().GetTm1637DeviceDriverCentralPanel());
-    tm1637DeviceDriverCentralPanel.SetDeviceModel(
-        _context->GetDeviceModels().GetTm1637DeviceModelCentralPanel());
-    tm1637DeviceDriverCentralPanel.SetTm1637DeviceModel(
-        _context->GetDeviceModels()
-            .GetSpecificTypedTm1637DeviceModelCentralPanel());
-
-    auto &tm1637DeviceDriverPlayer1 =
-        static_cast<M60::SevenSegmentsDisplays::Tm1637DeviceDriver &>(
-            contextRef.GetDeviceDrivers().GetTm1637DeviceDriverPlayer1());
-    tm1637DeviceDriverPlayer1.SetDeviceModel(
-        _context->GetDeviceModels().GetTm1637DeviceModelPlayer1());
-    tm1637DeviceDriverPlayer1.SetTm1637DeviceModel(
-        _context->GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1());
-
-    auto &tm1637DeviceDriverPlayer2 =
-        static_cast<M60::SevenSegmentsDisplays::Tm1637DeviceDriver &>(
-            contextRef.GetDeviceDrivers().GetTm1637DeviceDriverPlayer2());
-    tm1637DeviceDriverPlayer2.SetDeviceModel(
-        _context->GetDeviceModels().GetTm1637DeviceModelPlayer2());
-    tm1637DeviceDriverPlayer2.SetTm1637DeviceModel(
-        _context->GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2());
-
-    auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
-    auto& ds3231DeviceModel = static_cast<M50::I2c::Ds3231DeviceModel&>(
-        contextRef.GetDeviceModels().GetDs3231DeviceModel());
-    ds3231DeviceModel.SetDs3231DeviceDriver(ds3231DeviceDriver);
 }
 
 void Orchestrator::LinkServicesToQueues()
@@ -361,7 +270,7 @@ void Orchestrator::InitializeDevicesDrivers()
     Context& contextRef = *_context;
     DeviceDriversContext& deviceDriversContext = contextRef.GetDeviceDrivers();
 
-    deviceDriversContext.GetI2cDeviceDriver().Initialize();
+    deviceDriversContext.GetI2cTypedI2cDeviceDriver().Initialize();
 
     auto& lcd2004DeviceDriver = static_cast<M60::I2c::Lcd2004DeviceDriver&>(
         contextRef.GetDeviceDrivers().GetLcd2004DeviceDriver());
@@ -379,7 +288,7 @@ void Orchestrator::InitializeDevicesDrivers()
 
     deviceDriversContext.GetWs28xxDeviceDriver().Initialize();
 
-    deviceDriversContext.GetSpiDeviceDriver().Initialize();
+    deviceDriversContext.GetSpiTypedSpiDeviceDriver().Initialize();
 
     deviceDriversContext.GetI2sTypedI2sDeviceDriver().SetConfiguration(
         DeviceSettings::I2S_PORT, 
@@ -390,7 +299,7 @@ void Orchestrator::InitializeDevicesDrivers()
         DeviceSettings::I2S_SAMPLE_RATE, 
         DeviceSettings::I2S_BITS_PER_SAMPLE, 
         DeviceSettings::I2S_CHANNELS);
-    deviceDriversContext.GetI2sDeviceDriver().Initialize();
+    deviceDriversContext.GetI2sTypedI2sDeviceDriver().Initialize();
 
     deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().SetConfiguration(
         DeviceSettings::I2S_PORT, 
@@ -401,7 +310,7 @@ void Orchestrator::InitializeDevicesDrivers()
         DeviceSettings::I2S_SAMPLE_RATE, 
         DeviceSettings::I2S_BITS_PER_SAMPLE, 
         DeviceSettings::I2S_CHANNELS);
-    deviceDriversContext.GetInmp1441DeviceDriver().Initialize();
+    deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().Initialize();
 
     deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetConfiguration(
         DeviceSettings::I2S_PORT, 
@@ -412,14 +321,13 @@ void Orchestrator::InitializeDevicesDrivers()
         DeviceSettings::I2S_SAMPLE_RATE, 
         DeviceSettings::I2S_BITS_PER_SAMPLE, 
         DeviceSettings::I2S_CHANNELS);
-    deviceDriversContext.GetMax53987aDeviceDriver().Initialize();
+    deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().Initialize();
 
     deviceDriversContext.GetSpecificTypedPassiveBuzzerDeviceDriver().SetConfiguration(
         DeviceSettings::PIN_PASSIVE_BUZZER);
 
     // DS3231 RTC.
     auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
-    ds3231DeviceDriver.SetI2cAddress(DeviceSettings::I2C_ADDRESS_DS3231);
     ds3231DeviceDriver.SetRtosTask(contextRef.GetTasks().GetI2cTask().GetRtosTask());
     ds3231DeviceDriver.Initialize();
     deviceDriversContext.GetPassiveBuzzerDeviceDriver().Initialize();

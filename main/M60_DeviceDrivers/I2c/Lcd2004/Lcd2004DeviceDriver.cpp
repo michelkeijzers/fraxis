@@ -38,11 +38,14 @@ namespace M60::I2c
     };
 
     Lcd2004DeviceDriver::Lcd2004DeviceDriver(
+        M50::IDeviceModel& deviceModel,
+        M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
         I2c::II2cDeviceDriver& i2cDeviceDriver,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)
     : 
-        DeviceDriver(assert, stringUtilities),
+        DeviceDriver(deviceModel, assert, stringUtilities),
+        _lcd2004DeviceModel(lcd2004DeviceModel),
         _rtosTask(nullptr),
         _i2cDeviceDriver(i2cDeviceDriver)
     {
@@ -61,12 +64,6 @@ namespace M60::I2c
         M81::RtosTask::IRtosTask& rtosTask)
     {
         _rtosTask = &rtosTask;
-    }
-
-    void Lcd2004DeviceDriver::SetLcd2004DeviceModel(
-        M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel)
-    {
-        _lcd2004DeviceModel = &lcd2004DeviceModel;
     }
 
     I2c::II2cDeviceDriver& Lcd2004DeviceDriver::GetI2cDeviceDriver()
@@ -99,32 +96,26 @@ namespace M60::I2c
 
     uint8_t Lcd2004DeviceDriver::GetI2cAddress() const
     {
-        return (static_cast<M50::I2c::Lcd2004DeviceModel&>(GetDeviceModel()).GetI2cAddress());
-    }
-
-    M50::I2c::ILcd2004DeviceModel& Lcd2004DeviceDriver::GetLcd2004DeviceModel()
-    {
-        return *_lcd2004DeviceModel;
+        return (static_cast<M50::I2c::Lcd2004DeviceModel&>(_lcd2004DeviceModel).GetI2cAddress());
     }
 
     void Lcd2004DeviceDriver::Update()
     {
         GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
 
-        auto& lcd2004DeviceModel = GetLcd2004DeviceModel();
         UpdateCustomCharacters();
 
-        if (GetLcd2004DeviceModel().IsCursorDirty())
+        if (_lcd2004DeviceModel.IsCursorDirty())
         {
             // NOSONAR TODO : Add Cursor command
-            lcd2004DeviceModel.ClearCursorDirty();
+            _lcd2004DeviceModel.ClearCursorDirty();
         }
 
-        int8_t dirtyLineIndex = lcd2004DeviceModel.GetDirtyLineNumber();
+        int8_t dirtyLineIndex = _lcd2004DeviceModel.GetDirtyLineNumber();
         if (dirtyLineIndex != -1)
         {
             auto unsignedDirtyLineIndex = static_cast<uint8_t>(dirtyLineIndex);
-            if (lcd2004DeviceModel.PerCharacterStrategy(unsignedDirtyLineIndex))
+            if (_lcd2004DeviceModel.PerCharacterStrategy(unsignedDirtyLineIndex))
             {
                 SendDifferentCharacters(unsignedDirtyLineIndex);
             }
@@ -133,37 +124,33 @@ namespace M60::I2c
                 SendFullLine(unsignedDirtyLineIndex);
             }
 
-            lcd2004DeviceModel.UpdateLine(unsignedDirtyLineIndex);
+            _lcd2004DeviceModel.UpdateLine(unsignedDirtyLineIndex);
         }
     }
 
     void Lcd2004DeviceDriver::UpdateCustomCharacters()
     {
-        auto& lcd2004DeviceModel = GetLcd2004DeviceModel();
-
         for (uint8_t slotIndex = 0; slotIndex < LCD2004_NUMBER_OF_CUSTOM_CHARACTERS; slotIndex++)
         {
-            if (lcd2004DeviceModel.IsCharacterDirty(slotIndex))
+            if (_lcd2004DeviceModel.IsCharacterDirty(slotIndex))
             {
                 UpdateCustomCharacter(slotIndex);
             }
             SetCursor(0, 0);
-            lcd2004DeviceModel.ClearCharacterDirty(slotIndex);
+            _lcd2004DeviceModel.ClearCharacterDirty(slotIndex);
         }
     }
 
     void Lcd2004DeviceDriver::UpdateCustomCharacter(
         uint8_t slotIndex)
     {
-        const auto& lcd2004DeviceModel = GetLcd2004DeviceModel();
-
         Command((0x40 | (slotIndex << 3))); // NOSONAR: ESP32 prefers uint8_t
-        if (lcd2004DeviceModel.IsPredefinedCharacter(slotIndex))
+        if (_lcd2004DeviceModel.IsPredefinedCharacter(slotIndex))
         {
             for (uint8_t rowIndex = 0; rowIndex < LCD2004_CUSTOM_CHARACTER_DATA_LENGTH; rowIndex++)
             {
                 Data(_characterData[
-                    static_cast<size_t>(lcd2004DeviceModel.GetPredefinedCharacterIndex(slotIndex))]
+                    static_cast<size_t>(_lcd2004DeviceModel.GetPredefinedCharacterIndex(slotIndex))]
                     [rowIndex]);
             }
         }
@@ -171,7 +158,7 @@ namespace M60::I2c
         {
             for (uint8_t rowIndex = 0; rowIndex < LCD2004_CUSTOM_CHARACTER_DATA_LENGTH; rowIndex++)
             {
-                Data(lcd2004DeviceModel.GetCustomCharacterData(slotIndex, rowIndex));
+                Data(_lcd2004DeviceModel.GetCustomCharacterData(slotIndex, rowIndex));
             }
         }
     }
@@ -179,10 +166,8 @@ namespace M60::I2c
     void Lcd2004DeviceDriver::SendDifferentCharacters(
         uint8_t lineIndex)
     {
-        const auto& lcd2004DeviceModel = GetLcd2004DeviceModel();
-
-        const std::string_view& previousLine = lcd2004DeviceModel.GetPreviousLine(lineIndex);
-        const std::string_view& line = lcd2004DeviceModel.GetLine(lineIndex);
+        const std::string_view& previousLine = _lcd2004DeviceModel.GetPreviousLine(lineIndex);
+        const std::string_view& line = _lcd2004DeviceModel.GetLine(lineIndex);
 
         int8_t cursorPosition = -1;
 
@@ -209,9 +194,8 @@ namespace M60::I2c
     void Lcd2004DeviceDriver::SendFullLine(
         uint8_t lineIndex)
     {
-        const auto& lcd2004DeviceModel = GetLcd2004DeviceModel();
         SetCursor(lineIndex, 0);
-        PrintLine(lcd2004DeviceModel.GetLine(lineIndex));
+        PrintLine(_lcd2004DeviceModel.GetLine(lineIndex));
     }
 
 

@@ -31,9 +31,6 @@ namespace M60
     public:
         virtual ~IDeviceDriver() override = default;
 
-        virtual void SetDeviceModel(
-            M50::IDeviceModel& deviceModel) = 0;
-
         [[nodiscard]] virtual M50::IDeviceModel& GetDeviceModel() const = 0;
 
         [[nodiscard]] virtual M90::Assert::IAssert& GetAssert() const = 0;

@@ -54,12 +54,19 @@ namespace M70
     const int LED_STRIPS_Y = DEVICE_Y + 70;
 
     GdiScreen::GdiScreen(
+        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M90::Assert::IAssert& assert)
     :
         _assert(assert),
-        _gdiSystemButton(assert, "SYSTEM", DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON,
+        _gdiSystemButton(
+            mcp23017DeviceModel, 
+            assert,
+            "SYSTEM", 
+            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON,
             D(SYSTEM_BUTTON_X), D(SYSTEM_BUTTON_Y)),
+
         _gdiAtariJoystickPlayer1(
+            mcp23017DeviceModel,
             assert,
             *this,
             Types::EJoystickId::Player1,
@@ -72,7 +79,9 @@ namespace M70
                 DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON
             },
             D(JOYSTICK_PLAYER_1_X), D(JOYSTICK_PLAYER_1_Y)),
+
         _gdiAtariJoystickPlayer2(
+            mcp23017DeviceModel,
             assert,
             *this,
             Types::EJoystickId::Player2,

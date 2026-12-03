@@ -57,8 +57,6 @@ private:
     void LinkDeviceDriversToI2sTask();
 
 
-    void LinkDeviceDriversToDeviceModels();
-
     void LinkServicesToQueues();
 
     void InitializeDeviceModels();

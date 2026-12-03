@@ -1,0 +1,56 @@
+@startuml
+top to bottom direction
+
+title LAYERS OF FRAXIS
+
+skinparam packageStyle rectangle
+skinparam lineThickness 2
+
+package "M00 System Layer" as M00 #cyan
+
+package "M10 Composition Layer" as M10 #red 
+package "M20 Applications Layer" as M20 #gold
+package "M30 Messages (Layer)" as M30 #White
+package "M40 Domain Models Layer" as  M40 #LightSkyBlue
+package "M50 Device Models Layer" as M50 #SteelBlue
+package "M60 Device Drivers Layer" as M60 #4f8
+package "M70 Windows GDI Layer" as M70 #pink
+package "M80 Services Layer" as M80 #grey
+package "M90 Utilities Layers" as M90 #Beige
+
+ESP_MAIN --> M00
+ESP_MAIN --> M10
+WindowsMain --> M00
+WindowsMain --> M10
+
+M00 --> M10
+M00 --> M60
+M00 --> M70
+
+M10 --> M40 
+M10 --> M50
+M10 --> M60
+M10 --> M80
+
+M00 --> M20
+M20 --> M30
+M20 --> M80
+M20 --> M90
+
+M40 --> M50
+M40 --> M80
+M40 --> M90
+
+M50 --> M60
+
+M70 --> M50
+M70 --> M60
+M70 --> M90
+
+M60 --> M30
+M60 --> M80
+M60 --> M90
+
+M80 --> M90
+M80 --> ESP_IDF
+@enduml

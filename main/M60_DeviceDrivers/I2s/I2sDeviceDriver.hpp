@@ -1,6 +1,7 @@
 #pragma once
 
 #include "II2sDeviceDriver.hpp"
+#include "../../M90_Utilities/Initializable/IInitializable.hpp"
 #include "../../M60_DeviceDrivers/DeviceDriver.hpp"
 #include <cstdint>
 // Do not remove cstddef, needed for size_t in ESP build.
@@ -23,13 +24,16 @@ namespace M90::Assert
 
 namespace M60::I2s
 {
-    class I2sDeviceDriver : public DeviceDriver, public II2sDeviceDriver
+    /// @brief I2s device driver.
+    /// @remarks Because this class does not have a device model, it is not derived from 
+    /// IDeviceDriver.
+    class I2sDeviceDriver 
+        : public M90::Initializable::Initializable, public M60::I2s::II2sDeviceDriver
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         I2sDeviceDriver(
-            M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::Assert::IAssert& assert);
 
         I2sDeviceDriver(
             const I2sDeviceDriver&) = delete;
@@ -99,5 +103,7 @@ namespace M60::I2s
         M80::I2s::II2sService* _i2s;
         
         M81::RtosTask::IRtosTask* _rtosTask;
+
+        M90::Assert::IAssert& _assert;
     };
 }

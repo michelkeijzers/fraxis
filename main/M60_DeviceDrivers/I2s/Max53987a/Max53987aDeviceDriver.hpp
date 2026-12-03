@@ -4,6 +4,12 @@
 #include "../I2sDeviceDriver.hpp"
 #include <cstdint>
 
+
+namespace M50::I2s
+{
+    class IMax53987aDeviceModel;
+}
+
 namespace M60::I2s
 {
     class Max53987aDeviceDriver : public I2sDeviceDriver, public IMax53987aDeviceDriver
@@ -11,8 +17,8 @@ namespace M60::I2s
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Max53987aDeviceDriver(
-            M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M50::I2s::IMax53987aDeviceModel& _max53987aDeviceModel,
+            M90::Assert::IAssert& assert);
         
         Max53987aDeviceDriver(
             const Max53987aDeviceDriver&) = delete;
@@ -33,12 +39,7 @@ namespace M60::I2s
             const int16_t* buffer,
             size_t length);
 
-        void SetMax53987aDeviceModel(
-            M50::I2s::IMax53987aDeviceModel& max53987aDeviceModel) override;
-
-        M50::I2s::IMax53987aDeviceModel& GetMax53987aDeviceModel() override;
-
     private:
-        M50::I2s::IMax53987aDeviceModel* _max53987aDeviceModel;
+        M50::I2s::IMax53987aDeviceModel& _max53987aDeviceModel;
     };
 }

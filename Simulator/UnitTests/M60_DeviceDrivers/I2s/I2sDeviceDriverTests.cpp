@@ -65,7 +65,7 @@ namespace M60::I2sTests
         M90::UnitTests::TestAssert assertion;
         M90::String::StringUtilities stringUtilities{ assertion };
         TestI2sService service;
-        M60::I2s::I2sDeviceDriver implementation{ assertion, stringUtilities };
+        M60::I2s::I2sDeviceDriver implementation{assertion};
         M60::I2s::II2sDeviceDriver& driver = implementation;
         driver.SetI2s(service);
         driver.SetConfiguration(1, 2, 3, 4, 5, 48'000, 24, 2);
@@ -135,17 +135,14 @@ namespace M60::I2sTests
     TEST(I2sDeviceDriverTest, MicrophoneRecordingGatesReadsAndConvertsBytesToSamples)
     {
         M90::UnitTests::TestAssert assertion;
-        M90::String::StringUtilities stringUtilities{ assertion };
-        TestI2sService service;
-        M60::I2s::Inmp1441DeviceDriver implementation{ assertion, stringUtilities };
-        M60::I2s::IInmp1441DeviceDriver& microphone = implementation;
         TestInmp1441Model model;
-        microphone.SetInmp1441DeviceModel(model);
+        TestI2sService service;
+        M60::I2s::Inmp1441DeviceDriver implementation {model, assertion };
+        M60::I2s::IInmp1441DeviceDriver& microphone = implementation;
         implementation.SetI2s(service);
         implementation.SetConfiguration(0, 1, 2, 3, 4, 16'000, 16, 1);
         std::array<int16_t, 2> samples{};
 
-        EXPECT_EQ(&microphone.GetInmp1441DeviceModel(), &model);
         EXPECT_EQ(microphone.ReadSamples(samples.data(), samples.size()), 0U);
         EXPECT_EQ(service.readCalls, 0U);
         microphone.StartRecording();
@@ -162,18 +159,15 @@ namespace M60::I2sTests
     TEST(I2sDeviceDriverTest, DacWritesSamplesAsPcmBytes)
     {
         M90::UnitTests::TestAssert assertion;
-        M90::String::StringUtilities stringUtilities{ assertion };
         TestI2sService service;
-        M60::I2s::Max53987aDeviceDriver implementation{ assertion, stringUtilities };
-        M60::I2s::IMax53987aDeviceDriver& dac = implementation;
         TestMax53987aModel model;
-        dac.SetMax53987aDeviceModel(model);
+        M60::I2s::Max53987aDeviceDriver implementation { model, assertion };
+        M60::I2s::IMax53987aDeviceDriver& dac = implementation;
         implementation.SetI2s(service);
         implementation.SetConfiguration(1, 2, 3, 4, 5, 48'000, 16, 2);
         implementation.Initialize();
         const std::array<int16_t, 2> samples{ -1, 1 };
 
-        EXPECT_EQ(&dac.GetMax53987aDeviceModel(), &model);
         EXPECT_EQ(implementation.WriteSamples(samples.data(), samples.size()), 1U);
         EXPECT_EQ(service.lastLength, sizeof(samples));
         EXPECT_EQ(service.lastTimeout, 100U);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../../../M30_Messages/Types.hpp"
 #include  "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
 #include "../../DeviceDriver.hpp"
 #include <cstdint>
@@ -40,6 +41,9 @@ namespace M60::I2c
     {
     public:
         Ds3231DeviceDriver(
+            uint8_t i2cAddress,
+            M50::IDeviceModel& deviceModel,
+            M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
             M60::I2c::II2cDeviceDriver& i2cDeviceDriver,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
@@ -62,12 +66,6 @@ namespace M60::I2c
         void SetRtosTask(
             M81::RtosTask::IRtosTask& rtosTask);
 
-        void SetI2cAddress(
-            uint8_t i2cAddress);
-
-        void SetDs3231DeviceModel(
-            M50::I2c::IDs3231DeviceModel& ds3231DeviceModel);
-
         void Initialize() override;
 
         const Types::DateTimeStamp GetDateTime();
@@ -78,6 +76,8 @@ namespace M60::I2c
         float GetTemperature();
 
     private:
+        M50::I2c::IDs3231DeviceModel& _ds3231DeviceModel;
+
         uint8_t _i2cAddress;
 
         M60::I2c::II2cDeviceDriver& _i2cDeviceDriver;
@@ -89,8 +89,6 @@ namespace M60::I2c
         M90::Assert::IAssert& _assert;
 
         M90::Log::ILog& _log;
-
-        M50::I2c::IDs3231DeviceModel* _ds3231DeviceModel;
 
         void ReadDateTimeRegisters(
             uint8_t* data);

@@ -31,11 +31,6 @@ namespace M60::I2c
 
         virtual ~ILcd2004DeviceDriver() = default;
 
-        virtual void SetLcd2004DeviceModel(
-            M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel) = 0;
-
-        virtual M50::I2c::ILcd2004DeviceModel& GetLcd2004DeviceModel() = 0;
-
         virtual M81::RtosTask::IRtosTask& GetRtosTask() = 0;
         
         virtual void SetRtosTask(

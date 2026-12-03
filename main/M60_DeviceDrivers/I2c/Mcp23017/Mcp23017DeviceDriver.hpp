@@ -2,16 +2,17 @@
 
 #include "IMcp23017DeviceDriver.hpp"
 #include "../../DeviceDriver.hpp"
+#include "../../../M50_DeviceModels/I2c/Mcp23017/IMcp23017DeviceModel.hpp"
 #include <cstdint>
+
+namespace M50
+{
+    class IDeviceModel;
+}
 
 namespace M80::Gpio
 {
     class IGpio;
-}
-
-namespace M50::I2c
-{
-    class Mcp23017DeviceModel;
 }
 
 namespace M90::String
@@ -28,12 +29,12 @@ using InterruptFunctionPointer = void (*)(void*);
 
 namespace M60::I2c
 {
-    class II2cDeviceDriver;
-
     class Mcp23017DeviceDriver : public DeviceDriver, public IMcp23017DeviceDriver
     {
     public:
         Mcp23017DeviceDriver(
+            M50::IDeviceModel& deviceModel,
+            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             I2c::II2cDeviceDriver& i2cDeviceDriver,
             bool enableInterrupt,
             uint8_t interruptPin,
@@ -69,13 +70,7 @@ namespace M60::I2c
 
         void WriteToDriver() override;
 
-        void SetMcp23017DeviceModel(
-            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel) override;
-
-        M50::I2c::IMcp23017DeviceModel& GetMcp23017DeviceModel() override;
-
     private:
-        M50::I2c::IMcp23017DeviceModel* _mcp23017DeviceModel;
 
         [[nodiscard]] M80::Gpio::IGpio& GetGpio();
 
@@ -93,12 +88,14 @@ namespace M60::I2c
         void WriteGpios(
             uint16_t gpioStates);
 
-        bool _enableInterrupt;
-        
-        uint8_t _interruptPin;
+        M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
 
         M60::I2c::II2cDeviceDriver& _i2cDeviceDriver;
-        
+
         M80::Gpio::IGpio& _gpio;
+
+        bool _enableInterrupt;
+
+        uint8_t _interruptPin;
     };
 }

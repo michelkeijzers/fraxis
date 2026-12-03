@@ -3,6 +3,11 @@
 #include "ITm1637DeviceDriver.hpp"
 #include "../DeviceDriver.hpp"
 
+namespace M50::SevenSegmentsDisplays
+{
+    class ITm1637DeviceModel;
+}
+
 namespace M60::SevenSegmentsDisplays
 {
     class Tm1637DeviceDriver : public DeviceDriver, public ITm1637DeviceDriver
@@ -10,6 +15,8 @@ namespace M60::SevenSegmentsDisplays
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Tm1637DeviceDriver(
+            M50::IDeviceModel& deviceModel,
+            M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
             uint8_t dataPin,
             uint8_t clockPin,
             M80::Gpio::IGpio& gpio,
@@ -35,13 +42,8 @@ namespace M60::SevenSegmentsDisplays
 
         void SendToDisplay() override;
 
-        void SetTm1637DeviceModel(
-            M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637xDeviceModel) override;
-
-        M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetTm1637DeviceModel() override;
-
     private:
-        M50::SevenSegmentsDisplays::ITm1637DeviceModel* _tm1637DeviceModel;
+        M50::SevenSegmentsDisplays::ITm1637DeviceModel& _tm1637DeviceModel;
 
         M80::Gpio::IGpio& GetGpio();
 

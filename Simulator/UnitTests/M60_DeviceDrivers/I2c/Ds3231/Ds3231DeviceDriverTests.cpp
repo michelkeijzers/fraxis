@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
+#include "../../../../../main/M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../../../../main/M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../../../../../main/M60_DeviceDrivers/I2c/II2cDeviceDriver.hpp"
 #include "../../../../../main/M80_Services/I2c/WindowsI2c.hpp"
@@ -69,8 +70,8 @@ namespace M60::Ds3231Tests
         M90::String::StringUtilities strings{ assertion };
         M80::I2c::WindowsI2c i2cService{ assertion };
         TestI2cDeviceDriver i2cDriver{ i2cService };
-        M60::I2c::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
-        driver.SetI2cAddress(0x68);
+        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
+        M60::I2c::Ds3231DeviceDriver driver{ 0x68, model, model, i2cDriver, assertion, log, strings };
         driver.Initialize();
 
         EXPECT_TRUE(driver.IsInitialized());
@@ -94,8 +95,8 @@ namespace M60::Ds3231Tests
         M90::String::StringUtilities strings{ assertion };
         M80::I2c::WindowsI2c i2cService{ assertion };
         TestI2cDeviceDriver i2cDriver{ i2cService };
-        M60::I2c::Ds3231DeviceDriver driver{ i2cDriver, assertion, log, strings };
-        driver.SetI2cAddress(0x68);
+        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
+        M60::I2c::Ds3231DeviceDriver driver{ 0x68, model, model, i2cDriver, assertion, log, strings };
 
         const Types::DateTimeStamp dateTime{ 2026, 7, 28, 12, 34, 56, 3 };
         driver.SetDateTime(dateTime);

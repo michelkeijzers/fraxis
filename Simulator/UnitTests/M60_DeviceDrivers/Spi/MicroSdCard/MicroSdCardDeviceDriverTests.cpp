@@ -19,15 +19,13 @@ namespace M60::SpiTests
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities stringUtilities{ assertion };
         M80::Spi::WindowsSpi spi{ assertion };
-        M60::Spi::SpiDeviceDriver spiDriver{ 0, 23, 19, 18, 1'000'000, spi, assertion, stringUtilities };
+        M60::Spi::SpiDeviceDriver spiDriver{ 0, 23, 19, 18, 1'000'000, spi, assertion };
         M50::Spi::MicroSdCardDeviceModel model{ assertion, log, stringUtilities };
-        M60::Spi::MicroSdCardDeviceDriver implementation{ spiDriver, assertion, stringUtilities };
+        M60::Spi::MicroSdCardDeviceDriver implementation{ model, model, spiDriver, assertion, stringUtilities };
         M60::Spi::IMicroSdCardDeviceDriver& driver = implementation;
 
         model.SetSpiPort(0);
         model.SetCsPin(5);
-        driver.SetMicroSdCardDeviceModel(model);
-        EXPECT_EQ(&driver.GetMicroSdCardDeviceModel(), &model);
         implementation.Initialize();
 
         EXPECT_TRUE(driver.OpenFile("/music/test.wav"));

@@ -14,6 +14,11 @@
 class DeviceModelsContext;
 class DeviceDriversContext;
 
+namespace M50::I2c
+{
+    class IMcp23017DeviceModel;
+}
+
 namespace M60::I2c
 {
     class IMcp23017DeviceDriver;
@@ -30,6 +35,7 @@ namespace M70
     {
     public:
         GdiScreen(
+           M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
            M90::Assert::IAssert& assert);
 
         ~GdiScreen();

@@ -27,6 +27,8 @@ namespace M60::I2c
 
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Lcd2004DeviceDriver(
+            M50::IDeviceModel& deviceModel,
+            M50::I2c::ILcd2004DeviceModel& _lcd2004DeviceModel,
             II2cDeviceDriver& i2cDeviceDriver,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities);
@@ -55,14 +57,7 @@ namespace M60::I2c
 
         void Update() override;
 
-        void SetLcd2004DeviceModel(
-            M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel) override;
-
-        M50::I2c::ILcd2004DeviceModel& GetLcd2004DeviceModel() override;
-
     private:
-        M50::I2c::ILcd2004DeviceModel* _lcd2004DeviceModel;
-
         void UpdateCustomCharacters();
 
         void UpdateCustomCharacter(
@@ -108,8 +103,10 @@ namespace M60::I2c
         
         static constexpr uint8_t LCD_RS = 0x01;
 
+        M50::I2c::ILcd2004DeviceModel& _lcd2004DeviceModel;
+
         M81::RtosTask::IRtosTask* _rtosTask;
-        
+
         I2c::II2cDeviceDriver& _i2cDeviceDriver;
 
         static std::array<std::array<uint8_t, 

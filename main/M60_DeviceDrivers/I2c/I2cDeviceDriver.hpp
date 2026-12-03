@@ -2,6 +2,8 @@
 
 #include "II2cDeviceDriver.hpp"
 #include "../DeviceDriver.hpp"
+#include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../M90_Utilities/Initializable/Initializable.hpp"
 #include <cstdint>
 
 namespace M90::Assert
@@ -16,7 +18,9 @@ namespace M90::String
 
 namespace M60::I2c
 {
-    class I2cDeviceDriver : public DeviceDriver, public II2cDeviceDriver
+    /// @brief I2c device driver. 
+    /// @remarks Since it does not have a device model, it is not derived from DeviceDriver.
+    class I2cDeviceDriver : public II2cDeviceDriver, public M90::Initializable::Initializable
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -26,8 +30,7 @@ namespace M60::I2c
             uint8_t sclPin,
             uint32_t frequency,
             M80::I2c::II2c& i2c,
-            M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::Assert::IAssert& assert);
 
         I2cDeviceDriver(
             const I2cDeviceDriver&) = delete;
@@ -92,5 +95,7 @@ namespace M60::I2c
         uint32_t _frequency;
 
         M80::I2c::II2c& _i2c;
+
+        M90::Assert::IAssert& _assert;
     };
 }

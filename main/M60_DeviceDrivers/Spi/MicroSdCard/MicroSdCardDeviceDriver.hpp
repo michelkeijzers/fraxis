@@ -6,6 +6,11 @@
 #include <string>
 #include <vector>
 
+namespace M50::Spi
+{
+    class IMicroSdCardDeviceModel;
+}
+
 namespace M90::Assert
 {
     class IAssert;
@@ -25,6 +30,8 @@ namespace M60::Spi
     {
     public:
         MicroSdCardDeviceDriver(
+            M50::IDeviceModel& deviceModel,
+            M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
             ISpiDeviceDriver& spiDeviceDriver,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities);
@@ -43,11 +50,6 @@ namespace M60::Spi
 
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         ~MicroSdCardDeviceDriver() override;
-
-        void SetMicroSdCardDeviceModel(
-            M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel) override;
-
-        M50::Spi::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel() override;
 
         void Initialize() override;
 
@@ -82,7 +84,7 @@ namespace M60::Spi
             std::vector<std::string>& fileList) override;
 
     private:
-        M50::Spi::IMicroSdCardDeviceModel* _microSdCardDeviceModel;
+        M50::Spi::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
 
         ISpiDeviceDriver& _spiDeviceDriver;
     };

@@ -6,27 +6,17 @@ namespace M60::I2s
 {
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Max53987aDeviceDriver::Max53987aDeviceDriver(
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
+        M50::I2s::IMax53987aDeviceModel& max53987aDeviceModel,
+        M90::Assert::IAssert& assert)
     :
-        I2sDeviceDriver(assert, stringUtilities)
+        I2sDeviceDriver(assert),
+        _max53987aDeviceModel(max53987aDeviceModel)
     {
         // No functionality required.
     }
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Max53987aDeviceDriver::~Max53987aDeviceDriver() = default;
-
-    void Max53987aDeviceDriver::SetMax53987aDeviceModel(
-        M50::I2s::IMax53987aDeviceModel& max53987aDeviceModel)
-    {
-        _max53987aDeviceModel = &max53987aDeviceModel;
-    }
-
-    M50::I2s::IMax53987aDeviceModel& Max53987aDeviceDriver::GetMax53987aDeviceModel()
-    {
-        return *_max53987aDeviceModel;
-    }
 
     size_t Max53987aDeviceDriver::WriteSamples(
         const int16_t* buffer,

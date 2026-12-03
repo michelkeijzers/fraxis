@@ -57,7 +57,9 @@ int APIENTRY wWinMain(
     orchestrator.Initialize();
     Context& context = windowsBuilder.GetContext();
     M90::Assert::IAssert& assert = context.GetUtilities().GetAssert();
-    _gdiScreen = new M70::GdiScreen(assert);
+    _gdiScreen = new M70::GdiScreen(
+        context.GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
+        assert);
     
     wcscpy_s(szWindowClass, L"GdiSimulatorWindowClass");
     wcscpy_s(szTitle, L"GDI Simulator");

@@ -158,9 +158,8 @@ namespace
     protected:
         MockI2c mockI2c;
         M90::UnitTests::TestAssert assertion;
-        M90::String::StringUtilities stringUtilities{ assertion };
         M60::I2c::I2cDeviceDriver implementation{
-            0, 21, 22, 100'000, mockI2c, assertion, stringUtilities };
+            0, 21, 22, 100'000, mockI2c, assertion};
         M60::I2c::II2cDeviceDriver& driver = implementation;
     };
 }

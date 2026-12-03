@@ -31,6 +31,8 @@ namespace M60::I2s
         virtual void SetI2s(
             M80::I2s::II2sService& i2s) = 0;
 
+        virtual void Initialize() = 0;
+
         virtual void SetConfiguration(
             uint8_t port,
             uint8_t bclkPin,

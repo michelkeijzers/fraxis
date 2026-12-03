@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../../M90_Utilities/Initializable/Initializable.hpp"
 #include "ISpiDeviceDriver.hpp"
 #include "../DeviceDriver.hpp"
 #include <cstdint>
@@ -11,7 +12,9 @@ namespace M90::Assert
 
 namespace M60::Spi
 {
-    class SpiDeviceDriver : public DeviceDriver, public ISpiDeviceDriver
+    /// @brief SPI device driver.
+    /// @remark This class not inheriting from DeviceDriver because it does not have a device model.
+    class SpiDeviceDriver : public ISpiDeviceDriver, public M90::Initializable::Initializable
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -22,8 +25,7 @@ namespace M60::Spi
             uint8_t sclkPin,
             uint32_t frequency,
             M80::Spi::ISpi& spi,
-            M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::Assert::IAssert& assert);
 
         SpiDeviceDriver(
             const SpiDeviceDriver&) = delete;
@@ -59,5 +61,7 @@ namespace M60::Spi
         uint32_t _frequency;
 
         M80::Spi::ISpi& _spi;
+
+        M90::Assert::IAssert& _assert;
     };
 }

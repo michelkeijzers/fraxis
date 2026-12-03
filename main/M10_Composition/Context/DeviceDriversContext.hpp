@@ -126,11 +126,7 @@ public:
     
     M60::I2c::II2cDeviceDriver& GetI2cTypedI2cDeviceDriver();
 
-    M60::IDeviceDriver& GetI2cDeviceDriver();
-
     M60::Spi::ISpiDeviceDriver& GetSpiTypedSpiDeviceDriver();
-
-    M60::IDeviceDriver& GetSpiDeviceDriver();
 
     M60::I2c::ILcd2004DeviceDriver& GetSpecificTypedLcd2004DeviceDriver();
 
@@ -173,8 +169,6 @@ public:
 
     M60::I2s::II2sDeviceDriver& GetI2sTypedI2sDeviceDriver();
 
-    M60::IDeviceDriver& GetI2sDeviceDriver();
-    
     M60::I2s::IInmp1441DeviceDriver& GetSpecificTypedInmp1441DeviceDriver();
 
     M60::I2s::II2sDeviceDriver& GetI2sTypedInmp1441DeviceDriver();

@@ -111,8 +111,8 @@ Context& Builder::GetContext()
 /// - M80 Services
 /// - M00 System, Isolated instances (e.g. WatchDog and DiagnosticsManager)
 /// - M30 Queues
+/// - M50 Device Models (models are needed by M60 Device Drivers).
 /// - M60 Device Drivers, except the task drivers delegates as some need M50 and/or M40.
-/// - M50 Device Models
 /// - M40 Domain Models, models themselves
 /// - M40 Domain Models, queue processors (depending on domain models)
 /// - M60 Device Drivers, device drivers delegates. 
@@ -151,9 +151,9 @@ void Builder::Build()
     auto& servicesContext = GetContext().GetServices();
     M80::Random::IRandom& random = servicesContext.GetRandom();
 
-    BuildDeviceDriversContext(assert, stringUtilities);
-
     BuildDeviceModelsContext(assert, log, containerUtilities, stringUtilities);
+
+    BuildDeviceDriversContext(assert, stringUtilities);
 
     BuildDomainModelsContext(
         assert,
@@ -564,18 +564,21 @@ void Builder::BuildDeviceDriversContext(
             DeviceSettings::PIN_I2C_SCL,
             DeviceSettings::I2C_FREQUENCY,
             GetContext().GetServices().GetI2c(),
-            assert,
-            stringUtilities));
+            assert));
 
     auto& i2cDeviceDriver = GetContext().GetDeviceDrivers().GetI2cTypedI2cDeviceDriver();
     deviceDriversContext.SetLcd2004DeviceDriver(
         std::make_unique<M60::I2c::Lcd2004DeviceDriver>(
+            GetContext().GetDeviceModels().GetLcd2004DeviceModel(),
+            GetContext().GetDeviceModels().GetSpecificTypedLcd2004DeviceModel(),
             i2cDeviceDriver,
             assert, 
             stringUtilities));
 
     deviceDriversContext.SetMcp23017DeviceDriver(
         std::make_unique<M60::I2c::Mcp23017DeviceDriver>(
+            GetContext().GetDeviceModels().GetMcp23017DeviceModel(),
+            GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
             i2cDeviceDriver,
             true,
             DeviceSettings::PIN_MCP23017_INTERRUPT, 
@@ -587,6 +590,8 @@ void Builder::BuildDeviceDriversContext(
     M80::Gpio::IGpio& gpio = GetContext().GetServices().GetGpio();
     deviceDriversContext.SetTm1637CentralPanelDeviceDriver(
         std::make_unique<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
+            GetContext().GetDeviceModels().GetTm1637DeviceModelCentralPanel(),
+            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelCentralPanel(),
             DeviceSettings::PIN_TM1637_CENTRAL_PANEL_DATA, 
             DeviceSettings::PIN_TM1637_CLOCK,
             gpio, 
@@ -595,6 +600,8 @@ void Builder::BuildDeviceDriversContext(
     
     deviceDriversContext.SetTm1637Player1DeviceDriver(
         std::make_unique<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
+            GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer1(),
+            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1(),
             DeviceSettings::PIN_TM1637_PLAYER_1_DATA,
             DeviceSettings::PIN_TM1637_CLOCK,
             gpio,
@@ -603,6 +610,8 @@ void Builder::BuildDeviceDriversContext(
     
     deviceDriversContext.SetTm1637Player2DeviceDriver(
         std::make_unique<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
+            GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer2(),
+            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2(),
             DeviceSettings::PIN_TM1637_PLAYER_2_DATA,
             DeviceSettings::PIN_TM1637_CLOCK,
             gpio,
@@ -621,6 +630,8 @@ void Builder::BuildDeviceDriversContext(
     
     deviceDriversContext.SetWs28xxDeviceDriver(
         std::make_unique<M60::Ws28xx::Ws28xxDeviceDriver>(
+            GetContext().GetDeviceModels().GetWs28xxDeviceModel(),
+            GetContext().GetDeviceModels().GetSpecificTypedWs28xxDeviceModel(),
             numberOfLeds, 
             GetContext().GetDeviceDrivers().GetWs2812Rmt(),
             assert,
@@ -635,32 +646,44 @@ void Builder::BuildDeviceDriversContext(
             DeviceSettings::SPI_SCLK_PIN,
             DeviceSettings::SPI_FREQUENCY,
             GetContext().GetServices().GetSpi(),
-            assert,
-            stringUtilities));
+            assert));
 
     deviceDriversContext.SetMicroSdCardDeviceDriver(
         std::make_unique<M60::Spi::MicroSdCardDeviceDriver>(
+            GetContext().GetDeviceModels().GetMicroSdCardDeviceModel(),
+            GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
             GetContext().GetDeviceDrivers().GetSpiTypedSpiDeviceDriver(),
             assert, 
             stringUtilities));
     
     // I2S.
     deviceDriversContext.SetI2sDeviceDriver(
-        std::make_unique<M60::I2s::I2sDeviceDriver>(assert, stringUtilities));
+        std::make_unique<M60::I2s::I2sDeviceDriver>(assert));
     
     deviceDriversContext.SetInmp1441DeviceDriver(
-        std::make_unique<M60::I2s::Inmp1441DeviceDriver>(assert, stringUtilities));
+        std::make_unique<M60::I2s::Inmp1441DeviceDriver>(
+            GetContext().GetDeviceModels().GetSpecificTypedInmp1441DeviceModel(),
+            assert));
     
     deviceDriversContext.SetMax53987aDeviceDriver(
-        std::make_unique<M60::I2s::Max53987aDeviceDriver>(assert, stringUtilities));
+        std::make_unique<M60::I2s::Max53987aDeviceDriver>(
+            GetContext().GetDeviceModels().GetSpecificTypedMax53987aDeviceModel(),
+            assert));
     
     // Passive buzzer.
     deviceDriversContext.SetPassiveBuzzerDeviceDriver(
-        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(assert, stringUtilities));
+        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
+            GetContext().GetDeviceModels().GetPassiveBuzzerDeviceModel(),
+            GetContext().GetDeviceModels().GetSpecificTypedPassiveBuzzerDeviceModel(),
+            assert, 
+            stringUtilities));
 
     // DS3231 RTC.
     deviceDriversContext.SetDs3231DeviceDriver(
         std::make_unique<M60::I2c::Ds3231DeviceDriver>(
+            DeviceSettings::I2C_ADDRESS_DS3231,
+            GetContext().GetDeviceModels().GetDs3231DeviceModel(),
+            GetContext().GetDeviceModels().GetSpecificTypedDs3231DeviceModel(),
             i2cDeviceDriver,
             assert,
             GetContext().GetUtilities().GetLog(),

@@ -6,13 +6,16 @@
 namespace M60::SevenSegmentsDisplays
 {
     Tm1637DeviceDriver::Tm1637DeviceDriver(
+        M50::IDeviceModel& deviceModel,
+        M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
         uint8_t dataPin,
         uint8_t clockPin,
         M80::Gpio::IGpio& gpio,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)
     :
-        DeviceDriver(assert, stringUtilities),
+        DeviceDriver(deviceModel, assert, stringUtilities),
+        _tm1637DeviceModel(tm1637DeviceModel),
         _dataPin(dataPin),
         _clockPin(clockPin),
         _gpio(gpio)
@@ -40,17 +43,6 @@ namespace M60::SevenSegmentsDisplays
         MarkInitialized();
     }
 
-    void Tm1637DeviceDriver::SetTm1637DeviceModel(
-        M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel)
-    {
-        _tm1637DeviceModel = &tm1637DeviceModel;
-    }
-
-    M50::SevenSegmentsDisplays::ITm1637DeviceModel& Tm1637DeviceDriver::GetTm1637DeviceModel()
-    {
-        return *_tm1637DeviceModel;
-    }
-
     M80::Gpio::IGpio& Tm1637DeviceDriver::GetGpio()
     {
         return _gpio;
@@ -59,7 +51,7 @@ namespace M60::SevenSegmentsDisplays
     void Tm1637DeviceDriver::SendToDisplay()
     {
         auto& tm1637DeviceModel = 
-            static_cast<M50::SevenSegmentsDisplays::ITm1637DeviceModel&>(GetTm1637DeviceModel());
+            static_cast<M50::SevenSegmentsDisplays::ITm1637DeviceModel&>(_tm1637DeviceModel);
 
         Start();
         WriteByte(0x40);

@@ -239,11 +239,11 @@ namespace M60::I2c::Tests
         M90::String::StringUtilities stringUtilities{ assertion };
         MockI2c i2c;
         M60::I2c::I2cDeviceDriver i2cDriver{
-            0, 21, 22, 100'000, i2c, assertion, stringUtilities };
+            0, 21, 22, 100'000, i2c, assertion};
         TestGpio gpio;
         M50::I2c::Mcp23017DeviceModel model{ assertion, log, stringUtilities };
         M60::I2c::Mcp23017DeviceDriver implementation{
-            i2cDriver, false, 0, gpio, assertion, stringUtilities };
+            model, model, i2cDriver, false, 0, gpio, assertion, stringUtilities };
         M60::I2c::IMcp23017DeviceDriver& driver = implementation;
 
         void SetUp() override
@@ -251,14 +251,11 @@ namespace M60::I2c::Tests
             model.SetI2cAddress(0x20);
             model.Initialize();
             i2cDriver.Initialize();
-            driver.SetMcp23017DeviceModel(model);
-            implementation.SetDeviceModel(model);
         }
     };
 
     TEST_F(Mcp23017DeviceDriverTest, InitializesAndWritesModelStateThroughInterfaces)
     {
-        EXPECT_EQ(&driver.GetMcp23017DeviceModel(), &model);
         EXPECT_EQ(&driver.GetI2cDeviceDriver(), &i2cDriver);
         implementation.Initialize();
         EXPECT_EQ(i2c.MasterWriteCallCount, 2U);
@@ -284,10 +281,9 @@ namespace M60::I2c::Tests
 
     TEST_F(Mcp23017DeviceDriverTest, InitializesEspAndChipInterruptsWhenEnabled)
     {
+        M50::I2c::Mcp23017DeviceModel model{ assertion, log, stringUtilities };
         M60::I2c::Mcp23017DeviceDriver interruptDriver{
-            i2cDriver, true, 4, gpio, assertion, stringUtilities };
-        interruptDriver.SetMcp23017DeviceModel(model);
-        interruptDriver.SetDeviceModel(model);
+            model, model, i2cDriver, true, 4, gpio, assertion, stringUtilities };
 
         interruptDriver.Initialize();
 

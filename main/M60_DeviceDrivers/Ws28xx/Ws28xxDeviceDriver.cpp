@@ -6,12 +6,15 @@
 namespace M60::Ws28xx
 {
     Ws28xxDeviceDriver::Ws28xxDeviceDriver(
+        M50::IDeviceModel& deviceModel,
+        M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
         uint16_t numberOfLeds,
         IWs2812Rmt& ws2812Rmt,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)
     :
-        DeviceDriver(assert, stringUtilities),
+        DeviceDriver(deviceModel, assert, stringUtilities),
+        _ws28xxDeviceModel(ws28xxDeviceModel),
         _numberOfLeds(numberOfLeds),
         _ws2812Rmt(ws2812Rmt)
     {
@@ -27,21 +30,10 @@ namespace M60::Ws28xx
         MarkInitialized();
     }
 
-    void Ws28xxDeviceDriver::SetWs28xxDeviceModel(
-        M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel)
-    {
-        _ws28xxDeviceModel = &ws28xxDeviceModel;
-    }
-
-    M50::Ws28xx::IWs28xxDeviceModel& Ws28xxDeviceDriver::GetWs28xxDeviceModel()
-    {
-        return *_ws28xxDeviceModel;
-    }
-
     void Ws28xxDeviceDriver::WriteToLedStrip()
     {
         std::vector<M50::Ws28xx::Ws28xxDeviceModel::RgbStruct> destinationBuffer(_numberOfLeds);
-        GetWs28xxDeviceModel().FillGrbBufferToSend(destinationBuffer);
+        _ws28xxDeviceModel.FillGrbBufferToSend(destinationBuffer);
         _ws2812Rmt.Send(reinterpret_cast<const unsigned char*>( // NOSONAR ESP32 prefers char*
             destinationBuffer.data()));
     }
