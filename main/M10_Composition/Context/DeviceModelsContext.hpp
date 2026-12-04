@@ -47,12 +47,6 @@ namespace M50::I2s
     class Max53987aDeviceModel;
 }
 
-namespace M50::PassiveBuzzer
-{
-    class IPassiveBuzzerDeviceModel;
-    class PassiveBuzzerDeviceModel;
-}
-
 class DeviceModelsContext
 {
 public:
@@ -88,7 +82,6 @@ public:
         std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
         std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
         std::unique_ptr<M50::I2s::Max53987aDeviceModel> max53987aDeviceModel,
-        std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> passiveBuzzerDeviceModel,
         std::unique_ptr<M50::I2c::Ds3231DeviceModel> ds3231DeviceModel
     );
 
@@ -132,10 +125,6 @@ public:
 
     M50::IDeviceModel& GetMax53987aDeviceModel();
 
-    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetSpecificTypedPassiveBuzzerDeviceModel();
-
-    M50::IDeviceModel& GetPassiveBuzzerDeviceModel();
-
     M50::I2c::IDs3231DeviceModel& GetSpecificTypedDs3231DeviceModel();
 
     M50::IDeviceModel& GetDs3231DeviceModel();
@@ -160,8 +149,6 @@ private:
     std::unique_ptr<M50::I2s::Inmp1441DeviceModel> _inmp1441DeviceModel;
 
     std::unique_ptr<M50::I2s::Max53987aDeviceModel> _max53987aDeviceModel;
-
-    std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> _passiveBuzzerDeviceModel;
 
     std::unique_ptr<M50::I2c::Ds3231DeviceModel> _ds3231DeviceModel;
 };

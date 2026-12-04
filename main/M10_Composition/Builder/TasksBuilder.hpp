@@ -6,7 +6,6 @@
     class Context;
 
     class DiagnosticsQueue;
-    class PassiveBuzzerQueue;
     class I2cOutputQueue;
     class I2sOutputQueue;
     class SpiOutputQueue;
@@ -18,7 +17,6 @@
     class I2cTask;
     class I2sTask;
     class LedStripsTask;
-    class PassiveBuzzerTask;
     class SevenSegmentsDisplaysTask;
     class SpiTask;
 
@@ -37,12 +35,6 @@
     namespace M40::LedStrips
     {
         class LedStripsQueueReader;
-    }
-
-    namespace M40::PassiveBuzzer
-    {
-        class PassiveBuzzerQueueReader;
-        class PassiveBuzzer;
     }
 
     namespace M40::SevenSegmentsDisplays
@@ -71,11 +63,6 @@
     namespace M60::I2s
     {
         class I2sTaskDeviceDriversDelegate;
-    }
-
-    namespace M60::PassiveBuzzer
-    {
-        class PassiveBuzzerTaskDeviceDriversDelegate;
     }
 
     namespace M60::Spi
@@ -166,14 +153,11 @@
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
         M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
-        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
             sevenSegmentsDisplaysQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
-        M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-            passiveBuzzerTaskDeviceDriversDelegate,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
@@ -221,13 +205,6 @@ private:
     std::unique_ptr<LedStripsTask> CreateLedStripsTask(
         M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
         M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-
-    std::unique_ptr<PassiveBuzzerTask> CreatePassiveBuzzerTask(
-        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
-        M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-        passiveBuzzerTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 

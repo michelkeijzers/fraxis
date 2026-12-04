@@ -6,9 +6,8 @@ namespace M50::PassiveBuzzer
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
-        :
+    :
         DeviceModel(assert, log, stringUtilities),
-        _pwmPin(0),
         _frequency(0),
         _isPlaying(false)
     {}
@@ -19,17 +18,6 @@ namespace M50::PassiveBuzzer
     void PassiveBuzzerDeviceModel::Initialize()
     {
         // No functionality required.
-    }
-
-    uint8_t PassiveBuzzerDeviceModel::GetPwmPin() const
-    {
-        return _pwmPin;
-    }
-
-    void PassiveBuzzerDeviceModel::SetPwmPin(
-        uint8_t pwmPin)
-    {
-        _pwmPin = pwmPin;
     }
 
     uint32_t PassiveBuzzerDeviceModel::GetFrequency() const

@@ -56,3 +56,8 @@ SystemContext& Context::GetSystemContext()
 {
     return _systemContext;
 }
+
+PassiveBuzzerContext& Context::GetPassiveBuzzerContext()
+{
+    return _passiveBuzzerContext;
+}

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
 #include "../Context/Context.hpp"
 #include <memory>
 
@@ -13,7 +14,6 @@ class I2sOutputQueue;
 class SevenSegmentsDisplaysQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
-class PassiveBuzzerQueue;
 
 namespace M30::DateTime
 {
@@ -61,10 +61,6 @@ namespace M60::I2s
     class I2sTaskDeviceDriversDelegate;
 }
 
-namespace M60::PassiveBuzzer
-{
-    class PassiveBuzzerTaskDeviceDriversDelegate;
-}
 
 namespace M60::SevenSegmentsDisplays
 {
@@ -186,8 +182,6 @@ protected:
         M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
         M40::SevenSegmentsDisplays::Tm1637& tm1637Player1,
         M40::SevenSegmentsDisplays::Tm1637& tm1637Player2,
-        PassiveBuzzerQueue& passiveBuzzerQueue,
-        M40::PassiveBuzzer::PassiveBuzzer& passiveBuzzer,
         M40::Spi::MicroSdCard& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
@@ -221,11 +215,8 @@ protected:
         M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& sevenSegmentsQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
-        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
-        M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-            passiveBuzzerTaskDeviceDriversDelegate,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,

@@ -36,9 +36,6 @@ namespace M60::PassiveBuzzer
 
         [[nodiscard]] virtual M80::Pwm::IPwm& GetPwm() = 0;
 
-        virtual void SetPwm(
-            M80::Pwm::IPwm& pwm) = 0;
-
         virtual void SetConfiguration(
             uint8_t pwmPin) = 0;
 

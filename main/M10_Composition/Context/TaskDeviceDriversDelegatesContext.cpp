@@ -1,7 +1,6 @@
 #include "TaskDeviceDriversDelegatesContext.hpp"
 #include "../../M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/I2s/I2sTaskDeviceDriversDelegate.hpp"
-#include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/Spi/SpiTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
@@ -22,8 +21,6 @@ void TaskDeviceDriversDelegatesContext::Set(
     
     std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate> i2cTaskDeviceDriversDelegate,
     std::unique_ptr<M60::I2s::I2sTaskDeviceDriversDelegate> i2sTaskDeviceDriversDelegate,
-    std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>
-        passiveBuzzerTaskDeviceDriversDelegate,
     std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate> 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> spiTaskDeviceDriversDelegate,
@@ -31,7 +28,6 @@ void TaskDeviceDriversDelegatesContext::Set(
 {
     _i2cTaskDeviceDriversDelegate = std::move(i2cTaskDeviceDriversDelegate);
     _i2sTaskDeviceDriversDelegate = std::move(i2sTaskDeviceDriversDelegate);
-    _passiveBuzzerTaskDeviceDriversDelegate = std::move(passiveBuzzerTaskDeviceDriversDelegate);
     _sevenSegmentsDisplaysTaskDeviceDriversDelegate = std::move(
         sevenSegmentsDisplaysTaskDeviceDriversDelegate);
     _spiTaskDeviceDriversDelegate = std::move(spiTaskDeviceDriversDelegate);
@@ -48,12 +44,6 @@ M60::I2s::I2sTaskDeviceDriversDelegate&
 TaskDeviceDriversDelegatesContext::GetI2sTaskDeviceDriversDelegate()
 {
     return *_i2sTaskDeviceDriversDelegate;
-}
-
-M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-TaskDeviceDriversDelegatesContext::GetPassiveBuzzerTaskDeviceDriversDelegate()
-{
-    return *_passiveBuzzerTaskDeviceDriversDelegate;
 }
 
 M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&

@@ -11,18 +11,6 @@ class PassiveBuzzerQueue : public Queue
 public:
     PassiveBuzzerQueue() = default;
 
-    PassiveBuzzerQueue(
-        const PassiveBuzzerQueue&) = delete;
-
-    PassiveBuzzerQueue& operator=(
-        const PassiveBuzzerQueue&) = delete;
-
-    PassiveBuzzerQueue(
-        PassiveBuzzerQueue&&) = delete;
-
-    PassiveBuzzerQueue& operator=(
-        PassiveBuzzerQueue&&) = delete;
-
     ~PassiveBuzzerQueue() override = default;
 
     struct Message

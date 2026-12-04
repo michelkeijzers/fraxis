@@ -1,0 +1,93 @@
+#include "PassiveBuzzerTaskBuilder.hpp"
+#include "../../Context/PassiveBuzzer/PassiveBuzzerContext.hpp"
+#include "../../../M00_System/Tasks/PassiveBuzzerTask.hpp"
+#include "../../../M00_System/DeviceSettings.hpp"
+#include "../../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
+#include "../../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
+#include "../../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
+#include "../../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
+#include "../../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
+#include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include <memory>
+#include <utility>
+
+void PassiveBuzzerTaskBuilder::Build(
+    M81::Rtos::IRtos& rtos,
+    PassiveBuzzerContext& context,
+    WatchDog& watchDog,
+    M90::Assert::IAssert& assert,
+    M90::Log::ILog& log,
+    M90::String::IStringUtilities& stringUtilities)
+{
+    (void)watchDog; // TODO
+
+    context.SetQueue(std::make_unique<PassiveBuzzerQueue>());
+    auto* passiveBuzzerRtosQueue = rtos.CreateQueue(
+        PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH,
+        PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.GetQueue().SetRtosQueue(*passiveBuzzerRtosQueue);
+
+    context.SetDeviceModel(
+        std::make_unique<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>(
+            assert, log, stringUtilities));
+
+    context.SetModel(
+        std::make_unique<M40::PassiveBuzzer::PassiveBuzzer>(
+            context.GetPassiveBuzzerDeviceModel(),
+            context.GetDeviceModel(),
+            assert,
+            log));
+
+    context.SetDeviceDriver(
+        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
+            DeviceSettings::PIN_PASSIVE_BUZZER,
+            context.GetDeviceModel(),
+            context.GetPassiveBuzzerDeviceModel(),
+            assert,
+            stringUtilities));
+
+    context.SetQueueReader(
+        std::make_unique<M40::PassiveBuzzer::PassiveBuzzerQueueReader>(
+            context.GetQueue(),
+            context.GetModel(),
+            assert,
+            log,
+            stringUtilities));
+
+    context.SetTaskDeviceDriversDelegate(
+        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>(
+            assert,
+            log));
+
+    CreateTask(context, rtos, assert, log);
+}
+
+void PassiveBuzzerTaskBuilder::CreateTask(
+    PassiveBuzzerContext& context,
+    M81::Rtos::IRtos& rtos,
+    M90::Assert::IAssert & assert,
+    M90::Log::ILog & log)
+{
+    constexpr const char* TASK_NAME = "Passive Buzzer Task";
+    constexpr uint16_t TASK_STACK_SIZE = 4096;
+    constexpr uint8_t TASK_PRIORITY = 3;
+    constexpr uint8_t TASK_CORE = 1;
+
+    context.SetTask(
+        std::make_unique<PassiveBuzzerTask>(
+            context.GetQueueReader(),
+            context.GetTaskDeviceDriversDelegate(),
+            assert,
+            log));
+
+
+    M81::RtosTask::IRtosTask* passiveBuzzerRtosTask = rtos.CreateTask(
+        PassiveBuzzerTask::TaskEntry,
+        TASK_NAME,
+        TASK_STACK_SIZE,
+        TASK_PRIORITY,
+        TASK_CORE,
+        &(context.GetTask()));
+
+    context.GetTask().SetRtosTask(*passiveBuzzerRtosTask);
+}

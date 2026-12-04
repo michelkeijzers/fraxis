@@ -5,7 +5,6 @@
 #include "Tasks/I2cTask.hpp"
 #include "Tasks/I2sTask.hpp"
 #include "Tasks/LedStripsTask.hpp"
-#include "Tasks/PassiveBuzzerTask.hpp"
 #include "Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "Tasks/SpiTask.hpp"
 #include "../M10_Composition/Builder/Builder.hpp"
@@ -20,7 +19,6 @@
 #include "../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
 #include "../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
-#include "../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
 #include "../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
@@ -31,7 +29,6 @@
 #include "../M50_DeviceModels/I2s/Max53987a/IMax53987aDeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Ds3231/IDs3231DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
-#include "../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../M60_DeviceDrivers/DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Lcd2004/ILcd2004DeviceDriver.hpp"
@@ -43,7 +40,6 @@
 #include "../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
-#include "../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../M80_Services/Nvs/INvs.hpp"
 #include "../M80_Services/Pwm/IPwm.hpp"
 #include "../M80_Services/Gpio/Gpio.hpp"
@@ -63,12 +59,7 @@ namespace M80
     {
         class II2s;
     }
-
-    namespace PassiveBuzzer
-    {
-        class IPassiveBuzzer;
-    }
-    
+        
     namespace Nvs
     {
         class INvs;
@@ -147,9 +138,6 @@ void Orchestrator::LinkDeviceDriversToServices()
     deviceDriversContext.GetSpecificTypedI2sDeviceDriver().SetI2s(i2s);
     deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().SetI2s(i2s);
     deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetI2s(i2s);
-
-    M80::Pwm::IPwm& pwm = contextRef.GetServices().GetPwm();
-    deviceDriversContext.GetSpecificTypedPassiveBuzzerDeviceDriver().SetPwm(pwm);
 }
 
 void Orchestrator::LinkDeviceDriversToI2cTask()
@@ -172,9 +160,6 @@ void Orchestrator::LinkDeviceDriversToI2sTask()
         contextRef.GetTasks().GetI2sTask().GetRtosTask());
     deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetRtosTask(
         contextRef.GetTasks().GetI2sTask().GetRtosTask());
-    deviceDriversContext.GetSpecificTypedPassiveBuzzerDeviceDriver().SetRtosTask(
-        contextRef.GetTasks().GetPassiveBuzzerTask().GetRtosTask());
-
 }
 
 void Orchestrator::LinkServicesToQueues()
@@ -259,10 +244,6 @@ void Orchestrator::InitializeDeviceModels()
 
     deviceModels.GetSpecificTypedMax53987aDeviceModel().SetI2sPort(DeviceSettings::I2S_PORT);
     deviceModels.GetMax53987aDeviceModel().Initialize();
-
-    deviceModels.GetSpecificTypedPassiveBuzzerDeviceModel().SetPwmPin(
-        DeviceSettings::PIN_PASSIVE_BUZZER);
-    deviceModels.GetPassiveBuzzerDeviceModel().Initialize();
 }
 
 void Orchestrator::InitializeDevicesDrivers()
@@ -323,14 +304,10 @@ void Orchestrator::InitializeDevicesDrivers()
         DeviceSettings::I2S_CHANNELS);
     deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().Initialize();
 
-    deviceDriversContext.GetSpecificTypedPassiveBuzzerDeviceDriver().SetConfiguration(
-        DeviceSettings::PIN_PASSIVE_BUZZER);
-
     // DS3231 RTC.
     auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
     ds3231DeviceDriver.SetRtosTask(contextRef.GetTasks().GetI2cTask().GetRtosTask());
     contextRef.GetDeviceDrivers().GetDs3231DeviceDriver().Initialize();
-    deviceDriversContext.GetPassiveBuzzerDeviceDriver().Initialize();
 }
 
 void Orchestrator::InitializeTasks()
@@ -357,10 +334,9 @@ void Orchestrator::InitializeTasks()
     auto& i2sTask = contextRef.GetTasks().GetI2sTask();
     i2sTask.Initialize();
 
-    auto& passiveBuzzerTask = contextRef.GetTasks().GetPassiveBuzzerTask();
-    passiveBuzzerTask.Initialize();
-
     applicationsTask.Initialize();
+
+    contextRef.GetPassiveBuzzerContext().Initialize();
 }
 
 void Orchestrator::StartTasks()
@@ -390,8 +366,7 @@ void Orchestrator::StartTasks()
     auto& i2sTask = contextRef.GetTasks().GetI2sTask();
     i2sTask.GetRtosTask().Start();
 
-    auto& passiveBuzzerTask = contextRef.GetTasks().GetPassiveBuzzerTask();
-    passiveBuzzerTask.GetRtosTask().Start();
+    contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
 
     _context->GetUtilities().GetLog().Exit(Types::ETaskId::System, "Orchestrator::StartTasks()");
 }

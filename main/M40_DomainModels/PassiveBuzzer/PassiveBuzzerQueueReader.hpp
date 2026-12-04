@@ -1,6 +1,10 @@
 #pragma once
 
+#include "../../M00_System/Tasks/PassiveBuzzerTask.hpp"
 #include "../../M30_Messages/QueueProcessor.hpp"
+#include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
+#include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
+#include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../PassiveBuzzer/PassiveBuzzer.hpp"
 
 class PassiveBuzzerQueue;

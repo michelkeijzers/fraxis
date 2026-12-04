@@ -6,7 +6,6 @@
 #include "../../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Max53987a/Max53987aDeviceModel.hpp"
-#include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "DeviceModelsContext.hpp"
 
@@ -22,7 +21,6 @@ DeviceModelsContext::DeviceModelsContext()
     _i2sDeviceModel(nullptr),
     _inmp1441DeviceModel(nullptr),
     _max53987aDeviceModel(nullptr),
-    _passiveBuzzerDeviceModel(nullptr),
     _ds3231DeviceModel(nullptr)
 {
     // No functionality required
@@ -44,7 +42,6 @@ void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
     std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
     std::unique_ptr<M50::I2s::Max53987aDeviceModel> max53987aDeviceModel,
-    std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> passiveBuzzerDeviceModel,
     std::unique_ptr<M50::I2c::Ds3231DeviceModel> ds3231DeviceModel)
 {
     _lcd2004DeviceModel = std::move(lcd2004DeviceModel);
@@ -57,7 +54,6 @@ void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
     _i2sDeviceModel = std::move(i2sDeviceModel);
     _inmp1441DeviceModel = std::move(inmp1441DeviceModel);
     _max53987aDeviceModel = std::move(max53987aDeviceModel);
-    _passiveBuzzerDeviceModel = std::move(passiveBuzzerDeviceModel);
     _ds3231DeviceModel = std::move(ds3231DeviceModel);
 }
 
@@ -164,17 +160,6 @@ M50::I2s::IMax53987aDeviceModel& DeviceModelsContext::GetSpecificTypedMax53987aD
 M50::IDeviceModel& DeviceModelsContext::GetMax53987aDeviceModel()
 {
     return *_max53987aDeviceModel;
-}
-
-M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& 
-    DeviceModelsContext::GetSpecificTypedPassiveBuzzerDeviceModel()
-{
-    return *_passiveBuzzerDeviceModel;
-}
-
-M50::IDeviceModel& DeviceModelsContext::GetPassiveBuzzerDeviceModel()
-{
-    return *_passiveBuzzerDeviceModel;
 }
 
 M50::I2c::IDs3231DeviceModel& DeviceModelsContext::GetSpecificTypedDs3231DeviceModel()

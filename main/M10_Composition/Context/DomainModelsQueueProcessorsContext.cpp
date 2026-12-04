@@ -2,7 +2,6 @@
 
 void DomainModelsQueueProcessorsContext::Set(
     std::unique_ptr< DiagnosticsQueueReader> diagnosticsQueueReader,
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> passiveBuzzerQueueReader,
     std::unique_ptr<M40::I2c::I2cInputQueueWriter> i2cInputQueueWriter,
     std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
     std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
@@ -14,7 +13,6 @@ void DomainModelsQueueProcessorsContext::Set(
     std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader)
 {
     _diagnosticsQueueReader = std::move(diagnosticsQueueReader);
-    _passiveBuzzerQueueReader = std::move(passiveBuzzerQueueReader);
     _i2cInputQueueWriter = std::move(i2cInputQueueWriter);
     _i2cOutputQueueReader = std::move(i2cOutputQueueReader);
     _i2sInputQueueWriter = std::move(i2sInputQueueWriter);
@@ -28,12 +26,6 @@ void DomainModelsQueueProcessorsContext::Set(
 DiagnosticsQueueReader& DomainModelsQueueProcessorsContext::GetDiagnosticsQueueReader()
 {
     return *_diagnosticsQueueReader;
-}
-
-M40::PassiveBuzzer::PassiveBuzzerQueueReader& 
-    DomainModelsQueueProcessorsContext::GetPassiveBuzzerQueueReader()
-{
-    return *_passiveBuzzerQueueReader;
 }
 
 M40::I2c::I2cInputQueueWriter& DomainModelsQueueProcessorsContext::GetI2cInputQueueWriter()

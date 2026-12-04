@@ -1,7 +1,6 @@
 #pragma once
 
 #include "../../M00_System/Queues/DiagnosticsQueueReader.hpp"
-#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
 #include "../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../M40_DomainModels/I2s/I2sInputQueueWriter.hpp"
@@ -33,7 +32,6 @@ public:
 
     void Set(
         std::unique_ptr<DiagnosticsQueueReader> diagnosticsQueueReader,
-        std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> passiveBuzzerQueueReader,
         std::unique_ptr<M40::I2c::I2cInputQueueWriter> i2cInputQueueWriter,
         std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
         std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
@@ -45,8 +43,6 @@ public:
         std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader);
 
     DiagnosticsQueueReader& GetDiagnosticsQueueReader();
-
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader& GetPassiveBuzzerQueueReader();
 
     M40::I2c::I2cInputQueueWriter& GetI2cInputQueueWriter();
 
@@ -68,9 +64,6 @@ public:
 
 private:
     std::unique_ptr< DiagnosticsQueueReader> _diagnosticsQueueReader = nullptr;
-
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> 
-        _passiveBuzzerQueueReader = nullptr;
 
     std::unique_ptr<M40::I2c::I2cOutputQueueReader> _i2cOutputQueueReader = nullptr;
 

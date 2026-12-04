@@ -30,6 +30,7 @@ namespace M60::PassiveBuzzer
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         PassiveBuzzerDeviceDriver(
+            uint8_t pwmPin,
             M50::IDeviceModel& deviceModel,
             M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
             M90::Assert::IAssert& assert,
@@ -53,9 +54,6 @@ namespace M60::PassiveBuzzer
         void Initialize() override;
 
         [[nodiscard]] M80::Pwm::IPwm& GetPwm() override;
-
-        void SetPwm(
-            M80::Pwm::IPwm& pwm) override;
 
         void SetConfiguration(
             uint8_t pwmPin) override;

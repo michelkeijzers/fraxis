@@ -100,6 +100,11 @@ Command ID | Command Name | Parameter 1 | Parameter 2 | Parameter 3 | Parameter 
 36 | CreateObstacle | id | x | y
 37 | MoveObstacle | id | x | y
 38 | DeleteObstacle | id 
+39 | CarCollisionToObstacle | id
+40 | CarCollisionToOpponentCar | id
+41 | ShowSpeed | speed
+42 | ShowGear | gear
+43 | 
 
 
 ## Resync

@@ -48,11 +48,6 @@ namespace M50::PassiveBuzzer
 
         void Initialize() override;
 
-        [[nodiscard]] uint8_t GetPwmPin() const override;
-
-        void SetPwmPin(
-            uint8_t pwmPin);
-
         [[nodiscard]] uint32_t GetFrequency() const override;
 
         void SetFrequency(
@@ -64,8 +59,6 @@ namespace M50::PassiveBuzzer
             bool playing) override;
 
     private:
-        uint8_t _pwmPin;
-
         uint32_t _frequency;
 
         bool _isPlaying;

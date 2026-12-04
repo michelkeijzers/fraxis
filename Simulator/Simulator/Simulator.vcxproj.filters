@@ -612,6 +612,12 @@
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.cpp">
       <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder\PassiveBuzzerTask\PassiveBuzzerTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Builder\PassiveBuzzerTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context\PassiveBuzzer\PassiveBuzzerContext.cpp">
+      <Filter>main\M10_Composition\Context\PassiveBuzzer</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -1398,6 +1404,12 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\IDs3231DeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder\PassiveBuzzerTask\PassiveBuzzerTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Builder\PassiveBuzzerTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context\PassiveBuzzer\PassiveBuzzerContext.hpp">
+      <Filter>main\M10_Composition\Context\PassiveBuzzer</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1832,6 +1844,12 @@
     </Filter>
     <Filter Include="main\M50_DeviceModels\I2c\Ds3231">
       <UniqueIdentifier>{0f8636dc-5383-44cb-9f02-139bb4f92474}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Builder\PassiveBuzzerTask">
+      <UniqueIdentifier>{abdf7368-e6a6-4716-bd38-5101f1ef850e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Context\PassiveBuzzer">
+      <UniqueIdentifier>{dfa6cab8-b0bb-4d4c-9565-ccffb650d242}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

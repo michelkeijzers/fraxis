@@ -1,11 +1,11 @@
 #include "Builder.hpp"
 #include "TasksBuilder.hpp"
+#include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
 #include "../Context/TaskDeviceDriversDelegatesContext.hpp"
 #include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/I2sTask.hpp"
 #include "../../M00_System/Tasks/LedStripsTask.hpp"
-#include "../../M00_System/Tasks/PassiveBuzzerTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
@@ -18,7 +18,6 @@
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M30_Messages/I2s/I2sInputQueue.hpp"
 #include "../../M30_Messages/I2s/I2sOutputQueue.hpp"
-#include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
@@ -34,8 +33,6 @@
 #include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
 #include "../../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
-#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
-#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
 #include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
@@ -45,9 +42,7 @@
 #include "../../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Max53987a/Max53987aDeviceModel.hpp"
-#include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
-#include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
@@ -145,6 +140,15 @@ void Builder::Build()
         stringUtilities,
         timeUtilities);
 
+    PassiveBuzzerTaskBuilder passiveBuzzerTaskBuilder;
+    passiveBuzzerTaskBuilder.Build(
+        GetContext().GetServices().GetRtos(),
+        GetContext().GetPassiveBuzzerContext(),
+        GetContext().GetSystemContext().GetWatchDog(),
+        assert,
+        log,
+        stringUtilities);
+
     // Queues are built before M60 as M60 makes use of queues.
     BuildQueuesContext(assert, log, stringUtilities);
 
@@ -181,8 +185,6 @@ void Builder::Build()
         GetContext().GetDomainModels().GetTm1637CentralPanel(),
         GetContext().GetDomainModels().GetTm1637Player1(),
         GetContext().GetDomainModels().GetTm1637Player2(),
-        GetContext().GetQueues().GetPassiveBuzzerQueue(),
-        GetContext().GetDomainModels().GetPassiveBuzzer(),
         GetContext().GetDomainModels().GetMicroSdCard(),
         assert,
         log,
@@ -215,10 +217,8 @@ void Builder::Build()
         domainModelsQueueProcessorsContext.GetLedStripsQueueReader(),
         domainModelsQueueProcessorsContext.GetSevenSegmentsDisplaysQueueReader(),
         domainModelsQueueProcessorsContext.GetSpiOutputQueueReader(),
-        domainModelsQueueProcessorsContext.GetPassiveBuzzerQueueReader(),
         taskDeviceDriversDelegatesContext.GetI2cTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetI2sTaskDeviceDriversDelegate(),
-        taskDeviceDriversDelegatesContext.GetPassiveBuzzerTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetSevenSegmentsDisplaysTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetSpiTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetWs28xxTaskDeviceDriversDelegate(),
@@ -353,13 +353,6 @@ void Builder::BuildDomainModelsContext(
     GetContext().GetDomainModels().SetI2sMixer(
         std::make_unique<M40::I2s::I2sMixer>());
 
-    GetContext().GetDomainModels().SetPassiveBuzzer(
-        std::make_unique<M40::PassiveBuzzer::PassiveBuzzer>(
-            GetContext().GetDeviceModels().GetSpecificTypedPassiveBuzzerDeviceModel(),
-            GetContext().GetDeviceModels().GetPassiveBuzzerDeviceModel(),
-            assert, 
-            log));
-
     GetContext().GetDomainModels().SetDateTime(
         std::make_unique<M40::I2c::DateTime>(
             GetContext().GetDeviceModels().GetSpecificTypedDs3231DeviceModel(),
@@ -389,8 +382,6 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
     M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
     M40::SevenSegmentsDisplays::Tm1637 &tm1637Player1,
     M40::SevenSegmentsDisplays::Tm1637 &tm1637Player2,
-    PassiveBuzzerQueue& passiveBuzzerQueue,
-    M40::PassiveBuzzer::PassiveBuzzer& passiveBuzzer,
     M40::Spi::MicroSdCard& microSdCard,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
@@ -401,12 +392,6 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             diagnosticsQueue,
             watchDog,
             diagnosticsManager,
-            assert,
-            log,
-            stringUtilities),
-        std::make_unique<M40::PassiveBuzzer::PassiveBuzzerQueueReader>(
-            passiveBuzzerQueue,
-            passiveBuzzer,
             assert,
             log,
             stringUtilities),
@@ -495,9 +480,6 @@ void Builder::BuildTaskDeviceDriversDelegates(
         std::make_unique<M60::I2s::I2sTaskDeviceDriversDelegate>(
             assert,
             log),
-        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>(
-            assert,
-            log),
         std::make_unique<
             M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate>(
                 tm1637CentralPanel,
@@ -545,8 +527,6 @@ void Builder::BuildDeviceModelsContext(
         std::make_unique<M50::I2s::I2sDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2s::Inmp1441DeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2s::Max53987aDeviceModel>(assert, log, stringUtilities),
-        std::make_unique<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>(
-            assert, log, stringUtilities),
         std::make_unique<M50::I2c::Ds3231DeviceModel>(
             GetContext().GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver(), 
             assert, 
@@ -674,14 +654,6 @@ void Builder::BuildDeviceDriversContext(
             GetContext().GetDeviceModels().GetSpecificTypedMax53987aDeviceModel(),
             assert));
     
-    // Passive buzzer.
-    deviceDriversContext.SetPassiveBuzzerDeviceDriver(
-        std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
-            GetContext().GetDeviceModels().GetPassiveBuzzerDeviceModel(),
-            GetContext().GetDeviceModels().GetSpecificTypedPassiveBuzzerDeviceModel(),
-            assert, 
-            stringUtilities));
-
     // DS3231 RTC.
     deviceDriversContext.SetDs3231DeviceDriver(
         std::make_unique<M60::I2c::Ds3231DeviceDriver>(
@@ -707,7 +679,6 @@ void Builder::BuildQueuesContext(
     auto diagnosticsQueue = std::make_unique<DiagnosticsQueue>();
     auto i2sInputQueue = std::make_unique<I2sInputQueue>();
     auto i2sOutputQueue = std::make_unique<I2sOutputQueue>();
-    auto passiveBuzzerQueue = std::make_unique<PassiveBuzzerQueue>();
     auto sevenSegmentsDisplaysQueue = std::make_unique<SevenSegmentsDisplaysQueue>();
 
     ServicesContext& servicesContext = GetContext().GetServices();
@@ -743,9 +714,6 @@ void Builder::BuildQueuesContext(
     auto* dateTimeOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
         M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_LENGTH,
         M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* passiveBuzzerRtosQueue = servicesContext.GetRtos().CreateQueue(
-        PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH, 
-        PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* sevenSegmentsDisplaysRtosQueue = servicesContext.GetRtos().CreateQueue(
         SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH,
         SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE);
@@ -760,7 +728,6 @@ void Builder::BuildQueuesContext(
     i2sOutputQueue->SetRtosQueue(*i2sOutputRtosQueue);
     dateTimeInputQueue->SetRtosQueue(*dateTimeInputRtosQueue);
     dateTimeOutputQueue->SetRtosQueue(*dateTimeOutputRtosQueue);
-    passiveBuzzerQueue->SetRtosQueue(*passiveBuzzerRtosQueue);
     sevenSegmentsDisplaysQueue->SetRtosQueue(*sevenSegmentsDisplaysRtosQueue);
 
     auto diagnosticsQueueWriter = std::make_unique<DiagnosticsQueueWriter>(
@@ -776,7 +743,6 @@ void Builder::BuildQueuesContext(
         std::move(ledStripsQueue),
         std::move(diagnosticsQueue),
         std::move(diagnosticsQueueWriter),
-        std::move(passiveBuzzerQueue),
         std::move(sevenSegmentsDisplaysQueue),
         std::move(dateTimeInputQueue),
         std::move(dateTimeOutputQueue));
@@ -791,11 +757,8 @@ void Builder::BuildTasksContext(
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader&
         sevenSegementsDisplaysQueueReader,
     M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
     M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
-    M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-        passiveBuzzerTaskDeviceDriversDelegate,
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
@@ -817,12 +780,10 @@ void Builder::BuildTasksContext(
         i2cOutputQueueReader,
         i2sOutputQueueReader,
         ledStripsQueueReader,
-        passiveBuzzerQueueReader,
         sevenSegementsDisplaysQueueReader,
         spiOutputQueueReader,
         i2cTaskDeviceDriversDelegate,
         i2sTaskDeviceDriversDelegate,
-        passiveBuzzerTaskDeviceDriversDelegate,
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         spiTaskDeviceDriversDelegate,
         ws28xxTaskDeviceDriversDelegate,

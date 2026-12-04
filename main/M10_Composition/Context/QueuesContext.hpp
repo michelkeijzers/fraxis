@@ -12,7 +12,6 @@ class SpiOutputQueue;
 class LedStripsQueue;
 class DiagnosticsQueue;
 class DiagnosticsQueueWriter;
-class PassiveBuzzerQueue;
 class SevenSegmentsDisplaysQueue;
 namespace M30::DateTime
 {
@@ -49,7 +48,6 @@ public:
         std::unique_ptr<LedStripsQueue> ledStripsQueue,
         std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
         std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
-        std::unique_ptr<PassiveBuzzerQueue> passiveBuzzerQueue,
         std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
         std::unique_ptr<M30::DateTime::DateTimeInputQueue> dateTimeInputQueue,
         std::unique_ptr<M30::DateTime::DateTimeOutputQueue> dateTimeOutputQueue);
@@ -68,8 +66,6 @@ public:
 
     LedStripsQueue& GetLedStripsQueue();
     
-    PassiveBuzzerQueue& GetPassiveBuzzerQueue();
-
     SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
 
     SpiInputQueue& GetSpiInputQueue();
@@ -94,8 +90,6 @@ private:
     std::unique_ptr<I2sOutputQueue> _i2sOutputQueue;
 
     std::unique_ptr<LedStripsQueue> _ledStripsQueue;
-
-    std::unique_ptr<PassiveBuzzerQueue> _passiveBuzzerQueue;
 
     std::unique_ptr<SevenSegmentsDisplaysQueue> _sevenSegmentsDisplaysQueue;
 

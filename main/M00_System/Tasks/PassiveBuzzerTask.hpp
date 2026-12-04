@@ -2,8 +2,6 @@
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
 
-class RtosTask;
-
 namespace M40::PassiveBuzzer
 {
     class PassiveBuzzerQueueReader;

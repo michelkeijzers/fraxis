@@ -10,6 +10,7 @@
 #include "TasksContext.hpp"
 #include "QueuesContext.hpp"
 #include "SystemContext.hpp"
+#include "PassiveBuzzer/PassiveBuzzerContext.hpp"
 #include <memory>
 
 
@@ -43,9 +44,7 @@ public:
     DeviceDriversContext& GetDeviceDrivers();
     
     TaskDeviceDriversDelegatesContext& GetTaskDeviceDriversDelegates();
-
-
-    
+        
     ServicesContext& GetServices();
     
     TasksContext& GetTasks();
@@ -53,6 +52,8 @@ public:
     QueuesContext& GetQueues();
 
     SystemContext& GetSystemContext();
+
+    PassiveBuzzerContext& GetPassiveBuzzerContext();
 
 private:
     UtilitiesContext _utilitiesContext;
@@ -74,4 +75,7 @@ private:
     QueuesContext _queuesContext;
 
     SystemContext _systemContext;
+
+    PassiveBuzzerContext _passiveBuzzerContext;
+
 };

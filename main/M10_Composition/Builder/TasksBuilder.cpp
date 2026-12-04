@@ -5,7 +5,6 @@
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/I2sTask.hpp"
 #include "../../M00_System/Tasks/LedStripsTask.hpp"
-#include "../../M00_System/Tasks/PassiveBuzzerTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
@@ -28,14 +27,11 @@ void TasksBuilder::BuildTasksContext(
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
     M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
         sevenSegmentsDisplaysQueueReader,
     M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
     M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
-    M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-        passiveBuzzerTaskDeviceDriversDelegate,
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
@@ -83,12 +79,6 @@ void TasksBuilder::BuildTasksContext(
         assert,
         log);
 
-    auto passiveBuzzerTask = CreatePassiveBuzzerTask(
-        passiveBuzzerQueueReader,
-        passiveBuzzerTaskDeviceDriversDelegate,
-        assert,
-        log);
-
     auto sevenSegmentsDisplaysTask = CreateSevenSegmentsDisplaysTask(
         sevenSegmentsDisplaysQueueReader,
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
@@ -108,7 +98,6 @@ void TasksBuilder::BuildTasksContext(
         std::move(ledStripsTask),
         std::move(diagnosticsTask),
         std::move(i2sTask),
-        std::move(passiveBuzzerTask),
         std::move(sevenSegmentsDisplaysTask));
 }
 
@@ -279,38 +268,6 @@ std::unique_ptr<LedStripsTask> TasksBuilder::CreateLedStripsTask(
     ledStripsTaskRef.SetRtosTask(*ledStripsRtosTask);
 
     return ledStripsTask;
-}
-
-std::unique_ptr<PassiveBuzzerTask> TasksBuilder::CreatePassiveBuzzerTask(
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
-    M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate& 
-        passiveBuzzerTaskDeviceDriversDelegate,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-{
-    constexpr const char* TASK_NAME = "Passive Buzzer Task";
-    constexpr uint16_t TASK_STACK_SIZE = 4096;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
-
-    auto passiveBuzzerTask = std::make_unique<PassiveBuzzerTask>(
-        passiveBuzzerQueueReader,
-        passiveBuzzerTaskDeviceDriversDelegate,
-        assert,
-        log);
-    auto& passiveBuzzerTaskRef = *passiveBuzzerTask;
-
-    ServicesContext& servicesContext = _context.GetServices();
-    M81::RtosTask::IRtosTask* passiveBuzzerRtosTask = servicesContext.GetRtos().CreateTask(
-        PassiveBuzzerTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        passiveBuzzerTask.get());
-    passiveBuzzerTaskRef.SetRtosTask(*passiveBuzzerRtosTask);
-
-    return passiveBuzzerTask;
 }
 
 std::unique_ptr<SevenSegmentsDisplaysTask> TasksBuilder::CreateSevenSegmentsDisplaysTask(

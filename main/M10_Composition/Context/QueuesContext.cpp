@@ -8,7 +8,6 @@
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
-#include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
@@ -23,7 +22,6 @@ QueuesContext::QueuesContext()
     _i2sInputQueue(nullptr),
     _i2sOutputQueue(nullptr),
     _ledStripsQueue(nullptr),
-    _passiveBuzzerQueue(nullptr),
     _sevenSegmentsDisplaysQueue(nullptr),
     _spiInputQueue(nullptr),
     _spiOutputQueue(nullptr),
@@ -45,7 +43,6 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<LedStripsQueue> ledStripsQueue,
     std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
     std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
-    std::unique_ptr<PassiveBuzzerQueue> passiveBuzzerQueue,
     std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
     std::unique_ptr<M30::DateTime::DateTimeInputQueue> dateTimeInputQueue,
     std::unique_ptr<M30::DateTime::DateTimeOutputQueue> dateTimeOutputQueue)
@@ -59,7 +56,6 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     _ledStripsQueue = std::move(ledStripsQueue);
     _diagnosticsQueue = std::move(diagnosticsQueue);
     _diagnosticsQueueWriter = std::move(diagnosticsQueueWriter);
-    _passiveBuzzerQueue = std::move(passiveBuzzerQueue);
     _sevenSegmentsDisplaysQueue = std::move(sevenSegmentsDisplaysQueue);
     _dateTimeInputQueue = std::move(dateTimeInputQueue);
     _dateTimeOutputQueue = std::move(dateTimeOutputQueue);
@@ -109,11 +105,6 @@ DiagnosticsQueue& QueuesContext::GetDiagnosticsQueue()
 DiagnosticsQueueWriter& QueuesContext::GetDiagnosticsQueueWriter() 
 {
     return *_diagnosticsQueueWriter; 
-}
-
-PassiveBuzzerQueue& QueuesContext::GetPassiveBuzzerQueue()
-{
-    return *_passiveBuzzerQueue;
 }
 
 SevenSegmentsDisplaysQueue& QueuesContext::GetSevenSegmentsDisplaysQueue()
