@@ -9,9 +9,10 @@ Design of the contents/capabilities of the Sub.
 1. ESP32
 2. WS2812 5x72 matrix.
 3. 4 x HC-SR04 Distance sensors
-4. Optionally a few LEDs
-5. GX16-8 connector
-6. USB connector
+4. Micro SD card.
+5. Optionally a few LEDs
+6. GX16-8 connector
+7. USB connector
 
 ## Decisions
 
@@ -45,6 +46,10 @@ To prevent dead spots, possibly the distance sensors have to be angled inwards s
 
 Also, only two trigger pins are needed as two sensors can be triggered at the same time (e.g. both left for both player, followed by both right for both players).
 
+### Micro SD Card
+
+A Micro SD Card will be use to store sound (samples to play back, optionally microphone recordings).
+
 ### Few LEDs
 
 As there is an internal ESP32 anyway, it is easy to add some LEDs, especially in case there pins free. See SubEsp32.md for more info.
@@ -66,10 +71,20 @@ However, only 1 TX/RX needs to be next to a 5V pin.
 The risk is when a 5V pin touches a RX/TX pin, the ESP32 could be damaged. 
 To prevent this:
 
-- Use a 330 ohm or 1 Kohm reistor on the RX/TX lines. This minimies the current.
+- Use a 330 ohm or 1 KOhm resistor on the RX/TX lines. This minimizes the current.
 - Use 'krimpkous'.
 
-The reason for using 3 pins for 5V and 3 pins for GND is wiring. Cheap wire is mostly CCA (Copper Clad Aluminum) which is 40-50% less good as pure copper. This results in approximately 1.5A per wire. See also brightness control.
+For wiring, AWG16 (speaker cable) is used for:
+- 5V (soldered to 3 pins of the GX16-8)
+- GND (soldered to 3 pins of the GX16-8)
+- TX 
+- RX
+
+TX and RX will be twisted and around the 4 AWG18 wires a cable shrink is placed to keep the two double pairs together.
+
+Three wires (5V/GnD) can handle the needed 4.8A (see MainAndSub.md). 
+
+In case of a 100 cm cable, the voltage reduction will be around 0.067 V, which is negligible.
 
 ### USB Connector
 

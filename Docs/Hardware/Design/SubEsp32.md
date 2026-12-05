@@ -21,6 +21,9 @@ The following items are needed:
 - WS2812 data pin 
 - 4 x HC-SR04 echo pins
 - 2 x HC-SR04 trigger pins (see Sub.md why only two are needed)
+- MicroSD (SPI)
+- 1 x I2s mic
+- 2 x MAX98357A with speaker
 - UART
 - Optionally, a few LEDs.
 
