@@ -66,12 +66,7 @@ Desktop.ini
 Docs/.~lock.Fraxis.odt#
 
 # Hardware
-Hardware/Kicad/.history/
-Hardware/Kicad/*.bak
-Hardware/Kicad/.history
-Hardware/Kicad/1DGames-backups/
-Hardware/Kicad/~1DGames.kicad_pro.lck
-Hardware/Kicad/~1DGames.kicad_sch.lck
-
-
-
+**/.history/
+**/*.back
+**/*.lck
+*-backups/
