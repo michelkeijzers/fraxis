@@ -472,7 +472,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "MainPowerBoard.kicad_pro",
+    "filename": "SubPowerBoard.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -627,18 +627,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "MainPowerBoard.kicad_sch",
-        "name": "MainPowerBoard",
+        "filename": "SubPowerBoard.kicad_sch",
+        "name": "SubPowerBoard",
         "uuid": "c607ad13-6bfb-4049-ac61-360ca089b76b"
       }
     ],
-    "used_designators": "F\\,5A1-2,#FLG5,J1-10,#PWR24,D4-5,F\\,1A1,F1",
+    "used_designators": "J1,#PWR2",
     "variants": []
   },
   "sheets": [
     [
       "c607ad13-6bfb-4049-ac61-360ca089b76b",
-      "MainPowerBoard"
+      "SubPowerBoard"
     ]
   ],
   "text_variables": {},

@@ -70,5 +70,5 @@ Hardware/**/.history/
 Hardware/**/*.back
 Hardware/**/*_pcb-bak
 Hardware/**/*.lck
-Hardware/*-backups/
+Hardware/**/*-backups/
 Hardware/Kicad/1DGames-backups/
