@@ -7,11 +7,11 @@
 namespace M40::LedStrips
 {
     LedStripsQueueReader::LedStripsQueueReader(
+        LedStripsQueue& ledStripsQueue, 
+        LedStrips& ledStrips,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        LedStripsQueue& ledStripsQueue, 
-        LedStrips& ledStrips)
+        M90::String::IStringUtilities& stringUtilities)
     : 
         QueueProcessor(assert, log, stringUtilities),
         _ledStrips(ledStrips)

@@ -25,12 +25,6 @@ namespace M50::SevenSegmentsDisplays
     class Tm1637DeviceModel;
 }
 
-namespace M50::Ws28xx
-{
-    class IWs28xxDeviceModel;
-    class Ws28xxDeviceModel;
-}
-
 namespace M50::Spi
 {
     class IMicroSdCardDeviceModel;
@@ -77,7 +71,6 @@ public:
             tm1637DeviceModelPlayer1,
         std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> 
             tm1637DeviceModelPlayer2,
-        std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> ws28xxDeviceModel,
         std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> microSdCardDeviceModel,
         std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
         std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
@@ -104,10 +97,6 @@ public:
     M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetSpecificTypedTm1637DeviceModelPlayer2();
 
     M50::IDeviceModel& GetTm1637DeviceModelPlayer2();
-
-    M50::Ws28xx::IWs28xxDeviceModel& GetSpecificTypedWs28xxDeviceModel();
-
-    M50::IDeviceModel& GetWs28xxDeviceModel();
 
     M50::Spi::IMicroSdCardDeviceModel &GetSpecificTypedMicroSdCardDeviceModel();
 
@@ -139,8 +128,6 @@ private:
     std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> _tm1637DeviceModelPlayer1;
 
     std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> _tm1637DeviceModelPlayer2;
-
-    std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> _ws28xxDeviceModel;
 
     std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> _microSdCardDeviceModel;
 

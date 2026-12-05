@@ -17,11 +17,11 @@ namespace M40::LedStrips
     {
     public:
         LedStripsQueueReader(
+            LedStripsQueue& ledStripsQueue,
+            LedStrips& ledStrips,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
-            M90::String::IStringUtilities& stringUtilities,
-            LedStripsQueue& ledStripsQueue,
-            LedStrips& ledStrips);
+            M90::String::IStringUtilities& stringUtilities);
 
         LedStripsQueueReader(
             const LedStripsQueueReader&) = delete;

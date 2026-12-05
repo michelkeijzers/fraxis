@@ -1,7 +1,6 @@
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
-#include "../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
 #include "../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
@@ -16,7 +15,6 @@ DeviceModelsContext::DeviceModelsContext()
     _tm1637DeviceModelCentralPanel(nullptr),
     _tm1637DeviceModelPlayer1(nullptr),
     _tm1637DeviceModelPlayer2(nullptr),
-    _ws28xxDeviceModel(nullptr),
     _microSdCardDeviceModel(nullptr),
     _i2sDeviceModel(nullptr),
     _inmp1441DeviceModel(nullptr),
@@ -37,7 +35,6 @@ void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> tm1637DeviceModelCentralPanel,
     std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> tm1637DeviceModelPlayer1,
     std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> tm1637DeviceModelPlayer2,
-    std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> ws28xxDeviceModel,
     std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> microSdCardDeviceModel,
     std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
     std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
@@ -49,7 +46,6 @@ void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
     _tm1637DeviceModelCentralPanel = std::move(tm1637DeviceModelCentralPanel);
     _tm1637DeviceModelPlayer1 = std::move(tm1637DeviceModelPlayer1);
     _tm1637DeviceModelPlayer2 = std::move(tm1637DeviceModelPlayer2);
-    _ws28xxDeviceModel = std::move(ws28xxDeviceModel);
     _microSdCardDeviceModel = std::move(microSdCardDeviceModel);
     _i2sDeviceModel = std::move(i2sDeviceModel);
     _inmp1441DeviceModel = std::move(inmp1441DeviceModel);
@@ -110,16 +106,6 @@ M50::IDeviceModel&
 DeviceModelsContext::GetTm1637DeviceModelPlayer2()
 {
     return *_tm1637DeviceModelPlayer2;
-}
-
-M50::Ws28xx::IWs28xxDeviceModel& DeviceModelsContext::GetSpecificTypedWs28xxDeviceModel()
-{
-    return *_ws28xxDeviceModel;
-}
-
-M50::IDeviceModel& DeviceModelsContext::GetWs28xxDeviceModel()
-{
-    return *_ws28xxDeviceModel; 
 }
 
 M50::Spi::IMicroSdCardDeviceModel& DeviceModelsContext::GetSpecificTypedMicroSdCardDeviceModel()

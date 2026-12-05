@@ -36,7 +36,6 @@ public:
         std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
         std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
         std::unique_ptr<M40::I2s::I2sOutputQueueReader> i2sOutputQueueReader,
-        std::unique_ptr<M40::LedStrips::LedStripsQueueReader> ledStripsQueueReader,
         std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> 
             sevenSegmentsDisplaysQueueReader,
         std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,

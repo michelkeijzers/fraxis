@@ -61,3 +61,8 @@ PassiveBuzzerContext& Context::GetPassiveBuzzerContext()
 {
     return _passiveBuzzerContext;
 }
+
+LedStripsContext& Context::GetLedStripsContext()
+{
+    return _ledStripsContext;
+}

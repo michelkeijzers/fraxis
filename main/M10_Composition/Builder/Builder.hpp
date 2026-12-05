@@ -1,6 +1,5 @@
 #pragma once
 
-#include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
 #include "../Context/Context.hpp"
 #include <memory>
 
@@ -48,7 +47,6 @@ namespace M50::I2c
 {
     class IMcp23017DeviceModel;
     class ILcd2004DeviceModel;
-    class IWs28xxDeviceModel;
 }
 
 namespace M60::I2c
@@ -66,11 +64,6 @@ namespace M60::SevenSegmentsDisplays
 {
     class ITm1637DeviceDriver;
     class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
-}
-
-namespace M60::Ws28xx
-{
-    class Ws28xxDeviceDriver;
 }
 
 namespace M80::Random
@@ -158,8 +151,7 @@ protected:
 
     virtual void BuildDomainModelsContext(
         M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::Algorithm::IAlgorithm& algorithm);
+        M90::Log::ILog& log);
     
     virtual void BuildDomainModelsQueueProcessorsContext(
         DiagnosticsQueue& diagnosticsQueue,
@@ -169,12 +161,10 @@ protected:
         I2cOutputQueue& i2cOutputQueue,
         I2sInputQueue& i2sInputQueue,
         I2sOutputQueue& i2sOutputQueue,
-        LedStripsQueue& ledStripsQueue,
         SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         SpiInputQueue& spiInputQueue,
         SpiOutputQueue& spiOutputQueue,
         M40::I2c::Lcd2004& lcd2004,
-        M40::LedStrips::LedStrips& ledStrips,
         M40::I2c::IoPins& ioPins,
         M40::I2s::I2sDac& i2sDac,
         M40::I2s::I2sMicrophone& i2sMicrophone,
@@ -196,7 +186,6 @@ protected:
         M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637CentralPanel,
         M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player1,
         M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player2,
-        M60::Ws28xx::IWs28xxDeviceDriver& ws28xxDeviceDriver,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::Time::ITimeUtilities& timeUtilities);
@@ -212,7 +201,6 @@ protected:
         DiagnosticsQueueReader& diagnosticsQueueReader,
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
-        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& sevenSegmentsQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
@@ -220,7 +208,6 @@ protected:
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
-        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
         M80::Random::IRandom& random,
         M80::Uart::IUart& uart,
         M90::Assert::IAssert& assert,

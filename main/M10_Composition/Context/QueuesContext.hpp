@@ -9,7 +9,6 @@ class I2sInputQueue;
 class I2sOutputQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
-class LedStripsQueue;
 class DiagnosticsQueue;
 class DiagnosticsQueueWriter;
 class SevenSegmentsDisplaysQueue;
@@ -45,7 +44,6 @@ public:
         std::unique_ptr<I2sOutputQueue> i2sOutputQueue,
         std::unique_ptr<SpiInputQueue> spiInputQueue,
         std::unique_ptr<SpiOutputQueue> spiOutputQueue,
-        std::unique_ptr<LedStripsQueue> ledStripsQueue,
         std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
         std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
         std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
@@ -64,8 +62,6 @@ public:
 
     I2sOutputQueue& GetI2sOutputQueue();
 
-    LedStripsQueue& GetLedStripsQueue();
-    
     SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
 
     SpiInputQueue& GetSpiInputQueue();
@@ -88,8 +84,6 @@ private:
     std::unique_ptr<I2sInputQueue> _i2sInputQueue;
     
     std::unique_ptr<I2sOutputQueue> _i2sOutputQueue;
-
-    std::unique_ptr<LedStripsQueue> _ledStripsQueue;
 
     std::unique_ptr<SevenSegmentsDisplaysQueue> _sevenSegmentsDisplaysQueue;
 

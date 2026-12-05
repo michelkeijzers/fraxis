@@ -37,12 +37,6 @@ namespace M50::Ws28xx
 
         [[nodiscard]] virtual uint16_t GetNumberOfLeds() const = 0;
 
-        virtual void SetNumberOfLeds(
-            uint16_t numberOfLeds) = 0;
-
-        virtual void SetMaxCurrentConsumption(
-            uint16_t maxCurrentConsumption) = 0;
-
         virtual void SetBrightness(
             uint8_t brightness) = 0;
 

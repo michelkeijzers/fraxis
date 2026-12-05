@@ -3,7 +3,6 @@
 #include "../../M60_DeviceDrivers/I2s/I2sTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/Spi/SpiTaskDeviceDriversDelegate.hpp"
-#include "../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
 
 // Do not make default.
 TaskDeviceDriversDelegatesContext::TaskDeviceDriversDelegatesContext()
@@ -23,15 +22,13 @@ void TaskDeviceDriversDelegatesContext::Set(
     std::unique_ptr<M60::I2s::I2sTaskDeviceDriversDelegate> i2sTaskDeviceDriversDelegate,
     std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate> 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
-    std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> spiTaskDeviceDriversDelegate,
-    std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate> ws28xxTaskDeviceDriversDelegate)
+    std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> spiTaskDeviceDriversDelegate)
 {
     _i2cTaskDeviceDriversDelegate = std::move(i2cTaskDeviceDriversDelegate);
     _i2sTaskDeviceDriversDelegate = std::move(i2sTaskDeviceDriversDelegate);
     _sevenSegmentsDisplaysTaskDeviceDriversDelegate = std::move(
         sevenSegmentsDisplaysTaskDeviceDriversDelegate);
     _spiTaskDeviceDriversDelegate = std::move(spiTaskDeviceDriversDelegate);
-    _ws28xxTaskDeviceDriversDelegate = std::move(ws28xxTaskDeviceDriversDelegate);
 }
 
 M60::I2c::I2cTaskDeviceDriversDelegate&
@@ -56,10 +53,4 @@ M60::Spi::SpiTaskDeviceDriversDelegate&
 TaskDeviceDriversDelegatesContext::GetSpiTaskDeviceDriversDelegate()
 {
     return *_spiTaskDeviceDriversDelegate;
-}
-
-M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate&
-TaskDeviceDriversDelegatesContext::GetWs28xxTaskDeviceDriversDelegate()
-{
-    return *_ws28xxTaskDeviceDriversDelegate;
 }

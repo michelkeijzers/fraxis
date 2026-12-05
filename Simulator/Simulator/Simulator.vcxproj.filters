@@ -618,6 +618,12 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\PassiveBuzzer\PassiveBuzzerContext.cpp">
       <Filter>main\M10_Composition\Context\PassiveBuzzer</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder\LedStripsTask\LedStripsTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Builder\LedStripsTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context\LedStrips\LedStripsContext.cpp">
+      <Filter>main\M10_Composition\Context\LedStrips</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -1410,6 +1416,12 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\PassiveBuzzer\PassiveBuzzerContext.hpp">
       <Filter>main\M10_Composition\Context\PassiveBuzzer</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder\LedStripsTask\LedStripsTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Builder\LedStripsTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context\LedStrips\LedStripsContext.hpp">
+      <Filter>main\M10_Composition\Context\LedStrips</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1850,6 +1862,12 @@
     </Filter>
     <Filter Include="main\M10_Composition\Context\PassiveBuzzer">
       <UniqueIdentifier>{dfa6cab8-b0bb-4d4c-9565-ccffb650d242}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Builder\LedStripsTask">
+      <UniqueIdentifier>{3884ff06-6c80-4ae8-a642-65315a9700a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Context\LedStrips">
+      <UniqueIdentifier>{a60b0dd2-588a-4ca3-a184-f959448fb497}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

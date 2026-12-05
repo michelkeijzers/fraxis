@@ -6,7 +6,6 @@ void DomainModelsQueueProcessorsContext::Set(
     std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
     std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
     std::unique_ptr<M40::I2s::I2sOutputQueueReader> i2sOutputQueueReader,
-    std::unique_ptr<M40::LedStrips::LedStripsQueueReader> ledStripsQueueReader,
     std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>
         sevenSegmentsDisplaysQueueReader,
     std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
@@ -17,7 +16,6 @@ void DomainModelsQueueProcessorsContext::Set(
     _i2cOutputQueueReader = std::move(i2cOutputQueueReader);
     _i2sInputQueueWriter = std::move(i2sInputQueueWriter);
     _i2sOutputQueueReader = std::move(i2sOutputQueueReader);
-    _ledStripsQueueReader = std::move(ledStripsQueueReader);
     _sevenSegmentsDisplaysQueueReader = std::move(sevenSegmentsDisplaysQueueReader);
     _spiInputQueueWriter = std::move(spiInputQueueWriter);
     _spiOutputQueueReader = std::move(spiOutputQueueReader);
@@ -52,11 +50,6 @@ M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader&
     DomainModelsQueueProcessorsContext::GetSevenSegmentsDisplaysQueueReader()
 {
     return *_sevenSegmentsDisplaysQueueReader;
-}
-
-M40::LedStrips::LedStripsQueueReader& DomainModelsQueueProcessorsContext::GetLedStripsQueueReader()
-{
-    return *_ledStripsQueueReader;
 }
 
 M40::Spi::SpiInputQueueWriter& DomainModelsQueueProcessorsContext::GetSpiInputQueueWriter()

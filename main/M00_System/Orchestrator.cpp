@@ -15,14 +15,12 @@
 #include "../M40_DomainModels/I2c/IoPins/IoPins.hpp"
 #include "../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
 #include "../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
-#include "../M40_DomainModels/LedStrips/LedStrips.hpp"
 #include "../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
 #include "../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
 #include "../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
-#include "../M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
 #include "../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 #include "../M50_DeviceModels/I2s/Inmp1441/IInmp1441DeviceModel.hpp"
@@ -34,7 +32,6 @@
 #include "../M60_DeviceDrivers/I2c/Lcd2004/ILcd2004DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Mcp23017/IMcp23017DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
-#include "../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2s/I2sDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
@@ -219,12 +216,6 @@ void Orchestrator::InitializeDeviceModels()
         DeviceSettings::TM1637_PLAYERS_NUMBER_OF_DIGITS);
     deviceModels.GetTm1637DeviceModelPlayer2().Initialize();
 
-    auto& ws28xxDeviceModel = deviceModels.GetSpecificTypedWs28xxDeviceModel();
-    ws28xxDeviceModel.SetMaxCurrentConsumption(
-        DeviceSettings::MAX_LED_STRIPS_CURRENT_CONSUMPTION_IN_MA);
-    ws28xxDeviceModel.SetNumberOfLeds(M40::LedStrips::LedStrips::NUMBER_OF_LEDS);
-    deviceModels.GetWs28xxDeviceModel().Initialize();
-
     // TODO SD Init
     deviceModels.GetMicroSdCardDeviceModel().Initialize();
 
@@ -266,8 +257,6 @@ void Orchestrator::InitializeDevicesDrivers()
     deviceDriversContext.GetTm1637DeviceDriverPlayer1().Initialize();
 
     deviceDriversContext.GetTm1637DeviceDriverPlayer2().Initialize();
-
-    deviceDriversContext.GetWs28xxDeviceDriver().Initialize();
 
     deviceDriversContext.GetSpiTypedSpiDeviceDriver().Initialize();
 
@@ -325,9 +314,6 @@ void Orchestrator::InitializeTasks()
     auto& spiTask = contextRef.GetTasks().GetSpiTask();
     spiTask.Initialize();
 
-    auto& ledStripsTask = contextRef.GetTasks().GetLedStripsTask();
-    ledStripsTask.Initialize();
-
     auto& diagnosticsTask = contextRef.GetTasks().GetDiagnosticsTask();
     diagnosticsTask.Initialize();
 
@@ -337,6 +323,8 @@ void Orchestrator::InitializeTasks()
     applicationsTask.Initialize();
 
     contextRef.GetPassiveBuzzerContext().Initialize();
+
+    contextRef.GetLedStripsContext().Initialize();
 }
 
 void Orchestrator::StartTasks()
@@ -356,10 +344,7 @@ void Orchestrator::StartTasks()
 
     auto& spiTask = contextRef.GetTasks().GetSpiTask();
     spiTask.GetRtosTask().Start();
-
-    auto& ledStripsTask = contextRef.GetTasks().GetLedStripsTask();
-    ledStripsTask.GetRtosTask().Start();
-
+        
     auto& diagnosticsTask = contextRef.GetTasks().GetDiagnosticsTask();
     diagnosticsTask.GetRtosTask().Start();
 
@@ -367,6 +352,8 @@ void Orchestrator::StartTasks()
     i2sTask.GetRtosTask().Start();
 
     contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
+
+    contextRef.GetLedStripsContext().GetTask().GetRtosTask().Start();
 
     _context->GetUtilities().GetLog().Exit(Types::ETaskId::System, "Orchestrator::StartTasks()");
 }

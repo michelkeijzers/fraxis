@@ -4,7 +4,6 @@
 #include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/I2sTask.hpp"
-#include "../../M00_System/Tasks/LedStripsTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
@@ -26,7 +25,6 @@ void TasksBuilder::BuildTasksContext(
     DiagnosticsQueueReader& diagnosticsQueueReader,
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
-    M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
         sevenSegmentsDisplaysQueueReader,
     M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
@@ -35,7 +33,6 @@ void TasksBuilder::BuildTasksContext(
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
-    M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
     M80::Uart::IUart& uart,
     M90::Assert::IAssert& assert,
@@ -73,12 +70,6 @@ void TasksBuilder::BuildTasksContext(
         assert,
         log);
 
-    auto ledStripsTask = CreateLedStripsTask(
-        ledStripsQueueReader,
-        ws28xxTaskDeviceDriversDelegate,
-        assert,
-        log);
-
     auto sevenSegmentsDisplaysTask = CreateSevenSegmentsDisplaysTask(
         sevenSegmentsDisplaysQueueReader,
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
@@ -95,7 +86,6 @@ void TasksBuilder::BuildTasksContext(
         std::move(applicationsTask),
         std::move(i2cTask),
         std::move(spiTask),
-        std::move(ledStripsTask),
         std::move(diagnosticsTask),
         std::move(i2sTask),
         std::move(sevenSegmentsDisplaysTask));
@@ -237,37 +227,6 @@ std::unique_ptr<I2sTask> TasksBuilder::CreateI2sTask(
     i2sTaskRef.SetRtosTask(*i2sRtosTask);
 
     return i2sTask;
-}
-
-std::unique_ptr<LedStripsTask> TasksBuilder::CreateLedStripsTask(
-    M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
-    M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-{
-    constexpr const char* TASK_NAME = "LedStrips Task";
-    constexpr uint16_t TASK_STACK_SIZE = 4096;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
-
-    auto ledStripsTask = std::make_unique<LedStripsTask>(
-        ledStripsQueueReader,
-        ws28xxTaskDeviceDriversDelegate,
-        assert,
-        log);
-    auto& ledStripsTaskRef = *ledStripsTask;
-
-    ServicesContext& servicesContext = _context.GetServices();
-    M81::RtosTask::IRtosTask* ledStripsRtosTask = servicesContext.GetRtos().CreateTask(
-        LedStripsTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        ledStripsTask.get());
-    ledStripsTaskRef.SetRtosTask(*ledStripsRtosTask);
-
-    return ledStripsTask;
 }
 
 std::unique_ptr<SevenSegmentsDisplaysTask> TasksBuilder::CreateSevenSegmentsDisplaysTask(

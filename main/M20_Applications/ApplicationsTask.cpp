@@ -78,7 +78,7 @@ ApplicationsTask::ApplicationsTask(
         stringUtilities, 
         _spiOutputQueue, 
         _applicationsManager),
-    _ledStripsQueue(_context.GetQueues().GetLedStripsQueue()),
+    _ledStripsQueue(_context.GetLedStripsContext().GetQueue()),
     _ledStripsQueueWriter(assert, log, stringUtilities, _ledStripsQueue, _applicationsManager),
     _queueWriters(
         _i2cOutputQueueWriter,

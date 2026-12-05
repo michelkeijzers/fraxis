@@ -1,11 +1,11 @@
 #include "Builder.hpp"
 #include "TasksBuilder.hpp"
 #include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
+#include "LedStripsTask/LedStripsTaskBuilder.hpp"
 #include "../Context/TaskDeviceDriversDelegatesContext.hpp"
 #include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/I2sTask.hpp"
-#include "../../M00_System/Tasks/LedStripsTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
@@ -13,7 +13,6 @@
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M30_Messages/I2s/I2sInputQueue.hpp"
@@ -27,7 +26,6 @@
 #include "../../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
 #include "../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
-#include "../../M40_DomainModels/LedStrips/LedStrips.hpp"
 #include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
 #include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
 #include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
@@ -37,14 +35,12 @@
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
-#include "../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
 #include "../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Inmp1441/Inmp1441DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2s/Max53987a/Max53987aDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M81_RtosServices/Rtos/Rtos.hpp"
 #include "../../M81_RtosServices/RtosTask/RtosTask.hpp"
@@ -140,6 +136,17 @@ void Builder::Build()
         stringUtilities,
         timeUtilities);
 
+    LedStripsTaskBuilder ledStripsTaskBuilder;
+    ledStripsTaskBuilder.Build(
+        GetContext().GetServices().GetRtos(),
+        GetContext().GetServices().GetRmt(),
+        GetContext().GetLedStripsContext(), 
+        GetContext().GetSystemContext().GetWatchDog(),
+        algorithm,
+        assert,
+        log,
+        stringUtilities);
+
     PassiveBuzzerTaskBuilder passiveBuzzerTaskBuilder;
     passiveBuzzerTaskBuilder.Build(
         GetContext().GetServices().GetRtos(),
@@ -161,8 +168,7 @@ void Builder::Build()
 
     BuildDomainModelsContext(
         assert,
-        log,
-        algorithm);
+        log);
 
     BuildDomainModelsQueueProcessorsContext(
         GetContext().GetQueues().GetDiagnosticsQueue(),
@@ -172,12 +178,10 @@ void Builder::Build()
         GetContext().GetQueues().GetI2cOutputQueue(),
         GetContext().GetQueues().GetI2sInputQueue(),
         GetContext().GetQueues().GetI2sOutputQueue(),
-        GetContext().GetQueues().GetLedStripsQueue(),
         GetContext().GetQueues().GetSevenSegmentsDisplaysQueue(),
         GetContext().GetQueues().GetSpiInputQueue(),
         GetContext().GetQueues().GetSpiOutputQueue(),
         GetContext().GetDomainModels().GetLcd2004(),
-        GetContext().GetDomainModels().GetLedStrips(),
         GetContext().GetDomainModels().GetIoPins(),
         GetContext().GetDomainModels().GetI2sDac(),
         GetContext().GetDomainModels().GetI2sMicrophone(),
@@ -199,7 +203,6 @@ void Builder::Build()
         GetContext().GetDeviceDrivers().GetSpecificTypedTm1637DeviceDriverCentralPanel(),
         GetContext().GetDeviceDrivers().GetSpecificTypedTm1637DeviceDriverPlayer1(),
         GetContext().GetDeviceDrivers().GetSpecificTypedTm1637DeviceDriverPlayer2(),
-        GetContext().GetDeviceDrivers().GetSpecificTypedWs28xxDeviceDriver(),
         assert,
         log,
         timeUtilities);
@@ -214,14 +217,12 @@ void Builder::Build()
         GetContext().GetDomainModelsQueueProcessorsContext().GetDiagnosticsQueueReader(),
         domainModelsQueueProcessorsContext.GetI2cOutputQueueReader(),
         domainModelsQueueProcessorsContext.GetI2sOutputQueueReader(),
-        domainModelsQueueProcessorsContext.GetLedStripsQueueReader(),
         domainModelsQueueProcessorsContext.GetSevenSegmentsDisplaysQueueReader(),
         domainModelsQueueProcessorsContext.GetSpiOutputQueueReader(),
         taskDeviceDriversDelegatesContext.GetI2cTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetI2sTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetSevenSegmentsDisplaysTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetSpiTaskDeviceDriversDelegate(),
-        taskDeviceDriversDelegatesContext.GetWs28xxTaskDeviceDriversDelegate(),
         random,
         GetContext().GetServices().GetUart(),
         assert,
@@ -256,8 +257,7 @@ void Builder::BuildUtilitiesContext()
 
 void Builder::BuildDomainModelsContext(
     M90::Assert::IAssert &assert,
-    M90::Log::ILog &log,
-    M90::Algorithm::IAlgorithm &algorithm)
+    M90::Log::ILog &log)
 {
     auto &mcp23017DeviceModel =
         GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel();
@@ -321,14 +321,6 @@ void Builder::BuildDomainModelsContext(
             assert, 
             log));
 
-    GetContext().GetDomainModels().SetLedStrips(
-        std::make_unique<M40::LedStrips::LedStrips>(
-            GetContext().GetDeviceModels().GetSpecificTypedWs28xxDeviceModel(),
-            GetContext().GetDeviceModels().GetWs28xxDeviceModel(),
-            assert, 
-            log, 
-            algorithm));
-
     GetContext().GetDomainModels().SetMicroSdCard(
         std::make_unique<M40::Spi::MicroSdCard>(
             GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
@@ -369,12 +361,10 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
     I2cOutputQueue& i2cOutputQueue,
     I2sInputQueue& i2sInputQueue,
     I2sOutputQueue& i2sOutputQueue,
-    LedStripsQueue& ledStripsQueue,
     SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
     SpiInputQueue& spiInputQueue,
     SpiOutputQueue& spiOutputQueue,
     M40::I2c::Lcd2004& lcd2004,
-    M40::LedStrips::LedStrips& ledStrips,
     M40::I2c::IoPins& ioPins,
     M40::I2s::I2sDac& i2sDac,
     M40::I2s::I2sMicrophone& i2sMicrophone,
@@ -424,12 +414,6 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             assert,
             log,
             stringUtilities),
-        std::make_unique<M40::LedStrips::LedStripsQueueReader>(
-            assert,
-            log,
-            stringUtilities,
-            ledStripsQueue,
-            ledStrips),
         std::make_unique<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>(
             assert,
             log,
@@ -462,7 +446,6 @@ void Builder::BuildTaskDeviceDriversDelegates(
     M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637CentralPanel,
     M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player1,
     M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player2,
-    M60::Ws28xx::IWs28xxDeviceDriver& ws28xxDeviceDriver,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::Time::ITimeUtilities& timeUtilities)
@@ -489,10 +472,6 @@ void Builder::BuildTaskDeviceDriversDelegates(
                 log,
                 timeUtilities),
         std::make_unique<M60::Spi::SpiTaskDeviceDriversDelegate>(
-            assert,
-            log),
-        std::make_unique<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>(
-            ws28xxDeviceDriver,
             assert,
             log));
 }
@@ -522,7 +501,6 @@ void Builder::BuildDeviceModelsContext(
             assert, 
             log, 
             stringUtilities),
-        std::make_unique<M50::Ws28xx::Ws28xxDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::Spi::MicroSdCardDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2s::I2sDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2s::Inmp1441DeviceModel>(assert, log, stringUtilities),
@@ -602,25 +580,6 @@ void Builder::BuildDeviceDriversContext(
             assert,
             stringUtilities));
 
-    // WS28xx.
-    uint16_t numberOfLeds = M40::LedStrips::LedStrips::NUMBER_OF_LEDS;
-    
-    deviceDriversContext.SetWs2812Rmt(
-        std::make_unique<M60::Ws28xx::Ws2812Rmt>(
-            assert,
-            DeviceSettings::PIN_WS2812_DATA,
-            numberOfLeds,
-            GetContext().GetServices().GetRmt()));
-    
-    deviceDriversContext.SetWs28xxDeviceDriver(
-        std::make_unique<M60::Ws28xx::Ws28xxDeviceDriver>(
-            GetContext().GetDeviceModels().GetWs28xxDeviceModel(),
-            GetContext().GetDeviceModels().GetSpecificTypedWs28xxDeviceModel(),
-            numberOfLeds, 
-            GetContext().GetDeviceDrivers().GetWs2812Rmt(),
-            assert,
-            stringUtilities));
-
     // SPI.
     deviceDriversContext.SetSpiDeviceDriver(
         std::make_unique<M60::Spi::SpiDeviceDriver>(
@@ -675,7 +634,6 @@ void Builder::BuildQueuesContext(
     auto i2cOutputQueue = std::make_unique<I2cOutputQueue>();
     auto spiInputQueue = std::make_unique<SpiInputQueue>();
     auto spiOutputQueue = std::make_unique<SpiOutputQueue>();
-    auto ledStripsQueue = std::make_unique<LedStripsQueue>();
     auto diagnosticsQueue = std::make_unique<DiagnosticsQueue>();
     auto i2sInputQueue = std::make_unique<I2sInputQueue>();
     auto i2sOutputQueue = std::make_unique<I2sOutputQueue>();
@@ -696,9 +654,6 @@ void Builder::BuildQueuesContext(
     auto* spiOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
         SpiOutputQueue::MESSAGE_QUEUE_LENGTH, 
         SpiOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* ledStripsRtosQueue = servicesContext.GetRtos().CreateQueue(
-        LedStripsQueue::MESSAGE_QUEUE_LENGTH, 
-        LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* diagnosticsRtosQueue = servicesContext.GetRtos().CreateQueue(
         DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
         DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
@@ -722,7 +677,6 @@ void Builder::BuildQueuesContext(
     i2cOutputQueue->SetRtosQueue(*i2cOutputRtosQueue);
     spiInputQueue->SetRtosQueue(*spiInputRtosQueue);
     spiOutputQueue->SetRtosQueue(*spiOutputRtosQueue);
-    ledStripsQueue->SetRtosQueue(*ledStripsRtosQueue);
     diagnosticsQueue->SetRtosQueue(*diagnosticsRtosQueue);
     i2sInputQueue->SetRtosQueue(*i2sInputRtosQueue);
     i2sOutputQueue->SetRtosQueue(*i2sOutputRtosQueue);
@@ -740,7 +694,6 @@ void Builder::BuildQueuesContext(
         std::move(i2sOutputQueue),
         std::move(spiInputQueue),
         std::move(spiOutputQueue),
-        std::move(ledStripsQueue),
         std::move(diagnosticsQueue),
         std::move(diagnosticsQueueWriter),
         std::move(sevenSegmentsDisplaysQueue),
@@ -753,7 +706,6 @@ void Builder::BuildTasksContext(
     DiagnosticsQueueReader& diagnosticsQueueReader,
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
-    M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader&
         sevenSegementsDisplaysQueueReader,
     M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
@@ -762,7 +714,6 @@ void Builder::BuildTasksContext(
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
-    M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
     M80::Uart::IUart& uart,
     M90::Assert::IAssert& assert,
@@ -779,14 +730,12 @@ void Builder::BuildTasksContext(
         diagnosticsQueueReader,
         i2cOutputQueueReader,
         i2sOutputQueueReader,
-        ledStripsQueueReader,
         sevenSegementsDisplaysQueueReader,
         spiOutputQueueReader,
         i2cTaskDeviceDriversDelegate,
         i2sTaskDeviceDriversDelegate,
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         spiTaskDeviceDriversDelegate,
-        ws28xxTaskDeviceDriversDelegate,
         random,
         uart,
         assert,

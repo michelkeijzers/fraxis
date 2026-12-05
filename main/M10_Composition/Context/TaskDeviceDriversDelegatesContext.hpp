@@ -22,11 +22,6 @@ namespace M60::Spi
     class SpiTaskDeviceDriversDelegate;
 }
 
-namespace M60::Ws28xx
-{
-    class Ws28xxTaskDeviceDriversDelegate;
-}
-
 class TaskDeviceDriversDelegatesContext
 {
 public:
@@ -53,9 +48,7 @@ public:
         std::unique_ptr<M60::I2s::I2sTaskDeviceDriversDelegate> i2sTaskDeviceDriversDelegate,
         std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate> 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
-        std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> spiTaskDeviceDriversDelegate,
-        std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
-            ws28xxTaskDeviceDriversDelegate);
+        std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> spiTaskDeviceDriversDelegate);
 
     M60::I2c::I2cTaskDeviceDriversDelegate& GetI2cTaskDeviceDriversDelegate();
 
@@ -66,8 +59,6 @@ public:
 
     M60::Spi::SpiTaskDeviceDriversDelegate& GetSpiTaskDeviceDriversDelegate();
 
-    M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& GetWs28xxTaskDeviceDriversDelegate();
-
 private:
     std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate> _i2cTaskDeviceDriversDelegate;
 
@@ -77,7 +68,4 @@ private:
         _sevenSegmentsDisplaysTaskDeviceDriversDelegate;
 
     std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> _spiTaskDeviceDriversDelegate;
-
-    std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
-        _ws28xxTaskDeviceDriversDelegate;
 };

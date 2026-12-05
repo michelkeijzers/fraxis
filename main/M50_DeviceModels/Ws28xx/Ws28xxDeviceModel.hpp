@@ -11,8 +11,9 @@ namespace M50::Ws28xx
     class Ws28xxDeviceModel : public DeviceModel, public IWs28xxDeviceModel
     {
     public:
-        // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Ws28xxDeviceModel(
+            uint16_t numberOfLeds,
+            uint16_t maxCurrentConsumption,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -34,12 +35,6 @@ namespace M50::Ws28xx
 
         [[nodiscard]] uint16_t GetNumberOfLeds() const override;
         
-        void SetNumberOfLeds(
-            uint16_t numberOfLeds) override;
-
-        void SetMaxCurrentConsumption(
-            uint16_t maxCurrentConsumption) override;
-
         void Initialize() override;
 
         void SetBrightness(

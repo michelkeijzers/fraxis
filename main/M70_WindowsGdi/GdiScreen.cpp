@@ -161,10 +161,11 @@ namespace M70
     }
 
     void GdiScreen::SetDeviceModels(
-        ::DeviceModelsContext& deviceModelsContext)
+        ::DeviceModelsContext& deviceModelsContext, 
+        M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel)
     {
         _gdiLcd2004.SetDeviceModel(deviceModelsContext.GetSpecificTypedLcd2004DeviceModel());
-        _gdiLedStrips.SetDeviceModel(deviceModelsContext.GetSpecificTypedWs28xxDeviceModel());
+        _gdiLedStrips.SetDeviceModel(ws28xxDeviceModel);
         _gdiTm1637CentralPanel.SetDeviceModel(
             deviceModelsContext.GetSpecificTypedTm1637DeviceModelCentralPanel());
         _gdiTm1637Player1.SetDeviceModel(

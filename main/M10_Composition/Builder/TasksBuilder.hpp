@@ -16,7 +16,6 @@
     class DiagnosticsTask;
     class I2cTask;
     class I2sTask;
-    class LedStripsTask;
     class SevenSegmentsDisplaysTask;
     class SpiTask;
 
@@ -30,11 +29,6 @@
     namespace M40::I2s
     {
         class I2sOutputQueueReader;
-    }
-
-    namespace M40::LedStrips
-    {
-        class LedStripsQueueReader;
     }
 
     namespace M40::SevenSegmentsDisplays
@@ -74,12 +68,6 @@
     {
         class ITm1637DeviceDriver;
         class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
-    }
-
-    namespace M60::Ws28xx
-    {
-        class IWs28xxDeviceDriver;
-        class Ws28xxTaskDeviceDriversDelegate;
     }
 
     namespace M80::Random
@@ -152,7 +140,6 @@
         DiagnosticsQueueReader& diagnosticsQueueReader,
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
-        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
             sevenSegmentsDisplaysQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
@@ -161,7 +148,6 @@
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
-        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
         M80::Random::IRandom& random,
         M80::Uart::IUart& uart,
         M90::Assert::IAssert& assert,
@@ -199,12 +185,6 @@ private:
     std::unique_ptr<I2sTask> CreateI2sTask(
         M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-
-    std::unique_ptr<LedStripsTask> CreateLedStripsTask(
-        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
-        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 

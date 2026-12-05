@@ -5,15 +5,17 @@
 namespace M50::Ws28xx
 {
     Ws28xxDeviceModel::Ws28xxDeviceModel(
+        uint16_t numberOfLeds,
+        uint16_t maxCurrentConsumption,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
-        :
+    :
         DeviceModel(assert, log, stringUtilities),
         _brightness(0),
         _leds{},
-        _numberOfLeds(0),
-        _maxCurrentConsumption(0),
+        _numberOfLeds(numberOfLeds),
+        _maxCurrentConsumption(maxCurrentConsumption),
         _frameReady(false)
     {}
 
@@ -23,18 +25,6 @@ namespace M50::Ws28xx
     uint16_t Ws28xxDeviceModel::GetNumberOfLeds() const
     {
         return _numberOfLeds;
-    }
-
-    void Ws28xxDeviceModel::SetNumberOfLeds(
-        uint16_t numberOfLeds)
-    {
-        _numberOfLeds = numberOfLeds;
-    }
-
-    void Ws28xxDeviceModel::SetMaxCurrentConsumption(
-        uint16_t maxCurrentConsumption)
-    {
-        _maxCurrentConsumption = maxCurrentConsumption;
     }
 
     Ws28xxDeviceModel::RgbStruct* Ws28xxDeviceModel::GetLeds()

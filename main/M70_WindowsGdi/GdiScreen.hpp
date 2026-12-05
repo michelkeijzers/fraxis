@@ -19,6 +19,11 @@ namespace M50::I2c
     class IMcp23017DeviceModel;
 }
 
+namespace M50::Ws28xx
+{
+    class IWs28xxDeviceModel;
+}
+
 namespace M60::I2c
 {
     class IMcp23017DeviceDriver;
@@ -45,7 +50,8 @@ namespace M70
         HDC GetMemDc();
 
         void SetDeviceModels(
-            ::DeviceModelsContext& deviceModelsContext);
+            ::DeviceModelsContext& deviceModelsContext,
+            M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel);
 
         void SetDeviceDrivers(
             M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver);

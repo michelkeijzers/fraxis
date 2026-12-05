@@ -1,0 +1,113 @@
+#include "LedStripsTaskBuilder.hpp"
+#include "../../Context/LedStrips/LedStripsContext.hpp"
+#include "../../../M00_System/Tasks/LedStripsTask.hpp"
+#include "../../../M00_System/DeviceSettings.hpp"
+#include "../../../M30_Messages/LedStrips/LedStripsQueue.hpp"
+#include "../../../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
+#include "../../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
+#include "../../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
+#include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
+#include "../../../M80_Services/Rmt/Rmt.hpp"
+#include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include <memory>
+#include <utility>
+
+void LedStripsTaskBuilder::Build(
+    M81::Rtos::IRtos& rtos,
+    M80::Rmt::IRmt& rmt,
+    LedStripsContext& context,
+    WatchDog& watchDog,
+    M90::Algorithm::IAlgorithm& algorithm,
+    M90::Assert::IAssert& assert,
+    M90::Log::ILog& log,
+    M90::String::IStringUtilities& stringUtilities)
+{
+    (void)watchDog; // TODO
+
+    context.SetQueue(std::make_unique<LedStripsQueue>());
+    auto* ledStripsRtosQueue = rtos.CreateQueue(
+        LedStripsQueue::MESSAGE_QUEUE_LENGTH,
+        LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.GetQueue().SetRtosQueue(*ledStripsRtosQueue);
+
+    uint16_t numberOfLeds = M40::LedStrips::LedStrips::NUMBER_OF_LEDS;
+
+    context.SetDeviceModel(
+        std::make_unique<M50::Ws28xx::Ws28xxDeviceModel>(
+            numberOfLeds, 
+            DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT, 
+            assert, 
+            log, 
+            stringUtilities));
+
+    context.SetModel(
+        std::make_unique<M40::LedStrips::LedStrips>(
+            context.GetWs28xxDeviceModel(),
+            context.GetDeviceModel(),
+            assert,
+            log, 
+            algorithm));
+
+    context.SetWs2812Rmt(
+        std::make_unique<M60::Ws28xx::Ws2812Rmt>(
+            assert,
+            DeviceSettings::PIN_WS2812_DATA,
+            numberOfLeds,
+            rmt));
+
+    context.SetDeviceDriver(
+        std::make_unique<M60::Ws28xx::Ws28xxDeviceDriver>(
+            context.GetDeviceModel(),
+            context.GetWs28xxDeviceModel(),
+            numberOfLeds,
+            context.GetWs2812Rmt(),
+            assert,
+            stringUtilities));
+
+    context.SetQueueReader(
+        std::make_unique<M40::LedStrips::LedStripsQueueReader>(
+            context.GetQueue(),
+            context.GetModel(),
+            assert,
+            log,
+            stringUtilities));
+
+    context.SetTaskDeviceDriversDelegate(
+        std::make_unique<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>(
+            context.GetDeviceDriver(),
+            assert,
+            log));
+
+    CreateTask(context, rtos, assert, log);
+}
+
+void LedStripsTaskBuilder::CreateTask(
+    LedStripsContext& context,
+    M81::Rtos::IRtos& rtos,
+    M90::Assert::IAssert& assert,
+    M90::Log::ILog& log)
+{
+    constexpr const char* TASK_NAME = "Passive Buzzer Task";
+    constexpr uint16_t TASK_STACK_SIZE = 4096;
+    constexpr uint8_t TASK_PRIORITY = 3;
+    constexpr uint8_t TASK_CORE = 1;
+
+    context.SetTask(
+        std::make_unique<LedStripsTask>(
+            context.GetQueueReader(),
+            context.GetTaskDeviceDriversDelegate(),
+            assert,
+            log));
+
+    M81::RtosTask::IRtosTask* ledStripsRtosTask = rtos.CreateTask(
+        LedStripsTask::TaskEntry,
+        TASK_NAME,
+        TASK_STACK_SIZE,
+        TASK_PRIORITY,
+        TASK_CORE,
+        &(context.GetTask()));
+
+    context.GetTask().SetRtosTask(*ledStripsRtosTask);
+}
