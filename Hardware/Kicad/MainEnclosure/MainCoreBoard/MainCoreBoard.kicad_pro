@@ -266,7 +266,20 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "four_way_junction|1206500|685800|c47eb258-5689-4454-9ec4-9c1f1c3af0bb|cb25cd46-59a8-436f-80a5-5b88e01cbf03|/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e||",
+        ""
+      ],
+      [
+        "four_way_junction|1206500|685800|c47eb258-5689-4454-9ec4-9c1f1c3af0bb|dcf7f903-ca4a-454a-84cd-6624eb630472|/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e||",
+        ""
+      ],
+      [
+        "four_way_junction|558800|330200|7e9b80b0-0e88-443d-a1c7-57e05baf11e9|e27116c5-d0c0-4cb6-9915-f33692de01d2|/b1c649b1-f44d-46c7-9dea-818e75a1b87e||",
+        ""
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -453,9 +466,9 @@
       "endpoint_off_grid": "warning",
       "extra_units": "error",
       "field_name_whitespace": "warning",
-      "footprint_filter": "ignore",
-      "footprint_link_issues": "warning",
-      "four_way_junction": "ignore",
+      "footprint_filter": "warning",
+      "footprint_link_issues": "ignore",
+      "four_way_junction": "warning",
       "global_label_dangling": "warning",
       "ground_pin_not_ground": "warning",
       "hier_label_mismatch": "error",
@@ -480,8 +493,8 @@
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
-      "simulation_model_issue": "ignore",
-      "single_global_label": "ignore",
+      "simulation_model_issue": "warning",
+      "single_global_label": "warning",
       "stacked_pin_name": "warning",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
@@ -496,7 +509,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Total.kicad_pro",
+    "filename": "MainCoreBoard.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -701,30 +714,30 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "1DGames.kicad_sch",
-        "name": "1DGames",
+        "filename": "MainCoreBoard.kicad_sch",
+        "name": "MainCoreBoard",
         "uuid": "b1c649b1-f44d-46c7-9dea-818e75a1b87e"
       }
     ],
-    "used_designators": "#PWR46,#PWR49,R30-37,J3-4,J11-12,J21,J25,J27-28",
+    "used_designators": "D1,#PWR4,#PWR7-8,C1-4,R2",
     "variants": []
   },
   "sheets": [
     [
       "b1c649b1-f44d-46c7-9dea-818e75a1b87e",
-      "1DGames"
+      "MainCoreBoard"
     ],
     [
-      "efea450c-620b-41c0-b566-daefcf27e7a0",
-      "Main Power"
+      "96d3161e-2488-4db6-8d2c-1d923d070d58",
+      "MainBoardPower"
     ],
     [
       "2498d504-15a5-43cb-bf06-a7b653fa7d24",
       "Led Strips"
     ],
     [
-      "7ad05e6c-1dd9-4c45-8937-ef9d87458e1b",
-      "Audio (page 4) (pagina 4)"
+      "8a35b23b-dbe4-4106-93b6-736fbf084971",
+      "PassiveBuzzer"
     ],
     [
       "353760ae-7fc0-48a5-ab51-74b3f063c87e",
@@ -736,15 +749,11 @@
     ],
     [
       "d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e",
-      "Edge Pads"
+      "JST Connectors"
     ],
     [
       "a76a111e-4114-4556-ba1d-d2db03377fd7",
       "TM1637 & Joysticks"
-    ],
-    [
-      "3beff6d3-a573-416e-8d3f-66abc92e3fec",
-      "HC-SR04"
     ]
   ],
   "text_variables": {},

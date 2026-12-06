@@ -1241,22 +1241,10 @@
 		(uuid "6406baab-3ead-4bf9-8f98-7a91f9480a4d")
 	)
 	(junction
-		(at 104.14 53.34)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "66ba2b07-289b-41c9-ba08-58e0d4ad47aa")
-	)
-	(junction
 		(at 81.28 207.01)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8eecca6a-c133-4dc0-bc4c-251d677eb7cd")
-	)
-	(junction
-		(at 127 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "933715c1-0108-455b-8ba9-3928a16c0ad0")
 	)
 	(junction
 		(at 100.33 209.55)
@@ -1520,16 +1508,6 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 59.69) (xy 104.14 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6eabfa7c-a6b4-42c4-8ace-f7ae49c1d30d")
-	)
-	(wire
-		(pts
 			(xy 100.33 229.87) (xy 100.33 222.25)
 		)
 		(stroke
@@ -1537,16 +1515,6 @@
 			(type default)
 		)
 		(uuid "6fe3622f-5c88-4425-bb7c-09183e180dc0")
-	)
-	(wire
-		(pts
-			(xy 119.38 59.69) (xy 104.14 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77c455b6-9d2b-4809-8d26-dbf006fdbb35")
 	)
 	(wire
 		(pts
@@ -1810,16 +1778,6 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 53.34) (xy 104.14 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb64caf9-758e-4ae3-b39c-6f14368238aa")
-	)
-	(wire
-		(pts
 			(xy 100.33 209.55) (xy 100.33 201.93)
 		)
 		(stroke
@@ -1827,16 +1785,6 @@
 			(type default)
 		)
 		(uuid "ccba0a4b-443f-446f-ac78-244c7165acc3")
-	)
-	(wire
-		(pts
-			(xy 78.74 53.34) (xy 80.01 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d9f8386b-35fb-4669-a839-07659dae56d7")
 	)
 	(wire
 		(pts
@@ -1850,16 +1798,6 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 48.26) (xy 119.38 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "de06defb-e2ad-47a7-97aa-d7a69691ff99")
-	)
-	(wire
-		(pts
 			(xy 81.28 227.33) (xy 81.28 219.71)
 		)
 		(stroke
@@ -1867,16 +1805,6 @@
 			(type default)
 		)
 		(uuid "e8b65433-18dd-410c-952a-b3240d4c706e")
-	)
-	(wire
-		(pts
-			(xy 127 48.26) (xy 127 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb3ba6a2-43d0-4bbd-b42c-43d85ce3fd63")
 	)
 	(wire
 		(pts
@@ -2054,7 +1982,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 109.22 48.26 90)
+		(at 104.14 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2161,7 +2089,7 @@
 			(uuid "c71e5697-2952-4db2-ac3a-21fa01d4543e")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J42")
 					(unit 1)
@@ -2245,7 +2173,7 @@
 			(uuid "110d5cd6-e333-4776-8265-dda0359e2cb9")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J36")
 					(unit 1)
@@ -2256,7 +2184,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 127 59.69 0)
+		(at 104.14 60.96 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -2267,7 +2195,7 @@
 		(dnp no)
 		(uuid "3ad5438c-208a-4e0d-b792-6b87ca12ddfb")
 		(property "Reference" "#PWR045"
-			(at 127 66.04 0)
+			(at 104.14 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2278,7 +2206,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 126.873 64.0842 0)
+			(at 104.013 65.3542 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2288,7 +2216,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 59.69 0)
+			(at 104.14 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2299,7 +2227,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 59.69 0)
+			(at 104.14 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2310,7 +2238,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 59.69 0)
+			(at 104.14 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2323,7 +2251,7 @@
 			(uuid "a94a3e7f-84dd-4649-9698-e3736b23a843")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "#PWR045")
 					(unit 1)
@@ -2407,7 +2335,7 @@
 			(uuid "b6f948c6-34ef-4cf9-aed5-b353f00ca075")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J46")
 					(unit 1)
@@ -2491,7 +2419,7 @@
 			(uuid "2c89cd6a-4ef0-4f71-b15b-04554f887c44")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J43")
 					(unit 1)
@@ -2571,7 +2499,7 @@
 			(uuid "a2d7ef61-cb5b-4752-8373-e242be34cfe0")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "R8")
 					(unit 1)
@@ -2581,7 +2509,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 123.19 59.69 90)
+		(at 104.14 57.15 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2591,7 +2519,7 @@
 		(dnp no)
 		(uuid "853159d2-1e5b-4e38-9b87-43aa0e3ebc1a")
 		(property "Reference" "C17"
-			(at 124.46 55.88 90)
+			(at 100.33 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2601,8 +2529,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
-			(at 125.73 53.34 90)
+		(property "Value" "0.1uF"
+			(at 108.204 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2613,7 +2541,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 125.5014 56.769 0)
+			(at 101.219 54.8386 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2625,7 +2553,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 123.19 59.69 0)
+			(at 104.14 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2636,7 +2564,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 123.19 59.69 0)
+			(at 104.14 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2652,7 +2580,7 @@
 			(uuid "b2bd7420-d6f8-40c4-b9f2-954070e58090")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "C17")
 					(unit 1)
@@ -2767,7 +2695,7 @@
 			(uuid "aa5b62fc-a467-46dc-b46a-b35c3b9b3b29")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "U5")
 					(unit 3)
@@ -2883,7 +2811,7 @@
 			(uuid "aa5b62fc-a467-46dc-b46a-b35c3b9b3b27")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "U5")
 					(unit 1)
@@ -2967,7 +2895,7 @@
 			(uuid "a15ed37a-065e-4430-a6a2-69810e5bb7cf")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J37")
 					(unit 1)
@@ -3051,7 +2979,7 @@
 			(uuid "ba5537b9-ca09-42ea-b7b3-123deb4c51cc")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J38")
 					(unit 1)
@@ -3166,7 +3094,7 @@
 			(uuid "aa5b62fc-a467-46dc-b46a-b35c3b9b3b2a")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "U5")
 					(unit 2)
@@ -3177,7 +3105,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 80.01 53.34 0)
+		(at 78.74 53.34 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3188,7 +3116,7 @@
 		(dnp no)
 		(uuid "b884bc00-950a-4b0a-bdb9-cd3ad2f16393")
 		(property "Reference" "#PWR043"
-			(at 80.01 59.69 0)
+			(at 78.74 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3199,7 +3127,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 79.883 57.7342 0)
+			(at 78.613 57.7342 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3209,7 +3137,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 53.34 0)
+			(at 78.74 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3220,7 +3148,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 53.34 0)
+			(at 78.74 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3231,7 +3159,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 53.34 0)
+			(at 78.74 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3244,7 +3172,7 @@
 			(uuid "f809cf02-2ade-4ff0-a807-9f7c55cca0a4")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "#PWR043")
 					(unit 1)
@@ -3328,7 +3256,7 @@
 			(uuid "bebce56c-f6bc-4ef8-9ee8-1794c59d1517")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J45")
 					(unit 1)
@@ -3406,7 +3334,7 @@
 			(uuid "b12bcffb-678b-4654-aaf1-f38dc56ecfee")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "#PWR034")
 					(unit 1)
@@ -3490,7 +3418,7 @@
 			(uuid "e98191cb-7d78-46fd-af23-aeecb01add73")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J39")
 					(unit 1)
@@ -3608,7 +3536,7 @@
 			(uuid "498808ac-e97e-4661-ad39-dff99266de25")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "U5")
 					(unit 5)
@@ -3723,7 +3651,7 @@
 			(uuid "aa5b62fc-a467-46dc-b46a-b35c3b9b3b28")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "U5")
 					(unit 4)
@@ -3807,7 +3735,7 @@
 			(uuid "a8330d11-7ee7-461a-b222-ab30842fac9a")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J44")
 					(unit 1)
@@ -3884,7 +3812,7 @@
 			(uuid "954a7c55-249c-4913-a03e-a0492495820f")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "#PWR044")
 					(unit 1)
@@ -3968,90 +3896,9 @@
 			(uuid "9e921661-8259-4554-a185-f82cb1a7ca30")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 123.19 48.26 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f98f2a22-efe4-4cae-bb85-1a6bdee6e373")
-		(property "Reference" "C16"
-			(at 124.46 44.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1uF"
-			(at 125.73 41.91 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 125.5014 45.339 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 123.19 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 123.19 48.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7457b1e6-6142-4ab3-9025-76bd492d6af3")
-		)
-		(pin "2"
-			(uuid "26771843-0d75-468f-adb7-35d5be853b24")
-		)
-		(instances
-			(project "1DGames"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
-					(reference "C16")
 					(unit 1)
 				)
 			)

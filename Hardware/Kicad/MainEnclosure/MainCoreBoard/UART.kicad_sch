@@ -1,0 +1,30 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "01169d86-b938-4251-892c-0b531432160d")
+	(paper "A4")
+	(lib_symbols)
+	(hierarchical_label "UART_RX"
+		(shape output)
+		(at 87.63 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b35bf830-d299-4480-a656-b0aacdd496fb")
+	)
+	(hierarchical_label "UART_TX"
+		(shape output)
+		(at 87.63 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bb81c472-8597-46b0-a972-a22541cfaa7b")
+	)
+)

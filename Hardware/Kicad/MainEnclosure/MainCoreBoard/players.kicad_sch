@@ -2245,7 +2245,7 @@
 			(uuid "60534139-caa0-43e8-8f04-1ba572d78569")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "D2")
 					(unit 1)
@@ -2326,7 +2326,7 @@
 			(uuid "1b6172c2-8c9e-469c-969e-3da9ac33ebb2")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "D4")
 					(unit 1)
@@ -2407,7 +2407,7 @@
 			(uuid "2e2b2d25-f0a9-4ed5-8873-c2cfd2c7a188")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "D6")
 					(unit 1)
@@ -2494,7 +2494,7 @@
 			(uuid "ce468bae-63a7-4fbc-b6bc-471d6e1788a5")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "J20")
 					(unit 1)
@@ -2572,7 +2572,7 @@
 			(uuid "d3c9bd3b-49ae-4fae-8587-692062af3e17")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR018")
 					(unit 1)
@@ -2659,7 +2659,7 @@
 			(uuid "15103325-265d-4f5a-9004-e3a7a1c12de0")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "J18")
 					(unit 1)
@@ -2737,7 +2737,7 @@
 			(uuid "b39ed624-d7c5-42ec-819d-8be230e4a8b5")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR019")
 					(unit 1)
@@ -2815,7 +2815,7 @@
 			(uuid "83affbe2-f189-423b-b00f-4cf88e1e4358")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR017")
 					(unit 1)
@@ -2892,7 +2892,7 @@
 			(uuid "67bb65c0-551f-4064-91cf-1922f969ea02")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR05")
 					(unit 1)
@@ -2973,7 +2973,7 @@
 			(uuid "d1af55dd-cc1b-4a8d-bfdc-17d8ab4c0554")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "D5")
 					(unit 1)
@@ -3053,7 +3053,7 @@
 			(uuid "ed02b376-ad8b-49d0-95a1-1a4478739565")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "C10")
 					(unit 1)
@@ -3155,7 +3155,7 @@
 			(uuid "dce82c04-07af-4a31-95e5-947ebb330b9c")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "J8")
 					(unit 1)
@@ -3235,7 +3235,7 @@
 			(uuid "732e28c5-d40b-4fe8-a99c-30f205d4310d")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "C7")
 					(unit 1)
@@ -3312,7 +3312,7 @@
 			(uuid "7dd764b5-b9d1-4c0d-9f43-e219da0d7631")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR015")
 					(unit 1)
@@ -3390,7 +3390,7 @@
 			(uuid "83ff1812-1821-41ae-a598-3229ea93d895")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR06")
 					(unit 1)
@@ -3469,7 +3469,7 @@
 			(uuid "5e15a2cf-6c62-42b6-8646-149a5b0f4636")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR020")
 					(unit 1)
@@ -3556,7 +3556,7 @@
 			(uuid "a069911d-76f8-4a4d-a0f1-d7b3beeced21")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "J19")
 					(unit 1)
@@ -3636,7 +3636,7 @@
 			(uuid "07474382-5107-47a0-8764-9b4b7a20c425")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "C8")
 					(unit 1)
@@ -3714,7 +3714,7 @@
 			(uuid "bfb4005d-8429-4fe8-875e-d53e72467623")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR016")
 					(unit 1)
@@ -3816,7 +3816,7 @@
 			(uuid "b97761f6-c4ce-41f0-9b76-dac99673ad24")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "J7")
 					(unit 1)
@@ -3897,7 +3897,7 @@
 			(uuid "32a1b36b-27fb-492f-b3d8-ab0a127047de")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "D3")
 					(unit 1)

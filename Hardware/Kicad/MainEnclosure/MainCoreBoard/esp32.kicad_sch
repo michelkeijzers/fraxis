@@ -1696,6 +1696,10 @@
 		(uuid "945b41e1-4ba4-4aef-9935-6cc27584067e")
 	)
 	(no_connect
+		(at 115.57 142.24)
+		(uuid "007e21d2-1ac3-4998-a561-04d436efdad9")
+	)
+	(no_connect
 		(at 115.57 132.08)
 		(uuid "090ee299-86e7-4889-879a-d85eba207d56")
 	)
@@ -1704,8 +1708,20 @@
 		(uuid "104ce6f9-618b-49bc-89d6-0363588bed81")
 	)
 	(no_connect
+		(at 115.57 137.16)
+		(uuid "115e5aa6-c483-49a5-8211-b13440a81897")
+	)
+	(no_connect
+		(at 85.09 121.92)
+		(uuid "12351892-4317-4f92-b51d-88a4b214eb92")
+	)
+	(no_connect
 		(at 85.09 129.54)
 		(uuid "1712d751-47d7-47e1-9a07-0e8baa7dea5d")
+	)
+	(no_connect
+		(at 115.57 139.7)
+		(uuid "183e21cf-06fc-4380-a7d1-34614f22c762")
 	)
 	(no_connect
 		(at 115.57 104.14)
@@ -1714,6 +1730,10 @@
 	(no_connect
 		(at 85.09 132.08)
 		(uuid "35f2cb26-9241-4986-a840-1c164ea90bfb")
+	)
+	(no_connect
+		(at 85.09 124.46)
+		(uuid "395583fe-f3b9-43bb-b8c9-ac7a9c5c3061")
 	)
 	(no_connect
 		(at 85.09 99.06)
@@ -1732,12 +1752,20 @@
 		(uuid "7016354a-7dff-4324-87d9-2016c4dc2d01")
 	)
 	(no_connect
+		(at 115.57 121.92)
+		(uuid "8d727625-9301-44d2-b8d5-35e25199f32d")
+	)
+	(no_connect
 		(at 115.57 134.62)
 		(uuid "96eb6006-a49e-4224-becf-0ecd14069a2e")
 	)
 	(no_connect
 		(at 115.57 101.6)
 		(uuid "9a8ac47b-be08-432c-a0ca-7bb164cb3efb")
+	)
+	(no_connect
+		(at 115.57 116.84)
+		(uuid "a698afe6-308a-4761-83b8-eb66cb3bc141")
 	)
 	(no_connect
 		(at 115.57 124.46)
@@ -1748,8 +1776,20 @@
 		(uuid "bf6b873f-18d7-4475-a35a-ce1da5b2a780")
 	)
 	(no_connect
+		(at 85.09 119.38)
+		(uuid "e3590f62-8924-4f1e-875b-1a7707d7f9f8")
+	)
+	(no_connect
 		(at 115.57 147.32)
 		(uuid "ea5c81e0-c5cf-4939-abac-7d0620809d14")
+	)
+	(no_connect
+		(at 115.57 119.38)
+		(uuid "ec12e7e4-f7f6-4755-ac45-0c287b674401")
+	)
+	(no_connect
+		(at 115.57 114.3)
+		(uuid "fd899193-ca6a-48d2-9792-85b9d1b680c1")
 	)
 	(wire
 		(pts
@@ -1901,50 +1941,6 @@
 		)
 		(uuid "cf86a3c9-4407-47cd-86d0-e8311dc93f3f")
 	)
-	(hierarchical_label "I2S_BCLK"
-		(shape output)
-		(at 85.09 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0cf7243e-f231-4b52-922b-01c365ceabae")
-	)
-	(hierarchical_label "HC_SR04_ECHO_1"
-		(shape input)
-		(at 115.57 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "147dcbce-ea3f-4079-9eea-dba7d9c79647")
-	)
-	(hierarchical_label "HC_SR04_TRIG_4"
-		(shape output)
-		(at 115.57 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "16642eb1-4d42-483c-a842-7b8a3e112a3e")
-	)
-	(hierarchical_label "I2S_WS_LRCLK"
-		(shape output)
-		(at 85.09 121.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1a12bdde-5b77-439d-ba19-669015aca18b")
-	)
 	(hierarchical_label "MCP23017_INT_AB"
 		(shape input)
 		(at 115.57 111.76 0)
@@ -1966,28 +1962,6 @@
 			(justify right)
 		)
 		(uuid "2df60cc4-3bcc-43a2-a4d7-5c3c991c5ebd")
-	)
-	(hierarchical_label "I2S_MAX98357"
-		(shape output)
-		(at 115.57 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "305b1767-466e-401b-a487-9465d51a5642")
-	)
-	(hierarchical_label "HC_SR04_TRIG_3"
-		(shape output)
-		(at 115.57 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "42edbfe9-e956-4f45-9f22-9fd6e1c5038c")
 	)
 	(hierarchical_label "TM1637_SHARED_CLK"
 		(shape output)
@@ -2011,17 +1985,6 @@
 		)
 		(uuid "53dd03fa-ca26-4c97-8339-838008bedb89")
 	)
-	(hierarchical_label "HC_SR04_ECHO_3"
-		(shape input)
-		(at 115.57 139.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6e32dad3-7878-4eaf-bc03-04fa6b0ea56e")
-	)
 	(hierarchical_label "I2C_SCL_3V3"
 		(shape output)
 		(at 85.09 134.62 180)
@@ -2032,17 +1995,6 @@
 			(justify right)
 		)
 		(uuid "71ff09a7-a573-427d-ba8f-43b9ae68924e")
-	)
-	(hierarchical_label "HC_SR04_TRIG_1"
-		(shape output)
-		(at 115.57 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "79a862d6-e22e-4393-916b-9e406b3772ad")
 	)
 	(hierarchical_label "P2_TM1637_DIN"
 		(shape output)
@@ -2055,6 +2007,17 @@
 		)
 		(uuid "87e0dfec-5ec9-4617-8df4-7742260f9cc1")
 	)
+	(hierarchical_label "UART_TX"
+		(shape output)
+		(at 115.57 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8b70e848-d356-4284-8276-87b4f460c5e3")
+	)
 	(hierarchical_label "P1_TM1637_DIN"
 		(shape output)
 		(at 85.09 111.76 180)
@@ -2066,16 +2029,16 @@
 		)
 		(uuid "95ab52dc-4f4b-48ae-859e-d7635cd0a626")
 	)
-	(hierarchical_label "HC_SR04_ECHO_2"
-		(shape input)
-		(at 115.57 119.38 0)
+	(hierarchical_label "UART_RX"
+		(shape output)
+		(at 115.57 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "95ad22d3-1ecd-4965-9d42-89ca41805ccd")
+		(uuid "9f237dad-8ec7-480d-82ec-08a0910f27e7")
 	)
 	(hierarchical_label "I2C_SDA_3V3"
 		(shape bidirectional)
@@ -2088,28 +2051,6 @@
 		)
 		(uuid "ac63e1dd-4394-47a2-9b4b-026bdcdf0660")
 	)
-	(hierarchical_label "HC_SR04_ECHO_4"
-		(shape input)
-		(at 115.57 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b2384ec2-f0b5-49e7-bc61-88ca3e472dee")
-	)
-	(hierarchical_label "HC_SR04_TRIG_2"
-		(shape output)
-		(at 115.57 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b4108b1c-879c-4bb0-a596-43ac6166f1d9")
-	)
 	(hierarchical_label "LED_STRIP_DATA_3V3"
 		(shape output)
 		(at 85.09 106.68 180)
@@ -2121,18 +2062,7 @@
 		)
 		(uuid "cb8cd5a6-3220-4326-9fea-c237abd40a99")
 	)
-	(hierarchical_label "I2S_INMP441_DIN"
-		(shape input)
-		(at 85.09 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ebd4540b-86d5-4577-9c49-612aa6558acf")
-	)
-	(hierarchical_label "PASSIVE_BUZZER_SIGNAL"
+	(hierarchical_label "PASSIVE_BUZZER"
 		(shape output)
 		(at 85.09 147.32 180)
 		(effects
@@ -2211,7 +2141,7 @@
 			)
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "H1")
 					(unit 1)
@@ -2287,7 +2217,7 @@
 			)
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "H2")
 					(unit 1)
@@ -2365,7 +2295,7 @@
 			(uuid "ea9d6a09-b907-48aa-a784-def320a5d467")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "#PWR03")
 					(unit 1)
@@ -2443,7 +2373,7 @@
 			(uuid "a0da9029-5af4-4339-8684-3c6d9bf30f45")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "#PWR050")
 					(unit 1)
@@ -2648,7 +2578,7 @@
 			(uuid "68ef9fcd-5f0b-4e82-a30f-afdefd4cbc6a")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "U12")
 					(unit 1)
@@ -2726,7 +2656,7 @@
 			(uuid "416531c9-215a-4ede-b58f-ae7f792c4c73")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "#PWR049")
 					(unit 1)
@@ -2804,7 +2734,7 @@
 			(uuid "8380159c-a35e-4023-a639-180f80e6fe81")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "#PWR051")
 					(unit 1)
@@ -2880,7 +2810,7 @@
 			)
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "H3")
 					(unit 1)
@@ -2973,7 +2903,7 @@
 			(uuid "cb656bab-14f3-474b-852f-84a9ef1ef748")
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "J5")
 					(unit 1)
@@ -3049,7 +2979,7 @@
 			)
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "#SYM1")
 					(unit 1)
@@ -3125,7 +3055,7 @@
 			)
 		)
 		(instances
-			(project "1DGames"
+			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/baa69087-af62-4829-89ca-50abd72c3450"
 					(reference "H4")
 					(unit 1)
