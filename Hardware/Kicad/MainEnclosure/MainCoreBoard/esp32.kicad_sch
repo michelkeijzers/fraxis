@@ -1708,7 +1708,7 @@
 		(uuid "104ce6f9-618b-49bc-89d6-0363588bed81")
 	)
 	(no_connect
-		(at 115.57 137.16)
+		(at 115.57 106.68)
 		(uuid "115e5aa6-c483-49a5-8211-b13440a81897")
 	)
 	(no_connect
@@ -1720,7 +1720,7 @@
 		(uuid "1712d751-47d7-47e1-9a07-0e8baa7dea5d")
 	)
 	(no_connect
-		(at 115.57 139.7)
+		(at 115.57 109.22)
 		(uuid "183e21cf-06fc-4380-a7d1-34614f22c762")
 	)
 	(no_connect
@@ -2009,7 +2009,7 @@
 	)
 	(hierarchical_label "UART_TX"
 		(shape output)
-		(at 115.57 109.22 0)
+		(at 115.57 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2031,7 +2031,7 @@
 	)
 	(hierarchical_label "UART_RX"
 		(shape output)
-		(at 115.57 106.68 0)
+		(at 115.57 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2053,7 +2053,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_3V3"
 		(shape output)
-		(at 85.09 106.68 180)
+		(at 85.09 147.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2064,7 +2064,7 @@
 	)
 	(hierarchical_label "PASSIVE_BUZZER"
 		(shape output)
-		(at 85.09 147.32 180)
+		(at 85.09 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)

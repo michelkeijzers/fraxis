@@ -61,7 +61,16 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "silk_edge_clearance|302000000|321566680|2a3c4ffe-7760-45fd-a4ae-13a157470795|b5397fe0-caff-4c52-8c2d-d1b28c8b2894",
+          "ESP32 Antenna is beyond the PCB edge"
+        ],
+        [
+          "silk_edge_clearance|302000000|339549880|2a3c4ffe-7760-45fd-a4ae-13a157470795|a4999182-8adf-46ee-aa20-59438c8f5c2a",
+          "ESP32 Antenna is beyond the PCB edge"
+        ]
+      ],
       "meta": {
         "filename": "board_design_settings.json",
         "version": 2
@@ -719,7 +728,7 @@
         "uuid": "b1c649b1-f44d-46c7-9dea-818e75a1b87e"
       }
     ],
-    "used_designators": "D1,#PWR4,#PWR7-8,C1-4,R2",
+    "used_designators": "D1,#PWR4,#PWR7-9,#PWR13,C1-4,J11-13,R2",
     "variants": []
   },
   "sheets": [
