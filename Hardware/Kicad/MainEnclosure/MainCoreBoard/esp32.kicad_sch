@@ -1862,7 +1862,7 @@
 		(uuid "2f1b4f21-751a-4588-a300-a25f24398f2c")
 	)
 	(label "SPI_SCK"
-		(at 163.83 55.88 180)
+		(at 163.83 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1892,7 +1892,7 @@
 		(uuid "8e9c917e-8d7e-437d-b694-4a6b0bd2e78c")
 	)
 	(label "SPI_MOSI"
-		(at 163.83 58.42 180)
+		(at 163.83 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)

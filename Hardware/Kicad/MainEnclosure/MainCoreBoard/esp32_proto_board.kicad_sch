@@ -1158,7 +1158,7 @@
 	)
 	(text "for LED Strip"
 		(exclude_from_sim no)
-		(at 114.554 152.654 0)
+		(at 124.46 175.006 0)
 		(effects
 			(font
 				(size 0.762 0.762)
@@ -1333,13 +1333,13 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 165.1) (xy 102.87 167.64)
+			(xy 124.46 157.48) (xy 106.68 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9d0501aa-6cbe-4ec7-bac7-c95cabbd7f13")
+		(uuid "a12d4af5-8644-435d-9e8a-8cf02b098d78")
 	)
 	(wire
 		(pts
@@ -1350,16 +1350,6 @@
 			(type default)
 		)
 		(uuid "a89fdb38-843d-4054-83d7-5f131eb953d7")
-	)
-	(wire
-		(pts
-			(xy 124.46 149.86) (xy 119.38 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "af913978-a460-4092-9a1f-e782d087c95b")
 	)
 	(wire
 		(pts
@@ -1433,26 +1423,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 154.94) (xy 124.46 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e19cb717-acf2-495f-8175-a58b5c1e44f6")
-	)
-	(wire
-		(pts
-			(xy 124.46 165.1) (xy 102.87 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1c06eec-bd66-423e-90bc-845f113e2060")
-	)
-	(wire
-		(pts
 			(xy 82.55 81.28) (xy 120.65 81.28)
 		)
 		(stroke
@@ -1473,6 +1443,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 147.32) (xy 102.87 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9f9f5c2-a6f9-4cfd-9283-a6f49d1fb355")
+	)
+	(wire
+		(pts
 			(xy 69.85 78.74) (xy 82.55 78.74)
 		)
 		(stroke
@@ -1490,6 +1470,16 @@
 			(type default)
 		)
 		(uuid "f651cb3a-aae8-440f-8f2c-996cc58daf91")
+	)
+	(wire
+		(pts
+			(xy 106.68 157.48) (xy 106.68 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7c5f488-cafe-41fb-80b7-d922cb932cd2")
 	)
 	(wire
 		(pts
@@ -1558,7 +1548,7 @@
 	)
 	(hierarchical_label "UART_RX"
 		(shape input)
-		(at 86.36 160.02 180)
+		(at 86.36 162.56 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1701,7 +1691,7 @@
 	)
 	(hierarchical_label "UART_RX_OUT"
 		(shape output)
-		(at 139.7 160.02 0)
+		(at 139.7 162.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1734,7 +1724,7 @@
 	)
 	(hierarchical_label "UART_TX_OUT"
 		(shape output)
-		(at 139.7 162.56 0)
+		(at 139.7 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1767,7 +1757,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_5V"
 		(shape output)
-		(at 124.46 157.48 180)
+		(at 124.46 165.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1844,7 +1834,7 @@
 	)
 	(hierarchical_label "5V_BUZZER_EXT"
 		(shape input)
-		(at 124.46 167.64 180)
+		(at 124.46 154.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1866,7 +1856,7 @@
 	)
 	(hierarchical_label "UART_TX"
 		(shape input)
-		(at 86.36 162.56 180)
+		(at 86.36 160.02 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2083,7 +2073,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 119.38 149.86 0)
+		(at 124.46 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2094,7 +2084,7 @@
 		(fields_autoplaced yes)
 		(uuid "38fe9d76-19bc-44d6-919a-3170240dc85c")
 		(property "Reference" "#PWR09"
-			(at 119.38 156.21 0)
+			(at 124.46 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2105,7 +2095,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 119.38 154.94 0)
+			(at 124.46 172.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2115,7 +2105,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 119.38 149.86 0)
+			(at 124.46 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2126,7 +2116,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 149.86 0)
+			(at 124.46 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2137,7 +2127,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 119.38 149.86 0)
+			(at 124.46 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2694,7 +2684,7 @@
 	)
 	(symbol
 		(lib_id "PCM_Elektuur:R")
-		(at 91.44 160.02 90)
+		(at 99.06 162.56 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2704,7 +2694,7 @@
 		(dnp no)
 		(uuid "799767b4-c78d-4514-b582-98064db49547")
 		(property "Reference" "R35"
-			(at 91.44 154.178 90)
+			(at 99.06 156.718 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2714,110 +2704,7 @@
 			)
 		)
 		(property "Value" "???"
-			(at 91.186 156.718 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 91.44 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "resistor"
-			(at 91.44 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Indicator" "+"
-			(at 88.265 163.195 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" "W"
-			(at 94.615 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "be43f066-e15a-463c-a8d9-9c0c8364c2df")
-		)
-		(pin "2"
-			(uuid "272d36e4-75eb-4196-8aea-14866c1b37c6")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e"
-					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_Elektuur:R")
-		(at 99.06 162.56 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8729f8ba-9517-4c38-aa1d-38ff60aaa333")
-		(property "Reference" "R36"
-			(at 99.06 156.21 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "???"
-			(at 99.06 158.75 90)
+			(at 98.806 159.258 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2883,6 +2770,109 @@
 			)
 		)
 		(pin "1"
+			(uuid "be43f066-e15a-463c-a8d9-9c0c8364c2df")
+		)
+		(pin "2"
+			(uuid "272d36e4-75eb-4196-8aea-14866c1b37c6")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e"
+					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_Elektuur:R")
+		(at 91.44 160.02 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8729f8ba-9517-4c38-aa1d-38ff60aaa333")
+		(property "Reference" "R36"
+			(at 91.44 153.67 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "???"
+			(at 91.44 156.21 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 91.44 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "resistor"
+			(at 91.44 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Indicator" "+"
+			(at 88.265 163.195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Rating" "W"
+			(at 94.615 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
 			(uuid "8a4c4ba3-9dc5-49cc-b460-7542e770d40f")
 		)
 		(pin "2"
@@ -2899,7 +2889,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 102.87 167.64 0)
+		(at 102.87 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2910,7 +2900,7 @@
 		(fields_autoplaced yes)
 		(uuid "89e69752-7dce-4ae7-8428-2ae78b10922b")
 		(property "Reference" "#PWR013"
-			(at 102.87 173.99 0)
+			(at 102.87 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2921,7 +2911,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 102.87 172.72 0)
+			(at 102.87 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2931,7 +2921,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 102.87 167.64 0)
+			(at 102.87 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2942,7 +2932,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 102.87 167.64 0)
+			(at 102.87 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2953,7 +2943,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 102.87 167.64 0)
+			(at 102.87 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
