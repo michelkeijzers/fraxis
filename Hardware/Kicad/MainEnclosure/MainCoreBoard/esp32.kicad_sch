@@ -1696,7 +1696,7 @@
 		(uuid "945b41e1-4ba4-4aef-9935-6cc27584067e")
 	)
 	(no_connect
-		(at 115.57 142.24)
+		(at 85.09 106.68)
 		(uuid "007e21d2-1ac3-4998-a561-04d436efdad9")
 	)
 	(no_connect
@@ -2064,12 +2064,12 @@
 	)
 	(hierarchical_label "PASSIVE_BUZZER"
 		(shape output)
-		(at 85.09 106.68 180)
+		(at 115.57 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "fb2b6258-8804-47d5-aefb-f90f002fc884")
 	)

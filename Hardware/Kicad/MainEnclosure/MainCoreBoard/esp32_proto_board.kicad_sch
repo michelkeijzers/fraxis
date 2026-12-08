@@ -1186,10 +1186,10 @@
 		(uuid "221a28f5-4525-458b-bd0f-debfc2112221")
 	)
 	(junction
-		(at 124.46 160.02)
+		(at 120.65 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "22e8aad9-0e9a-4879-977b-ccfadb3d7862")
+		(uuid "2cfbd977-208a-4e58-adb1-ccadbb60c6a2")
 	)
 	(junction
 		(at 124.46 184.15)
@@ -1198,22 +1198,22 @@
 		(uuid "40b71320-add8-4e7d-b47c-e7b74d8553c8")
 	)
 	(junction
-		(at 120.65 71.12)
+		(at 124.46 160.02)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5a06f2b9-fa2f-4362-99a4-fea58e83e40d")
-	)
-	(junction
-		(at 120.65 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bb847eca-a011-4d5a-a878-d4a556d5e9d1")
+		(uuid "55e6873d-4199-4f26-8d28-f6b117195c08")
 	)
 	(junction
 		(at 124.46 162.56)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c41f80a6-46c0-45b5-93cf-75734d19ffba")
+		(uuid "77f06e6b-de59-477c-a1d5-ea5a70886cd7")
+	)
+	(junction
+		(at 120.65 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "95175a11-f816-41db-ad41-2732c4d3a7d6")
 	)
 	(junction
 		(at 120.65 81.28)
@@ -1233,6 +1233,26 @@
 	)
 	(wire
 		(pts
+			(xy 120.65 68.58) (xy 134.62 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cd3cf11-53e3-44d7-92d2-4b6afe4f554d")
+	)
+	(wire
+		(pts
+			(xy 124.46 162.56) (xy 139.7 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ee8ffad-0cec-4e71-8787-f9495f2be14f")
+	)
+	(wire
+		(pts
 			(xy 120.65 81.28) (xy 134.62 81.28)
 		)
 		(stroke
@@ -1240,6 +1260,16 @@
 			(type default)
 		)
 		(uuid "411ff4dd-55af-458a-a141-7cae6d03e89e")
+	)
+	(wire
+		(pts
+			(xy 124.46 160.02) (xy 139.7 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c3841d9-9a53-47cb-ac9c-0c3a92f87216")
 	)
 	(wire
 		(pts
@@ -1263,16 +1293,6 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 160.02) (xy 124.46 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a601b93-b51d-4718-a721-b82cb5578eb9")
-	)
-	(wire
-		(pts
 			(xy 69.85 76.2) (xy 93.98 76.2)
 		)
 		(stroke
@@ -1283,17 +1303,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 162.56) (xy 124.46 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f7a5a11-32bc-4b6e-a8d3-35bab9acbeee")
-	)
-	(wire
-		(pts
-			(xy 124.46 160.02) (xy 139.7 160.02)
+			(xy 96.52 160.02) (xy 124.46 160.02)
 		)
 		(stroke
 			(width 0)
@@ -1343,16 +1353,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 68.58) (xy 120.65 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a89fdb38-843d-4054-83d7-5f131eb953d7")
-	)
-	(wire
-		(pts
 			(xy 120.65 76.2) (xy 134.62 76.2)
 		)
 		(stroke
@@ -1370,26 +1370,6 @@
 			(type default)
 		)
 		(uuid "c29c51f9-2c3a-4400-9bf6-01f962ce87aa")
-	)
-	(wire
-		(pts
-			(xy 120.65 71.12) (xy 120.65 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca0e8e88-9167-48cd-86ce-3d402eedb231")
-	)
-	(wire
-		(pts
-			(xy 120.65 68.58) (xy 120.65 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb25cd46-59a8-436f-80a5-5b88e01cbf03")
 	)
 	(wire
 		(pts
@@ -1413,7 +1393,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 68.58) (xy 134.62 68.58)
+			(xy 114.3 68.58) (xy 120.65 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1433,6 +1413,16 @@
 	)
 	(wire
 		(pts
+			(xy 120.65 68.58) (xy 120.65 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7533629-60ff-45b8-a5fa-eccaf9d80f15")
+	)
+	(wire
+		(pts
 			(xy 124.46 181.61) (xy 139.7 181.61)
 		)
 		(stroke
@@ -1440,6 +1430,16 @@
 			(type default)
 		)
 		(uuid "e8ddb6f7-c80e-4117-9929-53cb499c0949")
+	)
+	(wire
+		(pts
+			(xy 120.65 71.12) (xy 120.65 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9f7cc7d-d2b4-4cb4-abcf-49618a159762")
 	)
 	(wire
 		(pts
@@ -1463,7 +1463,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 162.56) (xy 139.7 162.56)
+			(xy 104.14 162.56) (xy 124.46 162.56)
 		)
 		(stroke
 			(width 0)
@@ -1832,17 +1832,6 @@
 		)
 		(uuid "ed69bbc1-485d-4702-a752-e26dc64f5e28")
 	)
-	(hierarchical_label "5V_BUZZER_EXT"
-		(shape input)
-		(at 124.46 154.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "eda81645-39d0-40f7-b676-0e3a7adba305")
-	)
 	(hierarchical_label "P2_TM1637_DIN_OUT"
 		(shape output)
 		(at 134.62 78.74 0)
@@ -2144,135 +2133,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e"
 					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "PCM_4ms_Connector:Conn_01x06")
-		(at 129.54 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4b2408a8-6cec-4431-a9a4-0a1c4709c8ea")
-		(property "Reference" "J12"
-			(at 133.096 154.432 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Conn_01x06"
-			(at 132.588 157.988 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
-			(at 129.54 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "HEADER 1x6 MALE PINS 0.100” 180deg"
-			(at 129.54 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Specifications" "HEADER 1x6 MALE PINS 0.100” 180deg"
-			(at 127.635 175.895 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Manufacturer" "TAD"
-			(at 127 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Part Number" "1-0601FBV0T"
-			(at 127.635 174.625 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "4"
-			(uuid "2935d80b-4742-4625-915b-55c3014b7702")
-		)
-		(pin "2"
-			(uuid "309a4373-0e19-403e-be31-5837f69edbe5")
-		)
-		(pin "6"
-			(uuid "53949958-19ea-4d7d-93b9-4c6f2e0b6374")
-		)
-		(pin "3"
-			(uuid "9b4562d5-0a9c-482b-b3c7-59754d4d5216")
-		)
-		(pin "1"
-			(uuid "e459b55f-d7b9-46bd-b0b9-ab509bdc7cf9")
-		)
-		(pin "5"
-			(uuid "ed078b6e-9d4f-4108-a9cb-cb8f9a32fa2e")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e"
-					(reference "J12")
 					(unit 1)
 				)
 			)
@@ -2703,7 +2563,7 @@
 				)
 			)
 		)
-		(property "Value" "???"
+		(property "Value" "100"
 			(at 98.806 159.258 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2806,7 +2666,7 @@
 				)
 			)
 		)
-		(property "Value" "???"
+		(property "Value" "100"
 			(at 91.44 156.21 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3256,6 +3116,97 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e"
 					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x05")
+		(at 129.54 162.56 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c3e7766b-6c79-44df-9bf5-fd8a9923b41e")
+		(property "Reference" "J12"
+			(at 132.08 161.2899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_01x05"
+			(at 132.08 163.8299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
+			(at 129.54 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 129.54 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "fe265c22-c31b-4e6f-af21-8e336f24868a")
+		)
+		(pin "4"
+			(uuid "0299581d-b995-4b7c-b546-08d21fbc9381")
+		)
+		(pin "5"
+			(uuid "756a1bfd-84da-44ce-b5f7-b26bec2d09ff")
+		)
+		(pin "1"
+			(uuid "562b8ebc-0445-437f-8bc1-fa1bf5c842c3")
+		)
+		(pin "2"
+			(uuid "c8370fce-a4c2-4af4-833a-fd11e91383ce")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e"
+					(reference "J12")
 					(unit 1)
 				)
 			)

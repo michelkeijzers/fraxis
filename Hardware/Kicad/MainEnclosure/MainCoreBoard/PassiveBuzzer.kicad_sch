@@ -1037,40 +1037,26 @@
 		(uuid "7da6502f-dd6f-42ff-a114-02fd3de3d1bf")
 	)
 	(junction
-		(at 142.24 68.58)
+		(at 62.23 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2ec37060-4906-480d-9f01-7d00e6a4d783")
+		(uuid "036feec0-972f-4f44-a0bd-7bb846720ec7")
+	)
+	(junction
+		(at 49.53 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7404afa1-0625-4b2c-a486-475cbe50cba5")
 	)
 	(wire
 		(pts
-			(xy 124.46 81.28) (xy 124.46 68.58)
+			(xy 62.23 71.12) (xy 62.23 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4a47343f-3ab2-4498-8eb6-f8e9aea3cbb4")
-	)
-	(wire
-		(pts
-			(xy 142.24 81.28) (xy 142.24 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6015c7db-7fe9-478a-966f-545ada254821")
-	)
-	(wire
-		(pts
-			(xy 147.32 68.58) (xy 142.24 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6def179a-3eb7-4508-900c-9fd5aa175cfd")
+		(uuid "666d175f-1ba7-4e8d-813d-8cb27fc18355")
 	)
 	(wire
 		(pts
@@ -1084,47 +1070,57 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 81.28) (xy 124.46 81.28)
+			(xy 52.07 71.12) (xy 49.53 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "977e6264-48e6-476c-acd5-21bf6af1100b")
+		(uuid "ae921193-617e-41f0-9eb4-8cf9a127a4ab")
 	)
 	(wire
 		(pts
-			(xy 138.43 81.28) (xy 142.24 81.28)
+			(xy 44.45 60.96) (xy 49.53 60.96)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a862e765-79dd-45f2-ae0d-dc356727e8f5")
+		(uuid "b7dd6eda-6ab7-4d2f-80ce-a6dbdd7fa11b")
 	)
 	(wire
 		(pts
-			(xy 129.54 68.58) (xy 124.46 68.58)
+			(xy 59.69 71.12) (xy 62.23 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "aff2827a-2680-40e4-ba91-7cca6a6f37a3")
+		(uuid "d88e610d-3f14-4986-8fbe-6d216c8a1ab8")
 	)
 	(wire
 		(pts
-			(xy 142.24 68.58) (xy 139.7 68.58)
+			(xy 49.53 60.96) (xy 49.53 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bc4715d6-d54e-48f8-9698-ad746533df6e")
+		(uuid "e27c3337-5ebf-4092-94da-de23eeb5d00d")
+	)
+	(wire
+		(pts
+			(xy 49.53 60.96) (xy 52.07 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edf18150-c90b-4c2c-9278-e3bffc677f34")
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 124.46 68.58 180)
+		(at 44.45 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1133,29 +1129,7 @@
 		)
 		(uuid "0695c8ec-915d-4783-8b0e-3ac7e875b24a")
 	)
-	(hierarchical_label "5V_BUZZER_EXT"
-		(shape input)
-		(at 147.32 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3d51bc6b-3d19-4db5-9fc0-4a36a74c516e")
-	)
-	(hierarchical_label "5V_BUZZER_EXT"
-		(shape input)
-		(at 62.23 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d6f6da7c-9c76-4920-9bef-e4bf67673fe1")
-	)
-	(hierarchical_label "5V_BUZZER"
+	(hierarchical_label "PASSIVE_BUZZER"
 		(shape input)
 		(at 67.31 78.74 270)
 		(effects
@@ -1356,18 +1330,18 @@
 	)
 	(symbol
 		(lib_id "PCM_Diode_AKL:1N4148")
-		(at 134.62 81.28 180)
+		(at 55.88 71.12 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7cb6c9d3-86aa-4b25-ad34-ef4e770ae9b9")
 		(property "Reference" "D7"
-			(at 134.62 74.93 0)
+			(at 55.88 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1377,7 +1351,7 @@
 			)
 		)
 		(property "Value" "1N4148"
-			(at 134.62 77.47 0)
+			(at 55.88 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1386,8 +1360,8 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Diode_THT_AKL:D_DO-35_SOD27_P7.62mm_Horizontal"
-			(at 134.62 81.28 0)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+			(at 55.88 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1398,7 +1372,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheet.octopart.com/1N4148TR-ON-Semiconductor-datasheet-42765246.pdf"
-			(at 134.62 81.28 0)
+			(at 55.88 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1409,7 +1383,7 @@
 			)
 		)
 		(property "Description" "DO-35 Diode, Small Signal, Fast Switching, 75V, 150mA, 4ns, Alternate KiCad Library"
-			(at 134.62 81.28 0)
+			(at 55.88 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1436,18 +1410,18 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Devices:Buzzer_5V")
-		(at 134.62 68.58 0)
+		(at 57.15 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "976cacbe-db91-468a-8d38-84a5aa719f43")
 		(property "Reference" "BZ2"
-			(at 134.62 60.96 0)
+			(at 57.15 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1457,7 +1431,7 @@
 			)
 		)
 		(property "Value" "Buzzer_5V"
-			(at 134.62 63.5 0)
+			(at 57.15 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1466,8 +1440,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Buzzer_Beeper:MagneticBuzzer_ProSignal_ABT-410-RC"
-			(at 134.62 58.42 0)
+		(property "Footprint" "Buzzer_Beeper:Buzzer_12x9.5RM7.6"
+			(at 57.15 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1478,7 +1452,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 60.96 0)
+			(at 57.15 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1489,7 +1463,7 @@
 			)
 		)
 		(property "Description" "Buzzer 5V"
-			(at 134.62 68.58 0)
+			(at 57.15 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

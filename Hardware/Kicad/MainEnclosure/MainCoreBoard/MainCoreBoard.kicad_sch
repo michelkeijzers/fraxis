@@ -1102,16 +1102,6 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 114.3) (xy 69.85 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "810550ce-bfa7-4239-9f9d-47d5377fe5ad")
-	)
-	(wire
-		(pts
 			(xy 63.5 160.02) (xy 78.74 160.02)
 		)
 		(stroke
@@ -1319,16 +1309,6 @@
 			(type default)
 		)
 		(uuid "955041d2-8ff6-420f-9b02-7ee9c078f022")
-	)
-	(wire
-		(pts
-			(xy 69.85 149.86) (xy 97.79 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "973658aa-258b-4e8f-9299-a31ab203562c")
 	)
 	(wire
 		(pts
@@ -2052,16 +2032,6 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 149.86) (xy 69.85 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1503f08-f5b8-495e-a9ed-450e04f85066")
-	)
-	(wire
-		(pts
 			(xy 97.79 88.9) (xy 95.25 88.9)
 		)
 		(stroke
@@ -2540,17 +2510,7 @@
 				(justify right)
 			)
 		)
-		(pin "5V_BUZZER_EXT" input
-			(at 64.77 114.3 0)
-			(uuid "513a060f-a9fc-4dc7-8d86-88c099870cec")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "5V_BUZZER" input
+		(pin "PASSIVE_BUZZER" input
 			(at 64.77 109.22 0)
 			(uuid "ded3d1d7-c40e-475e-99b6-86c6838ae9a9")
 			(effects
@@ -3337,16 +3297,6 @@
 		(pin "I2C_SCL_5V" input
 			(at 97.79 115.57 180)
 			(uuid "d0cff48e-63f8-4454-b168-c8bedd67ed2e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "5V_BUZZER_EXT" input
-			(at 97.79 149.86 180)
-			(uuid "ce0504b8-ad2c-4bc6-94cc-9033d24f2b85")
 			(effects
 				(font
 					(size 1.27 1.27)
