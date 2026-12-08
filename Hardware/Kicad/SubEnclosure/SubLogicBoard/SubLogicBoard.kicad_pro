@@ -61,7 +61,20 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "silk_edge_clearance|302000000|302853000|2a3c4ffe-7760-45fd-a4ae-13a157470795|b5397fe0-caff-4c52-8c2d-d1b28c8b2894",
+          "Antenna"
+        ],
+        [
+          "silk_edge_clearance|302000000|320836200|2a3c4ffe-7760-45fd-a4ae-13a157470795|a4999182-8adf-46ee-aa20-59438c8f5c2a",
+          "Antenna"
+        ],
+        [
+          "silk_edge_clearance|302043729|320514890|2a3c4ffe-7760-45fd-a4ae-13a157470795|33b06e32-6ef7-48a7-9f4b-22f42c55af5d",
+          "Antenna"
+        ]
+      ],
       "meta": {
         "filename": "board_design_settings.json",
         "version": 2
@@ -266,7 +279,12 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "lib_symbol_mismatch|1003300|1270000|7b052934-6858-4efe-87ed-5442257f1eb8|00000000-0000-0000-0000-000000000000|||",
+        "ESP S3 mini issue"
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -453,9 +471,9 @@
       "endpoint_off_grid": "warning",
       "extra_units": "error",
       "field_name_whitespace": "warning",
-      "footprint_filter": "ignore",
-      "footprint_link_issues": "warning",
-      "four_way_junction": "ignore",
+      "footprint_filter": "warning",
+      "footprint_link_issues": "ignore",
+      "four_way_junction": "warning",
       "global_label_dangling": "warning",
       "ground_pin_not_ground": "warning",
       "hier_label_mismatch": "error",
@@ -480,8 +498,8 @@
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
-      "simulation_model_issue": "ignore",
-      "single_global_label": "ignore",
+      "simulation_model_issue": "warning",
+      "single_global_label": "warning",
       "stacked_pin_name": "warning",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
@@ -496,7 +514,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Total.kicad_pro",
+    "filename": "SubLogicBoard.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -701,22 +719,22 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "1DGames.kicad_sch",
-        "name": "1DGames",
+        "filename": "SubLogicBoard.kicad_sch",
+        "name": "SubLogicBoard",
         "uuid": "b1c649b1-f44d-46c7-9dea-818e75a1b87e"
       }
     ],
-    "used_designators": "#PWR46,#PWR49,R30-37,J3-4,J11-12,J21,J25,J27-28",
+    "used_designators": "J1,J3-4,J6,J12-16,J25,J28,R2-7,R9-16,R35-37,#PWR33,#PWR35-41,C1,C6",
     "variants": []
   },
   "sheets": [
     [
       "b1c649b1-f44d-46c7-9dea-818e75a1b87e",
-      "1DGames"
+      "SubLogicBoard"
     ],
     [
-      "efea450c-620b-41c0-b566-daefcf27e7a0",
-      "Main Power"
+      "96d3161e-2488-4db6-8d2c-1d923d070d58",
+      "Board Power"
     ],
     [
       "2498d504-15a5-43cb-bf06-a7b653fa7d24",
@@ -727,20 +745,8 @@
       "Audio (page 4) (pagina 4)"
     ],
     [
-      "353760ae-7fc0-48a5-ab51-74b3f063c87e",
-      "I2C"
-    ],
-    [
       "baa69087-af62-4829-89ca-50abd72c3450",
-      "ESP32 & SPI"
-    ],
-    [
-      "d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e",
-      "Edge Pads"
-    ],
-    [
-      "a76a111e-4114-4556-ba1d-d2db03377fd7",
-      "TM1637 & Joysticks"
+      "ESP32 & SPI & UART"
     ],
     [
       "3beff6d3-a573-416e-8d3f-66abc92e3fec",

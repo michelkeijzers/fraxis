@@ -1,3 +1,13 @@
+hardware:
+- wire pins for twisting sub + add gnd pins
+- wire pins for twisting main + add gnd pins
+- relayout sub pcb
+- route sub pcb
+- remove JST XH sheet main
+- remove JST XH sheet sub
+- tinkercad main 
+- tinkercad sub (later)
+
 - M40 namespace
 - M40 interfaces
 - M2x context removal

@@ -1121,69 +1121,82 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "BOARD POWER"
+		(exclude_from_sim no)
+		(at 148.59 35.56 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.4013)
+				(bold yes)
+			)
+			(justify bottom)
+		)
+		(uuid "481373e7-2625-4c84-80e1-d1e5dc4544e4")
+	)
 	(junction
-		(at 43.18 45.72)
+		(at 137.16 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3ea7eec4-e6de-4410-b4bf-ad3122617f8f")
 	)
 	(junction
-		(at 54.61 45.72)
+		(at 148.59 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "531ef4b9-7c04-4efd-a554-e236da8d71d7")
 	)
 	(junction
-		(at 62.23 48.26)
+		(at 156.21 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "84889b84-20e4-418b-92f3-f2e75269f3b4")
 	)
 	(junction
-		(at 72.39 50.8)
+		(at 166.37 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8b9c2988-2831-44b7-acce-3d59d6e7789d")
 	)
 	(junction
-		(at 27.94 38.1)
+		(at 121.92 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9e4a3101-3b04-4edb-bd73-5c1b6d4bdff0")
 	)
 	(junction
-		(at 62.23 45.72)
+		(at 156.21 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a11eda65-b4eb-48cf-9251-4a253f4d507c")
 	)
 	(junction
-		(at 27.94 55.88)
+		(at 121.92 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b85bdaeb-7a96-4fb2-bef6-b2126b19eee5")
 	)
 	(junction
-		(at 43.18 48.26)
+		(at 137.16 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b9c3b6a3-f6f4-4169-9512-4e391603c8d4")
 	)
 	(junction
-		(at 72.39 48.26)
+		(at 166.37 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cd985ae4-e562-4872-ab50-552d303f7243")
 	)
 	(junction
-		(at 72.39 45.72)
+		(at 166.37 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ecd38742-11e1-4668-98bb-c2f69d4b12f8")
 	)
 	(wire
 		(pts
-			(xy 54.61 45.72) (xy 62.23 45.72)
+			(xy 148.59 53.34) (xy 156.21 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1193,7 +1206,7 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 55.88) (xy 43.18 55.88)
+			(xy 121.92 63.5) (xy 137.16 63.5)
 		)
 		(stroke
 			(width 0)
@@ -1203,7 +1216,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 48.26) (xy 72.39 48.26)
+			(xy 156.21 55.88) (xy 166.37 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1213,7 +1226,7 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 38.1) (xy 43.18 38.1)
+			(xy 121.92 45.72) (xy 137.16 45.72)
 		)
 		(stroke
 			(width 0)
@@ -1223,7 +1236,7 @@
 	)
 	(wire
 		(pts
-			(xy 21.59 38.1) (xy 27.94 38.1)
+			(xy 115.57 45.72) (xy 121.92 45.72)
 		)
 		(stroke
 			(width 0)
@@ -1233,7 +1246,7 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 45.72) (xy 54.61 45.72)
+			(xy 137.16 53.34) (xy 148.59 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1243,7 +1256,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 50.8) (xy 81.28 50.8)
+			(xy 166.37 58.42) (xy 175.26 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1253,7 +1266,7 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 48.26) (xy 43.18 48.26)
+			(xy 121.92 55.88) (xy 137.16 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1263,7 +1276,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 45.72) (xy 72.39 45.72)
+			(xy 156.21 53.34) (xy 166.37 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1273,7 +1286,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 45.72) (xy 81.28 45.72)
+			(xy 166.37 53.34) (xy 175.26 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1283,7 +1296,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 48.26) (xy 81.28 48.26)
+			(xy 166.37 55.88) (xy 175.26 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1293,7 +1306,7 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 45.72) (xy 54.61 58.42)
+			(xy 148.59 53.34) (xy 148.59 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1303,7 +1316,7 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 45.72) (xy 27.94 45.72)
+			(xy 137.16 53.34) (xy 121.92 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1313,7 +1326,7 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 48.26) (xy 62.23 48.26)
+			(xy 137.16 55.88) (xy 156.21 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1323,7 +1336,7 @@
 	)
 	(hierarchical_label "3V3"
 		(shape input)
-		(at 81.28 48.26 0)
+		(at 175.26 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1334,7 +1347,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 81.28 45.72 0)
+		(at 175.26 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1345,7 +1358,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 54.61 76.2 0)
+		(at 148.59 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1356,7 +1369,7 @@
 		(fields_autoplaced yes)
 		(uuid "170ae2cc-7db5-4228-a260-a77d5217e45f")
 		(property "Reference" "#PWR023"
-			(at 54.61 82.55 0)
+			(at 148.59 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1367,7 +1380,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 54.61 81.28 0)
+			(at 148.59 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1377,7 +1390,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 54.61 76.2 0)
+			(at 148.59 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1388,7 +1401,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 76.2 0)
+			(at 148.59 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1399,7 +1412,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 54.61 76.2 0)
+			(at 148.59 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1413,7 +1426,7 @@
 			(uuid "44d8f0c9-5dbe-44d0-891f-5435d0d7f393")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "#PWR023")
 					(unit 1)
@@ -1423,7 +1436,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 27.94 41.91 0)
+		(at 121.92 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1434,7 +1447,7 @@
 		(fields_autoplaced yes)
 		(uuid "1b2da3f2-480f-4ee0-a489-7261014f54c0")
 		(property "Reference" "C2"
-			(at 31.75 40.6399 0)
+			(at 125.73 48.2599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1445,7 +1458,7 @@
 			)
 		)
 		(property "Value" "22 uF"
-			(at 31.75 43.1799 0)
+			(at 125.73 50.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1456,7 +1469,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
-			(at 28.9052 45.72 0)
+			(at 122.8852 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1467,7 +1480,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 41.91 0)
+			(at 121.92 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1478,7 +1491,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 27.94 41.91 0)
+			(at 121.92 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1495,7 +1508,7 @@
 			(uuid "25105ab6-0f84-4ad6-baf6-ef8a7576e2a0")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "C2")
 					(unit 1)
@@ -1505,7 +1518,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Power-symbol:PWR_FLAG")
-		(at 62.23 48.26 180)
+		(at 156.21 55.88 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1516,7 +1529,7 @@
 		(fields_autoplaced yes)
 		(uuid "2e4dda7c-b0d3-4d0e-8cc2-f4957e1e761f")
 		(property "Reference" "#FLG02"
-			(at 62.23 50.165 0)
+			(at 156.21 57.785 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1527,7 +1540,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 62.23 53.34 0)
+			(at 156.21 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1537,7 +1550,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 62.23 48.26 0)
+			(at 156.21 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1548,7 +1561,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 62.23 48.26 0)
+			(at 156.21 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1559,7 +1572,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 62.23 48.26 0)
+			(at 156.21 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1573,7 +1586,7 @@
 			(uuid "3c6a3bb9-e557-465b-92e1-767c7c881528")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "#FLG02")
 					(unit 1)
@@ -1583,7 +1596,7 @@
 	)
 	(symbol
 		(lib_id "PCM_Elektuur:R")
-		(at 54.61 63.5 0)
+		(at 148.59 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1594,7 +1607,7 @@
 		(fields_autoplaced yes)
 		(uuid "5a1f97d9-0822-4efa-ba44-d354c941e0aa")
 		(property "Reference" "R1"
-			(at 57.15 62.2299 0)
+			(at 151.13 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1605,7 +1618,7 @@
 			)
 		)
 		(property "Value" "R"
-			(at 57.15 64.7699 0)
+			(at 151.13 72.3899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1615,8 +1628,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 54.61 63.5 0)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 148.59 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1627,7 +1640,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 63.5 0)
+			(at 148.59 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1638,7 +1651,7 @@
 			)
 		)
 		(property "Description" "resistor"
-			(at 54.61 63.5 0)
+			(at 148.59 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1649,7 +1662,7 @@
 			)
 		)
 		(property "Indicator" "+"
-			(at 51.435 60.325 0)
+			(at 145.415 67.945 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1660,7 +1673,7 @@
 			)
 		)
 		(property "Rating" "W"
-			(at 57.15 66.675 0)
+			(at 151.13 74.295 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1678,7 +1691,7 @@
 			(uuid "24197ba0-25d4-4f76-ab97-7b0dceb0f52a")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "R1")
 					(unit 1)
@@ -1688,7 +1701,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 21.59 38.1 0)
+		(at 115.57 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1699,7 +1712,7 @@
 		(fields_autoplaced yes)
 		(uuid "7a940e51-dc6b-41e3-9a01-89ee84ee168b")
 		(property "Reference" "#PWR013"
-			(at 21.59 44.45 0)
+			(at 115.57 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1710,7 +1723,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 21.59 43.18 0)
+			(at 115.57 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1720,7 +1733,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 21.59 38.1 0)
+			(at 115.57 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1731,7 +1744,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 21.59 38.1 0)
+			(at 115.57 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1742,7 +1755,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 21.59 38.1 0)
+			(at 115.57 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1756,7 +1769,7 @@
 			(uuid "adb1cafe-973f-4eab-a64e-3c8b765df7cb")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "#PWR013")
 					(unit 1)
@@ -1766,7 +1779,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 77.47 48.26 0)
+		(at 171.45 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1776,7 +1789,7 @@
 		(dnp no)
 		(uuid "814174da-8b08-4afa-b3e0-ae0d9825f519")
 		(property "Reference" "J9"
-			(at 76.708 38.608 0)
+			(at 170.688 46.228 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1787,7 +1800,7 @@
 			)
 		)
 		(property "Value" "Conn_01x03"
-			(at 75.184 41.656 0)
+			(at 169.164 49.276 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1798,7 +1811,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal"
-			(at 77.47 48.26 0)
+			(at 171.45 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1809,7 +1822,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 77.47 48.26 0)
+			(at 171.45 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1820,7 +1833,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 77.47 48.26 0)
+			(at 171.45 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1840,7 +1853,7 @@
 			(uuid "e334e43b-8dfa-483d-a0ad-1080096588f2")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "J9")
 					(unit 1)
@@ -1850,7 +1863,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 43.18 52.07 0)
+		(at 137.16 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1861,7 +1874,7 @@
 		(fields_autoplaced yes)
 		(uuid "9b1c32ee-0685-4ff6-8e3b-658cb9521a69")
 		(property "Reference" "C5"
-			(at 46.99 50.7999 0)
+			(at 140.97 58.4199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1872,7 +1885,7 @@
 			)
 		)
 		(property "Value" "0.1 uF"
-			(at 46.99 53.3399 0)
+			(at 140.97 60.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1883,7 +1896,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 44.1452 55.88 0)
+			(at 138.1252 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1894,7 +1907,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 52.07 0)
+			(at 137.16 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1905,7 +1918,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 43.18 52.07 0)
+			(at 137.16 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1922,7 +1935,7 @@
 			(uuid "34a7bf26-7dbe-4e8e-9b8b-11fd306dcd90")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "C5")
 					(unit 1)
@@ -1932,7 +1945,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Devices:LED")
-		(at 54.61 72.39 270)
+		(at 148.59 80.01 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1943,7 +1956,7 @@
 		(fields_autoplaced yes)
 		(uuid "9bd80e81-e976-43bc-80a4-6b903cd2af8c")
 		(property "Reference" "D1"
-			(at 57.15 71.1199 90)
+			(at 151.13 78.7399 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1954,7 +1967,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 57.15 73.6599 90)
+			(at 151.13 81.2799 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1965,7 +1978,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 51.816 71.374 0)
+			(at 145.796 78.994 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1976,7 +1989,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 71.12 0)
+			(at 148.59 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1987,7 +2000,7 @@
 			)
 		)
 		(property "Description" "Common 5mm diameter LED"
-			(at 54.61 72.39 0)
+			(at 148.59 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2004,7 +2017,7 @@
 			(uuid "4d5cdaca-994e-4fc3-9fa5-9eb0d2a364d3")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "D1")
 					(unit 1)
@@ -2014,7 +2027,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 43.18 41.91 0)
+		(at 137.16 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2025,7 +2038,7 @@
 		(fields_autoplaced yes)
 		(uuid "9ccc8669-b8d8-4a48-ba6f-d9b62209c01b")
 		(property "Reference" "C4"
-			(at 46.99 40.6399 0)
+			(at 140.97 48.2599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2036,7 +2049,7 @@
 			)
 		)
 		(property "Value" "0.1 uF"
-			(at 46.99 43.1799 0)
+			(at 140.97 50.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2047,7 +2060,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 44.1452 45.72 0)
+			(at 138.1252 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2058,7 +2071,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 41.91 0)
+			(at 137.16 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2069,7 +2082,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 43.18 41.91 0)
+			(at 137.16 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2086,7 +2099,7 @@
 			(uuid "b7201bb4-343d-470c-94f6-4b57e9959c15")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "C4")
 					(unit 1)
@@ -2096,7 +2109,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 81.28 50.8 0)
+		(at 175.26 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2107,7 +2120,7 @@
 		(fields_autoplaced yes)
 		(uuid "a13ce985-6a1a-4e27-acbd-b804f14b1beb")
 		(property "Reference" "#PWR01"
-			(at 81.28 57.15 0)
+			(at 175.26 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2118,7 +2131,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 81.28 55.88 0)
+			(at 175.26 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2128,7 +2141,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 81.28 50.8 0)
+			(at 175.26 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2139,7 +2152,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 50.8 0)
+			(at 175.26 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2150,7 +2163,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 81.28 50.8 0)
+			(at 175.26 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2164,7 +2177,7 @@
 			(uuid "16170a08-0016-4ea1-a884-f9418f47b9c3")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "#PWR01")
 					(unit 1)
@@ -2174,7 +2187,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 27.94 52.07 0)
+		(at 121.92 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2185,7 +2198,7 @@
 		(fields_autoplaced yes)
 		(uuid "d147ac16-c24a-404c-8a0b-59e6b34499f5")
 		(property "Reference" "C3"
-			(at 31.75 50.7999 0)
+			(at 125.73 58.4199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2196,7 +2209,7 @@
 			)
 		)
 		(property "Value" "10 uF"
-			(at 31.75 53.3399 0)
+			(at 125.73 60.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2207,7 +2220,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
-			(at 28.9052 55.88 0)
+			(at 122.8852 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2218,7 +2231,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 52.07 0)
+			(at 121.92 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2229,7 +2242,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 27.94 52.07 0)
+			(at 121.92 59.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2246,7 +2259,7 @@
 			(uuid "ed615975-0ee8-4ad5-bfeb-1cb420e92553")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "C3")
 					(unit 1)
@@ -2256,7 +2269,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Power-symbol:PWR_FLAG")
-		(at 72.39 50.8 180)
+		(at 166.37 58.42 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2267,7 +2280,7 @@
 		(fields_autoplaced yes)
 		(uuid "d97496e5-874f-45e1-a8a5-648a229e0c62")
 		(property "Reference" "#FLG03"
-			(at 72.39 52.705 0)
+			(at 166.37 60.325 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2278,7 +2291,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 72.39 55.88 0)
+			(at 166.37 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2288,7 +2301,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 50.8 0)
+			(at 166.37 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2299,7 +2312,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 72.39 50.8 0)
+			(at 166.37 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2310,7 +2323,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 72.39 50.8 0)
+			(at 166.37 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2324,7 +2337,7 @@
 			(uuid "5216de5b-5597-4e4c-b2fc-4ca4dc668427")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "#FLG03")
 					(unit 1)
@@ -2334,7 +2347,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 27.94 55.88 0)
+		(at 121.92 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2345,7 +2358,7 @@
 		(fields_autoplaced yes)
 		(uuid "fa4b6b1c-f96b-4ff3-aa25-cc14d53711dc")
 		(property "Reference" "#PWR04"
-			(at 27.94 62.23 0)
+			(at 121.92 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2356,7 +2369,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 27.94 60.96 0)
+			(at 121.92 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2366,7 +2379,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 27.94 55.88 0)
+			(at 121.92 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2377,7 +2390,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 55.88 0)
+			(at 121.92 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2388,7 +2401,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 27.94 55.88 0)
+			(at 121.92 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2402,7 +2415,7 @@
 			(uuid "5ea01397-a7a9-4033-b113-809ca76b5617")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "#PWR04")
 					(unit 1)
@@ -2412,7 +2425,7 @@
 	)
 	(symbol
 		(lib_id "PCM_4ms_Power-symbol:PWR_FLAG")
-		(at 62.23 45.72 0)
+		(at 156.21 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2423,7 +2436,7 @@
 		(fields_autoplaced yes)
 		(uuid "fb4b23ef-eca3-4333-995d-37b40a9f4d00")
 		(property "Reference" "#FLG01"
-			(at 62.23 43.815 0)
+			(at 156.21 51.435 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2434,7 +2447,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 62.23 40.64 0)
+			(at 156.21 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2444,7 +2457,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 62.23 45.72 0)
+			(at 156.21 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2455,7 +2468,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 62.23 45.72 0)
+			(at 156.21 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2466,7 +2479,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 62.23 45.72 0)
+			(at 156.21 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2480,7 +2493,7 @@
 			(uuid "4b74db77-9714-447a-9341-f1df75a8541f")
 		)
 		(instances
-			(project "1DGames"
+			(project "SubLogicBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/96d3161e-2488-4db6-8d2c-1d923d070d58"
 					(reference "#FLG01")
 					(unit 1)

@@ -16,12 +16,13 @@
       "zones": 0.6
     },
     "prototype_zone_fills": false,
+    "ratsnest_display_mode": 0,
     "selection_filter": {
       "dimensions": true,
       "footprints": true,
       "graphics": true,
       "keepouts": true,
-      "lockedItems": false,
+      "lockedItems": true,
       "otherItems": true,
       "pads": true,
       "text": true,
@@ -53,17 +54,18 @@
       "board_outline_area",
       "ly_points"
     ],
-    "visible_layers": "ffffffff_ffffffff_ffffffff_ffffffff",
+    "visible_layers": "00000000_00000000_0000000a_ffffffff",
     "zone_display_mode": 0
   },
   "git": {
     "integration_disabled": false,
+    "repo_password": "",
     "repo_type": "",
     "repo_username": "",
     "ssh_key": ""
   },
   "meta": {
-    "filename": "Total.kicad_prl",
+    "filename": "SubLogicBoard.kicad_prl",
     "version": 5
   },
   "net_inspector_panel": {
@@ -127,7 +129,7 @@
       91,
       91,
       91,
-      67,
+      71,
       91,
       91,
       91,

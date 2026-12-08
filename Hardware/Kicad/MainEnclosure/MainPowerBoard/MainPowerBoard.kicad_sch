@@ -3829,7 +3829,7 @@
 				)
 			)
 		)
-		(property "Value" "5V Sub Bus"
+		(property "Value" "5V Sub Edge Pads"
 			(at 74.93 134.62 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4234,7 +4234,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3ceeada2-8684-4603-8166-555f76fb32d0")
 		(property "Reference" "J5"
 			(at 55.88 132.08 90)
@@ -4246,8 +4245,8 @@
 				)
 			)
 		)
-		(property "Value" "5V Main Ledstrips Bus"
-			(at 55.88 134.62 90)
+		(property "Value" "5V Main Ledstrips Edge Pads"
+			(at 49.276 134.62 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5000,7 +4999,7 @@
 				)
 			)
 		)
-		(property "Value" "GND Bus"
+		(property "Value" "GND Edge Pads"
 			(at 58.42 156.21 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6171,7 +6170,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3 Bus"
+		(property "Value" "3V3 Edge Pads"
 			(at 58.42 170.18 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6500,7 +6499,7 @@
 				)
 			)
 		)
-		(property "Value" "5V Low Current Bus"
+		(property "Value" "5V Low Current Edge Pads"
 			(at 118.11 134.62 90)
 			(show_name no)
 			(do_not_autoplace no)
