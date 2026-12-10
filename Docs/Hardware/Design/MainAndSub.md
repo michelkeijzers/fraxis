@@ -37,10 +37,18 @@ The following parts are negligible related to current consumption:
 - MCP23017
 - Level shifters (BSS138)
 
+## USB Cable 
+
+There will be no separate USB plug in the enclosures (both main and sub). Instead, a USB-C cable will be used for uploading new firmware and for debugging. 
+
+Important: Keep enough free space on the PCB for plugging in and out a USB-C cable. The USB-C cable will be used for both Main and Sub.
+
 ## Power Adapter
 
 The total current is 3638 + 4844 = 8482 mA which is below the 10A power adapter.
- 
+
+The power adapter will be placed in the Main enclosure and transferred via a GX-16-8 connector to the Sub enclosure.
+
 ## AMS1117 
 
 For both Main and Sub, an AMS1117 is needed for 3.3V power.

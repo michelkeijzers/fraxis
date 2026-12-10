@@ -1166,7 +1166,7 @@
 	)
 	(text "1000 uf + 0.1 uF bij begin/eind"
 		(exclude_from_sim no)
-		(at 159.766 164.592 0)
+		(at 153.416 174.498 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1187,6 +1187,16 @@
 			(justify bottom)
 		)
 		(uuid "48403c0e-92af-472b-b333-fbaae6851e33")
+	)
+	(text "1000 uf + 0.1 uF bij begin/eind"
+		(exclude_from_sim no)
+		(at 154.94 153.162 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4dc85532-932d-410d-99a6-44466b666eba")
 	)
 	(text "5 WS2812B LED STRIPS\n"
 		(exclude_from_sim no)
@@ -1217,16 +1227,10 @@
 		(uuid "89da19b9-1a47-473f-9a38-da86208e7669")
 	)
 	(junction
-		(at 81.28 227.33)
+		(at 81.28 185.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "22f52649-f234-426c-8beb-6d9f0233bdf2")
-	)
-	(junction
-		(at 81.28 199.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "300ee6ba-0c2d-475a-824b-dcab8328a47e")
+		(uuid "0f8e5892-a6d9-4fcc-b1c3-7283502b3bac")
 	)
 	(junction
 		(at 81.28 163.83)
@@ -1235,40 +1239,10 @@
 		(uuid "58cb1381-bbc9-455a-80db-342aefcc7c2c")
 	)
 	(junction
-		(at 81.28 185.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6406baab-3ead-4bf9-8f98-7a91f9480a4d")
-	)
-	(junction
-		(at 81.28 207.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8eecca6a-c133-4dc0-bc4c-251d677eb7cd")
-	)
-	(junction
-		(at 100.33 209.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9e6278f5-fa52-468e-8d3f-f3282703b44a")
-	)
-	(junction
 		(at 81.28 177.8)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a585ce49-bcd9-4b07-8c5c-ae5c7554d30a")
-	)
-	(junction
-		(at 81.28 246.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bde107f0-8a96-4063-aced-39fb169f04a7")
-	)
-	(junction
-		(at 81.28 238.76)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "be4fcf35-62a0-416a-83a5-5ec27e85382a")
 	)
 	(junction
 		(at 100.33 180.34)
@@ -1277,54 +1251,10 @@
 		(uuid "c20ba2d2-7d08-4241-9bc5-255e5acaf494")
 	)
 	(junction
-		(at 100.33 229.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c77baeed-14b0-49f0-9bcf-4849459b7613")
-	)
-	(junction
-		(at 100.33 201.93)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d83263b1-8bbf-4caa-bb4c-6949b22186df")
-	)
-	(junction
-		(at 100.33 222.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e4d184e3-b91b-49bd-b353-605c3c768f4e")
-	)
-	(junction
-		(at 100.33 241.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e64e9bb4-c36a-45ae-af2c-4f37146a9441")
-	)
-	(junction
 		(at 100.33 166.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e7547b71-1d5a-4f1e-8ea5-c646f53fb8c0")
-	)
-	(junction
-		(at 81.28 219.71)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f4753675-a4a7-4978-8139-8f39cc4d07ff")
-	)
-	(junction
-		(at 100.33 187.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fb560556-123a-4caf-90a6-ba25044d1e8b")
-	)
-	(no_connect
-		(at 95.25 118.11)
-		(uuid "408d1388-3712-4ee0-b11f-159e29023cf2")
-	)
-	(no_connect
-		(at 124.46 243.84)
-		(uuid "42a1ec6b-fdaf-4793-af96-66ab3cca1b01")
 	)
 	(no_connect
 		(at 134.62 118.11)
@@ -1335,8 +1265,12 @@
 		(uuid "5ad65a3d-3223-4623-ae62-2bd6c199f586")
 	)
 	(no_connect
-		(at 110.49 118.11)
-		(uuid "73809908-3aac-4d71-be2a-70c9d6486813")
+		(at 124.46 182.88)
+		(uuid "5c8f40f3-bf91-4158-86d3-d3b8bfe0ffee")
+	)
+	(no_connect
+		(at 124.46 161.29)
+		(uuid "a52800d6-ec39-42e2-904b-b86ccfe20f85")
 	)
 	(no_connect
 		(at 119.38 118.11)
@@ -1348,33 +1282,13 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 187.96) (xy 100.33 201.93)
+			(xy 152.4 87.63) (xy 158.75 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "08f7b8a9-d699-4d11-987d-3bf20674d381")
-	)
-	(wire
-		(pts
-			(xy 81.28 238.76) (xy 105.41 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0910a31a-355f-441c-87b7-8791fab4e0f1")
-	)
-	(wire
-		(pts
-			(xy 100.33 201.93) (xy 105.41 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24f533aa-4def-4c71-8f81-a6a83dabd246")
+		(uuid "25986e13-3101-40bf-95b2-b90b10fbd61c")
 	)
 	(polyline
 		(pts
@@ -1388,33 +1302,13 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 199.39) (xy 81.28 207.01)
+			(xy 81.28 185.42) (xy 81.28 186.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "2ea82e05-5cec-4193-bae1-b0a63cc0e651")
-	)
-	(wire
-		(pts
-			(xy 100.33 241.3) (xy 105.41 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34bb0ce0-af2c-42dc-8137-cd8150a6f040")
-	)
-	(wire
-		(pts
-			(xy 81.28 199.39) (xy 105.41 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3751dc04-23f3-4bc9-8b96-d5a59f5c4cdf")
 	)
 	(wire
 		(pts
@@ -1428,26 +1322,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 182.88) (xy 123.19 196.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ee9c262-5fb5-4f5a-aba2-ec841eb55126")
-	)
-	(wire
-		(pts
-			(xy 124.46 209.55) (xy 100.33 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "431cfdae-16d4-4e2d-9712-b74413397c59")
-	)
-	(wire
-		(pts
 			(xy 100.33 180.34) (xy 105.41 180.34)
 		)
 		(stroke
@@ -1455,16 +1329,6 @@
 			(type default)
 		)
 		(uuid "49ad83bf-e839-465d-9bb7-cc805e54f6d8")
-	)
-	(wire
-		(pts
-			(xy 81.28 238.76) (xy 81.28 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a6da00f-8e41-4428-84ca-ac44c2f1dd42")
 	)
 	(wire
 		(pts
@@ -1478,56 +1342,6 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 248.92) (xy 100.33 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d4ef913-ea0e-49df-973c-cc07a6943824")
-	)
-	(wire
-		(pts
-			(xy 123.19 217.17) (xy 105.41 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ec0a484-0abb-4317-a041-9dff4c51b7b3")
-	)
-	(wire
-		(pts
-			(xy 100.33 241.3) (xy 100.33 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6209f4b4-9ca8-478a-aae0-475d36fdaca8")
-	)
-	(wire
-		(pts
-			(xy 100.33 229.87) (xy 100.33 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fe3622f-5c88-4425-bb7c-09183e180dc0")
-	)
-	(wire
-		(pts
-			(xy 81.28 219.71) (xy 105.41 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ec30c8b-3e90-468d-8e74-fc4f34591a65")
-	)
-	(wire
-		(pts
 			(xy 81.28 163.83) (xy 124.46 163.83)
 		)
 		(stroke
@@ -1538,26 +1352,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 248.92) (xy 100.33 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83824b96-b5f7-4018-93da-2a6450f58bfd")
-	)
-	(wire
-		(pts
-			(xy 123.19 175.26) (xy 123.19 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8568a1e3-c61d-4a6a-95dd-dcdd7ccf9bf0")
-	)
-	(wire
-		(pts
 			(xy 81.28 177.8) (xy 105.41 177.8)
 		)
 		(stroke
@@ -1565,26 +1359,6 @@
 			(type default)
 		)
 		(uuid "89ca63ca-303e-4eec-8384-ee951cc17a55")
-	)
-	(wire
-		(pts
-			(xy 123.19 236.22) (xy 123.19 224.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8af30a7b-2957-4217-a070-9f5f1dc00835")
-	)
-	(wire
-		(pts
-			(xy 100.33 229.87) (xy 124.46 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8af78a07-6f55-4d27-bba5-87691bb216bb")
 	)
 	(polyline
 		(pts
@@ -1598,56 +1372,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 204.47) (xy 123.19 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c70594f-bce8-4508-82fd-09db72b2c9b4")
-	)
-	(wire
-		(pts
-			(xy 81.28 246.38) (xy 124.46 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ca23e6f-7cee-427a-9fd4-6c39d9a4587c")
-	)
-	(wire
-		(pts
-			(xy 105.41 175.26) (xy 123.19 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8db538a3-10d7-4e34-8036-b573663fbd95")
-	)
-	(wire
-		(pts
-			(xy 81.28 207.01) (xy 81.28 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e3fdb45-efe6-4d8c-9948-dccf6560f079")
-	)
-	(wire
-		(pts
-			(xy 81.28 227.33) (xy 124.46 227.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90b45a5f-df21-4f3b-a793-1f6f2b080e2b")
-	)
-	(wire
-		(pts
 			(xy 81.28 156.21) (xy 105.41 156.21)
 		)
 		(stroke
@@ -1658,16 +1382,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 224.79) (xy 124.46 224.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b565c7b-e059-41c8-8c9f-f65be9a294a8")
-	)
-	(wire
-		(pts
 			(xy 100.33 166.37) (xy 100.33 180.34)
 		)
 		(stroke
@@ -1675,16 +1389,6 @@
 			(type default)
 		)
 		(uuid "9c5ce68e-05d0-45ac-80cc-1b468200075c")
-	)
-	(wire
-		(pts
-			(xy 124.46 204.47) (xy 123.19 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a37c4839-a382-4d7b-ab8c-18c63ea28898")
 	)
 	(polyline
 		(pts
@@ -1708,7 +1412,7 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 86.36) (xy 111.76 86.36)
+			(xy 58.42 87.63) (xy 57.15 87.63)
 		)
 		(stroke
 			(width 0)
@@ -1728,16 +1432,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 161.29) (xy 124.46 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba48ff01-5b29-44f3-bef7-f8e211453838")
-	)
-	(wire
-		(pts
 			(xy 81.28 156.21) (xy 81.28 177.8)
 		)
 		(stroke
@@ -1745,76 +1439,6 @@
 			(type default)
 		)
 		(uuid "c1ee187e-7a7c-4d86-8c01-352bc5fe6316")
-	)
-	(wire
-		(pts
-			(xy 81.28 227.33) (xy 81.28 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c504bdd9-28aa-42af-9f3d-be92851ced39")
-	)
-	(wire
-		(pts
-			(xy 81.28 207.01) (xy 124.46 207.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c638174f-541f-4ae3-b38c-cef6cc52ded9")
-	)
-	(wire
-		(pts
-			(xy 123.19 196.85) (xy 105.41 196.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c97ca031-d7e0-4289-a49d-c84522cfff03")
-	)
-	(wire
-		(pts
-			(xy 100.33 209.55) (xy 100.33 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ccba0a4b-443f-446f-ac78-244c7165acc3")
-	)
-	(wire
-		(pts
-			(xy 81.28 185.42) (xy 81.28 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dab27178-917d-430d-a074-c95c1d939bc7")
-	)
-	(wire
-		(pts
-			(xy 81.28 227.33) (xy 81.28 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8b65433-18dd-410c-952a-b3240d4c706e")
-	)
-	(wire
-		(pts
-			(xy 105.41 222.25) (xy 100.33 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ebe22163-7017-4936-b6d7-1aa7e93b7981")
 	)
 	(wire
 		(pts
@@ -1838,26 +1462,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 182.88) (xy 123.19 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1ed9cf0-bf30-4ff1-b1fe-ab6afca4c8e5")
-	)
-	(wire
-		(pts
-			(xy 105.41 236.22) (xy 123.19 236.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f300bf11-78b0-462e-8aff-a50f0c2e382d")
-	)
-	(wire
-		(pts
 			(xy 100.33 158.75) (xy 105.41 158.75)
 		)
 		(stroke
@@ -1865,16 +1469,6 @@
 			(type default)
 		)
 		(uuid "f3387e7a-8261-4e24-9a7a-04b50baad93c")
-	)
-	(wire
-		(pts
-			(xy 100.33 222.25) (xy 100.33 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7ee00cf-ca06-4046-9339-972bf84db41b")
 	)
 	(wire
 		(pts
@@ -1886,16 +1480,6 @@
 		)
 		(uuid "faecd3ef-5764-4b99-be11-bb07e53ee660")
 	)
-	(label "LED_STRIP_DATA_1_TO_2_5V"
-		(at 113.03 175.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0a9a1277-bb4e-49ba-9050-b59c1bb589c7")
-	)
 	(label "5V"
 		(at 100.33 158.75 180)
 		(effects
@@ -1906,39 +1490,9 @@
 		)
 		(uuid "76889f13-0cca-4b0f-8965-ee0519eac067")
 	)
-	(label "LED_STRIP_DATA_3_TO_4_5V"
-		(at 113.03 217.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "854a30e8-948b-4e96-b57c-b6c38bff3b55")
-	)
-	(label "LED_STRIP_DATA_4_to_5_5V"
-		(at 113.03 236.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8e444cd7-a079-483f-bc58-87677f65e6ba")
-	)
-	(label "LED_STRIP_DATA_2_TO_3_5V"
-		(at 113.03 196.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8e73615b-2b23-4272-91be-80eb9e32efaf")
-	)
-	(hierarchical_label "LED_STRIP_DATA_3V3"
+	(hierarchical_label "LED_STRIP_DATA_P1_3V3"
 		(shape input)
-		(at 96.52 86.36 180)
+		(at 41.91 87.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1947,7 +1501,7 @@
 		)
 		(uuid "4d75f3bf-63ab-4173-b5f3-171115aa78f5")
 	)
-	(hierarchical_label "LED_STRIP_DATA_5V"
+	(hierarchical_label "LED_STRIP_DATA_P1_5V"
 		(shape output)
 		(at 105.41 153.67 180)
 		(effects
@@ -1957,6 +1511,17 @@
 			(justify right)
 		)
 		(uuid "540c5e64-3d62-4900-bd56-ffe7eda97bf3")
+	)
+	(hierarchical_label "LED_STRIP_DATA_P2_5V"
+		(shape output)
+		(at 105.41 175.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7553a8ce-0df6-49c6-b4b5-bfe3c30b1890")
 	)
 	(hierarchical_label "5V"
 		(shape input)
@@ -1971,17 +1536,6 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 102.87 124.46 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "aa8903f2-4624-4a9e-b983-882f175019e1")
-	)
-	(hierarchical_label "5V"
-		(shape input)
 		(at 104.14 53.34 0)
 		(effects
 			(font
@@ -1991,9 +1545,9 @@
 		)
 		(uuid "b27537e4-93b2-4a6b-b8ce-e5d2c860f47b")
 	)
-	(hierarchical_label "LED_STRIP_DATA_5V"
+	(hierarchical_label "LED_STRIP_DATA_P1_5V"
 		(shape output)
-		(at 120.65 86.36 0)
+		(at 66.04 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2012,6 +1566,28 @@
 			(justify right)
 		)
 		(uuid "c611150d-4cd5-4a8e-9581-dee0b022fc9d")
+	)
+	(hierarchical_label "LED_STRIP_DATA_P2_5V"
+		(shape output)
+		(at 158.75 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e967b72c-4b90-4f46-a68d-bd83ce4a24cd")
+	)
+	(hierarchical_label "LED_STRIP_DATA_P2_3V3"
+		(shape input)
+		(at 129.54 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ece2a6af-f6d8-4174-b67c-ce4a870af036")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -2261,90 +1837,6 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 129.54 246.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "42fd0bdc-f6fb-4a1a-84f1-4bfd3370479d")
-		(property "Reference" "J46"
-			(at 128.016 237.236 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Led Strip 5 End"
-			(at 122.174 239.522 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 129.54 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 129.54 246.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "e0530cec-f37c-40a7-bbd8-145508b70aa7")
-		)
-		(pin "3"
-			(uuid "330be84d-0176-4bf2-9bc8-1f42814e004c")
-		)
-		(pin "1"
-			(uuid "b6f948c6-34ef-4cf9-aed5-b353f00ca075")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
-					(reference "J46")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
 		(at 129.54 185.42 0)
 		(unit 1)
 		(body_style 1)
@@ -2429,7 +1921,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 116.84 86.36 270)
+		(at 148.59 87.63 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2440,7 +1932,7 @@
 		(fields_autoplaced yes)
 		(uuid "578b59e5-ac91-4c77-afe8-24f3165c1837")
 		(property "Reference" "R8"
-			(at 116.84 80.01 90)
+			(at 148.59 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2450,7 +1942,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 116.84 82.55 90)
+			(at 148.59 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2460,7 +1952,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 116.84 84.582 90)
+			(at 148.59 85.852 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2471,7 +1963,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 116.84 86.36 0)
+			(at 148.59 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2482,7 +1974,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 116.84 86.36 0)
+			(at 148.59 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2502,6 +1994,86 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 62.23 87.63 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "83282f29-7919-4437-8ca8-4565a14c3648")
+		(property "Reference" "R9"
+			(at 62.23 81.28 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330"
+			(at 62.23 83.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 62.23 85.852 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 62.23 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "43a17f43-71b1-4d26-b1a6-762462a4b7c6")
+		)
+		(pin "2"
+			(uuid "2d326e5c-a49a-495a-8010-276a1607ea00")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -2590,7 +2162,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74AHCT125")
-		(at 102.87 118.11 0)
+		(at 137.16 87.63 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2600,7 +2172,7 @@
 		(dnp no)
 		(uuid "96c28945-1d48-4dc4-857d-c75b836318cf")
 		(property "Reference" "U5"
-			(at 102.87 109.22 0)
+			(at 137.16 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2610,7 +2182,7 @@
 			)
 		)
 		(property "Value" "74AHCT125"
-			(at 102.87 111.76 0)
+			(at 137.16 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2620,7 +2192,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 102.87 118.11 0)
+			(at 137.16 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2631,7 +2203,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 102.87 118.11 0)
+			(at 137.16 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2642,7 +2214,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 102.87 118.11 0)
+			(at 137.16 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2705,7 +2277,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74AHCT125")
-		(at 104.14 86.36 0)
+		(at 49.53 87.63 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2716,7 +2288,7 @@
 		(fields_autoplaced yes)
 		(uuid "9f48108e-0773-4761-9d2a-f1759ac3680d")
 		(property "Reference" "U5"
-			(at 104.14 77.47 0)
+			(at 49.53 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2726,7 +2298,7 @@
 			)
 		)
 		(property "Value" "74AHCT125"
-			(at 104.14 80.01 0)
+			(at 49.53 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2736,7 +2308,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 104.14 86.36 0)
+			(at 49.53 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2747,7 +2319,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 104.14 86.36 0)
+			(at 49.53 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2758,7 +2330,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 104.14 86.36 0)
+			(at 49.53 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2898,90 +2470,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "J37")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 110.49 199.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "af40ff6d-71aa-48a4-a1fc-4484e504b339")
-		(property "Reference" "J38"
-			(at 109.22 190.754 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Led Strip 3 Begin"
-			(at 98.298 193.548 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 110.49 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 110.49 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 110.49 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "d62efd53-fc23-4c9f-936c-c6841335114c")
-		)
-		(pin "3"
-			(uuid "3d9f2551-75dd-4c25-97d6-d571b2ed1059")
-		)
-		(pin "1"
-			(uuid "ba5537b9-ca09-42ea-b7b3-123deb4c51cc")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
-					(reference "J38")
 					(unit 1)
 				)
 			)
@@ -3181,92 +2669,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 129.54 227.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c20cf7ce-2968-4487-9288-d0bab35116a0")
-		(property "Reference" "J45"
-			(at 128.27 219.456 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Led Strip 4 End"
-			(at 121.412 221.234 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 129.54 227.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 227.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 129.54 227.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "06abf4c7-8b50-4c8a-a46c-ad17e48c244b")
-		)
-		(pin "3"
-			(uuid "c35666d2-83f9-470c-b338-7551e35a8884")
-		)
-		(pin "1"
-			(uuid "bebce56c-f6bc-4ef8-9ee8-1794c59d1517")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
-					(reference "J45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
-		(at 81.28 246.38 0)
+		(at 81.28 186.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3277,7 +2681,7 @@
 		(fields_autoplaced yes)
 		(uuid "cd5e5cf2-f74a-4e80-9088-6b4b6a6af4a5")
 		(property "Reference" "#PWR034"
-			(at 81.28 252.73 0)
+			(at 81.28 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3288,7 +2692,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 81.28 251.46 0)
+			(at 81.28 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3298,7 +2702,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 81.28 246.38 0)
+			(at 81.28 186.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3309,7 +2713,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 246.38 0)
+			(at 81.28 186.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3320,7 +2724,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 81.28 246.38 0)
+			(at 81.28 186.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3343,40 +2747,40 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 110.49 219.71 0)
+		(lib_name "GND_3")
+		(lib_id "power:GND")
+		(at 137.16 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d36ddd9a-ae16-4bef-9a6d-d905df33b537")
-		(property "Reference" "J39"
-			(at 109.22 211.074 0)
+		(uuid "d21760d8-e872-4c65-9f98-926101a04d98")
+		(property "Reference" "#PWR046"
+			(at 137.16 100.33 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "Led Strip 4 Begin"
-			(at 98.552 214.122 0)
+		(property "Value" "GND"
+			(at 137.287 98.3742 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 110.49 219.71 0)
+		(property "Footprint" ""
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3387,7 +2791,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 110.49 219.71 0)
+			(at 137.16 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3397,9 +2801,8 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 110.49 219.71 0)
-			(hide yes)
+		(property "Description" ""
+			(at 137.16 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3407,20 +2810,14 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "2"
-			(uuid "a85d6c1b-be48-4396-a491-7cffb78fccfe")
-		)
-		(pin "3"
-			(uuid "7e5d0e65-236f-4cf1-ac5e-298db218c53e")
 		)
 		(pin "1"
-			(uuid "e98191cb-7d78-46fd-af23-aeecb01add73")
+			(uuid "8a9f39c2-83e8-480a-8c8d-24df5a273b10")
 		)
 		(instances
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
-					(reference "J39")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -3660,93 +3057,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 129.54 207.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dc8aa9e5-ea27-44b5-b31b-b1c65d0e9478")
-		(property "Reference" "J44"
-			(at 128.27 198.374 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Led Strip 3 End"
-			(at 120.396 200.914 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 129.54 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 129.54 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "37abfc84-f7f9-4c01-9d24-0ee50c2b00bb")
-		)
-		(pin "3"
-			(uuid "12443605-9e36-4a15-9336-9b976a9f7d33")
-		)
-		(pin "1"
-			(uuid "a8330d11-7ee7-461a-b222-ab30842fac9a")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
-					(reference "J44")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 104.14 92.71 0)
+		(at 49.53 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3756,7 +3069,7 @@
 		(dnp no)
 		(uuid "df5a657a-53e5-4fb3-b74b-9b530595ee44")
 		(property "Reference" "#PWR044"
-			(at 104.14 99.06 0)
+			(at 49.53 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3767,7 +3080,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 104.267 97.1042 0)
+			(at 49.657 98.3742 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3777,7 +3090,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 104.14 92.71 0)
+			(at 49.53 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3788,7 +3101,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 92.71 0)
+			(at 49.53 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3799,7 +3112,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 104.14 92.71 0)
+			(at 49.53 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3815,90 +3128,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
 					(reference "#PWR044")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 110.49 238.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e5399ba0-679a-4ff0-853b-9f06d9aad47b")
-		(property "Reference" "J40"
-			(at 108.966 231.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Led Strip 5 Begin"
-			(at 98.552 233.172 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 110.49 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 110.49 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 110.49 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "aab8ebcb-de4c-41f0-92c6-bdf2c0c61995")
-		)
-		(pin "3"
-			(uuid "307cd13f-7891-423b-965f-80ab5b4e9a17")
-		)
-		(pin "1"
-			(uuid "9e921661-8259-4554-a185-f82cb1a7ca30")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/2498d504-15a5-43cb-bf06-a7b653fa7d24"
-					(reference "J40")
 					(unit 1)
 				)
 			)

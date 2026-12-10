@@ -1752,10 +1752,6 @@
 		(uuid "7016354a-7dff-4324-87d9-2016c4dc2d01")
 	)
 	(no_connect
-		(at 115.57 121.92)
-		(uuid "8d727625-9301-44d2-b8d5-35e25199f32d")
-	)
-	(no_connect
 		(at 115.57 134.62)
 		(uuid "96eb6006-a49e-4224-becf-0ecd14069a2e")
 	)
@@ -2051,7 +2047,18 @@
 		)
 		(uuid "ac63e1dd-4394-47a2-9b4b-026bdcdf0660")
 	)
-	(hierarchical_label "LED_STRIP_DATA_3V3"
+	(hierarchical_label "LED_STRIP_DATA_P2_3V3"
+		(shape output)
+		(at 115.57 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cad80bdf-0eb2-4759-b14b-51a911e56849")
+	)
+	(hierarchical_label "LED_STRIP_DATA_P1_3V3"
 		(shape output)
 		(at 85.09 147.32 180)
 		(effects

@@ -2,7 +2,12 @@
 
 ## Power Adapter
 
+There 
 A 5V 10A metal cased adapter will be used. Because of polarity protection, a few 1N5819 diodes will be used which will have a voltage reduction of 0.2-0.4V. Therefore, the V-ADJ of the power adapter will be set to 5.2V.
+
+## Power Adapter
+
+The power adapter will be placed in the Main enclosure on the bottom side. Because the PCB will be placed upside down on the top side of the enclosure, there needs to be a wire for 5V/GND (16 AWG) long enough to the sub enclosure and the possibility to open it and lay it aside. The recommended wire length is 40 cm. 
 
 ## Overcurrent protection
 
@@ -19,6 +24,8 @@ Note that the inrush currents for the 2x1000 uf capacitors or the LED strips wil
 On the sub only 1 fuse will be needed: 1A for the logic board and internal components of the sub.
 
 The fuses are placed in fuse holders for easy replacement.
+
+Note that the fuse holders are placed away from the edge of the PCB. The reason is that the Main Core PCB will be placed upside down in the enclosure and the fuse holders otherwise will be very close or over the JST-XH connectors of the Main Core PCB.
 
 ## Polarity protection
 
