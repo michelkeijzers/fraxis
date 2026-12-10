@@ -2,8 +2,6 @@
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../../M30_Messages/I2s/I2sInputQueue.hpp"
-#include "../../M30_Messages/I2s/I2sOutputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
@@ -18,8 +16,6 @@ QueuesContext::QueuesContext()
     _diagnosticsQueueWriter(nullptr),
     _i2cInputQueue(nullptr),
     _i2cOutputQueue(nullptr),
-    _i2sInputQueue(nullptr),
-    _i2sOutputQueue(nullptr),
     _sevenSegmentsDisplaysQueue(nullptr),
     _spiInputQueue(nullptr),
     _spiOutputQueue(nullptr),
@@ -34,8 +30,6 @@ QueuesContext::~QueuesContext() = default;
 void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<I2cInputQueue> i2cInputQueue,
     std::unique_ptr<I2cOutputQueue> i2cOutputQueue,
-    std::unique_ptr<I2sInputQueue> i2sInputQueue,
-    std::unique_ptr<I2sOutputQueue> i2sOutputQueue,
     std::unique_ptr<SpiInputQueue> spiInputQueue,
     std::unique_ptr<SpiOutputQueue> spiOutputQueue,
     std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
@@ -46,8 +40,6 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
 {
     _i2cInputQueue = std::move(i2cInputQueue);
     _i2cOutputQueue = std::move(i2cOutputQueue);
-    _i2sInputQueue = std::move(i2sInputQueue);
-    _i2sOutputQueue = std::move(i2sOutputQueue);
     _spiInputQueue = std::move(spiInputQueue);
     _spiOutputQueue = std::move(spiOutputQueue);
     _diagnosticsQueue = std::move(diagnosticsQueue);
@@ -65,17 +57,6 @@ I2cInputQueue& QueuesContext::GetI2cInputQueue()
 I2cOutputQueue& QueuesContext::GetI2cOutputQueue() 
 {
     return *_i2cOutputQueue; 
-}
-
-
-I2sInputQueue& QueuesContext::GetI2sInputQueue()
-{
-    return *_i2sInputQueue;
-}
-
-I2sOutputQueue& QueuesContext::GetI2sOutputQueue()
-{
-    return *_i2sOutputQueue;
 }
 
 SpiInputQueue& QueuesContext::GetSpiInputQueue()

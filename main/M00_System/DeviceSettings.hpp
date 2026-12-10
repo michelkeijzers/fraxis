@@ -37,10 +37,6 @@ public:
     static constexpr uint8_t  PIN_TM1637_PLAYER_1_DATA       =  16;
     static constexpr uint8_t  PIN_TM1637_PLAYER_2_DATA       =  17;
     static constexpr uint8_t  PIN_WS2812_DATA                =  18;
-    static constexpr uint8_t  PIN_I2S_BCLK                   =  19;
-    static constexpr uint8_t  PIN_I2S_WS                     =  20;
-    static constexpr uint8_t  PIN_I2S_DIN                    =  21;
-    static constexpr uint8_t  PIN_I2S_DOUT                   =  22;
     static constexpr uint8_t  PIN_PASSIVE_BUZZER             =  23;
 
     // I2C
@@ -54,16 +50,6 @@ public:
     static constexpr uint8_t  I2C_ADDRESS_MCP23017 = 0x20;
     static constexpr uint8_t  I2C_ADDRESS_DS3231   = 0x68;
     static constexpr uint8_t  I2C_ADDRESS_LCD2004  = 0x27;
-
-    // I2S
-    #ifdef ESP_PLATFORM
-        static constexpr uint8_t  I2S_PORT              = 0; // I2S_NUM_0;
-    #else
-        static constexpr uint8_t  I2S_PORT              = 0;
-    #endif
-    static constexpr uint32_t I2S_SAMPLE_RATE       = 16000;
-    static constexpr uint16_t I2S_BITS_PER_SAMPLE   = 16;
-    static constexpr uint8_t  I2S_CHANNELS          = 1;
 
     // TM1637 
     static constexpr uint8_t  TM1637_PLAYERS_NUMBER_OF_DIGITS       = 6;

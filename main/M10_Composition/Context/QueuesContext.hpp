@@ -5,8 +5,6 @@
 // Forward declarations of domain models
 class I2cInputQueue;
 class I2cOutputQueue;
-class I2sInputQueue;
-class I2sOutputQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
 class DiagnosticsQueue;
@@ -40,8 +38,6 @@ public:
     void Set(
         std::unique_ptr<I2cInputQueue> i2cInputQueue,
         std::unique_ptr<I2cOutputQueue> i2cOutputQueue,
-        std::unique_ptr<I2sInputQueue> i2sInputQueue,
-        std::unique_ptr<I2sOutputQueue> i2sOutputQueue,
         std::unique_ptr<SpiInputQueue> spiInputQueue,
         std::unique_ptr<SpiOutputQueue> spiOutputQueue,
         std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
@@ -58,10 +54,6 @@ public:
     
     I2cOutputQueue& GetI2cOutputQueue();
     
-    I2sInputQueue& GetI2sInputQueue();
-
-    I2sOutputQueue& GetI2sOutputQueue();
-
     SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
 
     SpiInputQueue& GetSpiInputQueue();
@@ -80,10 +72,6 @@ private:
     std::unique_ptr<I2cInputQueue> _i2cInputQueue;
     
     std::unique_ptr<I2cOutputQueue> _i2cOutputQueue;
-
-    std::unique_ptr<I2sInputQueue> _i2sInputQueue;
-    
-    std::unique_ptr<I2sOutputQueue> _i2sOutputQueue;
 
     std::unique_ptr<SevenSegmentsDisplaysQueue> _sevenSegmentsDisplaysQueue;
 

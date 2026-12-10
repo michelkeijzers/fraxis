@@ -31,16 +31,6 @@ namespace M50::Spi
     class MicroSdCardDeviceModel;
 }
 
-namespace M50::I2s
-{
-    class II2sDeviceModel;
-    class I2sDeviceModel;
-    class IInmp1441DeviceModel;
-    class Inmp1441DeviceModel;
-    class IMax53987aDeviceModel;
-    class Max53987aDeviceModel;
-}
-
 class DeviceModelsContext
 {
 public:
@@ -72,9 +62,6 @@ public:
         std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> 
             tm1637DeviceModelPlayer2,
         std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> microSdCardDeviceModel,
-        std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
-        std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
-        std::unique_ptr<M50::I2s::Max53987aDeviceModel> max53987aDeviceModel,
         std::unique_ptr<M50::I2c::Ds3231DeviceModel> ds3231DeviceModel
     );
 
@@ -102,18 +89,6 @@ public:
 
     M50::IDeviceModel& GetMicroSdCardDeviceModel();
 
-    M50::I2s::II2sDeviceModel& GetSpecificTypedI2sDeviceModel();
-
-    M50::IDeviceModel& GetI2sDeviceModel();
-
-    M50::I2s::IInmp1441DeviceModel& GetSpecificTypedInmp1441DeviceModel();
-
-    M50::IDeviceModel& GetInmp1441DeviceModel();
-
-    M50::I2s::IMax53987aDeviceModel& GetSpecificTypedMax53987aDeviceModel();
-
-    M50::IDeviceModel& GetMax53987aDeviceModel();
-
     M50::I2c::IDs3231DeviceModel& GetSpecificTypedDs3231DeviceModel();
 
     M50::IDeviceModel& GetDs3231DeviceModel();
@@ -130,12 +105,6 @@ private:
     std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> _tm1637DeviceModelPlayer2;
 
     std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> _microSdCardDeviceModel;
-
-    std::unique_ptr<M50::I2s::I2sDeviceModel> _i2sDeviceModel;
-
-    std::unique_ptr<M50::I2s::Inmp1441DeviceModel> _inmp1441DeviceModel;
-
-    std::unique_ptr<M50::I2s::Max53987aDeviceModel> _max53987aDeviceModel;
 
     std::unique_ptr<M50::I2c::Ds3231DeviceModel> _ds3231DeviceModel;
 };

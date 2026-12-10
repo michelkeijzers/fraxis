@@ -9,7 +9,7 @@ Queue::Queue()
 void Queue::SetRtosQueue(
     M81::RtosQueue::IRtosQueue& rtosQueue)
 {
-   _rtosQueue = &rtosQueue;
+    _rtosQueue = &rtosQueue;
 }
 
 M81::RtosQueue::IRtosQueue& Queue::GetRtosQueue() 

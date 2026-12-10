@@ -340,30 +340,6 @@
     <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.cpp">
       <Filter>main\M20_Applications\Nvs</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\MenuApplication.cpp">
-      <Filter>main\M25_Menu</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\States\ApplicationModesStates.cpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\States\HighscoresStates.cpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\States\SettingsStates.cpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\States\States.cpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\Renderer\Renderer.cpp">
-      <Filter>main\M25_Menu\Renderer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\States\ApplicationSelectionStates.cpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M25_Menu\Renderer\StatesRenderer.cpp">
-      <Filter>main\M25_Menu\Renderer</Filter>
-    </ClCompile>
     <ClCompile Include="..\UnitTests\M81_RtosServices\RtosTask\EspRtosTaskTests.cpp">
       <Filter>main\M81_RtosServices\RtosTask</Filter>
     </ClCompile>
@@ -439,54 +415,6 @@
     <ClCompile Include="..\..\main\M90_Utilities\Math\MathUtilities.cpp">
       <Filter>main\M90_Utilities\Math</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.cpp">
-      <Filter>main\M60_DeviceDrivers\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\I2s\Inmp1441</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\I2s\Inmp1441</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\I2s\Max53987a</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2s.cpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.cpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\WavFile.cpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.cpp">
-      <Filter>main\M40_DomainModels\I2s\I2sDac</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.cpp">
-      <Filter>main\M40_DomainModels\I2s\I2sMicrophone</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.cpp">
-      <Filter>main\M40_DomainModels\I2s\I2sMixer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sInputQueue.cpp">
-      <Filter>main\M30_Messages\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.cpp">
-      <Filter>main\M30_Messages\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.cpp">
-      <Filter>main\M40_DomainModels\I2s\SdCardI2s</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\I2s\EspI2sService.cpp">
       <Filter>main\M80_Services\I2s</Filter>
     </ClCompile>
@@ -507,12 +435,6 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.cpp">
       <Filter>main\M30_Messages\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2sInputQueueReader.cpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2sOutputQueueWriter.cpp">
-      <Filter>main\M20_Applications\Queues</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.cpp">
       <Filter>main\M20_Applications\Queues</Filter>
@@ -550,9 +472,6 @@
     <ClCompile Include="..\..\main\M00_System\Tasks\I2cTask.cpp">
       <Filter>main\M00_System\Tasks</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Tasks\I2sTask.cpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M00_System\Tasks\LedStripsTask.cpp">
       <Filter>main\M00_System\Tasks</Filter>
     </ClCompile>
@@ -582,9 +501,6 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M10_Composition\Context\SystemContext.cpp">
       <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.cpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp">
       <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
@@ -623,6 +539,30 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M10_Composition\Context\LedStrips\LedStripsContext.cpp">
       <Filter>main\M10_Composition\Context\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\Renderer\Renderer.cpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\Renderer\StatesRenderer.cpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationModesStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\States.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\MenuApplication.cpp">
+      <Filter>main\M27_Menu</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -999,30 +939,6 @@
     <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.hpp">
       <Filter>main\M20_Applications\Nvs</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\MenuApplication.hpp">
-      <Filter>main\M25_Menu</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\States\ApplicationModesStates.hpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\States\ApplicationSelectionStates.hpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\States\HighscoresStates.hpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\States\SettingsStates.hpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\States\States.hpp">
-      <Filter>main\M25_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\Renderer\Renderer.hpp">
-      <Filter>main\M25_Menu\Renderer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M25_Menu\Renderer\StatesRenderer.hpp">
-      <Filter>main\M25_Menu\Renderer</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M90_Utilities\Container\ContainerUtilities.hpp">
       <Filter>main\M90_Utilities\Container</Filter>
     </ClInclude>
@@ -1152,54 +1068,6 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\IMicroSdCardDeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2s\Inmp1441</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2s\Inmp1441</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2s\Max53987a</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2s.hpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.hpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\WavFile.hpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.hpp">
-      <Filter>main\M40_DomainModels\I2s\I2sDac</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.hpp">
-      <Filter>main\M40_DomainModels\I2s\I2sMicrophone</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.hpp">
-      <Filter>main\M40_DomainModels\I2s\I2sMixer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sInputQueue.hpp">
-      <Filter>main\M30_Messages\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.hpp">
-      <Filter>main\M30_Messages\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.hpp">
-      <Filter>main\M40_DomainModels\I2s\SdCardI2s</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2s\EspI2sService.hpp">
       <Filter>main\M80_Services\I2s</Filter>
     </ClInclude>
@@ -1226,12 +1094,6 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.hpp">
       <Filter>main\M30_Messages\PassiveBuzzer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2sInputQueueReader.hpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2sOutputQueueWriter.hpp">
-      <Filter>main\M20_Applications\Queues</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.hpp">
       <Filter>main\M20_Applications\Queues</Filter>
@@ -1270,9 +1132,6 @@
       <Filter>main\M00_System\Tasks</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M00_System\Tasks\I2cTask.hpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Tasks\I2sTask.hpp">
       <Filter>main\M00_System\Tasks</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M00_System\Tasks\LedStripsTask.hpp">
@@ -1323,9 +1182,6 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\SystemContext.hpp">
       <Filter>main\M10_Composition\Context</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.hpp">
-      <Filter>main\M40_DomainModels\I2s</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
     </ClInclude>
@@ -1341,29 +1197,11 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\IWs28xxDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\Ws28xx</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\IInmp1441DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2s\Inmp1441</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\II2sDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2s</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\IMcp23017DeviceModel.hpp">
       <Filter>main\M50_DeviceModels\I2c\Mcp23017</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\ILcd2004DeviceModel.hpp">
       <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2s</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2s\Inmp1441</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2s\Max53987a</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\IMicroSdCardDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
@@ -1421,6 +1259,30 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M10_Composition\Context\LedStrips\LedStripsContext.hpp">
       <Filter>main\M10_Composition\Context\LedStrips</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\Renderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\StatesRenderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationModesStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\HighscoresStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\SettingsStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\States.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\MenuApplication.hpp">
+      <Filter>main\M27_Menu</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1740,15 +1602,6 @@
     <Filter Include="main\M20_Applications\Nvs">
       <UniqueIdentifier>{4af25795-c34d-456d-9e97-93aae729b9bf}</UniqueIdentifier>
     </Filter>
-    <Filter Include="main\M25_Menu">
-      <UniqueIdentifier>{74b93429-deb1-436a-aef1-5e7521450fb4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M25_Menu\Renderer">
-      <UniqueIdentifier>{9b8849a4-4344-41cc-93e2-febd2cdf0892}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M25_Menu\States">
-      <UniqueIdentifier>{9fa2cc48-d653-4340-92ad-057bbf6808ee}</UniqueIdentifier>
-    </Filter>
     <Filter Include="main\M90_Utilities\Container">
       <UniqueIdentifier>{5717ecb1-b6e8-415b-b9ca-e0d988eb6b7b}</UniqueIdentifier>
     </Filter>
@@ -1760,42 +1613,6 @@
     </Filter>
     <Filter Include="main\M60_DeviceDrivers\Spi\MicroSdCard">
       <UniqueIdentifier>{f7912169-f73e-41ba-a67e-64e1f4e987ba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\I2s">
-      <UniqueIdentifier>{8a40cb11-53b0-415a-87f7-6caa987395ea}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\I2s\Inmp1441">
-      <UniqueIdentifier>{d1dea4bc-3349-4e92-8a6d-7fe9e22caf1d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\I2s\Max53987a">
-      <UniqueIdentifier>{7f130189-a7f6-4b9c-a0ed-a5a6f54a4666}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\I2s">
-      <UniqueIdentifier>{70d46e93-b1aa-42d1-9075-f7c793dcd4eb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\I2s\Inmp1441">
-      <UniqueIdentifier>{e72c6c61-06a3-4498-a013-7147a062cd6e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\I2s\Max53987a">
-      <UniqueIdentifier>{c7282cd4-2ef8-4d80-896a-513798a82c0d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2s">
-      <UniqueIdentifier>{703bddf9-8bec-42f7-b087-49af7783b7c3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2s\I2sDac">
-      <UniqueIdentifier>{273872f0-69bc-4d1c-92ff-c29108b588ff}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2s\I2sMicrophone">
-      <UniqueIdentifier>{5f7386ce-14ff-43f5-9bdb-619675b74703}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2s\I2sMixer">
-      <UniqueIdentifier>{bcfa8441-3d20-484c-b56b-e4229aaca741}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M30_Messages\I2s">
-      <UniqueIdentifier>{3edd2cd4-6e55-4a30-bd8c-ab168a014703}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2s\SdCardI2s">
-      <UniqueIdentifier>{4b68c650-40ae-41d4-afd4-52a8abf4bc84}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M80_Services\I2s">
       <UniqueIdentifier>{f2b603bc-6f9c-43cf-81ad-c99e2724f30e}</UniqueIdentifier>
@@ -1868,6 +1685,15 @@
     </Filter>
     <Filter Include="main\M10_Composition\Context\LedStrips">
       <UniqueIdentifier>{a60b0dd2-588a-4ca3-a184-f959448fb497}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M27_Menu">
+      <UniqueIdentifier>{74b93429-deb1-436a-aef1-5e7521450fb4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M27_Menu\Renderer">
+      <UniqueIdentifier>{9b8849a4-4344-41cc-93e2-febd2cdf0892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M27_Menu\States">
+      <UniqueIdentifier>{9fa2cc48-d653-4340-92ad-057bbf6808ee}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

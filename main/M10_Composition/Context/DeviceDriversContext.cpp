@@ -15,9 +15,6 @@ DeviceDriversContext::DeviceDriversContext(
     _ws2812Rmt(nullptr),
     _ws28xxDeviceDriver(nullptr),
     _microSdCardDeviceDriver(nullptr),
-    _i2sDeviceDriver(nullptr),
-    _inmp1441DeviceDriver(nullptr),
-    _max53987aDeviceDriver(nullptr),
     _passiveBuzzerDeviceDriver(nullptr),
     _ds3231DeviceDriver(nullptr),
     _assert(assert)
@@ -86,24 +83,6 @@ void DeviceDriversContext::SetMicroSdCardDeviceDriver(
     std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver)
 {
     _microSdCardDeviceDriver = std::move(microSdCardDeviceDriver);
-}
-
-void DeviceDriversContext::SetI2sDeviceDriver(
-    std::unique_ptr<M60::I2s::I2sDeviceDriver> i2sDeviceDriver)
-{
-    _i2sDeviceDriver = std::move(i2sDeviceDriver);
-}
-
-void DeviceDriversContext::SetInmp1441DeviceDriver(
-    std::unique_ptr<M60::I2s::Inmp1441DeviceDriver> inmp1441DeviceDriver)
-{
-    _inmp1441DeviceDriver = std::move(inmp1441DeviceDriver);
-}
-
-void DeviceDriversContext::SetMax53987aDeviceDriver(
-    std::unique_ptr<M60::I2s::Max53987aDeviceDriver> max53987aDeviceDriver)
-{
-    _max53987aDeviceDriver = std::move(max53987aDeviceDriver);
 }
 
 void DeviceDriversContext::SetPassiveBuzzerDeviceDriver(
@@ -204,36 +183,6 @@ M60::Spi::IMicroSdCardDeviceDriver& DeviceDriversContext::GetSpecificTypedMicroS
 M60::IDeviceDriver& DeviceDriversContext::GetMicroSdCardDeviceDriver()
 {
     return *_microSdCardDeviceDriver;
-}
-
-M60::I2s::I2sDeviceDriver& DeviceDriversContext::GetSpecificTypedI2sDeviceDriver()
-{
-    return *_i2sDeviceDriver;
-}
-
-M60::I2s::II2sDeviceDriver& DeviceDriversContext::GetI2sTypedI2sDeviceDriver()
-{
-    return *_i2sDeviceDriver;
-}
-
-M60::I2s::IInmp1441DeviceDriver& DeviceDriversContext::GetSpecificTypedInmp1441DeviceDriver()
-{
-    return *_inmp1441DeviceDriver;
-}
-
-M60::I2s::II2sDeviceDriver& DeviceDriversContext::GetI2sTypedInmp1441DeviceDriver()
-{
-    return *_inmp1441DeviceDriver;
-}
-
-M60::I2s::IMax53987aDeviceDriver& DeviceDriversContext::GetSpecificTypedMax53987aDeviceDriver()
-{
-    return *_max53987aDeviceDriver;
-}
-
-M60::I2s::II2sDeviceDriver& DeviceDriversContext::GetI2sTypedMax53987aDeviceDriver()
-{
-    return *_max53987aDeviceDriver;
 }
 
 M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver& 

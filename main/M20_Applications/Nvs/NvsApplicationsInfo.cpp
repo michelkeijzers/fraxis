@@ -1,7 +1,7 @@
 #include "NvsApplicationsInfo.hpp"
 #include "../ApplicationsManager.hpp"
 #include "../../M10_Composition/Context/Context.hpp"
-#include "../../M25_Menu/MenuApplication.hpp"
+#include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M80_Services/Nvs/INvs.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 

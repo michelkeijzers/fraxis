@@ -43,13 +43,6 @@ ApplicationsTask::ApplicationsTask(
         stringUtilities,
         _i2cOutputQueue,
         _applicationsManager),
-    _i2sOutputQueue(_context.GetQueues().GetI2sOutputQueue()),
-    _i2sOutputQueueWriter(
-        assert,
-        log,
-        stringUtilities,
-        _context.GetQueues().GetI2sOutputQueue(),
-        _applicationsManager), 
     _passiveBuzzerQueue(_context.GetPassiveBuzzerContext().GetQueue()),
     _passiveBuzzerQueueWriter(
         assert, 
@@ -82,7 +75,6 @@ ApplicationsTask::ApplicationsTask(
     _ledStripsQueueWriter(assert, log, stringUtilities, _ledStripsQueue, _applicationsManager),
     _queueWriters(
         _i2cOutputQueueWriter,
-        _i2sOutputQueueWriter, 
         _ledStripsQueueWriter, 
         _passiveBuzzerQueueWriter, 
         _sevenSegmentsDisplaysQueueWriter, 

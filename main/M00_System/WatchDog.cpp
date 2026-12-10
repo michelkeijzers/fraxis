@@ -8,8 +8,6 @@ const std::chrono::microseconds WatchDog::DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US 
     std::chrono::microseconds(1'000'000); // 1 second
 const std::chrono::microseconds WatchDog::I2C_TASK_HEARTBEAT_TIMEOUT_US =
     std::chrono::microseconds(1'000'000); // 1 second
-const std::chrono::microseconds WatchDog::I2S_TASK_HEARTBEAT_TIMEOUT_US =
-    std::chrono::microseconds(1'000'000); // 1 second
 const std::chrono::microseconds WatchDog::LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US =
     std::chrono::microseconds(20'000); // 20 milliseconds
 const std::chrono::microseconds WatchDog::PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US =
@@ -30,8 +28,6 @@ WatchDog::WatchDog(
         DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US),
     _lastI2cTaskHeartBeatTimeStamp(
         I2C_TASK_HEARTBEAT_TIMEOUT_US),
-    _lastI2sTaskHeartBeatTimeStamp(
-        I2S_TASK_HEARTBEAT_TIMEOUT_US),
     _lastLedStripsTaskHeartBeatTimeStamp(
         LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US),
     _lastPassiveBuzzerTaskHeartBeatTimeStamp(
@@ -64,10 +60,6 @@ void WatchDog::OnHeartBeat(
 
         case I2cTask:
             _lastI2cTaskHeartBeatTimeStamp = timeStamp;
-            break;
-
-        case I2sTask:
-            _lastI2sTaskHeartBeatTimeStamp = timeStamp;
             break;
 
         case LedStripsTask:
@@ -121,15 +113,6 @@ void WatchDog::CheckTimeouts()
             currentTickCount, 
             Types::ELogLevel::Error,
             "I2cTask heartbeat timeout");
-    }
-
-    if (_lastI2sTaskHeartBeatTimeStamp + I2S_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
-    {
-        _diagnosticsManager.OnLogEntry(
-            Types::ETaskId::DiagnosticsTask,
-            currentTickCount,
-            Types::ELogLevel::Error,
-            "I2sTask heartbeat timeout");
     }
 
     if (_lastLedStripsTaskHeartBeatTimeStamp + LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US < 

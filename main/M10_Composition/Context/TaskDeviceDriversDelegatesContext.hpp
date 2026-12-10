@@ -7,11 +7,6 @@ namespace M60::I2c
     class I2cTaskDeviceDriversDelegate;
 }
 
-namespace M60::I2s
-{
-    class I2sTaskDeviceDriversDelegate;
-}
-
 namespace M60::SevenSegmentsDisplays
 {
     class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
@@ -45,14 +40,11 @@ public:
 
     void Set(
         std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate> i2cTaskDeviceDriversDelegate,
-        std::unique_ptr<M60::I2s::I2sTaskDeviceDriversDelegate> i2sTaskDeviceDriversDelegate,
         std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate> 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> spiTaskDeviceDriversDelegate);
 
     M60::I2c::I2cTaskDeviceDriversDelegate& GetI2cTaskDeviceDriversDelegate();
-
-    M60::I2s::I2sTaskDeviceDriversDelegate& GetI2sTaskDeviceDriversDelegate();
 
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         GetSevenSegmentsDisplaysTaskDeviceDriversDelegate();
@@ -61,8 +53,6 @@ public:
 
 private:
     std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate> _i2cTaskDeviceDriversDelegate;
-
-    std::unique_ptr<M60::I2s::I2sTaskDeviceDriversDelegate> _i2sTaskDeviceDriversDelegate;
 
     std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate> 
         _sevenSegmentsDisplaysTaskDeviceDriversDelegate;

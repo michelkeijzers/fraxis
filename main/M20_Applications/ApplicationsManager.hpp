@@ -6,7 +6,7 @@
 #include "Applications/ApplicationIds.hpp"
 #include "Applications/Application.hpp"
 #include "Applications/ApplicationsInfo.hpp"
-#include "../M25_Menu/MenuApplication.hpp"
+#include "../M27_Menu/MenuApplication.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M40_DomainModels/I2c/IoPins/IJoystick.hpp"
 #include <vector>

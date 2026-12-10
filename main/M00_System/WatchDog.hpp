@@ -20,8 +20,6 @@ public:
 
     const static std::chrono::microseconds I2C_TASK_HEARTBEAT_TIMEOUT_US;
 
-    const static std::chrono::microseconds I2S_TASK_HEARTBEAT_TIMEOUT_US;
-    
     const static std::chrono::microseconds LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US;
 
     const static std::chrono::microseconds PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US;
@@ -63,8 +61,6 @@ private:
 
     std::chrono::microseconds _lastI2cTaskHeartBeatTimeStamp;
     
-    std::chrono::microseconds _lastI2sTaskHeartBeatTimeStamp;
-
     std::chrono::microseconds _lastLedStripsTaskHeartBeatTimeStamp;
 
     std::chrono::microseconds _lastPassiveBuzzerTaskHeartBeatTimeStamp;

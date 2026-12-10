@@ -8,8 +8,6 @@ class DiagnosticsManager;
 class DiagnosticsQueue;
 class I2cInputQueue;
 class I2cOutputQueue;
-class I2sInputQueue;
-class I2sOutputQueue;
 class SevenSegmentsDisplaysQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
@@ -29,13 +27,6 @@ namespace M40::I2c
     class DateTime;
 }
 
-namespace M40::I2s
-{
-    class I2sOutputQueueReader;
-    class I2sInputQueueWriter;
-    class SevenSegmentsDisplaysQueueReader;
-}
-
 namespace M40::Spi
 {
     class SpiInputQueueWriter;
@@ -53,12 +44,6 @@ namespace M60::I2c
 {
     class I2cTaskDeviceDriversDelegate;
 }
-
-namespace M60::I2s
-{
-    class I2sTaskDeviceDriversDelegate;
-}
-
 
 namespace M60::SevenSegmentsDisplays
 {
@@ -159,16 +144,11 @@ protected:
         DiagnosticsManager& diagnosticsManager,
         I2cInputQueue& i2cInputQueue,
         I2cOutputQueue& i2cOutputQueue,
-        I2sInputQueue& i2sInputQueue,
-        I2sOutputQueue& i2sOutputQueue,
         SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         SpiInputQueue& spiInputQueue,
         SpiOutputQueue& spiOutputQueue,
         M40::I2c::Lcd2004& lcd2004,
         M40::I2c::IoPins& ioPins,
-        M40::I2s::I2sDac& i2sDac,
-        M40::I2s::I2sMicrophone& i2sMicrophone,
-        M40::I2s::I2sMixer& i2sMixer,
         M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
         M40::SevenSegmentsDisplays::Tm1637& tm1637Player1,
         M40::SevenSegmentsDisplays::Tm1637& tm1637Player2,
@@ -200,11 +180,9 @@ protected:
         WatchDog& watchDog,
         DiagnosticsQueueReader& diagnosticsQueueReader,
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& sevenSegmentsQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,

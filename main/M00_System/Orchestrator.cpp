@@ -3,7 +3,6 @@
 #include "DeviceSettingsValidator.hpp"
 #include "Tasks/DiagnosticsTask.hpp"
 #include "Tasks/I2cTask.hpp"
-#include "Tasks/I2sTask.hpp"
 #include "Tasks/LedStripsTask.hpp"
 #include "Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "Tasks/SpiTask.hpp"
@@ -16,15 +15,10 @@
 #include "../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
 #include "../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
 #include "../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
-#include "../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
-#include "../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
 #include "../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
-#include "../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
-#include "../M50_DeviceModels/I2s/Inmp1441/IInmp1441DeviceModel.hpp"
-#include "../M50_DeviceModels/I2s/Max53987a/IMax53987aDeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Ds3231/IDs3231DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../M60_DeviceDrivers/DeviceDriver.hpp"
@@ -33,9 +27,6 @@
 #include "../M60_DeviceDrivers/I2c/Mcp23017/IMcp23017DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
-#include "../M60_DeviceDrivers/I2s/I2sDeviceDriver.hpp"
-#include "../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
-#include "../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../M80_Services/Nvs/INvs.hpp"
 #include "../M80_Services/Pwm/IPwm.hpp"
@@ -52,11 +43,6 @@ namespace M80
         class II2c;
     }
 
-    namespace I2s
-    {
-        class II2s;
-    }
-        
     namespace Nvs
     {
         class INvs;
@@ -117,24 +103,11 @@ void Orchestrator::ValidateDeviceSettings(
 void Orchestrator::CreateLinks()
 {
     // TODO: All following methods should be removed (top to bottom).
-    LinkDeviceDriversToServices();
     LinkDeviceDriversToI2cTask();
-    LinkDeviceDriversToI2sTask();
 
     // Link all instances from bottom to top. 
     // All other instances have been coupled in the constructors in the build phase.
     LinkServicesToQueues();
-}
-
-void Orchestrator::LinkDeviceDriversToServices()
-{
-    Context& contextRef = *_context;
-    DeviceDriversContext& deviceDriversContext = contextRef.GetDeviceDrivers();
-
-    M80::I2s::II2sService& i2s = contextRef.GetServices().GetI2s();
-    deviceDriversContext.GetSpecificTypedI2sDeviceDriver().SetI2s(i2s);
-    deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().SetI2s(i2s);
-    deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetI2s(i2s);
 }
 
 void Orchestrator::LinkDeviceDriversToI2cTask()
@@ -144,19 +117,6 @@ void Orchestrator::LinkDeviceDriversToI2cTask()
 
     deviceDriversContext.GetSpecificTypedLcd2004DeviceDriver().SetRtosTask(
         contextRef.GetTasks().GetI2cTask().GetRtosTask());
-}
-
-void Orchestrator::LinkDeviceDriversToI2sTask()
-{
-    Context& contextRef = *_context;
-    DeviceDriversContext& deviceDriversContext = contextRef.GetDeviceDrivers();
-
-    deviceDriversContext.GetSpecificTypedI2sDeviceDriver().SetRtosTask(
-        contextRef.GetTasks().GetI2sTask().GetRtosTask());
-    deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().SetRtosTask(
-        contextRef.GetTasks().GetI2sTask().GetRtosTask());
-    deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetRtosTask(
-        contextRef.GetTasks().GetI2sTask().GetRtosTask());
 }
 
 void Orchestrator::LinkServicesToQueues()
@@ -218,23 +178,6 @@ void Orchestrator::InitializeDeviceModels()
 
     // TODO SD Init
     deviceModels.GetMicroSdCardDeviceModel().Initialize();
-
-    auto& i2sDeviceModel = deviceModels.GetSpecificTypedI2sDeviceModel();
-    i2sDeviceModel.SetPort(DeviceSettings::I2S_PORT);
-    i2sDeviceModel.SetBclkPin(DeviceSettings::PIN_I2S_BCLK);
-    i2sDeviceModel.SetWsPin(DeviceSettings::PIN_I2S_WS);
-    i2sDeviceModel.SetDinPin(DeviceSettings::PIN_I2S_DIN);
-    i2sDeviceModel.SetDoutPin(DeviceSettings::PIN_I2S_DOUT);
-    i2sDeviceModel.SetSampleRate(DeviceSettings::I2S_SAMPLE_RATE);
-    i2sDeviceModel.SetBitsPerSample(DeviceSettings::I2S_BITS_PER_SAMPLE);
-    i2sDeviceModel.SetChannels(DeviceSettings::I2S_CHANNELS);
-    deviceModels.GetI2sDeviceModel().Initialize();
-
-    deviceModels.GetSpecificTypedInmp1441DeviceModel().SetI2sPort(DeviceSettings::I2S_PORT);
-    deviceModels.GetInmp1441DeviceModel().Initialize();
-
-    deviceModels.GetSpecificTypedMax53987aDeviceModel().SetI2sPort(DeviceSettings::I2S_PORT);
-    deviceModels.GetMax53987aDeviceModel().Initialize();
 }
 
 void Orchestrator::InitializeDevicesDrivers()
@@ -260,39 +203,6 @@ void Orchestrator::InitializeDevicesDrivers()
 
     deviceDriversContext.GetSpiTypedSpiDeviceDriver().Initialize();
 
-    deviceDriversContext.GetI2sTypedI2sDeviceDriver().SetConfiguration(
-        DeviceSettings::I2S_PORT, 
-        DeviceSettings::PIN_I2S_BCLK, 
-        DeviceSettings::PIN_I2S_WS, 
-        DeviceSettings::PIN_I2S_DIN, 
-        DeviceSettings::PIN_I2S_DOUT, 
-        DeviceSettings::I2S_SAMPLE_RATE, 
-        DeviceSettings::I2S_BITS_PER_SAMPLE, 
-        DeviceSettings::I2S_CHANNELS);
-    deviceDriversContext.GetI2sTypedI2sDeviceDriver().Initialize();
-
-    deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().SetConfiguration(
-        DeviceSettings::I2S_PORT, 
-        DeviceSettings::PIN_I2S_BCLK, 
-        DeviceSettings::PIN_I2S_WS,
-        DeviceSettings::PIN_I2S_DIN, 
-        DeviceSettings::PIN_I2S_DOUT, 
-        DeviceSettings::I2S_SAMPLE_RATE, 
-        DeviceSettings::I2S_BITS_PER_SAMPLE, 
-        DeviceSettings::I2S_CHANNELS);
-    deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().Initialize();
-
-    deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetConfiguration(
-        DeviceSettings::I2S_PORT, 
-        DeviceSettings::PIN_I2S_BCLK, 
-        DeviceSettings::PIN_I2S_WS, 
-        DeviceSettings::PIN_I2S_DIN, 
-        DeviceSettings::PIN_I2S_DOUT, 
-        DeviceSettings::I2S_SAMPLE_RATE, 
-        DeviceSettings::I2S_BITS_PER_SAMPLE, 
-        DeviceSettings::I2S_CHANNELS);
-    deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().Initialize();
-
     // DS3231 RTC.
     auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
     ds3231DeviceDriver.SetRtosTask(contextRef.GetTasks().GetI2cTask().GetRtosTask());
@@ -316,9 +226,6 @@ void Orchestrator::InitializeTasks()
 
     auto& diagnosticsTask = contextRef.GetTasks().GetDiagnosticsTask();
     diagnosticsTask.Initialize();
-
-    auto& i2sTask = contextRef.GetTasks().GetI2sTask();
-    i2sTask.Initialize();
 
     applicationsTask.Initialize();
 
@@ -347,9 +254,6 @@ void Orchestrator::StartTasks()
         
     auto& diagnosticsTask = contextRef.GetTasks().GetDiagnosticsTask();
     diagnosticsTask.GetRtosTask().Start();
-
-    auto& i2sTask = contextRef.GetTasks().GetI2sTask();
-    i2sTask.GetRtosTask().Start();
 
     contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
 

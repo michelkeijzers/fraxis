@@ -4,8 +4,6 @@ void DomainModelsQueueProcessorsContext::Set(
     std::unique_ptr< DiagnosticsQueueReader> diagnosticsQueueReader,
     std::unique_ptr<M40::I2c::I2cInputQueueWriter> i2cInputQueueWriter,
     std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
-    std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
-    std::unique_ptr<M40::I2s::I2sOutputQueueReader> i2sOutputQueueReader,
     std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>
         sevenSegmentsDisplaysQueueReader,
     std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
@@ -14,8 +12,6 @@ void DomainModelsQueueProcessorsContext::Set(
     _diagnosticsQueueReader = std::move(diagnosticsQueueReader);
     _i2cInputQueueWriter = std::move(i2cInputQueueWriter);
     _i2cOutputQueueReader = std::move(i2cOutputQueueReader);
-    _i2sInputQueueWriter = std::move(i2sInputQueueWriter);
-    _i2sOutputQueueReader = std::move(i2sOutputQueueReader);
     _sevenSegmentsDisplaysQueueReader = std::move(sevenSegmentsDisplaysQueueReader);
     _spiInputQueueWriter = std::move(spiInputQueueWriter);
     _spiOutputQueueReader = std::move(spiOutputQueueReader);
@@ -34,16 +30,6 @@ M40::I2c::I2cInputQueueWriter& DomainModelsQueueProcessorsContext::GetI2cInputQu
 M40::I2c::I2cOutputQueueReader& DomainModelsQueueProcessorsContext::GetI2cOutputQueueReader()
 {
     return *_i2cOutputQueueReader;
-}
-
-M40::I2s::I2sInputQueueWriter& DomainModelsQueueProcessorsContext::GetI2sInputQueueWriter()
-{
-    return *_i2sInputQueueWriter;
-}
-
-M40::I2s::I2sOutputQueueReader& DomainModelsQueueProcessorsContext::GetI2sOutputQueueReader()
-{
-    return *_i2sOutputQueueReader;
 }
 
 M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 

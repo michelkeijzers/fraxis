@@ -19,6 +19,7 @@ DeviceSettingsValidator::DeviceSettingsValidator(
 :
     _assert(assert)
 {
+    // No functionality required.
 }
 
 void DeviceSettingsValidator::Validate()

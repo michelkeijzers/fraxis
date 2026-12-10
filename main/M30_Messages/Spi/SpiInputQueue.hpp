@@ -8,6 +8,8 @@
 class SpiInputQueue : public Queue
 {
 public:
+    constexpr static uint16_t SPI_BUFFER_SIZE = 512; // TODO
+
     SpiInputQueue() = default;
 
     SpiInputQueue(
@@ -26,8 +28,6 @@ public:
 
     struct Message
     {
-        static constexpr uint32_t I2S_BUFFER_SIZE = 1024;
-
         enum class EType : uint8_t
         {
             MicroSdCardRead,
@@ -40,7 +40,7 @@ public:
         {
             struct
             {
-                std::array<uint8_t, I2S_BUFFER_SIZE> data = {};
+                std::array<uint8_t, SPI_BUFFER_SIZE> data = {};
                 uint16_t length = 0;
             } microSdCardRead;
         };

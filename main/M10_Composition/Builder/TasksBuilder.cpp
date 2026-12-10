@@ -3,7 +3,6 @@
 #include "../Context/ServicesContext.hpp"
 #include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
-#include "../../M00_System/Tasks/I2sTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
@@ -24,12 +23,10 @@ void TasksBuilder::BuildTasksContext(
     WatchDog& watchDog,
     DiagnosticsQueueReader& diagnosticsQueueReader,
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-    M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
         sevenSegmentsDisplaysQueueReader,
     M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-    M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
     M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
@@ -64,12 +61,6 @@ void TasksBuilder::BuildTasksContext(
         assert,
         log);
 
-    auto i2sTask = CreateI2sTask(
-        i2sOutputQueueReader,
-        i2sTaskDeviceDriversDelegate,
-        assert,
-        log);
-
     auto sevenSegmentsDisplaysTask = CreateSevenSegmentsDisplaysTask(
         sevenSegmentsDisplaysQueueReader,
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
@@ -87,7 +78,6 @@ void TasksBuilder::BuildTasksContext(
         std::move(i2cTask),
         std::move(spiTask),
         std::move(diagnosticsTask),
-        std::move(i2sTask),
         std::move(sevenSegmentsDisplaysTask));
 }
 
@@ -196,37 +186,6 @@ std::unique_ptr<I2cTask> TasksBuilder::CreateI2cTask(
     i2cTaskRef.SetRtosTask(*i2cRtosTask);
 
     return i2cTask;
-}
-
-std::unique_ptr<I2sTask> TasksBuilder::CreateI2sTask(
-    M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
-    M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-{
-    constexpr const char* TASK_NAME = "I2S Task";
-    constexpr uint16_t TASK_STACK_SIZE = 4096;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
-
-    auto i2sTask = std::make_unique<I2sTask>(
-        i2sOutputQueueReader,
-        i2sTaskDeviceDriversDelegate,
-        assert,
-        log);
-    auto& i2sTaskRef = *i2sTask;
-
-    ServicesContext& servicesContext = _context.GetServices();
-    M81::RtosTask::IRtosTask* i2sRtosTask = servicesContext.GetRtos().CreateTask(
-        I2sTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        i2sTask.get());
-    i2sTaskRef.SetRtosTask(*i2sRtosTask);
-
-    return i2sTask;
 }
 
 std::unique_ptr<SevenSegmentsDisplaysTask> TasksBuilder::CreateSevenSegmentsDisplaysTask(

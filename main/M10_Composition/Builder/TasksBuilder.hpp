@@ -7,7 +7,6 @@
 
     class DiagnosticsQueue;
     class I2cOutputQueue;
-    class I2sOutputQueue;
     class SpiOutputQueue;
 
     class DiagnosticsQueueReader;
@@ -15,7 +14,6 @@
     class ApplicationsTask;
     class DiagnosticsTask;
     class I2cTask;
-    class I2sTask;
     class SevenSegmentsDisplaysTask;
     class SpiTask;
 
@@ -25,11 +23,6 @@
         class IoPins;
         class Lcd2004;
     } 
-
-    namespace M40::I2s
-    {
-        class I2sOutputQueueReader;
-    }
 
     namespace M40::SevenSegmentsDisplays
     {
@@ -52,11 +45,6 @@
         class Lcd2004DeviceDriver;
         class Mcp23017DeviceDriver;
         class I2cTaskDeviceDriversDelegate;
-    }
-
-    namespace M60::I2s
-    {
-        class I2sTaskDeviceDriversDelegate;
     }
 
     namespace M60::Spi
@@ -139,12 +127,10 @@
         WatchDog& watchDog,
         DiagnosticsQueueReader& diagnosticsQueueReader,
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
             sevenSegmentsDisplaysQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
@@ -179,12 +165,6 @@ private:
     std::unique_ptr<I2cTask> CreateI2cTask(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-
-    std::unique_ptr<I2sTask> CreateI2sTask(
-        M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
-        M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 

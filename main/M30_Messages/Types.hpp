@@ -14,7 +14,6 @@ public:
         ApplicationsTask,
         DiagnosticsTask,
         I2cTask,
-        I2sTask,
         LedStripsTask,
         PassiveBuzzerTask,
         SevenSegmentsDisplaysTask,
@@ -78,27 +77,9 @@ public:
         Vertical = 1
     };
 
-    enum class EI2sDeviceId : uint8_t
-    {
-        Microphone = 0,
-        Dac = 1
-    };
-
     enum class EPassiveBuzzerId : uint8_t
     {
         SystemPassiveBuzzer = 0
-    };
-
-    enum class EI2sSampleId : uint8_t
-    {
-        None = 0,
-        MaxSamples = 50
-    };
-
-    enum class EAudioChannel : uint8_t
-    {
-        Left = 0,
-        Right = 1
     };
 
     struct DateTimeStamp

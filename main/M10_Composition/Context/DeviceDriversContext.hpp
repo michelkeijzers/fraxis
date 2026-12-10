@@ -11,17 +11,9 @@
 #include "../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/I2s/I2sDeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 
-
-namespace M60::I2s
-{
-    class PAssiveBuzzerDeviceDriver;
-}
 
 namespace M60
 {
@@ -109,15 +101,6 @@ public:
     void SetMicroSdCardDeviceDriver(
         std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver);
 
-    void SetI2sDeviceDriver(
-        std::unique_ptr<M60::I2s::I2sDeviceDriver> i2sDeviceDriver);
-    
-    void SetInmp1441DeviceDriver(
-        std::unique_ptr<M60::I2s::Inmp1441DeviceDriver> inmp1441DeviceDriver);
-
-    void SetMax53987aDeviceDriver(
-        std::unique_ptr<M60::I2s::Max53987aDeviceDriver> max53987aDeviceDriver);
-
     void SetPassiveBuzzerDeviceDriver(
         std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> passiveBuzzerDeviceDriver);
     
@@ -164,21 +147,7 @@ public:
     
     M60::IDeviceDriver& GetMicroSdCardDeviceDriver();
 
-    M60::I2s::I2sDeviceDriver& GetSpecificTypedI2sDeviceDriver();
-
-    M60::I2s::II2sDeviceDriver& GetI2sTypedI2sDeviceDriver();
-
-    M60::I2s::IInmp1441DeviceDriver& GetSpecificTypedInmp1441DeviceDriver();
-
-    M60::I2s::II2sDeviceDriver& GetI2sTypedInmp1441DeviceDriver();
-
     M60::IDeviceDriver& GetInmp1441DeviceDriver();
-    
-    M60::I2s::IMax53987aDeviceDriver& GetSpecificTypedMax53987aDeviceDriver();
-
-    M60::I2s::II2sDeviceDriver& GetI2sTypedMax53987aDeviceDriver();
-
-    M60::IDeviceDriver& GetMax53987aDeviceDriver();
     
     M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver& GetSpecificTypedPassiveBuzzerDeviceDriver();
 
@@ -208,12 +177,6 @@ private:
     std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _ws28xxDeviceDriver;
 
     std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> _microSdCardDeviceDriver;
-
-    std::unique_ptr<M60::I2s::I2sDeviceDriver> _i2sDeviceDriver;
-
-    std::unique_ptr<M60::I2s::Inmp1441DeviceDriver> _inmp1441DeviceDriver;
-
-    std::unique_ptr<M60::I2s::Max53987aDeviceDriver> _max53987aDeviceDriver;
 
     std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> _passiveBuzzerDeviceDriver;
 

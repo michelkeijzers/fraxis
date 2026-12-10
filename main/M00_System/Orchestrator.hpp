@@ -50,12 +50,8 @@ private:
     
     void InitializeServices();
     
-    void LinkDeviceDriversToServices();
-    
     void LinkDeviceDriversToI2cTask();
     
-    void LinkDeviceDriversToI2sTask();
-
     void LinkServicesToQueues();
 
     void InitializeDeviceModels();

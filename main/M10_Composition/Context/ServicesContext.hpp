@@ -14,11 +14,6 @@ namespace M80
         class II2c;
     }
 
-    namespace I2s
-    {
-        class II2s;
-    }
-
     namespace Nvs
     {
         class INvs;
@@ -111,9 +106,6 @@ public:
     void SetPwm(
         std::unique_ptr<M80::Pwm::IPwm> pwm);
 
-    void SetI2sService(
-        std::unique_ptr<M80::I2s::II2sService> i2s);
-
     M81::Rtos::IRtos& GetRtos();    
 
     M80::Gpio::IGpio& GetGpio();    
@@ -131,8 +123,6 @@ public:
     M80::Nvs::INvs& GetNvs();
 
     M80::Pwm::IPwm& GetPwm();
-
-    M80::I2s::II2sService& GetI2s();
 
 private:
     std::unique_ptr<M81::Rtos::IRtos> _rtos;
@@ -152,6 +142,4 @@ private:
     std::unique_ptr<M80::Nvs::INvs> _nvs;
 
     std::unique_ptr<M80::Pwm::IPwm> _pwm;
-
-    std::unique_ptr<M80::I2s::II2sService> _i2s;
 };

@@ -3,7 +3,6 @@
 // TODO What about DiagnosticsQueueWriter? (does not exist)
 
 class I2cOutputQueueWriter;
-class I2sOutputQueueWriter;
 class LedStripsQueueWriter;
 class PassiveBuzzerQueueWriter;
 class SevenSegmentsDisplaysQueueWriter;
@@ -14,7 +13,6 @@ class QueueWriters
 public:
     QueueWriters(
         I2cOutputQueueWriter& i2cOutputQueueWriter,
-        I2sOutputQueueWriter& i2sOutputQueueWriter,
         LedStripsQueueWriter& ledStripsQueueWriter,
         PassiveBuzzerQueueWriter& passiveBuzzerQueueWriter,
         SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter,
@@ -36,8 +34,6 @@ public:
 
     I2cOutputQueueWriter& GetI2cOutputQueueWriter();
 
-    I2sOutputQueueWriter& GetI2sOutputQueueWriter();
-
     LedStripsQueueWriter& GetLedStripsQueueWriter();
 
     PassiveBuzzerQueueWriter& GetPassiveBuzzerQueueWriter();
@@ -50,8 +46,6 @@ public:
 private:
     I2cOutputQueueWriter& _i2cOutputQueueWriter;
 
-    I2sOutputQueueWriter& _i2sOutputQueueWriter;
-    
     LedStripsQueueWriter& _ledStripsQueueWriter;
 
     PassiveBuzzerQueueWriter& _passiveBuzzerQueueWriter;

@@ -5,7 +5,6 @@
 #include "Nvs/NvsApplicationsInfo.hpp"
 #include "Queues/I2cInputQueueReader.hpp"
 #include "Queues/I2cOutputQueueWriter.hpp"
-#include "Queues/I2sOutputQueueWriter.hpp"
 #include "Queues/LedStripsQueueWriter.hpp"
 #include "Queues/PassiveBuzzerQueueWriter.hpp"
 #include "Queues/SevenSegmentsDisplaysQueueWriter.hpp"
@@ -36,7 +35,6 @@ class ApplicationsManager;
 class LedStripsQueue;
 class I2cInputQueue;
 class I2cOutputQueue;
-class I2sOutputQueue;
 class PassiveBuzzerQueue;
 class SevenSegmentsDisplaysQueue;
 class SpiInputQueue;
@@ -91,10 +89,6 @@ private:
     
     I2cOutputQueueWriter _i2cOutputQueueWriter;
 
-    I2sOutputQueue& _i2sOutputQueue;
-
-    I2sOutputQueueWriter _i2sOutputQueueWriter;
-    
     PassiveBuzzerQueue& _passiveBuzzerQueue;
 
     PassiveBuzzerQueueWriter _passiveBuzzerQueueWriter;

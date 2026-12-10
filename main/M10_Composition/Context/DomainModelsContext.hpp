@@ -9,9 +9,6 @@
 #include "../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStrips.hpp"
 #include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
-#include "../../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
-#include "../../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
-#include "../../M40_DomainModels/I2s/I2sMixer/I2sMixer.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
 #include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
 #include <memory>
@@ -70,15 +67,6 @@ public:
     void SetMicroSdCard(
         std::unique_ptr<M40::Spi::MicroSdCard> microSdCard);
         
-    void SetI2sDac(
-        std::unique_ptr<M40::I2s::I2sDac> i2sDac);
-        
-    void SetI2sMicrophone(
-        std::unique_ptr<M40::I2s::I2sMicrophone> i2sMicrophone);
-        
-    void SetI2sMixer(
-        std::unique_ptr<M40::I2s::I2sMixer> i2sMixer);
-        
     void SetPassiveBuzzer(
         std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer);
 
@@ -105,12 +93,6 @@ public:
     
     M40::Spi::MicroSdCard& GetMicroSdCard();
     
-    M40::I2s::I2sDac& GetI2sDac();
-    
-    M40::I2s::I2sMicrophone& GetI2sMicrophone();
-
-    M40::I2s::I2sMixer& GetI2sMixer();
-
     M40::PassiveBuzzer::PassiveBuzzer& GetPassiveBuzzer();
 
     M40::I2c::DateTime& GetDateTime();
@@ -136,12 +118,6 @@ private:
     
     std::unique_ptr<M40::Spi::MicroSdCard> _microSdCard = nullptr;
     
-    std::unique_ptr<M40::I2s::I2sDac> _i2sDac = nullptr;
-    
-    std::unique_ptr<M40::I2s::I2sMicrophone> _i2sMicrophone = nullptr;
-
-    std::unique_ptr<M40::I2s::I2sMixer> _i2sMixer = nullptr;
-
     std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> _passiveBuzzer = nullptr;
 
     std::unique_ptr<M40::I2c::DateTime> _dateTimeStamp = nullptr;
