@@ -7,6 +7,7 @@
 #include "Components/GdiLed.hpp"
 #include "Components/GdiTm1637.hpp"
 #include "Components/GdiLedStrips.hpp"
+#include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModelArray.hpp"
 #include <Windows.h>
 #include <vector>
 #include <memory>
@@ -51,7 +52,8 @@ namespace M70
 
         void SetDeviceModels(
             ::DeviceModelsContext& deviceModelsContext,
-            M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel);
+            M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
+            M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& tm1637DeviceModelArray);
 
         void SetDeviceDrivers(
             M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver);

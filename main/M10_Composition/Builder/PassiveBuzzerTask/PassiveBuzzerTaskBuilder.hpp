@@ -5,16 +5,6 @@ class WatchDog;
 class DiagnosticsManager;
 class PassiveBuzzerQueue;
 
-namespace M40::PassiveBuzzer
-{
-    class PassiveBuzzerQueueReader;
-}
-
-namespace M60::PassiveBuzzer
-{
-    class PassiveBuzzerTaskDeviceDriversDelegate;
-}
-
 namespace M81::Rtos
 {
     class IRtos;
@@ -33,11 +23,6 @@ namespace M90::Log
 namespace M90::String
 {
     class IStringUtilities;
-}
-
-namespace M90::Time
-{
-    class ITimeUtilities;
 }
 
 class PassiveBuzzerTaskBuilder

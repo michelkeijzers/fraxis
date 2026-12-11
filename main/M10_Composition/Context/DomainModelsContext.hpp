@@ -2,7 +2,6 @@
 
 #include "../../M00_System/DeviceSettings.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
-#include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Joystick.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Led.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
@@ -38,15 +37,6 @@ public:
     void SetLcd2004(
         std::unique_ptr<M40::I2c::Lcd2004> lcd2004);
 
-    void SetTm1637CentralPanel(
-        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637CentralPanel);
-        
-    void SetTm1637Player1(
-        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player1);
-        
-    void SetTm1637Player2(
-        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player2);
-
     void SetJoysticks(
         M40::I2c::IoPins::JoystickArray& joysticks);
 
@@ -67,12 +57,6 @@ public:
 
     M40::I2c::Lcd2004& GetLcd2004();
     
-    M40::SevenSegmentsDisplays::Tm1637& GetTm1637CentralPanel();
-    
-    M40::SevenSegmentsDisplays::Tm1637& GetTm1637Player1();
-    
-    M40::SevenSegmentsDisplays::Tm1637& GetTm1637Player2();
-    
     M40::I2c::IoPins::JoystickArray& GetJoysticks();
 
     M40::I2c::IoPins::LedArray& GetLeds();
@@ -87,12 +71,6 @@ public:
 
 private:
     std::unique_ptr<M40::I2c::Lcd2004> _lcd2004 = nullptr;
-    
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> _tm1637CentralPanel = nullptr;
-    
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> _tm1637Player1 = nullptr;
-    
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> _tm1637Player2 = nullptr;
     
     M40::I2c::IoPins::JoystickArray _joysticks;
 

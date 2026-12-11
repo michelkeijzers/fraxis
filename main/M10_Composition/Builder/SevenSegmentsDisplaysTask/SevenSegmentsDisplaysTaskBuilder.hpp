@@ -1,0 +1,75 @@
+#pragma once
+
+#include "../../../M30_Messages/Types.hpp"
+
+class SevenSegmentsDisplaysContext;
+class WatchDog;
+class DiagnosticsManager;
+class SevenSegmentsDisplaysQueue;
+
+namespace M40::SevenSegmentsDisplays
+{
+    class SevenSegmentsDisplaysQueueReader;
+}
+
+namespace M80::Gpio
+{
+    class IGpio;
+}
+
+namespace M81::Rtos
+{
+    class IRtos;
+}
+
+namespace M90::Algorithm
+{
+    class IAlgorithm;
+}
+
+namespace M90::Assert
+{
+    class IAssert;
+}
+
+namespace M90::Log
+{
+    class ILog;
+}
+
+namespace M90::String
+{
+    class IStringUtilities;
+}
+
+namespace M90::Time
+{
+    class ITimeUtilities;
+}
+
+class SevenSegmentsDisplaysTaskBuilder
+{
+public:
+    SevenSegmentsDisplaysTaskBuilder() = default;
+
+    void Build(
+        M81::Rtos::IRtos& rtos,
+        SevenSegmentsDisplaysContext& context,
+        WatchDog& watchDog,
+        M80::Gpio::IGpio& gpio,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M90::Time::ITimeUtilities& timeUtilities);
+
+private:
+    void CreateTask(
+        SevenSegmentsDisplaysContext& context,
+        M81::Rtos::IRtos& rtos,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log);
+
+    uint8_t GetDataPin(
+        M90::Assert::IAssert& assert,
+        Types::ETm1637Id) const;
+};

@@ -9,9 +9,6 @@ DeviceDriversContext::DeviceDriversContext(
     _spiDeviceDriver(nullptr),
     _lcd2004DeviceDriver(nullptr),
     _mcp23017DeviceDriver(nullptr),
-    _tm1637DeviceDriverCentralPanel(nullptr),
-    _tm1637DeviceDriverPlayer1(nullptr),
-    _tm1637DeviceDriverPlayer2(nullptr),
     _microSdCardDeviceDriver(nullptr),
     _ds3231DeviceDriver(nullptr),
     _assert(assert)
@@ -42,24 +39,6 @@ void DeviceDriversContext::SetMcp23017DeviceDriver(
     std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> mcp23017DeviceDriver)
 {
     _mcp23017DeviceDriver = std::move(mcp23017DeviceDriver);
-}
-
-void DeviceDriversContext::SetTm1637CentralPanelDeviceDriver(
-    std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> tm1637DeviceDriverCentralPanel)
-{
-    _tm1637DeviceDriverCentralPanel = std::move(tm1637DeviceDriverCentralPanel);
-}
-
-void DeviceDriversContext::SetTm1637Player1DeviceDriver(
-    std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> tm1637DeviceDriverPlayer1)
-{
-    _tm1637DeviceDriverPlayer1 = std::move(tm1637DeviceDriverPlayer1);
-}
-
-void DeviceDriversContext::SetTm1637Player2DeviceDriver(
-    std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> tm1637DeviceDriverPlayer2)
-{
-    _tm1637DeviceDriverPlayer2 = std::move(tm1637DeviceDriverPlayer2);
 }
 
 void DeviceDriversContext::SetMicroSdCardDeviceDriver(
@@ -102,39 +81,6 @@ M60::I2c::IMcp23017DeviceDriver& DeviceDriversContext::GetSpecificTypedMcp23017D
 M60::IDeviceDriver& DeviceDriversContext::GetMcp23017DeviceDriver()
 {
     return *_mcp23017DeviceDriver;
-}
-
-M60::SevenSegmentsDisplays::ITm1637DeviceDriver&
-    DeviceDriversContext::GetSpecificTypedTm1637DeviceDriverCentralPanel()
-{
-    return *_tm1637DeviceDriverCentralPanel;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetTm1637DeviceDriverCentralPanel()
-{
-    return *_tm1637DeviceDriverCentralPanel;
-}
-
-M60::SevenSegmentsDisplays::ITm1637DeviceDriver&
-    DeviceDriversContext::GetSpecificTypedTm1637DeviceDriverPlayer1()
-{
-    return *_tm1637DeviceDriverPlayer1;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetTm1637DeviceDriverPlayer1()
-{
-    return *_tm1637DeviceDriverPlayer1;
-}   
-
-M60::SevenSegmentsDisplays::ITm1637DeviceDriver& 
-    DeviceDriversContext::GetSpecificTypedTm1637DeviceDriverPlayer2()
-{
-    return *_tm1637DeviceDriverPlayer2;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetTm1637DeviceDriverPlayer2()
-{
-    return *_tm1637DeviceDriverPlayer2;
 }
 
 M60::Spi::IMicroSdCardDeviceDriver& DeviceDriversContext::GetSpecificTypedMicroSdCardDeviceDriver()

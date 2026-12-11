@@ -567,6 +567,12 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\Diagnostics\DiagnosticsContext.cpp">
       <Filter>main\M10_Composition\Context\Diagnostics</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder\SevenSegmentsDisplaysTask\SevenSegmentsDisplaysTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Builder\SevenSegmentsDisplaysTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.cpp">
+      <Filter>main\M10_Composition\Context\SevenSegmentsDisplays</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -1290,6 +1296,21 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\Diagnostics\DiagnosticsContext.hpp">
       <Filter>main\M10_Composition\Context\Diagnostics</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder\SevenSegmentsDisplaysTask\SevenSegmentsDisplaysTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Builder\SevenSegmentsDisplaysTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.hpp">
+      <Filter>main\M10_Composition\Context\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637Array.hpp">
+      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelArray.hpp">
+      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriverArray.hpp">
+      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1706,6 +1727,12 @@
     </Filter>
     <Filter Include="main\M10_Composition\Context\Diagnostics">
       <UniqueIdentifier>{56ee8c28-873c-4b8b-98a6-5eb23bde2fae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Builder\SevenSegmentsDisplaysTask">
+      <UniqueIdentifier>{a60a1ea2-bc97-4302-9574-227b40cdf4af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Context\SevenSegmentsDisplays">
+      <UniqueIdentifier>{e11db5df-6561-4ee1-8330-988b175dbbca}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

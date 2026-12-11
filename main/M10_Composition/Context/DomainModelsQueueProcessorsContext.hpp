@@ -4,7 +4,6 @@
 #include "../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
-#include "../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
 #include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
 #include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
 #include <memory>
@@ -31,8 +30,6 @@ public:
     void Set(
         std::unique_ptr<M40::I2c::I2cInputQueueWriter> i2cInputQueueWriter,
         std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
-        std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> 
-            sevenSegmentsDisplaysQueueReader,
         std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
         std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader);
 
@@ -43,9 +40,6 @@ public:
     M40::I2c::I2cOutputQueueReader& GetI2cOutputQueueReader();
 
     M40::LedStrips::LedStripsQueueReader& GetLedStripsQueueReader();
-
-    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
-        GetSevenSegmentsDisplaysQueueReader();
 
     M40::Spi::SpiInputQueueWriter& GetSpiInputQueueWriter();
 
@@ -60,9 +54,6 @@ private:
     std::unique_ptr<M40::I2c::I2cInputQueueWriter> _i2cInputQueueWriter = nullptr;
 
     std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _ledStripsQueueReader = nullptr;
-
-    std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> 
-        _sevenSegmentsDisplaysQueueReader = nullptr;
 
     std::unique_ptr<M40::Spi::SpiInputQueueWriter> _spiInputQueueWriter = nullptr;
 

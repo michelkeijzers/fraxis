@@ -8,18 +8,14 @@
 namespace M40::SevenSegmentsDisplays
 {
     SevenSegmentsDisplaysQueueReader::SevenSegmentsDisplaysQueueReader(
+        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+        M40::SevenSegmentsDisplays::Tm1637Array& tm1637Array,
         M90::Assert::IAssert &assert,
         M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-        Tm1637& tm1637CentralPanel, 
-        Tm1637& tm1637Player1, 
-        Tm1637& tm1637Player2)
+        M90::String::IStringUtilities& stringUtilities)
     :  
         QueueProcessor(assert, log, stringUtilities),
-        _tm1637CentralPanel(tm1637CentralPanel), 
-        _tm1637Player1(tm1637Player1), 
-        _tm1637Player2(tm1637Player2)
+        _tm1637Array(tm1637Array)
     {
         SetQueue(sevenSegmentsDisplaysQueue);
     }
@@ -74,7 +70,8 @@ namespace M40::SevenSegmentsDisplays
                 break;
 
                 default:
-                    GetAssert().Fail(Types::ETaskId::SevenSegmentsDisplaysTask, "Unknown message type");
+                    GetAssert().Fail(
+                        Types::ETaskId::SevenSegmentsDisplaysTask, "Unknown message type");
                     break;
             }
             handled = true;
@@ -85,27 +82,6 @@ namespace M40::SevenSegmentsDisplays
     Tm1637& SevenSegmentsDisplaysQueueReader::GetTm1637ById(
         Types::ETm1637Id tm1637Id)
     {
-        using enum Types::ETm1637Id;
-
-        Tm1637* tm1637 = nullptr;
-        switch (tm1637Id)
-        {
-            case CentralPanel: 
-                tm1637 = &_tm1637CentralPanel; 
-                break;
-        
-            case Player1:  
-                tm1637 = &_tm1637Player1;      
-                break;
-        
-            case Player2:  
-                tm1637 = &_tm1637Player2;      
-                break;
-        
-            default:
-                GetAssert().Fail(Types::ETaskId::SevenSegmentsDisplaysTask, "Unknown tm1637 id");
-        }
-    
-        return *tm1637;
+        return *_tm1637Array[static_cast<uint8_t>(tm1637Id)];
     }
 }

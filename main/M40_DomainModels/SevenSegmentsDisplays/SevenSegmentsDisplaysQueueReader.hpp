@@ -1,7 +1,9 @@
 #pragma once
 
+#include "Tm1637Array.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/QueueProcessor.hpp"
+#include <array> 
 
 class SevenSegmentsDisplaysQueue;
 
@@ -13,13 +15,11 @@ namespace M40::SevenSegmentsDisplays
     {
     public:
         SevenSegmentsDisplaysQueueReader(
+            SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+            Tm1637Array& tm1637Array,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
-            M90::String::IStringUtilities& stringUtilities,
-            SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,  
-            Tm1637& tm1637CentralPanel,
-            Tm1637& tm1637Player1, 
-            Tm1637& tm1637Player2);
+            M90::String::IStringUtilities& stringUtilities);
 
         SevenSegmentsDisplaysQueueReader(
             const SevenSegmentsDisplaysQueueReader&) = delete;
@@ -43,10 +43,6 @@ namespace M40::SevenSegmentsDisplays
         Tm1637& GetTm1637ById(
             Types::ETm1637Id tm1637Id);
 
-        Tm1637& _tm1637CentralPanel;
-    
-        Tm1637& _tm1637Player1;
-    
-        Tm1637& _tm1637Player2;
+        M40::SevenSegmentsDisplays::Tm1637Array& _tm1637Array;
     };
 }

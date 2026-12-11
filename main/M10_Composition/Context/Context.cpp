@@ -66,3 +66,8 @@ LedStripsContext& Context::GetLedStripsContext()
 {
     return _ledStripsContext;
 }
+
+SevenSegmentsDisplaysContext& Context::GetSevenSegmentsDisplaysContext()
+{
+    return _sevenSegmentsDisplaysContext;
+}

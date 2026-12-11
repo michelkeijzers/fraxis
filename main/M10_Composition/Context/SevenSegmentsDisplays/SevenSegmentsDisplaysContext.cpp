@@ -1,0 +1,143 @@
+#include "SevenSegmentsDisplaysContext.hpp"
+#include "../../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
+#include "../../../M00_System/DeviceSettings.hpp"
+#include "../../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
+#include "../../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
+#include "../../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
+#include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
+
+SevenSegmentsDisplaysContext::SevenSegmentsDisplaysContext()
+    :
+    _queue(nullptr),
+    _queueReader(nullptr),
+    _models({ nullptr } ),
+    _deviceModels({ nullptr }),
+    _deviceDrivers({ nullptr }),
+    _taskDeviceDriversDelegate(nullptr)
+{
+    // No functionality required.
+}
+
+SevenSegmentsDisplaysContext::~SevenSegmentsDisplaysContext() = default;
+
+void SevenSegmentsDisplaysContext::Initialize()
+{
+    for (auto tm1637Id = static_cast<Types::ETm1637Id>(0); 
+        tm1637Id < Types::ETm1637Id::Last; 
+        tm1637Id = static_cast<Types::ETm1637Id>(static_cast<uint8_t>(tm1637Id) + 1))
+    {
+        GetDeviceModel(tm1637Id).Initialize();
+        _deviceDrivers[static_cast<uint8_t>(tm1637Id)].get()->Initialize();
+    }
+
+    GetTaskDeviceDriversDelegate().Initialize();
+}
+
+SevenSegmentsDisplaysTask& SevenSegmentsDisplaysContext::GetTask()
+{
+    return *_task;
+}
+
+void SevenSegmentsDisplaysContext::SetTask(
+    std::unique_ptr<SevenSegmentsDisplaysTask> task)
+{
+    _task = std::move(task);
+}
+
+SevenSegmentsDisplaysQueue& SevenSegmentsDisplaysContext::GetQueue()
+{
+    return *_queue;
+}
+
+void SevenSegmentsDisplaysContext::SetQueue(
+    std::unique_ptr<SevenSegmentsDisplaysQueue> queue)
+{
+    _queue = std::move(queue);
+}
+
+M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& SevenSegmentsDisplaysContext::GetQueueReader()
+{
+    return *_queueReader;
+}
+
+void SevenSegmentsDisplaysContext::SetQueueReader(
+    std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> queueReader)
+{
+    _queueReader = std::move(queueReader);
+}
+
+M40::SevenSegmentsDisplays::Tm1637& SevenSegmentsDisplaysContext::GetModel(
+    Types::ETm1637Id tm1637Id)
+{
+    return *_models[static_cast<uint8_t>(tm1637Id)];
+}
+
+M40::SevenSegmentsDisplays::Tm1637Array& SevenSegmentsDisplaysContext::GetModels()
+{
+    return _models;
+}
+
+void SevenSegmentsDisplaysContext::SetModel(
+    Types::ETm1637Id tm1637Id,
+    std::unique_ptr < M40::SevenSegmentsDisplays::Tm1637> model)
+{
+    _models[static_cast<uint8_t>(tm1637Id)] = std::move(model);
+}
+
+M50::IDeviceModel& SevenSegmentsDisplaysContext::GetDeviceModel(
+    Types::ETm1637Id tm1637Id)
+{
+    return *_deviceModels[static_cast<uint8_t>(tm1637Id)];
+}
+
+M50::SevenSegmentsDisplays::ITm1637DeviceModel& SevenSegmentsDisplaysContext::GetTm1637DeviceModel(
+    Types::ETm1637Id tm1637Id)
+{
+    return *_deviceModels[static_cast<uint8_t>(tm1637Id)];
+}
+
+M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& 
+    SevenSegmentsDisplaysContext::GetTm1637DeviceModels()
+{
+    return _deviceModels;
+}
+
+void SevenSegmentsDisplaysContext::SetDeviceModel(
+    Types::ETm1637Id tm1637Id,
+    std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> deviceModel)
+{
+    _deviceModels[static_cast<uint8_t>(tm1637Id)] = std::move(deviceModel);
+}
+
+M60::SevenSegmentsDisplays::ITm1637DeviceDriver& SevenSegmentsDisplaysContext::GetDeviceDriver(
+    Types::ETm1637Id tm1637Id)
+{
+    return *_deviceDrivers[static_cast<uint8_t>(tm1637Id)];
+}
+
+M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray& 
+    SevenSegmentsDisplaysContext::GetDeviceDrivers()
+{
+    return _deviceDrivers;
+}
+
+void SevenSegmentsDisplaysContext::SetDeviceDriver(
+    Types::ETm1637Id tm1637Id,
+    std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> deviceDriver)
+{
+    _deviceDrivers[static_cast<uint8_t>(tm1637Id)] = std::move(deviceDriver);
+}
+
+M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
+    SevenSegmentsDisplaysContext::GetTaskDeviceDriversDelegate()
+{
+    return *_taskDeviceDriversDelegate;
+}
+
+void SevenSegmentsDisplaysContext::SetTaskDeviceDriversDelegate(
+    std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate>
+        taskDeviceDriversDelegate)
+{
+    _taskDeviceDriversDelegate = std::move(taskDeviceDriversDelegate);
+}

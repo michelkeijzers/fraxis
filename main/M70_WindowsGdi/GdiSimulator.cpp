@@ -68,7 +68,8 @@ int APIENTRY wWinMain(
 
     _gdiScreen->SetDeviceModels(
         context.GetDeviceModels(), 
-        context.GetLedStripsContext().GetWs28xxDeviceModel());
+        context.GetLedStripsContext().GetWs28xxDeviceModel(), 
+        context.GetSevenSegmentsDisplaysContext().GetTm1637DeviceModels());
     _gdiScreen->SetDeviceDrivers(context.GetDeviceDrivers().GetSpecificTypedMcp23017DeviceDriver());
 
     if (!InitInstance(hInstance, nCmdShow, *_gdiScreen, assert))

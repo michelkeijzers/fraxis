@@ -7,7 +7,6 @@
 #include "../../M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 
@@ -74,16 +73,6 @@ public:
     void SetMcp23017DeviceDriver(
         std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> mcp23017DeviceDriver);
 
-    void SetTm1637CentralPanelDeviceDriver(
-        std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> 
-            tm1637DeviceDriverCentralPanel);
-
-    void SetTm1637Player1DeviceDriver(
-        std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> tm1637DeviceDriverPlayer1);
-
-    void SetTm1637Player2DeviceDriver(
-        std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> tm1637DeviceDriverPlayer2);
-
     void SetMicroSdCardDeviceDriver(
         std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver);
 
@@ -102,24 +91,6 @@ public:
 
     M60::IDeviceDriver& GetMcp23017DeviceDriver();
 
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver&
-        GetSpecificTypedTm1637DeviceDriverCentralPanel();
-
-    M60::IDeviceDriver& GetTm1637DeviceDriverCentralPanel();
-
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver&
-        GetSpecificTypedTm1637DeviceDriverPlayer1();
-
-    M60::IDeviceDriver& GetTm1637DeviceDriverPlayer1();
-
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver&
-        GetSpecificTypedTm1637DeviceDriverPlayer2();
-
-    M60::IDeviceDriver& GetTm1637DeviceDriverPlayer2();
-    
-    M60::IDeviceDriver& GetTm1637DeviceDriverId(
-        Types::ETm1637Id tm1637id);
-    
     M60::Spi::IMicroSdCardDeviceDriver& GetSpecificTypedMicroSdCardDeviceDriver();
     
     M60::IDeviceDriver& GetMicroSdCardDeviceDriver();
@@ -138,12 +109,6 @@ private:
     std::unique_ptr<M60::I2c::Lcd2004DeviceDriver> _lcd2004DeviceDriver;
 
     std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> _mcp23017DeviceDriver;
-
-    std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> _tm1637DeviceDriverCentralPanel;
-
-    std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> _tm1637DeviceDriverPlayer1;
-
-    std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> _tm1637DeviceDriverPlayer2;
 
     std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> _microSdCardDeviceDriver;
 

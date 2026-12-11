@@ -20,6 +20,7 @@ namespace M50::SevenSegmentsDisplays
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Tm1637DeviceModel(
+            uint8_t numberOfDigits,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);

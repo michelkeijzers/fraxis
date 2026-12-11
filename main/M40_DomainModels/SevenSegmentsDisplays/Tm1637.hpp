@@ -1,7 +1,9 @@
 #pragma once
 
 #include "../DomainModel.hpp"
+#include "../../M30_Messages/Types.hpp"
 #include <cstdint>
+#include <array>
 
 namespace M50
 {

@@ -5,15 +5,16 @@
 namespace M50::SevenSegmentsDisplays
 {
     Tm1637DeviceModel::Tm1637DeviceModel(
+        uint8_t numberOfDigits,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
-        :
+    :
         DeviceModel(assert, log, stringUtilities),
         _isEnabled(true),
         _brightness(0),
         _segmentsTable{},
-        _numberOfDigits{},
+        _numberOfDigits(numberOfDigits),
         _characters{},
         _digits{},
         _auxiliarySegments{},

@@ -50,12 +50,12 @@ ApplicationsTask::ApplicationsTask(
         stringUtilities, 
         _context.GetPassiveBuzzerContext().GetQueue(),
         _applicationsManager),
-    _sevenSegmentsDisplaysQueue(_context.GetQueues().GetSevenSegmentsDisplaysQueue()),
+    _sevenSegmentsDisplaysQueue(_context.GetSevenSegmentsDisplaysContext().GetQueue()),
     _sevenSegmentsDisplaysQueueWriter(
         assert, 
         log,
         stringUtilities,
-        _context.GetQueues().GetSevenSegmentsDisplaysQueue(), 
+        _context.GetSevenSegmentsDisplaysContext().GetQueue(), 
         _applicationsManager),
     _spiInputQueue(_context.GetQueues().GetSpiInputQueue()),
     _spiInputQueueReader(

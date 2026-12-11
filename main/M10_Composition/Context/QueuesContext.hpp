@@ -7,7 +7,7 @@ class I2cInputQueue;
 class I2cOutputQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
-class SevenSegmentsDisplaysQueue;
+
 namespace M30::DateTime
 {
     class DateTimeInputQueue;
@@ -38,7 +38,6 @@ public:
         std::unique_ptr<I2cOutputQueue> i2cOutputQueue,
         std::unique_ptr<SpiInputQueue> spiInputQueue,
         std::unique_ptr<SpiOutputQueue> spiOutputQueue,
-        std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
         std::unique_ptr<M30::DateTime::DateTimeInputQueue> dateTimeInputQueue,
         std::unique_ptr<M30::DateTime::DateTimeOutputQueue> dateTimeOutputQueue);
 
@@ -46,8 +45,6 @@ public:
     
     I2cOutputQueue& GetI2cOutputQueue();
     
-    SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
-
     SpiInputQueue& GetSpiInputQueue();
 
     SpiOutputQueue& GetSpiOutputQueue();
@@ -60,8 +57,6 @@ private:
     std::unique_ptr<I2cInputQueue> _i2cInputQueue;
     
     std::unique_ptr<I2cOutputQueue> _i2cOutputQueue;
-
-    std::unique_ptr<SevenSegmentsDisplaysQueue> _sevenSegmentsDisplaysQueue;
 
     std::unique_ptr<SpiInputQueue> _spiInputQueue;
 

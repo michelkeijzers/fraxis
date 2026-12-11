@@ -2,6 +2,11 @@
 
 #include <cstdint>
 
+namespace M40::SevenSegmentsDisplays
+{
+    class Tm1637;
+}
+
 class Types
 {
 public:
@@ -61,7 +66,8 @@ public:
     {
         CentralPanel = 0,
         Player1 = 1,
-        Player2 = 2
+        Player2 = 2,
+        Last
     };
 
     enum class EDateTimeId : uint8_t

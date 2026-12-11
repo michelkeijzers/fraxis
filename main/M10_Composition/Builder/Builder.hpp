@@ -6,7 +6,6 @@
 class DiagnosticsManager;
 class I2cInputQueue;
 class I2cOutputQueue;
-class SevenSegmentsDisplaysQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
 
@@ -41,12 +40,6 @@ namespace M50::I2c
 namespace M60::I2c
 {
     class I2cTaskDeviceDriversDelegate;
-}
-
-namespace M60::SevenSegmentsDisplays
-{
-    class ITm1637DeviceDriver;
-    class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
 }
 
 namespace M80::Random
@@ -139,14 +132,10 @@ protected:
     virtual void BuildDomainModelsQueueProcessorsContext(
         I2cInputQueue& i2cInputQueue,
         I2cOutputQueue& i2cOutputQueue,
-        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         SpiInputQueue& spiInputQueue,
         SpiOutputQueue& spiOutputQueue,
         M40::I2c::Lcd2004& lcd2004,
         M40::I2c::IoPins& ioPins,
-        M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
-        M40::SevenSegmentsDisplays::Tm1637& tm1637Player1,
-        M40::SevenSegmentsDisplays::Tm1637& tm1637Player2,
         M40::Spi::MicroSdCard& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
@@ -158,9 +147,6 @@ protected:
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
         M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,
-        M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637CentralPanel,
-        M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player1,
-        M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player2,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::Time::ITimeUtilities& timeUtilities);
@@ -169,11 +155,8 @@ protected:
     
     virtual void BuildTasksContext(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& sevenSegmentsQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
-            sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M80::Random::IRandom& random,
         M90::Assert::IAssert& assert,

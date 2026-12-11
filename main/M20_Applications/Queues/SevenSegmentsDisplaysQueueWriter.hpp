@@ -2,7 +2,7 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 #include "../../M30_Messages/Types.hpp"
-#include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
+#include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637Array.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include <cstdint>
 #include <string>

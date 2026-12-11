@@ -9,17 +9,13 @@ namespace M60::SevenSegmentsDisplays
 {
     SevenSegmentsDisplaysTaskDeviceDriversDelegate::
         SevenSegmentsDisplaysTaskDeviceDriversDelegate(
-            ITm1637DeviceDriver& tm1637DeviceDriverCentralPanel,
-            ITm1637DeviceDriver& tm1637DeviceDriverPlayer1,
-            ITm1637DeviceDriver& tm1637DeviceDriverPlayer2,
+            Tm1637DeviceDriverArray& tm1637DeviceDriverArray,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::Time::ITimeUtilities& timeUtilities)
     : 
         TaskDeviceDriversDelegate(assert, log),
-        _tm1637DeviceDriverCentralPanel(tm1637DeviceDriverCentralPanel),
-        _tm1637DeviceDriverPlayer1(tm1637DeviceDriverPlayer1),
-        _tm1637DeviceDriverPlayer2(tm1637DeviceDriverPlayer2),
+        _tm1637DeviceDrivers(tm1637DeviceDriverArray),
         _assert(assert),
         _timeUtilities(timeUtilities),
         _lastTm1637WriteUs(0),
@@ -51,32 +47,10 @@ namespace M60::SevenSegmentsDisplays
         }
     }
 
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver& 
+    M60::SevenSegmentsDisplays::Tm1637DeviceDriver& 
         SevenSegmentsDisplaysTaskDeviceDriversDelegate::GetTm1637DeviceDriverId(
-            Types::ETm1637Id tm1637id)
+            Types::ETm1637Id tm1637Id)
     {
-        using enum Types::ETm1637Id;
-
-        M60::SevenSegmentsDisplays::ITm1637DeviceDriver* deviceDriver = nullptr;
-
-        switch (tm1637id)
-        {
-        case CentralPanel: 
-            deviceDriver = &_tm1637DeviceDriverCentralPanel;
-            break;
-
-        case Player1:  
-            deviceDriver = &_tm1637DeviceDriverPlayer1;
-            break;
-
-        case Player2:    
-            deviceDriver = &_tm1637DeviceDriverPlayer2;
-            break;
-
-        default:
-            _assert.Fail(Types::ETaskId::System, "Illegal TM1637 ID");
-        }
-
-        return *deviceDriver;
+        return *_tm1637DeviceDrivers[static_cast<uint8_t>(tm1637Id)];
     }
 }

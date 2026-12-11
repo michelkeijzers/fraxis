@@ -1,8 +1,9 @@
 #pragma once
 
+#include "Tm1637DeviceDriverArray.hpp"
 #include "../TaskDeviceDriversDelegate.hpp"
-#include "../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
 #include "../../M30_Messages/Types.hpp"
+#include "../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
 #include <cstdint>
 #include <chrono>
 
@@ -38,9 +39,7 @@ namespace M60::SevenSegmentsDisplays
         static constexpr uint32_t TM1637_WRITE_DISPLAY_FREQUENCY = 180; // Hz
 
         SevenSegmentsDisplaysTaskDeviceDriversDelegate(
-            ITm1637DeviceDriver& tm1637DeviceDriverCentralPanel,
-            ITm1637DeviceDriver& tm1637DeviceDriverPlayer1,
-            ITm1637DeviceDriver& tm1637DeviceDriverPlayer2,
+            M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray& tm1637DeviceDriverArray,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::Time::ITimeUtilities& timeUtilities);
@@ -64,13 +63,9 @@ namespace M60::SevenSegmentsDisplays
         void Run();
 
     private:
-        ITm1637DeviceDriver& _tm1637DeviceDriverCentralPanel;
+        M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray& _tm1637DeviceDrivers;
 
-        ITm1637DeviceDriver& _tm1637DeviceDriverPlayer1;
-
-        ITm1637DeviceDriver& _tm1637DeviceDriverPlayer2;
-
-        ITm1637DeviceDriver& GetTm1637DeviceDriverId(
+        Tm1637DeviceDriver& GetTm1637DeviceDriverId(
             Types::ETm1637Id tm1637id);
 
         M90::Assert::IAssert& _assert;

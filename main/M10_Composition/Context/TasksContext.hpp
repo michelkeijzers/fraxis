@@ -5,7 +5,6 @@
 class ApplicationsTask;
 class I2cTask;
 class SpiTask;
-class SevenSegmentsDisplaysTask;
 
 class TasksContext
 {
@@ -31,8 +30,7 @@ public:
     void Set(
         std::unique_ptr<ApplicationsTask> applicationsTask,
         std::unique_ptr<I2cTask> i2cTask,
-        std::unique_ptr<SpiTask> spiTask,
-        std::unique_ptr<SevenSegmentsDisplaysTask> sevenSegmentsDisplaysTask);
+        std::unique_ptr<SpiTask> spiTask);
 
     ApplicationsTask& GetApplicationsTask();
     
@@ -40,14 +38,10 @@ public:
     
     SpiTask& GetSpiTask();
     
-    SevenSegmentsDisplaysTask& GetSevenSegmentsDisplaysTask();
-
 private:
     std::unique_ptr<ApplicationsTask> _applicationsTask;
     
     std::unique_ptr<I2cTask> _i2cTask;
     
     std::unique_ptr<SpiTask> _spiTask;
-    
-    std::unique_ptr<SevenSegmentsDisplaysTask> _sevenSegmentsDisplaysTask;
 };

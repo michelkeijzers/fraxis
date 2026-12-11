@@ -1,0 +1,14 @@
+#pragma once
+
+#include "../../../M30_Messages/Types.hpp"
+#include <array>
+#include <memory>
+
+namespace M50::SevenSegmentsDisplays
+{
+    class Tm1637DeviceModel;
+
+    using Tm1637DeviceModelArray = std::array<
+        std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel>,
+        static_cast<uint8_t>(Types::ETm1637Id::Last)>;
+}

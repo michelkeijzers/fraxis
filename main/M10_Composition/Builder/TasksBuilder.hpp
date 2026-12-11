@@ -10,7 +10,6 @@
 
     class ApplicationsTask;
     class I2cTask;
-    class SevenSegmentsDisplaysTask;
     class SpiTask;
 
     namespace M40::I2c
@@ -19,11 +18,6 @@
         class IoPins;
         class Lcd2004;
     } 
-
-    namespace M40::SevenSegmentsDisplays
-    {
-        class SevenSegmentsDisplaysQueueReader;
-    }
 
     namespace M40::Spi
     {
@@ -46,12 +40,6 @@
     namespace M60::Spi
     {
         class SpiTaskDeviceDriversDelegate;
-    }
-
-    namespace M60::SevenSegmentsDisplays
-    {
-        class ITm1637DeviceDriver;
-        class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
     }
 
     namespace M80::Random
@@ -121,12 +109,8 @@
 
     void BuildTasksContext(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
-            sevenSegmentsDisplaysQueueReader,
         M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
-            sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M80::Random::IRandom& random,
         M90::Assert::IAssert& assert,
@@ -151,14 +135,6 @@ private:
     std::unique_ptr<I2cTask> CreateI2cTask(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-
-    std::unique_ptr<SevenSegmentsDisplaysTask> CreateSevenSegmentsDisplaysTask(
-        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
-            sevenSegmentsDisplaysQueueReader,
-        M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
-            sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 

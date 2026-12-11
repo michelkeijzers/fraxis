@@ -13,11 +13,9 @@
 #include "../M20_Applications/ApplicationsTask.hpp"
 #include "../M40_DomainModels/I2c/IoPins/IoPins.hpp"
 #include "../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
-#include "../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
 #include "../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
 #include "../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
-#include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Ds3231/IDs3231DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
@@ -25,7 +23,6 @@
 #include "../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Lcd2004/ILcd2004DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Mcp23017/IMcp23017DeviceDriver.hpp"
-#include "../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../M80_Services/Nvs/INvs.hpp"
@@ -164,18 +161,6 @@ void Orchestrator::InitializeDeviceModels()
     mcp23017DeviceModel.SetI2cAddress(DeviceSettings::I2C_ADDRESS_MCP23017);
     deviceModels.GetMcp23017DeviceModel().Initialize();
 
-    deviceModels.GetSpecificTypedTm1637DeviceModelCentralPanel().SetNumberOfDigits(
-        DeviceSettings::TM1637_CENTRAL_PANEL_NUMBER_OF_DIGITS);
-    deviceModels.GetTm1637DeviceModelCentralPanel().Initialize();
-
-    deviceModels.GetSpecificTypedTm1637DeviceModelPlayer1().SetNumberOfDigits(
-        DeviceSettings::TM1637_PLAYERS_NUMBER_OF_DIGITS);
-    deviceModels.GetTm1637DeviceModelPlayer1().Initialize();
-
-    deviceModels.GetSpecificTypedTm1637DeviceModelPlayer2().SetNumberOfDigits(
-        DeviceSettings::TM1637_PLAYERS_NUMBER_OF_DIGITS);
-    deviceModels.GetTm1637DeviceModelPlayer2().Initialize();
-
     // TODO SD Init
     deviceModels.GetMicroSdCardDeviceModel().Initialize();
 }
@@ -195,12 +180,6 @@ void Orchestrator::InitializeDevicesDrivers()
         contextRef.GetDeviceDrivers().GetMcp23017DeviceDriver());
     mcp23017DeviceDriver.Initialize();
 
-    deviceDriversContext.GetTm1637DeviceDriverCentralPanel().Initialize();
-
-    deviceDriversContext.GetTm1637DeviceDriverPlayer1().Initialize();
-
-    deviceDriversContext.GetTm1637DeviceDriverPlayer2().Initialize();
-
     deviceDriversContext.GetSpiTypedSpiDeviceDriver().Initialize();
 
     // DS3231 RTC.
@@ -218,19 +197,15 @@ void Orchestrator::InitializeTasks()
     auto& i2cTask = contextRef.GetTasks().GetI2cTask();
     i2cTask.Initialize();
 
-    auto& sevenSegmentsDisplaysTask = contextRef.GetTasks().GetSevenSegmentsDisplaysTask();
-    sevenSegmentsDisplaysTask.Initialize();
-
     auto& spiTask = contextRef.GetTasks().GetSpiTask();
     spiTask.Initialize();
 
-    contextRef.GetDiagnosticsContext().Initialize();
-
     applicationsTask.Initialize();
 
-    contextRef.GetPassiveBuzzerContext().Initialize();
-
+    contextRef.GetDiagnosticsContext().Initialize();
     contextRef.GetLedStripsContext().Initialize();
+    contextRef.GetPassiveBuzzerContext().Initialize();
+    contextRef.GetSevenSegmentsDisplaysContext().Initialize();
 }
 
 void Orchestrator::StartTasks()
@@ -245,17 +220,13 @@ void Orchestrator::StartTasks()
     auto& i2cTask = contextRef.GetTasks().GetI2cTask();
     i2cTask.GetRtosTask().Start();
 
-    auto& sevenSegmentsDisplaysTask = contextRef.GetTasks().GetSevenSegmentsDisplaysTask();
-    sevenSegmentsDisplaysTask.GetRtosTask().Start();
-
     auto& spiTask = contextRef.GetTasks().GetSpiTask();
     spiTask.GetRtosTask().Start();
         
     contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();
-
-    contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
-
     contextRef.GetLedStripsContext().GetTask().GetRtosTask().Start();
+    contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
+    contextRef.GetSevenSegmentsDisplaysContext().GetTask().GetRtosTask().Start();
 
     _context->GetUtilities().GetLog().Exit(Types::ETaskId::System, "Orchestrator::StartTasks()");
 }

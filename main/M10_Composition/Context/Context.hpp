@@ -12,6 +12,7 @@
 #include "Diagnostics/DiagnosticsContext.hpp"
 #include "LedStrips/LedStripsContext.hpp"
 #include "PassiveBuzzer/PassiveBuzzerContext.hpp"
+#include "SevenSegmentsDisplays/SevenSegmentsDisplaysContext.hpp"
 #include <memory>
 
 
@@ -58,6 +59,8 @@ public:
 
     PassiveBuzzerContext& GetPassiveBuzzerContext();
 
+    SevenSegmentsDisplaysContext& GetSevenSegmentsDisplaysContext();
+
 private:
     UtilitiesContext _utilitiesContext;
 
@@ -83,4 +86,5 @@ private:
 
     PassiveBuzzerContext _passiveBuzzerContext;
 
+    SevenSegmentsDisplaysContext _sevenSegmentsDisplaysContext;
 };

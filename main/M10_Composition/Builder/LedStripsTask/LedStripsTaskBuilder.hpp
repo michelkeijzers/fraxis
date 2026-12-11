@@ -10,11 +10,6 @@ namespace M40::LedStrips
     class LedStripsQueueReader;
 }
 
-namespace M60::Ws28xx
-{
-    class Ws28xxTaskDeviceDriversDelegate;
-}
-
 namespace M80::Rmt
 {
     class IRmt;

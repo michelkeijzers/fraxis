@@ -3,16 +3,15 @@
 #include "DiagnosticsTask/DiagnosticsTaskBuilder.hpp"
 #include "LedStripsTask/LedStripsTaskBuilder.hpp"
 #include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
+#include "SevenSegmentsDisplaysTask/SevenSegmentsDisplaysTaskBuilder.hpp"
 #include "../Context/TaskDeviceDriversDelegatesContext.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
-#include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M20_Applications/ApplicationsTask.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
-#include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Joystick.hpp"
@@ -27,11 +26,9 @@
 #include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
-#include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
-#include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M81_RtosServices/Rtos/Rtos.hpp"
 #include "../../M81_RtosServices/RtosTask/RtosTask.hpp"
 #include "../../M90_Utilities/Algorithm/Algorithm.hpp"
@@ -150,6 +147,17 @@ void Builder::Build()
         log,
         stringUtilities);
 
+    SevenSegmentsDisplaysTaskBuilder sevenSegmentsDisplaysTaskBuilder;
+    sevenSegmentsDisplaysTaskBuilder.Build(
+        GetContext().GetServices().GetRtos(),
+        GetContext().GetSevenSegmentsDisplaysContext(),
+        GetContext().GetDiagnosticsContext().GetWatchDog(),
+        GetContext().GetServices().GetGpio(),
+        assert,
+        log,
+        stringUtilities, 
+        timeUtilities);
+
     // Queues are built before M60 as M60 makes use of queues.
     BuildQueuesContext();
 
@@ -167,14 +175,10 @@ void Builder::Build()
     BuildDomainModelsQueueProcessorsContext(
         GetContext().GetQueues().GetI2cInputQueue(),
         GetContext().GetQueues().GetI2cOutputQueue(),
-        GetContext().GetQueues().GetSevenSegmentsDisplaysQueue(),
         GetContext().GetQueues().GetSpiInputQueue(),
         GetContext().GetQueues().GetSpiOutputQueue(),
         GetContext().GetDomainModels().GetLcd2004(),
         GetContext().GetDomainModels().GetIoPins(),
-        GetContext().GetDomainModels().GetTm1637CentralPanel(),
-        GetContext().GetDomainModels().GetTm1637Player1(),
-        GetContext().GetDomainModels().GetTm1637Player2(),
         GetContext().GetDomainModels().GetMicroSdCard(),
         assert,
         log,
@@ -186,9 +190,6 @@ void Builder::Build()
         GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
         GetContext().GetDeviceDrivers().GetSpecificTypedLcd2004DeviceDriver(),
         GetContext().GetDeviceDrivers().GetSpecificTypedMcp23017DeviceDriver(),
-        GetContext().GetDeviceDrivers().GetSpecificTypedTm1637DeviceDriverCentralPanel(),
-        GetContext().GetDeviceDrivers().GetSpecificTypedTm1637DeviceDriverPlayer1(),
-        GetContext().GetDeviceDrivers().GetSpecificTypedTm1637DeviceDriverPlayer2(),
         assert,
         log,
         timeUtilities);
@@ -200,10 +201,8 @@ void Builder::Build()
 
     BuildTasksContext(
         domainModelsQueueProcessorsContext.GetI2cOutputQueueReader(),
-        domainModelsQueueProcessorsContext.GetSevenSegmentsDisplaysQueueReader(),
         domainModelsQueueProcessorsContext.GetSpiOutputQueueReader(),
         taskDeviceDriversDelegatesContext.GetI2cTaskDeviceDriversDelegate(),
-        taskDeviceDriversDelegatesContext.GetSevenSegmentsDisplaysTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetSpiTaskDeviceDriversDelegate(),
         random,
         assert,
@@ -281,27 +280,6 @@ void Builder::BuildDomainModelsContext(
             assert, 
             log));
 
-     GetContext().GetDomainModels().SetTm1637CentralPanel(
-         std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
-            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelCentralPanel(),
-            GetContext().GetDeviceModels().GetTm1637DeviceModelCentralPanel(),
-            assert, 
-            log));
-
-     GetContext().GetDomainModels().SetTm1637Player1(
-        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
-            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1(),
-            GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer1(),
-            assert,
-            log));
-
-     GetContext().GetDomainModels().SetTm1637Player2(
-        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
-            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2(),
-            GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer2(),
-            assert, 
-            log));
-
     GetContext().GetDomainModels().SetMicroSdCard(
         std::make_unique<M40::Spi::MicroSdCard>(
             GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
@@ -320,14 +298,10 @@ void Builder::BuildDomainModelsContext(
 void Builder::BuildDomainModelsQueueProcessorsContext(
     I2cInputQueue& i2cInputQueue,
     I2cOutputQueue& i2cOutputQueue,
-    SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
     SpiInputQueue& spiInputQueue,
     SpiOutputQueue& spiOutputQueue,
     M40::I2c::Lcd2004& lcd2004,
     M40::I2c::IoPins& ioPins,
-    M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
-    M40::SevenSegmentsDisplays::Tm1637 &tm1637Player1,
-    M40::SevenSegmentsDisplays::Tm1637 &tm1637Player2,
     M40::Spi::MicroSdCard& microSdCard,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
@@ -347,14 +321,6 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             i2cOutputQueue,
             lcd2004,
             ioPins),
-        std::make_unique<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>(
-            assert,
-            log,
-            stringUtilities,
-            sevenSegmentsDisplaysQueue,
-            tm1637CentralPanel,
-            tm1637Player1,
-            tm1637Player2),
         std::make_unique<M40::Spi::SpiInputQueueWriter>(
             assert,
             log,
@@ -376,9 +342,6 @@ void Builder::BuildTaskDeviceDriversDelegates(
     M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
     M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
     M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637CentralPanel,
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player1,
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver& tm1637Player2,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::Time::ITimeUtilities& timeUtilities)
@@ -393,14 +356,6 @@ void Builder::BuildTaskDeviceDriversDelegates(
             assert,
             log,
             timeUtilities),
-        std::make_unique<
-            M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate>(
-                tm1637CentralPanel,
-                tm1637Player1,
-                tm1637Player2,
-                assert,
-                log,
-                timeUtilities),
         std::make_unique<M60::Spi::SpiTaskDeviceDriversDelegate>(
             assert,
             log));
@@ -419,18 +374,6 @@ void Builder::BuildDeviceModelsContext(
             containerUtilities,
             stringUtilities),
         std::make_unique<M50::I2c::Mcp23017DeviceModel>(assert, log, stringUtilities),
-        std::make_unique<M50::SevenSegmentsDisplays::Tm1637DeviceModel>(
-            assert, 
-            log, 
-            stringUtilities),
-        std::make_unique<M50::SevenSegmentsDisplays::Tm1637DeviceModel>(
-            assert, 
-            log, 
-            stringUtilities),
-        std::make_unique<M50::SevenSegmentsDisplays::Tm1637DeviceModel>(
-            assert, 
-            log, 
-            stringUtilities),
         std::make_unique<M50::Spi::MicroSdCardDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2c::Ds3231DeviceModel>(
             GetContext().GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver(), 
@@ -475,38 +418,6 @@ void Builder::BuildDeviceDriversContext(
             assert, 
             stringUtilities));
 
-    // Seven Segments Displays.
-    M80::Gpio::IGpio& gpio = GetContext().GetServices().GetGpio();
-    deviceDriversContext.SetTm1637CentralPanelDeviceDriver(
-        std::make_unique<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
-            GetContext().GetDeviceModels().GetTm1637DeviceModelCentralPanel(),
-            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelCentralPanel(),
-            DeviceSettings::PIN_TM1637_CENTRAL_PANEL_DATA, 
-            DeviceSettings::PIN_TM1637_CLOCK,
-            gpio, 
-            assert,
-            stringUtilities));
-    
-    deviceDriversContext.SetTm1637Player1DeviceDriver(
-        std::make_unique<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
-            GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer1(),
-            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1(),
-            DeviceSettings::PIN_TM1637_PLAYER_1_DATA,
-            DeviceSettings::PIN_TM1637_CLOCK,
-            gpio,
-            assert,
-            stringUtilities));
-    
-    deviceDriversContext.SetTm1637Player2DeviceDriver(
-        std::make_unique<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
-            GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer2(),
-            GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2(),
-            DeviceSettings::PIN_TM1637_PLAYER_2_DATA,
-            DeviceSettings::PIN_TM1637_CLOCK,
-            gpio,
-            assert,
-            stringUtilities));
-
     // SPI.
     deviceDriversContext.SetSpiDeviceDriver(
         std::make_unique<M60::Spi::SpiDeviceDriver>(
@@ -544,7 +455,6 @@ void Builder::BuildQueuesContext()
     auto i2cOutputQueue = std::make_unique<I2cOutputQueue>();
     auto spiInputQueue = std::make_unique<SpiInputQueue>();
     auto spiOutputQueue = std::make_unique<SpiOutputQueue>();
-    auto sevenSegmentsDisplaysQueue = std::make_unique<SevenSegmentsDisplaysQueue>();
 
     ServicesContext& servicesContext = GetContext().GetServices();
     auto dateTimeInputQueue = std::make_unique<M30::DateTime::DateTimeInputQueue>();
@@ -567,9 +477,6 @@ void Builder::BuildQueuesContext()
     auto* dateTimeOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
         M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_LENGTH,
         M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* sevenSegmentsDisplaysRtosQueue = servicesContext.GetRtos().CreateQueue(
-        SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH,
-        SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE);
 
     i2cInputQueue->SetRtosQueue(*i2cInputRtosQueue);
     i2cOutputQueue->SetRtosQueue(*i2cOutputRtosQueue);
@@ -577,26 +484,20 @@ void Builder::BuildQueuesContext()
     spiOutputQueue->SetRtosQueue(*spiOutputRtosQueue);
     dateTimeInputQueue->SetRtosQueue(*dateTimeInputRtosQueue);
     dateTimeOutputQueue->SetRtosQueue(*dateTimeOutputRtosQueue);
-    sevenSegmentsDisplaysQueue->SetRtosQueue(*sevenSegmentsDisplaysRtosQueue);
 
     GetContext().GetQueues().Set(
         std::move(i2cInputQueue),
         std::move(i2cOutputQueue),
         std::move(spiInputQueue),
         std::move(spiOutputQueue),
-        std::move(sevenSegmentsDisplaysQueue),
         std::move(dateTimeInputQueue),
         std::move(dateTimeOutputQueue));
 }
 
 void Builder::BuildTasksContext(
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader&
-        sevenSegementsDisplaysQueueReader,
     M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-    M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
-        sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
     M90::Assert::IAssert& assert,
@@ -610,10 +511,8 @@ void Builder::BuildTasksContext(
 
     tasksBuilder.BuildTasksContext(
         i2cOutputQueueReader,
-        sevenSegementsDisplaysQueueReader,
         spiOutputQueueReader,
         i2cTaskDeviceDriversDelegate,
-        sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         spiTaskDeviceDriversDelegate,
         random,
         assert,

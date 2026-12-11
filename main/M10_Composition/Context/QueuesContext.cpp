@@ -3,7 +3,6 @@
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
-#include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
 #include "../../M81_RtosServices/RtosTask/RtosTask.hpp"
@@ -12,7 +11,6 @@ QueuesContext::QueuesContext()
 :
     _i2cInputQueue(nullptr),
     _i2cOutputQueue(nullptr),
-    _sevenSegmentsDisplaysQueue(nullptr),
     _spiInputQueue(nullptr),
     _spiOutputQueue(nullptr),
     _dateTimeInputQueue(nullptr),
@@ -28,7 +26,6 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<I2cOutputQueue> i2cOutputQueue,
     std::unique_ptr<SpiInputQueue> spiInputQueue,
     std::unique_ptr<SpiOutputQueue> spiOutputQueue,
-    std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
     std::unique_ptr<M30::DateTime::DateTimeInputQueue> dateTimeInputQueue,
     std::unique_ptr<M30::DateTime::DateTimeOutputQueue> dateTimeOutputQueue)
 {
@@ -36,7 +33,6 @@ void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     _i2cOutputQueue = std::move(i2cOutputQueue);
     _spiInputQueue = std::move(spiInputQueue);
     _spiOutputQueue = std::move(spiOutputQueue);
-    _sevenSegmentsDisplaysQueue = std::move(sevenSegmentsDisplaysQueue);
     _dateTimeInputQueue = std::move(dateTimeInputQueue);
     _dateTimeOutputQueue = std::move(dateTimeOutputQueue);
 }
@@ -59,11 +55,6 @@ SpiInputQueue& QueuesContext::GetSpiInputQueue()
 SpiOutputQueue& QueuesContext::GetSpiOutputQueue() 
 {
     return *_spiOutputQueue; 
-}
-
-SevenSegmentsDisplaysQueue& QueuesContext::GetSevenSegmentsDisplaysQueue()
-{
-    return *_sevenSegmentsDisplaysQueue;
 }
 
 M30::DateTime::DateTimeInputQueue& QueuesContext::GetDateTimeInputQueue()

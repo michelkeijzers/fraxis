@@ -6,6 +6,7 @@
 #include "../M10_Composition/Context/DeviceDriversContext.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../M90_Utilities/Assert/Assert.hpp"
 #include <Windows.h>
 
@@ -162,21 +163,23 @@ namespace M70
 
     void GdiScreen::SetDeviceModels(
         ::DeviceModelsContext& deviceModelsContext, 
-        M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel)
+        M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
+        M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& tm1637DeviceModelArray)
     {
         _gdiLcd2004.SetDeviceModel(deviceModelsContext.GetSpecificTypedLcd2004DeviceModel());
         _gdiLedStrips.SetDeviceModel(ws28xxDeviceModel);
-        _gdiTm1637CentralPanel.SetDeviceModel(
-            deviceModelsContext.GetSpecificTypedTm1637DeviceModelCentralPanel());
-        _gdiTm1637Player1.SetDeviceModel(
-            deviceModelsContext.GetSpecificTypedTm1637DeviceModelPlayer1());
-        _gdiTm1637Player2.SetDeviceModel(
-            deviceModelsContext.GetSpecificTypedTm1637DeviceModelPlayer2());
         _gdiPauseLed.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
         _gdiSelectLed.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
         _gdiSetupLed.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
         _gdiPlayer1Led.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
         _gdiPlayer2Led.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
+        _gdiTm1637CentralPanel.SetDeviceModel(
+            *tm1637DeviceModelArray[static_cast<uint8_t>(Types::ETm1637Id::CentralPanel)]);
+        _gdiTm1637Player1.SetDeviceModel(
+            *tm1637DeviceModelArray[static_cast<uint8_t>(Types::ETm1637Id::Player1)]);
+        _gdiTm1637Player2.SetDeviceModel(
+            *tm1637DeviceModelArray[static_cast<uint8_t>(Types::ETm1637Id::Player2)]);
+
     }
 
     void GdiScreen::SetDeviceDrivers(

@@ -6,24 +6,6 @@ void DomainModelsContext::SetLcd2004(
     _lcd2004 = std::move(lcd2004);
 }
     
-void DomainModelsContext::SetTm1637CentralPanel(
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637CentralPanel)
-{
-    _tm1637CentralPanel = std::move(tm1637CentralPanel);
-}
-
-void DomainModelsContext::SetTm1637Player1(
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player1)
-{
-    _tm1637Player1 = std::move(tm1637Player1);
-}
-
-void DomainModelsContext::SetTm1637Player2(
-    std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637> tm1637Player2)
-{
-    _tm1637Player2 = std::move(tm1637Player2);
-}
-
 void DomainModelsContext::SetJoysticks(
     M40::I2c::IoPins::JoystickArray& joysticks)
 {
@@ -63,21 +45,6 @@ void DomainModelsContext::SetDateTime(
 M40::I2c::Lcd2004& DomainModelsContext::GetLcd2004()
 {
     return *_lcd2004;
-}
-
-M40::SevenSegmentsDisplays::Tm1637& DomainModelsContext::GetTm1637CentralPanel()
-{
-    return *_tm1637CentralPanel;
-}
-
-M40::SevenSegmentsDisplays::Tm1637& DomainModelsContext::GetTm1637Player1()
-{
-    return *_tm1637Player1;
-}
-
-M40::SevenSegmentsDisplays::Tm1637& DomainModelsContext::GetTm1637Player2()
-{
-    return *_tm1637Player2;
 }
 
 M40::I2c::IoPins::JoystickArray& DomainModelsContext::GetJoysticks()

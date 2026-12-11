@@ -2,7 +2,6 @@
 #include "../Context/Context.hpp"
 #include "../Context/ServicesContext.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
-#include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M20_Applications/ApplicationsTask.hpp"
@@ -20,12 +19,8 @@ TasksBuilder::TasksBuilder(
 
 void TasksBuilder::BuildTasksContext(
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
-        sevenSegmentsDisplaysQueueReader,
     M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-    M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
-        sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
     M90::Assert::IAssert& assert,
@@ -50,12 +45,6 @@ void TasksBuilder::BuildTasksContext(
         assert,
         log);
 
-    auto sevenSegmentsDisplaysTask = CreateSevenSegmentsDisplaysTask(
-        sevenSegmentsDisplaysQueueReader,
-        sevenSegmentsDisplaysTaskDeviceDriversDelegate,
-        assert,
-        log);
-
     auto spiTask = CreateSpiTask(
         spiOutputQueueReader,
         spiTaskDeviceDriversDelegate,
@@ -65,8 +54,7 @@ void TasksBuilder::BuildTasksContext(
     _context.GetTasks().Set(
         std::move(applicationsTask),
         std::move(i2cTask),
-        std::move(spiTask),
-        std::move(sevenSegmentsDisplaysTask));
+        std::move(spiTask));
 }
 
 std::unique_ptr<ApplicationsTask> TasksBuilder::CreateApplicationsTask(
@@ -141,39 +129,6 @@ std::unique_ptr<I2cTask> TasksBuilder::CreateI2cTask(
     i2cTaskRef.SetRtosTask(*i2cRtosTask);
 
     return i2cTask;
-}
-
-std::unique_ptr<SevenSegmentsDisplaysTask> TasksBuilder::CreateSevenSegmentsDisplaysTask(
-    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
-        sevenSegmentsDisplaysQueueReader,
-    M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
-        sevenSegmentsDisplaysTaskDeviceDriversDelegate,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-{
-    constexpr const char* TASK_NAME = "Seven Segments Displays Task";
-    constexpr uint16_t TASK_STACK_SIZE = 4096;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
-
-    auto sevenSegmentsDisplaysTask = std::make_unique<SevenSegmentsDisplaysTask>(
-        sevenSegmentsDisplaysQueueReader,
-        sevenSegmentsDisplaysTaskDeviceDriversDelegate,
-        assert,
-        log);
-    auto& sevenSegmentsDisplaysTaskRef = *sevenSegmentsDisplaysTask;
-
-    ServicesContext& servicesContext = _context.GetServices();
-    M81::RtosTask::IRtosTask* sevenSegmentsDisplaysRtosTask = servicesContext.GetRtos().CreateTask(
-        SevenSegmentsDisplaysTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        sevenSegmentsDisplaysTask.get());
-    sevenSegmentsDisplaysTaskRef.SetRtosTask(*sevenSegmentsDisplaysRtosTask);
-
-    return sevenSegmentsDisplaysTask;
 }
 
 std::unique_ptr<SpiTask> TasksBuilder::CreateSpiTask(
