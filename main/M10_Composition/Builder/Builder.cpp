@@ -1,15 +1,13 @@
 #include "Builder.hpp"
 #include "TasksBuilder.hpp"
-#include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
+#include "DiagnosticsTask/DiagnosticsTaskBuilder.hpp"
 #include "LedStripsTask/LedStripsTaskBuilder.hpp"
+#include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
 #include "../Context/TaskDeviceDriversDelegatesContext.hpp"
-#include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
-#include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M20_Applications/ApplicationsTask.hpp"
-#include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
@@ -122,10 +120,14 @@ void Builder::Build()
 
     BuildServicesContext();
 
-    BuildSystemContext(
-        GetContext().GetServices().GetUart(),
+    DiagnosticsTaskBuilder diagnosticsTaskBuilder;
+    diagnosticsTaskBuilder.Build(
+        GetContext().GetServices().GetRtos(),
+        GetContext().GetDiagnosticsContext(),
+        GetContext().GetDiagnosticsContext().GetWatchDog(),
         assert,
-        stringUtilities,
+        log,
+        stringUtilities, 
         timeUtilities);
 
     LedStripsTaskBuilder ledStripsTaskBuilder;
@@ -133,7 +135,7 @@ void Builder::Build()
         GetContext().GetServices().GetRtos(),
         GetContext().GetServices().GetRmt(),
         GetContext().GetLedStripsContext(), 
-        GetContext().GetSystemContext().GetWatchDog(),
+        GetContext().GetDiagnosticsContext().GetWatchDog(),
         algorithm,
         assert,
         log,
@@ -143,13 +145,13 @@ void Builder::Build()
     passiveBuzzerTaskBuilder.Build(
         GetContext().GetServices().GetRtos(),
         GetContext().GetPassiveBuzzerContext(),
-        GetContext().GetSystemContext().GetWatchDog(),
+        GetContext().GetDiagnosticsContext().GetWatchDog(),
         assert,
         log,
         stringUtilities);
 
     // Queues are built before M60 as M60 makes use of queues.
-    BuildQueuesContext(assert, log, stringUtilities);
+    BuildQueuesContext();
 
     auto& servicesContext = GetContext().GetServices();
     M80::Random::IRandom& random = servicesContext.GetRandom();
@@ -163,9 +165,6 @@ void Builder::Build()
         log);
 
     BuildDomainModelsQueueProcessorsContext(
-        GetContext().GetQueues().GetDiagnosticsQueue(),
-        GetContext().GetSystemContext().GetWatchDog(),
-        GetContext().GetSystemContext().GetDiagnosticsManager(),
         GetContext().GetQueues().GetI2cInputQueue(),
         GetContext().GetQueues().GetI2cOutputQueue(),
         GetContext().GetQueues().GetSevenSegmentsDisplaysQueue(),
@@ -200,8 +199,6 @@ void Builder::Build()
         GetContext().GetDomainModelsQueueProcessorsContext();
 
     BuildTasksContext(
-        GetContext().GetSystemContext().GetWatchDog(),
-        GetContext().GetDomainModelsQueueProcessorsContext().GetDiagnosticsQueueReader(),
         domainModelsQueueProcessorsContext.GetI2cOutputQueueReader(),
         domainModelsQueueProcessorsContext.GetSevenSegmentsDisplaysQueueReader(),
         domainModelsQueueProcessorsContext.GetSpiOutputQueueReader(),
@@ -209,7 +206,6 @@ void Builder::Build()
         taskDeviceDriversDelegatesContext.GetSevenSegmentsDisplaysTaskDeviceDriversDelegate(),
         taskDeviceDriversDelegatesContext.GetSpiTaskDeviceDriversDelegate(),
         random,
-        GetContext().GetServices().GetUart(),
         assert,
         containerUtilities,
         log,
@@ -322,9 +318,6 @@ void Builder::BuildDomainModelsContext(
 }
 
 void Builder::BuildDomainModelsQueueProcessorsContext(
-    DiagnosticsQueue& diagnosticsQueue,
-    WatchDog& watchDog,
-    DiagnosticsManager& diagnosticsManager,
     I2cInputQueue& i2cInputQueue,
     I2cOutputQueue& i2cOutputQueue,
     SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
@@ -341,13 +334,6 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
     M90::String::IStringUtilities& stringUtilities)
 {
     GetContext().GetDomainModelsQueueProcessorsContext().Set(
-        std::make_unique<DiagnosticsQueueReader>(
-            diagnosticsQueue,
-            watchDog,
-            diagnosticsManager,
-            assert,
-            log,
-            stringUtilities),
         std::make_unique<M40::I2c::I2cInputQueueWriter>(
             assert,
             log,
@@ -552,16 +538,12 @@ void Builder::BuildDeviceDriversContext(
             stringUtilities));
 }
 
-void Builder::BuildQueuesContext(
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::String::IStringUtilities& stringUtilities)
+void Builder::BuildQueuesContext()
 {
     auto i2cInputQueue = std::make_unique<I2cInputQueue>();
     auto i2cOutputQueue = std::make_unique<I2cOutputQueue>();
     auto spiInputQueue = std::make_unique<SpiInputQueue>();
     auto spiOutputQueue = std::make_unique<SpiOutputQueue>();
-    auto diagnosticsQueue = std::make_unique<DiagnosticsQueue>();
     auto sevenSegmentsDisplaysQueue = std::make_unique<SevenSegmentsDisplaysQueue>();
 
     ServicesContext& servicesContext = GetContext().GetServices();
@@ -579,9 +561,6 @@ void Builder::BuildQueuesContext(
     auto* spiOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
         SpiOutputQueue::MESSAGE_QUEUE_LENGTH, 
         SpiOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* diagnosticsRtosQueue = servicesContext.GetRtos().CreateQueue(
-        DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
-        DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* dateTimeInputRtosQueue = servicesContext.GetRtos().CreateQueue(
         M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_LENGTH,
         M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
@@ -596,29 +575,21 @@ void Builder::BuildQueuesContext(
     i2cOutputQueue->SetRtosQueue(*i2cOutputRtosQueue);
     spiInputQueue->SetRtosQueue(*spiInputRtosQueue);
     spiOutputQueue->SetRtosQueue(*spiOutputRtosQueue);
-    diagnosticsQueue->SetRtosQueue(*diagnosticsRtosQueue);
     dateTimeInputQueue->SetRtosQueue(*dateTimeInputRtosQueue);
     dateTimeOutputQueue->SetRtosQueue(*dateTimeOutputRtosQueue);
     sevenSegmentsDisplaysQueue->SetRtosQueue(*sevenSegmentsDisplaysRtosQueue);
-
-    auto diagnosticsQueueWriter = std::make_unique<DiagnosticsQueueWriter>(
-        *diagnosticsQueue, assert, log, stringUtilities);
 
     GetContext().GetQueues().Set(
         std::move(i2cInputQueue),
         std::move(i2cOutputQueue),
         std::move(spiInputQueue),
         std::move(spiOutputQueue),
-        std::move(diagnosticsQueue),
-        std::move(diagnosticsQueueWriter),
         std::move(sevenSegmentsDisplaysQueue),
         std::move(dateTimeInputQueue),
         std::move(dateTimeOutputQueue));
 }
 
 void Builder::BuildTasksContext(
-    WatchDog& watchDog,
-    DiagnosticsQueueReader& diagnosticsQueueReader,
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader&
         sevenSegementsDisplaysQueueReader,
@@ -628,7 +599,6 @@ void Builder::BuildTasksContext(
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
-    M80::Uart::IUart& uart,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
     M90::Log::ILog& log,
@@ -639,8 +609,6 @@ void Builder::BuildTasksContext(
     TasksBuilder tasksBuilder(GetContext());
 
     tasksBuilder.BuildTasksContext(
-        watchDog, 
-        diagnosticsQueueReader,
         i2cOutputQueueReader,
         sevenSegementsDisplaysQueueReader,
         spiOutputQueueReader,
@@ -648,24 +616,10 @@ void Builder::BuildTasksContext(
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         spiTaskDeviceDriversDelegate,
         random,
-        uart,
         assert,
         containerUtilities,
         log,
         mathUtilities,
         stringUtilities,
         timeUtilities);
-}
-void Builder::BuildSystemContext(
-    M80::Uart::IUart& uart, 
-    M90::Assert::IAssert& assert,
-    M90::String::IStringUtilities& stringUtilities,
-    M90::Time::ITimeUtilities& timeUtilities)
-{
-    auto diagnosticsManager = std::make_unique<DiagnosticsManager>(uart, assert, stringUtilities);
-    auto watchDog = std::make_unique<WatchDog>(*diagnosticsManager, timeUtilities);
-
-    GetContext().GetSystemContext().Set(
-        std::move(watchDog),
-        std::move(diagnosticsManager));
 }

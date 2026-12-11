@@ -1,0 +1,63 @@
+#pragma once
+
+#include <memory>
+
+class DiagnosticsTask;
+class DiagnosticsQueue;
+class DiagnosticsQueueReader;
+class DiagnosticsQueueWriter;
+class DiagnosticsManager;
+class WatchDog;
+
+class DiagnosticsContext
+{
+public:
+    DiagnosticsContext();
+
+    ~DiagnosticsContext();
+
+    void Initialize();
+
+    DiagnosticsTask& GetTask();
+
+    void SetTask(
+        std::unique_ptr<DiagnosticsTask> task);
+
+    DiagnosticsQueue& GetQueue();
+
+    void SetQueue(
+        std::unique_ptr<DiagnosticsQueue> queue);
+
+    DiagnosticsQueueReader& GetQueueReader();
+
+    void SetQueueReader(
+        std::unique_ptr<DiagnosticsQueueReader> queueReader);
+
+    DiagnosticsQueueWriter& GetQueueWriter();
+
+    void SetQueueWriter(
+        std::unique_ptr<DiagnosticsQueueWriter> queueWriter);
+
+    DiagnosticsManager& GetDiagnosticsManager();
+
+    void SetDiagnosticsManager(
+        std::unique_ptr<DiagnosticsManager> diagnosticsManager);
+
+    WatchDog& GetWatchDog();
+
+    void SetWatchDog(
+        std::unique_ptr<WatchDog> watchDog);
+
+private:
+    std::unique_ptr<DiagnosticsTask> _task;
+
+    std::unique_ptr<DiagnosticsQueue> _queue;
+
+    std::unique_ptr<DiagnosticsQueueReader> _queueReader;
+
+    std::unique_ptr<DiagnosticsQueueWriter> _queueWriter;
+
+    std::unique_ptr<DiagnosticsManager> _diagnosticsManager;
+
+    std::unique_ptr<WatchDog> _watchDog;
+};

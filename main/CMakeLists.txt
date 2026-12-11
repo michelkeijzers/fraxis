@@ -20,6 +20,7 @@ set(COMPONENT_SRCS
     "M10_Composition/Builder/Builder.cpp"
     "M10_Composition/Builder/EspBuilder.cpp"
     "M10_Composition/Builder/TasksBuilder.cpp"
+    "M10_Composition/Builder/DiagnosticsTask/DiagnosticsTaskBuilder.cpp"
     "M10_Composition/Builder/LedStripsTask/LedStripsTaskBuilder.cpp"
     "M10_Composition/Builder/PassiveBuzzerTask/PassiveBuzzerTaskBuilder.cpp"
     "M10_Composition/Context/Context.cpp"
@@ -32,7 +33,7 @@ set(COMPONENT_SRCS
     "M10_Composition/Context/TasksContext.cpp"
     "M10_Composition/Context/QueuesContext.cpp"
     "M10_Composition/Context/UtilitiesContext.cpp"
-    "M10_Composition/Context/SystemContext.cpp"
+    "M10_Composition/Context/Diagnostics/DiagnosticsContext.cpp"
     "M10_Composition/Context/LedStrips/LedStripsContext.cpp"
     "M10_Composition/Context/PassiveBuzzer/PassiveBuzzerContext.cpp"
     

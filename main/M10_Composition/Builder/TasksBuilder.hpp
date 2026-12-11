@@ -5,14 +5,10 @@
     class WatchDog;
     class Context;
 
-    class DiagnosticsQueue;
     class I2cOutputQueue;
     class SpiOutputQueue;
 
-    class DiagnosticsQueueReader;
-
     class ApplicationsTask;
-    class DiagnosticsTask;
     class I2cTask;
     class SevenSegmentsDisplaysTask;
     class SpiTask;
@@ -124,8 +120,6 @@
         virtual ~TasksBuilder() = default;
 
     void BuildTasksContext(
-        WatchDog& watchDog,
-        DiagnosticsQueueReader& diagnosticsQueueReader,
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
             sevenSegmentsDisplaysQueueReader,
@@ -135,7 +129,6 @@
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
         M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M80::Random::IRandom& random,
-        M80::Uart::IUart& uart,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Log::ILog& log,
@@ -154,13 +147,6 @@ private:
         M90::Math::IMathUtilities& mathUtilities,
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities);
-
-    std::unique_ptr<DiagnosticsTask> CreateDiagnosticsTask(
-        WatchDog& watchDog,
-        DiagnosticsQueueReader& diagnosticsQueueReader,
-        M80::Uart::IUart& uart,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
 
     std::unique_ptr<I2cTask> CreateI2cTask(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,

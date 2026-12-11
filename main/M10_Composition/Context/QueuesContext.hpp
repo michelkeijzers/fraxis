@@ -7,8 +7,6 @@ class I2cInputQueue;
 class I2cOutputQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
-class DiagnosticsQueue;
-class DiagnosticsQueueWriter;
 class SevenSegmentsDisplaysQueue;
 namespace M30::DateTime
 {
@@ -40,15 +38,9 @@ public:
         std::unique_ptr<I2cOutputQueue> i2cOutputQueue,
         std::unique_ptr<SpiInputQueue> spiInputQueue,
         std::unique_ptr<SpiOutputQueue> spiOutputQueue,
-        std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
-        std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
         std::unique_ptr<SevenSegmentsDisplaysQueue> sevenSegmentsDisplaysQueue,
         std::unique_ptr<M30::DateTime::DateTimeInputQueue> dateTimeInputQueue,
         std::unique_ptr<M30::DateTime::DateTimeOutputQueue> dateTimeOutputQueue);
-
-    DiagnosticsQueue& GetDiagnosticsQueue();
-
-    DiagnosticsQueueWriter& GetDiagnosticsQueueWriter();
 
     I2cInputQueue& GetI2cInputQueue();
     
@@ -65,10 +57,6 @@ public:
     M30::DateTime::DateTimeOutputQueue& GetDateTimeOutputQueue();
 
 private:
-    std::unique_ptr<DiagnosticsQueue> _diagnosticsQueue;
-
-    std::unique_ptr<DiagnosticsQueueWriter> _diagnosticsQueueWriter;
-
     std::unique_ptr<I2cInputQueue> _i2cInputQueue;
     
     std::unique_ptr<I2cOutputQueue> _i2cOutputQueue;

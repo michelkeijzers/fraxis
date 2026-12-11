@@ -1,7 +1,6 @@
 #include "TasksBuilder.hpp"
 #include "../Context/Context.hpp"
 #include "../Context/ServicesContext.hpp"
-#include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
@@ -20,8 +19,6 @@ TasksBuilder::TasksBuilder(
 }
 
 void TasksBuilder::BuildTasksContext(
-    WatchDog& watchDog,
-    DiagnosticsQueueReader& diagnosticsQueueReader,
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
         sevenSegmentsDisplaysQueueReader,
@@ -31,7 +28,6 @@ void TasksBuilder::BuildTasksContext(
         sevenSegmentsDisplaysTaskDeviceDriversDelegate,
     M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
-    M80::Uart::IUart& uart,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
     M90::Log::ILog& log,
@@ -47,13 +43,6 @@ void TasksBuilder::BuildTasksContext(
         mathUtilities,
         stringUtilities,
         timeUtilities);
-
-    auto diagnosticsTask = CreateDiagnosticsTask(
-        watchDog,
-        diagnosticsQueueReader,
-        uart,
-        assert,
-        log);
 
     auto i2cTask = CreateI2cTask(
         i2cOutputQueueReader,
@@ -77,7 +66,6 @@ void TasksBuilder::BuildTasksContext(
         std::move(applicationsTask),
         std::move(i2cTask),
         std::move(spiTask),
-        std::move(diagnosticsTask),
         std::move(sevenSegmentsDisplaysTask));
 }
 
@@ -121,39 +109,6 @@ std::unique_ptr<ApplicationsTask> TasksBuilder::CreateApplicationsTask(
     applicationsTaskRef.SetRtosTask(*applicationsRtosTask);
 
     return applicationsTask;
-}
-
-std::unique_ptr<DiagnosticsTask> TasksBuilder::CreateDiagnosticsTask(
-    WatchDog& watchDog,
-    DiagnosticsQueueReader& diagnosticsQueueReader,
-    M80::Uart::IUart& uart,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-{
-    constexpr const char* TASK_NAME = "Diagnostics Task";
-    constexpr uint16_t TASK_STACK_SIZE = 4096;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
-
-    auto diagnosticsTask = std::make_unique<DiagnosticsTask>(
-        watchDog, 
-        diagnosticsQueueReader, 
-        uart, 
-        assert, 
-        log);
-    auto& diagnosticsTaskRef = *diagnosticsTask;
-
-    ServicesContext& servicesContext = _context.GetServices();
-    M81::RtosTask::IRtosTask* diagnosticsRtosTask = servicesContext.GetRtos().CreateTask(
-        DiagnosticsTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        diagnosticsTask.get());
-    diagnosticsTaskRef.SetRtosTask(*diagnosticsRtosTask);
-
-    return diagnosticsTask;
 }
 
 std::unique_ptr<I2cTask> TasksBuilder::CreateI2cTask(

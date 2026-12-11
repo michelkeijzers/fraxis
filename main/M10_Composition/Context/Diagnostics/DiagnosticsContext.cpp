@@ -1,0 +1,90 @@
+#include "DiagnosticsContext.hpp"
+#include "../../../M00_System/Queues/DiagnosticsQueueReader.hpp"
+#include "../../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
+#include "../../../M00_System/Tasks/DiagnosticsTask.hpp"
+#include "../../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
+
+DiagnosticsContext::DiagnosticsContext()
+:
+    _task(nullptr),
+    _queue(nullptr),
+    _queueReader(nullptr),
+    _queueWriter(nullptr),
+    _diagnosticsManager(nullptr),
+    _watchDog(nullptr)
+{
+    // No functionality required.
+}
+
+DiagnosticsContext::~DiagnosticsContext() = default;
+
+void DiagnosticsContext::Initialize()
+{
+    // No functionality required.
+}
+
+DiagnosticsTask& DiagnosticsContext::GetTask()
+{
+    return *_task;
+}
+
+void DiagnosticsContext::SetTask(
+    std::unique_ptr<DiagnosticsTask> task)
+{
+    _task = std::move(task);
+}
+
+DiagnosticsQueue& DiagnosticsContext::GetQueue()
+{
+    return *_queue;
+}
+
+void DiagnosticsContext::SetQueue(
+    std::unique_ptr<DiagnosticsQueue> queue)
+{
+    _queue = std::move(queue);
+}
+
+DiagnosticsQueueReader& DiagnosticsContext::GetQueueReader()
+{
+    return *_queueReader;
+}
+
+void DiagnosticsContext::SetQueueReader(
+    std::unique_ptr<DiagnosticsQueueReader> queueReader)
+{
+    _queueReader = std::move(queueReader);
+}
+
+DiagnosticsQueueWriter& DiagnosticsContext::GetQueueWriter()
+{
+    return *_queueWriter;
+}
+
+void DiagnosticsContext::SetQueueWriter(
+    std::unique_ptr<DiagnosticsQueueWriter> queueWriter)
+{
+    _queueWriter = std::move(queueWriter);
+}
+
+DiagnosticsManager& DiagnosticsContext::GetDiagnosticsManager()
+{
+    return *_diagnosticsManager;
+}
+
+void DiagnosticsContext::SetDiagnosticsManager(
+    std::unique_ptr<DiagnosticsManager> diagnosticsManager)
+{
+    _diagnosticsManager = std::move(diagnosticsManager);
+}
+
+WatchDog& DiagnosticsContext::GetWatchDog()
+{
+    return *_watchDog;
+}
+
+void DiagnosticsContext::SetWatchDog(
+    std::unique_ptr<WatchDog> watchDog)
+{
+    _watchDog = std::move(watchDog);
+}

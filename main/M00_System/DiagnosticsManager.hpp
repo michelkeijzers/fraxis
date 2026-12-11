@@ -6,11 +6,6 @@
 #include <chrono>
 #include <array>
 
-namespace M80::Uart
-{
-    class IUart;
-}
-
 namespace M90::Assert
 {
     class IAssert;
@@ -25,7 +20,6 @@ class DiagnosticsManager
 {
 public:
     DiagnosticsManager(
-        M80::Uart::IUart& uart,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities);
 
@@ -74,8 +68,6 @@ public:
         const char* text = nullptr);
 
 private:
-    M80::Uart::IUart& _uart;
-    
     M90::Assert::IAssert& _assert;
 
     M90::String::IStringUtilities& _stringUtilities;

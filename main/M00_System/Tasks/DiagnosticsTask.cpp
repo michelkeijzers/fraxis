@@ -1,31 +1,23 @@
 #include "DiagnosticsTask.hpp"
 #include "../DeviceSettings.hpp"
-#include "../../M80_Services/Uart/IUart.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 
 DiagnosticsTask::DiagnosticsTask(
     WatchDog& watchDog,
     DiagnosticsQueueReader& diagnosticsQueueReader,
-    M80::Uart::IUart& uart,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 :   
     Task(assert, log),
     _diagnosticsQueueReader(diagnosticsQueueReader),
-    _uart(uart),
     _watchDog(watchDog)
 {
     // No actions required.
 }
 
-// FORQWARD INIT TO INIT UART in Diagnocismanager (?) 
 void DiagnosticsTask::Initialize()
 {
-    _uart.Initialize(
-        DeviceSettings::UART_BAUD_RATE,
-        DeviceSettings::UART_RX_BUFFER_SIZE,
-        DeviceSettings::UART_TX_BUFFER_SIZE);
 }
 
 void DiagnosticsTask::Run()

@@ -29,7 +29,6 @@ public:
     ~DomainModelsQueueProcessorsContext() = default;
 
     void Set(
-        std::unique_ptr<DiagnosticsQueueReader> diagnosticsQueueReader,
         std::unique_ptr<M40::I2c::I2cInputQueueWriter> i2cInputQueueWriter,
         std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
         std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> 

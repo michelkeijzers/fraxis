@@ -5,7 +5,6 @@
 class ApplicationsTask;
 class I2cTask;
 class SpiTask;
-class DiagnosticsTask;
 class SevenSegmentsDisplaysTask;
 
 class TasksContext
@@ -33,7 +32,6 @@ public:
         std::unique_ptr<ApplicationsTask> applicationsTask,
         std::unique_ptr<I2cTask> i2cTask,
         std::unique_ptr<SpiTask> spiTask,
-        std::unique_ptr<DiagnosticsTask> diagnosticsTask,
         std::unique_ptr<SevenSegmentsDisplaysTask> sevenSegmentsDisplaysTask);
 
     ApplicationsTask& GetApplicationsTask();
@@ -41,8 +39,6 @@ public:
     I2cTask& GetI2cTask();
     
     SpiTask& GetSpiTask();
-    
-    DiagnosticsTask& GetDiagnosticsTask();
     
     SevenSegmentsDisplaysTask& GetSevenSegmentsDisplaysTask();
 
@@ -52,8 +48,6 @@ private:
     std::unique_ptr<I2cTask> _i2cTask;
     
     std::unique_ptr<SpiTask> _spiTask;
-    
-    std::unique_ptr<DiagnosticsTask> _diagnosticsTask;
     
     std::unique_ptr<SevenSegmentsDisplaysTask> _sevenSegmentsDisplaysTask;
 };

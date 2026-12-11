@@ -2,7 +2,6 @@
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Tasks/LedStripsTask.hpp"
-#include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M20_Applications/ApplicationsTask.hpp"
 #include "../../M81_RtosServices/RtosTask/RtosTask.hpp"
@@ -26,13 +25,11 @@ void TasksContext::Set(
     std::unique_ptr<ApplicationsTask> applicationsTask,
     std::unique_ptr<I2cTask> i2cTask,
     std::unique_ptr<SpiTask> spiTask,
-    std::unique_ptr<DiagnosticsTask> diagnosticsTask,
     std::unique_ptr<SevenSegmentsDisplaysTask> sevenSegmentsDisplaysTask)
 {
     _applicationsTask = std::move(applicationsTask);
     _i2cTask = std::move(i2cTask);
     _spiTask = std::move(spiTask);
-    _diagnosticsTask = std::move(diagnosticsTask);
     _sevenSegmentsDisplaysTask = std::move(sevenSegmentsDisplaysTask);
 }
 
@@ -49,11 +46,6 @@ I2cTask& TasksContext::GetI2cTask()
 SpiTask& TasksContext::GetSpiTask() 
 {
     return *_spiTask; 
-}
-
-DiagnosticsTask& TasksContext::GetDiagnosticsTask() 
-{
-    return *_diagnosticsTask; 
 }
 
 SevenSegmentsDisplaysTask& TasksContext::GetSevenSegmentsDisplaysTask()

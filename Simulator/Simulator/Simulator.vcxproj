@@ -172,6 +172,7 @@
     <ClInclude Include="..\..\main\M00_System\Tasks\SpiTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\WatchDog.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\Builder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Builder\DiagnosticsTask\DiagnosticsTaskBuilder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\EspBuilder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\LedStripsTask\LedStripsTaskBuilder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\PassiveBuzzerTask\PassiveBuzzerTaskBuilder.hpp" />
@@ -180,13 +181,13 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\Context.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\DeviceDriversContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\DeviceModelsContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Context\Diagnostics\DiagnosticsContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\LedStrips\LedStripsContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\PassiveBuzzer\PassiveBuzzerContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\QueuesContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\ServicesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\SystemContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\TasksContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\UtilitiesContext.hpp" />
@@ -414,6 +415,7 @@
     <ClCompile Include="..\..\main\M00_System\Tasks\SpiTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\WatchDog.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\Builder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Builder\DiagnosticsTask\DiagnosticsTaskBuilder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\EspBuilder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\LedStripsTask\LedStripsTaskBuilder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\PassiveBuzzerTask\PassiveBuzzerTaskBuilder.cpp" />
@@ -422,13 +424,13 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\Context.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\DeviceDriversContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\DeviceModelsContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Context\Diagnostics\DiagnosticsContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\LedStrips\LedStripsContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\PassiveBuzzer\PassiveBuzzerContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\QueuesContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\ServicesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\SystemContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\TasksContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\UtilitiesContext.cpp" />

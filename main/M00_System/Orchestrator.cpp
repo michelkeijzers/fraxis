@@ -124,8 +124,8 @@ void Orchestrator::LinkServicesToQueues()
     Context& contextRef = *_context;
 
     contextRef.GetUtilities().GetLog().SetDiagnostics(
-        contextRef.GetQueues().GetDiagnosticsQueue(),
-        contextRef.GetQueues().GetDiagnosticsQueueWriter());
+        contextRef.GetDiagnosticsContext().GetQueue(),
+        contextRef.GetDiagnosticsContext().GetQueueWriter());
 }
 
 void Orchestrator::InitializeServices()
@@ -224,8 +224,7 @@ void Orchestrator::InitializeTasks()
     auto& spiTask = contextRef.GetTasks().GetSpiTask();
     spiTask.Initialize();
 
-    auto& diagnosticsTask = contextRef.GetTasks().GetDiagnosticsTask();
-    diagnosticsTask.Initialize();
+    contextRef.GetDiagnosticsContext().Initialize();
 
     applicationsTask.Initialize();
 
@@ -252,8 +251,7 @@ void Orchestrator::StartTasks()
     auto& spiTask = contextRef.GetTasks().GetSpiTask();
     spiTask.GetRtosTask().Start();
         
-    auto& diagnosticsTask = contextRef.GetTasks().GetDiagnosticsTask();
-    diagnosticsTask.GetRtosTask().Start();
+    contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();
 
     contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
 

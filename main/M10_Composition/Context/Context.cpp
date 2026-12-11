@@ -52,9 +52,9 @@ QueuesContext& Context::GetQueues()
     return _queuesContext;
 }
 
-SystemContext& Context::GetSystemContext()
+DiagnosticsContext& Context::GetDiagnosticsContext()
 {
-    return _systemContext;
+    return _diagnosticsContext;
 }
 
 PassiveBuzzerContext& Context::GetPassiveBuzzerContext()

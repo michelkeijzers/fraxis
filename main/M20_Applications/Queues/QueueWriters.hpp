@@ -1,7 +1,5 @@
 #pragma once
 
-// TODO What about DiagnosticsQueueWriter? (does not exist)
-
 class I2cOutputQueueWriter;
 class LedStripsQueueWriter;
 class PassiveBuzzerQueueWriter;

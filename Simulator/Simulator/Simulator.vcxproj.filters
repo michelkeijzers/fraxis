@@ -499,9 +499,6 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.cpp">
       <Filter>main\M10_Composition\Context</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\SystemContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp">
       <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
     </ClCompile>
@@ -563,6 +560,12 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M27_Menu\MenuApplication.cpp">
       <Filter>main\M27_Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder\DiagnosticsTask\DiagnosticsTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Builder\DiagnosticsTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context\Diagnostics\DiagnosticsContext.cpp">
+      <Filter>main\M10_Composition\Context\Diagnostics</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1179,9 +1182,6 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.hpp">
       <Filter>main\M10_Composition\Context</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\SystemContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
     </ClInclude>
@@ -1283,6 +1283,12 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M27_Menu\MenuApplication.hpp">
       <Filter>main\M27_Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder\DiagnosticsTask\DiagnosticsTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Builder\DiagnosticsTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context\Diagnostics\DiagnosticsContext.hpp">
+      <Filter>main\M10_Composition\Context\Diagnostics</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1694,6 +1700,12 @@
     </Filter>
     <Filter Include="main\M27_Menu\States">
       <UniqueIdentifier>{9fa2cc48-d653-4340-92ad-057bbf6808ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Builder\DiagnosticsTask">
+      <UniqueIdentifier>{a97056b0-3e40-4ad3-83b7-1c2c9f523e5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Context\Diagnostics">
+      <UniqueIdentifier>{56ee8c28-873c-4b8b-98a6-5eb23bde2fae}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

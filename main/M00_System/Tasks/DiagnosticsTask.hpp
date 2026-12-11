@@ -5,11 +5,6 @@
 #include "../Queues/DiagnosticsQueueReader.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
 
-namespace M80::Uart
-{
-    class IUart;
-}
-
 namespace M90::Assert
 {
     class IAssert;
@@ -30,7 +25,6 @@ public:
     explicit DiagnosticsTask(
         WatchDog& watchDog,
         DiagnosticsQueueReader& diagnosticsQueueReader,
-        M80::Uart::IUart& uart,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
@@ -57,8 +51,6 @@ public:
 
 private:
     DiagnosticsQueueReader& _diagnosticsQueueReader;
-
-    M80::Uart::IUart& _uart;
 
     WatchDog& _watchDog;
 };

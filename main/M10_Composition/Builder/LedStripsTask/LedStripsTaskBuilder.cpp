@@ -89,7 +89,7 @@ void LedStripsTaskBuilder::CreateTask(
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 {
-    constexpr const char* TASK_NAME = "Passive Buzzer Task";
+    constexpr const char* TASK_NAME = "Led Strips Task";
     constexpr uint16_t TASK_STACK_SIZE = 4096;
     constexpr uint8_t TASK_PRIORITY = 3;
     constexpr uint8_t TASK_CORE = 1;
