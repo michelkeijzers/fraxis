@@ -13,6 +13,7 @@
 #include "LedStrips/LedStripsContext.hpp"
 #include "PassiveBuzzer/PassiveBuzzerContext.hpp"
 #include "SevenSegmentsDisplays/SevenSegmentsDisplaysContext.hpp"
+#include "Spi/SpiContext.hpp"
 #include <memory>
 
 
@@ -61,6 +62,8 @@ public:
 
     SevenSegmentsDisplaysContext& GetSevenSegmentsDisplaysContext();
 
+    SpiContext& GetSpiContext();
+
 private:
     UtilitiesContext _utilitiesContext;
 
@@ -87,4 +90,6 @@ private:
     PassiveBuzzerContext _passiveBuzzerContext;
 
     SevenSegmentsDisplaysContext _sevenSegmentsDisplaysContext;
+
+    SpiContext _spiContext;
 };

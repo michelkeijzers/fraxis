@@ -4,7 +4,6 @@
 
 class ApplicationsTask;
 class I2cTask;
-class SpiTask;
 
 class TasksContext
 {
@@ -29,19 +28,14 @@ public:
 
     void Set(
         std::unique_ptr<ApplicationsTask> applicationsTask,
-        std::unique_ptr<I2cTask> i2cTask,
-        std::unique_ptr<SpiTask> spiTask);
+        std::unique_ptr<I2cTask> i2cTask);
 
     ApplicationsTask& GetApplicationsTask();
     
     I2cTask& GetI2cTask();
     
-    SpiTask& GetSpiTask();
-    
 private:
     std::unique_ptr<ApplicationsTask> _applicationsTask;
     
     std::unique_ptr<I2cTask> _i2cTask;
-    
-    std::unique_ptr<SpiTask> _spiTask;
 };

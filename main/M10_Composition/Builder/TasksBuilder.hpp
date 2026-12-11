@@ -6,24 +6,16 @@
     class Context;
 
     class I2cOutputQueue;
-    class SpiOutputQueue;
 
     class ApplicationsTask;
     class I2cTask;
-    class SpiTask;
-
+    
     namespace M40::I2c
     {
         class I2cOutputQueueReader;
         class IoPins;
         class Lcd2004;
     } 
-
-    namespace M40::Spi
-    {
-        class SpiInputQueueWriter;
-        class SpiOutputQueueReader;
-    }
 
     namespace M50::I2c
     {
@@ -35,11 +27,6 @@
         class Lcd2004DeviceDriver;
         class Mcp23017DeviceDriver;
         class I2cTaskDeviceDriversDelegate;
-    }
-
-    namespace M60::Spi
-    {
-        class SpiTaskDeviceDriversDelegate;
     }
 
     namespace M80::Random
@@ -109,9 +96,7 @@
 
     void BuildTasksContext(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M80::Random::IRandom& random,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
@@ -135,12 +120,6 @@ private:
     std::unique_ptr<I2cTask> CreateI2cTask(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-
-    std::unique_ptr<SpiTask> CreateSpiTask(
-        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
-        M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 };

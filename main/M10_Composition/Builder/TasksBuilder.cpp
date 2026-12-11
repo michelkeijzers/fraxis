@@ -19,9 +19,7 @@ TasksBuilder::TasksBuilder(
 
 void TasksBuilder::BuildTasksContext(
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-    M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-    M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
@@ -45,16 +43,9 @@ void TasksBuilder::BuildTasksContext(
         assert,
         log);
 
-    auto spiTask = CreateSpiTask(
-        spiOutputQueueReader,
-        spiTaskDeviceDriversDelegate,
-        assert,
-        log);
-
     _context.GetTasks().Set(
         std::move(applicationsTask),
-        std::move(i2cTask),
-        std::move(spiTask));
+        std::move(i2cTask));
 }
 
 std::unique_ptr<ApplicationsTask> TasksBuilder::CreateApplicationsTask(
@@ -129,35 +120,4 @@ std::unique_ptr<I2cTask> TasksBuilder::CreateI2cTask(
     i2cTaskRef.SetRtosTask(*i2cRtosTask);
 
     return i2cTask;
-}
-
-std::unique_ptr<SpiTask> TasksBuilder::CreateSpiTask(
-    M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
-    M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-{
-    constexpr const char* TASK_NAME = "SPI Task";
-    constexpr uint16_t TASK_STACK_SIZE = 4096;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
-
-    auto spiTask = std::make_unique<SpiTask>(
-        spiOutputQueueReader,
-        spiTaskDeviceDriversDelegate,
-        assert,
-        log);
-    auto& spiTaskRef = *spiTask;
-
-    ServicesContext& servicesContext = _context.GetServices();
-    M81::RtosTask::IRtosTask* spiRtosTask = servicesContext.GetRtos().CreateTask(
-        SpiTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        spiTask.get());
-    spiTaskRef.SetRtosTask(*spiRtosTask);
-
-    return spiTask;
 }

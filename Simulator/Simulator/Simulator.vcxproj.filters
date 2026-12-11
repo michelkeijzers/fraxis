@@ -573,6 +573,12 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.cpp">
       <Filter>main\M10_Composition\Context\SevenSegmentsDisplays</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder\SpiTask\SpiTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Builder\SpiTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context\Spi\SpiContext.cpp">
+      <Filter>main\M10_Composition\Context\Spi</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -1311,6 +1317,12 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriverArray.hpp">
       <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder\SpiTask\SpiTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Builder\SpiTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context\Spi\SpiContext.hpp">
+      <Filter>main\M10_Composition\Context\Spi</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1733,6 +1745,12 @@
     </Filter>
     <Filter Include="main\M10_Composition\Context\SevenSegmentsDisplays">
       <UniqueIdentifier>{e11db5df-6561-4ee1-8330-988b175dbbca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Builder\SpiTask">
+      <UniqueIdentifier>{7614d2ef-51d7-489d-9619-ae4d421e74c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Context\Spi">
+      <UniqueIdentifier>{1fca2213-0bf5-4c43-923a-317711f7dd91}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

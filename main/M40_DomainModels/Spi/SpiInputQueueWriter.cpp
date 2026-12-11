@@ -6,11 +6,11 @@
 namespace M40::Spi
 {
     SpiInputQueueWriter::SpiInputQueueWriter(
+        SpiInputQueue& spiInputQueue,
+        MicroSdCard& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        SpiInputQueue& spiInputQueue, 
-        MicroSdCard& microSdCard)
+        M90::String::IStringUtilities& stringUtilities)
     :  
         QueueProcessor(assert, log, stringUtilities),
         _microSdCard(microSdCard),

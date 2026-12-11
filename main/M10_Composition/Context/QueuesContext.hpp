@@ -2,11 +2,8 @@
 
 #include <memory>
 
-// Forward declarations of domain models
 class I2cInputQueue;
 class I2cOutputQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
 
 namespace M30::DateTime
 {
@@ -36,8 +33,6 @@ public:
     void Set(
         std::unique_ptr<I2cInputQueue> i2cInputQueue,
         std::unique_ptr<I2cOutputQueue> i2cOutputQueue,
-        std::unique_ptr<SpiInputQueue> spiInputQueue,
-        std::unique_ptr<SpiOutputQueue> spiOutputQueue,
         std::unique_ptr<M30::DateTime::DateTimeInputQueue> dateTimeInputQueue,
         std::unique_ptr<M30::DateTime::DateTimeOutputQueue> dateTimeOutputQueue);
 
@@ -45,10 +40,6 @@ public:
     
     I2cOutputQueue& GetI2cOutputQueue();
     
-    SpiInputQueue& GetSpiInputQueue();
-
-    SpiOutputQueue& GetSpiOutputQueue();
-
     M30::DateTime::DateTimeInputQueue& GetDateTimeInputQueue();
 
     M30::DateTime::DateTimeOutputQueue& GetDateTimeOutputQueue();
@@ -57,10 +48,6 @@ private:
     std::unique_ptr<I2cInputQueue> _i2cInputQueue;
     
     std::unique_ptr<I2cOutputQueue> _i2cOutputQueue;
-
-    std::unique_ptr<SpiInputQueue> _spiInputQueue;
-
-    std::unique_ptr<SpiOutputQueue> _spiOutputQueue;
 
     std::unique_ptr<M30::DateTime::DateTimeInputQueue> _dateTimeInputQueue;
 

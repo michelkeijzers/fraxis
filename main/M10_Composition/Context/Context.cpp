@@ -71,3 +71,8 @@ SevenSegmentsDisplaysContext& Context::GetSevenSegmentsDisplaysContext()
 {
     return _sevenSegmentsDisplaysContext;
 }
+
+SpiContext& Context::GetSpiContext()
+{
+    return _spiContext;
+}

@@ -6,8 +6,6 @@
 class DiagnosticsManager;
 class I2cInputQueue;
 class I2cOutputQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
 
 namespace M30::DateTime
 {
@@ -22,13 +20,6 @@ namespace M40::I2c
     class IoPins;
     class Lcd2004;
     class DateTime;
-}
-
-namespace M40::Spi
-{
-    class SpiInputQueueWriter;
-    class SpiOutputQeuueReader;
-    class MicroSdCard;
 }
 
 namespace M50::I2c
@@ -132,11 +123,8 @@ protected:
     virtual void BuildDomainModelsQueueProcessorsContext(
         I2cInputQueue& i2cInputQueue,
         I2cOutputQueue& i2cOutputQueue,
-        SpiInputQueue& spiInputQueue,
-        SpiOutputQueue& spiOutputQueue,
         M40::I2c::Lcd2004& lcd2004,
         M40::I2c::IoPins& ioPins,
-        M40::Spi::MicroSdCard& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
@@ -155,9 +143,7 @@ protected:
     
     virtual void BuildTasksContext(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M80::Random::IRandom& random,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,

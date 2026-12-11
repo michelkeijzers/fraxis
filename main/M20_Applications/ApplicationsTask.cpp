@@ -57,14 +57,14 @@ ApplicationsTask::ApplicationsTask(
         stringUtilities,
         _context.GetSevenSegmentsDisplaysContext().GetQueue(), 
         _applicationsManager),
-    _spiInputQueue(_context.GetQueues().GetSpiInputQueue()),
+    _spiInputQueue(_context.GetSpiContext().GetInputQueue()),
     _spiInputQueueReader(
         assert,
         log,
         stringUtilities, 
         _spiInputQueue, 
         _applicationsManager),
-    _spiOutputQueue(_context.GetQueues().GetSpiOutputQueue()),
+    _spiOutputQueue(_context.GetSpiContext().GetOutputQueue()), 
     _spiOutputQueueWriter(
         assert, 
         log,

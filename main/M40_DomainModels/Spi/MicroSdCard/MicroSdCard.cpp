@@ -5,8 +5,8 @@
 namespace M40::Spi
 {
     MicroSdCard::MicroSdCard(
-        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
         M50::IDeviceModel& deviceModel,
+        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     : 

@@ -9,7 +9,6 @@ DeviceDriversContext::DeviceDriversContext(
     _spiDeviceDriver(nullptr),
     _lcd2004DeviceDriver(nullptr),
     _mcp23017DeviceDriver(nullptr),
-    _microSdCardDeviceDriver(nullptr),
     _ds3231DeviceDriver(nullptr),
     _assert(assert)
 {
@@ -39,12 +38,6 @@ void DeviceDriversContext::SetMcp23017DeviceDriver(
     std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> mcp23017DeviceDriver)
 {
     _mcp23017DeviceDriver = std::move(mcp23017DeviceDriver);
-}
-
-void DeviceDriversContext::SetMicroSdCardDeviceDriver(
-    std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver)
-{
-    _microSdCardDeviceDriver = std::move(microSdCardDeviceDriver);
 }
 
 void DeviceDriversContext::SetDs3231DeviceDriver(
@@ -81,16 +74,6 @@ M60::I2c::IMcp23017DeviceDriver& DeviceDriversContext::GetSpecificTypedMcp23017D
 M60::IDeviceDriver& DeviceDriversContext::GetMcp23017DeviceDriver()
 {
     return *_mcp23017DeviceDriver;
-}
-
-M60::Spi::IMicroSdCardDeviceDriver& DeviceDriversContext::GetSpecificTypedMicroSdCardDeviceDriver()
-{
-    return *_microSdCardDeviceDriver;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetMicroSdCardDeviceDriver()
-{
-    return *_microSdCardDeviceDriver;
 }
 
 M60::I2c::IDs3231DeviceDriver& DeviceDriversContext::GetSpecificTypedDs3231DeviceDriver()

@@ -4,8 +4,6 @@
 #include "../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
-#include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
-#include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
 #include <memory>
 
 class DomainModelsQueueProcessorsContext
@@ -29,9 +27,7 @@ public:
 
     void Set(
         std::unique_ptr<M40::I2c::I2cInputQueueWriter> i2cInputQueueWriter,
-        std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader,
-        std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
-        std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader);
+        std::unique_ptr<M40::I2c::I2cOutputQueueReader> i2cOutputQueueReader);
 
     DiagnosticsQueueReader& GetDiagnosticsQueueReader();
 
@@ -41,11 +37,6 @@ public:
 
     M40::LedStrips::LedStripsQueueReader& GetLedStripsQueueReader();
 
-    M40::Spi::SpiInputQueueWriter& GetSpiInputQueueWriter();
-
-    M40::Spi::SpiOutputQueueReader& GetSpiOutputQueueReader();
-
-
 private:
     std::unique_ptr< DiagnosticsQueueReader> _diagnosticsQueueReader = nullptr;
 
@@ -54,8 +45,4 @@ private:
     std::unique_ptr<M40::I2c::I2cInputQueueWriter> _i2cInputQueueWriter = nullptr;
 
     std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _ledStripsQueueReader = nullptr;
-
-    std::unique_ptr<M40::Spi::SpiInputQueueWriter> _spiInputQueueWriter = nullptr;
-
-    std::unique_ptr<M40::Spi::SpiOutputQueueReader> _spiOutputQueueReader = nullptr;
 };

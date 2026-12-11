@@ -93,7 +93,7 @@ void SevenSegmentsDisplaysTaskBuilder::CreateTask(
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 {
-    constexpr const char* TASK_NAME = "Led Strips Task";
+    constexpr const char* TASK_NAME = "Seven Segments Displays Task";
     constexpr uint16_t TASK_STACK_SIZE = 4096;
     constexpr uint8_t TASK_PRIORITY = 3;
     constexpr uint8_t TASK_CORE = 1;

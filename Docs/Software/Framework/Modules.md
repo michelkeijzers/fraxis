@@ -12,7 +12,7 @@ Messages | M30 | M35 | M39
 Domain Models | M40 | M45 | M49
 Device Models | - | - | M50
 Device Drivers | - | - | M60
-Windows GDI | M70 | - | -
+Windows GDI | M70 | M75 | M79
 Services | - | - | M80
 RTos Services | - | - | M81
 Helpers  | - | - | M90

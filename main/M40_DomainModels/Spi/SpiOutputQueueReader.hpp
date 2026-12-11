@@ -18,11 +18,11 @@ namespace M40::Spi
     {
     public:
         SpiOutputQueueReader(
+            SpiOutputQueue& spiOutputQueue,
+            MicroSdCard& microSdCard,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
-            M90::String::IStringUtilities& stringUtilities,
-            SpiOutputQueue& spiOutputQueue,  
-            MicroSdCard& microSdCard);
+            M90::String::IStringUtilities& stringUtilities);
 
         SpiOutputQueueReader(
             const SpiOutputQueueReader&) = delete;

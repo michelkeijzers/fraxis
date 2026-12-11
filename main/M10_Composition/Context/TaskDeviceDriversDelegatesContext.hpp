@@ -7,11 +7,6 @@ namespace M60::I2c
     class I2cTaskDeviceDriversDelegate;
 }
 
-namespace M60::Spi
-{
-    class SpiTaskDeviceDriversDelegate;
-}
-
 class TaskDeviceDriversDelegatesContext
 {
 public:
@@ -34,15 +29,10 @@ public:
     ~TaskDeviceDriversDelegatesContext();
 
     void Set(
-        std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate> i2cTaskDeviceDriversDelegate,
-        std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> spiTaskDeviceDriversDelegate);
+        std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate> i2cTaskDeviceDriversDelegate);
 
     M60::I2c::I2cTaskDeviceDriversDelegate& GetI2cTaskDeviceDriversDelegate();
 
-    M60::Spi::SpiTaskDeviceDriversDelegate& GetSpiTaskDeviceDriversDelegate();
-
 private:
     std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate> _i2cTaskDeviceDriversDelegate;
-
-    std::unique_ptr<M60::Spi::SpiTaskDeviceDriversDelegate> _spiTaskDeviceDriversDelegate;
 };

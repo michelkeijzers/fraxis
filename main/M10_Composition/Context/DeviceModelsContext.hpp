@@ -19,12 +19,6 @@ namespace M50::I2c
     class Ds3231DeviceModel;
 }
 
-namespace M50::Spi
-{
-    class IMicroSdCardDeviceModel;
-    class MicroSdCardDeviceModel;
-}
-
 class DeviceModelsContext
 {
 public:
@@ -49,7 +43,6 @@ public:
     void Set(
         std::unique_ptr<M50::I2c::Lcd2004DeviceModel> lcd2004DeviceModel,
         std::unique_ptr<M50::I2c::Mcp23017DeviceModel> mcp23017DeviceModel,
-        std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> microSdCardDeviceModel,
         std::unique_ptr<M50::I2c::Ds3231DeviceModel> ds3231DeviceModel
     );
 
@@ -61,10 +54,6 @@ public:
 
     M50::IDeviceModel& GetMcp23017DeviceModel();
 
-    M50::Spi::IMicroSdCardDeviceModel &GetSpecificTypedMicroSdCardDeviceModel();
-
-    M50::IDeviceModel& GetMicroSdCardDeviceModel();
-
     M50::I2c::IDs3231DeviceModel& GetSpecificTypedDs3231DeviceModel();
 
     M50::IDeviceModel& GetDs3231DeviceModel();
@@ -73,8 +62,6 @@ private:
     std::unique_ptr<M50::I2c::Lcd2004DeviceModel> _lcd2004DeviceModel;
 
     std::unique_ptr<M50::I2c::Mcp23017DeviceModel> _mcp23017DeviceModel;
-
-    std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> _microSdCardDeviceModel;
 
     std::unique_ptr<M50::I2c::Ds3231DeviceModel> _ds3231DeviceModel;
 };

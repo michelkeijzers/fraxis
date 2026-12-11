@@ -7,7 +7,6 @@
 #include "../../M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 
 
@@ -73,9 +72,6 @@ public:
     void SetMcp23017DeviceDriver(
         std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> mcp23017DeviceDriver);
 
-    void SetMicroSdCardDeviceDriver(
-        std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver);
-
     void SetDs3231DeviceDriver(
         std::unique_ptr<M60::I2c::Ds3231DeviceDriver> ds3231DeviceDriver);
     
@@ -91,10 +87,6 @@ public:
 
     M60::IDeviceDriver& GetMcp23017DeviceDriver();
 
-    M60::Spi::IMicroSdCardDeviceDriver& GetSpecificTypedMicroSdCardDeviceDriver();
-    
-    M60::IDeviceDriver& GetMicroSdCardDeviceDriver();
-
     M60::IDeviceDriver& GetInmp1441DeviceDriver();
     
     M60::I2c::IDs3231DeviceDriver& GetSpecificTypedDs3231DeviceDriver();
@@ -109,8 +101,6 @@ private:
     std::unique_ptr<M60::I2c::Lcd2004DeviceDriver> _lcd2004DeviceDriver;
 
     std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> _mcp23017DeviceDriver;
-
-    std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> _microSdCardDeviceDriver;
 
     std::unique_ptr<M60::I2c::Ds3231DeviceDriver> _ds3231DeviceDriver;
 

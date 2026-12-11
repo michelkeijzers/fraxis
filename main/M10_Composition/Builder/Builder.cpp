@@ -4,14 +4,12 @@
 #include "LedStripsTask/LedStripsTaskBuilder.hpp"
 #include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
 #include "SevenSegmentsDisplaysTask/SevenSegmentsDisplaysTaskBuilder.hpp"
+#include "SpiTask/SpiTaskBuilder.hpp"
 #include "../Context/TaskDeviceDriversDelegatesContext.hpp"
 #include "../../M00_System/Tasks/I2cTask.hpp"
-#include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M20_Applications/ApplicationsTask.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../../M30_Messages/Spi/SpiInputQueue.hpp"
-#include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
 #include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Joystick.hpp"
@@ -20,13 +18,9 @@
 #include "../../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
 #include "../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
-#include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
-#include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
-#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
 #include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
-#include "../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../../M81_RtosServices/Rtos/Rtos.hpp"
@@ -158,6 +152,16 @@ void Builder::Build()
         stringUtilities, 
         timeUtilities);
 
+    SpiTaskBuilder spiTaskBuilder;
+    spiTaskBuilder.Build(
+        GetContext().GetServices().GetRtos(), 
+        GetContext().GetSpiContext(),
+        GetContext().GetDiagnosticsContext().GetWatchDog(),
+        GetContext().GetServices().GetSpi(),
+        assert,
+        log,
+        stringUtilities);
+
     // Queues are built before M60 as M60 makes use of queues.
     BuildQueuesContext();
 
@@ -175,11 +179,8 @@ void Builder::Build()
     BuildDomainModelsQueueProcessorsContext(
         GetContext().GetQueues().GetI2cInputQueue(),
         GetContext().GetQueues().GetI2cOutputQueue(),
-        GetContext().GetQueues().GetSpiInputQueue(),
-        GetContext().GetQueues().GetSpiOutputQueue(),
         GetContext().GetDomainModels().GetLcd2004(),
         GetContext().GetDomainModels().GetIoPins(),
-        GetContext().GetDomainModels().GetMicroSdCard(),
         assert,
         log,
         stringUtilities);
@@ -201,9 +202,7 @@ void Builder::Build()
 
     BuildTasksContext(
         domainModelsQueueProcessorsContext.GetI2cOutputQueueReader(),
-        domainModelsQueueProcessorsContext.GetSpiOutputQueueReader(),
         taskDeviceDriversDelegatesContext.GetI2cTaskDeviceDriversDelegate(),
-        taskDeviceDriversDelegatesContext.GetSpiTaskDeviceDriversDelegate(),
         random,
         assert,
         containerUtilities,
@@ -280,13 +279,6 @@ void Builder::BuildDomainModelsContext(
             assert, 
             log));
 
-    GetContext().GetDomainModels().SetMicroSdCard(
-        std::make_unique<M40::Spi::MicroSdCard>(
-            GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
-            GetContext().GetDeviceModels().GetMicroSdCardDeviceModel(),
-            assert,
-            log));
-
     GetContext().GetDomainModels().SetDateTime(
         std::make_unique<M40::I2c::DateTime>(
             GetContext().GetDeviceModels().GetSpecificTypedDs3231DeviceModel(),
@@ -298,11 +290,8 @@ void Builder::BuildDomainModelsContext(
 void Builder::BuildDomainModelsQueueProcessorsContext(
     I2cInputQueue& i2cInputQueue,
     I2cOutputQueue& i2cOutputQueue,
-    SpiInputQueue& spiInputQueue,
-    SpiOutputQueue& spiOutputQueue,
     M40::I2c::Lcd2004& lcd2004,
     M40::I2c::IoPins& ioPins,
-    M40::Spi::MicroSdCard& microSdCard,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities)
@@ -320,19 +309,7 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
             stringUtilities,
             i2cOutputQueue,
             lcd2004,
-            ioPins),
-        std::make_unique<M40::Spi::SpiInputQueueWriter>(
-            assert,
-            log,
-            stringUtilities,
-            spiInputQueue,
-            microSdCard),
-        std::make_unique<M40::Spi::SpiOutputQueueReader>(
-            assert,
-            log,
-            stringUtilities,
-            spiOutputQueue,
-            microSdCard)
+            ioPins)
     );
 }
 
@@ -355,10 +332,7 @@ void Builder::BuildTaskDeviceDriversDelegates(
             mcp23017DeviceDriver,
             assert,
             log,
-            timeUtilities),
-        std::make_unique<M60::Spi::SpiTaskDeviceDriversDelegate>(
-            assert,
-            log));
+            timeUtilities));
 }
 
 void Builder::BuildDeviceModelsContext(
@@ -374,7 +348,6 @@ void Builder::BuildDeviceModelsContext(
             containerUtilities,
             stringUtilities),
         std::make_unique<M50::I2c::Mcp23017DeviceModel>(assert, log, stringUtilities),
-        std::make_unique<M50::Spi::MicroSdCardDeviceModel>(assert, log, stringUtilities),
         std::make_unique<M50::I2c::Ds3231DeviceModel>(
             GetContext().GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver(), 
             assert, 
@@ -418,25 +391,6 @@ void Builder::BuildDeviceDriversContext(
             assert, 
             stringUtilities));
 
-    // SPI.
-    deviceDriversContext.SetSpiDeviceDriver(
-        std::make_unique<M60::Spi::SpiDeviceDriver>(
-            DeviceSettings::SPI_PORT,
-            DeviceSettings::SPI_MOSI_PIN,
-            DeviceSettings::SPI_MISO_PIN,
-            DeviceSettings::SPI_SCLK_PIN,
-            DeviceSettings::SPI_FREQUENCY,
-            GetContext().GetServices().GetSpi(),
-            assert));
-
-    deviceDriversContext.SetMicroSdCardDeviceDriver(
-        std::make_unique<M60::Spi::MicroSdCardDeviceDriver>(
-            GetContext().GetDeviceModels().GetMicroSdCardDeviceModel(),
-            GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
-            GetContext().GetDeviceDrivers().GetSpiTypedSpiDeviceDriver(),
-            assert, 
-            stringUtilities));
-    
     // DS3231 RTC.
     deviceDriversContext.SetDs3231DeviceDriver(
         std::make_unique<M60::I2c::Ds3231DeviceDriver>(
@@ -453,8 +407,6 @@ void Builder::BuildQueuesContext()
 {
     auto i2cInputQueue = std::make_unique<I2cInputQueue>();
     auto i2cOutputQueue = std::make_unique<I2cOutputQueue>();
-    auto spiInputQueue = std::make_unique<SpiInputQueue>();
-    auto spiOutputQueue = std::make_unique<SpiOutputQueue>();
 
     ServicesContext& servicesContext = GetContext().GetServices();
     auto dateTimeInputQueue = std::make_unique<M30::DateTime::DateTimeInputQueue>();
@@ -465,12 +417,6 @@ void Builder::BuildQueuesContext()
     auto* i2cOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
         I2cOutputQueue::MESSAGE_QUEUE_LENGTH, 
         I2cOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* spiInputRtosQueue = servicesContext.GetRtos().CreateQueue(
-        SpiInputQueue::MESSAGE_QUEUE_LENGTH, 
-        SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* spiOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
-        SpiOutputQueue::MESSAGE_QUEUE_LENGTH, 
-        SpiOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* dateTimeInputRtosQueue = servicesContext.GetRtos().CreateQueue(
         M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_LENGTH,
         M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
@@ -480,25 +426,19 @@ void Builder::BuildQueuesContext()
 
     i2cInputQueue->SetRtosQueue(*i2cInputRtosQueue);
     i2cOutputQueue->SetRtosQueue(*i2cOutputRtosQueue);
-    spiInputQueue->SetRtosQueue(*spiInputRtosQueue);
-    spiOutputQueue->SetRtosQueue(*spiOutputRtosQueue);
     dateTimeInputQueue->SetRtosQueue(*dateTimeInputRtosQueue);
     dateTimeOutputQueue->SetRtosQueue(*dateTimeOutputRtosQueue);
 
     GetContext().GetQueues().Set(
         std::move(i2cInputQueue),
         std::move(i2cOutputQueue),
-        std::move(spiInputQueue),
-        std::move(spiOutputQueue),
         std::move(dateTimeInputQueue),
         std::move(dateTimeOutputQueue));
 }
 
 void Builder::BuildTasksContext(
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-    M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-    M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
     M80::Random::IRandom& random,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
@@ -511,9 +451,7 @@ void Builder::BuildTasksContext(
 
     tasksBuilder.BuildTasksContext(
         i2cOutputQueueReader,
-        spiOutputQueueReader,
         i2cTaskDeviceDriversDelegate,
-        spiTaskDeviceDriversDelegate,
         random,
         assert,
         containerUtilities,

@@ -1,0 +1,109 @@
+#include "SpiTaskBuilder.hpp"
+#include "../../Context/Spi/SpiContext.hpp"
+#include "../../../M00_System/Tasks/SpiTask.hpp"
+#include "../../../M00_System/DeviceSettings.hpp"
+#include "../../../M30_Messages/Spi/SpiInputQueue.hpp"
+#include "../../../M30_Messages/Spi/SpiOutputQueue.hpp"
+#include "../../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
+#include "../../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
+#include "../../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
+#include "../../../M50_DeviceModels/DeviceModel.hpp"
+#include "../../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
+#include "../../../M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/Spi/SpiTaskDeviceDriversDelegate.hpp"
+#include "../../../M80_Services/Spi/Spi.hpp"
+#include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include <memory>
+#include <utility>
+
+void SpiTaskBuilder::Build(
+    M81::Rtos::IRtos& rtos,
+    SpiContext& context,
+    WatchDog& watchDog,
+    M80::Spi::ISpi& spi,
+    M90::Assert::IAssert& assert,
+    M90::Log::ILog& log,
+    M90::String::IStringUtilities& stringUtilities)
+{
+    (void)watchDog; // TODO
+    (void)spi; // TODO
+
+    context.SetInputQueue(std::make_unique<SpiInputQueue>());
+    context.SetOutputQueue(std::make_unique<SpiOutputQueue>());
+
+    auto* spiRtosInputQueue = rtos.CreateQueue(
+        SpiInputQueue::MESSAGE_QUEUE_LENGTH,
+        SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.GetInputQueue().SetRtosQueue(*spiRtosInputQueue);
+
+    auto* spiRtosOutputQueue = rtos.CreateQueue(
+        SpiOutputQueue::MESSAGE_QUEUE_LENGTH,
+        SpiOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.GetOutputQueue().SetRtosQueue(*spiRtosOutputQueue);
+
+    context.SetDeviceModel(
+        std::make_unique<M50::Spi::MicroSdCardDeviceModel>(
+            assert, log, stringUtilities));
+
+    context.SetDeviceDriver(
+        std::make_unique<M60::Spi::MicroSdCardDeviceDriver>(
+            context.GetDeviceModel(),
+            context.GetMicroSdCardDeviceModel(),
+            context.GetSpiDeviceDriver(),
+            assert,
+            stringUtilities));
+
+    context.SetModel(
+        std::make_unique<M40::Spi::MicroSdCard>(
+            context.GetDeviceModel(),
+            context.GetMicroSdCardDeviceModel(),
+            assert,
+            log));
+
+    context.SetOutputQueueReader(
+        std::make_unique<M40::Spi::SpiOutputQueueReader>(
+            context.GetOutputQueue(),
+            context.GetModel(),
+            assert,
+            log,
+            stringUtilities));
+
+    context.SetTaskDeviceDriversDelegate(
+        std::make_unique<M60::Spi::SpiTaskDeviceDriversDelegate>(
+            assert,
+            log));
+
+    CreateTask(context, rtos, assert, log);
+}
+
+void SpiTaskBuilder::CreateTask(
+    SpiContext& context,
+    M81::Rtos::IRtos& rtos,
+    M90::Assert::IAssert & assert,
+    M90::Log::ILog & log)
+{
+    constexpr const char* TASK_NAME = "SPI Task";
+    constexpr uint16_t TASK_STACK_SIZE = 4096;
+    constexpr uint8_t TASK_PRIORITY = 3;
+    constexpr uint8_t TASK_CORE = 1;
+
+    context.SetTask(
+        std::make_unique<SpiTask>(
+            context.GetOutputQueueReader(),
+            context.GetTaskDeviceDriversDelegate(),
+            assert,
+            log));
+
+
+    M81::RtosTask::IRtosTask* SpiRtosTask = rtos.CreateTask(
+        SpiTask::TaskEntry,
+        TASK_NAME,
+        TASK_STACK_SIZE,
+        TASK_PRIORITY,
+        TASK_CORE,
+        &(context.GetTask()));
+
+    context.GetTask().SetRtosTask(*SpiRtosTask);
+}
