@@ -91,8 +91,6 @@ set(COMPONENT_SRCS
     "M30_Messages/LedStrips/Position.cpp"
     "M30_Messages/Spi/SpiInputQueue.cpp"
     "M30_Messages/Spi/SpiOutputQueue.cpp"
-    "M30_Messages/DateTime/DateTimeInputQueue.cpp"
-    "M30_Messages/DateTime/DateTimeOutputQueue.cpp"
     "M30_Messages/Queue.cpp"
     "M30_Messages/QueueProcessor.cpp"
 

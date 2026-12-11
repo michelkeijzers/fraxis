@@ -481,8 +481,6 @@
     <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\States\States.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\I2c\I2cInputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.cpp" />

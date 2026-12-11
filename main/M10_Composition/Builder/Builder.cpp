@@ -10,8 +10,6 @@
 #include "../../M20_Applications/ApplicationsTask.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../../M30_Messages/DateTime/DateTimeInputQueue.hpp"
-#include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Joystick.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Led.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
@@ -409,31 +407,19 @@ void Builder::BuildQueuesContext()
     auto i2cOutputQueue = std::make_unique<I2cOutputQueue>();
 
     ServicesContext& servicesContext = GetContext().GetServices();
-    auto dateTimeInputQueue = std::make_unique<M30::DateTime::DateTimeInputQueue>();
-    auto dateTimeOutputQueue = std::make_unique<M30::DateTime::DateTimeOutputQueue>();
     auto* i2cInputRtosQueue  = servicesContext.GetRtos().CreateQueue(
         I2cInputQueue::MESSAGE_QUEUE_LENGTH,
         I2cInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
     auto* i2cOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
         I2cOutputQueue::MESSAGE_QUEUE_LENGTH, 
         I2cOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* dateTimeInputRtosQueue = servicesContext.GetRtos().CreateQueue(
-        M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_LENGTH,
-        M30::DateTime::DateTimeInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    auto* dateTimeOutputRtosQueue = servicesContext.GetRtos().CreateQueue(
-        M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_LENGTH,
-        M30::DateTime::DateTimeOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
 
     i2cInputQueue->SetRtosQueue(*i2cInputRtosQueue);
     i2cOutputQueue->SetRtosQueue(*i2cOutputRtosQueue);
-    dateTimeInputQueue->SetRtosQueue(*dateTimeInputRtosQueue);
-    dateTimeOutputQueue->SetRtosQueue(*dateTimeOutputRtosQueue);
 
     GetContext().GetQueues().Set(
         std::move(i2cInputQueue),
-        std::move(i2cOutputQueue),
-        std::move(dateTimeInputQueue),
-        std::move(dateTimeOutputQueue));
+        std::move(i2cOutputQueue));
 }
 
 void Builder::BuildTasksContext(

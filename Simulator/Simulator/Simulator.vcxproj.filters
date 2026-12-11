@@ -514,8 +514,6 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp">
       <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
     </ClCompile>

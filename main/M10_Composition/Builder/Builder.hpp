@@ -7,12 +7,6 @@ class DiagnosticsManager;
 class I2cInputQueue;
 class I2cOutputQueue;
 
-namespace M30::DateTime
-{
-    class DateTimeInputQueue;
-    class DateTimeOutputQueue;
-}
-
 namespace M40::I2c
 {
     class I2cOutputQueueReader;
