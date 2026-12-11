@@ -12,10 +12,7 @@ DeviceDriversContext::DeviceDriversContext(
     _tm1637DeviceDriverCentralPanel(nullptr),
     _tm1637DeviceDriverPlayer1(nullptr),
     _tm1637DeviceDriverPlayer2(nullptr),
-    _ws2812Rmt(nullptr),
-    _ws28xxDeviceDriver(nullptr),
     _microSdCardDeviceDriver(nullptr),
-    _passiveBuzzerDeviceDriver(nullptr),
     _ds3231DeviceDriver(nullptr),
     _assert(assert)
 {
@@ -65,30 +62,10 @@ void DeviceDriversContext::SetTm1637Player2DeviceDriver(
     _tm1637DeviceDriverPlayer2 = std::move(tm1637DeviceDriverPlayer2);
 }
 
-void DeviceDriversContext::SetWs2812Rmt(
-    std::unique_ptr<M60::Ws28xx::IWs2812Rmt> ws2812Rmt)
-{
-    auto* realWs2812Rmt = static_cast<M60::Ws28xx::Ws2812Rmt*>(ws2812Rmt.release());
-    _ws2812Rmt = std::unique_ptr<M60::Ws28xx::Ws2812Rmt>(realWs2812Rmt);
-}
-
-void DeviceDriversContext::SetWs28xxDeviceDriver(
-    std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> ws28xxDeviceDriver)
-{
-    auto* realDriver = static_cast<M60::Ws28xx::Ws28xxDeviceDriver*>(ws28xxDeviceDriver.release());
-    _ws28xxDeviceDriver = std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver>(realDriver);
-}
-
 void DeviceDriversContext::SetMicroSdCardDeviceDriver(
     std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver)
 {
     _microSdCardDeviceDriver = std::move(microSdCardDeviceDriver);
-}
-
-void DeviceDriversContext::SetPassiveBuzzerDeviceDriver(
-    std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> passiveBuzzerDeviceDriver)
-{
-    _passiveBuzzerDeviceDriver = std::move(passiveBuzzerDeviceDriver);
 }
 
 void DeviceDriversContext::SetDs3231DeviceDriver(
@@ -160,21 +137,6 @@ M60::IDeviceDriver& DeviceDriversContext::GetTm1637DeviceDriverPlayer2()
     return *_tm1637DeviceDriverPlayer2;
 }
 
-M60::Ws28xx::IWs2812Rmt& DeviceDriversContext::GetWs2812Rmt()
-{
-    return *_ws2812Rmt;
-}
-
-M60::Ws28xx::IWs28xxDeviceDriver& DeviceDriversContext::GetSpecificTypedWs28xxDeviceDriver()
-{
-    return *_ws28xxDeviceDriver;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetWs28xxDeviceDriver()
-{
-    return *_ws28xxDeviceDriver;
-}
-
 M60::Spi::IMicroSdCardDeviceDriver& DeviceDriversContext::GetSpecificTypedMicroSdCardDeviceDriver()
 {
     return *_microSdCardDeviceDriver;
@@ -183,17 +145,6 @@ M60::Spi::IMicroSdCardDeviceDriver& DeviceDriversContext::GetSpecificTypedMicroS
 M60::IDeviceDriver& DeviceDriversContext::GetMicroSdCardDeviceDriver()
 {
     return *_microSdCardDeviceDriver;
-}
-
-M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver& 
-    DeviceDriversContext::GetSpecificTypedPassiveBuzzerDeviceDriver()
-{
-    return *_passiveBuzzerDeviceDriver;
-}
-
-M60::IDeviceDriver& DeviceDriversContext::GetPassiveBuzzerDeviceDriver()
-{
-    return *_passiveBuzzerDeviceDriver;
 }
 
 M60::I2c::IDs3231DeviceDriver& DeviceDriversContext::GetSpecificTypedDs3231DeviceDriver()

@@ -8,10 +8,7 @@
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
-#include "../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
-#include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 
 
@@ -29,11 +26,6 @@ namespace M60
     namespace Spi
     {
         class ISpiDeviceDriver;
-    }
-
-    namespace Ws28xx
-    {
-        class IWs2812Rmt;
     }
 
     namespace I2c
@@ -92,18 +84,9 @@ public:
     void SetTm1637Player2DeviceDriver(
         std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> tm1637DeviceDriverPlayer2);
 
-    void SetWs2812Rmt(
-        std::unique_ptr<M60::Ws28xx::IWs2812Rmt> ws2812Rmt);
-
-    void SetWs28xxDeviceDriver(
-        std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> ws28xxDeviceDriver);
-
     void SetMicroSdCardDeviceDriver(
         std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver);
 
-    void SetPassiveBuzzerDeviceDriver(
-        std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> passiveBuzzerDeviceDriver);
-    
     void SetDs3231DeviceDriver(
         std::unique_ptr<M60::I2c::Ds3231DeviceDriver> ds3231DeviceDriver);
     
@@ -137,22 +120,12 @@ public:
     M60::IDeviceDriver& GetTm1637DeviceDriverId(
         Types::ETm1637Id tm1637id);
     
-    M60::Ws28xx::IWs2812Rmt& GetWs2812Rmt();
-
-    M60::Ws28xx::IWs28xxDeviceDriver& GetSpecificTypedWs28xxDeviceDriver();
-
-    M60::IDeviceDriver& GetWs28xxDeviceDriver();
-    
     M60::Spi::IMicroSdCardDeviceDriver& GetSpecificTypedMicroSdCardDeviceDriver();
     
     M60::IDeviceDriver& GetMicroSdCardDeviceDriver();
 
     M60::IDeviceDriver& GetInmp1441DeviceDriver();
     
-    M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver& GetSpecificTypedPassiveBuzzerDeviceDriver();
-
-    M60::IDeviceDriver& GetPassiveBuzzerDeviceDriver();
-
     M60::I2c::IDs3231DeviceDriver& GetSpecificTypedDs3231DeviceDriver();
 
     M60::IDeviceDriver& GetDs3231DeviceDriver();
@@ -172,13 +145,7 @@ private:
 
     std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> _tm1637DeviceDriverPlayer2;
 
-    std::unique_ptr<M60::Ws28xx::Ws2812Rmt> _ws2812Rmt;
-
-    std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _ws28xxDeviceDriver;
-
     std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> _microSdCardDeviceDriver;
-
-    std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> _passiveBuzzerDeviceDriver;
 
     std::unique_ptr<M60::I2c::Ds3231DeviceDriver> _ds3231DeviceDriver;
 

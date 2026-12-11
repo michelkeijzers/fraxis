@@ -7,9 +7,7 @@
 #include "../../M40_DomainModels/I2c/IoPins/Led.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
-#include "../../M40_DomainModels/LedStrips/LedStrips.hpp"
 #include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
-#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
 #include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
 #include <memory>
 
@@ -61,15 +59,9 @@ public:
     void SetIoPins(
         std::unique_ptr<M40::I2c::IoPins> ioPins);
         
-    void SetLedStrips(
-        std::unique_ptr<M40::LedStrips::LedStrips> ledStrips);
-        
     void SetMicroSdCard(
         std::unique_ptr<M40::Spi::MicroSdCard> microSdCard);
         
-    void SetPassiveBuzzer(
-        std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer);
-
     void SetDateTime(
         std::unique_ptr<M40::I2c::DateTime> dateTime);
 
@@ -89,12 +81,8 @@ public:
 
     M40::I2c::IoPins &GetIoPins();
 
-    M40::LedStrips::LedStrips& GetLedStrips();
-    
     M40::Spi::MicroSdCard& GetMicroSdCard();
     
-    M40::PassiveBuzzer::PassiveBuzzer& GetPassiveBuzzer();
-
     M40::I2c::DateTime& GetDateTime();
 
 private:
@@ -114,11 +102,7 @@ private:
 
     std::unique_ptr<M40::I2c::IoPins> _ioPins = nullptr;
     
-    std::unique_ptr<M40::LedStrips::LedStrips> _ledStrips = nullptr;
-    
     std::unique_ptr<M40::Spi::MicroSdCard> _microSdCard = nullptr;
     
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> _passiveBuzzer = nullptr;
-
     std::unique_ptr<M40::I2c::DateTime> _dateTimeStamp = nullptr;
 };

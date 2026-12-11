@@ -48,22 +48,10 @@ void DomainModelsContext::SetIoPins(
     _ioPins = std::move(ioPins);
 }
 
-void DomainModelsContext::SetLedStrips(
-    std::unique_ptr<M40::LedStrips::LedStrips> ledStrips)
-{
-    _ledStrips = std::move(ledStrips);
-}
-
 void DomainModelsContext::SetMicroSdCard(
     std::unique_ptr<M40::Spi::MicroSdCard> microSdCard)
 {
     _microSdCard = std::move(microSdCard);
-}
-
-void DomainModelsContext::SetPassiveBuzzer(
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> passiveBuzzer)
-{
-    _passiveBuzzer = std::move(passiveBuzzer);
 }
 
 void DomainModelsContext::SetDateTime(
@@ -113,19 +101,9 @@ M40::I2c::IoPins& DomainModelsContext::GetIoPins()
     return *_ioPins; 
 }
 
-M40::LedStrips::LedStrips& DomainModelsContext::GetLedStrips()
-{
-    return *_ledStrips; 
-}
-
 M40::Spi::MicroSdCard& DomainModelsContext::GetMicroSdCard()
 {
     return *_microSdCard; 
-}
-
-M40::PassiveBuzzer::PassiveBuzzer& DomainModelsContext::GetPassiveBuzzer()
-{
-    return *_passiveBuzzer;
 }
 
 M40::I2c::DateTime& DomainModelsContext::GetDateTime()
