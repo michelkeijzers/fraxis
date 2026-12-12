@@ -9,7 +9,14 @@
 #include <cstring>
 
 ApplicationsTask::ApplicationsTask(
-    Context& context,
+    I2cInputQueue& i2cInputQueue,
+    I2cOutputQueue& i2cOutputQueue,
+    LedStripsQueue& ledStripsQueue,
+    PassiveBuzzerQueue& passiveBuzzerQueue,
+    SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+    SpiInputQueue& spiInputQueue, 
+    SpiOutputQueue& spiOutputQueue,
+    M80::Nvs::INvs& nvs,
     M80::Random::IRandom& random,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
@@ -17,62 +24,65 @@ ApplicationsTask::ApplicationsTask(
     M90::Math::IMathUtilities& mathUtilities,
     M90::String::IStringUtilities& stringUtilities,
     M90::Time::ITimeUtilities& timeUtilities)
-    :
+:
     Task(assert, log),
-    _context(context),
     _assert(assert),
     _applicationsManager(
-        _context,
         random,
         assert,
         containerUtilities,
         mathUtilities,
         stringUtilities,
         timeUtilities),
-    _i2cInputQueue(_context.GetQueues().GetI2cInputQueue()),
+    _i2cInputQueue(i2cInputQueue),
     _i2cInputQueueReader(
         assert,
         log,
         stringUtilities,
         _i2cInputQueue,
         _applicationsManager),
-    _i2cOutputQueue(_context.GetQueues().GetI2cOutputQueue()),
+    _i2cOutputQueue(i2cOutputQueue),
     _i2cOutputQueueWriter(
         assert,
         log,
         stringUtilities,
         _i2cOutputQueue,
         _applicationsManager),
-    _passiveBuzzerQueue(_context.GetPassiveBuzzerContext().GetQueue()),
+    _passiveBuzzerQueue(passiveBuzzerQueue),
     _passiveBuzzerQueueWriter(
         assert, 
         log,
         stringUtilities, 
-        _context.GetPassiveBuzzerContext().GetQueue(),
+        _passiveBuzzerQueue,
         _applicationsManager),
-    _sevenSegmentsDisplaysQueue(_context.GetSevenSegmentsDisplaysContext().GetQueue()),
+    _sevenSegmentsDisplaysQueue(sevenSegmentsDisplaysQueue),
     _sevenSegmentsDisplaysQueueWriter(
         assert, 
         log,
         stringUtilities,
-        _context.GetSevenSegmentsDisplaysContext().GetQueue(), 
+        sevenSegmentsDisplaysQueue,
         _applicationsManager),
-    _spiInputQueue(_context.GetSpiContext().GetInputQueue()),
+    _spiInputQueue(spiInputQueue),
     _spiInputQueueReader(
         assert,
         log,
         stringUtilities, 
         _spiInputQueue, 
         _applicationsManager),
-    _spiOutputQueue(_context.GetSpiContext().GetOutputQueue()), 
+    _spiOutputQueue(spiOutputQueue),
     _spiOutputQueueWriter(
         assert, 
         log,
         stringUtilities, 
         _spiOutputQueue, 
         _applicationsManager),
-    _ledStripsQueue(_context.GetLedStripsContext().GetQueue()),
-    _ledStripsQueueWriter(assert, log, stringUtilities, _ledStripsQueue, _applicationsManager),
+    _ledStripsQueue(ledStripsQueue),
+    _ledStripsQueueWriter(
+        assert, 
+        log, 
+        stringUtilities, 
+        _ledStripsQueue, 
+        _applicationsManager),
     _queueWriters(
         _i2cOutputQueueWriter,
         _ledStripsQueueWriter, 
@@ -80,14 +90,16 @@ ApplicationsTask::ApplicationsTask(
         _sevenSegmentsDisplaysQueueWriter, 
         _spiOutputQueueWriter),
     _nvsSettings(
-        _context, 
+        nvs,
         assert, 
         log, 
         _applicationsManager, 
         _i2cOutputQueueWriter, 
         _ledStripsQueueWriter, 
         _sevenSegmentsDisplaysQueueWriter),
-    _nvsApplicationsInfo(_context, assert)
+    _nvsApplicationsInfo(
+        nvs, 
+        assert)
 {
     _applicationsManager.SetQueueWriters(_queueWriters);
     _applicationsManager.SetNvsSettings(_nvsSettings);

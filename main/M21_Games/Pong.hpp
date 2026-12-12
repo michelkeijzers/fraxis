@@ -1,13 +1,18 @@
 #include "../M20_Applications/Games/Game.hpp"
 #include "../M30_Messages/Types.hpp"
-#include "../M80_Services/Random/IRandom.hpp"
+
 #include <string>
+
+namespace M80::Random
+{
+    class IRandom;
+}
 
 class Pong : public Game
 {
 public:
     Pong(
-        Context& context, 
+        M80::Random::IRandom& random,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);
 
@@ -25,8 +30,6 @@ public:
         bool state) override;
 
 private:
-    M80::Random::IRandom& _random;
-
     uint32_t _step;
     
     uint32_t _cpTime;

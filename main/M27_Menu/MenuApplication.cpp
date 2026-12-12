@@ -8,9 +8,8 @@
 // Name "MENU"
 /* static */ const std::array<char, 5> MenuApplication::NAME = 
     {'M', 'E', 'N', 'U', '\0'}; 
-             
+
 MenuApplication::MenuApplication(
-    Context& context, 
     M80::Random::IRandom& random,
     M90::Assert::IAssert &assert,
     M90::Container::IContainerUtilities& containerUtilities,
@@ -19,7 +18,7 @@ MenuApplication::MenuApplication(
     M90::Time::ITimeUtilities& timeUtilities,
     ApplicationsManager& applicationsManager) 
 :   
-    Application(EApplicationId::Menu, context, stringUtilities, applicationsManager), 
+    Application(EApplicationId::Menu, random, stringUtilities, applicationsManager), 
     _applicationsManager(applicationsManager),
     _states(random, assert, mathUtilities, timeUtilities, applicationsManager), 
     _renderer(assert, containerUtilities, stringUtilities, applicationsManager, _states)

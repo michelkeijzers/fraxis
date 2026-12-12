@@ -2,6 +2,11 @@
 
 #include <string>
 
+namespace M80::Nvs
+{
+    class INvs;
+}
+
 namespace M90::Assert
 {
     class IAssert;
@@ -41,7 +46,7 @@ public:
     static const std::string LAST_SELECTED_TAG_INDEX_KEY;
 
     NvsSettings(
-        Context& context, 
+        M80::Nvs::INvs& nvs,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         ApplicationsManager& applicationsManager,
@@ -140,7 +145,7 @@ private:
     
     void SyncLastSelectedTagIndexToNvs();
 
-    Context &_context;
+    M80::Nvs::INvs& _nvs;
 
     M90::Assert::IAssert &_assert;
 

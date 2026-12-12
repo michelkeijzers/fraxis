@@ -179,13 +179,10 @@ void Orchestrator::InitializeTasks()
 {
     Context& contextRef = *_context;
 
-    auto& applicationsTask = contextRef.GetTasks().GetApplicationsTask();
-
     auto& i2cTask = contextRef.GetTasks().GetI2cTask();
     i2cTask.Initialize();
 
-    applicationsTask.Initialize();
-
+    contextRef.GetApplicationsContext().Initialize();
     contextRef.GetDiagnosticsContext().Initialize();
     contextRef.GetLedStripsContext().Initialize();
     contextRef.GetPassiveBuzzerContext().Initialize();
@@ -199,12 +196,10 @@ void Orchestrator::StartTasks()
 
     Context& contextRef = *_context;
 
-    auto& applicationsTask = contextRef.GetTasks().GetApplicationsTask();
-    applicationsTask.GetRtosTask().Start();
-
     auto& i2cTask = contextRef.GetTasks().GetI2cTask();
     i2cTask.GetRtosTask().Start();
 
+    contextRef.GetApplicationsContext().GetTask().GetRtosTask().Start();
     contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();
     contextRef.GetLedStripsContext().GetTask().GetRtosTask().Start();
     contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();

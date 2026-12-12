@@ -171,6 +171,7 @@
     <ClInclude Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\SpiTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\WatchDog.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Builder\ApplicationsTask\ApplicationsTaskBuilder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\Builder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\DiagnosticsTask\DiagnosticsTaskBuilder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\EspBuilder.hpp" />
@@ -180,6 +181,7 @@
     <ClInclude Include="..\..\main\M10_Composition\Builder\SpiTask\SpiTaskBuilder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\TasksBuilder.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Builder\WindowsBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Context\Applications\ApplicationsContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\Context.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\DeviceDriversContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\Context\DeviceModelsContext.hpp" />
@@ -421,6 +423,7 @@
     <ClCompile Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\SpiTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\WatchDog.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Builder\ApplicationsTask\ApplicationsTaskBuilder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\Builder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\DiagnosticsTask\DiagnosticsTaskBuilder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\EspBuilder.cpp" />
@@ -430,6 +433,7 @@
     <ClCompile Include="..\..\main\M10_Composition\Builder\SpiTask\SpiTaskBuilder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\TasksBuilder.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Builder\WindowsBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Context\Applications\ApplicationsContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\Context.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\DeviceDriversContext.cpp" />
     <ClCompile Include="..\..\main\M10_Composition\Context\DeviceModelsContext.cpp" />

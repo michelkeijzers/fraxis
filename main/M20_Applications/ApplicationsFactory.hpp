@@ -5,12 +5,17 @@
 // Do not remove cstddef, needed for size_t in ESP build.
 #include <cstddef>
 
+class ApplicationArena;
+
+namespace M80::Random
+{
+    class IRandom;
+}
+
 namespace M90::Assert
 {
     class IAssert;
 }
-
-class ApplicationArena;
 
 class ApplicationsFactory
 {
@@ -24,7 +29,7 @@ public:
     static Result Create(
         EApplicationId applicationId,
         ApplicationArena& arena,
-        Context& context,
+        M80::Random::IRandom& random,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);

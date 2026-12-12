@@ -94,16 +94,11 @@
 
         virtual ~TasksBuilder() = default;
 
-    void BuildTasksContext(
-        M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M80::Random::IRandom& random,
-        M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::Log::ILog& log,
-        M90::Math::IMathUtilities& mathUtilities,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities);
+        void BuildTasksContext(
+            M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
+            M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
 
 private:
     Context& _context;

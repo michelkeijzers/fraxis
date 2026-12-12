@@ -12,17 +12,17 @@ static constexpr std::array<IApplication::ETag, 3> TAGS =
 };
 
 AutoRun::AutoRun(
-    Context& context, 
+    M80::Random::IRandom& random,
     M90::String::IStringUtilities& stringUtilities,
     ApplicationsManager& applicationsManager) 
 :   
-    Application(EApplicationId::AutoRun, context, stringUtilities, applicationsManager),
-    _random(context.GetServices().GetRandom()),
+    Application(EApplicationId::AutoRun, random, stringUtilities, applicationsManager),
     _step(0),
     _cpTime(0),
     _player1(0),
     _player2(100000)
 {
+    // No functionality required.
 }
 
 void AutoRun::Tick()
@@ -56,9 +56,9 @@ void AutoRun::Tick()
                 send.Pixel(
                     x, 
                     y, 
-                    static_cast<uint8_t>(_random.GetNext() % 255),
-                    static_cast<uint8_t>(_random.GetNext() % 255),
-                    static_cast<uint8_t>(_random.GetNext() % 255));
+                    static_cast<uint8_t>(GetRandom().GetNext() % 255),
+                    static_cast<uint8_t>(GetRandom().GetNext() % 255),
+                    static_cast<uint8_t>(GetRandom().GetNext() % 255));
             }
         }
         send.FrameReady();

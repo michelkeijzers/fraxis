@@ -1,0 +1,126 @@
+#include "LedStripsContext.hpp"
+#include "../../../M00_System/Tasks/LedStripsTask.hpp"
+#include "../../../M30_Messages/LedStrips/LedStripsQueue.hpp"
+#include "../../../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
+#include "../../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
+#include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
+
+LedStripsContext::LedStripsContext()
+    :
+    _queue(nullptr),
+    _queueReader(nullptr),
+    _model(nullptr),
+    _deviceModel(nullptr),
+    _ws2812Rmt(nullptr),
+    _deviceDriver(nullptr),
+    _taskDeviceDriversDelegate(nullptr)
+{
+    // No functionality required.
+}
+
+LedStripsContext::~LedStripsContext() = default;
+
+void LedStripsContext::Initialize()
+{
+    GetDeviceModel().Initialize();
+    GetWs2812Rmt().Initialize();
+    _deviceDriver.get()->Initialize();
+    GetTaskDeviceDriversDelegate().Initialize();
+}
+
+LedStripsTask& LedStripsContext::GetTask()
+{
+    return *_task;
+}
+
+void LedStripsContext::SetTask(
+    std::unique_ptr<LedStripsTask> task)
+{
+    _task = std::move(task);
+}
+
+LedStripsQueue& LedStripsContext::GetQueue()
+{
+    return *_queue;
+}
+
+void LedStripsContext::SetQueue(
+    std::unique_ptr<LedStripsQueue> queue)
+{
+    _queue = std::move(queue);
+}
+
+M40::LedStrips::LedStripsQueueReader& LedStripsContext::GetQueueReader()
+{
+    return *_queueReader;
+}
+
+void LedStripsContext::SetQueueReader(
+    std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader)
+{
+    _queueReader = std::move(queueReader);
+}
+
+M40::LedStrips::LedStrips& LedStripsContext::GetModel()
+{
+    return *_model;
+}
+
+void LedStripsContext::SetModel(
+    std::unique_ptr < M40::LedStrips::LedStrips> model)
+{
+    _model = std::move(model);
+}
+
+M50::IDeviceModel& LedStripsContext::GetDeviceModel()
+{
+    return *_deviceModel;
+}
+
+M50::Ws28xx::IWs28xxDeviceModel& LedStripsContext::GetWs28xxDeviceModel()
+{
+    return *_deviceModel;
+}
+
+void LedStripsContext::SetDeviceModel(
+    std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel)
+{
+    _deviceModel = std::move(deviceModel);
+}
+
+M60::Ws28xx::Ws2812Rmt& LedStripsContext::GetWs2812Rmt()
+{
+    return *_ws2812Rmt;
+}
+
+void LedStripsContext::SetWs2812Rmt(
+    std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt)
+{
+    _ws2812Rmt = std::move(ws2812Rmt);
+}
+
+M60::Ws28xx::IWs28xxDeviceDriver& LedStripsContext::GetDeviceDriver()
+{
+    return *_deviceDriver;
+}
+
+void LedStripsContext::SetDeviceDriver(
+    std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver)
+{
+    _deviceDriver = std::move(deviceDriver);
+}
+
+M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate&
+    LedStripsContext::GetTaskDeviceDriversDelegate()
+{
+    return *_taskDeviceDriversDelegate;
+}
+
+void LedStripsContext::SetTaskDeviceDriversDelegate(
+    std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
+        taskDeviceDriversDelegate)
+{
+    _taskDeviceDriversDelegate = std::move(taskDeviceDriversDelegate);
+}

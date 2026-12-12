@@ -1,5 +1,6 @@
 #include "Builder.hpp"
 #include "TasksBuilder.hpp"
+#include "ApplicationsTask/ApplicationsTaskBuilder.hpp"
 #include "DiagnosticsTask/DiagnosticsTaskBuilder.hpp"
 #include "LedStripsTask/LedStripsTaskBuilder.hpp"
 #include "PassiveBuzzerTask/PassiveBuzzerTaskBuilder.hpp"
@@ -109,13 +110,23 @@ void Builder::Build()
 
     BuildServicesContext();
 
-    DiagnosticsTaskBuilder diagnosticsTaskBuilder;
-    diagnosticsTaskBuilder.Build(
+    ApplicationsTaskBuilder applicationsTaskBuilder;
+    applicationsTaskBuilder.Build(
+        GetContext().GetApplicationsContext(),
+        GetContext().GetI2cContext().GetInputQueue(),
+        GetContext().GetI2cContext().GetOutputQueue(),
+        GetContext().GetLedStripsContext().GetQueue(),
+        GetContext().GetPassiveBuzzerContext().GetQueue(), 
+        GetContext().GetSevenSegmentsDisplaysContext().GetQueue(),
+        GetContext().GetSpiContext().GetInputQueue(),
+        GetContext().GetSpiContext().GetOutputQueue(),
         GetContext().GetServices().GetRtos(),
-        GetContext().GetDiagnosticsContext(),
-        GetContext().GetDiagnosticsContext().GetWatchDog(),
-        assert,
-        log,
+        GetContext().GetServices().GetNvs(),
+        GetContext().GetServices().GetRandom(), 
+        assert, 
+        containerUtilities, 
+        log, 
+        mathUtilities,
         stringUtilities, 
         timeUtilities);
 
@@ -163,9 +174,6 @@ void Builder::Build()
     // Queues are built before M60 as M60 makes use of queues.
     BuildQueuesContext();
 
-    auto& servicesContext = GetContext().GetServices();
-    M80::Random::IRandom& random = servicesContext.GetRandom();
-
     BuildDeviceModelsContext(assert, log, containerUtilities, stringUtilities);
 
     BuildDeviceDriversContext(assert, stringUtilities);
@@ -201,13 +209,8 @@ void Builder::Build()
     BuildTasksContext(
         domainModelsQueueProcessorsContext.GetI2cOutputQueueReader(),
         taskDeviceDriversDelegatesContext.GetI2cTaskDeviceDriversDelegate(),
-        random,
         assert,
-        containerUtilities,
-        log,
-        mathUtilities,
-        stringUtilities,
-        timeUtilities);
+        log);
 }
 
 void Builder::BuildUtilitiesContext()
@@ -425,24 +428,14 @@ void Builder::BuildQueuesContext()
 void Builder::BuildTasksContext(
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-    M80::Random::IRandom& random,
     M90::Assert::IAssert& assert,
-    M90::Container::IContainerUtilities& containerUtilities,
-    M90::Log::ILog& log,
-    M90::Math::IMathUtilities& mathUtilities,
-    M90::String::IStringUtilities& stringUtilities,
-    M90::Time::ITimeUtilities& timeUtilities)
+    M90::Log::ILog& log)
 {
     TasksBuilder tasksBuilder(GetContext());
 
     tasksBuilder.BuildTasksContext(
         i2cOutputQueueReader,
         i2cTaskDeviceDriversDelegate,
-        random,
         assert,
-        containerUtilities,
-        log,
-        mathUtilities,
-        stringUtilities,
-        timeUtilities);
+        log);
 }

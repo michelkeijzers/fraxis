@@ -12,11 +12,11 @@ const std::string NvsApplicationsInfo::NUMBER_OF_TIMES_STARTED_KEY = "nr_of_time
 const std::string NvsApplicationsInfo::LAST_START_TIMES_KEY = "last_start_tims";
 
 
-NvsApplicationsInfo::NvsApplicationsInfo(    
-    Context& context,
+NvsApplicationsInfo::NvsApplicationsInfo(  
+    M80::Nvs::INvs& nvs,
     M90::Assert::IAssert& assert)
 :
-    _context(context),
+    _nvs(nvs),
     _assert(assert),
     _favorites(),
     _numberOfTimesStarted(),
@@ -25,23 +25,22 @@ NvsApplicationsInfo::NvsApplicationsInfo(
     _numberOfTimesStartedDirty(false),
     _lastStartTimesDirty(false)
 {
+    // No functioality required.
 }
 
 void NvsApplicationsInfo::Read()
 {
-    auto& nvs = _context.GetServices().GetNvs();
-    nvs.SetNamespace(NAMESPACE);
+    _nvs.SetNamespace(NAMESPACE);
     ReadFavorites();
     ReadNumberOfTimesStarted();
     ReadLastStartTimes();
-    nvs.Close();
+    _nvs.Close();
 }
 
 /// @brief Reads the favorites. If there is a size mismatch, write all values.
 void NvsApplicationsInfo::ReadFavorites()
 {
-    auto& nvs = _context.GetServices().GetNvs();
-    if (size_t size = sizeof(_favorites); nvs.ReadBlob(
+    if (size_t size = sizeof(_favorites); _nvs.ReadBlob(
         FAVORITES_KEY, 
         reinterpret_cast<uint8_t*>(_favorites.data()), // NOSONAR: std::byte
         size))
@@ -52,7 +51,7 @@ void NvsApplicationsInfo::ReadFavorites()
     {
         _assert.Equals(
             Types::ETaskId::System, 
-            nvs.WriteBlob(
+            _nvs.WriteBlob(
                 FAVORITES_KEY, 
                 reinterpret_cast<uint8_t*>(_favorites.data()), // NOSONAR: std::byte
                 size),
@@ -67,8 +66,7 @@ void NvsApplicationsInfo::ReadFavorites()
 /// write all values.
 void NvsApplicationsInfo::ReadNumberOfTimesStarted()
 {
-    auto& nvs = _context.GetServices().GetNvs();
-    if (size_t size = sizeof(_numberOfTimesStarted); nvs.ReadBlob(
+    if (size_t size = sizeof(_numberOfTimesStarted); _nvs.ReadBlob(
         NUMBER_OF_TIMES_STARTED_KEY,
         reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()), // NOSONAR: std::byte
         size))
@@ -79,7 +77,7 @@ void NvsApplicationsInfo::ReadNumberOfTimesStarted()
     {
         _assert.Equals(
             Types::ETaskId::System,
-            nvs.WriteBlob(
+            _nvs.WriteBlob(
                 NUMBER_OF_TIMES_STARTED_KEY,
                 reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()), // NOSONAR: std::byte
                 size),
@@ -94,8 +92,7 @@ void NvsApplicationsInfo::ReadNumberOfTimesStarted()
 /// values.
 void NvsApplicationsInfo::ReadLastStartTimes()
 {
-    auto& nvs = _context.GetServices().GetNvs();
-    if (size_t size = sizeof(_lastStartTimes); nvs.ReadBlob(
+    if (size_t size = sizeof(_lastStartTimes); _nvs.ReadBlob(
         LAST_START_TIMES_KEY,
         reinterpret_cast<uint8_t*>(_lastStartTimes.data()), // NOSONAR S9545: std::byte
         size))
@@ -106,7 +103,7 @@ void NvsApplicationsInfo::ReadLastStartTimes()
     {
         _assert.Equals(
             Types::ETaskId::System,
-            nvs.WriteBlob(
+            _nvs.WriteBlob(
                 LAST_START_TIMES_KEY,
                 reinterpret_cast<uint8_t*>(_lastStartTimes.data()), // NOSONAR S9545: std::byte
                 size),
@@ -196,8 +193,7 @@ void NvsApplicationsInfo::SetLastStartTime(
 
 void NvsApplicationsInfo::Sync()
 {
-    auto& nvs = _context.GetServices().GetNvs();
-    nvs.SetNamespace(NAMESPACE);
+    _nvs.SetNamespace(NAMESPACE);
 
     SyncFavorites();
     SyncNumberOfTimesStarted();
@@ -205,19 +201,18 @@ void NvsApplicationsInfo::Sync()
 
     _assert.Equals(
         Types::ETaskId::System, 
-        nvs.CommitAndClose(), 
+        _nvs.CommitAndClose(), 
         ESP_OK,
         "Failed to commit ApplicationsInfo.");
 }
 
 void NvsApplicationsInfo::SyncFavorites()
 {
-    auto& nvs = _context.GetServices().GetNvs();
     if (_favoritesDirty)
     {
         _assert.Equals(
             Types::ETaskId::System, 
-            nvs.WriteBlob(
+            _nvs.WriteBlob(
                 FAVORITES_KEY,
                 reinterpret_cast<uint8_t*>(_favorites.data()), // NOSONAR S6022: std::byte
                 sizeof(_favorites.data())),
@@ -229,12 +224,11 @@ void NvsApplicationsInfo::SyncFavorites()
 
 void NvsApplicationsInfo::SyncNumberOfTimesStarted()
 {
-    auto& nvs = _context.GetServices().GetNvs();
     if (_numberOfTimesStartedDirty)
     {
         _assert.Equals(
             Types::ETaskId::System,
-            nvs.WriteBlob(
+            _nvs.WriteBlob(
                 NUMBER_OF_TIMES_STARTED_KEY,
                 reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()), // NOSONAR S6022: std::byte
                 sizeof(_numberOfTimesStarted.data())),
@@ -246,12 +240,11 @@ void NvsApplicationsInfo::SyncNumberOfTimesStarted()
 
 void NvsApplicationsInfo::SyncLastStartTimes()
 {
-    auto& nvs = _context.GetServices().GetNvs();
     if (_lastStartTimesDirty)
     {
         _assert.Equals(
             Types::ETaskId::System,
-            nvs.WriteBlob(
+            _nvs.WriteBlob(
                 LAST_START_TIMES_KEY,
                 reinterpret_cast<uint8_t*>(_lastStartTimes.data()),   // NOSONAR: std::byte
                 sizeof(_lastStartTimes.data())),

@@ -4,7 +4,11 @@
 #include "../Applications/Application.hpp"
 #include <string>
 
-class Context;
+namespace M80::Random
+{
+    class IRandom;
+}
+
 class ApplicationsManager;
 
 class Game : public Application
@@ -12,7 +16,7 @@ class Game : public Application
 public:
     Game(
         EApplicationId id,
-        Context& context,
+        M80::Random::IRandom& random,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);
 

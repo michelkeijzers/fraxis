@@ -9,6 +9,7 @@
 #include "ServicesContext.hpp"
 #include "TasksContext.hpp"
 #include "QueuesContext.hpp"
+#include "Applications/ApplicationsContext.hpp"
 #include "Diagnostics/DiagnosticsContext.hpp"
 #include "LedStrips/LedStripsContext.hpp"
 #include "PassiveBuzzer/PassiveBuzzerContext.hpp"
@@ -54,6 +55,8 @@ public:
     
     QueuesContext& GetQueues();
 
+    ApplicationsContext& GetApplicationsContext();
+
     DiagnosticsContext& GetDiagnosticsContext();
 
     LedStripsContext& GetLedStripsContext();
@@ -82,6 +85,8 @@ private:
     TasksContext _tasksContext;
     
     QueuesContext _queuesContext;
+
+    ApplicationsContext _applicationsContext;
 
     DiagnosticsContext _diagnosticsContext;
 

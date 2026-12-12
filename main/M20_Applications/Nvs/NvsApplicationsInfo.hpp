@@ -6,12 +6,16 @@
 #include <string>
 #include <array>
 
+namespace M80::Nvs
+{
+    class  INvs;
+}
+
 namespace M90::Assert
 {
     class IAssert;
 }
 
-class Context;
 class MenuApplication;
 class ApplicationsManager;
 
@@ -25,7 +29,7 @@ public:
     static const std::string LAST_START_TIMES_KEY;
 
     explicit NvsApplicationsInfo(
-        Context& context,
+        M80::Nvs::INvs& nvs,
         M90::Assert::IAssert& assert);
 
     ~NvsApplicationsInfo() = default;
@@ -55,7 +59,7 @@ public:
     void Sync();
 
 private:
-    Context& _context;
+    M80::Nvs::INvs& _nvs;
 
     M90::Assert::IAssert &_assert;
 

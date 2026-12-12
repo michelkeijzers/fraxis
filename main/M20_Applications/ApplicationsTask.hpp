@@ -15,6 +15,20 @@
 #include "../M81_RtosServices/RtosTask/RtosTask.hpp"
 #include "../M90_Utilities/Task/Task.hpp"
 
+class ApplicationsManager;
+class I2cInputQueue;
+class I2cOutputQueue;
+class LedStripsQueue;
+class PassiveBuzzerQueue;
+class SevenSegmentsDisplaysQueue;
+class SpiInputQueue;
+class SpiOutputQueue;
+
+namespace M80::Nvs
+{
+    class INvs;
+}
+
 namespace M90::Assert
 {
     class IAssert;
@@ -30,21 +44,18 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class Context;
-class ApplicationsManager;
-class LedStripsQueue;
-class I2cInputQueue;
-class I2cOutputQueue;
-class PassiveBuzzerQueue;
-class SevenSegmentsDisplaysQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
-
 class ApplicationsTask : public M90::Task::Task
 {
 public:
     ApplicationsTask(
-        Context& context,
+        I2cInputQueue& i2cInputQueue,
+        I2cOutputQueue& i2cOutputQueue,
+        LedStripsQueue& ledStripsQueue,
+        PassiveBuzzerQueue& passiveBuzzerQueue,
+        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+        SpiInputQueue& spiInputQueue,
+        SpiOutputQueue& spiOutputQueue,
+        M80::Nvs::INvs& nvs,
         M80::Random::IRandom& random,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
@@ -75,8 +86,6 @@ public:
         void* param);
 
 private:
-    Context& _context;
-
     M90::Assert::IAssert& _assert;
 
     ApplicationsManager _applicationsManager;

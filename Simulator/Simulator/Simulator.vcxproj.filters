@@ -577,6 +577,12 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\Spi\SpiContext.cpp">
       <Filter>main\M10_Composition\Context\Spi</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder\ApplicationsTask\ApplicationsTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Builder\ApplicationsTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context\Applications\ApplicationsContext.cpp">
+      <Filter>main\M10_Composition\Context\Applications</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -1321,6 +1327,12 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\Spi\SpiContext.hpp">
       <Filter>main\M10_Composition\Context\Spi</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder\ApplicationsTask\ApplicationsTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Builder\ApplicationsTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context\Applications\ApplicationsContext.hpp">
+      <Filter>main\M10_Composition\Context\Applications</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1749,6 +1761,12 @@
     </Filter>
     <Filter Include="main\M10_Composition\Context\Spi">
       <UniqueIdentifier>{1fca2213-0bf5-4c43-923a-317711f7dd91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Builder\ApplicationsTask">
+      <UniqueIdentifier>{a76b117b-3cf8-4bea-914c-d7178b64baa3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Context\Applications">
+      <UniqueIdentifier>{6dafcc23-eb90-42a2-a501-7744c9cb2a5e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

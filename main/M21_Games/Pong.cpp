@@ -5,6 +5,8 @@
 #include "../M80_Services/Random/Random.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp" 
 
+class ApplicationsContext;
+
 static constexpr std::array<IApplication::ETag, 3> TAGS =
 {
     IApplication::ETag::Arcade,
@@ -13,12 +15,11 @@ static constexpr std::array<IApplication::ETag, 3> TAGS =
 };
 
 Pong::Pong(
-    Context& context, 
+    M80::Random::IRandom& random,
     M90::String::IStringUtilities& stringUtilities,
     ApplicationsManager& applicationsManager) 
 :   
-    Game(EApplicationId::Pong, context, stringUtilities, applicationsManager),
-    _random(context.GetServices().GetRandom()),
+    Game(EApplicationId::Pong, random, stringUtilities, applicationsManager),
     _step(0),
     _cpTime(0),
     _player1(0),

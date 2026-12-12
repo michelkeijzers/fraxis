@@ -6,8 +6,12 @@
 #include "Send.hpp"
 #include <string>
 
-class Context;
 class ApplicationsManager;
+
+namespace M80::Random
+{
+    class IRandom;
+}
 
 namespace M90::String
 {
@@ -19,7 +23,7 @@ class Application : public IApplication, public IEventListener
 public:
     Application(
         EApplicationId applicationId,
-        Context& context, 
+        M80::Random::IRandom& random,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);
         
@@ -37,8 +41,8 @@ public:
 
     ~Application() override = default;
 
-    Context& GetContext();
-    
+    M80::Random::IRandom& GetRandom();
+
     ApplicationsManager& GetApplicationsManager();
 
     [[nodiscard]] bool IsFavorite() const;
@@ -71,8 +75,8 @@ public:
 private:
     EApplicationId _applicationId;
 
-    Context& _context;
-    
+    M80::Random::IRandom& _random;
+
     M90::String::IStringUtilities& _stringUtilities;
     
     ApplicationsManager& _applicationsManager;

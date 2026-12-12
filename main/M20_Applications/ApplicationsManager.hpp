@@ -13,6 +13,11 @@
 #include <memory>
 #include <cstdint>
 
+namespace M80::Random
+{
+    class IRandom;
+}
+
 namespace M90::Assert
 {
     class IAssert;
@@ -37,7 +42,6 @@ class ApplicationArena;
 class Application;
 class ApplicationsInfo;
 class ApplicationsTask;
-class Context;
 class QueueWriters;
 class NvsSettings;
 class NvsApplicationsInfo;
@@ -52,7 +56,6 @@ public:
     };
 
     ApplicationsManager(
-        Context& context,
         M80::Random::IRandom& random,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
@@ -135,7 +138,7 @@ public:
     [[nodiscard]] bool IsMenuApplicationActive() const;
 
 private:
-    Context& _context;
+    M80::Random::IRandom& _random;
 
     M90::Assert::IAssert& _assert;
 

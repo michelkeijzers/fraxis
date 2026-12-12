@@ -11,7 +11,7 @@ class AutoRun : public Application
 {
 public:
     AutoRun(
-        Context& context, 
+        M80::Random::IRandom& random,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);
     
@@ -29,8 +29,6 @@ public:
         bool state) override;
 
 private:
-    M80::Random::IRandom& _random;
-
     uint32_t _step;
 
     uint32_t _cpTime;

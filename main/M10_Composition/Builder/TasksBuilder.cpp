@@ -4,7 +4,6 @@
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
-#include "../../M20_Applications/ApplicationsTask.hpp"
 #include "../../M81_RtosServices/Rtos/Rtos.hpp"
 
 #include <memory>
@@ -20,23 +19,9 @@ TasksBuilder::TasksBuilder(
 void TasksBuilder::BuildTasksContext(
     M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
     M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-    M80::Random::IRandom& random,
     M90::Assert::IAssert& assert,
-    M90::Container::IContainerUtilities& containerUtilities,
-    M90::Log::ILog& log,
-    M90::Math::IMathUtilities& mathUtilities,
-    M90::String::IStringUtilities& stringUtilities,
-    M90::Time::ITimeUtilities& timeUtilities)
+    M90::Log::ILog& log)
 {
-    auto applicationsTask = CreateApplicationsTask(
-        random,
-        assert,
-        containerUtilities,
-        log,
-        mathUtilities,
-        stringUtilities,
-        timeUtilities);
-
     auto i2cTask = CreateI2cTask(
         i2cOutputQueueReader,
         i2cTaskDeviceDriversDelegate,
@@ -44,50 +29,7 @@ void TasksBuilder::BuildTasksContext(
         log);
 
     _context.GetTasks().Set(
-        std::move(applicationsTask),
         std::move(i2cTask));
-}
-
-std::unique_ptr<ApplicationsTask> TasksBuilder::CreateApplicationsTask(
-    M80::Random::IRandom& random,
-    M90::Assert::IAssert& assert,
-    M90::Container::IContainerUtilities& containerUtilities,
-    M90::Log::ILog& log,
-    M90::Math::IMathUtilities& mathUtilities,
-    M90::String::IStringUtilities& stringUtilities,
-    M90::Time::ITimeUtilities& timeUtilities)
-{
-    constexpr const char* TASK_NAME = "Applications Task";
-    constexpr uint16_t TASK_STACK_SIZE = 16384;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
-
-    // Declare 16KB stack, because NVS keeps arrays of favorites/nr of starts/last start times and
-    // checks against them.
-    // This alone is twice: (4 + 2 + 1) * nr of applications.
-
-    auto applicationsTask = std::make_unique<ApplicationsTask>(
-        _context,
-        random,
-        assert,
-        containerUtilities,
-        log,
-        mathUtilities,
-        stringUtilities,
-        timeUtilities);
-    auto& applicationsTaskRef = *applicationsTask;
-
-    ServicesContext& servicesContext = _context.GetServices();
-    M81::RtosTask::IRtosTask* applicationsRtosTask = servicesContext.GetRtos().CreateTask(
-        ApplicationsTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        applicationsTask.get());
-    applicationsTaskRef.SetRtosTask(*applicationsRtosTask);
-
-    return applicationsTask;
 }
 
 std::unique_ptr<I2cTask> TasksBuilder::CreateI2cTask(

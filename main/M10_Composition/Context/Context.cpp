@@ -52,6 +52,11 @@ QueuesContext& Context::GetQueues()
     return _queuesContext;
 }
 
+ApplicationsContext& Context::GetApplicationsContext()
+{
+    return _applicationsContext;
+}
+
 DiagnosticsContext& Context::GetDiagnosticsContext()
 {
     return _diagnosticsContext;
