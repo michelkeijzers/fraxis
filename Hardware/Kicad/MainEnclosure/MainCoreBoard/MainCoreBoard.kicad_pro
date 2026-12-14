@@ -724,7 +724,7 @@
         "uuid": "b1c649b1-f44d-46c7-9dea-818e75a1b87e"
       }
     ],
-    "used_designators": "R9,J12-13,#PWR46",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
@@ -750,15 +750,11 @@
     ],
     [
       "baa69087-af62-4829-89ca-50abd72c3450",
-      "ESP32 & SPI"
-    ],
-    [
-      "d118fd2d-c8aa-4d3d-ac09-966b7d0e6f0e",
-      "JST Connectors"
+      "ESP32 & SPI & UART"
     ],
     [
       "a76a111e-4114-4556-ba1d-d2db03377fd7",
-      "TM1637 & Joysticks"
+      "TM1637"
     ]
   ],
   "text_variables": {},
