@@ -3799,7 +3799,7 @@
 		)
 		(uuid "1a27204d-6a52-4ebf-96a0-2f9d4e8b8e38")
 	)
-	(text "P2 JOYSTICK EDGE PADS"
+	(text "LEDS AND BUTTON EDGE PADS"
 		(exclude_from_sim no)
 		(at 201.422 116.84 0)
 		(effects
@@ -5077,12 +5077,12 @@
 		(uuid "14851c19-58fa-4642-8a7f-edf5b442e197")
 	)
 	(label "P1_JOYSTICK_UP"
-		(at 87.63 147.32 0)
+		(at 74.93 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "14ec79a7-cfed-4079-91d1-195cf86089be")
 	)
@@ -5097,7 +5097,7 @@
 		(uuid "1a0552e5-45e4-40b6-a579-814cb50ffd73")
 	)
 	(label "P2_JOYSTICK_LEFT"
-		(at 87.63 144.78 0)
+		(at 87.63 149.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5107,12 +5107,12 @@
 		(uuid "1ba47d0c-57c6-4038-9809-c27a36df7674")
 	)
 	(label "P1_JOYSTICK_BUTTON"
-		(at 87.63 152.4 0)
+		(at 74.93 142.24 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "1ddac2c0-3fb9-453d-beb8-d25113271fa2")
 	)
@@ -5257,12 +5257,12 @@
 		(uuid "534e08d8-d070-4355-9735-094eb2aa0be1")
 	)
 	(label "P2_JOYSTICK_UP"
-		(at 74.93 142.24 180)
+		(at 87.63 142.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "53c619b0-0fb4-48fc-9c8f-1f9800abfd3d")
 	)
@@ -5277,7 +5277,7 @@
 		(uuid "5508fe00-f08b-4370-85c3-569bcc431ade")
 	)
 	(label "P2_JOYSTICK_RIGHT"
-		(at 87.63 142.24 0)
+		(at 87.63 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5287,12 +5287,12 @@
 		(uuid "56b46485-ecd1-40df-8e88-853fbdfa01ff")
 	)
 	(label "P1_JOYSTICK_DOWN"
-		(at 87.63 149.86 0)
+		(at 74.93 147.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "58418e72-0dfb-41c7-a7c0-b0a02b2392ea")
 	)
@@ -5367,7 +5367,7 @@
 		(uuid "7e1558eb-a92f-4953-804e-3c76f914506d")
 	)
 	(label "P1_JOYSTICK_LEFT"
-		(at 74.93 152.4 180)
+		(at 74.93 144.78 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5397,12 +5397,12 @@
 		(uuid "8cdf0653-f6c5-4bac-ad64-8a19508c330d")
 	)
 	(label "P2_JOYSTICK_BUTTON"
-		(at 74.93 147.32 180)
+		(at 87.63 152.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "8d32e008-441a-4411-9330-2742dc9799c7")
 	)
@@ -5437,7 +5437,7 @@
 		)
 		(uuid "927be36f-5937-465e-9cc4-8b14fb1e4dba")
 	)
-	(label "SELECT_LED"
+	(label "SELECT_LED_OUT"
 		(at 191.77 147.32 180)
 		(effects
 			(font
@@ -5598,7 +5598,7 @@
 		)
 		(uuid "c65e6643-a4cb-4bcb-a366-ddda41bde525")
 	)
-	(label "P1_LED"
+	(label "P1_LED_OUT"
 		(at 191.77 156.21 180)
 		(effects
 			(font
@@ -5628,7 +5628,7 @@
 		)
 		(uuid "d295ec1f-0a46-4737-b156-63cd18f2aa21")
 	)
-	(label "SETTINGS_LED"
+	(label "SETTINGS_LED_OUT"
 		(at 191.77 139.7 180)
 		(effects
 			(font
@@ -5678,7 +5678,7 @@
 		)
 		(uuid "df49b5f6-4e60-4429-9e27-08aeee8482ac")
 	)
-	(label "P2_LED"
+	(label "P2_LED_OUT"
 		(at 191.77 165.1 180)
 		(effects
 			(font
@@ -5699,12 +5699,12 @@
 		(uuid "e7db7fa7-d4af-4465-b916-c930395e8897")
 	)
 	(label "P2_JOYSTICK_DOWN"
-		(at 74.93 144.78 180)
+		(at 87.63 147.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "eb4fec45-ebff-4c51-9b60-84b2ec0dbaf4")
 	)
@@ -5748,7 +5748,7 @@
 		)
 		(uuid "f5b7271d-44cf-4d84-9635-38b409a8dd0c")
 	)
-	(label "PLAY_PAUSE_LED"
+	(label "PLAY_PAUSE_LED_OUT"
 		(at 191.77 132.08 180)
 		(effects
 			(font
@@ -6302,7 +6302,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 138.43 59.182 90)
 			(hide yes)
 			(show_name no)
@@ -6382,7 +6382,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 113.03 89.662 90)
 			(hide yes)
 			(show_name no)
@@ -6542,7 +6542,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 196.85 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -6621,7 +6621,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 59.69 374.65 0)
 			(hide yes)
 			(show_name no)
@@ -6855,7 +6855,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 166.37 71.882 90)
 			(hide yes)
 			(show_name no)
@@ -6937,7 +6937,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 196.85 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7092,7 +7092,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 135.89 82.042 90)
 			(hide yes)
 			(show_name no)
@@ -7174,7 +7174,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 203.2 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -7253,7 +7253,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 59.69 393.7 0)
 			(hide yes)
 			(show_name no)
@@ -7410,7 +7410,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 203.2 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -7487,7 +7487,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 109.22 54.102 90)
 			(hide yes)
 			(show_name no)
@@ -7645,7 +7645,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 124.46 49.022 90)
 			(hide yes)
 			(show_name no)
@@ -7727,7 +7727,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 62.23 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -7887,7 +7887,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 203.2 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -7966,7 +7966,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 196.85 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -8124,7 +8124,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 151.13 76.962 90)
 			(hide yes)
 			(show_name no)
@@ -8206,7 +8206,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 196.85 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -8285,7 +8285,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 203.2 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -8363,7 +8363,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 148.59 56.642 90)
 			(hide yes)
 			(show_name no)
@@ -8523,7 +8523,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 62.23 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -8602,7 +8602,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 82.042 337.82 90)
 			(hide yes)
 			(show_name no)
@@ -8765,7 +8765,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 50.8 376.428 90)
 			(hide yes)
 			(show_name no)
@@ -8847,7 +8847,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 203.2 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -8924,7 +8924,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 143.51 79.502 90)
 			(hide yes)
 			(show_name no)
@@ -9481,7 +9481,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 158.242 337.82 90)
 			(hide yes)
 			(show_name no)
@@ -9563,7 +9563,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 59.69 383.54 0)
 			(hide yes)
 			(show_name no)
@@ -9720,7 +9720,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 62.23 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -9797,7 +9797,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 116.84 51.562 90)
 			(hide yes)
 			(show_name no)
@@ -10259,7 +10259,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 158.75 74.422 90)
 			(hide yes)
 			(show_name no)
@@ -10340,7 +10340,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 106.68 70.358 90)
 			(hide yes)
 			(show_name no)
@@ -10507,7 +10507,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 50.8 385.318 90)
 			(hide yes)
 			(show_name no)
@@ -10587,7 +10587,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 128.27 84.582 90)
 			(hide yes)
 			(show_name no)
@@ -10669,7 +10669,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 62.23 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -10748,7 +10748,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 103.632 337.82 90)
 			(hide yes)
 			(show_name no)
@@ -10911,7 +10911,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 196.85 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -11094,7 +11094,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 128.27 61.722 90)
 			(hide yes)
 			(show_name no)
@@ -11278,7 +11278,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 62.23 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -11438,7 +11438,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 116.84 67.818 90)
 			(hide yes)
 			(show_name no)
@@ -11520,7 +11520,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 183.642 337.82 90)
 			(hide yes)
 			(show_name no)
@@ -11704,7 +11704,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
 			(at 196.85 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -11859,7 +11859,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 120.65 87.122 90)
 			(hide yes)
 			(show_name no)
