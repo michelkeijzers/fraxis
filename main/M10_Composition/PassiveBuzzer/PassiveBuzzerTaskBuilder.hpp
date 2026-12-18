@@ -41,7 +41,7 @@ using M00::DiagnosticsManager;
 
     class PassiveBuzzerTaskBuilder
     {
-      public:
+    public:
         PassiveBuzzerTaskBuilder() = default;
 
         void Build(
@@ -52,7 +52,7 @@ using M00::DiagnosticsManager;
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
 
-      private:
+    private:
         void CreateTask(
             PassiveBuzzerContext& context,
             M81::RtosService::IRtosService& rtosService,

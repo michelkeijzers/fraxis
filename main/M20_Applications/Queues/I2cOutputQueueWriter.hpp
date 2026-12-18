@@ -37,7 +37,7 @@ namespace M20::Queues
 {
     class I2cOutputQueueWriter : public M30::QueueProcessor
     {
-      public:
+    public:
         I2cOutputQueueWriter(M90::Assert::IAssert& assert, M90::Log::ILog& log,
                              M90::String::IStringUtilities& stringUtilities,
                              M30::I2c::I2cOutputQueue& i2cOutputQueue,
@@ -67,7 +67,7 @@ namespace M20::Queues
 
         void SendLcd2004Line(uint8_t lineNumber, std::string_view line);
 
-      private:
+    private:
         M30::I2c::I2cOutputQueue& GetI2cOutputQueue();
 
         M20::ApplicationsManager& _applicationsManager;

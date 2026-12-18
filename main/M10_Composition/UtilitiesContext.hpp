@@ -44,7 +44,7 @@ namespace M10
 {
     class UtilitiesContext
     {
-      public:
+    public:
         // Do not make = default.
         UtilitiesContext();
 
@@ -102,7 +102,7 @@ namespace M10
 
         M90::Time::ITimeUtilities& GetTimeUtilities();
 
-      private:
+    private:
         std::unique_ptr<M90::Algorithm::IAlgorithm> _algorithm;
 
         std::unique_ptr<M90::Assert::IAssert> _assert;

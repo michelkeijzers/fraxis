@@ -25,7 +25,7 @@ namespace M20::Applications
 {
     class Application : public IApplication, public M20::IEventListener
     {
-      public:
+    public:
         Application(EApplicationId applicationId,
                     M80::RandomService::IRandomService& randomService,
                     M90::String::IStringUtilities& stringUtilities,
@@ -69,7 +69,7 @@ namespace M20::Applications
 
         Send& GetSend();
 
-      private:
+    private:
         EApplicationId _applicationId;
 
         M80::RandomService::IRandomService& _randomService;

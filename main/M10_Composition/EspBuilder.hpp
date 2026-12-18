@@ -8,7 +8,7 @@ namespace M10
 {
     class EspBuilder : public Builder
     {
-      public:
+    public:
         EspBuilder() = default;
 
         EspBuilder(const EspBuilder& ) = delete;

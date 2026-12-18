@@ -32,7 +32,7 @@ namespace M20::Queues
 {
     class PassiveBuzzerQueueWriter : public M30::QueueProcessor
     {
-      public:
+    public:
         PassiveBuzzerQueueWriter(
             M90::Assert::IAssert& assert, M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
@@ -51,7 +51,7 @@ namespace M20::Queues
 
         ~PassiveBuzzerQueueWriter() override = default;
 
-      private:
+    private:
         M30::PassiveBuzzer::PassiveBuzzerQueue& GetPassiveBuzzerQueue();
 
         M20::ApplicationsManager& _applicationsManager;

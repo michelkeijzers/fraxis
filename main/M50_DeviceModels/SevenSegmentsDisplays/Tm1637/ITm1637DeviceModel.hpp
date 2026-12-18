@@ -7,7 +7,7 @@ namespace M50::SevenSegmentsDisplays
 {
     class ITm1637DeviceModel
     {
-        public:
+    public:
             static const uint8_t MAX_NUMBER_OF_DIGITS = 8;
             static const uint16_t NUMBER_OF_SYMBOLS = 256;
 

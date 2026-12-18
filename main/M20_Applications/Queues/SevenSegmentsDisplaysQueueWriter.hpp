@@ -32,7 +32,7 @@ namespace M20::Queues
 {
     class SevenSegmentsDisplaysQueueWriter : public M30::QueueProcessor
     {
-      public:
+    public:
         SevenSegmentsDisplaysQueueWriter(
             M90::Assert::IAssert& assert, M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
@@ -64,7 +64,7 @@ namespace M20::Queues
         void SendTm1637Time(M30::Types::ETm1637Id tm1637Id, uint8_t first,
                             uint8_t second);
 
-      private:
+    private:
         M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& 
         GetSevenSegmentsDisplaysQueue();
 

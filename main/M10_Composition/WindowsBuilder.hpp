@@ -6,7 +6,7 @@ namespace M10
 {
     class WindowsBuilder : public Builder
     {
-      public:
+    public:
         explicit WindowsBuilder() = default;
 
         ~WindowsBuilder() = default;

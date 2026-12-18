@@ -17,7 +17,7 @@ namespace M20::Queues
 {
     class LedStripsQueueWriter : public M30::QueueProcessor
     {
-      public:
+    public:
         LedStripsQueueWriter(M90::Assert::IAssert& assert, M90::Log::ILog& log,
                              M90::String::IStringUtilities& stringUtilities,
                              M30::LedStrips::LedStripsQueue& i2cInputQueue,
@@ -40,7 +40,7 @@ namespace M20::Queues
 
         void SendFrameReady();
 
-      private:
+    private:
         M30::LedStrips::LedStripsQueue& GetLedStripsQueue();
 
         M20::ApplicationsManager& _applicationsManager;

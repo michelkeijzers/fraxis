@@ -20,7 +20,7 @@ namespace M80::NvsService
 {
     class INvsService : public IService
     {
-      public:
+    public:
         INvsService& operator=(INvsService &&) = delete;
 
         virtual ~INvsService() = default;

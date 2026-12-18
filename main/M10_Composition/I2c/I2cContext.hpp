@@ -79,7 +79,7 @@ using M00::Tasks::I2cTask;
 
     class I2cContext
     {
-      public:
+    public:
         // Constructors/destructor
 
         I2cContext();
@@ -195,7 +195,7 @@ using M00::Tasks::I2cTask;
             std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate>
                 taskDeviceDriversDelegate);
 
-      private:
+    private:
         // Task
 
         std::unique_ptr<I2cTask> _task;

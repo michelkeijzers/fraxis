@@ -25,7 +25,7 @@ namespace M20::Nvs
 {
     class NvsApplicationsInfo
     {
-      public:
+    public:
         static const std::string NAMESPACE;
 
         static const std::string FAVORITES_KEY;
@@ -54,7 +54,7 @@ namespace M20::Nvs
 
         void Sync();
 
-      private:
+    private:
         M80::NvsService::INvsService& _nvsService;
 
         M90::Assert::IAssert& _assert;

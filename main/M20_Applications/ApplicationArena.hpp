@@ -11,7 +11,7 @@ namespace M20
 {
     class ApplicationArena
     {
-      public:
+    public:
         static constexpr uint16_t MAX_APPLICATION_SIZE = 4096;
         static constexpr size_t ARENA_ALIGNMENT = 16;
 
@@ -43,7 +43,7 @@ namespace M20
             }
         }
 
-      private:
+    private:
         alignas(
             ARENA_ALIGNMENT) std::array<uint8_t, MAX_APPLICATION_SIZE> _memory;
     };

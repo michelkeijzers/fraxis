@@ -21,7 +21,7 @@ namespace M20::Queues
 {
     class SpiInputQueueReader : public M30::QueueProcessor
     {
-      public:
+    public:
         SpiInputQueueReader(M90::Assert::IAssert& assert, M90::Log::ILog& log,
                             M90::String::IStringUtilities& stringUtilities,
                             M30::Spi::SpiInputQueue& spiInputQueue,
@@ -39,7 +39,7 @@ namespace M20::Queues
 
         bool HandleMessage();
 
-      private:
+    private:
         M30::Spi::SpiInputQueue& GetSpiInputQueue();
 
         M20::ApplicationsManager& _applicationsManager;

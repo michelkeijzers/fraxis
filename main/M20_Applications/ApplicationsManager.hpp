@@ -55,7 +55,7 @@ namespace M20
 
     class ApplicationsManager : public IEventListener
     {
-      public:
+    public:
         struct ApplicationInfo
         {
             M20::Applications::EApplicationId id;
@@ -133,7 +133,7 @@ namespace M20
 
         [[nodiscard]] bool IsMenuApplicationActive() const;
 
-      private:
+    private:
         M80::RandomService::IRandomService& _randomService;
 
         M90::Assert::IAssert& _assert;

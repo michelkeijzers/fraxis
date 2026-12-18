@@ -8,7 +8,7 @@ namespace M20
 {
     class IEventListener
     {
-      public:
+    public:
         IEventListener() = default;
 
         IEventListener(const IEventListener& ) = delete;

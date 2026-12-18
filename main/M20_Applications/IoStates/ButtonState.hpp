@@ -4,13 +4,13 @@ namespace M20::IoStates
 {
     class ButtonState
     {
-      public:
+    public:
         ButtonState();
 
         [[nodiscard]] bool GetState() const;
         void SetState(bool state);
 
-      private:
+    private:
         bool _state;
     };
 } // namespace M20::IoStates

@@ -6,7 +6,7 @@ namespace M20::Utilities
 {
     class Utility : public M20::Applications::Application
     {
-      public:
+    public:
         Utility() = default;
         ~Utility() = default;
     };

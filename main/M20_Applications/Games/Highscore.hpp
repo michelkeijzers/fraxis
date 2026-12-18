@@ -8,7 +8,7 @@ namespace M20::Games
 {
     class Highscore
     {
-      public:
+    public:
         static constexpr uint8_t MAX_NAME_LENGTH = 8;
 
         Highscore();
@@ -19,7 +19,7 @@ namespace M20::Games
 
         uint32_t GetScore() const;
 
-      private:
+    private:
         std::array<char, MAX_NAME_LENGTH> _name;
 
         uint32_t _score;

@@ -63,7 +63,7 @@ using M00::DiagnosticsManager;
 
     class SevenSegmentsDisplaysTaskBuilder
     {
-      public:
+    public:
         SevenSegmentsDisplaysTaskBuilder() = default;
 
         void Build(
@@ -76,7 +76,7 @@ using M00::DiagnosticsManager;
             M90::String::IStringUtilities& stringUtilities,
             M90::Time::ITimeUtilities& timeUtilities);
 
-      private:
+    private:
         void CreateTask(
             SevenSegmentsDisplaysContext& context,
             M81::RtosService::IRtosService& rtosService,

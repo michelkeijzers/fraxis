@@ -6,7 +6,7 @@ builder:
     - use callback (?)
 	- tasks creation like queues
 
-- Move I2s back, plus add in new style
+- Add I2S
 
 
 - file headers

@@ -7,7 +7,7 @@ namespace M20::Applications
 {
     class IApplication
     {
-      public:
+    public:
         enum class EType : uint8_t
         {
             Game,

@@ -64,7 +64,7 @@ namespace M20
 {
     class ApplicationsTask : public M90::Task::Task
     {
-      public:
+    public:
         ApplicationsTask(
             M30::I2c::I2cInputQueue& i2cInputQueue,
             M30::I2c::I2cOutputQueue& i2cOutputQueue,
@@ -98,7 +98,7 @@ namespace M20
 
         static void TaskEntry(void *param);
 
-      private:
+    private:
         M90::Assert::IAssert& _assert;
 
         M20::ApplicationsManager _applicationsManager;

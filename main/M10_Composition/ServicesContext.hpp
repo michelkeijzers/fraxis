@@ -62,7 +62,7 @@ namespace M10
 {
     class ServicesContext
     {
-      public:
+    public:
         // Do not make = default.
         ServicesContext();
 
@@ -115,7 +115,7 @@ namespace M10
 
         M80::PwmService::IPwmService& GetPwm();
 
-      private:
+    private:
         std::unique_ptr<M81::RtosService::IRtosService> _rtosService;
 
         std::unique_ptr<M80::GpioService::IGpioService> _gpioService;

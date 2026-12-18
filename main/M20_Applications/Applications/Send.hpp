@@ -18,7 +18,7 @@ namespace M20::Applications
 {
     class Send
     {
-      public:
+    public:
         explicit Send(M90::Assert::IAssert& assert);
 
         Send(const Send& ) = delete;
@@ -88,7 +88,7 @@ namespace M20::Applications
 
         // @} MicroSdCard
 
-      private:
+    private:
         M90::Assert::IAssert& _assert;
 
         M20::Queues::QueueWriters *_queueWriters;

@@ -15,7 +15,7 @@ namespace M10
 {
     class Context
     {
-      public:
+    public:
         Context();
 
         Context(const Context& ) = default;
@@ -47,7 +47,7 @@ namespace M10
 
         Spi::SpiContext& GetSpiContext();
 
-      private:
+    private:
         UtilitiesContext _utilitiesContext;
 
         ServicesContext _servicesContext;

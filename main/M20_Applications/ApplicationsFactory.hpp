@@ -22,7 +22,7 @@ namespace M20
 
     class ApplicationsFactory
     {
-      public:
+    public:
         struct Result
         {
             M20::Applications::Application *application = nullptr;

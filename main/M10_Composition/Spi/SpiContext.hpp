@@ -50,7 +50,7 @@ using M00::Tasks::SpiTask;
 
     class SpiContext
     {
-      public:
+    public:
         SpiContext();
 
         ~SpiContext();
@@ -115,7 +115,7 @@ using M00::Tasks::SpiTask;
             std::unique_ptr<M60::SpiService::SpiTaskDeviceDriversDelegate> 
                 taskDeviceDriversDelegate);
 
-      private:
+    private:
         std::unique_ptr<SpiTask> _task;
 
         std::unique_ptr<M30::Spi::SpiInputQueue> _inputQueue;

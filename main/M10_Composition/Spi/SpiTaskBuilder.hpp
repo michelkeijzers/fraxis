@@ -48,7 +48,7 @@ using M00::WatchDog;
 
     class SpiTaskBuilder
     {
-      public:
+    public:
         SpiTaskBuilder() = default;
 
         void Build(
@@ -59,7 +59,7 @@ using M00::WatchDog;
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
 
-      private:
+    private:
         void CreateTask(
             SpiContext& context,
             M81::RtosService::IRtosService& rtosService,

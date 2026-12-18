@@ -10,7 +10,7 @@ namespace M20::Queues
 
     class QueueWriters
     {
-      public:
+    public:
         QueueWriters(
             I2cOutputQueueWriter& i2cOutputQueueWriter,
             LedStripsQueueWriter& ledStripsQueueWriter,
@@ -38,7 +38,7 @@ namespace M20::Queues
 
         SpiOutputQueueWriter& GetSpiOutputQueueWriter();
 
-      private:
+    private:
         I2cOutputQueueWriter& _i2cOutputQueueWriter;
 
         LedStripsQueueWriter& _ledStripsQueueWriter;

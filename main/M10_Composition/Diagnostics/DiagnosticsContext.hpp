@@ -35,7 +35,7 @@ using M00::Tasks::DiagnosticsTask;
 
     class DiagnosticsContext
     {
-      public:
+    public:
         DiagnosticsContext();
 
         ~DiagnosticsContext();
@@ -70,7 +70,7 @@ using M00::Tasks::DiagnosticsTask;
 
         void SetWatchDog(std::unique_ptr<WatchDog> watchDog);
 
-      private:
+    private:
         std::unique_ptr<DiagnosticsTask> _task;
 
         std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> _queue;

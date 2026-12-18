@@ -6,7 +6,7 @@ namespace M20::IoStates
 {
     class JoystickState
     {
-      public:
+    public:
         JoystickState();
 
         [[nodiscard]] M30::Types::EJoystickDirection GetDirection() const;
@@ -15,7 +15,7 @@ namespace M20::IoStates
         [[nodiscard]] bool GetButtonState() const;
         void SetButtonState(bool state);
 
-      private:
+    private:
         M30::Types::EJoystickDirection _direction;
         bool _buttonState;
     };

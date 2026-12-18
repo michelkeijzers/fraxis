@@ -55,7 +55,7 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
 
     class SevenSegmentsDisplaysContext
     {
-      public:
+    public:
         SevenSegmentsDisplaysContext();
 
         ~SevenSegmentsDisplaysContext();
@@ -118,7 +118,7 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
             std::unique_ptr<M60::SevenSegmentsDisplays::
                 SevenSegmentsDisplaysTaskDeviceDriversDelegate> taskDeviceDriversDelegate);
 
-      private:
+    private:
         std::unique_ptr<SevenSegmentsDisplaysTask> _task;
 
         std::unique_ptr<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue>

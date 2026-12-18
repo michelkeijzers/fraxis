@@ -57,7 +57,7 @@ using M00::Tasks::LedStripsTask;
 
 class LedStripsContext
     {
-      public:
+    public:
         LedStripsContext();
 
         ~LedStripsContext();
@@ -107,7 +107,7 @@ class LedStripsContext
             std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
                 taskDeviceDriversDelegate);
 
-      private:
+    private:
         std::unique_ptr<LedStripsTask> _task;
 
         std::unique_ptr<M30::LedStrips::LedStripsQueue> _queue;

@@ -18,7 +18,7 @@ namespace M20::Applications
     // TODO: DO NOT MAKE static
     class ApplicationsInfo
     {
-      public:
+    public:
         static constexpr uint8_t NUMBER_OF_APPLICATIONS = 3;
 
         struct ApplicationsInfoStruct
@@ -71,7 +71,7 @@ namespace M20::Applications
 
         static uint32_t GetLastStartTimeById(EApplicationId applicationId);
 
-      private:
+    private:
         ApplicationsInfo(); // not used
 
         static M90::Assert::IAssert *_assert;

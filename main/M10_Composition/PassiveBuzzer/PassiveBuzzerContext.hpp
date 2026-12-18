@@ -46,7 +46,7 @@ using M00::Tasks::PassiveBuzzerTask;
 
     class PassiveBuzzerContext
     {
-      public:
+    public:
         PassiveBuzzerContext();
 
         ~PassiveBuzzerContext() = default;
@@ -99,7 +99,7 @@ using M00::Tasks::PassiveBuzzerTask;
                 M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>
                 taskDeviceDriversDelegate);
 
-      private:
+    private:
         std::unique_ptr<PassiveBuzzerTask> _task;
 
         std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> _queue;

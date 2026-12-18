@@ -85,7 +85,7 @@ namespace M10
 {
     class Builder
     {
-      public:
+    public:
         explicit Builder();
 
         Builder(const Builder& ) = delete;
@@ -107,7 +107,7 @@ namespace M10
 
         virtual void BuildServicesContext() = 0;
 
-      private:
+    private:
         std::unique_ptr<Context> _context;
     };
 } // namespace M10

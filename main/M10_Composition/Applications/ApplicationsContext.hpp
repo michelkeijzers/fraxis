@@ -11,7 +11,7 @@ namespace M10::Applications
 {
     class ApplicationsContext
     {
-      public:
+    public:
         ApplicationsContext();
 
         ~ApplicationsContext();
@@ -22,7 +22,7 @@ namespace M10::Applications
 
         void SetTask(std::unique_ptr<M20::ApplicationsTask> task);
 
-      private:
+    private:
         std::unique_ptr<M20::ApplicationsTask> _task;
     };
 } // namespace M10::Applications

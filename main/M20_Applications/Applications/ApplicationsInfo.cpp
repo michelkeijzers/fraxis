@@ -1,6 +1,6 @@
 #include "ApplicationsInfo.hpp"
-#include "../../M21_Games/Pong.hpp"
-#include "../../M24_Utilities/AutoRun.hpp"
+#include "../../M21_Games/Pong/Pong.hpp"
+#include "../../M24_Utilities/AutoRun/AutoRun.hpp"
 #include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
@@ -21,27 +21,30 @@ namespace M20::Applications
     static constexpr std::array<IApplication::ETag, 2> AutoRunTags{
         IApplication::ETag::LedStrips, IApplication::ETag::Continuous};
 
-    /* static */ const std::array<ApplicationsInfo::ApplicationsInfoStruct,
-                                  ApplicationsInfo::NUMBER_OF_APPLICATIONS>
+    /* static */ const std::array<
+        ApplicationsInfo::ApplicationsInfoStruct, ApplicationsInfo::NUMBER_OF_APPLICATIONS>
         ApplicationsInfo::_applicationsInfo{
-            {{
-                 EApplicationId::Menu,
-                 "Menu",
-                 IApplication::EType::Menu,
-                 {},
+        {
+            {
+                EApplicationId::Menu,
+                "Menu",
+                IApplication::EType::Menu,
+                {},
                  23424 // TODO: Replace by DS3231 date/time, e.g. Jan 1, 2026
-             },
-             {
-                 EApplicationId::Pong, "Pong", IApplication::EType::Game,
-                 std::span<const IApplication::ETag>{PongTags},
+            },
+            {
+                EApplicationId::Pong, "Pong", IApplication::EType::Game,
+                std::span<const IApplication::ETag>{PongTags},
                  23111 // TODO: Replace by DS3231 date/time, e.g. Feb 1, 2026
-             },
-             {
-                 EApplicationId::AutoRun, "AutoRun",
-                 IApplication::EType::Utility,
-                 std::span<const IApplication::ETag>{AutoRunTags},
-                 13424 // TODO: Replace by DS3231 date/time, e.g. Jan 1, 2025
-             }}};
+            },
+            {
+                EApplicationId::AutoRun, "AutoRun",
+                IApplication::EType::Utility,
+                std::span<const IApplication::ETag>{AutoRunTags},
+                13424 // TODO: Replace by DS3231 date/time, e.g. Jan 1, 2025
+            }
+        }
+    };
 
     /* static */ void ApplicationsInfo::SetAssert(M90::Assert::IAssert& assert)
     {
@@ -68,8 +71,8 @@ namespace M20::Applications
     /* static */ uint16_t ApplicationsInfo::GetIndexById(EApplicationId id)
     {
         for (uint16_t applicationIndex = 0;
-             applicationIndex < ApplicationsInfo::GetNumberOfApplications();
-             applicationIndex++)
+            applicationIndex < ApplicationsInfo::GetNumberOfApplications();
+            applicationIndex++)
         {
             if (_applicationsInfo[applicationIndex].id == id)
             {

@@ -38,7 +38,7 @@ namespace M20::Nvs
 {
     class NvsSettings
     {
-      public:
+    public:
         static const std::string NAMESPACE;
 
         static const std::string NVS_VERSION_KEY;
@@ -112,7 +112,7 @@ namespace M20::Nvs
         /// @brief Sync settings.
         void Sync();
 
-      private:
+    private:
         void ReadNvsVersion();
 
         void ReadLogLevels();

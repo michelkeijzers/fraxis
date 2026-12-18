@@ -65,7 +65,7 @@ using M00::WatchDog;
 
     class I2cTaskBuilder
     {
-      public:
+    public:
         I2cTaskBuilder() = default;
 
         void Build(
@@ -79,7 +79,7 @@ using M00::WatchDog;
             M90::String::IStringUtilities& stringUtilities,
             M90::Time::ITimeUtilities& timeUtilities);
 
-      private:
+    private:
         void CreateTask(
             I2cContext& context,
             M81::RtosService::IRtosService& rtosService,

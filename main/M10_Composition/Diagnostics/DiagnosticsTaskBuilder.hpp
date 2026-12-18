@@ -44,7 +44,7 @@ using M00::WatchDog;
 
     class DiagnosticsTaskBuilder
     {
-      public:
+    public:
         DiagnosticsTaskBuilder() = default;
 
         void Build(
@@ -54,7 +54,7 @@ using M00::WatchDog;
             M90::String::IStringUtilities& stringUtilities,
             M90::Time::ITimeUtilities& timeUtilities);
 
-      private:
+    private:
         void CreateTask(
             DiagnosticsContext& context,
             M81::RtosService::IRtosService& rtosService,

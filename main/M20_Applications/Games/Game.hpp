@@ -13,7 +13,7 @@ namespace M20::Games
 {
     class Game : public M20::Applications::Application
     {
-      public:
+    public:
         Game(M20::Applications::EApplicationId id,
              M80::RandomService::IRandomService& randomService,
              M90::String::IStringUtilities& stringUtilities,
@@ -23,7 +23,7 @@ namespace M20::Games
 
         const Highscores& GetHighscores() const;
 
-      private:
+    private:
         const Highscores _highscores;
     };
 } // namespace M20::Games

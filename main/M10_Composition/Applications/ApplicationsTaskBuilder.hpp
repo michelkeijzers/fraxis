@@ -89,7 +89,7 @@ using M00::WatchDog;
 
     class ApplicationsTaskBuilder
     {
-      public:
+    public:
         ApplicationsTaskBuilder() = default;
 
         void Build(

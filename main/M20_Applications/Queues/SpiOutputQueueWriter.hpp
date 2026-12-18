@@ -19,7 +19,7 @@ namespace M20::Queues
 {
     class SpiOutputQueueWriter : public M30::QueueProcessor
     {
-      public:
+    public:
         SpiOutputQueueWriter(M90::Assert::IAssert& assert, M90::Log::ILog& log,
                              M90::String::IStringUtilities& stringUtilities,
                              M30::Spi::SpiOutputQueue& spiOutputQueue,
@@ -41,7 +41,7 @@ namespace M20::Queues
         // void SendSaveFile( // NOSONAR VCR001: TODO SPI
         //     std::string fileName);
 
-      private:
+    private:
         M30::Spi::SpiOutputQueue& GetSpiOutputQueue();
 
         M20::ApplicationsManager& _applicationsManager;
