@@ -10,9 +10,9 @@ namespace M40::LedStrips
     class LedStripsQueueReader;
 }
 
-namespace M80::Rmt
+namespace M80::RmtService
 {
-    class IRmt;
+    class IRmtService;
 }
 
 namespace M81::Rtos
@@ -52,7 +52,7 @@ public:
 
     void Build(
         M81::Rtos::IRtos& rtos,
-        M80::Rmt::IRmt& rmt,
+        M80::RmtService::IRmtService& rmtService,
         LedStripsContext& context,
         WatchDog& watchDog,
         M90::Algorithm::IAlgorithm& algorithm,

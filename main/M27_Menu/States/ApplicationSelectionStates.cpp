@@ -1,7 +1,7 @@
 #include "ApplicationSelectionStates.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"
 #include "../../M20_Applications/Nvs/NvsSettings.hpp"
-#include "../../M80_Services/Random/Random.hpp"
+#include "../../M80_Services/RandomService/RandomService.hpp"
 #include "../../M90_Utilities/Math/MathUtilities.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
 #include <algorithm>
@@ -11,12 +11,12 @@ ApplicationSelectionStates::ApplicationSelectionStates(
     M90::Assert::IAssert& assert,
 	States& states,
     ApplicationsManager& applicationsManager,
-    M80::Random::IRandom& random)
+    M80::RandomService::IRandomService& randomService)
 :
     _assert(assert),
 	_states(states),
     _applicationsManager(applicationsManager),
-    _random(random)
+    _randomService(randomService)
 {
 }
 
@@ -285,7 +285,7 @@ void ApplicationSelectionStates::SortSelectableApplications()
     case Random:
     {
         /// @details S2245: not for security reasons, but for randomizing the order of applications
-        std::mt19937 rng{ _random.GetNext() }; // NOSONAR S2245 
+        std::mt19937 rng{ _randomService.GetNext() }; // NOSONAR S2245
 
         std::shuffle( // NOSONAR S2245
             _selectableApplicationIndices.begin(),

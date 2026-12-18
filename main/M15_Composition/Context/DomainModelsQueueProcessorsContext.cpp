@@ -4,8 +4,8 @@ void DomainModelsQueueProcessorsContext::Set(
     std::unique_ptr< DiagnosticsQueueReader> diagnosticsQueueReader,
     std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
     std::unique_ptr<M40::I2s::I2sOutputQueueReader> i2sOutputQueueReader,
-    std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
-    std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader)
+    std::unique_ptr<M40::SpiService::SpiInputQueueWriter> spiInputQueueWriter,
+    std::unique_ptr<M40::SpiService::SpiOutputQueueReader> spiOutputQueueReader)
 {
     _diagnosticsQueueReader = std::move(diagnosticsQueueReader);
     _i2sInputQueueWriter = std::move(i2sInputQueueWriter);
@@ -29,12 +29,12 @@ M40::I2s::I2sOutputQueueReader& DomainModelsQueueProcessorsContext::GetI2sOutput
     return *_i2sOutputQueueReader;
 }
 
-M40::Spi::SpiInputQueueWriter& DomainModelsQueueProcessorsContext::GetSpiInputQueueWriter()
+M40::SpiService::SpiInputQueueWriter& DomainModelsQueueProcessorsContext::GetSpiInputQueueWriter()
 {
     return *_spiInputQueueWriter;
 }
 
-M40::Spi::SpiOutputQueueReader& DomainModelsQueueProcessorsContext::GetSpiOutputQueueReader()
+M40::SpiService::SpiOutputQueueReader& DomainModelsQueueProcessorsContext::GetSpiOutputQueueReader()
 {
     return *_spiOutputQueueReader;
 }

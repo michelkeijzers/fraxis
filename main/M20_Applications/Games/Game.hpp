@@ -4,9 +4,9 @@
 #include "../Applications/Application.hpp"
 #include <string>
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 class ApplicationsManager;
@@ -16,7 +16,7 @@ class Game : public Application
 public:
     Game(
         EApplicationId id,
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);
 

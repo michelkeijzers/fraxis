@@ -14,34 +14,34 @@ namespace M80
         class II2cService;
     }
 
-    namespace Nvs
+    namespace NvsService
     {
-        class INvs;
+        class INvsService;
     }
 
-    namespace Pwm
+    namespace PwmService
     {
-        class IPwm;
+        class IPwmService;
     }
 
-    namespace Spi
+    namespace SpiService
     {
-        class ISpi;
+        class ISpiService;
     }
 
-    namespace Random
+    namespace RandomService
     {
-        class IRandom;
+        class IRandomService;
     }
 
-    namespace Rmt
+    namespace RmtService
     {
-        class IRmt;
+        class IRmtService;
     }
 
-    namespace Uart
+    namespace UartService
     {
-        class IUart;
+        class IUartService;
     }
 }
 
@@ -89,40 +89,40 @@ public:
         std::unique_ptr<M80::I2cService::II2cService> i2cService);
 
     void SetSpi(
-        std::unique_ptr<M80::Spi::ISpi> spi);
+        std::unique_ptr<M80::SpiService::ISpiService> spiService);
 
     void SetRmt(
-        std::unique_ptr<M80::Rmt::IRmt> rmt);
+        std::unique_ptr<M80::RmtService::IRmtService> rmtService);
 
     void SetRandom(
-        std::unique_ptr<M80::Random::IRandom> random);
+        std::unique_ptr<M80::RandomService::IRandomService> randomService);
 
     void SetUart(
-        std::unique_ptr<M80::Uart::IUart> uart);
+        std::unique_ptr<M80::UartService::IUartService> uartService);
 
     void SetNvs(
-        std::unique_ptr<M80::Nvs::INvs> nvs);
+        std::unique_ptr<M80::NvsService::INvsService> nvsService);
 
     void SetPwm(
-        std::unique_ptr<M80::Pwm::IPwm> pwm);
+        std::unique_ptr<M80::PwmService::IPwmService> pwmService);
 
-    M81::Rtos::IRtos& GetRtos();    
+    M81::Rtos::IRtos& GetRtos();
 
     M80::GpioService::IGpioService& GetGpio();    
 
     M80::I2cService::II2cService& GetI2c();  
 
-    M80::Spi::ISpi& GetSpi();
+    M80::SpiService::ISpiService& GetSpi();
 
-    M80::Rmt::IRmt& GetRmt();
+    M80::RmtService::IRmtService& GetRmt();
 
-    M80::Random::IRandom& GetRandom();
+    M80::RandomService::IRandomService& GetRandom();
 
-    M80::Uart::IUart& GetUart();
+    M80::UartService::IUartService& GetUart();
 
-    M80::Nvs::INvs& GetNvs();
+    M80::NvsService::INvsService& GetNvs();
 
-    M80::Pwm::IPwm& GetPwm();
+    M80::PwmService::IPwmService& GetPwm();
 
 private:
     std::unique_ptr<M81::Rtos::IRtos> _rtos;
@@ -131,15 +131,15 @@ private:
 
     std::unique_ptr<M80::I2cService::II2cService> _i2cService;
 
-    std::unique_ptr<M80::Spi::ISpi> _spi;
+    std::unique_ptr<M80::SpiService::ISpiService> _spiService;
 
-    std::unique_ptr<M80::Rmt::IRmt> _rmt;
+    std::unique_ptr<M80::RmtService::IRmtService> _rmtService;
 
-    std::unique_ptr<M80::Random::IRandom> _random;
+    std::unique_ptr<M80::RandomService::IRandomService> _randomService;
 
-    std::unique_ptr<M80::Uart::IUart> _uart;
+    std::unique_ptr<M80::UartService::IUartService> _uartService;
 
-    std::unique_ptr<M80::Nvs::INvs> _nvs;
+    std::unique_ptr<M80::NvsService::INvsService> _nvsService;
 
-    std::unique_ptr<M80::Pwm::IPwm> _pwm;
+    std::unique_ptr<M80::PwmService::IPwmService> _pwmService;
 };

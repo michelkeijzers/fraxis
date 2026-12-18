@@ -4,7 +4,7 @@
 // Do not remove cstddef, needed for size_t in ESP build.
 #include <cstddef>
 
-namespace M80::I2s
+namespace M80::I2sService
 {
     class II2sService;
 }
@@ -26,10 +26,10 @@ namespace M60::I2s
     public:
         virtual ~II2sDeviceDriver() = default;
 
-        virtual M80::I2s::II2sService& GetI2s() = 0;
+        virtual M80::I2sService::II2sService& GetI2s() = 0;
         
         virtual void SetI2s(
-            M80::I2s::II2sService& i2s) = 0;
+            M80::I2sService::II2sService& i2sService) = 0;
 
         virtual void Initialize() = 0;
 

@@ -6,13 +6,13 @@
 #include <vector>
 #include "../../../M90_Utilities/Dirty/Dirty.hpp"
 
-namespace M50::Spi
+namespace M50::SpiService
 {
     class IMicroSdCardDeviceModel;
     class MicroSdCardDeviceModel;
 }
 
-namespace M40::Spi
+namespace M40::SpiService
 {
     class MicroSdCardDomainModel : public DomainModel
     {
@@ -25,7 +25,7 @@ namespace M40::Spi
 
         MicroSdCardDomainModel(
             M50::IDeviceModel& deviceModel,
-            M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
+            M50::SpiService::IMicroSdCardDeviceModel& microSdCardDeviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
        
@@ -78,13 +78,13 @@ namespace M40::Spi
         bool ListFiles(
             std::vector<std::string>& fileList);
 
-        M50::Spi::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
+        M50::SpiService::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
 
     private:
         bool _isInitialized;
 
         M90::Dirty::Dirty _dirty;
 
-        M50::Spi::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
+        M50::SpiService::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
     };
 }

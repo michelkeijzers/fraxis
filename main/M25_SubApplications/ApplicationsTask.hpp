@@ -39,7 +39,7 @@ class ApplicationsTask : public M90::Task::Task
 public:
     ApplicationsTask(
         Context& context,
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Log::ILog& log,

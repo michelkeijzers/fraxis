@@ -38,7 +38,7 @@ public:
     static const std::array<char, 5> NAME;
 
     MenuApplication(
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Math::IMathUtilities& mathUtilities,

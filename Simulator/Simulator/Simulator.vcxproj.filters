@@ -124,32 +124,32 @@
     <ClCompile Include="..\..\main\M80_Services\I2cService\WindowsI2cService.cpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Random\EspRandom.cpp">
-      <Filter>main\M80_Services\Random</Filter>
+    <ClCompile Include="..\..\main\M80_Services\RandomService\EspRandomService.cpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Random\WindowsRandom.cpp">
-      <Filter>main\M80_Services\Random</Filter>
+    <ClCompile Include="..\..\main\M80_Services\RandomService\WindowsRandomService.cpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Random\Random.cpp">
-      <Filter>main\M80_Services\Random</Filter>
+    <ClCompile Include="..\..\main\M80_Services\RandomService\RandomService.cpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Rmt\Rmt.cpp">
-      <Filter>main\M80_Services\Rmt</Filter>
+    <ClCompile Include="..\..\main\M80_Services\RmtService\RmtService.cpp">
+      <Filter>main\M80_Services\RmtService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Rmt\EspRmt.cpp">
-      <Filter>main\M80_Services\Rmt</Filter>
+    <ClCompile Include="..\..\main\M80_Services\RmtService\EspRmtService.cpp">
+      <Filter>main\M80_Services\RmtService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Rmt\WindowsRmt.cpp">
-      <Filter>main\M80_Services\Rmt</Filter>
+    <ClCompile Include="..\..\main\M80_Services\RmtService\WindowsRmtService.cpp">
+      <Filter>main\M80_Services\RmtService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Uart\EspUart.cpp">
-      <Filter>main\M80_Services\Uart</Filter>
+    <ClCompile Include="..\..\main\M80_Services\UartService\EspUartService.cpp">
+      <Filter>main\M80_Services\UartService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Uart\Uart.cpp">
-      <Filter>main\M80_Services\Uart</Filter>
+    <ClCompile Include="..\..\main\M80_Services\UartService\UartService.cpp">
+      <Filter>main\M80_Services\UartService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Uart\WindowsUart.cpp">
-      <Filter>main\M80_Services\Uart</Filter>
+    <ClCompile Include="..\..\main\M80_Services\UartService\WindowsUartService.cpp">
+      <Filter>main\M80_Services\UartService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Dirty\Dirty.cpp">
       <Filter>main\M90_Utilities\Dirty</Filter>
@@ -211,23 +211,23 @@
     <ClCompile Include="..\..\main\M24_Utilities\AutoRun.cpp">
       <Filter>main\M24_Utilities</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Nvs\EspNvs.cpp">
-      <Filter>main\M80_Services\Nvs</Filter>
+    <ClCompile Include="..\..\main\M80_Services\NvsService\EspNvsService.cpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Nvs\Nvs.cpp">
-      <Filter>main\M80_Services\Nvs</Filter>
+    <ClCompile Include="..\..\main\M80_Services\NvsService\NvsService.cpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Nvs\WindowsNvs.cpp">
-      <Filter>main\M80_Services\Nvs</Filter>
+    <ClCompile Include="..\..\main\M80_Services\NvsService\WindowsNvsService.cpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Spi\EspSpi.cpp">
-      <Filter>main\M80_Services\Spi</Filter>
+    <ClCompile Include="..\..\main\M80_Services\SpiService\EspSpiService.cpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Spi\Spi.cpp">
-      <Filter>main\M80_Services\Spi</Filter>
+    <ClCompile Include="..\..\main\M80_Services\SpiService\SpiService.cpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Spi\WindowsSpi.cpp">
-      <Filter>main\M80_Services\Spi</Filter>
+    <ClCompile Include="..\..\main\M80_Services\SpiService\WindowsSpiService.cpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\Games\Game.cpp">
       <Filter>main\M20_Applications\Games</Filter>
@@ -262,13 +262,13 @@
     <ClCompile Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.cpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Pwm\EspPwm.cpp">
+    <ClCompile Include="..\..\main\M80_Services\PwmService\EspPwmService.cpp">
       <Filter>main\M80_Services\Pwm</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Pwm\Pwm.cpp">
+    <ClCompile Include="..\..\main\M80_Services\PwmService\PwmService.cpp">
       <Filter>main\M80_Services\Pwm</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Pwm\WindowsPwm.cpp">
+    <ClCompile Include="..\..\main\M80_Services\PwmService\WindowsPwmService.cpp">
       <Filter>main\M80_Services\Pwm</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp">
@@ -385,14 +385,14 @@
     <ClCompile Include="..\..\main\M90_Utilities\Math\MathUtilities.cpp">
       <Filter>main\M90_Utilities\Math</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2s\EspI2sService.cpp">
-      <Filter>main\M80_Services\I2s</Filter>
+    <ClCompile Include="..\..\main\M80_Services\I2sService\EspI2sService.cpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2s\I2sService.cpp">
-      <Filter>main\M80_Services\I2s</Filter>
+    <ClCompile Include="..\..\main\M80_Services\I2sService\I2sService.cpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2s\WindowsI2sService.cpp">
-      <Filter>main\M80_Services\I2s</Filter>
+    <ClCompile Include="..\..\main\M80_Services\I2sService\WindowsI2sService.cpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.cpp">
       <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
@@ -718,32 +718,32 @@
     <ClInclude Include="..\..\main\M80_Services\Intellisense\EspBypass.hpp">
       <Filter>main\M80_Services\Intellisense</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Random\EspRandom.hpp">
-      <Filter>main\M80_Services\Random</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\EspRandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Random\WindowsRandom.hpp">
-      <Filter>main\M80_Services\Random</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\WindowsRandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Random\Random.hpp">
-      <Filter>main\M80_Services\Random</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\RandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Rmt\Rmt.hpp">
-      <Filter>main\M80_Services\Rmt</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\RmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Rmt\EspRmt.hpp">
-      <Filter>main\M80_Services\Rmt</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\EspRmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Rmt\WindowsRmt.hpp">
-      <Filter>main\M80_Services\Rmt</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\WindowsRmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Uart\EspUart.hpp">
-      <Filter>main\M80_Services\Uart</Filter>
+    <ClInclude Include="..\..\main\M80_Services\UartService\EspUartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Uart\Uart.hpp">
-      <Filter>main\M80_Services\Uart</Filter>
+    <ClInclude Include="..\..\main\M80_Services\UartService\UartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Uart\WindowsUart.hpp">
-      <Filter>main\M80_Services\Uart</Filter>
+    <ClInclude Include="..\..\main\M80_Services\UartService\WindowsUartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M90_Utilities\Dirty\IDirty.hpp">
       <Filter>main\M90_Utilities\Dirty</Filter>
@@ -808,23 +808,23 @@
     <ClInclude Include="..\..\main\M24_Utilities\AutoRun.hpp">
       <Filter>main\M24_Utilities</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Nvs\EspNvs.hpp">
-      <Filter>main\M80_Services\Nvs</Filter>
+    <ClInclude Include="..\..\main\M80_Services\NvsService\EspNvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Nvs\Nvs.hpp">
-      <Filter>main\M80_Services\Nvs</Filter>
+    <ClInclude Include="..\..\main\M80_Services\NvsService\NvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Nvs\WindowsNvs.hpp">
-      <Filter>main\M80_Services\Nvs</Filter>
+    <ClInclude Include="..\..\main\M80_Services\NvsService\WindowsNvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Spi\EspSpi.hpp">
-      <Filter>main\M80_Services\Spi</Filter>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\EspSpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Spi\Spi.hpp">
-      <Filter>main\M80_Services\Spi</Filter>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\SpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Spi\WindowsSpi.hpp">
-      <Filter>main\M80_Services\Spi</Filter>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\WindowsSpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Games\Game.hpp">
       <Filter>main\M20_Applications\Games</Filter>
@@ -859,13 +859,13 @@
     <ClInclude Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.hpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Pwm\EspPwm.hpp">
+    <ClInclude Include="..\..\main\M80_Services\PwmService\EspPwmService.hpp">
       <Filter>main\M80_Services\Pwm</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Pwm\Pwm.hpp">
+    <ClInclude Include="..\..\main\M80_Services\PwmService\PwmService.hpp">
       <Filter>main\M80_Services\Pwm</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Pwm\WindowsPwm.hpp">
+    <ClInclude Include="..\..\main\M80_Services\PwmService\WindowsPwmService.hpp">
       <Filter>main\M80_Services\Pwm</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.hpp">
@@ -976,8 +976,8 @@
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\IRtosTask.hpp">
       <Filter>main\M81_RtosServices\RtosTask</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Random\IRandom.hpp">
-      <Filter>main\M80_Services\Random</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\IRandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M81_RtosServices\Rtos\IRtos.hpp">
       <Filter>main\M81_RtosServices\Rtos</Filter>
@@ -985,20 +985,20 @@
     <ClInclude Include="..\..\main\M80_Services\I2cService\II2cService.hpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Nvs\INvs.hpp">
-      <Filter>main\M80_Services\Nvs</Filter>
+    <ClInclude Include="..\..\main\M80_Services\NvsService\INvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Pwm\IPwm.hpp">
+    <ClInclude Include="..\..\main\M80_Services\PwmService\IPwmService.hpp">
       <Filter>main\M80_Services\Pwm</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Rmt\IRmt.hpp">
-      <Filter>main\M80_Services\Rmt</Filter>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\IRmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Spi\ISpi.hpp">
-      <Filter>main\M80_Services\Spi</Filter>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\ISpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Uart\IUart.hpp">
-      <Filter>main\M80_Services\Uart</Filter>
+    <ClInclude Include="..\..\main\M80_Services\UartService\IUartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp">
       <Filter>main\M10_Composition</Filter>
@@ -1036,17 +1036,17 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\IMicroSdCardDeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2s\EspI2sService.hpp">
-      <Filter>main\M80_Services\I2s</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2sService\EspI2sService.hpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2s\I2sService.hpp">
-      <Filter>main\M80_Services\I2s</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2sService\I2sService.hpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2s\II2sService.hpp">
-      <Filter>main\M80_Services\I2s</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2sService\II2sService.hpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2s\WindowsI2sService.hpp">
-      <Filter>main\M80_Services\I2s</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2sService\WindowsI2sService.hpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\IPassiveBuzzerDeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
@@ -1531,15 +1531,6 @@
     <Filter Include="main\M80_Services\Intellisense">
       <UniqueIdentifier>{4df95bd4-0ed2-41fd-bff3-7cf582a83840}</UniqueIdentifier>
     </Filter>
-    <Filter Include="main\M80_Services\Random">
-      <UniqueIdentifier>{7a1e2823-0591-468f-977d-c459bc267b90}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\Rmt">
-      <UniqueIdentifier>{350cd2a7-36ce-4b22-82e7-beb74ed38293}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\Uart">
-      <UniqueIdentifier>{56384941-60f2-47be-b569-7e8ca0d3dd4a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="main\M00_System\Queues">
       <UniqueIdentifier>{12ae0cfa-3b0b-4799-8cbb-c5508514545a}</UniqueIdentifier>
     </Filter>
@@ -1566,12 +1557,6 @@
     </Filter>
     <Filter Include="main\M81_RtosServices\RtosTask">
       <UniqueIdentifier>{d74699b4-fc32-4b35-bb39-32fe42f983da}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\Nvs">
-      <UniqueIdentifier>{b7a6bff3-aac7-4645-aba3-e292ffe00c78}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\Spi">
-      <UniqueIdentifier>{bc6cfcb2-cf4f-4e16-8b00-3fae178afb7b}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M20_Applications\Games">
       <UniqueIdentifier>{0d7ccd31-1f5d-4758-af9b-9b0713fd0c42}</UniqueIdentifier>
@@ -1623,9 +1608,6 @@
     </Filter>
     <Filter Include="main\M60_DeviceDrivers\Spi\MicroSdCard">
       <UniqueIdentifier>{f7912169-f73e-41ba-a67e-64e1f4e987ba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\I2s">
-      <UniqueIdentifier>{f2b603bc-6f9c-43cf-81ad-c99e2724f30e}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M60_DeviceDrivers\PassiveBuzzer">
       <UniqueIdentifier>{5417e4ad-1a7d-40dc-982a-7ee150a7fed5}</UniqueIdentifier>
@@ -1737,6 +1719,24 @@
     </Filter>
     <Filter Include="main\M80_Services\GpioService">
       <UniqueIdentifier>{34ad9f68-e006-4150-a132-3c802cbb08b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\NvsService">
+      <UniqueIdentifier>{b7a6bff3-aac7-4645-aba3-e292ffe00c78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\I2sService">
+      <UniqueIdentifier>{f2b603bc-6f9c-43cf-81ad-c99e2724f30e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\RandomService">
+      <UniqueIdentifier>{7a1e2823-0591-468f-977d-c459bc267b90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\RmtService">
+      <UniqueIdentifier>{350cd2a7-36ce-4b22-82e7-beb74ed38293}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\SpiService">
+      <UniqueIdentifier>{bc6cfcb2-cf4f-4e16-8b00-3fae178afb7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\UartService">
+      <UniqueIdentifier>{56384941-60f2-47be-b569-7e8ca0d3dd4a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

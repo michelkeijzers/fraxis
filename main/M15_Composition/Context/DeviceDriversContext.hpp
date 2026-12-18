@@ -58,7 +58,7 @@ public:
     ~DeviceDriversContext() = default;
 
     void SetSpiDeviceDriver(
-        std::unique_ptr<M60::Spi::SpiDeviceDriver> spiDeviceDriver);
+        std::unique_ptr<M60::SpiService::SpiDeviceDriver> spiDeviceDriver);
 
     void SetWs2812Rmt(
         std::unique_ptr<M60::Ws28xx::IWs2812Rmt> ws2812Rmt);
@@ -67,7 +67,7 @@ public:
         std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> ws28xxDeviceDriver);
 
     void SetMicroSdCardDeviceDriver(
-        std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> microSdCardDeviceDriver);
+        std::unique_ptr<M60::SpiService::MicroSdCardDeviceDriver> microSdCardDeviceDriver);
 
     void SetI2sDeviceDriver(
         std::unique_ptr<M60::I2s::I2sDeviceDriver> i2sDeviceDriver);
@@ -78,7 +78,7 @@ public:
     void SetMax53987aDeviceDriver(
         std::unique_ptr<M60::I2s::Max53987aDeviceDriver> max53987aDeviceDriver);
 
-    M60::Spi::ISpiDeviceDriver& GetSpiTypedSpiDeviceDriver();
+    M60::SpiService::ISpiDeviceDriver& GetSpiTypedSpiDeviceDriver();
 
     M60::Ws28xx::IWs2812Rmt& GetWs2812Rmt();
 
@@ -86,7 +86,7 @@ public:
 
     M60::IDeviceDriver& GetWs28xxDeviceDriver();
     
-    M60::Spi::IMicroSdCardDeviceDriver& GetSpecificTypedMicroSdCardDeviceDriver();
+    M60::SpiService::IMicroSdCardDeviceDriver& GetSpecificTypedMicroSdCardDeviceDriver();
     
     M60::IDeviceDriver& GetMicroSdCardDeviceDriver();
 
@@ -107,13 +107,13 @@ public:
     M60::IDeviceDriver& GetMax53987aDeviceDriver();
     
 private:
-    std::unique_ptr<M60::Spi::SpiDeviceDriver> _spiDeviceDriver;
+    std::unique_ptr<M60::SpiService::SpiDeviceDriver> _spiDeviceDriver;
 
     std::unique_ptr<M60::Ws28xx::Ws2812Rmt> _ws2812Rmt;
 
     std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _ws28xxDeviceDriver;
 
-    std::unique_ptr<M60::Spi::MicroSdCardDeviceDriver> _microSdCardDeviceDriver;
+    std::unique_ptr<M60::SpiService::MicroSdCardDeviceDriver> _microSdCardDeviceDriver;
 
     std::unique_ptr<M60::I2s::I2sDeviceDriver> _i2sDeviceDriver;
 

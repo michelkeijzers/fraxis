@@ -22,8 +22,8 @@
 #include "../M60_DeviceDrivers/I2s/I2sDeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2s/Inmp1441/Inmp1441DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
-#include "../M80_Services/Nvs/INvs.hpp"
-#include "../M80_Services/Pwm/IPwm.hpp"
+#include "../M80_Services/NvsService/INvsService.hpp"
+#include "../M80_Services/PwmService/IPwmService.hpp"
 #include "../M80_Services/Gpio/GpioService.hpp"
 #include "../M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
@@ -34,27 +34,27 @@ namespace M80
 {
     namespace I2s
     {
-        class II2s;
+        class II2sService;
     }
         
     namespace Nvs
     {
-        class INvs;
+        class INvsService;
     }
     
     namespace Pwm
     {
-        class IPwm;
+        class IPwmService;
     }
 
     namespace Spi
     {
-        class ISpi;
+        class ISpiService;
     }
 
     namespace Uart
     {
-        class IUart;
+        class IUartService;
     }
 }
 
@@ -110,10 +110,10 @@ void Orchestrator::LinkDeviceDriversToServices()
     Context& contextRef = *_context;
     DeviceDriversContext& deviceDriversContext = contextRef.GetDeviceDrivers();
 
-    M80::I2s::II2sService& i2s = contextRef.GetServices().GetI2s();
-    deviceDriversContext.GetSpecificTypedI2sDeviceDriver().SetI2s(i2s);
-    deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().SetI2s(i2s);
-    deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetI2s(i2s);
+    M80::I2sService::II2sService& i2sService = contextRef.GetServices().GetI2s();
+    deviceDriversContext.GetSpecificTypedI2sDeviceDriver().SetI2s(i2sService);
+    deviceDriversContext.GetI2sTypedInmp1441DeviceDriver().SetI2s(i2sService);
+    deviceDriversContext.GetI2sTypedMax53987aDeviceDriver().SetI2s(i2sService);
 }
 
 void Orchestrator::LinkDeviceDriversToI2cTask()

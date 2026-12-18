@@ -15,7 +15,7 @@ namespace M90::Log
     class ILog;
 }
 
-namespace M40::Spi
+namespace M40::SpiService
 {
     class spiInputQueue;
     class MicroSdCardDomainModel;

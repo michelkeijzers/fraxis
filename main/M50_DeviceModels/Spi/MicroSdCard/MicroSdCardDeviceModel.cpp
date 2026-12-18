@@ -1,6 +1,6 @@
 #include "MicroSdCardDeviceModel.hpp"
 
-namespace M50::Spi
+namespace M50::SpiService
 {
     MicroSdCardDeviceModel::MicroSdCardDeviceModel(
         M90::Assert::IAssert& assert,

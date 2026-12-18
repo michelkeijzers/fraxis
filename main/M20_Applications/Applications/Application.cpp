@@ -5,12 +5,12 @@
 
 Application::Application(
     EApplicationId applicationId,
-    M80::Random::IRandom& random,
+    M80::RandomService::IRandomService& randomService,
     M90::String::IStringUtilities& stringUtilities,
     ApplicationsManager& applicationsManager)
 :
     _applicationId(applicationId),
-    _random(random),
+    _randomService(randomService),
     _stringUtilities(stringUtilities),
     _applicationsManager(applicationsManager),
     _state(IApplication::EState::Idle),
@@ -21,9 +21,9 @@ Application::Application(
     // No functionality required.
 }
 
-M80::Random::IRandom& Application::GetRandom()
+M80::RandomService::IRandomService& Application::GetRandom()
 {
-    return _random;
+    return _randomService;
 }
 
 ApplicationsManager& Application::GetApplicationsManager() 

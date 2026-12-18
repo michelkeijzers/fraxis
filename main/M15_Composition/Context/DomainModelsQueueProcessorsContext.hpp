@@ -31,8 +31,8 @@ public:
         std::unique_ptr<DiagnosticsQueueReader> diagnosticsQueueReader,
         std::unique_ptr<M40::I2s::I2sInputQueueWriter> i2sInputQueueWriter,
         std::unique_ptr<M40::I2s::I2sOutputQueueReader> i2sOutputQueueReader,
-        std::unique_ptr<M40::Spi::SpiInputQueueWriter> spiInputQueueWriter,
-        std::unique_ptr<M40::Spi::SpiOutputQueueReader> spiOutputQueueReader);
+        std::unique_ptr<M40::SpiService::SpiInputQueueWriter> spiInputQueueWriter,
+        std::unique_ptr<M40::SpiService::SpiOutputQueueReader> spiOutputQueueReader);
 
     DiagnosticsQueueReader& GetDiagnosticsQueueReader();
 
@@ -42,9 +42,9 @@ public:
 
     M40::LedStrips::LedStripsQueueReader& GetLedStripsQueueReader();
 
-    M40::Spi::SpiInputQueueWriter& GetSpiInputQueueWriter();
+    M40::SpiService::SpiInputQueueWriter& GetSpiInputQueueWriter();
 
-    M40::Spi::SpiOutputQueueReader& GetSpiOutputQueueReader();
+    M40::SpiService::SpiOutputQueueReader& GetSpiOutputQueueReader();
 
 private:
     std::unique_ptr< DiagnosticsQueueReader> _diagnosticsQueueReader = nullptr;
@@ -55,7 +55,7 @@ private:
 
     std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _ledStripsQueueReader = nullptr;
 
-    std::unique_ptr<M40::Spi::SpiInputQueueWriter> _spiInputQueueWriter = nullptr;
+    std::unique_ptr<M40::SpiService::SpiInputQueueWriter> _spiInputQueueWriter = nullptr;
 
-    std::unique_ptr<M40::Spi::SpiOutputQueueReader> _spiOutputQueueReader = nullptr;
+    std::unique_ptr<M40::SpiService::SpiOutputQueueReader> _spiOutputQueueReader = nullptr;
 };

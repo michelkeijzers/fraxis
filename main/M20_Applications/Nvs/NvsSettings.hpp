@@ -2,9 +2,9 @@
 
 #include <string>
 
-namespace M80::Nvs
+namespace M80::NvsService
 {
-    class INvs;
+    class INvsService;
 }
 
 namespace M90::Assert
@@ -24,7 +24,7 @@ class I2cOutputQueueWriter;
 class LedStripsQueueWriter;
 class SevenSegmentsDisplaysQueueWriter;
 
-class NvsSettings // NOSONAR TODO nvs: >35 methods
+class NvsSettings // NOSONAR TODO nvsService: >35 methods
 {
 public:
     static const std::string NAMESPACE;
@@ -46,7 +46,7 @@ public:
     static const std::string LAST_SELECTED_TAG_INDEX_KEY;
 
     NvsSettings(
-        M80::Nvs::INvs& nvs,
+        M80::NvsService::INvsService& nvsService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         ApplicationsManager& applicationsManager,
@@ -145,7 +145,7 @@ private:
     
     void SyncLastSelectedTagIndexToNvs();
 
-    M80::Nvs::INvs& _nvs;
+    M80::NvsService::INvsService& _nvsService;
 
     M90::Assert::IAssert &_assert;
 

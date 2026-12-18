@@ -12,9 +12,9 @@ namespace M90::Assert
 class States;
 class ApplicationsManager;
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 class ApplicationSelectionStates
@@ -24,7 +24,7 @@ public:
         M90::Assert::IAssert& assert,
         States& states,
         ApplicationsManager& applicationsManager,
-        M80::Random::IRandom& random);
+        M80::RandomService::IRandomService& randomService);
 
     ApplicationSelectionStates(
         const ApplicationSelectionStates&) = delete;
@@ -101,5 +101,5 @@ private:
     std::vector<uint16_t> _selectableApplicationIndices;
     std::vector<Application::ETag> _selectableTags;
 
-    M80::Random::IRandom& _random;
+    M80::RandomService::IRandomService& _randomService;
 };

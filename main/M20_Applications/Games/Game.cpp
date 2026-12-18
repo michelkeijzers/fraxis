@@ -4,11 +4,11 @@
 
 Game::Game(
     EApplicationId id,
-    M80::Random::IRandom& random,
+    M80::RandomService::IRandomService& randomService,
     M90::String::IStringUtilities& stringUtilities,
     ApplicationsManager& applicationsManager) 
 :   
-    Application(id, random, stringUtilities, applicationsManager)
+    Application(id, randomService, stringUtilities, applicationsManager)
 {
 }
 

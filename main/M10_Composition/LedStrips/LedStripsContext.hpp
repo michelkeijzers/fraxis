@@ -37,9 +37,9 @@ namespace M60::Ws28xx
     class Ws28xxTaskDeviceDriversDelegate;
 }
 
-namespace M80::Rmt
+namespace M80::RmtService
 {
-    class IRmt;
+    class IRmtService;
     class Rmt;
 }
 

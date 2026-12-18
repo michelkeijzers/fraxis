@@ -9,7 +9,7 @@ namespace M50
     class IDeviceModel;
 }
 
-namespace M50::Spi
+namespace M50::SpiService
 {
     class IMicroSdCardDeviceModel;
     class MicroSdCardDeviceModel;
@@ -47,12 +47,12 @@ public:
     ~DeviceModelsContext();
 
     void Set(
-        std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> microSdCardDeviceModel,
+        std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel> microSdCardDeviceModel,
         std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
         std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
         std::unique_ptr<M50::I2s::Max53987aDeviceModel> max53987aDeviceModel);
 
-    M50::Spi::IMicroSdCardDeviceModel &GetSpecificTypedMicroSdCardDeviceModel();
+    M50::SpiService::IMicroSdCardDeviceModel &GetSpecificTypedMicroSdCardDeviceModel();
 
     M50::IDeviceModel& GetMicroSdCardDeviceModel();
 
@@ -69,7 +69,7 @@ public:
     M50::IDeviceModel& GetMax53987aDeviceModel();
     
 private:
-    std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> _microSdCardDeviceModel;
+    std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel> _microSdCardDeviceModel;
 
     std::unique_ptr<M50::I2s::I2sDeviceModel> _i2sDeviceModel;
 

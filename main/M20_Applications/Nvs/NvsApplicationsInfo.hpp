@@ -6,9 +6,9 @@
 #include <string>
 #include <array>
 
-namespace M80::Nvs
+namespace M80::NvsService
 {
-    class  INvs;
+    class  INvsService;
 }
 
 namespace M90::Assert
@@ -29,7 +29,7 @@ public:
     static const std::string LAST_START_TIMES_KEY;
 
     explicit NvsApplicationsInfo(
-        M80::Nvs::INvs& nvs,
+        M80::NvsService::INvsService& nvsService,
         M90::Assert::IAssert& assert);
 
     ~NvsApplicationsInfo() = default;
@@ -59,7 +59,7 @@ public:
     void Sync();
 
 private:
-    M80::Nvs::INvs& _nvs;
+    M80::NvsService::INvsService& _nvsService;
 
     M90::Assert::IAssert &_assert;
 

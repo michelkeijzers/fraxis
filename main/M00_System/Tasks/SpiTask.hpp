@@ -23,8 +23,8 @@ class SpiTask : public M90::Task::Task
 {
 public:
     explicit SpiTask(
-        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
-        M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
+        M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
+        M60::SpiService::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 
@@ -50,7 +50,7 @@ public:
         void* param);
 
 private:
-    M40::Spi::SpiOutputQueueReader& _spiOutputQueueReader;
+    M40::SpiService::SpiOutputQueueReader& _spiOutputQueueReader;
 
-    M60::Spi::SpiTaskDeviceDriversDelegate& _spiTaskDeviceDriversDelegate;
+    M60::SpiService::SpiTaskDeviceDriversDelegate& _spiTaskDeviceDriversDelegate;
 };

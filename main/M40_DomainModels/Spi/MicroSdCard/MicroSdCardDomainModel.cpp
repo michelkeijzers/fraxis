@@ -2,11 +2,11 @@
 #include "../../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../../M90_Utilities/Assert/Assert.hpp"
 
-namespace M40::Spi
+namespace M40::SpiService
 {
     MicroSdCardDomainModel::MicroSdCardDomainModel(
         M50::IDeviceModel& deviceModel,
-        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
+        M50::SpiService::IMicroSdCardDeviceModel& microSdCardDeviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     : 
@@ -89,7 +89,7 @@ namespace M40::Spi
         return GetMicroSdCardDeviceModel().ListFiles(fileList);
     }
 
-    M50::Spi::IMicroSdCardDeviceModel& MicroSdCardDomainModel::GetMicroSdCardDeviceModel()
+    M50::SpiService::IMicroSdCardDeviceModel& MicroSdCardDomainModel::GetMicroSdCardDeviceModel()
     {
         return _microSdCardDeviceModel;
     }

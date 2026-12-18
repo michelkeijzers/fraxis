@@ -2,7 +2,7 @@
 #include "../M10_Composition/Context.hpp"
 #include "../M20_Applications/ApplicationsManager.hpp"
 #include "../M30_Messages/Types.hpp"
-#include "../M80_Services/Random/Random.hpp"
+#include "../M80_Services/RandomService/RandomService.hpp"
 
 static constexpr std::array<IApplication::ETag, 3> TAGS =
 {
@@ -12,11 +12,11 @@ static constexpr std::array<IApplication::ETag, 3> TAGS =
 };
 
 AutoRun::AutoRun(
-    M80::Random::IRandom& random,
+    M80::RandomService::IRandomService& randomService,
     M90::String::IStringUtilities& stringUtilities,
     ApplicationsManager& applicationsManager) 
 :   
-    Application(EApplicationId::AutoRun, random, stringUtilities, applicationsManager),
+    Application(EApplicationId::AutoRun, randomService, stringUtilities, applicationsManager),
     _step(0),
     _cpTime(0),
     _player1(0),

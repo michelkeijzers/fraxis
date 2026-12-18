@@ -7,7 +7,7 @@
 // Do not remove cstddef, needed for size_t in ESP build.
 #include <cstddef>
 
-namespace M80::I2s
+namespace M80::I2sService
 {
     class II2sService;
 }
@@ -49,10 +49,10 @@ namespace M60::I2s
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         ~I2sDeviceDriver() override;
 
-        M80::I2s::II2sService& GetI2s() override;
+        M80::I2sService::II2sService& GetI2s() override;
         
         void SetI2s(
-            M80::I2s::II2sService& i2s) override;
+            M80::I2sService::II2sService& i2sService) override;
 
         void SetConfiguration(
             uint8_t port,
@@ -100,7 +100,7 @@ namespace M60::I2s
         
         uint8_t _channels;
 
-        M80::I2s::II2sService* _i2s;
+        M80::I2sService::II2sService* _i2sService;
         
         M81::RtosTask::IRtosTask* _rtosTask;
 

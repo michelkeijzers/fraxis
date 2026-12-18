@@ -5,7 +5,7 @@
 
 class SpiInputQueueWriter;
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     class SpiTaskDeviceDriversDelegate;
 }
@@ -20,7 +20,7 @@ namespace M90::Log
     class ILog;
 }
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     class SpiTaskDeviceDriversDelegate : public TaskDeviceDriversDelegate
     {

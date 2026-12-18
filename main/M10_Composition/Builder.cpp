@@ -31,9 +31,9 @@
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
 #include <memory>
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 namespace M90

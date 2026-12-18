@@ -13,7 +13,7 @@
 #include "../../M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Spi/SpiTaskDeviceDriversDelegate.hpp"
-#include "../../M80_Services/Spi/Spi.hpp"
+#include "../../M80_Services/SpiService/SpiService.hpp"
 #include "../../M81_RtosServices/Rtos/IRtos.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
@@ -23,13 +23,13 @@ void SpiTaskBuilder::Build(
     M81::Rtos::IRtos& rtosService,
     SpiContext& context,
     WatchDog& watchDog,
-    M80::Spi::ISpi& spi,
+    M80::SpiService::ISpiService& spiService,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities)
 {
     (void)watchDog; // TODO
-    (void)spi; // TODO
+    (void)spiService; // TODO
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosInputQueue = rtosService.CreateQueue(
         SpiInputQueue::MESSAGE_QUEUE_LENGTH,
@@ -44,11 +44,11 @@ void SpiTaskBuilder::Build(
     context.SetRtosOutputQueue(std::move(rtosOutputQueue));
 
     context.SetDeviceModel(
-        std::make_unique<M50::Spi::MicroSdCardDeviceModel>(
+        std::make_unique<M50::SpiService::MicroSdCardDeviceModel>(
             assert, log, stringUtilities));
 
     context.SetDeviceDriver(
-        std::make_unique<M60::Spi::MicroSdCardDeviceDriver>(
+        std::make_unique<M60::SpiService::MicroSdCardDeviceDriver>(
             context.GetDeviceModel(),
             context.GetMicroSdCardDeviceModel(),
             context.GetSpiDeviceDriver(),
@@ -56,14 +56,14 @@ void SpiTaskBuilder::Build(
             stringUtilities));
 
     context.SetModel(
-        std::make_unique<M40::Spi::MicroSdCardDomainModel>(
+        std::make_unique<M40::SpiService::MicroSdCardDomainModel>(
             context.GetDeviceModel(),
             context.GetMicroSdCardDeviceModel(),
             assert,
             log));
 
     context.SetOutputQueueReader(
-        std::make_unique<M40::Spi::SpiOutputQueueReader>(
+        std::make_unique<M40::SpiService::SpiOutputQueueReader>(
             context.GetOutputQueue(),
             context.GetModel(),
             assert,
@@ -71,7 +71,7 @@ void SpiTaskBuilder::Build(
             stringUtilities));
 
     context.SetTaskDeviceDriversDelegate(
-        std::make_unique<M60::Spi::SpiTaskDeviceDriversDelegate>(
+        std::make_unique<M60::SpiService::SpiTaskDeviceDriversDelegate>(
             assert,
             log));
 

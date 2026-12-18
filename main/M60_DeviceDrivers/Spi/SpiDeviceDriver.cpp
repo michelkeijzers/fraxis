@@ -1,8 +1,8 @@
 #include "SpiDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
-#include "../../M80_Services/Spi/ISpi.hpp"
+#include "../../M80_Services/SpiService/ISpiService.hpp"
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     SpiDeviceDriver::SpiDeviceDriver(
         uint8_t port,
@@ -10,7 +10,7 @@ namespace M60::Spi
         uint8_t misoPin,
         uint8_t sclkPin,
         uint32_t frequency,
-        M80::Spi::ISpi& spi,
+        M80::SpiService::ISpiService& spiService,
         M90::Assert::IAssert& assert)
     :
         _port(port),
@@ -18,7 +18,7 @@ namespace M60::Spi
         _misoPin(misoPin),
         _sclkPin(sclkPin),
         _frequency(frequency),
-        _spi(spi),
+        _spiService(spiService),
         _assert(assert)
     {
         AssertValidPort(port);
@@ -27,9 +27,9 @@ namespace M60::Spi
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     SpiDeviceDriver::~SpiDeviceDriver() = default;
 
-    M80::Spi::ISpi& SpiDeviceDriver::GetSpi()
+    M80::SpiService::ISpiService& SpiDeviceDriver::GetSpi()
     {
-        return _spi;
+        return _spiService;
     }
 
     void SpiDeviceDriver::AssertValidPort(

@@ -7,9 +7,9 @@
 #include "../IDeviceDriver.hpp"
 #include <cstdint>
 
-namespace M80::Pwm
+namespace M80::PwmService
 {
-    class IPwm;
+    class IPwmService;
 }
 
 namespace M81::RtosTask
@@ -34,7 +34,7 @@ namespace M60::PassiveBuzzer
     public:
         virtual ~IPassiveBuzzerDeviceDriver() = default;
 
-        [[nodiscard]] virtual M80::Pwm::IPwm& GetPwm() = 0;
+        [[nodiscard]] virtual M80::PwmService::IPwmService& GetPwm() = 0;
 
         virtual void SetConfiguration(
             uint8_t pwmPin) = 0;

@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-namespace M50::Spi
+namespace M50::SpiService
 {
     class IMicroSdCardDeviceModel;
 }
@@ -21,17 +21,17 @@ namespace M90::String
     class IStringUtilities;
 }
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     class ISpiDeviceDriver;
-    class ISpi;
+    class ISpiService;
 
     class MicroSdCardDeviceDriver : public DeviceDriver, public IMicroSdCardDeviceDriver
     {
     public:
         MicroSdCardDeviceDriver(
             M50::IDeviceModel& deviceModel,
-            M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
+            M50::SpiService::IMicroSdCardDeviceModel& microSdCardDeviceModel,
             ISpiDeviceDriver& spiDeviceDriver,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities);
@@ -84,7 +84,7 @@ namespace M60::Spi
             std::vector<std::string>& fileList) override;
 
     private:
-        M50::Spi::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
+        M50::SpiService::IMicroSdCardDeviceModel& _microSdCardDeviceModel;
 
         ISpiDeviceDriver& _spiDeviceDriver;
     };

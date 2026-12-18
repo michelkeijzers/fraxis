@@ -10,7 +10,7 @@ namespace M90::Assert
     class IAssert;
 }
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     /// @brief SPI device driver.
     /// @remark This class not inheriting from DeviceDriver because it does not have a device model.
@@ -24,7 +24,7 @@ namespace M60::Spi
             uint8_t misoPin,
             uint8_t sclkPin,
             uint32_t frequency,
-            M80::Spi::ISpi& spi,
+            M80::SpiService::ISpiService& spiService,
             M90::Assert::IAssert& assert);
 
         SpiDeviceDriver(
@@ -42,7 +42,7 @@ namespace M60::Spi
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         ~SpiDeviceDriver() override;
 
-        M80::Spi::ISpi& GetSpi() override;
+        M80::SpiService::ISpiService& GetSpi() override;
         
         void Initialize() override;
 
@@ -60,7 +60,7 @@ namespace M60::Spi
         
         uint32_t _frequency;
 
-        M80::Spi::ISpi& _spi;
+        M80::SpiService::ISpiService& _spiService;
 
         M90::Assert::IAssert& _assert;
     };

@@ -1,11 +1,11 @@
 #include "MicroSdCardDeviceDriver.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     MicroSdCardDeviceDriver::MicroSdCardDeviceDriver(
         M50::IDeviceModel& deviceModel,
-        M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
+        M50::SpiService::IMicroSdCardDeviceModel& microSdCardDeviceModel,
         ISpiDeviceDriver& spiDeviceDriver,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)

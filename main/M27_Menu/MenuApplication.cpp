@@ -10,7 +10,7 @@
     {'M', 'E', 'N', 'U', '\0'}; 
 
 MenuApplication::MenuApplication(
-    M80::Random::IRandom& random,
+    M80::RandomService::IRandomService& randomService,
     M90::Assert::IAssert &assert,
     M90::Container::IContainerUtilities& containerUtilities,
     M90::Math::IMathUtilities& mathUtilities,
@@ -18,9 +18,9 @@ MenuApplication::MenuApplication(
     M90::Time::ITimeUtilities& timeUtilities,
     ApplicationsManager& applicationsManager) 
 :   
-    Application(EApplicationId::Menu, random, stringUtilities, applicationsManager), 
+    Application(EApplicationId::Menu, randomService, stringUtilities, applicationsManager),
     _applicationsManager(applicationsManager),
-    _states(random, assert, mathUtilities, timeUtilities, applicationsManager), 
+    _states(randomService, assert, mathUtilities, timeUtilities, applicationsManager),
     _renderer(assert, containerUtilities, stringUtilities, applicationsManager, _states)
 {
 }

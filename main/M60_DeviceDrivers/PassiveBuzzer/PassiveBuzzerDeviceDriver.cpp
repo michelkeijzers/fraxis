@@ -4,7 +4,7 @@
 
 #include "PassiveBuzzerDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
-#include "../../M80_Services/Pwm/IPwm.hpp"
+#include "../../M80_Services/PwmService/IPwmService.hpp"
 
 namespace M60::PassiveBuzzer
 {
@@ -19,7 +19,7 @@ namespace M60::PassiveBuzzer
         _passiveBuzzerDeviceModel(passiveBuzzerDeviceModel),
         _pwmPin(pwmPin),
         _frequency(0),
-        _pwm(nullptr),
+        _pwmService(nullptr),
         _rtosTask(nullptr)
     {
         // No functionality required.
@@ -30,19 +30,19 @@ namespace M60::PassiveBuzzer
 
     bool PassiveBuzzerDeviceDriver::IsInitialized() const
     {
-        return _pwm != nullptr;
+        return _pwmService != nullptr;
     }
 
     void PassiveBuzzerDeviceDriver::Initialize()
     {
-        // TODO _pwm = new M80::Pwm::Pwm(_pwmPin, _rtosTask);  // NOSONAR TODO: no new, as member
-        /// _pwm->Config()
-        // _pwm->setPin(_pin)
+        // TODO _pwmService = new M80::PwmService::Pwm(_pwmPin, _rtosTask);  // NOSONAR TODO: no new, as member
+        /// _pwmService->Config()
+        // _pwmService->setPin(_pin)
     }
 
-    M80::Pwm::IPwm& PassiveBuzzerDeviceDriver::GetPwm()
+    M80::PwmService::IPwmService& PassiveBuzzerDeviceDriver::GetPwm()
     {
-        return *_pwm;
+        return *_pwmService;
     }
 
     void PassiveBuzzerDeviceDriver::SetConfiguration(

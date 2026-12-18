@@ -27,14 +27,14 @@ namespace M60::I2c
     class I2cTaskDeviceDriversDelegate;
 }
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
-namespace M80::Uart
+namespace M80::UartService
 {
-    class IUart;
+    class IUartService;
 }
 
 namespace M90::Assert

@@ -2,19 +2,19 @@
 
 #include <cstdint>
 
-namespace M80::Spi
+namespace M80::SpiService
 {
-    class ISpi;
+    class ISpiService;
 }
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     class ISpiDeviceDriver
     {
     public:
         virtual ~ISpiDeviceDriver() = default;
 
-        virtual M80::Spi::ISpi& GetSpi() = 0;
+        virtual M80::SpiService::ISpiService& GetSpi() = 0;
 
         virtual void Initialize() = 0;
     };

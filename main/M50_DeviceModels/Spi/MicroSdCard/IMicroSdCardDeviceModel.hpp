@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-namespace M50::Spi
+namespace M50::SpiService
 {
     class IMicroSdCardDeviceModel
     {

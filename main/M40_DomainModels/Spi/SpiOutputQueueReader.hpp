@@ -10,7 +10,7 @@ namespace M90::Assert
     class IAssert;
 }
 
-namespace M40::Spi
+namespace M40::SpiService
 {
     class MicroSdCardDomainModel;
 

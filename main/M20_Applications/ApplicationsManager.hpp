@@ -13,9 +13,9 @@
 #include <memory>
 #include <cstdint>
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 namespace M90::Assert
@@ -56,7 +56,7 @@ public:
     };
 
     ApplicationsManager(
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Math::IMathUtilities& mathUtilities,
@@ -138,7 +138,7 @@ public:
     [[nodiscard]] bool IsMenuApplicationActive() const;
 
 private:
-    M80::Random::IRandom& _random;
+    M80::RandomService::IRandomService& _randomService;
 
     M90::Assert::IAssert& _assert;
 

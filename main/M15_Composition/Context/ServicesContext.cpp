@@ -1,12 +1,12 @@
 #include "../../M80_Services/Gpio/IGpioService.hpp"
-#include "../../M80_Services/Spi/Spi.hpp"
-#include "../../M80_Services/Rmt/Rmt.hpp"
+#include "../../M80_Services/SpiService/SpiService.hpp"
+#include "../../M80_Services/RmtService/RmtService.hpp"
 #include "../../M81_RtosServices/Rtos/Rtos.hpp"
-#include "../../M80_Services/Random/IRandom.hpp"
-#include "../../M80_Services/Uart/Uart.hpp"
-#include "../../M80_Services/Nvs/Nvs.hpp"
-#include "../../M80_Services/Pwm/Pwm.hpp"
-#include "../../M80_Services/I2s/I2sService.hpp"
+#include "../../M80_Services/RandomService/IRandomService.hpp"
+#include "../../M80_Services/UartService/UartService.hpp"
+#include "../../M80_Services/NvsService/NvsService.hpp"
+#include "../../M80_Services/PwmService/PwmService.hpp"
+#include "../../M80_Services/I2sService/I2sService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "ServicesContext.hpp"
 
@@ -14,13 +14,13 @@ ServicesContext::ServicesContext()
 :
     _rtos(nullptr),
     _gpioService(nullptr),
-    _spi(nullptr),
-    _rmt(nullptr),
-    _random(nullptr),
-    _uart(nullptr),
-    _nvs(nullptr),
-    _pwm(nullptr),
-    _i2s(nullptr)
+    _spiService(nullptr),
+    _rmtService(nullptr),
+    _randomService(nullptr),
+    _uartService(nullptr),
+    _nvsService(nullptr),
+    _pwmService(nullptr),
+    _i2sService(nullptr)
 {
     // No functionality required.
 }
@@ -43,45 +43,45 @@ void ServicesContext::SetGpio(
 }
 
 void ServicesContext::SetSpi(
-    std::unique_ptr<M80::Spi::ISpi> spi)
+    std::unique_ptr<M80::SpiService::ISpiService> spiService)
 {
-    _spi = std::move(spi);
+    _spiService = std::move(spiService);
 }
 
 void ServicesContext::SetRmt(
-    std::unique_ptr<M80::Rmt::IRmt> rmt)
+    std::unique_ptr<M80::RmtService::IRmtService> rmtService)
 {
-    _rmt = std::move(rmt);
+    _rmtService = std::move(rmtService);
 }
 
 void ServicesContext::SetRandom(
-    std::unique_ptr<M80::Random::IRandom> random)
+    std::unique_ptr<M80::RandomService::IRandomService> randomService)
 {
-    _random = std::move(random);
+    _randomService = std::move(randomService);
 }
 
 void ServicesContext::SetUart(
-    std::unique_ptr<M80::Uart::IUart> uart)
+    std::unique_ptr<M80::UartService::IUartService> uartService)
 {
-    _uart = std::move(uart);
+    _uartService = std::move(uartService);
 }
 
 void ServicesContext::SetNvs(
-    std::unique_ptr<M80::Nvs::INvs> nvs)
+    std::unique_ptr<M80::NvsService::INvsService> nvsService)
 {
-    _nvs = std::move(nvs);
+    _nvsService = std::move(nvsService);
 }
 
 void ServicesContext::SetPwm(
-    std::unique_ptr<M80::Pwm::IPwm> pwm)
+    std::unique_ptr<M80::PwmService::IPwmService> pwmService)
 {
-    _pwm = std::move(pwm);
+    _pwmService = std::move(pwmService);
 }
 
 void ServicesContext::SetI2sService(
-    std::unique_ptr<M80::I2s::II2sService> i2s)
+    std::unique_ptr<M80::I2sService::II2sService> i2sService)
 {
-    _i2s = std::move(i2s);
+    _i2sService = std::move(i2sService);
 }
 
 M81::Rtos::IRtos& ServicesContext::GetRtos()
@@ -94,37 +94,37 @@ M80::Gpio::IGpioService& ServicesContext::GetGpio()
     return *_gpioService;
 }
 
-M80::Spi::ISpi& ServicesContext::GetSpi()
+M80::SpiService::ISpiService& ServicesContext::GetSpi()
 {
-    return *_spi;
+    return *_spiService;
 }
 
-M80::Rmt::IRmt& ServicesContext::GetRmt()
+M80::RmtService::IRmtService& ServicesContext::GetRmt()
 {
-    return *_rmt;
+    return *_rmtService;
 }
 
-M80::Random::IRandom& ServicesContext::GetRandom()
+M80::RandomService::IRandomService& ServicesContext::GetRandom()
 {
-    return *_random;
+    return *_randomService;
 }
 
-M80::Uart::IUart& ServicesContext::GetUart()
+M80::UartService::IUartService& ServicesContext::GetUart()
 {
-    return *_uart;
+    return *_uartService;
 }
 
-M80::Nvs::INvs& ServicesContext::GetNvs()
+M80::NvsService::INvsService& ServicesContext::GetNvs()
 {
-    return *_nvs;
+    return *_nvsService;
 }
 
-M80::Pwm::IPwm& ServicesContext::GetPwm()
+M80::PwmService::IPwmService& ServicesContext::GetPwm()
 {
-    return *_pwm;
+    return *_pwmService;
 }
 
-M80::I2s::II2sService& ServicesContext::GetI2s()
+M80::I2sService::II2sService& ServicesContext::GetI2s()
 {
-    return *_i2s;
+    return *_i2sService;
 }

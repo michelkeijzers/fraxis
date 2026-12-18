@@ -9,7 +9,7 @@
 #include "../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
-#include "../../M80_Services/Rmt/Rmt.hpp"
+#include "../../M80_Services/RmtService/RmtService.hpp"
 #include "../../M81_RtosServices/Rtos/IRtos.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
@@ -17,7 +17,7 @@
 
 void LedStripsTaskBuilder::Build(
     M81::Rtos::IRtos& rtosService,
-    M80::Rmt::IRmt& rmt,
+    M80::RmtService::IRmtService& rmtService,
     LedStripsContext& context,
     WatchDog& watchDog,
     M90::Algorithm::IAlgorithm& algorithm,
@@ -56,7 +56,7 @@ void LedStripsTaskBuilder::Build(
             assert,
             DeviceSettings::PIN_WS2812_DATA,
             numberOfLeds,
-            rmt));
+            rmtService));
 
     context.SetDeviceDriver(
         std::make_unique<M60::Ws28xx::Ws28xxDeviceDriver>(

@@ -5,7 +5,7 @@
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 
-namespace M40::Spi
+namespace M40::SpiService
 {
     SpiOutputQueueReader::SpiOutputQueueReader(
         SpiOutputQueue& spiOutputQueue,

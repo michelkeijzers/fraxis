@@ -13,9 +13,9 @@ namespace M50::PassiveBuzzer
     class IPassiveBuzzerDeviceModel;
 }
 
-namespace M80::Pwm
+namespace M80::PwmService
 {
-    class IPwm;
+    class IPwmService;
 }
 
 namespace M81::RtosTask
@@ -53,7 +53,7 @@ namespace M60::PassiveBuzzer
         [[nodiscard]] bool IsInitialized() const override;
         void Initialize() override;
 
-        [[nodiscard]] M80::Pwm::IPwm& GetPwm() override;
+        [[nodiscard]] M80::PwmService::IPwmService& GetPwm() override;
 
         void SetConfiguration(
             uint8_t pwmPin) override;
@@ -75,7 +75,7 @@ namespace M60::PassiveBuzzer
 
         uint32_t _frequency;
 
-        M80::Pwm::IPwm* _pwm;
+        M80::PwmService::IPwmService* _pwmService;
 
         M81::RtosTask::IRtosTask* _rtosTask;
     };

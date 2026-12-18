@@ -7,9 +7,9 @@
 
 class ApplicationArena;
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 namespace M90::Assert
@@ -29,7 +29,7 @@ public:
     static Result Create(
         EApplicationId applicationId,
         ApplicationArena& arena,
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);

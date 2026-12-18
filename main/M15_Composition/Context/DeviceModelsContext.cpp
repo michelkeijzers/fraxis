@@ -20,7 +20,7 @@ DeviceModelsContext::~DeviceModelsContext() // NOSONAR: No =default
 }
 
 void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
-    std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> microSdCardDeviceModel,
+    std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel> microSdCardDeviceModel,
     std::unique_ptr<M50::I2s::I2sDeviceModel> i2sDeviceModel,
     std::unique_ptr<M50::I2s::Inmp1441DeviceModel> inmp1441DeviceModel,
     std::unique_ptr<M50::I2s::Max53987aDeviceModel> max53987aDeviceModel)
@@ -31,7 +31,7 @@ void DeviceModelsContext::Set( // NOSONAR S107: >= 7 parameters
     _max53987aDeviceModel = std::move(max53987aDeviceModel);
 }
 
-M50::Spi::IMicroSdCardDeviceModel& DeviceModelsContext::GetSpecificTypedMicroSdCardDeviceModel()
+M50::SpiService::IMicroSdCardDeviceModel& DeviceModelsContext::GetSpecificTypedMicroSdCardDeviceModel()
 {
     return *_microSdCardDeviceModel; 
 }

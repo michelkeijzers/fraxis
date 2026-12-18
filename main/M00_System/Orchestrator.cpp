@@ -20,11 +20,11 @@
 #include "../M60_DeviceDrivers/I2c/Lcd2004/ILcd2004DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Mcp23017/IMcp23017DeviceDriver.hpp"
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
-#include "../M80_Services/Nvs/INvs.hpp"
-#include "../M80_Services/Pwm/IPwm.hpp"
+#include "../M80_Services/NvsService/INvsService.hpp"
+#include "../M80_Services/PwmService/IPwmService.hpp"
 #include "../M80_Services/GpioService/GpioService.hpp"
 #include "../M80_Services/I2cService/I2cService.hpp"
-#include "../M80_Services/Spi/Spi.hpp"
+#include "../M80_Services/SpiService/SpiService.hpp"
 #include "../M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
 #include <list>
@@ -39,17 +39,17 @@ namespace M80
 
     namespace Nvs
     {
-        class INvs;
+        class INvsService;
     }
     
     namespace Pwm
     {
-       class IPwm;
+       class IPwmService;
     }
         
     namespace Uart
     {
-        class IUart;
+        class IUartService;
     }
 }
 

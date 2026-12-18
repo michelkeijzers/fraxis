@@ -13,9 +13,9 @@
 
 class ApplicationsManager;
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 namespace M90::Assert
@@ -50,7 +50,7 @@ public:
     };
 
     States(
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::Math::IMathUtilities& mathUtilities,
         M90::Time::ITimeUtilities& timeUtilities,

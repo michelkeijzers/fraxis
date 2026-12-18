@@ -7,7 +7,7 @@ void DomainModelsContext::SetLedStrips(
 }
 
 void DomainModelsContext::SetMicroSdCard(
-    std::unique_ptr<M40::Spi::MicroSdCardDomainModel> microSdCard)
+    std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> microSdCard)
 {
     _microSdCard = std::move(microSdCard);
 }
@@ -35,7 +35,7 @@ M40::LedStrips::LedStripsDomainModel& DomainModelsContext::GetLedStrips()
     return *_ledStrips; 
 }
 
-M40::Spi::MicroSdCardDomainModel& DomainModelsContext::GetMicroSdCard()
+M40::SpiService::MicroSdCardDomainModel& DomainModelsContext::GetMicroSdCard()
 {
     return *_microSdCard; 
 }

@@ -4,14 +4,14 @@
 #include <string>
 #include <vector>
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     class SpiDeviceDriver;
 }
 
 class Spi;
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     class IMicroSdCardDeviceDriver
     {

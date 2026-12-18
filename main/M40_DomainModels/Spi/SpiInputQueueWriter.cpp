@@ -3,7 +3,7 @@
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"   
 #include "../../M90_Utilities/Log/Log.hpp" 
 
-namespace M40::Spi
+namespace M40::SpiService
 {
     SpiInputQueueWriter::SpiInputQueueWriter(
         SpiInputQueue& spiInputQueue,

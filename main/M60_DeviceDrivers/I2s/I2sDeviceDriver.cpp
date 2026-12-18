@@ -1,6 +1,6 @@
 #include "I2sDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
-#include "../../M80_Services/I2s/II2sService.hpp"
+#include "../../M80_Services/I2sService/II2sService.hpp"
 #include "../../M30_Messages/Types.hpp"
 
 namespace M60::I2s
@@ -16,7 +16,7 @@ namespace M60::I2s
         _sampleRate(16000),
         _bitsPerSample(16),
         _channels(1),
-        _i2s(nullptr),
+        _i2sService(nullptr),
         _rtosTask(nullptr),
         _assert(assert)
     {
@@ -46,15 +46,15 @@ namespace M60::I2s
         _channels = channels;
     }
 
-    M80::I2s::II2sService& I2sDeviceDriver::GetI2s()
+    M80::I2sService::II2sService& I2sDeviceDriver::GetI2s()
     {
-        return *_i2s;
+        return *_i2sService;
     }
 
     void I2sDeviceDriver::SetI2s(
-        M80::I2s::II2sService& i2s)
+        M80::I2sService::II2sService& i2sService)
     {
-        _i2s = &i2s;
+        _i2sService = &i2sService;
     }
 
     void I2sDeviceDriver::SetRtosTask(

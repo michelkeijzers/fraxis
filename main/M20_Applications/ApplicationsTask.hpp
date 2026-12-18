@@ -24,9 +24,9 @@ class SevenSegmentsDisplaysQueue;
 class SpiInputQueue;
 class SpiOutputQueue;
 
-namespace M80::Nvs
+namespace M80::NvsService
 {
-    class INvs;
+    class INvsService;
 }
 
 namespace M90::Assert
@@ -55,8 +55,8 @@ public:
         SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         SpiInputQueue& spiInputQueue,
         SpiOutputQueue& spiOutputQueue,
-        M80::Nvs::INvs& nvs,
-        M80::Random::IRandom& random,
+        M80::NvsService::INvsService& nvsService,
+        M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Log::ILog& log,

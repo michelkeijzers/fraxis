@@ -1,7 +1,6 @@
 builder:
 - Replace local variables and arguments names removing prefix when clear (e.g. driver i.s.o. 
    xxxdriver).
-- Rename M80 classes to Services
 - Rename M90 classes to Helpers ?
 - Put comment groups 
 - M30 namespace

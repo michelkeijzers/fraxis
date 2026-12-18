@@ -1,7 +1,7 @@
 #include "SpiTaskDeviceDriversDelegate.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 
-namespace M60::Spi
+namespace M60::SpiService
 {
     SpiTaskDeviceDriversDelegate::SpiTaskDeviceDriversDelegate(
         M90::Assert::IAssert& assert,

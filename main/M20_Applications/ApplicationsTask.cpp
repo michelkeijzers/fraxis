@@ -1,5 +1,5 @@
 #include "../M10_Composition/Context.hpp"
-#include "../M80_Services/Random/IRandom.hpp"
+#include "../M80_Services/RandomService/IRandomService.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
@@ -15,8 +15,8 @@ ApplicationsTask::ApplicationsTask(
     SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
     SpiInputQueue& spiInputQueue, 
     SpiOutputQueue& spiOutputQueue,
-    M80::Nvs::INvs& nvs,
-    M80::Random::IRandom& random,
+    M80::NvsService::INvsService& nvsService,
+    M80::RandomService::IRandomService& randomService,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
     M90::Log::ILog& log,
@@ -27,7 +27,7 @@ ApplicationsTask::ApplicationsTask(
     Task(assert, log),
     _assert(assert),
     _applicationsManager(
-        random,
+        randomService,
         assert,
         containerUtilities,
         mathUtilities,
@@ -89,7 +89,7 @@ ApplicationsTask::ApplicationsTask(
         _sevenSegmentsDisplaysQueueWriter, 
         _spiOutputQueueWriter),
     _nvsSettings(
-        nvs,
+        nvsService,
         assert, 
         log, 
         _applicationsManager, 
@@ -97,7 +97,7 @@ ApplicationsTask::ApplicationsTask(
         _ledStripsQueueWriter, 
         _sevenSegmentsDisplaysQueueWriter),
     _nvsApplicationsInfo(
-        nvs, 
+        nvsService,
         assert)
 {
     _applicationsManager.SetQueueWriters(_queueWriters);

@@ -21,14 +21,14 @@
 #include <cstdint>
 
 ApplicationsManager::ApplicationsManager(
-    M80::Random::IRandom& random,
+    M80::RandomService::IRandomService& randomService,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
     M90::Math::IMathUtilities& mathUtilities,
     M90::String::IStringUtilities& stringUtilities,
     M90::Time::ITimeUtilities& timeUtilities)
 :
-    _random(random),
+    _randomService(randomService),
     _assert(assert),
     _stringUtilities(stringUtilities),
     _send(assert),
@@ -37,7 +37,7 @@ ApplicationsManager::ApplicationsManager(
     _nvsApplicationsInfo(nullptr),
     _ioStates(),
     _menuApplication(
-        random, 
+        randomService,
         assert, 
         containerUtilities, 
         mathUtilities, 
@@ -72,7 +72,7 @@ ApplicationsFactory::Result ApplicationsManager::CreateApplication(
     EApplicationId applicationId)
 {
     return ApplicationsFactory::Create(
-        applicationId, _applicationArena, _random, _assert, _stringUtilities, *this);
+        applicationId, _applicationArena, _randomService, _assert, _stringUtilities, *this);
 }
 
 void ApplicationsManager::SetQueueWriters(

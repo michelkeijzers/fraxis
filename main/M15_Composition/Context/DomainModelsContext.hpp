@@ -31,7 +31,7 @@ public:
         std::unique_ptr<M40::LedStrips::LedStripsDomainModel> ledStrips);
         
     void SetMicroSdCard(
-        std::unique_ptr<M40::Spi::MicroSdCardDomainModel> microSdCard);
+        std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> microSdCard);
         
     void SetI2sDac(
         std::unique_ptr<M40::I2s::I2sDac> i2sDac);
@@ -44,7 +44,7 @@ public:
         
     M40::LedStrips::LedStripsDomainModel& GetLedStrips();
     
-    M40::Spi::MicroSdCardDomainModel& GetMicroSdCard();
+    M40::SpiService::MicroSdCardDomainModel& GetMicroSdCard();
     
     M40::I2s::I2sDac& GetI2sDac();
     
@@ -55,7 +55,7 @@ public:
 private:
     std::unique_ptr<M40::LedStrips::LedStripsDomainModel> _ledStrips = nullptr;
     
-    std::unique_ptr<M40::Spi::MicroSdCardDomainModel> _microSdCard = nullptr;
+    std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> _microSdCard = nullptr;
     
     std::unique_ptr<M40::I2s::I2sDac> _i2sDac = nullptr;
     

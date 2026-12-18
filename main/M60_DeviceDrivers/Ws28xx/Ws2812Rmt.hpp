@@ -3,9 +3,9 @@
 #include "IWs2812Rmt.hpp"
 #include <vector>
 
-namespace M80::Rmt
+namespace M80::RmtService
 {
-    class IRmt;
+    class IRmtService;
 }
 
 namespace M90::Assert
@@ -22,7 +22,7 @@ namespace M60::Ws28xx
             M90::Assert::IAssert& assert,
             uint8_t pin,
             uint16_t led_count,
-            M80::Rmt::IRmt& rmt);
+            M80::RmtService::IRmtService& rmtService);
 
         Ws2812Rmt(
             const Ws2812Rmt&) = default;
@@ -57,7 +57,7 @@ namespace M60::Ws28xx
         
         uint16_t _led_count;
         
-        M80::Rmt::IRmt& _rmt;
+        M80::RmtService::IRmtService& _rmtService;
         
         std::vector<rmt_symbol_word_t> _symbol_buffer;
     };

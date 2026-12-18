@@ -2,16 +2,16 @@
 #include "../M30_Messages/Types.hpp"
 #include <string>
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 class AutoRun : public Application
 {
 public:
     AutoRun(
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);
     
@@ -102,22 +102,22 @@ private:
 //
 //     if (simulatedPlayer1Score % 16 == 0)
 //     {
-//         //Random* random = _drivers.random;
+//         //Random* randomService = _drivers.randomService;
 //         //for (int ledStripX = 0; 
 //                ledStripX < LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP; ledStripX++)
 //         {
 //             //for (int ledStripY = 0; ledStripY < LedStrips::NUMBER_OF_LED_STRIPS; ledStripY++)
 //             {
-//                 //if (random->GetNext() % 500 == 0)
+//                 //if (randomService->GetNext() % 500 == 0)
 //                 {
 //                     //Ws28xxDeviceModel::Pixel pixel = 
 // _fraxisComponents.ledStrips->GetPixel(ledStripX, ledStripY);
 //                     //uint8_t red = 
-// MathUtilities::Clip(pixel.red + random->GetNext(10) - 5, 0, 255);
+// MathUtilities::Clip(pixel.red + randomService->GetNext(10) - 5, 0, 255);
 //                     // uint8_t green = 
-// MathUtilities::Clip(pixel.green + random->GetNext(10) - 5, 0, 255);
+// MathUtilities::Clip(pixel.green + randomService->GetNext(10) - 5, 0, 255);
 //                     // uint8_t blue = 
-// MathUtilities::Clip(pixel.blue + random->GetNext(10)  - 5, 0, 255);
+// MathUtilities::Clip(pixel.blue + randomService->GetNext(10)  - 5, 0, 255);
 //
 //                     //_fraxisComponents.ledStrips->SetPixel(
 // ledStripX, ledStripY, red, green, blue);

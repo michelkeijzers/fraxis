@@ -8,9 +8,9 @@
 
 class ApplicationsManager;
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
 namespace M90::String
@@ -23,7 +23,7 @@ class Application : public IApplication, public IEventListener
 public:
     Application(
         EApplicationId applicationId,
-        M80::Random::IRandom& random,
+        M80::RandomService::IRandomService& randomService,
         M90::String::IStringUtilities& stringUtilities,
         ApplicationsManager& applicationsManager);
         
@@ -41,7 +41,7 @@ public:
 
     ~Application() override = default;
 
-    M80::Random::IRandom& GetRandom();
+    M80::RandomService::IRandomService& GetRandom();
 
     ApplicationsManager& GetApplicationsManager();
 
@@ -75,7 +75,7 @@ public:
 private:
     EApplicationId _applicationId;
 
-    M80::Random::IRandom& _random;
+    M80::RandomService::IRandomService& _randomService;
 
     M90::String::IStringUtilities& _stringUtilities;
     

@@ -19,7 +19,7 @@ namespace M90::String
     class IStringUtilities;
 }
 
-namespace M50::Spi
+namespace M50::SpiService
 {
     class MicroSdCardDeviceModel : public DeviceModel, public IMicroSdCardDeviceModel
     {

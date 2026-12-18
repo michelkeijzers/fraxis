@@ -8,7 +8,7 @@
 ApplicationsFactory::Result ApplicationsFactory::Create(
     EApplicationId id,
     ApplicationArena& arena,
-    M80::Random::IRandom& random,
+    M80::RandomService::IRandomService& randomService,
     M90::Assert::IAssert& assert,
     M90::String::IStringUtilities& stringUtilities,
     ApplicationsManager& applicationsManager)
@@ -24,7 +24,7 @@ ApplicationsFactory::Result ApplicationsFactory::Create(
             {
                 new (arena.GetMemory().data())
                     Pong(
-                        random,
+                        randomService,
                         stringUtilities,
                         applicationsManager),
 
@@ -36,7 +36,7 @@ ApplicationsFactory::Result ApplicationsFactory::Create(
             {
                 new (arena.GetMemory().data())
                     AutoRun(
-                        random,
+                        randomService,
                         stringUtilities,
                         applicationsManager),
 

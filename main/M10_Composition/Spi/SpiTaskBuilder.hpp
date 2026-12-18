@@ -5,9 +5,9 @@ class WatchDog;
 class SpiInputQueue;
 class SpiOutputQueue;
 
-namespace M80::Spi
+namespace M80::SpiService
 {
-    class ISpi;
+    class ISpiService;
 }
 
 namespace M81::Rtos
@@ -39,7 +39,7 @@ public:
         M81::Rtos::IRtos& rtos,
         SpiContext& context,
         WatchDog& watchDog,
-        M80::Spi::ISpi& spi,
+        M80::SpiService::ISpiService& spiService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);

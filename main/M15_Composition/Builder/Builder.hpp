@@ -36,7 +36,7 @@ namespace M40::I2s
     class SevenSegmentsDisplaysQueueReader;
 }
 
-namespace M40::Spi
+namespace M40::SpiService
 {
     class SpiInputQueueWriter;
     class SpiOutputQeuueReader;
@@ -66,14 +66,14 @@ namespace M60::SevenSegmentsDisplays
     class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
 }
 
-namespace M80::Random
+namespace M80::RandomService
 {
-    class IRandom;
+    class IRandomService;
 }
 
-namespace M80::Uart
+namespace M80::UartService
 {
-    class IUart;
+    class IUartService;
 }
 
 namespace M90::Assert
@@ -172,7 +172,7 @@ protected:
         M40::SevenSegmentsDisplays::Tm1637DomainModel& tm1637CentralPanel,
         M40::SevenSegmentsDisplays::Tm1637DomainModel& tm1637Player1,
         M40::SevenSegmentsDisplays::Tm1637DomainModel& tm1637Player2,
-        M40::Spi::MicroSdCardDomainModel& microSdCard,
+        M40::SpiService::MicroSdCardDomainModel& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
@@ -202,14 +202,14 @@ protected:
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M40::I2s::I2sOutputQueueReader& i2sOutputQueueReader,
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& sevenSegmentsQueueReader,
-        M40::Spi::SpiOutputQueueReader& spiOutputQueueReader,
+        M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
         M60::I2s::I2sTaskDeviceDriversDelegate& i2sTaskDeviceDriversDelegate,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
-        M60::Spi::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
-        M80::Random::IRandom& random,
-        M80::Uart::IUart& uart,
+        M60::SpiService::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
+        M80::RandomService::IRandomService& randomService,
+        M80::UartService::IUartService& uartService,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Log::ILog& log,
@@ -218,7 +218,7 @@ protected:
         M90::Time::ITimeUtilities& timeUtilities);
 
     virtual void BuildSystemContext(
-        M80::Uart::IUart& uart,
+        M80::UartService::IUartService& uartService,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities);
