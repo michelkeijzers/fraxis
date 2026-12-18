@@ -22,6 +22,7 @@ namespace M00
     {
     public:
         // NVS
+
         // Enable all log levels by default 
         static constexpr uint32_t LOG_LEVELS_DEFAULT                = 0xFFFFFFFF;
 
@@ -31,11 +32,13 @@ namespace M00
         static constexpr uint8_t  NVS_LED_STRIPS_BRIGHTNESS_DEFAULT = 100; // Percentage (0-100)
 
         // UART
+
         static constexpr uint32_t UART_BAUD_RATE       = 921600; // bps
         static constexpr uint16_t UART_RX_BUFFER_SIZE  = 4096;   // bytes
         static constexpr uint16_t UART_TX_BUFFER_SIZE  = 4096;   // bytes
 
         // Pin numbers
+
         static constexpr uint8_t  PIN_I2C_SDA                    =  38;
         static constexpr uint8_t  PIN_I2C_SCL                    =  39;
         static constexpr uint8_t  PIN_MCP23017_INTERRUPT         =  40;
@@ -47,6 +50,7 @@ namespace M00
         static constexpr uint8_t  PIN_PASSIVE_BUZZER             =  23;
 
         // I2C
+
         #ifdef ESP_PLATFORM
             static constexpr uint8_t  I2C_PORT             = I2C_NUM_0;
         #else
@@ -60,14 +64,17 @@ namespace M00
         static constexpr uint8_t  I2C_ADDRESS_LCD2004  = 0x27;
 
         // TM1637 
+
         static constexpr uint8_t  TM1637_PLAYERS_NUMBER_OF_DIGITS       = 6;
         static constexpr uint8_t  TM1637_CENTRAL_PANEL_NUMBER_OF_DIGITS = 4;
 
         // MCP23017 items
+
         static constexpr uint8_t  MCP23017_NUMBER_OF_JOYSTICKS = 2;
         static constexpr uint8_t  MCP23017_NUMBER_OF_LEDS      = 5;
 
         // MCP23017 ports and pins
+
         static constexpr uint8_t  MCP23017_BIT_PLAYER_1_JOYSTICK_UP         =   8;
         static constexpr uint8_t  MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN       =   9;
         static constexpr uint8_t  MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT       =  11;
@@ -88,10 +95,12 @@ namespace M00
         static constexpr uint8_t  MCP23017_BIT_SETUP_LED                    =  13;
 
         // LED strips
+
         static constexpr uint16_t MAX_LED_STRIPS_CURRENT_CONSUMPTION_IN_MA  = 5000; // mA
 
         // SPI
-    #ifdef ESP_PLATFORM
+
+        #ifdef ESP_PLATFORM
         static constexpr uint8_t  SPI_HOST = SPI2_HOST;
     #else
         static constexpr uint8_t  SPI_HOST = 1;
@@ -102,5 +111,22 @@ namespace M00
         static constexpr uint8_t SPI_MISO_PIN = 13;
         static constexpr uint8_t SPI_SCLK_PIN = 12;
         static constexpr uint32_t SPI_FREQUENCY = DeviceConstants::SPI_DEFAULT_FREQUENCY;
+
+        // I2S
+        
+        static constexpr uint8_t  PIN_I2S_BCLK                   =  19;
+        static constexpr uint8_t  PIN_I2S_WS                     =  20;
+        static constexpr uint8_t  PIN_I2S_DIN                    =  21;
+        static constexpr uint8_t  PIN_I2S_DOUT                   =  22;
+
+        #ifdef ESP_PLATFORM
+            static constexpr uint8_t  I2S_PORT              = 0; // I2S_NUM_0;
+        #else
+            static constexpr uint8_t  I2S_PORT              = 0;
+        #endif
+
+        static constexpr uint32_t I2S_SAMPLE_RATE       = 16000;
+        static constexpr uint16_t I2S_BITS_PER_SAMPLE   = 16;
+        static constexpr uint8_t  I2S_CHANNELS          = 1;
     };
 }

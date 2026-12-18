@@ -4,7 +4,6 @@
 - Devicesettings
 - Add to GDI
 
-
 # HIGH PRIORITY
 
 - Put comment groups in builder
@@ -44,6 +43,5 @@
 
 - M60 to M40 calls (including creating objects in order in M10). Check if can be replaced by callbacks.
 - LCD cursor commmands
-- Remove Sub from code
-- Remove Sub from documentatin
+- Remove Sub from documentation
 - Remove sub from Kicad
