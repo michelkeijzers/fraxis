@@ -44,7 +44,7 @@ ApplicationsFactory::Result ApplicationsFactory::Create(
             };
 
         default:
-            assert.Fail(Types::ETaskId::ApplicationsTask, "Illegal EApplicationId");
+            assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Illegal EApplicationId");
     }
 
     return { nullptr, nullptr };

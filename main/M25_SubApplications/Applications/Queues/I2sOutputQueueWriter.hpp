@@ -23,7 +23,7 @@ namespace M90::String
 class I2sOutputQueue;
 class ApplicationsManager;
 
-class I2sOutputQueueWriter : public QueueProcessor
+class I2sOutputQueueWriter : public M30::QueueProcessor
 {
 public:
     I2sOutputQueueWriter(

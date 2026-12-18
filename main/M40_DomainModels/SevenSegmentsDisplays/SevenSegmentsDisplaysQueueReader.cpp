@@ -8,60 +8,60 @@
 namespace M40::SevenSegmentsDisplays
 {
     SevenSegmentsDisplaysQueueReader::SevenSegmentsDisplaysQueueReader(
-        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         M40::SevenSegmentsDisplays::Tm1637DomainModelArray& tm1637Array,
         M90::Assert::IAssert &assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     :  
-        QueueProcessor(assert, log, stringUtilities),
+        M30::QueueProcessor(assert, log, stringUtilities),
         _tm1637Array(tm1637Array)
     {
         SetQueue(sevenSegmentsDisplaysQueue);
     }
 
-    SevenSegmentsDisplaysQueue& 
+    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& 
         SevenSegmentsDisplaysQueueReader::GetSevenSegmentsDisplaysQueue()
     {
-        return static_cast<SevenSegmentsDisplaysQueue&>(GetQueue());
+        return static_cast<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue&>(GetQueue());
     }
 
     bool SevenSegmentsDisplaysQueueReader::HandleMessage()
     {
         bool handled = false;
 
-        SevenSegmentsDisplaysQueue::Message message = {};
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message message = {};
         auto& queue = GetSevenSegmentsDisplaysQueue();
         if (auto& rtosQueue = queue.GetRtosQueue(); rtosQueue.Receive(&message, 0))
         {
             switch (message.type)
             {
-                case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Enable:
+                case M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::EType::Tm1637Enable:
                 {
                     Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Enable.id);
                     tm1637.Enable(message.tm1637Enable.on);
                 }
                 break;
 
-                case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Brightness:
+                case M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::EType::Tm1637Brightness:
                 {
                     Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Brightness.id);
                     tm1637.SetBrightness(message.tm1637Brightness.brightness);
                 }
                 break;
 
-                case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Value:
+                case M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::EType::Tm1637Value:
                 {
                     Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Value.id);
                     tm1637.SetValue(message.tm1637Value.value);
                 }
                 break;
 
-                case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Time:
+                case M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::EType::Tm1637Time:
                 {
                     Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Time.id);
                     GetAssert().Equals(
-                        Types::ETaskId::SevenSegmentsDisplaysTask,
+                        M30::Types::ETaskId::SevenSegmentsDisplaysTask,
                         tm1637.GetTm1637DeviceModel().GetNumberOfDigits(),
                         4, 
                         "digits");
@@ -71,7 +71,7 @@ namespace M40::SevenSegmentsDisplays
 
                 default:
                     GetAssert().Fail(
-                        Types::ETaskId::SevenSegmentsDisplaysTask, "Unknown message type");
+                        M30::Types::ETaskId::SevenSegmentsDisplaysTask, "Unknown message type");
                     break;
             }
             handled = true;
@@ -80,7 +80,7 @@ namespace M40::SevenSegmentsDisplays
     }
 
     Tm1637DomainModel& SevenSegmentsDisplaysQueueReader::GetTm1637ById(
-        Types::ETm1637Id tm1637Id)
+        M30::Types::ETm1637Id tm1637Id)
     {
         return *_tm1637Array[static_cast<uint8_t>(tm1637Id)];
     }

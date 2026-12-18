@@ -10,26 +10,26 @@ I2cOutputQueueWriter::I2cOutputQueueWriter(
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities,
-    I2cOutputQueue& i2cOutputQueue, 
+    M30::I2c::I2cOutputQueue& i2cOutputQueue, 
     ApplicationsManager& applicationsManager) 
 :   
-    QueueProcessor(assert, log, stringUtilities),
+    M30::QueueProcessor(assert, log, stringUtilities),
     _applicationsManager(applicationsManager)
 {
     SetQueue(i2cOutputQueue);
 }
 
-I2cOutputQueue& I2cOutputQueueWriter::GetI2cOutputQueue() 
+M30::I2c::I2cOutputQueue& I2cOutputQueueWriter::GetI2cOutputQueue() 
 {
-    return static_cast<I2cOutputQueue&>(GetQueue()); 
+    return static_cast<M30::I2c::I2cOutputQueue&>(GetQueue()); 
 }
 
 void I2cOutputQueueWriter::SendLed(
-    Types::ELedId ledId, 
+    M30::Types::ELedId ledId, 
     bool state)
 {
-    I2cOutputQueue::Message message {};
-    message.type = I2cOutputQueue::Message::EType::Led;
+    M30::I2c::I2cOutputQueue::Message message {};
+    message.type = M30::I2c::I2cOutputQueue::Message::EType::Led;
     message.led.id = ledId;
     message.led.state = state;
     GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
@@ -39,8 +39,8 @@ void I2cOutputQueueWriter::SendLcd2004PredefinedCharacter(
     uint8_t slotIndex,
     uint8_t predefinedCharacterIndex)
 {
-    I2cOutputQueue::Message message {};
-    message.type = I2cOutputQueue::Message::EType::Lcd2004PredefinedCharacter;
+    M30::I2c::I2cOutputQueue::Message message {};
+    message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004PredefinedCharacter;
     message.lcd2004PredefinedCharacter.slotIndex = slotIndex;
     message.lcd2004PredefinedCharacter.predefinedCharacterIndex = predefinedCharacterIndex;
     GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
@@ -51,8 +51,8 @@ void I2cOutputQueueWriter::SendLcd2004CustomCharacter(
     std::array<uint8_t, 
     M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data)
 {
-    I2cOutputQueue::Message message {};
-    message.type = I2cOutputQueue::Message::EType::Lcd2004CustomCharacter;
+    M30::I2c::I2cOutputQueue::Message message {};
+    message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CustomCharacter;
     message.lcd2004CustomCharacter.slotIndex = slotIndex;
     for (uint8_t index = 0; index < 8; index++)
     {
@@ -65,8 +65,8 @@ void I2cOutputQueueWriter::SendLcd2004Line(
     uint8_t lineNumber, 
     std::string_view line)
 {
-    I2cOutputQueue::Message message = {};
-    message.type = I2cOutputQueue::Message::EType::Lcd2004Line;
+    M30::I2c::I2cOutputQueue::Message message = {};
+    message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line;
     message.lcd2004Line.number = lineNumber;
     GetStringUtilities().CopyToBuffer(
         line, message.lcd2004Line.content.data(), M40::I2c::Lcd2004DomainModel::LINE_WIDTH + 1);

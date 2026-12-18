@@ -24,10 +24,10 @@ namespace M40::I2c
         virtual ~IIoPinsDomainModel() = default;
 
         virtual IJoystick& GetJoystick(
-            Types::EJoystickId joystickId);
+            M30::Types::EJoystickId joystickId);
     
         virtual ILed &GetLedById(
-            Types::ELedId ledId);
+            M30::Types::ELedId ledId);
     
         virtual ISystemButton &GetSystemButton();
 

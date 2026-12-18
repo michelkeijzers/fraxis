@@ -27,7 +27,7 @@ namespace M80::UartService
     void WindowsUartService::Send(
         std::span<const std::byte> data)
     {
-        GetAssert().IsNotNullptr(Types::ETaskId::DiagnosticsTask, (void*)data.data(), "data");
+        GetAssert().IsNotNullptr(M30::Types::ETaskId::DiagnosticsTask, (void*)data.data(), "data");
         // NOSONAR TODO UART // NOSONAR S1135: Complete TODO
     }
 }

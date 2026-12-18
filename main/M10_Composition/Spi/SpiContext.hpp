@@ -8,8 +8,8 @@
 
 class SpiTask;
 
-class SpiInputQueue;
-class SpiOutputQueue;
+namespace M30::Spi { class SpiInputQueue; }
+namespace M30::Spi { class SpiOutputQueue; }
 
 namespace M40::SpiService
 {
@@ -49,18 +49,18 @@ public:
     void SetTask(
         std::unique_ptr<SpiTask> task);
 
-    SpiInputQueue& GetInputQueue();
+    M30::Spi::SpiInputQueue& GetInputQueue();
 
-    SpiOutputQueue& GetOutputQueue();
+    M30::Spi::SpiOutputQueue& GetOutputQueue();
 
     void SetInputQueue(
-        std::unique_ptr<SpiInputQueue> queue);
+        std::unique_ptr<M30::Spi::SpiInputQueue> queue);
 
     void SetRtosInputQueue(
         std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
     void SetOutputQueue(
-        std::unique_ptr<SpiOutputQueue> queue);
+        std::unique_ptr<M30::Spi::SpiOutputQueue> queue);
 
     void SetRtosOutputQueue(
         std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
@@ -106,11 +106,11 @@ public:
 private:
     std::unique_ptr<SpiTask> _task;
 
-    std::unique_ptr<SpiInputQueue> _inputQueue;
+    std::unique_ptr<M30::Spi::SpiInputQueue> _inputQueue;
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosInputQueue;
 
-    std::unique_ptr<SpiOutputQueue> _outputQueue;
+    std::unique_ptr<M30::Spi::SpiOutputQueue> _outputQueue;
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosOutputQueue;
 

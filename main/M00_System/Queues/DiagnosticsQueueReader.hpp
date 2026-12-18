@@ -2,15 +2,15 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 
-class DiagnosticsQueue;
+namespace M30::Diagnostics { class DiagnosticsQueue; }
 class WatchDog;
 class DiagnosticsManager;
 
-class DiagnosticsQueueReader : public QueueProcessor
+class DiagnosticsQueueReader : public M30::QueueProcessor
 {
 public:
     DiagnosticsQueueReader(
-        DiagnosticsQueue& diagnosticsQueue, 
+        M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue, 
         WatchDog& watchDog, 
         DiagnosticsManager& diagnosticsManager,
         M90::Assert::IAssert& assert,
@@ -34,7 +34,7 @@ public:
     bool HandleMessage();
 
 private:
-    DiagnosticsQueue& GetDiagnosticsQueue();
+    M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();
     
     WatchDog& _watchDog;
 

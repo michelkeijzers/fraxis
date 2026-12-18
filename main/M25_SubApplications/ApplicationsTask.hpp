@@ -29,10 +29,10 @@ namespace M90::Time
 
 class Context;
 class ApplicationsManager;
-class LedStripsQueue;
+namespace M30::LedStrips { class LedStripsQueue; }
 class I2sOutputQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
+namespace M30::Spi { class SpiInputQueue; }
+namespace M30::Spi { class SpiOutputQueue; }
 
 class ApplicationsTask : public M90::Task::Task
 {
@@ -79,15 +79,15 @@ private:
 
     I2sOutputQueueWriter _i2sOutputQueueWriter;
     
-    SpiInputQueue& _spiInputQueue;
+    M30::Spi::SpiInputQueue& _spiInputQueue;
     
     SpiInputQueueReader _spiInputQueueReader;
 
-    SpiOutputQueue& _spiOutputQueue;
+    M30::Spi::SpiOutputQueue& _spiOutputQueue;
     
     SpiOutputQueueWriter _spiOutputQueueWriter;
 
-    LedStripsQueue& _ledStripsQueue;
+    M30::LedStrips::LedStripsQueue& _ledStripsQueue;
     
     LedStripsQueueWriter _ledStripsQueueWriter;
 

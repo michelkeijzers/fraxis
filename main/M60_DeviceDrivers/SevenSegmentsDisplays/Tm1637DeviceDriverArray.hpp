@@ -10,5 +10,5 @@ namespace M60::SevenSegmentsDisplays
 
     using Tm1637DeviceDriverArray = std::array<
         std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>,
-        static_cast<uint8_t>(Types::ETm1637Id::Last)>;
+        static_cast<uint8_t>(M30::Types::ETm1637Id::Last)>;
 }

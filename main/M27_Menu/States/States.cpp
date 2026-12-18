@@ -139,9 +139,9 @@ void States::OnSystemButtonPressed()
 }
 
 void States::OnJoystickDirectionChanged(
-    Types::EJoystickDirection direction)
+    M30::Types::EJoystickDirection direction)
 {
-    using enum Types::EJoystickDirection;
+    using enum M30::Types::EJoystickDirection;
     switch (direction)
     {
     case Up: 

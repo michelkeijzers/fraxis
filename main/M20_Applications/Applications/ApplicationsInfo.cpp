@@ -89,7 +89,7 @@ ApplicationsInfo::_applicationsInfo
         }
     }
 
-    _assert->Fail(Types::ETaskId::ApplicationsTask, "Illegal id");
+    _assert->Fail(M30::Types::ETaskId::ApplicationsTask, "Illegal id");
     return 0;
 }
 

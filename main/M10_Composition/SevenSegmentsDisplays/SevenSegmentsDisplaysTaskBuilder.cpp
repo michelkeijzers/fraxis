@@ -27,16 +27,17 @@ void SevenSegmentsDisplaysTaskBuilder::Build(
     (void)watchDog; // TODO
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
-        SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH,
-        SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetQueue(std::make_unique<SevenSegmentsDisplaysQueue>(*rtosQueue));
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH,
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetQueue(
+        std::make_unique<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue>(*rtosQueue));
     context.SetRtosQueue(std::move(rtosQueue));
 
-    for (auto tm1637Id = static_cast<Types::ETm1637Id>(0);
-        tm1637Id < Types::ETm1637Id::Last;
-        tm1637Id = static_cast<Types::ETm1637Id>(static_cast<uint8_t>(tm1637Id) + 1))
+    for (auto tm1637Id = static_cast<M30::Types::ETm1637Id>(0);
+        tm1637Id < M30::Types::ETm1637Id::Last;
+        tm1637Id = static_cast<M30::Types::ETm1637Id>(static_cast<uint8_t>(tm1637Id) + 1))
     {
-        uint8_t numberOfDigits = tm1637Id == Types::ETm1637Id::CentralPanel
+        uint8_t numberOfDigits = tm1637Id == M30::Types::ETm1637Id::CentralPanel
             ? DeviceSettings::TM1637_CENTRAL_PANEL_NUMBER_OF_DIGITS
             : DeviceSettings::TM1637_PLAYERS_NUMBER_OF_DIGITS;
 
@@ -119,26 +120,26 @@ void SevenSegmentsDisplaysTaskBuilder::CreateTask(
 
 uint8_t SevenSegmentsDisplaysTaskBuilder::GetDataPin(
     M90::Assert::IAssert& assert,
-    Types::ETm1637Id tm1637Id) const
+    M30::Types::ETm1637Id tm1637Id) const
 {
     uint8_t dataPin = 0; 
 
     switch (tm1637Id)
     {
-    case Types::ETm1637Id::CentralPanel:
+    case M30::Types::ETm1637Id::CentralPanel:
         dataPin = DeviceSettings::PIN_TM1637_CENTRAL_PANEL_DATA;
         break;
 
-    case Types::ETm1637Id::Player1:
+    case M30::Types::ETm1637Id::Player1:
         dataPin = DeviceSettings::PIN_TM1637_PLAYER_1_DATA;
         break;
 
-    case Types::ETm1637Id::Player2:
+    case M30::Types::ETm1637Id::Player2:
         dataPin = DeviceSettings::PIN_TM1637_PLAYER_2_DATA;
         break;
 
     default:
-        assert.Fail(Types::ETaskId::System, "Unknown Tm1637 ID");
+        assert.Fail(M30::Types::ETaskId::System, "Unknown Tm1637 ID");
     }
 
     return dataPin;

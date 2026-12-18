@@ -17,7 +17,7 @@ namespace M40::I2c
     public:
         Joystick(
             M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel, 
-            Types::EJoystickId joystickId);
+            M30::Types::EJoystickId joystickId);
 
         Joystick(
             const Joystick&) = default;
@@ -31,11 +31,11 @@ namespace M40::I2c
         Joystick& operator=(
             Joystick&&) = default;
 
-        [[nodiscard]] Types::EJoystickId GetId() const override; 
+        [[nodiscard]] M30::Types::EJoystickId GetId() const override; 
 
         void UpdateInputs() override;
     
-        [[nodiscard]] Types::EJoystickDirection GetDirection() const override;
+        [[nodiscard]] M30::Types::EJoystickDirection GetDirection() const override;
     
         [[nodiscard]] bool GetButtonState() const override;
 
@@ -46,13 +46,13 @@ namespace M40::I2c
     private:
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
 
-        Types::EJoystickId _id;
+        M30::Types::EJoystickId _id;
     
         bool _buttonState;
 
         M90::Dirty::Dirty _buttonStateDirty;
     
-        Types::EJoystickDirection _direction;
+        M30::Types::EJoystickDirection _direction;
     
         M90::Dirty::Dirty _directionDirty;
 

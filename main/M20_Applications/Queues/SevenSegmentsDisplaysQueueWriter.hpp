@@ -18,17 +18,17 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class SevenSegmentsDisplaysQueue;
+namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
 class ApplicationsManager;
 
-class SevenSegmentsDisplaysQueueWriter : public QueueProcessor
+class SevenSegmentsDisplaysQueueWriter : public M30::QueueProcessor
 {
 public:
     SevenSegmentsDisplaysQueueWriter(
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        SevenSegmentsDisplaysQueue& i2cOutputQueue,
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& i2cOutputQueue,
         ApplicationsManager& applicationsManager);
 
     SevenSegmentsDisplaysQueueWriter(
@@ -46,24 +46,24 @@ public:
     ~SevenSegmentsDisplaysQueueWriter() override = default;
     
     void SendTm1637Enable(
-        Types::ETm1637Id tm1637Id,
+        M30::Types::ETm1637Id tm1637Id,
         bool enable);
 
     void SendTm1637Brightness(
-        Types::ETm1637Id tm1637Id, 
+        M30::Types::ETm1637Id tm1637Id, 
         uint8_t brightness);
 
     void SendTm1637Value(
-        Types::ETm1637Id tm1637Id, 
+        M30::Types::ETm1637Id tm1637Id, 
         uint32_t value);
     
     void SendTm1637Time(
-        Types::ETm1637Id tm1637Id,
+        M30::Types::ETm1637Id tm1637Id,
         uint8_t first,
         uint8_t second);
 
 private:
-    SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
+    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
 
     ApplicationsManager& _applicationsManager;
 };

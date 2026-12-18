@@ -20,8 +20,8 @@ namespace M60::SevenSegmentsDisplays
         _clockPin(clockPin),
         _gpioService(gpioService)
     {
-        assert.IsEsp32Pin(Types::ETaskId::I2cTask, uint8_t(clockPin), "Clock pin");
-        assert.IsEsp32Pin(Types::ETaskId::I2cTask, uint8_t(dataPin), "Data pin");
+        assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(clockPin), "Clock pin");
+        assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(dataPin), "Data pin");
     }
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -29,7 +29,7 @@ namespace M60::SevenSegmentsDisplays
 
     void Tm1637DeviceDriver::Initialize()
     {
-        using enum Types::ETaskId;
+        using enum M30::Types::ETaskId;
         GetAssert().Equals(
             I2cTask, GetGpio().ConfigAsOutput(_clockPin), ESP_OK, "Clock pin config");
         GetAssert().Equals(
@@ -84,7 +84,7 @@ namespace M60::SevenSegmentsDisplays
 
     void Tm1637DeviceDriver::Start()
     {
-        using enum Types::ETaskId;
+        using enum M30::Types::ETaskId;
         GetAssert().Equals(
             I2cTask,
             GetGpio().SetLevel(_dataPin, true),
@@ -112,21 +112,21 @@ namespace M60::SevenSegmentsDisplays
         for (int index = 0; index < 8; index++)
         {
             GetAssert().Equals(
-                Types::ETaskId::I2cTask,
+                M30::Types::ETaskId::I2cTask,
                 GetGpio().SetLevel(_clockPin, false),
                 ESP_OK,
                 "Clock pin set level low");
             GetGpio().DelayUs(3);
 
             GetAssert().Equals(
-                Types::ETaskId::I2cTask, GetGpio().SetLevel(
+                M30::Types::ETaskId::I2cTask, GetGpio().SetLevel(
                     _dataPin, (data >> index) & 0x01),  // NOSONAR: ESP32 expects uint8_t
                 ESP_OK,
                 "Data pin set level");
             GetGpio().DelayUs(3);
 
             GetAssert().Equals(
-                Types::ETaskId::I2cTask,
+                M30::Types::ETaskId::I2cTask,
                 GetGpio().SetLevel(_clockPin, true),
                 ESP_OK,
                 "Clock pin set level high");
@@ -136,7 +136,7 @@ namespace M60::SevenSegmentsDisplays
 
     void Tm1637DeviceDriver::Stop()
     {
-        using enum Types::ETaskId;
+        using enum M30::Types::ETaskId;
 
         GetAssert().Equals(
             I2cTask,

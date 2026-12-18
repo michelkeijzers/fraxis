@@ -10,16 +10,16 @@ PassiveBuzzerQueueWriter::PassiveBuzzerQueueWriter(
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities,
-    PassiveBuzzerQueue& passiveBuzzerQueue,
+    M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
     ApplicationsManager& applicationsManager)
     :
-    QueueProcessor(assert, log, stringUtilities),
+    M30::QueueProcessor(assert, log, stringUtilities),
     _applicationsManager(applicationsManager)
 {
     SetQueue(passiveBuzzerQueue);
 }
 
-PassiveBuzzerQueue& PassiveBuzzerQueueWriter::GetPassiveBuzzerQueue()
+M30::PassiveBuzzer::PassiveBuzzerQueue& PassiveBuzzerQueueWriter::GetPassiveBuzzerQueue()
 {
-    return static_cast<PassiveBuzzerQueue&>(GetQueue());
+    return static_cast<M30::PassiveBuzzer::PassiveBuzzerQueue&>(GetQueue());
 }

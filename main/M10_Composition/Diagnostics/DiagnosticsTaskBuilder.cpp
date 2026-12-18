@@ -23,9 +23,9 @@ void DiagnosticsTaskBuilder::Build(
     (void)watchDog; // TODO
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
-        DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
-        DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetQueue(std::make_unique<DiagnosticsQueue>(*rtosQueue));
+        M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
+        M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetQueue(std::make_unique<M30::Diagnostics::DiagnosticsQueue>(*rtosQueue));
     context.SetRtosQueue(std::move(rtosQueue));
 
     context.SetDiagnosticsManager(

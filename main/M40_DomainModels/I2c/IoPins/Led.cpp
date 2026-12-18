@@ -10,7 +10,7 @@ namespace M40::I2c
     Led::Led(
         M90::Assert::IAssert& assert,
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel, 
-        Types::ELedId ledId) 
+        M30::Types::ELedId ledId) 
     :   
         _assert(assert),
         _mcp23017DeviceModel(mcp23017DeviceModel),
@@ -22,7 +22,7 @@ namespace M40::I2c
 
     void Led::SetState(bool state)
     {
-        using enum Types::ELedId;   // enables Player1, Player2, PlayPause, ...
+        using enum M30::Types::ELedId;   // enables Player1, Player2, PlayPause, ...
 
         _state = state;
         uint8_t bit = 0;
@@ -50,7 +50,7 @@ namespace M40::I2c
             break;
     
         default:  
-            _assert.Fail(Types::ETaskId::I2cTask, "Illegal case");
+            _assert.Fail(M30::Types::ETaskId::I2cTask, "Illegal case");
         }
 
         _mcp23017DeviceModel.SetOutputBit(bit, state);

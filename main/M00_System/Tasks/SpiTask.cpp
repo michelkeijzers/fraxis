@@ -22,7 +22,7 @@ void SpiTask::Initialize()
 
 void SpiTask::Run()
 {
-    GetLog().Entry(Types::ETaskId::SpiTask, "SpiTask::Run()");
+    GetLog().Entry(M30::Types::ETaskId::SpiTask, "SpiTask::Run()");
     while (true)
     {
         while (_spiOutputQueueReader.HandleMessage())
@@ -33,7 +33,7 @@ void SpiTask::Run()
         _spiTaskDeviceDriversDelegate.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::SpiTask, "SpiTask::Run()");
+    GetLog().Exit(M30::Types::ETaskId::SpiTask, "SpiTask::Run()");
 }
 
 /* static */ void SpiTask::TaskEntry(

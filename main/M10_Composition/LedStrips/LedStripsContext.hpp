@@ -10,7 +10,7 @@ namespace M81::RtosQueue
 
 class LedStripsTask;
 
-class LedStripsQueue;
+namespace M30::LedStrips { class LedStripsQueue; }
 
 namespace M40::LedStrips
 {
@@ -59,10 +59,10 @@ public:
     void SetTask(
         std::unique_ptr<LedStripsTask> task);
 
-    LedStripsQueue& GetQueue();
+    M30::LedStrips::LedStripsQueue& GetQueue();
 
     void SetQueue(
-        std::unique_ptr<LedStripsQueue> queue);
+        std::unique_ptr<M30::LedStrips::LedStripsQueue> queue);
 
     void SetRtosQueue(
         std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
@@ -103,7 +103,7 @@ public:
 private:
     std::unique_ptr<LedStripsTask> _task;
 
-    std::unique_ptr<LedStripsQueue> _queue;
+    std::unique_ptr<M30::LedStrips::LedStripsQueue> _queue;
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 

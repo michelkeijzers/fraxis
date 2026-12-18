@@ -13,7 +13,7 @@ namespace M40::I2s
     class I2sMicrophone;
     class I2sMixer;
 
-    class I2sInputQueueWriter : public QueueProcessor
+    class I2sInputQueueWriter : public M30::QueueProcessor
     {
     public:
 

@@ -16,7 +16,7 @@ namespace M90::Log
 
 class RtosTask;
 class MicroSdCard;
-class SpiOutputQueue;
+namespace M30::Spi { class SpiOutputQueue; }
 class SpiInputQueueWriter;
 
 class SpiTask : public M90::Task::Task

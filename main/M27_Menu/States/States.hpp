@@ -87,7 +87,7 @@ public:
     void OnSystemButtonPressed();
     
     void OnJoystickDirectionChanged(
-        Types::EJoystickDirection direction);
+        M30::Types::EJoystickDirection direction);
     
     void OnJoystickUp();
     

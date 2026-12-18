@@ -18,17 +18,17 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class PassiveBuzzerQueue;
+namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
 class ApplicationsManager;
 
-class PassiveBuzzerQueueWriter : public QueueProcessor
+class PassiveBuzzerQueueWriter : public M30::QueueProcessor
 {
 public:
     PassiveBuzzerQueueWriter(
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        PassiveBuzzerQueue& passiveBuzzerQueue,
+        M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
         ApplicationsManager& applicationsManager);
 
     PassiveBuzzerQueueWriter(
@@ -46,7 +46,7 @@ public:
     ~PassiveBuzzerQueueWriter() override = default;
 
 private:
-    PassiveBuzzerQueue& GetPassiveBuzzerQueue();
+    M30::PassiveBuzzer::PassiveBuzzerQueue& GetPassiveBuzzerQueue();
 
     ApplicationsManager& _applicationsManager;
 };

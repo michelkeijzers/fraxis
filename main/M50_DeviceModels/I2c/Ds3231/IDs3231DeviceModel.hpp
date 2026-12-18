@@ -12,10 +12,10 @@ namespace M50::I2c
 
         [[nodiscard]] virtual uint8_t GetI2cAddress() const = 0;
 
-        [[nodiscard]] virtual Types::DateTimeStamp GetDateTime() = 0;
+        [[nodiscard]] virtual M30::Types::DateTimeStamp GetDateTime() = 0;
 
         virtual void SetDateTime(
-            const Types::DateTimeStamp dateTimeStamp) = 0;
+            const M30::Types::DateTimeStamp dateTimeStamp) = 0;
 
         [[nodiscard]] virtual float GetTemperature() = 0;
     };

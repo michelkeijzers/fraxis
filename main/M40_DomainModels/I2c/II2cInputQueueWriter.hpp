@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <string>
 
-class I2cInputQueue;
+namespace M30::I2c { class I2cInputQueue; }
 
 namespace M40::I2c
 {
@@ -13,7 +13,7 @@ namespace M40::I2c
     class IJoystick;
     class SystemButton;
 
-    class I2cInputQueueWriter : public QueueProcessor
+    class I2cInputQueueWriter : public M30::QueueProcessor
     {
     public:
 
@@ -21,7 +21,7 @@ namespace M40::I2c
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
-            I2cInputQueue& i2cInputQueue, 
+            M30::I2c::I2cInputQueue& i2cInputQueue, 
             IoPinsDomainModel& ioPins);
 
         I2cInputQueueWriter(
@@ -41,7 +41,7 @@ namespace M40::I2c
         void SendMessages();
 
     private:
-        I2cInputQueue& GetI2cInputQueue();
+        M30::I2c::I2cInputQueue& GetI2cInputQueue();
 
         void SendJoystickMessages(
             IJoystick& joystick);

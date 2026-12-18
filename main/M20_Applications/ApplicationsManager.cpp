@@ -88,8 +88,8 @@ void ApplicationsManager::SetNvsSettings(
 }
 
 void ApplicationsManager::OnJoystickDirectionChanged(
-    Types::EJoystickId id, 
-    Types::EJoystickDirection direction)
+    M30::Types::EJoystickId id, 
+    M30::Types::EJoystickDirection direction)
 {
     _ioStates.GetJoystickState(id).SetDirection(direction); 
     if ((_activeApplication == nullptr) || _isPaused)
@@ -99,13 +99,13 @@ void ApplicationsManager::OnJoystickDirectionChanged(
     else
     {
         _assert.IsNotNullptr(
-            Types::ETaskId::ApplicationsTask, _activeApplication, "_activeApplication");
+            M30::Types::ETaskId::ApplicationsTask, _activeApplication, "_activeApplication");
         _activeApplication->OnJoystickDirectionChanged(id, direction);
     }
 }
 
 void ApplicationsManager::OnJoystickButtonChanged(
-    Types::EJoystickId id, 
+    M30::Types::EJoystickId id, 
     bool state) 
 {
     _ioStates.GetJoystickState(id).SetButtonState(state);
@@ -116,7 +116,7 @@ void ApplicationsManager::OnJoystickButtonChanged(
     else
     {
         _assert.IsNotNullptr(
-            Types::ETaskId::ApplicationsTask, _activeApplication, "_activeApplication");
+            M30::Types::ETaskId::ApplicationsTask, _activeApplication, "_activeApplication");
         _activeApplication->OnJoystickButtonChanged(id, state);
     }
 }
@@ -240,7 +240,7 @@ void ApplicationsManager::StopApplication(
 void ApplicationsManager::DisableTm1637Displays()
 {
     Send& send = _menuApplication.GetSend();
-    using enum Types::ETm1637Id;
+    using enum M30::Types::ETm1637Id;
     send.Tm1637Enable(CentralPanel, false);
     send.Tm1637Enable(Player1, false);
     send.Tm1637Enable(Player2, false);
@@ -254,7 +254,7 @@ void ApplicationsManager::DisableTm1637Displays()
 void ApplicationsManager::ResetLeds()
 {
     Send& send = _menuApplication.GetSend();
-    using enum Types::ELedId;
+    using enum M30::Types::ELedId;
     send.Led(Player1, false);
     send.Led(Player2, false);
     send.Led(PlayPause, false);
@@ -278,28 +278,28 @@ void ApplicationsManager::ClearLedStrips()
 NvsSettings& ApplicationsManager::GetNvsSettings()
 {
     _assert.IsNotNullptr(
-        Types::ETaskId::ApplicationsTask, _nvsSettings, "_nvsSettings");
+        M30::Types::ETaskId::ApplicationsTask, _nvsSettings, "_nvsSettings");
     return *_nvsSettings;
 }
 
 void ApplicationsManager::SyncNvsSettings()
 {
     _assert.IsNotNullptr(
-        Types::ETaskId::ApplicationsTask, _nvsSettings, "_nvsSettings");
+        M30::Types::ETaskId::ApplicationsTask, _nvsSettings, "_nvsSettings");
     _nvsSettings->Sync();
 }
 
 NvsApplicationsInfo& ApplicationsManager::GetNvsApplicationsInfo()
 {
     _assert.IsNotNullptr(
-        Types::ETaskId::ApplicationsTask, _nvsApplicationsInfo, "_nvsApplicationsInfo");
+        M30::Types::ETaskId::ApplicationsTask, _nvsApplicationsInfo, "_nvsApplicationsInfo");
     return *_nvsApplicationsInfo;
 }
 
 void ApplicationsManager::SyncNvsApplicationsInfo()
 {
     _assert.IsNotNullptr(
-        Types::ETaskId::ApplicationsTask, _nvsApplicationsInfo, "_nvsApplicationsInfo");
+        M30::Types::ETaskId::ApplicationsTask, _nvsApplicationsInfo, "_nvsApplicationsInfo");
     _nvsApplicationsInfo->Sync();
 }
 

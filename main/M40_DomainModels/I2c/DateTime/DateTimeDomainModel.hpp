@@ -36,10 +36,10 @@ namespace M40::I2c
 
         [[nodiscard]] M50::I2c::IDs3231DeviceModel& GetDs3231DeviceModel() override;
 
-        [[nodiscard]] Types::DateTimeStamp GetDateTime() const override;
+        [[nodiscard]] M30::Types::DateTimeStamp GetDateTime() const override;
 
         void SetDateTime(
-            const Types::DateTimeStamp dateTime) override;
+            const M30::Types::DateTimeStamp dateTime) override;
 
         [[nodiscard]] float GetTemperature() const override;
 

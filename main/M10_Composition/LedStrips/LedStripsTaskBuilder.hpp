@@ -3,7 +3,7 @@
 class LedStripsContext;
 class WatchDog;
 class DiagnosticsManager;
-class LedStripsQueue;
+namespace M30::LedStrips { class LedStripsQueue; }
 
 namespace M40::LedStrips
 {

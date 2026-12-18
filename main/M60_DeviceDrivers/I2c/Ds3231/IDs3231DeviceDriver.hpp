@@ -15,10 +15,10 @@ namespace M60::I2c
     public:
         virtual ~IDs3231DeviceDriver() = default;
 
-        virtual const Types::DateTimeStamp GetDateTime() = 0;
+        virtual const M30::Types::DateTimeStamp GetDateTime() = 0;
 
         virtual void SetDateTime(
-            const Types::DateTimeStamp dateTime) = 0;
+            const M30::Types::DateTimeStamp dateTime) = 0;
 
         virtual void SetRtosTask(
             M81::RtosTask::IRtosTask& rtosTask) = 0;

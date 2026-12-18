@@ -3,7 +3,7 @@
 class PassiveBuzzerContext;
 class WatchDog;
 class DiagnosticsManager;
-class PassiveBuzzerQueue;
+namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
 
 namespace M81::RtosService
 {

@@ -34,13 +34,13 @@ void PassiveBuzzerContext::SetTask(
     _task = std::move(task);
 }
 
-PassiveBuzzerQueue& PassiveBuzzerContext::GetQueue()
+M30::PassiveBuzzer::PassiveBuzzerQueue& PassiveBuzzerContext::GetQueue()
 {
     return *_queue;
 }
 
 void PassiveBuzzerContext::SetQueue(
-    std::unique_ptr<PassiveBuzzerQueue> queue)
+    std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> queue)
 {
     _queue = std::move(queue);
 }

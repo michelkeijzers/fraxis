@@ -16,13 +16,13 @@
 #include "../M90_Utilities/Task/Task.hpp"
 
 class ApplicationsManager;
-class I2cInputQueue;
-class I2cOutputQueue;
-class LedStripsQueue;
-class PassiveBuzzerQueue;
-class SevenSegmentsDisplaysQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
+namespace M30::I2c { class I2cInputQueue; }
+namespace M30::I2c { class I2cOutputQueue; }
+namespace M30::LedStrips { class LedStripsQueue; }
+namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
+namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
+namespace M30::Spi { class SpiInputQueue; }
+namespace M30::Spi { class SpiOutputQueue; }
 
 namespace M80::NvsService
 {
@@ -48,13 +48,13 @@ class ApplicationsTask : public M90::Task::Task
 {
 public:
     ApplicationsTask(
-        I2cInputQueue& i2cInputQueue,
-        I2cOutputQueue& i2cOutputQueue,
-        LedStripsQueue& ledStripsQueue,
-        PassiveBuzzerQueue& passiveBuzzerQueue,
-        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-        SpiInputQueue& spiInputQueue,
-        SpiOutputQueue& spiOutputQueue,
+        M30::I2c::I2cInputQueue& i2cInputQueue,
+        M30::I2c::I2cOutputQueue& i2cOutputQueue,
+        M30::LedStrips::LedStripsQueue& ledStripsQueue,
+        M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+        M30::Spi::SpiInputQueue& spiInputQueue,
+        M30::Spi::SpiOutputQueue& spiOutputQueue,
         M80::NvsService::INvsService& nvsService,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
@@ -90,31 +90,31 @@ private:
 
     ApplicationsManager _applicationsManager;
 
-    I2cInputQueue& _i2cInputQueue;
+    M30::I2c::I2cInputQueue& _i2cInputQueue;
     
     I2cInputQueueReader _i2cInputQueueReader;
 
-    I2cOutputQueue& _i2cOutputQueue;
+    M30::I2c::I2cOutputQueue& _i2cOutputQueue;
     
     I2cOutputQueueWriter _i2cOutputQueueWriter;
 
-    PassiveBuzzerQueue& _passiveBuzzerQueue;
+    M30::PassiveBuzzer::PassiveBuzzerQueue& _passiveBuzzerQueue;
 
     PassiveBuzzerQueueWriter _passiveBuzzerQueueWriter;
 
-    SevenSegmentsDisplaysQueue& _sevenSegmentsDisplaysQueue;
+    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& _sevenSegmentsDisplaysQueue;
 
     SevenSegmentsDisplaysQueueWriter _sevenSegmentsDisplaysQueueWriter;
 
-    SpiInputQueue& _spiInputQueue;
+    M30::Spi::SpiInputQueue& _spiInputQueue;
     
     SpiInputQueueReader _spiInputQueueReader;
 
-    SpiOutputQueue& _spiOutputQueue;
+    M30::Spi::SpiOutputQueue& _spiOutputQueue;
     
     SpiOutputQueueWriter _spiOutputQueueWriter;
 
-    LedStripsQueue& _ledStripsQueue;
+    M30::LedStrips::LedStripsQueue& _ledStripsQueue;
     
     LedStripsQueueWriter _ledStripsQueueWriter;
 

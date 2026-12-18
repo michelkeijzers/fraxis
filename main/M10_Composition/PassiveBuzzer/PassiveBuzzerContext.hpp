@@ -5,7 +5,7 @@
 
 class PassiveBuzzerTask;
 
-class PassiveBuzzerQueue;
+namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
 
 namespace M40::PassiveBuzzer
 {
@@ -48,10 +48,10 @@ public:
     void SetTask(
         std::unique_ptr<PassiveBuzzerTask> task);
 
-    PassiveBuzzerQueue& GetQueue();
+    M30::PassiveBuzzer::PassiveBuzzerQueue& GetQueue();
 
     void SetQueue(
-        std::unique_ptr<PassiveBuzzerQueue> queue);
+        std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> queue);
 
     void SetRtosQueue(
         std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
@@ -87,7 +87,7 @@ public:
 private:
     std::unique_ptr<PassiveBuzzerTask> _task;
 
-    std::unique_ptr<PassiveBuzzerQueue> _queue;
+    std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> _queue;
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 

@@ -50,7 +50,7 @@ void NvsApplicationsInfo::ReadFavorites()
     else
     {
         _assert.Equals(
-            Types::ETaskId::System, 
+            M30::Types::ETaskId::System, 
             _nvsService.WriteBlob(
                 FAVORITES_KEY, 
                 reinterpret_cast<uint8_t*>(_favorites.data()), // NOSONAR: std::byte
@@ -76,7 +76,7 @@ void NvsApplicationsInfo::ReadNumberOfTimesStarted()
     else
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteBlob(
                 NUMBER_OF_TIMES_STARTED_KEY,
                 reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()), // NOSONAR: std::byte
@@ -102,7 +102,7 @@ void NvsApplicationsInfo::ReadLastStartTimes()
     else
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteBlob(
                 LAST_START_TIMES_KEY,
                 reinterpret_cast<uint8_t*>(_lastStartTimes.data()), // NOSONAR S9545: std::byte
@@ -119,7 +119,7 @@ bool NvsApplicationsInfo::GetFavorite(
     uint16_t applicationIndex) const
 {
     _assert.IsTrue(
-        Types::ETaskId::System, 
+        M30::Types::ETaskId::System, 
         applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
         "applicationIndex not in range");
     return _favorites[applicationIndex]; // NOSONAR S6385: overflowing indes
@@ -130,7 +130,7 @@ void NvsApplicationsInfo::SetFavorite(
     bool favorite)
 {
     _assert.IsTrue(
-        Types::ETaskId::System,
+        M30::Types::ETaskId::System,
         applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
         "applicationIndex not in range");
     if (_favorites[applicationIndex] != favorite) // NOSONAR S6385 index vs length
@@ -144,7 +144,7 @@ uint16_t NvsApplicationsInfo::GetNumberOfTimesStarted(
     uint16_t applicationIndex) const
 {
     _assert.IsTrue(
-        Types::ETaskId::System,
+        M30::Types::ETaskId::System,
         applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
         "applicationIndex not in range"); // NOSONAR C28020 expr not true
     return _numberOfTimesStarted[applicationIndex]; // NOSONAR S6385 index vs length
@@ -154,7 +154,7 @@ void NvsApplicationsInfo::IncreaseNumberOfTimesStarted(
     uint16_t applicationIndex)
 {
     _assert.IsTrue(
-        Types::ETaskId::System,
+        M30::Types::ETaskId::System,
         applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
         "applicationIndex not in range"); // NOSONAR C28020 expr not true
     if (_numberOfTimesStarted[applicationIndex] < UINT16_MAX) // NOSONAR S6385 index vs length
@@ -168,7 +168,7 @@ uint32_t NvsApplicationsInfo::GetLastStartTime(
     uint16_t applicationIndex) const
 {
     _assert.IsTrue(
-        Types::ETaskId::System,
+        M30::Types::ETaskId::System,
         applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
         "applicationIndex not in range"); // NOSONAR C28020 expr not true
 
@@ -180,7 +180,7 @@ void NvsApplicationsInfo::SetLastStartTime(
     uint32_t lastStartTime)
 {
     _assert.IsTrue(
-        Types::ETaskId::System,
+        M30::Types::ETaskId::System,
         applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
         "applicationIndex not in range");
 
@@ -200,7 +200,7 @@ void NvsApplicationsInfo::Sync()
     SyncLastStartTimes();
 
     _assert.Equals(
-        Types::ETaskId::System, 
+        M30::Types::ETaskId::System, 
         _nvsService.CommitAndClose(),
         ESP_OK,
         "Failed to commit ApplicationsInfo.");
@@ -211,7 +211,7 @@ void NvsApplicationsInfo::SyncFavorites()
     if (_favoritesDirty)
     {
         _assert.Equals(
-            Types::ETaskId::System, 
+            M30::Types::ETaskId::System, 
             _nvsService.WriteBlob(
                 FAVORITES_KEY,
                 reinterpret_cast<uint8_t*>(_favorites.data()), // NOSONAR S6022: std::byte
@@ -227,11 +227,11 @@ void NvsApplicationsInfo::SyncNumberOfTimesStarted()
     if (_numberOfTimesStartedDirty)
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteBlob(
                 NUMBER_OF_TIMES_STARTED_KEY,
-                reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()), // NOSONAR S6022: std::byte
-                sizeof(_numberOfTimesStarted.data())),
+                reinterpret_cast<uint8_t*>( // NOSONAR S6022: std::byte
+                    _numberOfTimesStarted.data()), sizeof(_numberOfTimesStarted.data())),
             ESP_OK,
             "Failed to sync NumberOfTimesStarted.");
         _numberOfTimesStartedDirty = false;
@@ -243,7 +243,7 @@ void NvsApplicationsInfo::SyncLastStartTimes()
     if (_lastStartTimesDirty)
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteBlob(
                 LAST_START_TIMES_KEY,
                 reinterpret_cast<uint8_t*>(_lastStartTimes.data()),   // NOSONAR: std::byte

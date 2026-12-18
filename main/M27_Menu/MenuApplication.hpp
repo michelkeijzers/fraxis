@@ -57,11 +57,11 @@ public:
     void Tick() override;
 
     void OnJoystickDirectionChanged(
-        Types::EJoystickId joystickId, 
-        Types::EJoystickDirection direction) override;
+        M30::Types::EJoystickId joystickId, 
+        M30::Types::EJoystickDirection direction) override;
         
     void OnJoystickButtonChanged(
-        Types::EJoystickId joystickId, 
+        M30::Types::EJoystickId joystickId, 
         bool state) override;
 
     void OnSystemButtonChanged(

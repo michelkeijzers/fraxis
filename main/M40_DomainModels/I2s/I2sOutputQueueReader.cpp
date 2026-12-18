@@ -13,7 +13,7 @@ namespace M40::I2s
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     :
-        QueueProcessor(assert, log, stringUtilities),
+        M30::QueueProcessor(assert, log, stringUtilities),
         _i2sDac(i2sDac),
         _i2sMicrophone(i2sMicrophone),
         _i2sMixer(i2sMixer)

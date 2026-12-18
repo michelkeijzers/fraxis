@@ -9,7 +9,7 @@ class I2sOutputQueue;
 
 namespace M40::I2s
 {
-    class I2sOutputQueueReader : public QueueProcessor
+    class I2sOutputQueueReader : public M30::QueueProcessor
     {
     public:
         I2sOutputQueueReader(

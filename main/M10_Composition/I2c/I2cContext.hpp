@@ -15,8 +15,8 @@
 
 class I2cTask;
 
-class I2cInputQueue;
-class I2cOutputQueue;
+namespace M30::I2c { class I2cInputQueue; }
+namespace M30::I2c { class I2cOutputQueue; }
 
 namespace M40::I2c
 {
@@ -86,23 +86,23 @@ public:
 
     // Queues
 
-    I2cInputQueue& GetInputQueue();
+    M30::I2c::I2cInputQueue& GetInputQueue();
 
-    I2cOutputQueue& GetOutputQueue();
+    M30::I2c::I2cOutputQueue& GetOutputQueue();
 
     void SetInputQueue(
-        std::unique_ptr<I2cInputQueue> queue);
+        std::unique_ptr<M30::I2c::I2cInputQueue> queue);
 
     void SetRtosInputQueue(
         std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
     void SetOutputQueue(
-        std::unique_ptr<I2cOutputQueue> queue);
+        std::unique_ptr<M30::I2c::I2cOutputQueue> queue);
 
     void SetRtosOutputQueue(
         std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-    // Queue readers/writers
+    // M30::Queue readers/writers
 
     M40::I2c::I2cInputQueueWriter& GetInputQueueWriter();
 
@@ -191,11 +191,11 @@ private:
 
     // Queues
 
-    std::unique_ptr<I2cInputQueue> _inputQueue;
+    std::unique_ptr<M30::I2c::I2cInputQueue> _inputQueue;
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosInputQueue;
 
-    std::unique_ptr<I2cOutputQueue> _outputQueue;
+    std::unique_ptr<M30::I2c::I2cOutputQueue> _outputQueue;
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosOutputQueue;
 

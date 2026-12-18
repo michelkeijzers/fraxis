@@ -2,8 +2,8 @@
 
 class I2cContext;
 class WatchDog;
-class I2cInputQueue;
-class I2cOutputQueue;
+namespace M30::I2c { class I2cInputQueue; }
+namespace M30::I2c { class I2cOutputQueue; }
 
 namespace M80::GpioService
 {

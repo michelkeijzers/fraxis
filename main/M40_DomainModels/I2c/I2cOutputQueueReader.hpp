@@ -3,7 +3,7 @@
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/QueueProcessor.hpp"
 
-class I2cOutputQueue;
+namespace M30::I2c { class I2cOutputQueue; }
 
 namespace M40::I2c
 {
@@ -11,14 +11,14 @@ namespace M40::I2c
     class Tm1637DomainModel;
     class IoPinsDomainModel;
 
-    class I2cOutputQueueReader : public QueueProcessor
+    class I2cOutputQueueReader : public M30::QueueProcessor
     {
     public:
         I2cOutputQueueReader(
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
-            I2cOutputQueue& i2cOutputQueue,  
+            M30::I2c::I2cOutputQueue& i2cOutputQueue,  
             Lcd2004DomainModel& lcd2004, 
             IoPinsDomainModel& ioPins);
 
@@ -39,10 +39,10 @@ namespace M40::I2c
         bool HandleMessage();
 
     private:
-        I2cOutputQueue& GetI2cOutputQueue();
+        M30::I2c::I2cOutputQueue& GetI2cOutputQueue();
     
         Tm1637DomainModel& GetTm1637ById(
-            Types::ETm1637Id tm1637Id);
+            M30::Types::ETm1637Id tm1637Id);
 
         Lcd2004DomainModel& _lcd2004;
 

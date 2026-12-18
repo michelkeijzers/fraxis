@@ -130,7 +130,7 @@ BOOL InitInstance(
     //int screenHeight = GetSystemMetrics(SM_CYSCREEN); // NOSONAR possible future use
     HWND hWnd = CreateWindowW(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT, CW_USEDEFAULT, 1150, 700, nullptr, nullptr, hInstance, nullptr);
-    assert.IsNotNullptr(Types::ETaskId::Windows, hWnd, "hWnd");
+    assert.IsNotNullptr(M30::Types::ETaskId::Windows, hWnd, "hWnd");
 
     M70::simulatorContext.hWndMain = hWnd;
 
@@ -148,7 +148,7 @@ BOOL InitInstance(
 
     UINT_PTR timerResult = 
         SetTimer(hWnd, 1, 17, nullptr);   // Arguments: hWnd, timer id, ms interval, parameters)
-    assert.IsNot0(Types::ETaskId::Windows, static_cast<uint32_t>(timerResult), "Timer result");
+    assert.IsNot0(M30::Types::ETaskId::Windows, static_cast<uint32_t>(timerResult), "Timer result");
     return TRUE;
 }
 
@@ -156,7 +156,7 @@ static void ProcessWmKeyDown(
     WPARAM wParam,
     M70::GdiScreen& gdiScreen)
 {
-    using enum Types::EJoystickId;
+    using enum M30::Types::EJoystickId;
     using enum M70::Components::GdiAtariJoystick::ESwitchBitNumber;
 
     switch (wParam)
@@ -218,50 +218,50 @@ static void ProcessWmKeyUp(
     using enum M70::Components::GdiAtariJoystick::ESwitchBitNumber;
 
     switch (wParam)
-    {   // NOSONAR S1677 Types::EJoystickId cannot use using because the values are equal as 
+    {   // NOSONAR S1677 M30::Types::EJoystickId cannot use using because the values are equal as 
         // GdiAtariJoystick::ESwitchBitNumber;
     case VK_ESCAPE:
         gdiScreen.TriggerSystemButton(false);
         break;  
 
     case VK_UP:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player1, Up, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player1, Up, false);
         break;
 
     case VK_RIGHT:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player1, Right, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player1, Right, false);
         break;
 
     case VK_DOWN:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player1, Down, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player1, Down, false);
         break;
 
     case VK_LEFT:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player1, Left, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player1, Left, false);
         break;
 
     case VK_SPACE:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player1, Button, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player1, Button, false);
         break;
 
     case VK_NUMPAD8:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player2, Up, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player2, Up, false);
         break;
 
     case VK_NUMPAD6:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player2, Right, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player2, Right, false);
         break;
 
     case VK_NUMPAD2:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player2, Down, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player2, Down, false);
         break;
 
     case VK_NUMPAD4:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player2, Left, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player2, Left, false);
         break;
 
     case VK_NUMPAD5:
-        gdiScreen.TriggerJoystickSwitch(Types::EJoystickId::Player2, Button, false);
+        gdiScreen.TriggerJoystickSwitch(M30::Types::EJoystickId::Player2, Button, false);
         break;
 
     default:

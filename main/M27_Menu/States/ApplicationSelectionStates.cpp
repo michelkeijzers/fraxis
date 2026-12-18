@@ -190,7 +190,7 @@ void ApplicationSelectionStates::FilterSelectableApplications()
         }
         
         default:
-            _assert.Fail(Types::ETaskId::ApplicationsTask, "Unknown tag");
+            _assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Unknown tag");
             break;
         }
 
@@ -296,7 +296,7 @@ void ApplicationSelectionStates::SortSelectableApplications()
     break;
 
     default:
-        _assert.Fail(Types::ETaskId::ApplicationsTask, "Unknown tag");
+        _assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Unknown tag");
         break;
     }
 }

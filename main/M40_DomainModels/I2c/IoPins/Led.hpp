@@ -23,7 +23,7 @@ namespace M40::I2c
         Led(
             M90::Assert::IAssert& assert,
             M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
-            Types::ELedId ledId);
+            M30::Types::ELedId ledId);
 
         Led(
             const Led&) = delete;
@@ -49,7 +49,7 @@ namespace M40::I2c
     
         M50::I2c::IMcp23017DeviceModel &_mcp23017DeviceModel;
     
-        Types::ELedId _ledId;
+        M30::Types::ELedId _ledId;
     
         bool _state;
     };

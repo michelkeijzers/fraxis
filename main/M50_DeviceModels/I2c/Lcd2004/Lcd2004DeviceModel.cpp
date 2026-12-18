@@ -81,7 +81,9 @@ namespace M50::I2c
         M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data)
     {
         _isPredefinedCharacter[slotIndex] = false; // Custom character
-        for (uint8_t index = 0; index < M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH; index++)
+        for (uint8_t index = 0; 
+            index < M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH; 
+            index++)
         {
             _customCharacterData[slotIndex][index] = data[index];
         }
@@ -92,21 +94,21 @@ namespace M50::I2c
     std::string_view Lcd2004DeviceModel::GetPreviousLine(
         uint8_t lineNumber) const
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         return _previousLines[lineNumber];
     }
 
     std::string_view Lcd2004DeviceModel::GetLine(
         uint8_t lineNumber) const
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         return _lines[lineNumber];
     }
 
     void Lcd2004DeviceModel::SetLine(
         uint8_t lineNumber, std::string_view lineContent)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         if (_lines[lineNumber] == lineContent)
         {
             return;
@@ -139,7 +141,7 @@ namespace M50::I2c
 
     int8_t Lcd2004DeviceModel::GetDirtyLineNumber() const
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         return static_cast<int8_t>(
             _containerUtilities.FindFirstNonEqual(_previousLines, _lines));
     }
@@ -147,7 +149,7 @@ namespace M50::I2c
     void Lcd2004DeviceModel::UpdateLine(
         uint8_t lineIndex)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _previousLines[lineIndex] = _lines[lineIndex];
         if (GetDirtyLineNumber() == -1)
         {
@@ -158,7 +160,7 @@ namespace M50::I2c
     bool Lcd2004DeviceModel::PerCharacterStrategy(
         uint8_t lineIndex) const
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         auto differentCharacters =
             static_cast<uint8_t>(GetStringUtilities().CountDifferentCharacters(
                 _previousLines[lineIndex], _lines[lineIndex]));

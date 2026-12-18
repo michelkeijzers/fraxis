@@ -23,9 +23,9 @@ void PassiveBuzzerTaskBuilder::Build(
     (void)watchDog; // TODO
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
-        PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH,
-        PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetQueue(std::make_unique<PassiveBuzzerQueue>(*rtosQueue));
+        M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH,
+        M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetQueue(std::make_unique<M30::PassiveBuzzer::PassiveBuzzerQueue>(*rtosQueue));
     context.SetRtosQueue(std::move(rtosQueue));
 
     context.SetDeviceModel(

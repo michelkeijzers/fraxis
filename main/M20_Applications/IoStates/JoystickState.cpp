@@ -3,18 +3,18 @@
 
 JoystickState::JoystickState() 
 : _direction(
-    Types::EJoystickDirection::Centered), 
+    M30::Types::EJoystickDirection::Centered), 
     _buttonState(false) 
 {
 }
 
-Types::EJoystickDirection JoystickState::GetDirection() const
+M30::Types::EJoystickDirection JoystickState::GetDirection() const
 {
     return _direction; 
 }
 
 void JoystickState::SetDirection(
-    Types::EJoystickDirection direction)
+    M30::Types::EJoystickDirection direction)
 {
     _direction = direction; 
 }

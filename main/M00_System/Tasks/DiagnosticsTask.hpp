@@ -17,7 +17,7 @@ namespace M90::Log
 
 class WatchDog;
 class RtosTask;
-class DiagnosticsQueue;
+namespace M30::Diagnostics { class DiagnosticsQueue; }
 
 class DiagnosticsTask : public M90::Task::Task
 {

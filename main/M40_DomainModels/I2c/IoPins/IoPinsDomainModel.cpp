@@ -30,13 +30,13 @@ namespace M40::I2c
     IoPinsDomainModel::~IoPinsDomainModel() = default;
 
     IJoystick& IoPinsDomainModel::GetJoystick(
-        Types::EJoystickId joystickId)
+        M30::Types::EJoystickId joystickId)
     {
         return *_joysticks[static_cast<std::size_t>(joystickId)];
     }
 
     ILed& IoPinsDomainModel::GetLedById(
-        Types::ELedId ledId)
+        M30::Types::ELedId ledId)
     {
         return *_leds[static_cast<size_t>(ledId)];
     }

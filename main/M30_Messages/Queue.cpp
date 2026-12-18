@@ -1,14 +1,17 @@
 #include "Queue.hpp"
 
-Queue::Queue(
-    M81::RtosQueue::IRtosQueue& rtosQueue)
-:   
-    _rtosQueue(rtosQueue)
+namespace M30
 {
-    // No functionality required
-}
+    Queue::Queue(
+        M81::RtosQueue::IRtosQueue& rtosQueue)
+    :   
+        _rtosQueue(rtosQueue)
+    {
+        // No functionality required
+    }
 
-M81::RtosQueue::IRtosQueue& Queue::GetRtosQueue() 
-{
-    return _rtosQueue; 
+    M81::RtosQueue::IRtosQueue& Queue::GetRtosQueue() 
+    {
+        return _rtosQueue; 
+    }
 }

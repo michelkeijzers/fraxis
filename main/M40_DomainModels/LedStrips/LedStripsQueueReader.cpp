@@ -7,34 +7,34 @@
 namespace M40::LedStrips
 {
     LedStripsQueueReader::LedStripsQueueReader(
-        LedStripsQueue& ledStripsQueue, 
+        M30::LedStrips::LedStripsQueue& ledStripsQueue, 
         LedStripsDomainModel& ledStrips,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     : 
-        QueueProcessor(assert, log, stringUtilities),
+        M30::QueueProcessor(assert, log, stringUtilities),
         _ledStrips(ledStrips)
     {
         SetQueue(ledStripsQueue);
     }
 
-    LedStripsQueue& LedStripsQueueReader::GetLedStripsQueue() 
+    M30::LedStrips::LedStripsQueue& LedStripsQueueReader::GetLedStripsQueue() 
     {
-        return static_cast<LedStripsQueue&>(GetQueue());
+        return static_cast<M30::LedStrips::LedStripsQueue&>(GetQueue());
     }
 
     bool LedStripsQueueReader::HandleMessage() 
     {
         bool handled = false;
 
-        if (LedStripsQueue::Message ledStripsMessage; 
+        if (M30::LedStrips::LedStripsQueue::Message ledStripsMessage; 
             GetLedStripsQueue().GetRtosQueue().Receive(&ledStripsMessage, 0))
         {
-            Position position;
-            Color color;
+            M30::LedStrips::Position position;
+            M30::LedStrips::Color color;
 
-            using enum LedStripsQueue::Message::EType;
+            using enum M30::LedStrips::LedStripsQueue::Message::EType;
         
             switch (ledStripsMessage.type)
             {
@@ -43,16 +43,17 @@ namespace M40::LedStrips
                     break;
 
                 case Pixel:
-                    if (_ledStrips.GetOrientation() == Types::ELedStripsOrientation::Horizontal)
+                    if (_ledStrips.GetOrientation() == 
+                        M30::Types::ELedStripsOrientation::Horizontal)
                     {
                         GetAssert().IsBetween(
-                            Types::ETaskId::LedStripsTask, 
+                            M30::Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.xPosition,
                             0, 
                             LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
                             "Hor x");
                         GetAssert().IsBetween(
-                            Types::ETaskId::LedStripsTask, 
+                            M30::Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.yPosition,
                             0, 
                             LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
@@ -61,20 +62,22 @@ namespace M40::LedStrips
                     else
                     {
                         GetAssert().IsBetween(
-                            Types::ETaskId::LedStripsTask, 
+                            M30::Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.xPosition,
                             0, 
                             LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
                             "Ver x");
                         GetAssert().IsBetween(
-                            Types::ETaskId::LedStripsTask, 
+                            M30::Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.yPosition,
                             0, 
                             LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
                             "Ver y");
 
                     }
-                    position.Set(ledStripsMessage.pixel.xPosition, ledStripsMessage.pixel.yPosition);
+                    position.Set(
+                        ledStripsMessage.pixel.xPosition, ledStripsMessage.pixel.yPosition);
+
                     color.Set(
                         ledStripsMessage.pixel.red, 
                         ledStripsMessage.pixel.green, 
@@ -87,7 +90,7 @@ namespace M40::LedStrips
                     break;
 
                 default:
-                    GetAssert().Fail(Types::ETaskId::LedStripsTask, "Unknown message type");
+                    GetAssert().Fail(M30::Types::ETaskId::LedStripsTask, "Unknown message type");
                     break;
             }
             handled = true;

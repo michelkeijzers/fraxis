@@ -2,7 +2,7 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 
-class LedStripsQueue;
+namespace M30::LedStrips { class LedStripsQueue; }
 
 namespace M90::Log
 {
@@ -13,11 +13,11 @@ namespace M40::LedStrips
 {
     class LedStripsDomainModel;
 
-    class LedStripsQueueReader : public QueueProcessor
+    class LedStripsQueueReader : public M30::QueueProcessor
     {
     public:
         LedStripsQueueReader(
-            LedStripsQueue& ledStripsQueue,
+            M30::LedStrips::LedStripsQueue& ledStripsQueue,
             LedStripsDomainModel& ledStrips,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
@@ -40,7 +40,7 @@ namespace M40::LedStrips
         bool HandleMessage();
 
     private:
-        LedStripsQueue& GetLedStripsQueue();
+        M30::LedStrips::LedStripsQueue& GetLedStripsQueue();
     
         LedStripsDomainModel& _ledStrips;
     };

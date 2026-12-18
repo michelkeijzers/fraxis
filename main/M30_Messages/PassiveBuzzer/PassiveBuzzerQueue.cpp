@@ -2,10 +2,13 @@
 
 #include "PassiveBuzzerQueue.hpp"
 
-PassiveBuzzerQueue::PassiveBuzzerQueue(
-    M81::RtosQueue::IRtosQueue& rtosQueue)
-:
-    Queue(rtosQueue)
+namespace M30::PassiveBuzzer
 {
-    // No functionality required
+    PassiveBuzzerQueue::PassiveBuzzerQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue)
+    :
+        Queue(rtosQueue)
+    {
+        // No functionality required
+    }
 }

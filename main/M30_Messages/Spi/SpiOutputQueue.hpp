@@ -8,6 +8,8 @@ namespace M81::RtosQueue
     class IRtosQueue;
 }
 
+namespace M30::Spi
+{
 class SpiOutputQueue : public Queue
 {
 public:
@@ -52,3 +54,4 @@ public:
     constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 100;
     constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
 };
+}

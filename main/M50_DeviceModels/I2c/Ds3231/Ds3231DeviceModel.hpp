@@ -38,17 +38,17 @@ namespace M50::I2c
       
         void Initialize() override;
 
-        [[nodiscard]] Types::DateTimeStamp GetDateTime() override;
+        [[nodiscard]] M30::Types::DateTimeStamp GetDateTime() override;
 
         void SetDateTime(
-            const Types::DateTimeStamp dateTimeStamp) override;
+            const M30::Types::DateTimeStamp dateTimeStamp) override;
 
         [[nodiscard]] float GetTemperature() override;
 
     private:
         uint8_t _i2cAddress;
 
-        Types::DateTimeStamp _dateTimeStamp;
+        M30::Types::DateTimeStamp _dateTimeStamp;
 
         float _temperature;
 

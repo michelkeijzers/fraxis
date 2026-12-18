@@ -66,11 +66,11 @@ namespace M60::I2s
     void I2sDeviceDriver::Initialize()
     {
         _assert.IsTrue(
-            Types::ETaskId::I2sTask,
+            M30::Types::ETaskId::I2sTask,
             GetI2s().ParamConfig(_port, _bclkPin, _wsPin, _dinPin, _doutPin, _sampleRate, _bitsPerSample, _channels),
             "Failed to param config");
         _assert.IsTrue(
-            Types::ETaskId::I2sTask,
+            M30::Types::ETaskId::I2sTask,
             GetI2s().DriverInstall(_port),
             "Failed to install I2S driver");
         MarkInitialized();
@@ -81,7 +81,7 @@ namespace M60::I2s
         size_t length,
         uint32_t timeoutInMs)
     {
-        _assert.IsTrue(Types::ETaskId::I2sTask, IsInitialized());
+        _assert.IsTrue(M30::Types::ETaskId::I2sTask, IsInitialized());
         return GetI2s().Read(_port, buffer, length, timeoutInMs);
     }
 
@@ -90,7 +90,7 @@ namespace M60::I2s
         size_t length,
         uint32_t timeoutInMs)
     {
-        _assert.IsTrue(Types::ETaskId::I2sTask, IsInitialized());
+        _assert.IsTrue(M30::Types::ETaskId::I2sTask, IsInitialized());
         return GetI2s().Write(_port, buffer, length, timeoutInMs);
     }
 

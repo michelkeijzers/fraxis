@@ -14,7 +14,7 @@ I2sOutputQueueWriter::I2sOutputQueueWriter(
     I2sOutputQueue& i2sOutputQueue,
     ApplicationsManager& applicationsManager)
     :
-    QueueProcessor(assert, log, stringUtilities),
+    M30::QueueProcessor(assert, log, stringUtilities),
     _applicationsManager(applicationsManager)
 {
     SetQueue(i2sOutputQueue);

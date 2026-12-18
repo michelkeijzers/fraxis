@@ -42,10 +42,10 @@ WatchDog::WatchDog(
 // MAKE AN INIT hERE THAT CALLS INIT OF DIAGNOSTICS MANAGER TO INIT UART
 
 void WatchDog::OnHeartBeat(
-    Types::ETaskId taskId, 
+    M30::Types::ETaskId taskId, 
     std::chrono::microseconds timeStamp)
 {
-    using enum Types::ETaskId;
+    using enum M30::Types::ETaskId;
     switch (taskId)
     {
         case ApplicationsTask:
@@ -80,9 +80,9 @@ void WatchDog::CheckTimeouts()
         currentTickCount)
     {
         _diagnosticsManager.OnLogEntry(
-            Types::ETaskId::DiagnosticsTask, 
+            M30::Types::ETaskId::DiagnosticsTask, 
             currentTickCount,
-            Types::ELogLevel::Error,
+            M30::Types::ELogLevel::Error,
             "ApplicationsTask heartbeat timeout");
     }
 
@@ -90,18 +90,18 @@ void WatchDog::CheckTimeouts()
         currentTickCount)
     {
         _diagnosticsManager.OnLogEntry(
-            Types::ETaskId::DiagnosticsTask,
+            M30::Types::ETaskId::DiagnosticsTask,
             currentTickCount,
-            Types::ELogLevel::Error,
+            M30::Types::ELogLevel::Error,
             "DiagnosticsTask heartbeat timeout");
     }
 
     if (_lastI2sTaskHeartBeatTimeStamp + I2S_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
     {
         _diagnosticsManager.OnLogEntry(
-            Types::ETaskId::DiagnosticsTask,
+            M30::Types::ETaskId::DiagnosticsTask,
             currentTickCount,
-            Types::ELogLevel::Error,
+            M30::Types::ELogLevel::Error,
             "I2sTask heartbeat timeout");
     }
 
@@ -109,18 +109,18 @@ void WatchDog::CheckTimeouts()
         currentTickCount)
     {
         _diagnosticsManager.OnLogEntry(
-            Types::ETaskId::DiagnosticsTask, 
+            M30::Types::ETaskId::DiagnosticsTask, 
             currentTickCount, 
-            Types::ELogLevel::Error,
+            M30::Types::ELogLevel::Error,
             "LedStripsTask heartbeat timeout");
     }
 
     if (_lastSpiTaskHeartBeatTimeStamp + SPI_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
     {
         _diagnosticsManager.OnLogEntry(
-            Types::ETaskId::DiagnosticsTask,
+            M30::Types::ETaskId::DiagnosticsTask,
             currentTickCount,
-            Types::ELogLevel::Error,
+            M30::Types::ELogLevel::Error,
             "SpiTask heartbeat timeout");
     }
 }

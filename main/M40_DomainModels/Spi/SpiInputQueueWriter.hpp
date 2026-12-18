@@ -20,11 +20,11 @@ namespace M40::SpiService
     class spiInputQueue;
     class MicroSdCardDomainModel;
 
-    class SpiInputQueueWriter : public QueueProcessor
+    class SpiInputQueueWriter : public M30::QueueProcessor
     {
     public:
         SpiInputQueueWriter(
-            SpiInputQueue& spiInputQueue,
+            M30::Spi::SpiInputQueue& spiInputQueue,
             MicroSdCardDomainModel& microSdCard,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
@@ -49,7 +49,7 @@ namespace M40::SpiService
         void SendWrite();
 
     private:
-        SpiInputQueue& GetSpiInputQueue();
+        M30::Spi::SpiInputQueue& GetSpiInputQueue();
 
         MicroSdCardDomainModel& _microSdCard;
 

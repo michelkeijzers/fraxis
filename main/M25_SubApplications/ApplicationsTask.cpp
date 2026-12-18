@@ -89,7 +89,7 @@ void ApplicationsTask::Run()
         _applicationsManager.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::ApplicationsTask, "ApplicationsTask::Run");
+    GetLog().Exit(M30::Types::ETaskId::ApplicationsTask, "ApplicationsTask::Run");
 }
 
 /* static */ void ApplicationsTask::TaskEntry(

@@ -13,23 +13,25 @@ namespace M40::LedStrips
     :
         DomainModel(deviceModel, assert, log),
         _leds{},
-        _orientation(Types::ELedStripsOrientation::Horizontal),
+        _orientation(M30::Types::ELedStripsOrientation::Horizontal),
         _ws28xxDeviceModel(ws28xxDeviceModel),
         _algorithm(algorithm)
     {
-        Color black(0, 0, 0);
+        M30::LedStrips::Color black(0, 0, 0);
         for (uint8_t ledStripIndex = 0; 
             ledStripIndex < LedStripsDomainModel::NUMBER_OF_LED_STRIPS; 
             ledStripIndex++)
         {
-            for (uint8_t ledIndex = 0; ledIndex < LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP; ledIndex++)
+            for (uint8_t ledIndex = 0; 
+                ledIndex < LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP; 
+                ledIndex++)
             {
                 _leds[ledIndex][ledStripIndex] = black;
             }
         }
     }
 
-    Types::ELedStripsOrientation LedStripsDomainModel::GetOrientation() const
+    M30::Types::ELedStripsOrientation LedStripsDomainModel::GetOrientation() const
     {
         return _orientation;
     }
@@ -46,15 +48,16 @@ namespace M40::LedStrips
     }
 
     void LedStripsDomainModel::SetPixel(
-        Position position,
-        Color color)
+        M30::LedStrips::Position position,
+        M30::LedStrips::Color color)
     {
         uint8_t x = position.GetX();
         uint8_t y = position.GetY();
         SwapXyIfVertical(position);
         _leds[x][y] = color;
         uint16_t ledIndex = GetDeviceModelLedIndex(position);
-        GetWs28xxDeviceModel().SetPixel(ledIndex, color.GetRed(), color.GetGreen(), color.GetBlue());
+        GetWs28xxDeviceModel().SetPixel(
+            ledIndex, color.GetRed(), color.GetGreen(), color.GetBlue());
     }
 
     void LedStripsDomainModel::SetFrameReady()
@@ -63,9 +66,9 @@ namespace M40::LedStrips
     }
 
     void LedStripsDomainModel::SwapXyIfVertical(
-        Position& position) const
+        M30::LedStrips::Position& position) const
     {
-        if (_orientation == Types::ELedStripsOrientation::Vertical)
+        if (_orientation == M30::Types::ELedStripsOrientation::Vertical)
         {
             _algorithm.Swap(position.GetX(), position.GetY());
         }
@@ -86,7 +89,7 @@ namespace M40::LedStrips
 
     /// @return 
     uint16_t LedStripsDomainModel::GetDeviceModelLedIndex(
-        Position& position) const
+        M30::LedStrips::Position& position) const
     {
         uint8_t x = position.GetX();
         uint8_t y = position.GetY();

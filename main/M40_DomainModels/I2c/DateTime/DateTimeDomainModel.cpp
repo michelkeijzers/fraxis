@@ -20,16 +20,16 @@ namespace M40::I2c
         return _ds3231DeviceModel;
     }
 
-    Types::DateTimeStamp DateTimeDomainModel::GetDateTime() const
+    M30::Types::DateTimeStamp DateTimeDomainModel::GetDateTime() const
     {
-        Types::DateTimeStamp dateTimeStamp = _ds3231DeviceModel.GetDateTime();
+        M30::Types::DateTimeStamp dateTimeStamp = _ds3231DeviceModel.GetDateTime();
         return dateTimeStamp;
     }
 
     void DateTimeDomainModel::SetDateTime(
-        const Types::DateTimeStamp dateTime)
+        const M30::Types::DateTimeStamp dateTime)
     {
-        Types::DateTimeStamp dateTimeStamp;
+        M30::Types::DateTimeStamp dateTimeStamp;
         dateTimeStamp.year = dateTime.year;
         dateTimeStamp.month = dateTime.month;
         dateTimeStamp.day = dateTime.day;

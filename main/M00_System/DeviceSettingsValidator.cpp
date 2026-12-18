@@ -44,11 +44,11 @@ void DeviceSettingsValidator::ValidatePins()
     };
 
     std::vector<uint8_t> pinsAsVector(pins.begin(), pins.end());
-    _assert.AreUnique(Types::ETaskId::System, pinsAsVector, "Device settings pins are not unique");
+    _assert.AreUnique(M30::Types::ETaskId::System, pinsAsVector, "Device settings pins are not unique");
     for (uint8_t pin: pins)
     {
         _assert.IsEsp32Pin(
-            Types::ETaskId::System, pin, "Not all device settings pins are ESP32 pins");
+            M30::Types::ETaskId::System, pin, "Not all device settings pins are ESP32 pins");
     }
 }
 
@@ -107,12 +107,13 @@ void DeviceSettingsValidator::ValidateMcp23017()
 
     std::vector<uint8_t> bitsAsVector(bits.begin(), bits.end());
     _assert.AreUnique(
-        Types::ETaskId::System, bitsAsVector, "MCP23017 Device Settings bits are not unique");
+        M30::Types::ETaskId::System, bitsAsVector, "MCP23017 Device Settings bits are not unique");
 
     for (uint8_t bit: bits)
     {
         _assert.IsBetween(
-            Types::ETaskId::System, bit, 0, 16, "MCP23017 Device Settings bits are out of range");
+            M30::Types::ETaskId::System, bit, 0, 16, 
+            "MCP23017 Device Settings bits are out of range");
     }
 }
 

@@ -19,7 +19,7 @@ public:
     ~IoStates() = default;
 
     JoystickState& GetJoystickState(
-        Types::EJoystickId joystickId);
+        M30::Types::EJoystickId joystickId);
     ButtonState& GetSystemButtonState();
 
 private:

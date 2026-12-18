@@ -9,58 +9,61 @@ namespace M81::RtosQueue
     class IRtosQueue;
 }
 
-class I2cInputQueue : public Queue
+namespace M30::I2c
 {
-public:
-    I2cInputQueue(
-        M81::RtosQueue::IRtosQueue& rtosQueue);
-
-    I2cInputQueue(
-        const I2cInputQueue&) = delete;
-
-    I2cInputQueue& operator=(
-        const I2cInputQueue&) = delete;
-
-    I2cInputQueue(
-        I2cInputQueue&&) = delete;
-
-    I2cInputQueue& operator=(
-        I2cInputQueue&&) = delete;
-
-    ~I2cInputQueue() override = default;
-
-    struct Message
+    class I2cInputQueue : public Queue
     {
-        enum class EType : uint8_t
+    public:
+        I2cInputQueue(
+            M81::RtosQueue::IRtosQueue& rtosQueue);
+
+        I2cInputQueue(
+            const I2cInputQueue&) = delete;
+
+        I2cInputQueue& operator=(
+            const I2cInputQueue&) = delete;
+
+        I2cInputQueue(
+            I2cInputQueue&&) = delete;
+
+        I2cInputQueue& operator=(
+            I2cInputQueue&&) = delete;
+
+        ~I2cInputQueue() override = default;
+
+        struct Message
         {
-            JoystickDirection,
-            JoystickButton,
-            SystemButton
+            enum class EType : uint8_t
+            {
+                JoystickDirection,
+                JoystickButton,
+                SystemButton
+            };
+
+            EType type;
+            union 
+            {
+                struct
+                {
+                    Types::EJoystickId id;
+                    Types::EJoystickDirection direction;
+                } joystickDirection;
+
+                struct
+                {
+                    Types::EJoystickId id;
+                    bool pressed;
+                } joystickButton;
+
+                struct
+                {
+                    bool pressed;
+                } systemButton;
+            };
         };
 
-        EType type;
-        union 
-        {
-            struct
-            {
-                Types::EJoystickId id;
-                Types::EJoystickDirection direction;
-            } joystickDirection;
-
-            struct
-            {
-                Types::EJoystickId id;
-                bool pressed;
-            } joystickButton;
-
-            struct
-            {
-                bool pressed;
-            } systemButton;
-        };
-    };
-
-    constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 25;
+        constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 25;
     
-    constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
-};
+        constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
+    };
+}

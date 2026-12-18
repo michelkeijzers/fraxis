@@ -8,13 +8,13 @@
 #include <cstring>
 
 ApplicationsTask::ApplicationsTask(
-    I2cInputQueue& i2cInputQueue,
-    I2cOutputQueue& i2cOutputQueue,
-    LedStripsQueue& ledStripsQueue,
-    PassiveBuzzerQueue& passiveBuzzerQueue,
-    SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-    SpiInputQueue& spiInputQueue, 
-    SpiOutputQueue& spiOutputQueue,
+    M30::I2c::I2cInputQueue& i2cInputQueue,
+    M30::I2c::I2cOutputQueue& i2cOutputQueue,
+    M30::LedStrips::LedStripsQueue& ledStripsQueue,
+    M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
+    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+    M30::Spi::SpiInputQueue& spiInputQueue, 
+    M30::Spi::SpiOutputQueue& spiOutputQueue,
     M80::NvsService::INvsService& nvsService,
     M80::RandomService::IRandomService& randomService,
     M90::Assert::IAssert& assert,
@@ -131,7 +131,7 @@ void ApplicationsTask::Run()
         _applicationsManager.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::ApplicationsTask, "ApplicationsTask::Run");
+    GetLog().Exit(M30::Types::ETaskId::ApplicationsTask, "ApplicationsTask::Run");
 }
 
 /* static */ void ApplicationsTask::TaskEntry(

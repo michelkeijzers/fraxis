@@ -2,7 +2,7 @@
 
 class DiagnosticsContext;
 class WatchDog;
-class DiagnosticsQueue;
+namespace M30::Diagnostics { class DiagnosticsQueue; }
 
 namespace M81::RtosService
 {

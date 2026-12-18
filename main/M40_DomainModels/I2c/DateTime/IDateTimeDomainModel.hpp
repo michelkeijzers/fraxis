@@ -16,10 +16,10 @@ namespace M40::I2c
 
         [[nodiscard]] virtual M50::I2c::IDs3231DeviceModel& GetDs3231DeviceModel() = 0;
 
-        [[nodiscard]] virtual Types::DateTimeStamp GetDateTime() const = 0;
+        [[nodiscard]] virtual M30::Types::DateTimeStamp GetDateTime() const = 0;
 
         virtual void SetDateTime(
-            const Types::DateTimeStamp dateTime) = 0;
+            const M30::Types::DateTimeStamp dateTime) = 0;
 
         [[nodiscard]] virtual float GetTemperature() const = 0;
     };

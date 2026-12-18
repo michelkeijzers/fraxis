@@ -22,7 +22,7 @@ void LedStripsTask::Initialize()
 
 void LedStripsTask::Run()
 {
-    GetLog().Entry(Types::ETaskId::LedStripsTask, "LedStripsTask::Run()");
+    GetLog().Entry(M30::Types::ETaskId::LedStripsTask, "LedStripsTask::Run()");
     while (true)
     {
         while (_ledStripsQueueReader.HandleMessage())
@@ -33,7 +33,7 @@ void LedStripsTask::Run()
         _ws28xxTaskDeviceDriversDelegate.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::LedStripsTask, "LedStripsTask::Run()");
+    GetLog().Exit(M30::Types::ETaskId::LedStripsTask, "LedStripsTask::Run()");
 }
 
 /* static */ void LedStripsTask::TaskEntry(

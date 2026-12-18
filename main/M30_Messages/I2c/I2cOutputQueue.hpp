@@ -11,67 +11,71 @@ namespace M81::RtosQueue
     class IRtosQueue;
 }
 
-class I2cOutputQueue : public Queue
+namespace M30::I2c
 {
-public:
-    I2cOutputQueue(
-        M81::RtosQueue::IRtosQueue& rtosQueue);
-
-    I2cOutputQueue(
-        const I2cOutputQueue&) = delete;
-    
-    I2cOutputQueue& operator=(
-        const I2cOutputQueue&) = delete;
-    
-    I2cOutputQueue(
-        I2cOutputQueue&&) = delete;
-    
-    I2cOutputQueue& operator=(
-        I2cOutputQueue&&) = delete;
-
-    ~I2cOutputQueue() override = default;
-
-    struct Message
+    class I2cOutputQueue : public Queue
     {
-        enum class EType : uint8_t
+    public:
+        I2cOutputQueue(
+            M81::RtosQueue::IRtosQueue& rtosQueue);
+
+        I2cOutputQueue(
+            const I2cOutputQueue&) = delete;
+    
+        I2cOutputQueue& operator=(
+            const I2cOutputQueue&) = delete;
+    
+        I2cOutputQueue(
+            I2cOutputQueue&&) = delete;
+    
+        I2cOutputQueue& operator=(
+            I2cOutputQueue&&) = delete;
+
+        ~I2cOutputQueue() override = default;
+
+        struct Message
         {
-            Led,
-            Lcd2004PredefinedCharacter,
-            Lcd2004CustomCharacter,
-            Lcd2004Line
+            enum class EType : uint8_t
+            {
+                Led,
+                Lcd2004PredefinedCharacter,
+                Lcd2004CustomCharacter,
+                Lcd2004Line
+            };
+
+            EType type = EType::Led;
+
+            union 
+            {
+                struct
+                {
+                    Types::ELedId id = Types::ELedId::Player1;
+                    bool state = false;
+                } led;
+                            struct
+                {
+                    uint8_t slotIndex = 0;
+                    uint8_t predefinedCharacterIndex = 0;
+                } lcd2004PredefinedCharacter;
+
+                struct
+                {
+                    uint8_t slotIndex = 0;
+                    std::array<uint8_t, M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> 
+                        data = {};
+                } lcd2004CustomCharacter;
+
+                struct
+                {
+                    uint8_t number = 0;
+                    // Add one byte for ending \0
+                    std::array<char, M40::I2c::Lcd2004DomainModel::LINE_WIDTH + 1> content = {};
+                } lcd2004Line;
+            };
         };
 
-        EType type = EType::Led;
+        constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 100;
 
-        union 
-        {
-            struct
-            {
-                Types::ELedId id = Types::ELedId::Player1;
-                bool state = false;
-            } led;
-                        struct
-            {
-                uint8_t slotIndex = 0;
-                uint8_t predefinedCharacterIndex = 0;
-            } lcd2004PredefinedCharacter;
-
-            struct
-            {
-                uint8_t slotIndex = 0;
-                std::array<uint8_t, M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data = {};
-            } lcd2004CustomCharacter;
-
-            struct
-            {
-                uint8_t number = 0;
-                // Add one byte for ending \0
-                std::array<char, M40::I2c::Lcd2004DomainModel::LINE_WIDTH + 1> content = {};
-            } lcd2004Line;
-        };
+        constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
     };
-
-    constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 100;
-
-    constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
-};
+}

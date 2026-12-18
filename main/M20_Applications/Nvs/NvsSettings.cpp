@@ -72,7 +72,7 @@ void NvsSettings::ReadNvsVersion()
     {
         _nvsVersion = DeviceSettings::NVS_VERSION;
         _assert.Equals(
-            Types::ETaskId::System, 
+            M30::Types::ETaskId::System, 
             _nvsService.WriteUint8(NVS_VERSION_KEY, _nvsVersion),
             ESP_OK,
             "Failed to write NVS version.");
@@ -89,7 +89,7 @@ void NvsSettings::ReadLogLevels()
     {
         _logLevels = DeviceSettings::LOG_LEVELS_DEFAULT;
         _assert.Equals(
-            Types::ETaskId::System, 
+            M30::Types::ETaskId::System, 
             _nvsService.WriteUint32(LOG_LEVELS_KEY, _logLevels),
             ESP_OK,
             "Failed to write log levels.");
@@ -101,13 +101,13 @@ void NvsSettings::Read7SegmentsBrightness()
     if (_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness))
     {
         _sevenSegmentsDisplaysQueueWriter.SendTm1637Brightness(
-            Types::ETm1637Id::CentralPanel, _sevenSegmentsBrightness); 
+            M30::Types::ETm1637Id::CentralPanel, _sevenSegmentsBrightness); 
     }
     else
     {
         _sevenSegmentsBrightness = DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT;
         _assert.Equals(
-            Types::ETaskId::System, 
+            M30::Types::ETaskId::System, 
             _nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness),
             ESP_OK,
             "Failed to write 7 segments brightness.");
@@ -123,7 +123,7 @@ void NvsSettings::ReadLedStripsBrightness()
     else
     {
         _ledStripsBrightness = DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT;
-        _assert.Equals(Types::ETaskId::System,
+        _assert.Equals(M30::Types::ETaskId::System,
             _nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness),
             ESP_OK,
             "Failed to write led strips brightness.");
@@ -149,8 +149,9 @@ void NvsSettings::ReadLastSelectedApplicationIndex()
     {
         _lastSelectedApplicationIndex = 0;
         _assert.Equals(
-            Types::ETaskId::System,
-            _nvsService.WriteUint16(LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex),
+            M30::Types::ETaskId::System, 
+            _nvsService.WriteUint16(
+                LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex),
             ESP_OK,
             "Failed to write last selected application index.");
     }
@@ -167,7 +168,7 @@ void NvsSettings::ReadLastSelectedViewModeIndex()
     {
         _lastSelectedViewModeIndex = 0;
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex),
             ESP_OK,
             "Failed to write last selected view mode index.");
@@ -176,7 +177,8 @@ void NvsSettings::ReadLastSelectedViewModeIndex()
 
 void NvsSettings::ReadLastSelectedApplicationTypeIndex()
 {
-    if (_nvsService.ReadUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex))
+    if (_nvsService.ReadUint8(
+        LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex))
     {
         GetMenuApplication()->GetStates().GetApplicationSelectionStates().
             SetSelectedApplicationType(
@@ -186,7 +188,7 @@ void NvsSettings::ReadLastSelectedApplicationTypeIndex()
     {
         _lastSelectedApplicationTypeIndex = 0;
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteUint8(
                 LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex),
             ESP_OK,
@@ -205,7 +207,7 @@ void NvsSettings::ReadLastSelectedTagIndex()
     {
         _lastSelectedTagIndex = 0;
         _assert.Equals(
-            Types::ETaskId::System, 
+            M30::Types::ETaskId::System, 
             _nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex),
             ESP_OK,
             "Failed to write last selected tag index.");
@@ -304,7 +306,7 @@ void NvsSettings::Sync()
     SyncApplicationSettingsToNvs();
 
     _assert.Equals(
-        Types::ETaskId::System, 
+        M30::Types::ETaskId::System, 
         _nvsService.CommitAndClose(),
         ESP_OK,
         "Failed to commit NVS settings.");
@@ -320,7 +322,7 @@ void NvsSettings::SyncLogLevelsToNvs()
     if (nvsLogLevels != logLevels)
     {
         _assert.Equals(
-            Types::ETaskId::System, 
+            M30::Types::ETaskId::System, 
             _nvsService.WriteUint32(LOG_LEVELS_KEY, logLevels),
             ESP_OK,
             "Failed to sync log levels.");
@@ -335,7 +337,7 @@ void NvsSettings::Sync7SegmentsBrightnessToNvs()
     if (nvsBrightness != _sevenSegmentsBrightness)
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness),
             ESP_OK,
             "Failed to sync 7 segments brightness.");
@@ -350,7 +352,7 @@ void NvsSettings::SyncLedStripsBrightnessToNvs()
     if (nvsBrightness != _ledStripsBrightness)
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness),
             ESP_OK,
             "Failed to sync led strips brightness.");
@@ -373,8 +375,9 @@ void NvsSettings::SyncLastSelectedApplicationIndexToNvs()
     if (nvsLastSelectedApplicationIndex != _lastSelectedApplicationIndex)
     {
         _assert.Equals(
-            Types::ETaskId::System,
-            _nvsService.WriteUint16(LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex),
+            M30::Types::ETaskId::System,
+            _nvsService.WriteUint16(
+                LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex),
             ESP_OK,
             "Failed to sync last selected application index.");
     }
@@ -388,7 +391,7 @@ void NvsSettings::SyncLastSelectedViewModeIndexToNvs()
     if (nvsLastSelectedViewModeIndex != _lastSelectedViewModeIndex)
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex),
             ESP_OK,
             "Failed to sync last selected view mode index.");
@@ -399,11 +402,13 @@ void NvsSettings::SyncLastSelectedApplicationTypeIndexToNvs()
 {
     uint8_t nvsLastSelectedApplicationTypeIndex;
     // Do not check read, the key can not exist (during first boot).
-    _nvsService.ReadUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, nvsLastSelectedApplicationTypeIndex);
+    _nvsService.ReadUint8(
+        LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, nvsLastSelectedApplicationTypeIndex);
+
     if (nvsLastSelectedApplicationTypeIndex != _lastSelectedApplicationTypeIndex)
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
                 _lastSelectedApplicationTypeIndex),
             ESP_OK,
@@ -419,7 +424,7 @@ void NvsSettings::SyncLastSelectedTagIndexToNvs()
     if (nvsLastSelectedTag != _lastSelectedTagIndex)
     {
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             _nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex),
             ESP_OK,
             "Failed to sync last selected tag index.");

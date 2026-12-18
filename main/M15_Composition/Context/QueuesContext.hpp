@@ -3,12 +3,12 @@
 #include <memory>
 
 // Forward declarations of domain models
-class I2cInputQueue;
+namespace M30::I2c { class I2cInputQueue; }
 class I2sInputQueue;
 class I2sOutputQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
-class DiagnosticsQueue;
+namespace M30::Spi { class SpiInputQueue; }
+namespace M30::Spi { class SpiOutputQueue; }
+namespace M30::Diagnostics { class DiagnosticsQueue; }
 class DiagnosticsQueueWriter;
 
 class QueuesContext
@@ -33,12 +33,12 @@ public:
     void Set(
         std::unique_ptr<I2sInputQueue> i2sInputQueue,
         std::unique_ptr<I2sOutputQueue> i2sOutputQueue,
-        std::unique_ptr<SpiInputQueue> spiInputQueue,
-        std::unique_ptr<SpiOutputQueue> spiOutputQueue,
-        std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
+        std::unique_ptr<M30::Spi::SpiInputQueue> spiInputQueue,
+        std::unique_ptr<M30::Spi::SpiOutputQueue> spiOutputQueue,
+        std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> diagnosticsQueue,
         std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter,
 
-    DiagnosticsQueue& GetDiagnosticsQueue();
+    M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();
 
     DiagnosticsQueueWriter& GetDiagnosticsQueueWriter();
 
@@ -46,12 +46,12 @@ public:
 
     I2sOutputQueue& GetI2sOutputQueue();
 
-    SpiInputQueue& GetSpiInputQueue();
+    M30::Spi::SpiInputQueue& GetSpiInputQueue();
 
-    SpiOutputQueue& GetSpiOutputQueue();
+    M30::Spi::SpiOutputQueue& GetSpiOutputQueue();
 
 private:
-    std::unique_ptr<DiagnosticsQueue> _diagnosticsQueue;
+    std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> _diagnosticsQueue;
 
     std::unique_ptr<DiagnosticsQueueWriter> _diagnosticsQueueWriter;
 
@@ -59,7 +59,7 @@ private:
     
     std::unique_ptr<I2sOutputQueue> _i2sOutputQueue;
 
-    std::unique_ptr<SpiInputQueue> _spiInputQueue;
+    std::unique_ptr<M30::Spi::SpiInputQueue> _spiInputQueue;
 
-    std::unique_ptr<SpiOutputQueue> _spiOutputQueue;
+    std::unique_ptr<M30::Spi::SpiOutputQueue> _spiOutputQueue;
 };

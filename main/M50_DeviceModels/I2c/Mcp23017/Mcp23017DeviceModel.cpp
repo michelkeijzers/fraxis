@@ -48,8 +48,8 @@ namespace M50::I2c
     }
 
     /// @brief Sets the GpioService states.
-    /// @details The GpioService states are set by theI2c driver delegate in M60 DeviceDrivers layer, after an 
-    /// MCP23017 interrupt has been triggered.
+    /// @details The GpioService states are set by theI2c driver delegate in M60 DeviceDrivers 
+    /// layer, after an MCP23017 interrupt has been triggered.
     void Mcp23017DeviceModel::SetGpioStates(
         uint16_t gpioStates)
     {
@@ -60,9 +60,11 @@ namespace M50::I2c
     bool Mcp23017DeviceModel::GetInputBit(
         uint8_t bit) const
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         GetAssert().IsTrue(
-            Types::ETaskId::I2cTask, (_inputPinsMask & (1 << bit)) != 0, "bit is not an input pin");
+            M30::Types::ETaskId::I2cTask, 
+            (_inputPinsMask & (1 << bit)) != 0, 
+            "bit is not an input pin");
 
         return (_gpioStates & (1 << bit)) != 0;
     }
@@ -71,9 +73,11 @@ namespace M50::I2c
         uint8_t bit,
         bool state)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         GetAssert().IsFalse(
-            Types::ETaskId::I2cTask, (_inputPinsMask & (1 << bit)) != 0, "bit is not an output pin");
+            M30::Types::ETaskId::I2cTask, 
+            (_inputPinsMask & (1 << bit)) != 0, 
+            "bit is not an output pin");
 
         uint16_t oldGpioStates = _gpioStates;
         if (state)

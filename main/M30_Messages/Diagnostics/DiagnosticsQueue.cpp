@@ -1,10 +1,13 @@
 #include "DiagnosticsQueue.hpp"
 #include "../Queue.hpp"
 
-DiagnosticsQueue::DiagnosticsQueue(
-    M81::RtosQueue::IRtosQueue& rtosQueue)
-:
-    Queue(rtosQueue)
+namespace M30::Diagnostics
 {
-    // No functionality required
+    DiagnosticsQueue::DiagnosticsQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue)
+    :
+        Queue(rtosQueue)
+    {
+        // No functionality required
+    }
 }

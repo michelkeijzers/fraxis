@@ -60,7 +60,7 @@ namespace M70::Components
             M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             M90::Assert::IAssert& assert,
             M70::GdiScreen& gdiScreen,
-            Types::EJoystickId id,
+            M30::Types::EJoystickId id,
             BitNumbers bitNumbers,
             uint16_t x,
             uint16_t y);
@@ -121,7 +121,7 @@ namespace M70::Components
 
         M70::GdiScreen& _gdiScreen;
 
-        Types::EJoystickId _id;
+        M30::Types::EJoystickId _id;
 
         BitNumbers _bitNumbers;
 

@@ -37,7 +37,7 @@ namespace M60::I2c
     class I2cTaskDeviceDriversDelegate;
 }
 
-class I2cOutputQueue;
+namespace M30::I2c { class I2cOutputQueue; }
 
 namespace M50::I2c
 {

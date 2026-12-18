@@ -17,11 +17,11 @@ public:
     virtual ~IEventListener() = default;
 
     virtual void OnJoystickDirectionChanged(
-        Types::EJoystickId joystickId, 
-        Types::EJoystickDirection direction) = 0;
+        M30::Types::EJoystickId joystickId, 
+        M30::Types::EJoystickDirection direction) = 0;
     
     virtual void OnJoystickButtonChanged(
-        Types::EJoystickId joystickId, 
+        M30::Types::EJoystickId joystickId, 
         bool state) = 0;
     
         virtual void OnSystemButtonChanged(

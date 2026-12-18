@@ -52,15 +52,15 @@ void I2cTaskBuilder::Build(
             assert));
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosInputQueue = rtosService.CreateQueue(
-        I2cInputQueue::MESSAGE_QUEUE_LENGTH,
-        I2cInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetInputQueue(std::make_unique<I2cInputQueue>(*rtosInputQueue));
+        M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH,
+        M30::I2c::I2cInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetInputQueue(std::make_unique<M30::I2c::I2cInputQueue>(*rtosInputQueue));
     context.SetRtosInputQueue(std::move(rtosInputQueue));
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosOutputQueue = rtosService.CreateQueue(
-        I2cOutputQueue::MESSAGE_QUEUE_LENGTH,
-        I2cOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetOutputQueue(std::make_unique<I2cOutputQueue>(*rtosOutputQueue));
+        M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH,
+        M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetOutputQueue(std::make_unique<M30::I2c::I2cOutputQueue>(*rtosOutputQueue));
     context.SetRtosOutputQueue(std::move(rtosOutputQueue));
 
     context.SetDs3231DeviceModel(
@@ -144,29 +144,29 @@ void I2cTaskBuilder::Build(
             log));
 
     M40::I2c::IoPinsDomainModel::JoystickArray joystickArray;
-    joystickArray[static_cast<std::size_t>(Types::EJoystickId::Player1)] =
+    joystickArray[static_cast<std::size_t>(M30::Types::EJoystickId::Player1)] =
         std::make_unique<M40::I2c::Joystick>(
-            context.GetMcp23017DeviceModel(), Types::EJoystickId::Player1);
-    joystickArray[static_cast<std::size_t>(Types::EJoystickId::Player2)] =
+            context.GetMcp23017DeviceModel(), M30::Types::EJoystickId::Player1);
+    joystickArray[static_cast<std::size_t>(M30::Types::EJoystickId::Player2)] =
         std::make_unique<M40::I2c::Joystick>(
-            context.GetMcp23017DeviceModel(), Types::EJoystickId::Player2);
+            context.GetMcp23017DeviceModel(), M30::Types::EJoystickId::Player2);
 
     M40::I2c::IoPinsDomainModel::LedArray ledArray{};
-    ledArray[static_cast<std::size_t>(Types::ELedId::Player1)] =
+    ledArray[static_cast<std::size_t>(M30::Types::ELedId::Player1)] =
         std::make_unique<M40::I2c::Led>(
-            assert, context.GetMcp23017DeviceModel(), Types::ELedId::Player1);
-    ledArray[static_cast<std::size_t>(Types::ELedId::Player2)] =
+            assert, context.GetMcp23017DeviceModel(), M30::Types::ELedId::Player1);
+    ledArray[static_cast<std::size_t>(M30::Types::ELedId::Player2)] =
         std::make_unique<M40::I2c::Led>(
-            assert, context.GetMcp23017DeviceModel(), Types::ELedId::Player2);
-    ledArray[static_cast<std::size_t>(Types::ELedId::PlayPause)] =
+            assert, context.GetMcp23017DeviceModel(), M30::Types::ELedId::Player2);
+    ledArray[static_cast<std::size_t>(M30::Types::ELedId::PlayPause)] =
         std::make_unique<M40::I2c::Led>(
-            assert, context.GetMcp23017DeviceModel(), Types::ELedId::PlayPause);
-    ledArray[static_cast<std::size_t>(Types::ELedId::Select)] =
+            assert, context.GetMcp23017DeviceModel(), M30::Types::ELedId::PlayPause);
+    ledArray[static_cast<std::size_t>(M30::Types::ELedId::Select)] =
         std::make_unique<M40::I2c::Led>(
-            assert, context.GetMcp23017DeviceModel(), Types::ELedId::Select);
-    ledArray[static_cast<std::size_t>(Types::ELedId::Setup)] =
+            assert, context.GetMcp23017DeviceModel(), M30::Types::ELedId::Select);
+    ledArray[static_cast<std::size_t>(M30::Types::ELedId::Setup)] =
         std::make_unique<M40::I2c::Led>(
-            assert, context.GetMcp23017DeviceModel(), Types::ELedId::Setup);
+            assert, context.GetMcp23017DeviceModel(), M30::Types::ELedId::Setup);
 
     auto systemButton = std::make_unique<M40::I2c::SystemButton>(
         context.GetMcp23017DeviceModel());

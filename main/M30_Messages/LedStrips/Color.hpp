@@ -2,60 +2,63 @@
 
 #include <cstdint>
 
-class Color
+namespace M30::LedStrips
 {
-public:
-    Color();
+    class Color
+    {
+    public:
+        Color();
 
-    Color(
-        uint8_t red,
-        uint8_t green,
-        uint8_t blue);
+        Color(
+            uint8_t red,
+            uint8_t green,
+            uint8_t blue);
 
-    Color(const Color&) = default;
-    Color& operator=(const Color&) = default;
-    Color(Color&&) noexcept = default;
-    Color& operator=(Color&&) noexcept = default;
-    bool operator==(const Color& other) const = default; // != is automatically generated
+        Color(const Color&) = default;
+        Color& operator=(const Color&) = default;
+        Color(Color&&) noexcept = default;
+        Color& operator=(Color&&) noexcept = default;
+        bool operator==(const Color& other) const = default; // != is automatically generated
 
-    Color& operator+=(const Color& other);
-    Color& operator-=(const Color& other);
+        Color& operator+=(const Color& other);
+        Color& operator-=(const Color& other);
 
-    ~Color() = default;
+        ~Color() = default;
 
-    void Set(
-        uint8_t red,
-        uint8_t green,
-        uint8_t blue);
+        void Set(
+            uint8_t red,
+            uint8_t green,
+            uint8_t blue);
 
-    void SetRed(
-        uint8_t red);
+        void SetRed(
+            uint8_t red);
 
-    void SetGreen(
-        uint8_t green);
+        void SetGreen(
+            uint8_t green);
 
-    void SetBlue(
-        uint8_t blue);
+        void SetBlue(
+            uint8_t blue);
 
-    void Get(
-        uint8_t& red,
-        uint8_t& green,
-        uint8_t& blue) const;
+        void Get(
+            uint8_t& red,
+            uint8_t& green,
+            uint8_t& blue) const;
 
-    [[nodiscard]] uint8_t GetRed() const;
-    [[nodiscard]] uint8_t GetGreen() const;
-    [[nodiscard]] uint8_t GetBlue() const;
+        [[nodiscard]] uint8_t GetRed() const;
+        [[nodiscard]] uint8_t GetGreen() const;
+        [[nodiscard]] uint8_t GetBlue() const;
 
-    /// @brief Returns the sum of all color components.
-    [[nodiscard]] uint16_t GetSum() const;
+        /// @brief Returns the sum of all color components.
+        [[nodiscard]] uint16_t GetSum() const;
 
-    /// @brief Adjusts the brightness.
-    /// @param brightness ratio of the new brightness
-    void AdjustBrightness(
-        uint8_t brightness);
+        /// @brief Adjusts the brightness.
+        /// @param brightness ratio of the new brightness
+        void AdjustBrightness(
+            uint8_t brightness);
 
-private:
-    uint8_t _red;
-    uint8_t _green;
-    uint8_t _blue;
-};
+    private:
+        uint8_t _red;
+        uint8_t _green;
+        uint8_t _blue;
+    };
+}

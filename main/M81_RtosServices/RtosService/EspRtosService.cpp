@@ -44,7 +44,7 @@ namespace M81::RtosService
             &taskHandle,         // Task handle (optional)
             core                 // Core ID (0 or 1)
         );
-        GetAssert().Equals(Types::ETaskId::System, result, pdPASS, "Failed to create task");
+        GetAssert().Equals(M30::Types::ETaskId::System, result, pdPASS, "Failed to create task");
         //#endif
 
         return new RtosTask::EspRtosTask(GetAssert(), taskHandle);

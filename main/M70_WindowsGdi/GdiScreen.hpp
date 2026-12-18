@@ -68,7 +68,7 @@ namespace M70
             bool state);
 
         void TriggerJoystickSwitch(
-            Types::EJoystickId id,
+            M30::Types::EJoystickId id,
             Components::GdiAtariJoystick::ESwitchBitNumber switchBitNumber,
             bool state);
 

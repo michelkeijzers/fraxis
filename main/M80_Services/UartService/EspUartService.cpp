@@ -58,7 +58,7 @@ namespace M80::UartService
     void EspUartService::Send(
         std::span<const std::byte> data)
     {
-        GetAssert().IsNotNullptr(Types::ETaskId::DiagnosticsTask, data.data(), "data");
+        GetAssert().IsNotNullptr(M30::Types::ETaskId::DiagnosticsTask, data.data(), "data");
         uart_write_bytes(UART_NUM_1, data.data(), data.size());
     }
 }

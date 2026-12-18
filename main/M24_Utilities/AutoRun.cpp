@@ -35,11 +35,11 @@ void AutoRun::Tick()
     GetApplicationsManager().GetQueueWriters();
 
     Send& send = GetSend();
-    send.Tm1637Enable(Types::ETm1637Id::CentralPanel, true);
-    send.Tm1637Enable(Types::ETm1637Id::Player1, true);
-    send.Tm1637Enable(Types::ETm1637Id::Player2, true);
+    send.Tm1637Enable(M30::Types::ETm1637Id::CentralPanel, true);
+    send.Tm1637Enable(M30::Types::ETm1637Id::Player1, true);
+    send.Tm1637Enable(M30::Types::ETm1637Id::Player2, true);
 
-    //send.Value(Types::ETm1637Id::Player1, 50000);
+    //send.Value(M30::Types::ETm1637Id::Player1, 50000);
 
     _step++;
     if (_step % 1000 == 0)
@@ -70,34 +70,34 @@ void AutoRun::Tick()
         _player1 = 100;
     }
     _player2 += 13;
-    send.Value(Types::ETm1637Id::Player1, _player1);
-    send.Value(Types::ETm1637Id::Player2, _player2);
+    send.Value(M30::Types::ETm1637Id::Player1, _player1);
+    send.Value(M30::Types::ETm1637Id::Player2, _player2);
     send.Time(
-        Types::ETm1637Id::CentralPanel, 
+        M30::Types::ETm1637Id::CentralPanel, 
         static_cast<uint8_t>((_player1 / 100) / 60), 
         static_cast<uint8_t>((_player1 / 100) % 60));
     
     if (_step % 100 == 0)
     {
-        send.Led(Types::ELedId::PlayPause, _step % 30 == 0);
+        send.Led(M30::Types::ELedId::PlayPause, _step % 30 == 0);
     }
-    send.Led(Types::ELedId::Select, _step % 300 < 50);
-    send.Led(Types::ELedId::Player1, _step % 500 < 250);
-    send.Led(Types::ELedId::Player2, _step % 1000 < 800);
-    send.Led(Types::ELedId::Setup, _step % 1000 < 10);
+    send.Led(M30::Types::ELedId::Select, _step % 300 < 50);
+    send.Led(M30::Types::ELedId::Player1, _step % 500 < 250);
+    send.Led(M30::Types::ELedId::Player2, _step % 1000 < 800);
+    send.Led(M30::Types::ELedId::Setup, _step % 1000 < 10);
 
 
 }
 
 void AutoRun::OnJoystickDirectionChanged(
-Types::EJoystickId,
-    Types::EJoystickDirection)
+M30::Types::EJoystickId,
+    M30::Types::EJoystickDirection)
 {
     // No actions required
 }
 
 void AutoRun::OnJoystickButtonChanged(
-    Types::EJoystickId,
+    M30::Types::EJoystickId,
     bool)
 {
     // No actions required

@@ -37,7 +37,7 @@ void Pong::Tick()
     GetApplicationsManager().GetQueueWriters();
 
     Send& send = GetSend();
-    using enum Types::ETm1637Id;
+    using enum M30::Types::ETm1637Id;
     send.Tm1637Enable(CentralPanel, true);
     send.Tm1637Enable(Player1, true);
     send.Tm1637Enable(Player2, true);
@@ -46,14 +46,14 @@ void Pong::Tick()
 }
 
 void Pong::OnJoystickDirectionChanged(
-    Types::EJoystickId,
-    Types::EJoystickDirection)
+    M30::Types::EJoystickId,
+    M30::Types::EJoystickDirection)
 {
     // NOSONAR TODO
 }
 
 void Pong::OnJoystickButtonChanged(
-    Types::EJoystickId /* NOSONAR TODO id */,
+    M30::Types::EJoystickId /* NOSONAR TODO id */,
     bool /* NOSONAR TODO state */ )
 {
     // NOSONAR TODO state

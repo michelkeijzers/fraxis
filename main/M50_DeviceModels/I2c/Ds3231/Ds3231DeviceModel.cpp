@@ -31,14 +31,14 @@ namespace M50::I2c
         // No functionality required.
     }
 
-    Types::DateTimeStamp Ds3231DeviceModel::GetDateTime()
+    M30::Types::DateTimeStamp Ds3231DeviceModel::GetDateTime()
     {
         _dateTimeStamp = _ds3231DeviceDriver.GetDateTime();
         return _dateTimeStamp;
     }
 
     void Ds3231DeviceModel::SetDateTime(
-        const Types::DateTimeStamp dateTime)
+        const M30::Types::DateTimeStamp dateTime)
     {
         _dateTimeStamp.year = dateTime.year;
         _dateTimeStamp.month = dateTime.month;
@@ -48,7 +48,7 @@ namespace M50::I2c
         _dateTimeStamp.second = dateTime.second;
         _dateTimeStamp.dayOfWeek = dateTime.dayOfWeek;
 
-        Types::DateTimeStamp dt;
+        M30::Types::DateTimeStamp dt;
         dt.year = dateTime.year;
         dt.month = dateTime.month;
         dt.day = dateTime.day;

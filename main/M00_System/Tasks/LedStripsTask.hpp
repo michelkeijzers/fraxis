@@ -26,7 +26,7 @@ namespace M90::String
 
 class RtosTask;
 class LedStrips;
-class LedStripsQueue;
+namespace M30::LedStrips { class LedStripsQueue; }
 
 class LedStripsTask : public M90::Task::Task
 {

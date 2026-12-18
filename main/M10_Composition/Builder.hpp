@@ -4,8 +4,8 @@
 #include <memory>
 
 class DiagnosticsManager;
-class I2cInputQueue;
-class I2cOutputQueue;
+namespace M30::I2c { class I2cInputQueue; }
+namespace M30::I2c { class I2cOutputQueue; }
 
 namespace M40::I2c
 {

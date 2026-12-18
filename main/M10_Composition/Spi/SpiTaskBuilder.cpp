@@ -32,15 +32,15 @@ void SpiTaskBuilder::Build(
     (void)spiService; // TODO
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosInputQueue = rtosService.CreateQueue(
-        SpiInputQueue::MESSAGE_QUEUE_LENGTH,
-        SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetInputQueue(std::make_unique<SpiInputQueue>(*rtosInputQueue));
+        M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH,
+        M30::Spi::SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetInputQueue(std::make_unique<M30::Spi::SpiInputQueue>(*rtosInputQueue));
     context.SetRtosInputQueue(std::move(rtosInputQueue));
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosOutputQueue = rtosService.CreateQueue(
-        SpiInputQueue::MESSAGE_QUEUE_LENGTH,
-        SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetOutputQueue(std::make_unique<SpiOutputQueue>(*rtosOutputQueue));
+        M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH,
+        M30::Spi::SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetOutputQueue(std::make_unique<M30::Spi::SpiOutputQueue>(*rtosOutputQueue));
     context.SetRtosOutputQueue(std::move(rtosOutputQueue));
 
     context.SetDeviceModel(

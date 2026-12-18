@@ -246,7 +246,7 @@ void Orchestrator::InitializeTasks()
 
 void Orchestrator::StartTasks()
 {
-    _context->GetUtilities().GetLog().Entry(Types::ETaskId::System, "Orchestrator::StartTasks()");
+    _context->GetUtilities().GetLog().Entry(M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
 
     Context& contextRef = *_context;
 
@@ -264,5 +264,5 @@ void Orchestrator::StartTasks()
 
     contextRef.GetLedStripsContext().GetTask().GetRtosTask().Start();
 
-    _context->GetUtilities().GetLog().Exit(Types::ETaskId::System, "Orchestrator::StartTasks()");
+    _context->GetUtilities().GetLog().Exit(M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
 }

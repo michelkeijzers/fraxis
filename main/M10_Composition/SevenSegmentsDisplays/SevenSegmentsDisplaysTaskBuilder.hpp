@@ -5,7 +5,7 @@
 class SevenSegmentsDisplaysContext;
 class WatchDog;
 class DiagnosticsManager;
-class SevenSegmentsDisplaysQueue;
+namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
 
 namespace M40::SevenSegmentsDisplays
 {
@@ -71,5 +71,5 @@ private:
 
     uint8_t GetDataPin(
         M90::Assert::IAssert& assert,
-        Types::ETm1637Id) const;
+        M30::Types::ETm1637Id) const;
 };

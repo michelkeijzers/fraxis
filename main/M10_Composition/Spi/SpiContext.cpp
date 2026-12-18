@@ -44,13 +44,13 @@ void SpiContext::SetTask(
     _task = std::move(task);
 }
 
-SpiInputQueue& SpiContext::GetInputQueue()
+M30::Spi::SpiInputQueue& SpiContext::GetInputQueue()
 {
     return *_inputQueue;
 }
 
 void SpiContext::SetInputQueue(
-    std::unique_ptr<SpiInputQueue> queue)
+    std::unique_ptr<M30::Spi::SpiInputQueue> queue)
 {
     _inputQueue = std::move(queue);
 }
@@ -61,7 +61,7 @@ void SpiContext::SetRtosInputQueue(
     _rtosInputQueue = std::move(queue);
 }
 
-SpiOutputQueue& SpiContext::GetOutputQueue()
+M30::Spi::SpiOutputQueue& SpiContext::GetOutputQueue()
 {
     return *_outputQueue;
 }
@@ -73,7 +73,7 @@ void SpiContext::SetRtosOutputQueue(
 }
 
 void SpiContext::SetOutputQueue(
-    std::unique_ptr<SpiOutputQueue> queue)
+    std::unique_ptr<M30::Spi::SpiOutputQueue> queue)
 {
     _outputQueue = std::move(queue);
 }

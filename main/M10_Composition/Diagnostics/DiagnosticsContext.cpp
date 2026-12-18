@@ -36,13 +36,13 @@ void DiagnosticsContext::SetTask(
     _task = std::move(task);
 }
 
-DiagnosticsQueue& DiagnosticsContext::GetQueue()
+M30::Diagnostics::DiagnosticsQueue& DiagnosticsContext::GetQueue()
 {
     return *_queue;
 }
 
 void DiagnosticsContext::SetQueue(
-    std::unique_ptr<DiagnosticsQueue> queue)
+    std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> queue)
 {
     _queue = std::move(queue);
 }

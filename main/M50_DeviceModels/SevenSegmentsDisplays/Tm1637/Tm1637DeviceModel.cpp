@@ -46,7 +46,7 @@ namespace M50::SevenSegmentsDisplays
     void Tm1637DeviceModel::SetBrightness(
         uint8_t brightness)
     {
-        GetAssert().IsBetween(Types::ETaskId::I2cTask, brightness, 0, 8, "brightness");
+        GetAssert().IsBetween(M30::Types::ETaskId::I2cTask, brightness, 0, 8, "brightness");
         _brightness = brightness;
         MarkDirty();
     }
@@ -59,14 +59,14 @@ namespace M50::SevenSegmentsDisplays
     void Tm1637DeviceModel::SetNumberOfDigits(uint8_t numberOfDigits)
     {
         GetAssert().IsTrue(
-            Types::ETaskId::I2cTask, (numberOfDigits == 4) || (numberOfDigits == 6), "numberOfDigits");
+            M30::Types::ETaskId::I2cTask, (numberOfDigits == 4) || (numberOfDigits == 6), "numberOfDigits");
         _numberOfDigits = numberOfDigits;
     }
 
     void Tm1637DeviceModel::Initialize()
     {
         GetAssert().IsTrue(
-            Types::ETaskId::I2cTask,
+            M30::Types::ETaskId::I2cTask,
             (_numberOfDigits == 4) || (_numberOfDigits == 6),
             "numberOfDigits must be set before initialization");
         MarkInitialized();
@@ -75,8 +75,8 @@ namespace M50::SevenSegmentsDisplays
     uint8_t Tm1637DeviceModel::GetDigit(
         uint8_t index)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
 
         return uint8_t(_characters[index] - '0');
     }
@@ -85,9 +85,9 @@ namespace M50::SevenSegmentsDisplays
         uint8_t index,
         uint8_t value)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
-        GetAssert().IsBetween(Types::ETaskId::I2cTask, value, 0, 10, "value");
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
+        GetAssert().IsBetween(M30::Types::ETaskId::I2cTask, value, 0, 10, "value");
 
         uint8_t newCharacter = '0' + value;
         SetCharacter(index, newCharacter);
@@ -96,8 +96,8 @@ namespace M50::SevenSegmentsDisplays
     char Tm1637DeviceModel::GetCharacter(
         uint8_t index)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
 
         return _characters[index];
     }
@@ -106,8 +106,8 @@ namespace M50::SevenSegmentsDisplays
         uint8_t index,
         char character)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
 
         if (_characters[index] != character)
         {
@@ -121,8 +121,8 @@ namespace M50::SevenSegmentsDisplays
     bool Tm1637DeviceModel::GetAuxiliarySegment(
         uint8_t index)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
 
         return _auxiliarySegments[index];
     }
@@ -131,8 +131,8 @@ namespace M50::SevenSegmentsDisplays
         uint8_t index,
         bool state)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
 
         if (_auxiliarySegments[index] != state)
         {
@@ -148,7 +148,7 @@ namespace M50::SevenSegmentsDisplays
     uint8_t Tm1637DeviceModel::GetSegmentsValue(
         uint8_t index)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         uint8_t segmentsValue = _segmentsTable[static_cast<uint8_t>(_characters[index])];
 
         if (_auxiliarySegments[index])
@@ -165,15 +165,15 @@ namespace M50::SevenSegmentsDisplays
     bool Tm1637DeviceModel::IsCharacterDirty(
         uint8_t index)
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, index < _numberOfDigits, "index");
 
         return _dirtyCharacters[index];
     }
 
     void Tm1637DeviceModel::ClearDirty()
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
 
         for (uint8_t index = 0; index < _numberOfDigits; index++)
         {

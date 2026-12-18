@@ -55,10 +55,10 @@ namespace M40::I2c
         ~IoPinsDomainModel() override;
 
         IJoystick& GetJoystick(
-            Types::EJoystickId joystickId);
+            M30::Types::EJoystickId joystickId);
     
         ILed& GetLedById(
-            Types::ELedId ledId);
+            M30::Types::ELedId ledId);
     
         ISystemButton& GetSystemButton();
 

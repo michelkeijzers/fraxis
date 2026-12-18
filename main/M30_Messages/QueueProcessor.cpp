@@ -1,39 +1,42 @@
 #include "QueueProcessor.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp" 
 
-QueueProcessor::QueueProcessor(
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::String::IStringUtilities& stringUtilities)
-:
-    _assert(assert),
-    _log(log),
-    _stringUtilities(stringUtilities),
-    _queue(nullptr)
-{}
-
-void QueueProcessor::SetQueue(
-    Queue& queue)
+namespace M30
 {
-    _queue = &queue;
-}
+    QueueProcessor::QueueProcessor(
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities)
+    :
+        _assert(assert),
+        _log(log),
+        _stringUtilities(stringUtilities),
+        _queue(nullptr)
+    {}
 
-Queue& QueueProcessor::GetQueue()
-{
-    return *_queue;
-}
+    void QueueProcessor::SetQueue(
+        Queue& queue)
+    {
+        _queue = &queue;
+    }
 
-M90::Assert::IAssert& QueueProcessor::GetAssert() const
-{
-    return _assert;
-}
+    Queue& QueueProcessor::GetQueue()
+    {
+        return *_queue;
+    }
 
-M90::Log::ILog& QueueProcessor::GetLog() const
-{
-    return _log;
-}
+    M90::Assert::IAssert& QueueProcessor::GetAssert() const
+    {
+        return _assert;
+    }
 
-M90::String::IStringUtilities& QueueProcessor::GetStringUtilities() const
-{
-    return _stringUtilities;
+    M90::Log::ILog& QueueProcessor::GetLog() const
+    {
+        return _log;
+    }
+
+    M90::String::IStringUtilities& QueueProcessor::GetStringUtilities() const
+    {
+        return _stringUtilities;
+    }
 }

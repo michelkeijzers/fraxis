@@ -7,7 +7,7 @@
 #include "../../M30_Messages/Types.hpp"
 #include <string>
 
-class DiagnosticsQueue;
+namespace M30::Diagnostics { class DiagnosticsQueue; }
 class DiagnosticsQueueWriter;
 
 namespace M90::Log
@@ -23,44 +23,44 @@ namespace M90::Log
             uint32_t logLevels) = 0;
 
         virtual void SetDiagnostics(
-            DiagnosticsQueue& diagnosticsQueue,
+            M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
             DiagnosticsQueueWriter& diagnosticsQueueWriter) = 0;
 
         virtual void Entry(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name) = 0;
 
         virtual void Exit(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name) = 0;
 
         virtual void Pointer(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name,
             const void* pointer) = 0;
 
         virtual void UInt(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name,
             unsigned int value) = 0;
 
         virtual void Int(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name,
             int value) = 0;
 
         virtual void IntAsBits(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name,
             int value) = 0;
 
         virtual void Char(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name,
             char value) = 0;
 
         virtual void String(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view name,
             std::string_view value) = 0;
 
@@ -71,8 +71,8 @@ namespace M90::Log
         /// Critical will be the log level. To make it easier for debug text logs, the default
         /// log level is debug.
         virtual void Text(
-            Types::ETaskId taskId,
+            M30::Types::ETaskId taskId,
             std::string_view text,
-            Types::ELogLevel logLevel = Types::ELogLevel::Debug) = 0;
+            M30::Types::ELogLevel logLevel = M30::Types::ELogLevel::Debug) = 0;
     };
 }

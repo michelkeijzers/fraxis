@@ -10,49 +10,52 @@ namespace M81::RtosQueue
     class IRtosQueue;
 }
 
-class SpiInputQueue : public Queue
+namespace M30::Spi
 {
-public:
-    constexpr static uint16_t SPI_BUFFER_SIZE = 512; // TODO
-
-    SpiInputQueue(
-        M81::RtosQueue::IRtosQueue& rtosQueue);
-
-    SpiInputQueue(
-        const SpiInputQueue&) = delete;
-
-    SpiInputQueue& operator=(
-        const SpiInputQueue&) = delete;
-
-    SpiInputQueue(
-        SpiInputQueue&&) = delete;
-
-    SpiInputQueue& operator=(
-        SpiInputQueue&&) = delete;
-
-    ~SpiInputQueue() override = default;
-
-    struct Message
+    class SpiInputQueue : public Queue
     {
-        enum class EType : uint8_t
-        {
-            MicroSdCardRead,
-            // NOSONAR TODO Microsd
-        };
+    public:
+        constexpr static uint16_t SPI_BUFFER_SIZE = 512; // TODO
 
-        EType type = EType::MicroSdCardRead;
+        SpiInputQueue(
+            M81::RtosQueue::IRtosQueue& rtosQueue);
 
-        union 
+        SpiInputQueue(
+            const SpiInputQueue&) = delete;
+
+        SpiInputQueue& operator=(
+            const SpiInputQueue&) = delete;
+
+        SpiInputQueue(
+            SpiInputQueue&&) = delete;
+
+        SpiInputQueue& operator=(
+            SpiInputQueue&&) = delete;
+
+        ~SpiInputQueue() override = default;
+
+        struct Message
         {
-            struct
+            enum class EType : uint8_t
             {
-                std::array<uint8_t, SPI_BUFFER_SIZE> data = {};
-                uint16_t length = 0;
-            } microSdCardRead;
+                MicroSdCardRead,
+                // NOSONAR TODO Microsd
+            };
+
+            EType type = EType::MicroSdCardRead;
+
+            union 
+            {
+                struct
+                {
+                    std::array<uint8_t, SPI_BUFFER_SIZE> data = {};
+                    uint16_t length = 0;
+                } microSdCardRead;
+            };
         };
+
+        constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 25;
+
+        constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
     };
-
-    constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 25;
-
-    constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
-};
+}

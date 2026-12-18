@@ -144,7 +144,7 @@ namespace M70::Components
         M80::I2cService::II2cService& i2cService = GetDeviceDriver().GetI2cDeviceDriver().GetI2c();
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
         auto windowsI2cService = static_cast<M80::I2cService::WindowsI2cService*>(&i2cService);
-        _assert.IsNotNullptr(Types::ETaskId::System, windowsI2cService, "WindowsI2cService");
+        _assert.IsNotNullptr(M30::Types::ETaskId::System, windowsI2cService, "WindowsI2cService");
         windowsI2cService->SetMcp23017IntCapReturn(gpioStates);
         M60::I2c::Mcp23017DeviceDriver::SetInterruptTriggered();
     }

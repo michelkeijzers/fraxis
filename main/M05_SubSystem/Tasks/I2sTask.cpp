@@ -22,7 +22,7 @@ void I2sTask::Initialize()
 
 void I2sTask::Run()
 {
-    GetLog().Entry(Types::ETaskId::I2sTask, "I2sTask::Run()");
+    GetLog().Entry(M30::Types::ETaskId::I2sTask, "I2sTask::Run()");
     while (true)
     {
         while (_i2sOutputQueueReader.HandleMessage())
@@ -33,7 +33,7 @@ void I2sTask::Run()
         _i2sTaskDeviceDriversDelegate.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::I2sTask, "I2sTask::Run()");
+    GetLog().Exit(M30::Types::ETaskId::I2sTask, "I2sTask::Run()");
 }
 
 void I2sTask::TaskEntry(

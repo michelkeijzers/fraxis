@@ -2,17 +2,17 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 
-class I2cInputQueue;
+namespace M30::I2c { class I2cInputQueue; }
 class ApplicationsManager;
 
-class I2cInputQueueReader : public QueueProcessor
+class I2cInputQueueReader : public M30::QueueProcessor
 {
 public:
     I2cInputQueueReader(
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        I2cInputQueue& i2CinputQueue, 
+        M30::I2c::I2cInputQueue& i2CinputQueue, 
         ApplicationsManager& applicationsManager);
 
     I2cInputQueueReader(
@@ -32,7 +32,7 @@ public:
     bool HandleMessage();
 
 private:
-    I2cInputQueue& GetI2cInputQueue();
+    M30::I2c::I2cInputQueue& GetI2cInputQueue();
     
     ApplicationsManager& _applicationsManager;
 };

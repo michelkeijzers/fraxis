@@ -66,7 +66,7 @@ namespace M60::SevenSegmentsDisplays
         M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray& _tm1637DeviceDrivers;
 
         Tm1637DeviceDriver& GetTm1637DeviceDriverId(
-            Types::ETm1637Id tm1637id);
+            M30::Types::ETm1637Id tm1637id);
 
         M90::Assert::IAssert& _assert;
 
@@ -74,6 +74,6 @@ namespace M60::SevenSegmentsDisplays
 
         std::chrono::microseconds _lastTm1637WriteUs;
 
-        Types::ETm1637Id _nextTm1637IdToUpdate;
+        M30::Types::ETm1637Id _nextTm1637IdToUpdate;
     };
 }

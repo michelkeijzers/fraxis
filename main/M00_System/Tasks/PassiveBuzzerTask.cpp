@@ -25,7 +25,7 @@ void PassiveBuzzerTask::Initialize()
 
 void PassiveBuzzerTask::Run()
 {
-    GetLog().Entry(Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
+    GetLog().Entry(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
     while (true)
     {
         while (_passiveBuzzerQueueReader.HandleMessage())
@@ -36,7 +36,7 @@ void PassiveBuzzerTask::Run()
         _passiveBuzzerTaskDeviceDriversDelegate.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
+    GetLog().Exit(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
 }
 
 void PassiveBuzzerTask::TaskEntry(

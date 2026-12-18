@@ -23,7 +23,9 @@ void SevenSegmentsDisplaysTask::Initialize()
 
 void SevenSegmentsDisplaysTask::Run()
 {
-    GetLog().Entry(Types::ETaskId::SevenSegmentsDisplaysTask, "SevenSegmentsDisplaysTask::Run()");
+    GetLog().Entry(
+        M30::Types::ETaskId::SevenSegmentsDisplaysTask, "SevenSegmentsDisplaysTask::Run()");
+
     while (true)
     {
         while (_sevenSegmentsDisplaysQueueReader.HandleMessage())
@@ -34,7 +36,8 @@ void SevenSegmentsDisplaysTask::Run()
         _sevenSegmentsDisplaysTaskDeviceDriversDelegate.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::SevenSegmentsDisplaysTask, "SevenSegmentsDisplaysTask::Run()");
+    GetLog().Exit(
+        M30::Types::ETaskId::SevenSegmentsDisplaysTask, "SevenSegmentsDisplaysTask::Run()");
 }
 
 /* static */ void SevenSegmentsDisplaysTask::TaskEntry(

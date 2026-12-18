@@ -19,7 +19,7 @@ namespace M60::SevenSegmentsDisplays
         _assert(assert),
         _timeUtilities(timeUtilities),
         _lastTm1637WriteUs(0),
-        _nextTm1637IdToUpdate(Types::ETm1637Id::CentralPanel)
+        _nextTm1637IdToUpdate(M30::Types::ETm1637Id::CentralPanel)
     {
         // No functionality required.
     }
@@ -42,14 +42,14 @@ namespace M60::SevenSegmentsDisplays
             auto& deviceDriver = GetTm1637DeviceDriverId(_nextTm1637IdToUpdate);
             deviceDriver.SendToDisplay();
             _nextTm1637IdToUpdate =
-                static_cast<Types::ETm1637Id>((static_cast<uint8_t>(_nextTm1637IdToUpdate) + 1) % 3);
+                static_cast<M30::Types::ETm1637Id>((static_cast<uint8_t>(_nextTm1637IdToUpdate) + 1) % 3);
             _lastTm1637WriteUs = nowUs;
         }
     }
 
     M60::SevenSegmentsDisplays::Tm1637DeviceDriver& 
         SevenSegmentsDisplaysTaskDeviceDriversDelegate::GetTm1637DeviceDriverId(
-            Types::ETm1637Id tm1637Id)
+            M30::Types::ETm1637Id tm1637Id)
     {
         return *_tm1637DeviceDrivers[static_cast<uint8_t>(tm1637Id)];
     }

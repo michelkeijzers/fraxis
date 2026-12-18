@@ -44,13 +44,13 @@ void LedStripsContext::SetTask(
     _task = std::move(task);
 }
 
-LedStripsQueue& LedStripsContext::GetQueue()
+M30::LedStrips::LedStripsQueue& LedStripsContext::GetQueue()
 {
     return *_queue;
 }
 
 void LedStripsContext::SetQueue(
-    std::unique_ptr<LedStripsQueue> queue)
+    std::unique_ptr<M30::LedStrips::LedStripsQueue> queue)
 {
     _queue = std::move(queue);
 }

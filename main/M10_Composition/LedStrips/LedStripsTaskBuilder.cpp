@@ -28,9 +28,9 @@ void LedStripsTaskBuilder::Build(
     (void)watchDog; // TODO
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
-        LedStripsQueue::MESSAGE_QUEUE_LENGTH,
-        LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetQueue(std::make_unique<LedStripsQueue>(*rtosQueue));
+        M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH,
+        M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetQueue(std::make_unique<M30::LedStrips::LedStripsQueue>(*rtosQueue));
     context.SetRtosQueue(std::move(rtosQueue));
 
     uint16_t numberOfLeds = M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LEDS;

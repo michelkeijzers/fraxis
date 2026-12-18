@@ -47,7 +47,7 @@ public:
     virtual ~WatchDog() = default;
 
     void OnHeartBeat(
-        Types::ETaskId taskId, 
+        M30::Types::ETaskId taskId, 
         std::chrono::microseconds timeStamp);
 
     void CheckTimeouts();

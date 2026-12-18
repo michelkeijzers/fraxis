@@ -41,7 +41,7 @@ namespace M90::Log
     }
 
     void Log::SetDiagnostics(
-        DiagnosticsQueue& diagnosticsQueue,
+        M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
         DiagnosticsQueueWriter& diagnosticsQueueWriter)
     {
         _diagnosticsQueue = &diagnosticsQueue;
@@ -49,7 +49,7 @@ namespace M90::Log
     }
 
     void Log::Entry(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name)
     {
         if (Log_ENABLED)
@@ -57,13 +57,13 @@ namespace M90::Log
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
                 _buffer.data(), _buffer.size(), "%*s>%s\n", _indentation * 2, "", name.data());
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
             _indentation++;
         }
     }
 
     void Log::Exit(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name)
     {
         if (Log_ENABLED)
@@ -72,12 +72,12 @@ namespace M90::Log
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
                 _buffer.data(), _buffer.size(), "%*s<%s\n", _indentation * 2, "", name.data());
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
         }
     }
 
     void Log::Pointer(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name, const void* pointer) // NOSONAR: void* to be flexible
     {
         if (Log_ENABLED)
@@ -86,12 +86,12 @@ namespace M90::Log
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
                 _buffer.data(), _buffer.size(),
                 "%s: %*sPointer: %p\n", name.data(), _indentation * 2, "", pointer);
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
         }
     }
 
     void Log::UInt(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name,
         unsigned int value)
     {
@@ -100,12 +100,12 @@ namespace M90::Log
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
                 _buffer.data(), _buffer.size(), "%s: %ud\n", name.data(), value);
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
         }
     }
 
     void Log::Int(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name, int value)
     {
         if (Log_ENABLED)
@@ -113,12 +113,12 @@ namespace M90::Log
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
                 _buffer.data(), _buffer.size(), "%s: %d\n", name.data(), value);
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
         }
     }
 
     void Log::IntAsBits(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name,
         int value)
     {
@@ -145,13 +145,13 @@ namespace M90::Log
                 _buffer.data(), _buffer.size(), "%.*s: %.*s\n",
                 static_cast<int>(_buffer.size() / 3), name.data(),
                 static_cast<int>(_buffer.size() / 3), bits);
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
         }
     }
 
 
     void Log::Char(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name,
         char value)
     {
@@ -159,12 +159,12 @@ namespace M90::Log
         {
             snprintf( // NOSONAR S6494 sprintf not on ESP32
                 _buffer.data(), _buffer.size(), "%s: %c\n", name.data(), value);
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
         }
     }
 
     void Log::String(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view name,
         std::string_view value)
     {
@@ -172,14 +172,14 @@ namespace M90::Log
         {
             snprintf( // NOSONAR S6494 sprintf not on ESP32
                 _buffer.data(), _buffer.size(), "%s: %s\n", name.data(), value.data());
-            OutputBuffer(taskId, Types::ELogLevel::Debug);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
         }
     }
 
     void Log::Text(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view text,
-        Types::ELogLevel logLevel /* = Types::ELogLevel::Debug */)
+        M30::Types::ELogLevel logLevel /* = M30::Types::ELogLevel::Debug */)
     {
         if (Log_ENABLED)
         {
@@ -190,8 +190,8 @@ namespace M90::Log
     }
 
     void Log::OutputBuffer(
-        [[maybe_unused]] Types::ETaskId taskId,
-        [[maybe_unused]] Types::ELogLevel logLevel)
+        [[maybe_unused]] M30::Types::ETaskId taskId,
+        [[maybe_unused]] M30::Types::ELogLevel logLevel)
     {
         if (Log_ENABLED)
         {

@@ -10,5 +10,5 @@ namespace M50::SevenSegmentsDisplays
 
     using Tm1637DeviceModelArray = std::array<
         std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel>,
-        static_cast<uint8_t>(Types::ETm1637Id::Last)>;
+        static_cast<uint8_t>(M30::Types::ETm1637Id::Last)>;
 }

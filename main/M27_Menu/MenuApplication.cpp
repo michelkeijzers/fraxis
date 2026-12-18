@@ -70,10 +70,10 @@ void MenuApplication::Tick()
 }
 
 void MenuApplication::OnJoystickDirectionChanged(
-    Types::EJoystickId,
-    Types::EJoystickDirection direction)
+    M30::Types::EJoystickId,
+    M30::Types::EJoystickDirection direction)
 {
-    if (direction != Types::EJoystickDirection::Centered)
+    if (direction != M30::Types::EJoystickDirection::Centered)
     {
         _states.OnJoystickDirectionChanged(direction);
         Render();
@@ -81,7 +81,7 @@ void MenuApplication::OnJoystickDirectionChanged(
 }
 
 void MenuApplication::OnJoystickButtonChanged(
-    Types::EJoystickId,
+    M30::Types::EJoystickId,
     bool state)
 {
     if (state)

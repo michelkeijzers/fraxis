@@ -36,7 +36,7 @@ namespace M40::I2c
         std::string_view line)
     {
         _assert.Equals(
-            Types::ETaskId::I2cTask, 
+            M30::Types::ETaskId::I2cTask, 
             static_cast<uint8_t>(line.length()), 
             LINE_WIDTH, 
             "Line length must be 20 characters");

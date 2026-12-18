@@ -12,11 +12,11 @@ namespace M40::I2c
     public:
         virtual ~IJoystick() = default;
 
-        [[nodiscard]] virtual Types::EJoystickId GetId() const = 0; 
+        [[nodiscard]] virtual M30::Types::EJoystickId GetId() const = 0; 
 
         virtual void UpdateInputs() = 0;
     
-        [[nodiscard]] virtual Types::EJoystickDirection GetDirection() const = 0;
+        [[nodiscard]] virtual M30::Types::EJoystickDirection GetDirection() const = 0;
     
         [[nodiscard]] virtual bool GetButtonState() const = 0;
 

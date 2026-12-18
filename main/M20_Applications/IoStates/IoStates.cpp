@@ -4,7 +4,7 @@
 #include "../../M30_Messages/Types.hpp"
 
 JoystickState& IoStates::GetJoystickState(
-    Types::EJoystickId joystickId)
+    M30::Types::EJoystickId joystickId)
 {
     return _joystickStates[static_cast<uint8_t>(joystickId)];
 }

@@ -28,7 +28,7 @@ void I2cTask::Initialize()
 
 void I2cTask::Run()
 {
-    GetLog().Entry(Types::ETaskId::I2cTask, "I2cTask::Run()");
+    GetLog().Entry(M30::Types::ETaskId::I2cTask, "I2cTask::Run()");
     while (true)
     {
         while (_i2cOutputQueueReader.HandleMessage())
@@ -39,7 +39,7 @@ void I2cTask::Run()
         _i2cTaskDeviceDriversDelegate.Run();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::I2cTask, "I2cTask::Run()");
+    GetLog().Exit(M30::Types::ETaskId::I2cTask, "I2cTask::Run()");
 }
 
 /* static */ void I2cTask::TaskEntry(

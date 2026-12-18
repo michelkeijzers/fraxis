@@ -73,7 +73,7 @@ namespace M60::I2c
 
     void Lcd2004DeviceDriver::Initialize()
     {
-        GetAssert().IsNot0(Types::ETaskId::I2cTask, GetI2cAddress(), "I2C address not set");
+        GetAssert().IsNot0(M30::Types::ETaskId::I2cTask, GetI2cAddress(), "I2C address not set");
         GetRtosTask().DelayTask(50);
 
         // 4‑bit init sequence
@@ -101,7 +101,7 @@ namespace M60::I2c
 
     void Lcd2004DeviceDriver::Update()
     {
-        GetAssert().IsTrue(Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
 
         UpdateCustomCharacters();
 
@@ -172,7 +172,7 @@ namespace M60::I2c
         int8_t cursorPosition = -1;
 
         GetAssert().Equals(
-            Types::ETaskId::I2cTask,
+            M30::Types::ETaskId::I2cTask,
             static_cast<uint16_t>(previousLine.length()),
             static_cast<uint16_t>(line.length()),
             "Previous/Line");

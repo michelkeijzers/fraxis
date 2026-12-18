@@ -8,28 +8,31 @@ namespace M81::RtosQueue
     class IRtosQueue;
 }
 
-class Queue
+namespace M30
 {
-public:
-    Queue(
-        M81::RtosQueue::IRtosQueue& rtosQueue);
+    class Queue
+    {
+    public:
+        Queue(
+            M81::RtosQueue::IRtosQueue& rtosQueue);
 
-    Queue(
-        const Queue&) = delete;
+        Queue(
+            const Queue&) = delete;
     
-    Queue& operator=(
-        const Queue&) = delete;
+        Queue& operator=(
+            const Queue&) = delete;
     
-    Queue(
-        Queue&&) = delete;
+        Queue(
+            Queue&&) = delete;
     
-    Queue& operator=(
-        Queue&&) = delete;
+        Queue& operator=(
+            Queue&&) = delete;
 
-    virtual ~Queue() = default;
+        virtual ~Queue() = default;
 
-    M81::RtosQueue::IRtosQueue& GetRtosQueue();
+        M81::RtosQueue::IRtosQueue& GetRtosQueue();
 
-private:
-    M81::RtosQueue::IRtosQueue& _rtosQueue;
-};
+    private:
+        M81::RtosQueue::IRtosQueue& _rtosQueue;
+    };
+}

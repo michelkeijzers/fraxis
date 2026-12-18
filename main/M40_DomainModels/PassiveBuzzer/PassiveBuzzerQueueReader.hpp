@@ -7,15 +7,15 @@
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 
-class PassiveBuzzerQueue;
+namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
 
 namespace M40::PassiveBuzzer
 {
-    class PassiveBuzzerQueueReader : public QueueProcessor
+    class PassiveBuzzerQueueReader : public M30::QueueProcessor
     {
     public:
         PassiveBuzzerQueueReader(
-            PassiveBuzzerQueue& passiveBuzzerQueue,
+            M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
             PassiveBuzzerDomainModel& passiveBuzzer,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
@@ -38,7 +38,7 @@ namespace M40::PassiveBuzzer
         bool HandleMessage();
 
     private:
-        PassiveBuzzerQueue& GetPassiveBuzzerQueue();
+        M30::PassiveBuzzer::PassiveBuzzerQueue& GetPassiveBuzzerQueue();
 
         PassiveBuzzerDomainModel& _passiveBuzzer;
     };

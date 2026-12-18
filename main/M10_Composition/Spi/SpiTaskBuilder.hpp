@@ -2,8 +2,8 @@
 
 class SpiContext;
 class WatchDog;
-class SpiInputQueue;
-class SpiOutputQueue;
+namespace M30::Spi { class SpiInputQueue; }
+namespace M30::Spi { class SpiOutputQueue; }
 
 namespace M80::SpiService
 {

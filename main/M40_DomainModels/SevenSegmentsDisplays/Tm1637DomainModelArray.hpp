@@ -10,5 +10,5 @@ namespace M40::SevenSegmentsDisplays
 
     using Tm1637DomainModelArray = std::array<
         std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637DomainModel>, 
-        static_cast<uint8_t>(Types::ETm1637Id::Last)>;
+        static_cast<uint8_t>(M30::Types::ETm1637Id::Last)>;
 }

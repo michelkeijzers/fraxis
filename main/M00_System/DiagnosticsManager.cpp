@@ -16,7 +16,7 @@ DiagnosticsManager::DiagnosticsManager(
 }
 
 void DiagnosticsManager::OnTaskData(
-    Types::ETaskId taskId, 
+    M30::Types::ETaskId taskId, 
     std::chrono::microseconds timeStamp,
     uint32_t stackSize)
 {
@@ -32,9 +32,9 @@ void DiagnosticsManager::OnTaskData(
 }
 
 void DiagnosticsManager::OnLogEntry(
-    Types::ETaskId taskId, 
+    M30::Types::ETaskId taskId, 
     std::chrono::microseconds timeStamp,
-    Types::ELogLevel logLevel,
+    M30::Types::ELogLevel logLevel,
     const char* text)
 {
     _assert.IsNotNullptr(taskId, text, "text");
@@ -50,7 +50,7 @@ void DiagnosticsManager::OnLogEntry(
     _stringUtilities.CopyToBuffer(
         std::string_view { text }, 
         logEntry.text.data(), 
-        DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH);
+        M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH);
     
     // TODO: via USB: _uart.Send(std::as_bytes(std::span{ &logEntry, 1 }));
 }

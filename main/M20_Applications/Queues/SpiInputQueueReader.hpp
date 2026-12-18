@@ -2,7 +2,7 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 
-class SpiInputQueue;
+namespace M30::Spi { class SpiInputQueue; }
 class ApplicationsManager;
 
 namespace M90::Log
@@ -10,14 +10,14 @@ namespace M90::Log
     class ILog;
 }
 
-class SpiInputQueueReader : public QueueProcessor
+class SpiInputQueueReader : public M30::QueueProcessor
 {
 public:
     SpiInputQueueReader(
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        SpiInputQueue& spiInputQueue, 
+        M30::Spi::SpiInputQueue& spiInputQueue, 
         ApplicationsManager& applicationsManager);
 
     SpiInputQueueReader(
@@ -37,7 +37,7 @@ public:
     bool HandleMessage();
 
 private:
-    SpiInputQueue& GetSpiInputQueue();
+    M30::Spi::SpiInputQueue& GetSpiInputQueue();
 
     ApplicationsManager& _applicationsManager;
 };

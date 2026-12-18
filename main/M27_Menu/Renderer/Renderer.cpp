@@ -80,7 +80,7 @@ std::array<std::string, Renderer::NUMBER_OF_LINES> Renderer::Render()
         _currentResult[index] = 
             _stringUtilities.LeftAlign(_currentResult[index], M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
         _assert.Equals(
-            Types::ETaskId::ApplicationsTask,
+            M30::Types::ETaskId::ApplicationsTask,
             static_cast<uint8_t>(_currentResult[index].size()),
             M40::I2c::Lcd2004DomainModel::LINE_WIDTH,
             "_currentResult.line" + std::to_string(index + 1)); // NOSONAR: No std::format

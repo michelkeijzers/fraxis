@@ -5,14 +5,14 @@
 
 class WatchDog;
 class DiagnosticsManager;
-class DiagnosticsQueue;
-class I2cInputQueue;
-class I2cOutputQueue;
+namespace M30::Diagnostics { class DiagnosticsQueue; }
+namespace M30::I2c { class I2cInputQueue; }
+namespace M30::I2c { class I2cOutputQueue; }
 class I2sInputQueue;
 class I2sOutputQueue;
-class SevenSegmentsDisplaysQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
+namespace M30::SevenSegmentsDIsplays { class SevenSegmentsDisplaysQueue; }
+namespace M30::Spi { class SpiInputQueue; }
+namespace M30::Spi { class SpiOutputQueue; }
 
 namespace M30::DateTime
 {
@@ -154,16 +154,16 @@ protected:
         M90::Log::ILog& log);
     
     virtual void BuildDomainModelsQueueProcessorsContext(
-        DiagnosticsQueue& diagnosticsQueue,
+        M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
         WatchDog& watchDog,
         DiagnosticsManager& diagnosticsManager,
-        I2cInputQueue& i2cInputQueue,
-        I2cOutputQueue& i2cOutputQueue,
+        M30::I2c::I2cInputQueue& i2cInputQueue,
+        M30::I2c::I2cOutputQueue& i2cOutputQueue,
         I2sInputQueue& i2sInputQueue,
         I2sOutputQueue& i2sOutputQueue,
-        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-        SpiInputQueue& spiInputQueue,
-        SpiOutputQueue& spiOutputQueue,
+        M30::SevenSegmentsDIsplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+        M30::Spi::SpiInputQueue& spiInputQueue,
+        M30::Spi::SpiOutputQueue& spiOutputQueue,
         M40::I2c::Lcd2004DomainModel& lcd2004,
         M40::I2c::IoPinsDomainModel& ioPins,
         M40::I2s::I2sDac& i2sDac,

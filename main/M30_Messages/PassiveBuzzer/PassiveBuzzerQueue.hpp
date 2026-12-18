@@ -11,46 +11,49 @@ namespace M81::RtosQueue
     class IRtosQueue;
 };
 
-class PassiveBuzzerQueue : public Queue
+namespace M30::PassiveBuzzer
 {
-public:
-    PassiveBuzzerQueue(
-        M81::RtosQueue::IRtosQueue& rtosQueue);
-
-    ~PassiveBuzzerQueue() override = default;
-
-    struct Message
+    class PassiveBuzzerQueue : public Queue
     {
-        enum class EType : uint8_t
+    public:
+        PassiveBuzzerQueue(
+            M81::RtosQueue::IRtosQueue& rtosQueue);
+
+        ~PassiveBuzzerQueue() override = default;
+
+        struct Message
         {
-            Play,
-            Stop,
-            SetFrequency
+            enum class EType : uint8_t
+            {
+                Play,
+                Stop,
+                SetFrequency
+            };
+
+            EType type;
+
+            union
+            {
+                struct
+                {
+                    Types::EPassiveBuzzerId passiveBuzzerId;
+                } play;
+
+                struct
+                {
+                    Types::EPassiveBuzzerId passiveBuzzerId;
+                } stop;
+
+                struct
+                {
+                    Types::EPassiveBuzzerId passiveBuzzerId;
+                    uint32_t frequency;
+                } setFrequency;
+            };
         };
 
-        EType type;
+        constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 10;
 
-        union
-        {
-            struct
-            {
-                Types::EPassiveBuzzerId passiveBuzzerId;
-            } play;
-
-            struct
-            {
-                Types::EPassiveBuzzerId passiveBuzzerId;
-            } stop;
-
-            struct
-            {
-                Types::EPassiveBuzzerId passiveBuzzerId;
-                uint32_t frequency;
-            } setFrequency;
-        };
+        constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
     };
-
-    constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 10;
-
-    constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);
-};
+}

@@ -37,7 +37,7 @@ namespace M60::I2c
         MarkInitialized();
     }
 
-    const Types::DateTimeStamp Ds3231DeviceDriver::GetDateTime()
+    const M30::Types::DateTimeStamp Ds3231DeviceDriver::GetDateTime()
     {
         uint8_t data[7];
         ReadDateTimeRegisters(data);
@@ -53,7 +53,7 @@ namespace M60::I2c
     }
 
     void Ds3231DeviceDriver::SetDateTime(
-        const Types::DateTimeStamp dateTime)
+        const M30::Types::DateTimeStamp dateTime)
     {
         uint8_t data[7];
         data[0] = DecimalToBcd(dateTime.second);

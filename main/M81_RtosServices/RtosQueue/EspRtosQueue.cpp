@@ -20,7 +20,7 @@ namespace M81::RtosQueue
         RtosQueue(assert)
     {
         _handle = xQueueCreate(queueLength, itemSize);
-        assert.IsNotNullptr(Types::ETaskId::System, _handle, "_handle queue");
+        assert.IsNotNullptr(M30::Types::ETaskId::System, _handle, "_handle queue");
     }
 
     /// @brief  Sends a message.

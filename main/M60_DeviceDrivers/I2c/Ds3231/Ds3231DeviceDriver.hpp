@@ -63,10 +63,10 @@ namespace M60::I2c
 
         void Initialize() override;
 
-        const Types::DateTimeStamp GetDateTime() override;
+        const M30::Types::DateTimeStamp GetDateTime() override;
 
         void SetDateTime(
-            const Types::DateTimeStamp dateTime) override;
+            const M30::Types::DateTimeStamp dateTime) override;
 
         float GetTemperature() override;
 
@@ -77,7 +77,7 @@ namespace M60::I2c
 
         M60::I2c::II2cDeviceDriver& _i2cDeviceDriver;
 
-        Types::DateTimeStamp _dateTimeStamp;
+        M30::Types::DateTimeStamp _dateTimeStamp;
 
         M81::RtosTask::IRtosTask* _rtosTask;
 

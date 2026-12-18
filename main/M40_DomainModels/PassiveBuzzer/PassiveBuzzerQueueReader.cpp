@@ -5,13 +5,13 @@
 namespace M40::PassiveBuzzer
 {
     PassiveBuzzerQueueReader::PassiveBuzzerQueueReader(
-        PassiveBuzzerQueue& passiveBuzzerQueue,
+        M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
         PassiveBuzzerDomainModel& passiveBuzzer,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     :
-        QueueProcessor(assert, log, stringUtilities),
+        M30::QueueProcessor(assert, log, stringUtilities),
         _passiveBuzzer(passiveBuzzer)
     {
         SetQueue(passiveBuzzerQueue);
@@ -19,7 +19,7 @@ namespace M40::PassiveBuzzer
 
     bool PassiveBuzzerQueueReader::HandleMessage()
     {
-        PassiveBuzzerQueue::Message message;
+        M30::PassiveBuzzer::PassiveBuzzerQueue::Message message;
         if (!GetPassiveBuzzerQueue().GetRtosQueue().Receive(&message, 0))
         {
             return false;
@@ -27,17 +27,17 @@ namespace M40::PassiveBuzzer
 
         switch (message.type)
         {
-            case PassiveBuzzerQueue::Message::EType::Play:
+            case M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::Play:
             {
                 _passiveBuzzer.Start();
                 break;
             }
-            case PassiveBuzzerQueue::Message::EType::Stop:
+            case M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::Stop:
             {
                 _passiveBuzzer.Stop();
                 break;
             }
-            case PassiveBuzzerQueue::Message::EType::SetFrequency:
+            case M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::SetFrequency:
             {
                 _passiveBuzzer.SetFrequency(message.setFrequency.frequency);
                 break;
@@ -49,8 +49,8 @@ namespace M40::PassiveBuzzer
         return true;
     }
 
-    PassiveBuzzerQueue& PassiveBuzzerQueueReader::GetPassiveBuzzerQueue()
+    M30::PassiveBuzzer::PassiveBuzzerQueue& PassiveBuzzerQueueReader::GetPassiveBuzzerQueue()
     {
-        return static_cast<PassiveBuzzerQueue&>(GetQueue());
+        return static_cast<M30::PassiveBuzzer::PassiveBuzzerQueue&>(GetQueue());
     }
 }

@@ -9,27 +9,27 @@ SpiOutputQueueWriter::SpiOutputQueueWriter(
     M90::Assert::IAssert &assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities,
-    SpiOutputQueue& spiOutputQueue, 
+    M30::Spi::SpiOutputQueue& spiOutputQueue, 
     ApplicationsManager& applicationsManager) 
 :   
-    QueueProcessor(assert, log, stringUtilities),
+    M30::QueueProcessor(assert, log, stringUtilities),
     _applicationsManager(applicationsManager)
 {
     SetQueue(spiOutputQueue);
 }
 
-SpiOutputQueue& SpiOutputQueueWriter::GetSpiOutputQueue() 
+M30::Spi::SpiOutputQueue& SpiOutputQueueWriter::GetSpiOutputQueue() 
 {
-    return static_cast<SpiOutputQueue&>(GetQueue()); 
+    return static_cast<M30::Spi::SpiOutputQueue&>(GetQueue()); 
 }
 
 // NOSONAR TODO SPI
 // void I2cOutputQueueWriter::SendLed(
-//     Types::ELedId ledId, 
+//     M30::Types::ELedId ledId, 
 //     bool state)
 // {
-//     I2cOutputQueue::Message message;
-//     message.type = I2cOutputQueue::Message::EType::Led;
+//     M30::I2c::I2cOutputQueue::Message message;
+//     message.type = M30::I2c::I2cOutputQueue::Message::EType::Led;
 //     message.led.id = ledId;
 //     message.led.state = state;
 //     GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);

@@ -23,17 +23,17 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class I2cOutputQueue;
+namespace M30::I2c { class I2cOutputQueue; }
 class ApplicationsManager;
 
-class I2cOutputQueueWriter : public QueueProcessor
+class I2cOutputQueueWriter : public M30::QueueProcessor
 {
 public:
     I2cOutputQueueWriter(
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        I2cOutputQueue& i2cOutputQueue, 
+        M30::I2c::I2cOutputQueue& i2cOutputQueue, 
         ApplicationsManager& applicationsManager);
 
     I2cOutputQueueWriter(
@@ -51,7 +51,7 @@ public:
     ~I2cOutputQueueWriter() override = default;
     
     void SendLed(
-        Types::ELedId, 
+        M30::Types::ELedId, 
         bool state);
 
     void SendLcd2004PredefinedCharacter(
@@ -67,7 +67,7 @@ public:
         std::string_view line);
     
 private:
-    I2cOutputQueue& GetI2cOutputQueue();
+    M30::I2c::I2cOutputQueue& GetI2cOutputQueue();
 
     ApplicationsManager& _applicationsManager;
 };

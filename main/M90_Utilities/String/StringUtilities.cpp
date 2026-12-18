@@ -55,7 +55,7 @@ namespace M90::String
         size_t bufferSize)
     {
         _assert.IsTrue(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             source.size() <= bufferSize,
             "String too long for buffer");
 
@@ -75,7 +75,7 @@ namespace M90::String
     {
         // NOSONAR: TODO The System task is not fully true, maybe add an unknown taskId).
         _assert.Equals(
-            Types::ETaskId::System,
+            M30::Types::ETaskId::System,
             static_cast<uint16_t>(stringA.size()),
             static_cast<uint16_t>(stringB.size()),
             "string size");

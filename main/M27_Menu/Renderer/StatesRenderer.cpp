@@ -40,7 +40,7 @@ void StatesRenderer::RenderS010()
         "Utility" 
     };
     _assert.Equals(
-        Types::ETaskId::ApplicationsTask,
+        M30::Types::ETaskId::ApplicationsTask,
         static_cast<uint16_t>(applicationTypesToStrings.size()), 
         static_cast<uint16_t>(Application::EType::Last), "S020 applicationTypesToStrings");
     _renderer.RenderItems(applicationTypesToStrings, applicationTypeIndex);
@@ -136,7 +136,7 @@ void StatesRenderer::RenderS030()
 
     default:                           
         _assert.Fail(
-            Types::ETaskId::ApplicationsTask, "Unknown application type index");
+            M30::Types::ETaskId::ApplicationsTask, "Unknown application type index");
         break;
     }
 
@@ -149,7 +149,7 @@ void StatesRenderer::RenderS030()
         applicationNames.push_back(ApplicationsInfo::GetNameByIndex(selectableApplicationIndex));
     }
     _states.GetApplicationSelectionStates().SortSelectableApplications();
-    _assert.Equals(Types::ETaskId::ApplicationsTask,
+    _assert.Equals(M30::Types::ETaskId::ApplicationsTask,
         static_cast<uint16_t>(applicationNames.size()), 
         static_cast<uint16_t>(
             _states.GetApplicationSelectionStates().GetSelectableApplicationIndices().size()),
@@ -217,7 +217,7 @@ void StatesRenderer::RenderS050()
     // _states.GetApplicationSelectionStates().GetSelectableApplicationIndices()
     //     [_states.GetApplicationSelectionStates().GetSelectedApplicationIndex()];
     // const Game* game = static_cast<const Game*>(application);
-    //Assert::IsNotNullptr(Types::ETaskId::ApplicationsTask, static_cast<const void*>(game), "game");
+    //Assert::IsNotNullptr(M30::Types::ETaskId::ApplicationsTask, static_cast<const void*>(game), "game");
     //
     // for (uint8_t entryIndex = 0; entryIndex < game->GetHighscores().GetEntries().size(); entryIndex++)
     //{

@@ -8,7 +8,7 @@
 #include <string>
 #include <chrono>
 
-class DiagnosticsQueue;
+namespace M30::Diagnostics { class DiagnosticsQueue; }
 
 namespace M90::Log
 {
@@ -20,11 +20,11 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class DiagnosticsQueueWriter : public QueueProcessor
+class DiagnosticsQueueWriter : public M30::QueueProcessor
 {
 public:
     explicit DiagnosticsQueueWriter(
-        DiagnosticsQueue& diagnosticsQueue,
+        M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
@@ -44,22 +44,22 @@ public:
     ~DiagnosticsQueueWriter() override = default;
     
     void SendHeartBeat(
-        Types::ETaskId taskId, 
+        M30::Types::ETaskId taskId, 
         std::chrono::microseconds timeStamp);
 
     void SendTaskData(
-        Types::ETaskId taskId, 
+        M30::Types::ETaskId taskId, 
         std::chrono::microseconds timeStamp,
         uint32_t stackSize);
     
     void SendLogEntry(
-        Types::ETaskId taskId, 
+        M30::Types::ETaskId taskId, 
         std::chrono::microseconds timeStamp,
-        Types::ELogLevel logLevel,
+        M30::Types::ELogLevel logLevel,
         std::string_view text);
 
 private:
-    DiagnosticsQueue& GetDiagnosticsQueue();
+    M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();
 
     M90::String::IStringUtilities& _stringUtilities;
 };

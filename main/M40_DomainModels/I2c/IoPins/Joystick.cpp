@@ -8,17 +8,17 @@ namespace M40::I2c
 {
     Joystick::Joystick(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
-        Types::EJoystickId joystickId)
+        M30::Types::EJoystickId joystickId)
     :  
         _mcp23017DeviceModel(mcp23017DeviceModel),
         _id(joystickId),
         _buttonState(false),
-        _direction(Types::EJoystickDirection::Centered)
+        _direction(M30::Types::EJoystickDirection::Centered)
     {
         // No functionality required
     }
 
-    Types::EJoystickId Joystick::GetId() const
+    M30::Types::EJoystickId Joystick::GetId() const
     {
         return _id;
     }
@@ -35,7 +35,7 @@ namespace M40::I2c
 
     void Joystick::UpdateButtonState()
     {
-        bool isPlayer1 = (_id == Types::EJoystickId::Player1);
+        bool isPlayer1 = (_id == M30::Types::EJoystickId::Player1);
         uint8_t buttonBit = isPlayer1   ? DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON 
                                         : DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON;
 
@@ -49,7 +49,7 @@ namespace M40::I2c
 
     void Joystick::UpdateDirection()
     {
-        bool isPlayer1 = (_id == Types::EJoystickId::Player1);
+        bool isPlayer1 = (_id == M30::Types::EJoystickId::Player1);
         uint8_t upBit    = isPlayer1    ? DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP
                                         : DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP;
         uint8_t rightBit = isPlayer1    ? DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT
@@ -64,23 +64,23 @@ namespace M40::I2c
         const bool down             = !(_mcp23017DeviceModel.GetInputBit(downBit));
         const bool left             = !(_mcp23017DeviceModel.GetInputBit(leftBit));
 
-        auto newDirection = Types::EJoystickDirection::Centered;
+        auto newDirection = M30::Types::EJoystickDirection::Centered;
         if (up)
         {
-            if (left)       newDirection = Types::EJoystickDirection::UpLeft;
-            else if (right) newDirection = Types::EJoystickDirection::UpRight;
-            else            newDirection = Types::EJoystickDirection::Up;
+            if (left)       newDirection = M30::Types::EJoystickDirection::UpLeft;
+            else if (right) newDirection = M30::Types::EJoystickDirection::UpRight;
+            else            newDirection = M30::Types::EJoystickDirection::Up;
         }
         else if (down)
         {
-            if (left)       newDirection = Types::EJoystickDirection::DownLeft;
-            else if (right) newDirection = Types::EJoystickDirection::DownRight;
-            else            newDirection = Types::EJoystickDirection::Down;
+            if (left)       newDirection = M30::Types::EJoystickDirection::DownLeft;
+            else if (right) newDirection = M30::Types::EJoystickDirection::DownRight;
+            else            newDirection = M30::Types::EJoystickDirection::Down;
         }
         else
         {
-            if (left)       newDirection = Types::EJoystickDirection::Left;
-            else if (right) newDirection = Types::EJoystickDirection::Right;  
+            if (left)       newDirection = M30::Types::EJoystickDirection::Left;
+            else if (right) newDirection = M30::Types::EJoystickDirection::Right;  
         }
 
         if (newDirection != _direction)
@@ -90,7 +90,7 @@ namespace M40::I2c
         }
     }
 
-    Types::EJoystickDirection Joystick::GetDirection() const
+    M30::Types::EJoystickDirection Joystick::GetDirection() const
     {
         return _direction;
     }

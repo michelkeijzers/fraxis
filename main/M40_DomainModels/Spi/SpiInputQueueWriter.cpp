@@ -6,22 +6,22 @@
 namespace M40::SpiService
 {
     SpiInputQueueWriter::SpiInputQueueWriter(
-        SpiInputQueue& spiInputQueue,
+        M30::Spi::SpiInputQueue& spiInputQueue,
         MicroSdCardDomainModel& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     :  
-        QueueProcessor(assert, log, stringUtilities),
+        M30::QueueProcessor(assert, log, stringUtilities),
         _microSdCard(microSdCard),
         _log(log)
     {
         SetQueue(spiInputQueue);
     }
 
-    SpiInputQueue& SpiInputQueueWriter::GetSpiInputQueue()
+    M30::Spi::SpiInputQueue& SpiInputQueueWriter::GetSpiInputQueue()
     {
-        return static_cast<SpiInputQueue&>(GetQueue());
+        return static_cast<M30::Spi::SpiInputQueue&>(GetQueue());
     }
 
     void SpiInputQueueWriter::SendWrite()
@@ -29,12 +29,12 @@ namespace M40::SpiService
         /* NOSONAR TODO SPI
          if (joystick.GetButtonStateDirty().IsDirty())
          {
-             I2cInputQueue::Message message;
-             message.type = I2cInputQueue::Message::EType::JoystickButton;
+             M30::I2c::I2cInputQueue::Message message;
+             message.type = M30::I2c::I2cInputQueue::Message::EType::JoystickButton;
              message.joystickButton.id = joystick.GetId();
              message.joystickButton.pressed = joystick.GetButtonState();
              GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-             Log::Text(Types::ETaskId::I2cTask, "JS Button sent");
+             Log::Text(M30::Types::ETaskId::I2cTask, "JS Button sent");
              joystick.GetButtonStateDirty().ClearDirty();
          }
          */
@@ -42,10 +42,10 @@ namespace M40::SpiService
         if (_microSdCard.GetDirty().IsDirty())
         {
             // NOSONAR TODO SPI
-            SpiInputQueue::Message message {};
-            message.type = SpiInputQueue::Message::EType::MicroSdCardRead; // NOSONAR TODO
+            M30::Spi::SpiInputQueue::Message message {};
+            message.type = M30::Spi::SpiInputQueue::Message::EType::MicroSdCardRead; // NOSONAR TODO
             GetSpiInputQueue().GetRtosQueue().Send(&message, 0);
-            _log.Text(Types::ETaskId::SpiTask, "SPI messages sent");
+            _log.Text(M30::Types::ETaskId::SpiTask, "SPI messages sent");
             _microSdCard.GetDirty().ClearDirty();
         }
     }

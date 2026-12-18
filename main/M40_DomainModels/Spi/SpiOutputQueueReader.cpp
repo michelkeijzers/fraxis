@@ -8,39 +8,39 @@
 namespace M40::SpiService
 {
     SpiOutputQueueReader::SpiOutputQueueReader(
-        SpiOutputQueue& spiOutputQueue,
+        M30::Spi::SpiOutputQueue& spiOutputQueue,
         MicroSdCardDomainModel& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     :  
-        QueueProcessor(assert, log, stringUtilities),
+        M30::QueueProcessor(assert, log, stringUtilities),
         _microSdCard(microSdCard)
     {
         SetQueue(spiOutputQueue);
     }
 
-    SpiOutputQueue& SpiOutputQueueReader::GetSpiOutputQueue()
+    M30::Spi::SpiOutputQueue& SpiOutputQueueReader::GetSpiOutputQueue()
     {
-        return static_cast<SpiOutputQueue&>(GetQueue());
+        return static_cast<M30::Spi::SpiOutputQueue&>(GetQueue());
     }
 
     bool SpiOutputQueueReader::HandleMessage() 
     {
         bool handled = false;
 
-        SpiOutputQueue::Message message = {};
+        M30::Spi::SpiOutputQueue::Message message = {};
         auto& queue = GetSpiOutputQueue();
         if (auto& rtosQueue = queue.GetRtosQueue(); rtosQueue.Receive(&message, 0))
         {
             switch (message.type) // NOSONAR S1301: only one case (yet)
             {
-            case SpiOutputQueue::Message::EType::MicroSdCardWrite:
+            case M30::Spi::SpiOutputQueue::Message::EType::MicroSdCardWrite:
                 //_microSdCard.Write(); // NOSONAR TODO SPI
                 break;
 
             default:
-                GetAssert().Fail(Types::ETaskId::SpiTask, "Unknown message type");
+                GetAssert().Fail(M30::Types::ETaskId::SpiTask, "Unknown message type");
                 break;
             }
             handled = true;

@@ -55,24 +55,25 @@ namespace M40::LedStrips
             uint8_t brightness);
         
         void SetPixel(
-            Position position,
-            Color color);
+            M30::LedStrips::Position position,
+            M30::LedStrips::Color color);
         
         void SetFrameReady();
 
-        [[nodiscard]] Types::ELedStripsOrientation GetOrientation() const;
+        [[nodiscard]] M30::Types::ELedStripsOrientation GetOrientation() const;
 
     private:
         void SwapXyIfVertical(
-            Position& position) const;
+            M30::LedStrips::Position& position) const;
 
         uint16_t GetDeviceModelLedIndex(
-            Position& position) const;
+            M30::LedStrips::Position& position) const;
 
         // NOLINTNEXTLINE cppcoreguidelines-avoid-c-arrays
-        Color _leds[NUMBER_OF_LEDS_PER_LED_STRIP][NUMBER_OF_LED_STRIPS]; // NOSONAR: ESP32 preference
+        M30::LedStrips::Color 
+            _leds[NUMBER_OF_LEDS_PER_LED_STRIP][NUMBER_OF_LED_STRIPS]; // NOSONAR: ESP32 preference
     
-        Types::ELedStripsOrientation _orientation;
+        M30::Types::ELedStripsOrientation _orientation;
 
         M50::Ws28xx::IWs28xxDeviceModel& _ws28xxDeviceModel;
 

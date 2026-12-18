@@ -3,17 +3,17 @@
 #include "../../M30_Messages/QueueProcessor.hpp"
 #include <cstdint>
 
-class LedStripsQueue;
+namespace M30::LedStrips { class LedStripsQueue; }
 class ApplicationsManager;
 
-class LedStripsQueueWriter : public QueueProcessor
+class LedStripsQueueWriter : public M30::QueueProcessor
 {
 public:
     LedStripsQueueWriter(
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        LedStripsQueue& i2cInputQueue, 
+        M30::LedStrips::LedStripsQueue& i2cInputQueue, 
         ApplicationsManager& applicationsManager);
 
     LedStripsQueueWriter(
@@ -43,7 +43,7 @@ public:
     void SendFrameReady();
 
 private:
-    LedStripsQueue& GetLedStripsQueue();
+    M30::LedStrips::LedStripsQueue& GetLedStripsQueue();
 
     ApplicationsManager& _applicationsManager;
 };

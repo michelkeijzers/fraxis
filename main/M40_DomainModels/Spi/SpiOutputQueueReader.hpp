@@ -3,7 +3,7 @@
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/QueueProcessor.hpp"
 
-class SpiOutputQueue;
+namespace M30::Spi { class SpiOutputQueue; }
 
 namespace M90::Assert
 {
@@ -14,11 +14,11 @@ namespace M40::SpiService
 {
     class MicroSdCardDomainModel;
 
-    class SpiOutputQueueReader : public QueueProcessor
+    class SpiOutputQueueReader : public M30::QueueProcessor
     {
     public:
         SpiOutputQueueReader(
-            SpiOutputQueue& spiOutputQueue,
+            M30::Spi::SpiOutputQueue& spiOutputQueue,
             MicroSdCardDomainModel& microSdCard,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
@@ -41,7 +41,7 @@ namespace M40::SpiService
         bool HandleMessage();
 
     private:
-        SpiOutputQueue& GetSpiOutputQueue();
+        M30::Spi::SpiOutputQueue& GetSpiOutputQueue();
 
         MicroSdCardDomainModel& _microSdCard;
     };

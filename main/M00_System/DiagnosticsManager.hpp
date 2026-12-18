@@ -47,7 +47,7 @@ public:
     #pragma pack(pop)
 
     void OnTaskData(
-        Types::ETaskId taskId = Types::ETaskId::ApplicationsTask, 
+        M30::Types::ETaskId taskId = M30::Types::ETaskId::ApplicationsTask, 
         std::chrono::microseconds timeStamp = {}, 
         uint32_t stackSize = 0);
 
@@ -57,14 +57,14 @@ public:
         uint8_t  taskId = 0;
         std::chrono::microseconds timeStamp = {};
         uint8_t  logLevel = 0;
-        std::array<char, DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH> text = {};
+        std::array<char, M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH> text = {};
     };
     #pragma pack(pop)
 
     void OnLogEntry(
-        Types::ETaskId taskId = Types::ETaskId::ApplicationsTask, 
+        M30::Types::ETaskId taskId = M30::Types::ETaskId::ApplicationsTask, 
         std::chrono::microseconds timeStamp = {}, 
-        Types::ELogLevel logLevel = Types::ELogLevel::Debug,
+        M30::Types::ELogLevel logLevel = M30::Types::ELogLevel::Debug,
         const char* text = nullptr);
 
 private:

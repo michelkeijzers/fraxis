@@ -7,25 +7,25 @@ LedStripsQueueWriter::LedStripsQueueWriter(
     M90::Assert::IAssert &assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities,
-    LedStripsQueue& ledStripsQueue, 
+    M30::LedStrips::LedStripsQueue& ledStripsQueue, 
     ApplicationsManager& applicationsManager) 
 :   
-    QueueProcessor(assert, log, stringUtilities),
+    M30::QueueProcessor(assert, log, stringUtilities),
     _applicationsManager(applicationsManager)
 {
     SetQueue(ledStripsQueue);
 }
 
-LedStripsQueue& LedStripsQueueWriter::GetLedStripsQueue()
+M30::LedStrips::LedStripsQueue& LedStripsQueueWriter::GetLedStripsQueue()
 {
-    return static_cast<LedStripsQueue&>(GetQueue());
+    return static_cast<M30::LedStrips::LedStripsQueue&>(GetQueue());
 }
 
 void LedStripsQueueWriter::SendLedStripsBrightness(
     uint8_t brightness)
 {
-    LedStripsQueue::Message message {};
-    message.type = LedStripsQueue::Message::EType::Brightness;
+    M30::LedStrips::LedStripsQueue::Message message {};
+    message.type = M30::LedStrips::LedStripsQueue::Message::EType::Brightness;
     message.brightness.percentage = brightness;
     GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
 }
@@ -37,8 +37,8 @@ void LedStripsQueueWriter::SendPixel(
     uint8_t green, 
     uint8_t blue)
 {
-    LedStripsQueue::Message message {};
-    message.type = LedStripsQueue::Message::EType::Pixel;
+    M30::LedStrips::LedStripsQueue::Message message {};
+    message.type = M30::LedStrips::LedStripsQueue::Message::EType::Pixel;
     message.pixel.xPosition = xPosition;
     message.pixel.yPosition = yPosition;
     message.pixel.red = red;
@@ -49,7 +49,7 @@ void LedStripsQueueWriter::SendPixel(
 
 void LedStripsQueueWriter::SendFrameReady()
 {
-    LedStripsQueue::Message message {};
-    message.type = LedStripsQueue::Message::EType::FrameReady;
+    M30::LedStrips::LedStripsQueue::Message message {};
+    message.type = M30::LedStrips::LedStripsQueue::Message::EType::FrameReady;
     GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
 }

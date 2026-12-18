@@ -5,17 +5,17 @@
 #include <cstdint>
 #include <string>
 
-class SpiOutputQueue;
+namespace M30::Spi { class SpiOutputQueue; }
 class ApplicationsManager;
 
-class SpiOutputQueueWriter : public QueueProcessor
+class SpiOutputQueueWriter : public M30::QueueProcessor
 {
 public:
     SpiOutputQueueWriter(
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        SpiOutputQueue& spiOutputQueue, 
+        M30::Spi::SpiOutputQueue& spiOutputQueue, 
         ApplicationsManager& applicationsManager);
 
     SpiOutputQueueWriter(
@@ -39,7 +39,7 @@ public:
     //    std::string fileName);
 
 private:
-    SpiOutputQueue& GetSpiOutputQueue();
+    M30::Spi::SpiOutputQueue& GetSpiOutputQueue();
 
     ApplicationsManager& _applicationsManager;  
 };

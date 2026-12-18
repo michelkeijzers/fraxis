@@ -5,17 +5,17 @@
 #include "../../M30_Messages/QueueProcessor.hpp"
 #include <array> 
 
-class SevenSegmentsDisplaysQueue;
+namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
 
 namespace M40::SevenSegmentsDisplays
 {
     class Tm1637DomainModel;
 
-    class SevenSegmentsDisplaysQueueReader : public QueueProcessor
+    class SevenSegmentsDisplaysQueueReader : public M30::QueueProcessor
     {
     public:
         SevenSegmentsDisplaysQueueReader(
-            SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
             Tm1637DomainModelArray& tm1637Array,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
@@ -38,10 +38,10 @@ namespace M40::SevenSegmentsDisplays
         bool HandleMessage();
 
     private:
-        SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
     
         Tm1637DomainModel& GetTm1637ById(
-            Types::ETm1637Id tm1637Id);
+            M30::Types::ETm1637Id tm1637Id);
 
         M40::SevenSegmentsDisplays::Tm1637DomainModelArray& _tm1637Array;
     };

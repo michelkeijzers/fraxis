@@ -22,7 +22,7 @@ void DiagnosticsTask::Initialize()
 
 void DiagnosticsTask::Run()
 {
-    GetLog().Entry(Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
+    GetLog().Entry(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
     while (true)
     {
         while (_diagnosticsQueueReader.HandleMessage())
@@ -33,7 +33,7 @@ void DiagnosticsTask::Run()
         _watchDog.CheckTimeouts();
         GetRtosTask().DelayTask(1);
     }
-    GetLog().Exit(Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
+    GetLog().Exit(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
 }
 
 /* static */ void DiagnosticsTask::TaskEntry(

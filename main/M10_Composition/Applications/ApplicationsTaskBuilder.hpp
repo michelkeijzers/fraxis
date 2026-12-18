@@ -3,13 +3,13 @@
 class ApplicationsContext;
 class WatchDog;
 
-class I2cInputQueue;
-class I2cOutputQueue;
-class LedStripsQueue;
-class PassiveBuzzerQueue;
-class SevenSegmentsDisplaysQueue;
-class SpiInputQueue;
-class SpiOutputQueue;
+namespace M30::I2c { class I2cInputQueue; }
+namespace M30::I2c { class I2cOutputQueue; }
+namespace M30::LedStrips { class LedStripsQueue; }
+namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
+namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
+namespace M30::Spi { class SpiInputQueue; }
+namespace M30::Spi { class SpiOutputQueue; }
 
 namespace M80::NvsService
 {
@@ -63,13 +63,13 @@ public:
 
     void Build(
         ApplicationsContext& applicationsContext,
-        I2cInputQueue& i2cInputQueue,
-        I2cOutputQueue& i2cOutputQueue,
-        LedStripsQueue& ledStripsQueue,
-        PassiveBuzzerQueue& passiveBuzzerQueue,
-        SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-        SpiInputQueue& spiInputQueue,
-        SpiOutputQueue& spiOutputQueue,
+        M30::I2c::I2cInputQueue& i2cInputQueue,
+        M30::I2c::I2cOutputQueue& i2cOutputQueue,
+        M30::LedStrips::LedStripsQueue& ledStripsQueue,
+        M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
+        M30::Spi::SpiInputQueue& spiInputQueue,
+        M30::Spi::SpiOutputQueue& spiOutputQueue,
         M81::RtosService::IRtosService& rtosService,
         M80::NvsService::INvsService& nvsService,
         M80::RandomService::IRandomService& randomService,

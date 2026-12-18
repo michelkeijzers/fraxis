@@ -2,10 +2,13 @@
 #include "SevenSegmentsDisplaysQueue.hpp"
 
 
-SevenSegmentsDisplaysQueue::SevenSegmentsDisplaysQueue(
-    M81::RtosQueue::IRtosQueue& rtosQueue)
-:
-    Queue(rtosQueue)
+namespace M30::SevenSegmentsDisplays
 {
-    // No functionality required
+    SevenSegmentsDisplaysQueue::SevenSegmentsDisplaysQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue)
+    :
+        Queue(rtosQueue)
+    {
+        // No functionality required
+    }
 }

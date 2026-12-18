@@ -18,11 +18,11 @@ public:
     void Tick() override;
 
     void OnJoystickDirectionChanged(
-        Types::EJoystickId id, 
-        Types::EJoystickDirection direction) override;
+        M30::Types::EJoystickId id, 
+        M30::Types::EJoystickDirection direction) override;
 
     void OnJoystickButtonChanged(
-        Types::EJoystickId id, 
+        M30::Types::EJoystickId id, 
         bool state) override;
     
     void OnSystemButtonChanged(

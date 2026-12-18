@@ -36,7 +36,7 @@ namespace M60::SpiService
         uint8_t port)
     {
         _assert.IsTrue(
-            Types::ETaskId::SpiTask, GetSpi().IsValidPort(port), "SPI Port should be xxx");
+            M30::Types::ETaskId::SpiTask, GetSpi().IsValidPort(port), "SPI Port should be xxx");
         // NOSONAR TODO SPI
     }
 
@@ -44,11 +44,11 @@ namespace M60::SpiService
     {
         //_csPin = -1; // NOSONAR TODO SPI
         _assert.IsTrue(
-            Types::ETaskId::SpiTask,
+            M30::Types::ETaskId::SpiTask,
             GetSpi().ParamConfig(_port, _mosiPin, _misoPin, _sclkPin, _frequency),
             "Failed to param config");
         _assert.IsTrue(
-            Types::ETaskId::SpiTask,
+            M30::Types::ETaskId::SpiTask,
             GetSpi().DriverInstall(_port),
             "Failed to install SPI driver");
 
@@ -62,9 +62,9 @@ namespace M60::SpiService
     //     size_t length)
     // {
     //     _assertIsTrue(
-    //         Types::ETaskId::SpiTask, IsInitialized());
+    //         M30::Types::ETaskId::SpiTask, IsInitialized());
     //     _assertIsTrue(
-    //         Types::ETaskId::SpiTask, 
+    //         M30::Types::ETaskId::SpiTask, 
     //         //GetI2c().MasterWriteToDevice(_port, deviceAddress, data, length, 1000), 
     //         "Failed to write to device");
     // }
@@ -75,9 +75,9 @@ namespace M60::SpiService
     //     size_t length)
     // {
     //     _assertIsTrue(
-    //         Types::ETaskId::I2cTask, IsInitialized());
+    //         M30::Types::ETaskId::I2cTask, IsInitialized());
     //     _assertIsTrue(
-    //         Types::ETaskId::I2cTask, 
+    //         M30::Types::ETaskId::I2cTask, 
     //         GetI2c().MasterReadFromDevice(_port, deviceAddress, data, length, 1000), 
     //         "Failed to read from device");
     // }

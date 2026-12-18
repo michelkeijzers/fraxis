@@ -20,7 +20,7 @@ namespace M90::Assert
     }
 
     void Assert::Fail(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::string_view message,
         std::source_location sourceLocation)
     {
@@ -30,17 +30,17 @@ namespace M90::Assert
             std::string( // NOSONAR ESP32 has unreliable std::format
                 sourceLocation.file_name()) + ":" +
             std::to_string(sourceLocation.line()), // NOSONAR ESP32 has unreliable std::format
-            Types::ELogLevel::Critical);
+            M30::Types::ELogLevel::Critical);
         _log.Text(
             taskId,
             std::string(ASSERT) + std::string(message) + "!",
-            Types::ELogLevel::Critical);
+            M30::Types::ELogLevel::Critical);
         Halt();
 #endif // ASSERTS_ENABLED
     }
 
     void Assert::IsTrue(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         bool condition,
         std::string_view message,
         std::source_location sourceLocation)
@@ -53,18 +53,18 @@ namespace M90::Assert
                 std::string( // NOSONAR ESP32 has unreliable std::format
                     sourceLocation.file_name()) + ":" +
                 std::to_string(sourceLocation.line()), // NOSONAR ESP32 has unreliable std::format
-                Types::ELogLevel::Critical);
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId,
                 std::string(ASSERT) + std::string(message) + "!",
-                Types::ELogLevel::Critical);
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
     }
 
     void Assert::IsFalse(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         bool condition,
         std::string_view message,
         std::source_location sourceLocation)
@@ -78,19 +78,19 @@ namespace M90::Assert
                                                                 // instead of format
                 std::to_string(sourceLocation.line()),  // NOSONAR S6185: std::string instead of 
                                                         // format
-                Types::ELogLevel::Critical);
+                M30::Types::ELogLevel::Critical);
 
             _log.Text(
                 taskId,
                 std::string(ASSERT) + std::string(message) + "!",
-                Types::ELogLevel::Critical);
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
     }
 
     void Assert::IsNotNullptr(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         void* pointer, // NOSONAR: meant to handle any type
         std::string_view variableName,
         std::source_location sourceLocation)
@@ -102,7 +102,7 @@ namespace M90::Assert
     }
 
     void Assert::IsNotNullptr(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         const void* pointer, // NOSONAR: meant to handle any type
         std::string_view variableName,
         std::source_location sourceLocation)
@@ -116,18 +116,18 @@ namespace M90::Assert
                                                                 // instead of format
                 std::to_string(sourceLocation.line()),  // NOSONAR S1685 : std::string instead of 
                                                         // format
-                Types::ELogLevel::Critical);
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId,
                 std::string(ASSERT) + std::string(variableName) + " is nullptr!",
-                Types::ELogLevel::Critical);
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
     }
 
     void Assert::IsEsp32Pin(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         uint8_t pin,
         std::string_view message,
         std::source_location sourceLocation)
@@ -159,20 +159,20 @@ namespace M90::Assert
                 std::string(sourceLocation.file_name()) + ":" + // NOSONAR S6185: std::string 
                                                                 // instead of format
                 std::to_string(sourceLocation.line()),  // NOSONAR: std::string instead of format
-                Types::ELogLevel::Critical);
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId,
                 std::string(ASSERT) + "Do not use pin" + // NOSONAR : std::string instead of format
                 std::to_string(pin) // NOSONAR ESP32 has unreliable std::format
                 + "on ESP32 S3! " +
-                std::string(message), Types::ELogLevel::Critical);
+                std::string(message), M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
     }
 
     void Assert::IsBetween(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         uint32_t value,
         uint32_t minValueIncluding,
         uint32_t maxValueExcluding,
@@ -188,7 +188,7 @@ namespace M90::Assert
     }
 
     void Assert::AreUnique(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         std::span<uint8_t> span,
         std::string_view message,
         std::source_location sourceLocation)
@@ -223,7 +223,7 @@ namespace M90::Assert
     }
 
     void Assert::Equals(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         uint32_t real,
         uint32_t expected,
         std::string_view variableName,
@@ -248,7 +248,7 @@ namespace M90::Assert
     }
 
     void Assert::Equals(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         int real,
         int expected,
         std::string_view variableName,
@@ -272,7 +272,7 @@ namespace M90::Assert
 #endif // ASSERTS_ENABLED
     }
     void Assert::NotEquals(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         uint32_t real,
         uint32_t expected,
         std::string_view variableName,
@@ -300,7 +300,7 @@ namespace M90::Assert
     }
 
     void Assert::IsNot0(
-        Types::ETaskId taskId,
+        M30::Types::ETaskId taskId,
         uint32_t real,
         std::string_view variableName,
         std::source_location sourceLocation)

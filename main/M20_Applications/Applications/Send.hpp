@@ -38,7 +38,7 @@ public:
         QueueWriters& queueWriters);
 
     void Led(
-        Types::ELedId ledId, bool state);
+        M30::Types::ELedId ledId, bool state);
     
     ///   @} MCP23017
 
@@ -61,19 +61,19 @@ public:
     /// @defgroup TM1637 @{
 
     void Tm1637Enable(
-        Types::ETm1637Id tm1637Id,
+        M30::Types::ETm1637Id tm1637Id,
         bool enable);
 
     void Tm1637Brightness(
-        Types::ETm1637Id tm1637Id,
+        M30::Types::ETm1637Id tm1637Id,
         uint8_t brightness);
         
     void Value(
-        Types::ETm1637Id tm1637Id, 
+        M30::Types::ETm1637Id tm1637Id, 
         uint32_t value);
 
     void Time(
-        Types::ETm1637Id tm1637Id, 
+        M30::Types::ETm1637Id tm1637Id, 
         uint8_t first, 
         uint8_t second);
     

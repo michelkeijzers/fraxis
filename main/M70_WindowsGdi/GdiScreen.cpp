@@ -70,7 +70,7 @@ namespace M70
             mcp23017DeviceModel,
             assert,
             *this,
-            Types::EJoystickId::Player1,
+            M30::Types::EJoystickId::Player1,
             Components::GdiAtariJoystick::BitNumbers
             {
                 DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP,
@@ -85,7 +85,7 @@ namespace M70
             mcp23017DeviceModel,
             assert,
             *this,
-            Types::EJoystickId::Player2,
+            M30::Types::EJoystickId::Player2,
             Components::GdiAtariJoystick::BitNumbers
             {
                 DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP,
@@ -175,11 +175,11 @@ namespace M70
         _gdiPlayer1Led.SetDeviceModel(mcp23017DeviceModel);
         _gdiPlayer2Led.SetDeviceModel(mcp23017DeviceModel);
         _gdiTm1637CentralPanel.SetDeviceModel(
-            *tm1637DeviceModelArray[static_cast<uint8_t>(Types::ETm1637Id::CentralPanel)]);
+            *tm1637DeviceModelArray[static_cast<uint8_t>(M30::Types::ETm1637Id::CentralPanel)]);
         _gdiTm1637Player1.SetDeviceModel(
-            *tm1637DeviceModelArray[static_cast<uint8_t>(Types::ETm1637Id::Player1)]);
+            *tm1637DeviceModelArray[static_cast<uint8_t>(M30::Types::ETm1637Id::Player1)]);
         _gdiTm1637Player2.SetDeviceModel(
-            *tm1637DeviceModelArray[static_cast<uint8_t>(Types::ETm1637Id::Player2)]);
+            *tm1637DeviceModelArray[static_cast<uint8_t>(M30::Types::ETm1637Id::Player2)]);
 
     }
 
@@ -198,23 +198,23 @@ namespace M70
     }
 
     void GdiScreen::TriggerJoystickSwitch(
-        Types::EJoystickId id,
+        M30::Types::EJoystickId id,
         Components::GdiAtariJoystick::ESwitchBitNumber switchBitNumber,
         bool state)
     {
         Components::GdiAtariJoystick* joystick = nullptr;
         switch (id)
         {
-        case  Types::EJoystickId::Player1:
+        case  M30::Types::EJoystickId::Player1:
             joystick = &_gdiAtariJoystickPlayer1;
             break;
 
-        case Types::EJoystickId::Player2:
+        case M30::Types::EJoystickId::Player2:
             joystick = &_gdiAtariJoystickPlayer2;
             break;
 
         default:
-            _assert.Fail(Types::ETaskId::Windows, "Illegal joystick");
+            _assert.Fail(M30::Types::ETaskId::Windows, "Illegal joystick");
         }
         joystick->TriggerSwitch(switchBitNumber, state);
     }

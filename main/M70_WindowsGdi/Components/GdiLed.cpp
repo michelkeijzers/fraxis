@@ -122,7 +122,7 @@ namespace M70::Components
                 break;
 
             default:
-                _assert.Fail(Types::ETaskId::System, "Illegal color");
+                _assert.Fail(M30::Types::ETaskId::System, "Illegal color");
                 break;
             }
         }

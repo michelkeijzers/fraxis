@@ -80,18 +80,18 @@ void I2cContext::SetTask(
 
 // Queues
 
-I2cInputQueue& I2cContext::GetInputQueue()
+M30::I2c::I2cInputQueue& I2cContext::GetInputQueue()
 {
     return *_inputQueue;
 }
 
-I2cOutputQueue& I2cContext::GetOutputQueue()
+M30::I2c::I2cOutputQueue& I2cContext::GetOutputQueue()
 {
     return *_outputQueue;
 }
 
 void I2cContext::SetInputQueue(
-    std::unique_ptr<I2cInputQueue> queue)
+    std::unique_ptr<M30::I2c::I2cInputQueue> queue)
 {
     _inputQueue = std::move(queue);
 }
@@ -103,7 +103,7 @@ void I2cContext::SetRtosInputQueue(
 }
 
 void I2cContext::SetOutputQueue(
-    std::unique_ptr<I2cOutputQueue> queue)
+    std::unique_ptr<M30::I2c::I2cOutputQueue> queue)
 {
     _outputQueue = std::move(queue);
 }
@@ -114,7 +114,7 @@ void I2cContext::SetRtosOutputQueue(
     _rtosOutputQueue = std::move(queue);
 }
 
-// Queue readers/writers
+// M30::Queue readers/writers
 
 M40::I2c::I2cInputQueueWriter& I2cContext::GetInputQueueWriter()
 {

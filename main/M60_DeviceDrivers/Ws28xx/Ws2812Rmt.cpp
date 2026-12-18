@@ -21,13 +21,13 @@ namespace M60::Ws28xx
     Ws2812Rmt::~Ws2812Rmt()
     {
         _assert.Equals(
-            Types::ETaskId::LedStripsTask, 
+            M30::Types::ETaskId::LedStripsTask, 
             _rmtService.DelEncoder(),
             ESP_OK, 
             "Failed to delete RMT encoder");
 
         _assert.Equals(
-            Types::ETaskId::LedStripsTask, 
+            M30::Types::ETaskId::LedStripsTask, 
             _rmtService.DelChannel(),
             ESP_OK,
             "Failed to delete RMT channel");
@@ -35,7 +35,7 @@ namespace M60::Ws28xx
 
     void Ws2812Rmt::Initialize()
     {
-        using enum Types::ETaskId;
+        using enum M30::Types::ETaskId;
 
         _assert.Equals(
             LedStripsTask, _rmtService.NewTxChannel(_pin), ESP_OK, "Failed to create RMT channel");
@@ -58,7 +58,7 @@ namespace M60::Ws28xx
 
         const size_t symbolCount = _symbol_buffer.size();
         rmt_symbol_word_t* symbols = _symbol_buffer.data();
-        _assert.IsNotNullptr(Types::ETaskId::LedStripsTask, symbols, "safeSymbols");
+        _assert.IsNotNullptr(M30::Types::ETaskId::LedStripsTask, symbols, "safeSymbols");
         size_t idx = 0;
 
         for (uint16_t led = 0; led < _led_count; ++led)
@@ -83,7 +83,7 @@ namespace M60::Ws28xx
 
         // Reset pulse
         _assert.IsBetween(
-            Types::ETaskId::LedStripsTask, 
+            M30::Types::ETaskId::LedStripsTask, 
             static_cast<uint32_t>(idx), 
             0, 
             static_cast<uint32_t>(symbolCount), 
@@ -95,16 +95,16 @@ namespace M60::Ws28xx
         symbols[idx].level1 = 0;
 
         _assert.IsNotNullptr(
-            Types::ETaskId::LedStripsTask, symbols, "symbols buffer is null");
+            M30::Types::ETaskId::LedStripsTask, symbols, "symbols buffer is null");
 
         _assert.Equals(
-            Types::ETaskId::LedStripsTask,
+            M30::Types::ETaskId::LedStripsTask,
             _rmtService.Transmit(symbols, symbolCount * sizeof(rmt_symbol_word_t)),
             ESP_OK,
             "Failed to transmit symbols");
 
         _assert.Equals(
-            Types::ETaskId::LedStripsTask,
+            M30::Types::ETaskId::LedStripsTask,
             _rmtService.TxWaitAllDone(),
             ESP_OK,
             "Failed to wait for transmission to complete");

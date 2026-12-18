@@ -7,7 +7,7 @@ namespace M81::RtosQueue
 #include <memory>
 
 class DiagnosticsTask;
-class DiagnosticsQueue;
+namespace M30::Diagnostics { class DiagnosticsQueue; }
 class DiagnosticsQueueReader;
 class DiagnosticsQueueWriter;
 class DiagnosticsManager;
@@ -27,10 +27,10 @@ public:
     void SetTask(
         std::unique_ptr<DiagnosticsTask> task);
 
-    DiagnosticsQueue& GetQueue();
+    M30::Diagnostics::DiagnosticsQueue& GetQueue();
 
     void SetQueue(
-        std::unique_ptr<DiagnosticsQueue> queue);
+        std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> queue);
 
     void SetRtosQueue(
         std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
@@ -58,7 +58,7 @@ public:
 private:
     std::unique_ptr<DiagnosticsTask> _task;
 
-    std::unique_ptr<DiagnosticsQueue> _queue;
+    std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> _queue;
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 

@@ -24,9 +24,9 @@ QueuesContext::~QueuesContext() = default;
 void QueuesContext::Set( // NOSONAR S107: >= 7 parameters
     std::unique_ptr<I2sInputQueue> i2sInputQueue,
     std::unique_ptr<I2sOutputQueue> i2sOutputQueue,
-    std::unique_ptr<SpiInputQueue> spiInputQueue,
-    std::unique_ptr<SpiOutputQueue> spiOutputQueue,
-    std::unique_ptr<DiagnosticsQueue> diagnosticsQueue,
+    std::unique_ptr<M30::Spi::SpiInputQueue> spiInputQueue,
+    std::unique_ptr<M30::Spi::SpiOutputQueue> spiOutputQueue,
+    std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> diagnosticsQueue,
     std::unique_ptr<DiagnosticsQueueWriter> diagnosticsQueueWriter)
 {
     _i2sInputQueue = std::move(i2sInputQueue);
@@ -47,17 +47,17 @@ I2sOutputQueue& QueuesContext::GetI2sOutputQueue()
     return *_i2sOutputQueue;
 }
 
-SpiInputQueue& QueuesContext::GetSpiInputQueue()
+M30::Spi::SpiInputQueue& QueuesContext::GetSpiInputQueue()
 {
     return *_spiInputQueue; 
 }
 
-SpiOutputQueue& QueuesContext::GetSpiOutputQueue() 
+M30::Spi::SpiOutputQueue& QueuesContext::GetSpiOutputQueue() 
 {
     return *_spiOutputQueue; 
 }
 
-DiagnosticsQueue& QueuesContext::GetDiagnosticsQueue() 
+M30::Diagnostics::DiagnosticsQueue& QueuesContext::GetDiagnosticsQueue() 
 {
     return *_diagnosticsQueue; 
 }
