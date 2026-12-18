@@ -1,3 +1,8 @@
+// @file I2cOutputQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2cOutputQueueWriter.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../M30_Messages/Types.hpp"

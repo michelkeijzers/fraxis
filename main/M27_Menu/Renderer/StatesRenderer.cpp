@@ -1,3 +1,8 @@
+// @file StatesRenderer.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "StatesRenderer.hpp"
 #include "Renderer.hpp"
 #include "../../M20_Applications/Applications/ApplicationsInfo.hpp"

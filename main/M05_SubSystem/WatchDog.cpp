@@ -1,3 +1,8 @@
+// @file WatchDog.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "WatchDog.hpp"
 #include "DiagnosticsManager.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"

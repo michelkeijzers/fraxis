@@ -1,3 +1,8 @@
+// @file Renderer.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Renderer.hpp"
 #include "StatesRenderer.hpp"
 #include "../../M20_Applications/Games/Game.hpp"

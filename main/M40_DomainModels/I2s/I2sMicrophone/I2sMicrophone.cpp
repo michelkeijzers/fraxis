@@ -1,3 +1,8 @@
+// @file I2sMicrophone.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2sMicrophone.hpp"
 #include "../../../M50_DeviceModels/I2s/Inmp1441/IInmp1441DeviceModel.hpp"
 

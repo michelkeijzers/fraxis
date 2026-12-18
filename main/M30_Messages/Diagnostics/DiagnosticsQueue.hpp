@@ -1,3 +1,8 @@
+// @file DiagnosticsQueue.hpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
 #include "../LedStrips/Color.hpp"

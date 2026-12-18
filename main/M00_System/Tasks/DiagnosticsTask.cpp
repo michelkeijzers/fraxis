@@ -1,3 +1,8 @@
+// @file DiagnosticsTask.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "DiagnosticsTask.hpp"
 #include "../DeviceSettings.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"

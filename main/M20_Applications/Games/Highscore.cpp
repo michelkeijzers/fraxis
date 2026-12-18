@@ -1,3 +1,8 @@
+// @file Highscore.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Highscore.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
 #include <cstring>

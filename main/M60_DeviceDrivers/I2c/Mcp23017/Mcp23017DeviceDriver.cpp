@@ -1,3 +1,8 @@
+// @file Mcp23017DeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Mcp23017DeviceDriver.hpp"
 #include "Mcp23017InterruptHandler.hpp"
 #include "Mcp23017Registers.hpp"

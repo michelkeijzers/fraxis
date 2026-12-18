@@ -1,3 +1,8 @@
+// @file Mcp23017Registers.hpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
     // MCP23017 register map

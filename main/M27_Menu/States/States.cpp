@@ -1,3 +1,8 @@
+// @file States.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "States.hpp"
 #include "../MenuApplication.hpp"
 #include "../../M20_Applications/Games/Highscores.hpp"

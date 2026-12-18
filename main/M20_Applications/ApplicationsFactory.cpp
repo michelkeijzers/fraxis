@@ -1,3 +1,8 @@
+// @file ApplicationsFactory.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "ApplicationsFactory.hpp"
 #include "../M21_Games/Pong/Pong.hpp"
 #include "../M24_Utilities/AutoRun/AutoRun.hpp"

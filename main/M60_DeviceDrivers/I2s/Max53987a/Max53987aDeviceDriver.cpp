@@ -1,3 +1,8 @@
+// @file Max53987aDeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Max53987aDeviceDriver.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../../M30_Messages/Types.hpp"

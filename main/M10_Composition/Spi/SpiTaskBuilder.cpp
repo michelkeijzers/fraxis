@@ -1,3 +1,8 @@
+// @file SpiTaskBuilder.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "SpiTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"

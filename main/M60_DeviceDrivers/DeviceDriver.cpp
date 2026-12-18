@@ -1,5 +1,6 @@
 // @file DeviceDriver.cpp
-// Copyright (c) 2026 Michel Keijzers
+// @author Michel Keijzers
+// @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
  
 #include "DeviceDriver.hpp"

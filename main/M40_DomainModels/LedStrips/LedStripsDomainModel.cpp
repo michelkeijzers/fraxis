@@ -1,3 +1,8 @@
+// @file LedStripsDomainModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "LedStripsDomainModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../M90_Utilities/Algorithm/Algorithm.hpp"

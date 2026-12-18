@@ -1,3 +1,8 @@
+// @file IoPinsDomainModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "IoPinsDomainModel.hpp"
 #include "Joystick.hpp"
 #include "Led.hpp" 

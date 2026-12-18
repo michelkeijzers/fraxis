@@ -1,3 +1,8 @@
+// @file GdiLcd2004.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "GdiLcd2004.hpp"
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"

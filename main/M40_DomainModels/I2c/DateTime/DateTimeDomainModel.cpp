@@ -1,3 +1,8 @@
+// @file DateTimeDomainModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "DateTimeDomainModel.hpp"
 #include "../../../M50_DeviceModels/I2c/Ds3231/IDs3231DeviceModel.hpp"
 

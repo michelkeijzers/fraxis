@@ -1,3 +1,8 @@
+// @file Ws2812Rmt.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Ws2812Rmt.hpp"
 #include "../../M80_Services/RmtService/RmtService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"

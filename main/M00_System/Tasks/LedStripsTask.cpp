@@ -1,3 +1,8 @@
+// @file LedStripsTask.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "LedStripsTask.hpp"
 
 #include "../../M90_Utilities/Log/ILog.hpp"

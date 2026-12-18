@@ -1,3 +1,8 @@
+// @file SpiDeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "SpiDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M80_Services/SpiService/ISpiService.hpp"

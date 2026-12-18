@@ -1,3 +1,8 @@
+// @file GdiTm1637.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "GdiTm1637.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/ITm1637DeviceModel.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"

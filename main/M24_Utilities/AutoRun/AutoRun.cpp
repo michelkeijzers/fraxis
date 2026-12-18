@@ -1,3 +1,8 @@
+// @file AutoRun.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "AutoRun.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"
 #include "../../M30_Messages/Types.hpp"

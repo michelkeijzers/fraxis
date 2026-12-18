@@ -1,3 +1,8 @@
+// @file PassiveBuzzerTaskDeviceDriversDelegate.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 
 namespace M60::PassiveBuzzer

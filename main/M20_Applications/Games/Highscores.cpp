@@ -1,3 +1,8 @@
+// @file Highscores.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Highscores.hpp"
 
 namespace M20::Games

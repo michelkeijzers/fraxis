@@ -1,3 +1,8 @@
+// @file PassiveBuzzerTask.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "PassiveBuzzerTask.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"

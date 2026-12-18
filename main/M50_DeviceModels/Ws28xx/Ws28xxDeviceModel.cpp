@@ -1,3 +1,8 @@
+// @file Ws28xxDeviceModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Ws28xxDeviceModel.hpp"
 #include "GrbBufferFiller.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"

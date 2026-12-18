@@ -1,3 +1,8 @@
+// @file SpiInputQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "SpiInputQueueWriter.hpp"
 #include "MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"   

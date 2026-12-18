@@ -1,3 +1,8 @@
+// @file Ws28xxDeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Ws28xxDeviceDriver.hpp"
 #include "Ws2812Rmt.hpp"
 #include "../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"

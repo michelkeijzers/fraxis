@@ -1,3 +1,8 @@
+// @file Builder.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Builder.hpp"
 #include "../M00_System/Tasks/I2cTask.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"

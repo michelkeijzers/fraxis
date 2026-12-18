@@ -1,3 +1,8 @@
+// @file I2cInputQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2cInputQueueWriter.hpp"
 #include "IoPins/IoPinsDomainModel.hpp"
 #include "IoPins/IJoystick.hpp"

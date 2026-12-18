@@ -1,3 +1,8 @@
+// @file GdiAtariJoystick.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "GdiAtariJoystick.hpp"
 #include "../GdiScreen.hpp" 
 #include "../../M50_DeviceModels/I2c/Mcp23017/IMcp23017DeviceModel.hpp"

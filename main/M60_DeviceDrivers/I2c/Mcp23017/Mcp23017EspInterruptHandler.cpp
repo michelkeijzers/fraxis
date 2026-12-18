@@ -1,3 +1,8 @@
+// @file Mcp23017EspInterruptHandler.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #ifdef ESP_PLATFORM
 
 /// @brief This file is the implementation of the ESP MCP23017 InterruptHandler.

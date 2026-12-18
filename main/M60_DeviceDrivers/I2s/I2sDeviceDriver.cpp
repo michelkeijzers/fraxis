@@ -1,3 +1,8 @@
+// @file I2sDeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2sDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M80_Services/I2sService/II2sService.hpp"

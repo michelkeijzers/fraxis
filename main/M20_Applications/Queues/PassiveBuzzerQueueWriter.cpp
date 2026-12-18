@@ -1,3 +1,8 @@
+// @file PassiveBuzzerQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "PassiveBuzzerQueueWriter.hpp"
 #include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M30_Messages/Types.hpp"

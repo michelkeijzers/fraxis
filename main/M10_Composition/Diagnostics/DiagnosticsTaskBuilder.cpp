@@ -1,3 +1,8 @@
+// @file DiagnosticsTaskBuilder.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "DiagnosticsTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueReader.hpp"

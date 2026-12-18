@@ -1,3 +1,8 @@
+// @file SettingsStates.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "SettingsStates.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"

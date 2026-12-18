@@ -1,3 +1,8 @@
+// @file ApplicationsTask.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "ApplicationsTask.hpp"
 #include "../M80_Services/RandomService/IRandomService.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"

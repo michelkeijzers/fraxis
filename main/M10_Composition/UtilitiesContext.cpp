@@ -1,3 +1,8 @@
+// @file UtilitiesContext.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "UtilitiesContext.hpp"
 #include "../M90_Utilities/Algorithm/IAlgorithm.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp"

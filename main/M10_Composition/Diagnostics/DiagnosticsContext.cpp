@@ -1,3 +1,8 @@
+// @file DiagnosticsContext.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "DiagnosticsContext.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueReader.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"

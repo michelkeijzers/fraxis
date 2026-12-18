@@ -1,3 +1,8 @@
+// @file I2cDeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2cDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
 #include "../../M80_Services/I2cService/I2cService.hpp"

@@ -1,3 +1,8 @@
+// @file I2s.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2s.hpp"
 #include "../../M50_DeviceModels/I2s/I2sDeviceModel.hpp"
 

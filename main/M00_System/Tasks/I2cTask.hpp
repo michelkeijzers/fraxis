@@ -1,3 +1,8 @@
+// @file I2cTask.hpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"

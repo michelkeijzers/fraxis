@@ -1,3 +1,8 @@
+// @file Ds3231DeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Ds3231DeviceDriver.hpp"
 #include "../../I2c/I2cDeviceDriver.hpp"
 #include "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"

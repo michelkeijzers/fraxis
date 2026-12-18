@@ -1,3 +1,8 @@
+// @file Joystick.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Joystick.hpp"
 #include "../IoPins/IoPinsDomainModel.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"

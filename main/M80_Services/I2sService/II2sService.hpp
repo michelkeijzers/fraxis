@@ -1,4 +1,4 @@
-// @file I2sService.hpp
+// @file II2sService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 

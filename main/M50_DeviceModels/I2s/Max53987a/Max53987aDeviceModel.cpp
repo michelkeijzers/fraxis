@@ -1,3 +1,8 @@
+// @file Max53987aDeviceModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Max53987aDeviceModel.hpp"
 
 namespace M50::I2s

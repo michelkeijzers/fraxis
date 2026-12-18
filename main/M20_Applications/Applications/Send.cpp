@@ -1,3 +1,8 @@
+// @file Send.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Send.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"

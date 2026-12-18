@@ -1,3 +1,8 @@
+// @file Ws28xxTaskDeviceDriversDelegate.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Ws28xxTaskDeviceDriversDelegate.hpp"
 #include "Ws28xxDeviceDriver.hpp"
 

@@ -1,3 +1,8 @@
+// @file ApplicationsTaskBuilder.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "ApplicationsTaskBuilder.hpp"
 #include "../../M20_Applications/ApplicationsTask.hpp"
 #include "../../M81_RtosServices/RtosService/IRtosService.hpp"

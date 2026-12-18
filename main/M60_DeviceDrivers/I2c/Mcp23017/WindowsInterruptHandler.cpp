@@ -1,3 +1,8 @@
+// @file WindowsInterruptHandler.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 /// @brief This file is the implementation of the Windows MCP23017 InterruptHandler.
 
 #include "Mcp23017DeviceDriver.hpp"

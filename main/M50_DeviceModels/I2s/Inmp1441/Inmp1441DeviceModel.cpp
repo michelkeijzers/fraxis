@@ -1,3 +1,8 @@
+// @file Inmp1441DeviceModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Inmp1441DeviceModel.hpp"
 
 namespace M50::I2s

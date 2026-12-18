@@ -1,3 +1,8 @@
+// @file I2cOutputQueueReader.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2cOutputQueueReader.hpp"
 #include "IoPins/IoPinsDomainModel.hpp"
 #include "Lcd2004/Lcd2004DomainModel.hpp"

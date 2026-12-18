@@ -1,3 +1,8 @@
+// @file Tm1637DeviceModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Tm1637DeviceModel.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../../M90_Utilities/Log/Log.hpp"

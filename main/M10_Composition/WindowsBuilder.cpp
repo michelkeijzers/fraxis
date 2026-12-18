@@ -1,3 +1,8 @@
+// @file WindowsBuilder.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "WindowsBuilder.hpp"
 
 #include "../M80_Services/GpioService/WindowsGpioService.hpp"

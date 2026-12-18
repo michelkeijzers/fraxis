@@ -1,3 +1,8 @@
+// @file Mcp23017DeviceModel.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Mcp23017DeviceModel.hpp"
 #include "../../../M30_Messages/Types.hpp"
 #include "../../../M90_Utilities/Assert/Assert.hpp"

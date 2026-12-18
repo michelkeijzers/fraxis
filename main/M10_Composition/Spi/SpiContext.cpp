@@ -1,3 +1,8 @@
+// @file SpiContext.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "SpiContext.hpp"
 #include "../../M00_System/Tasks/SpiTask.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"

@@ -1,3 +1,8 @@
+// @file I2sDac.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2sDac.hpp"
 #include "../../../M50_DeviceModels/I2s/Max53987a/Max53987aDeviceModel.hpp"
 

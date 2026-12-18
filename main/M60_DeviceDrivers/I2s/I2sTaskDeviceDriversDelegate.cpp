@@ -1,3 +1,8 @@
+// @file I2sTaskDeviceDriversDelegate.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2sTaskDeviceDriversDelegate.hpp"
 
 namespace M60::I2s

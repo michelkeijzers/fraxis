@@ -1,3 +1,8 @@
+// @file DiagnosticsQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "DiagnosticsQueueWriter.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"  
 #include "../../M30_Messages/Types.hpp"

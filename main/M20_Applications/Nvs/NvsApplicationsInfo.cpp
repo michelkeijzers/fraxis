@@ -1,3 +1,8 @@
+// @file NvsApplicationsInfo.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "NvsApplicationsInfo.hpp"
 #include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M80_Services/NvsService/INvsService.hpp"

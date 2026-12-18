@@ -1,3 +1,8 @@
+// @file IWs28xxDeviceDriver.hpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
 namespace M60::Ws28xx

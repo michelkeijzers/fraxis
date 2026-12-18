@@ -1,3 +1,8 @@
+// @file Led.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Led.hpp"
 #include "IoPinsDomainModel.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"

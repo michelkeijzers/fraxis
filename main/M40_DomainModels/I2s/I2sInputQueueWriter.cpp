@@ -1,3 +1,8 @@
+// @file I2sInputQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2sInputQueueWriter.hpp"
 #include "I2sDac/I2sDac.hpp"
 #include "I2sMicrophone/I2sMicrophone.hpp"

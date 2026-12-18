@@ -1,3 +1,8 @@
+// @file LedStripsQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "LedStripsQueueWriter.hpp"
 #include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"

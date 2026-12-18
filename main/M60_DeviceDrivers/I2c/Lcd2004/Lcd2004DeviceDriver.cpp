@@ -1,3 +1,8 @@
+// @file Lcd2004DeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Lcd2004DeviceDriver.hpp"
 
 #include "../../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"

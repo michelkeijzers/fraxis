@@ -1,3 +1,8 @@
+// @file SevenSegmentsDisplaysQueueReader.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "SevenSegmentsDisplaysQueueReader.hpp"
 #include "../SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"

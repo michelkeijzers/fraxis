@@ -1,3 +1,8 @@
+// @file SevenSegmentsDisplaysQueueWriter.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "SevenSegmentsDisplaysQueueWriter.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M30_Messages/Types.hpp"

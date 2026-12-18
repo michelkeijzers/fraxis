@@ -1,3 +1,8 @@
+// @file LedStripsQueueReader.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "LedStripsQueueReader.hpp"
 #include "LedStripsDomainModel.hpp"
 #include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"

@@ -1,3 +1,8 @@
+// @file IMax53987aDeviceDriver.hpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #pragma once
 
 // Do not remove cstddef, needed for size_t in ESP build.

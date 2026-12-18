@@ -1,3 +1,8 @@
+// @file I2sOutputQueueReader.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "I2sOutputQueueReader.hpp"
 #include "../../M30_Messages/I2s/I2sOutputQueue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"

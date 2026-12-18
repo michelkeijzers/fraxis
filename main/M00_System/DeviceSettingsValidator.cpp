@@ -1,3 +1,8 @@
+// @file DeviceSettingsValidator.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 // Keep next line before #ifdef ASSERTS_ENABLED (the definition is defined in the .hpp file).
 #include "DeviceSettingsValidator.hpp"
 

@@ -1,3 +1,8 @@
+// @file Tm1637DeviceDriver.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "Tm1637DeviceDriver.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M80_Services/GpioService/GpioService.hpp"
