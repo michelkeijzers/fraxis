@@ -9345,7 +9345,7 @@
 				)
 			)
 		)
-		(property "Value" "5V Sub Bus"
+		(property "Value" "5V 5x72 Matrix"
 			(at 3.75 7.8 90)
 			(layer "F.Fab")
 			(uuid "0183f958-9c0e-409e-a7f8-cffdecd2e4ca")
@@ -11630,7 +11630,7 @@
 				)
 			)
 		)
-		(property "Value" "5V Main Ledstrips Bus"
+		(property "Value" "5V 16x16 Matrices"
 			(at 3.75 7.8 90)
 			(layer "F.Fab")
 			(uuid "3a90dd7a-aba4-4d12-822d-c356962b858b")

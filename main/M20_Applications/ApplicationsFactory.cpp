@@ -1,6 +1,6 @@
 #include "ApplicationsFactory.hpp"
-#include "../M21_Games/Pong.hpp"
-#include "../M24_Utilities/AutoRun.hpp"
+#include "../M21_Games/Pong/Pong.hpp"
+#include "../M24_Utilities/AutoRun/AutoRun.hpp"
 #include "../M27_Menu/MenuApplication.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp"
 #include "ApplicationArena.hpp"
@@ -24,16 +24,16 @@ namespace M20
             break;
 
         case EApplicationId::Pong:
-            return {new (arena.GetMemory().data()) Pong(
+            return {new (arena.GetMemory().data()) M21::Pong::Pong(
                         randomService, stringUtilities, applicationsManager),
 
-                   & DestroyApplication<Pong>};
+                   & DestroyApplication<M21::Pong::Pong>};
 
         case EApplicationId::AutoRun:
-            return {new (arena.GetMemory().data()) AutoRun(
+            return {new (arena.GetMemory().data()) M24::AutoRun::AutoRun(
                         randomService, stringUtilities, applicationsManager),
 
-                   & DestroyApplication<AutoRun>};
+                   & DestroyApplication<M24::AutoRun::AutoRun>};
 
         default:
             assert.Fail(M30::Types::ETaskId::ApplicationsTask,

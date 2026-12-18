@@ -1,7 +1,7 @@
 
 #include "ApplicationsManager.hpp"
-#include "../M21_Games/Pong.hpp"
-#include "../M24_Utilities/AutoRun.hpp"
+#include "../M21_Games/Pong/Pong.hpp"
+#include "../M24_Utilities/AutoRun/AutoRun.hpp"
 #include "../M27_Menu/MenuApplication.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"

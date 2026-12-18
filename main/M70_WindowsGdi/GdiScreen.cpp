@@ -2,9 +2,6 @@
 #include "Components/GdiAtariJoystick.hpp"
 #include "Components/GdiLcd2004.hpp"
 #include "../M00_System/DeviceSettings.hpp"
-using M00::DeviceSettings;
-#include "../M15_Composition/Context/DeviceModelsContext.hpp"
-#include "../M15_Composition/Context/DeviceDriversContext.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
@@ -64,7 +61,7 @@ namespace M70
             mcp23017DeviceModel, 
             assert,
             "SYSTEM", 
-            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON,
+            M00::DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON,
             D(SYSTEM_BUTTON_X), D(SYSTEM_BUTTON_Y)),
 
         _gdiAtariJoystickPlayer1(
@@ -74,11 +71,11 @@ namespace M70
             M30::Types::EJoystickId::Player1,
             Components::GdiAtariJoystick::BitNumbers
             {
-                DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP,
-                DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT,
-                DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN,
-                DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT,
-                DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON
             },
             D(JOYSTICK_PLAYER_1_X), D(JOYSTICK_PLAYER_1_Y)),
 
@@ -89,11 +86,11 @@ namespace M70
             M30::Types::EJoystickId::Player2,
             Components::GdiAtariJoystick::BitNumbers
             {
-                DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP,
-                DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT,
-                DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN,
-                DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT,
-                DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON,
             },
             D(JOYSTICK_PLAYER_2_X), 
             D(JOYSTICK_PLAYER_2_Y)),
@@ -116,35 +113,35 @@ namespace M70
                 assert,
                 "Pause", 
                 Components::GdiLed::EColor::Green, 
-                DeviceSettings::MCP23017_BIT_PAUSE_LED,
+                M00::DeviceSettings::MCP23017_BIT_PAUSE_LED,
                 PAUSE_LED_X, 
                 PAUSE_LED_Y),
             _gdiSelectLed(
                 assert,
                 "Select", 
                 M70::Components::GdiLed::EColor::Green, 
-                DeviceSettings::MCP23017_BIT_SELECT_LED,
+                M00::DeviceSettings::MCP23017_BIT_SELECT_LED,
                 SELECT_LED_X, 
                 SELECT_LED_Y),
             _gdiSetupLed(
                 assert,
                 "Setup", 
                 M70::Components::GdiLed::EColor::Green, 
-                DeviceSettings::MCP23017_BIT_SETUP_LED,
+                M00::DeviceSettings::MCP23017_BIT_SETUP_LED,
                 SETUP_LED_X, 
                 SETUP_LED_Y),
             _gdiPlayer1Led(
                 assert,
                 "Player1", 
                 M70::Components::GdiLed::EColor::Green,
-                DeviceSettings::MCP23017_BIT_PLAYER_1_LED, 
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_LED,
                 PLAYER_1_LED_X, 
                 PLAYER_1_LED_Y),
             _gdiPlayer2Led(
                 assert,
                 "Player2", 
                 M70::Components::GdiLed::EColor::Green,
-                DeviceSettings::MCP23017_BIT_PLAYER_2_LED, 
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_LED,
                 PLAYER_2_LED_X, 
                 PLAYER_2_LED_Y),
             _hwnd(nullptr),

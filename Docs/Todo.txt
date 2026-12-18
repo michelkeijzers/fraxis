@@ -1,10 +1,5 @@
 builder:
 - Put comment groups 
-- M20 - M24 namespace 
-
-
-- M40 interfaces
-- M2x context removal
 - M2x interfaces
 - M10 cleanup
 	- sort params / group < 7 using structs, using context to prevent passing

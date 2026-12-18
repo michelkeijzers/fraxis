@@ -64,9 +64,9 @@ set(COMPONENT_SRCS
     "M20_Applications/Nvs/NvsSettings.cpp"
     "M20_Applications/Utilities/Utility.cpp"
 
-    "M21_Games/Pong.cpp"
+    "M21_Games/Pong/Pong.cpp"
     
-    "M24_Utilities/AutoRun.cpp"
+    "M24_Utilities/AutoRun/AutoRun.cpp"
 
     "M27_Menu/MenuApplication.cpp"
     "M27_Menu/States/States.cpp"

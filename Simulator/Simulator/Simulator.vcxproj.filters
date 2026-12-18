@@ -208,9 +208,6 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.cpp">
       <Filter>main\M50_DeviceModels\Ws28xx</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M24_Utilities\AutoRun.cpp">
-      <Filter>main\M24_Utilities</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\NvsService\EspNvsService.cpp">
       <Filter>main\M80_Services\NvsService</Filter>
     </ClCompile>
@@ -237,9 +234,6 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp">
       <Filter>main\M20_Applications\Games</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M21_Games\Pong.cpp">
-      <Filter>main\M21_Games</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\Utilities\Utility.cpp">
       <Filter>main\M20_Applications\Utilities</Filter>
@@ -565,6 +559,12 @@
     <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M24_Utilities\AutoRun\AutoRun.cpp">
+      <Filter>main\M24_Utilities\AutoRun</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M21_Games\Pong\Pong.cpp">
+      <Filter>main\M21_Games\Pong</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -805,9 +805,6 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.hpp">
       <Filter>main\M50_DeviceModels\Ws28xx</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M24_Utilities\AutoRun.hpp">
-      <Filter>main\M24_Utilities</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\NvsService\EspNvsService.hpp">
       <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
@@ -834,9 +831,6 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp">
       <Filter>main\M20_Applications\Games</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M21_Games\Pong.hpp">
-      <Filter>main\M21_Games</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Utilities\Utility.hpp">
       <Filter>main\M20_Applications\Utilities</Filter>
@@ -1297,6 +1291,12 @@
     <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M24_Utilities\AutoRun\AutoRun.hpp">
+      <Filter>main\M24_Utilities\AutoRun</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp">
+      <Filter>main\M21_Games\Pong</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1737,6 +1737,12 @@
     </Filter>
     <Filter Include="main\M80_Services\UartService">
       <UniqueIdentifier>{56384941-60f2-47be-b569-7e8ca0d3dd4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M24_Utilities\AutoRun">
+      <UniqueIdentifier>{06f71b8d-bf14-45b1-ad96-2fc62d7e5c6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M21_Games\Pong">
+      <UniqueIdentifier>{3e37532e-6c0f-4f8e-a3ad-b6b7f3d2bf21}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

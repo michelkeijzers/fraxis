@@ -12,9 +12,6 @@
 #include <vector>
 #include <memory>
 
-class DeviceModelsContext;
-class DeviceDriversContext;
-
 namespace M50::I2c
 {
     class IMcp23017DeviceModel;
