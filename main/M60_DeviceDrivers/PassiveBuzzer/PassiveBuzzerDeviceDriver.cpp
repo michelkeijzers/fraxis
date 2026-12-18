@@ -54,7 +54,7 @@ namespace M60::PassiveBuzzer
     void PassiveBuzzerDeviceDriver::SetRtosTask(
         M81::RtosTask::IRtosTask& rtosTask)
     {
-        _rtosTask = &rtosTask;
+        _rtosTask =& rtosTask;
     }
 
     void PassiveBuzzerDeviceDriver::SetFrequency(

@@ -10,7 +10,7 @@ namespace M40::SevenSegmentsDisplays
     SevenSegmentsDisplaysQueueReader::SevenSegmentsDisplaysQueueReader(
         M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         M40::SevenSegmentsDisplays::Tm1637DomainModelArray& tm1637Array,
-        M90::Assert::IAssert &assert,
+        M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     :  

@@ -8,7 +8,7 @@
 #include <string>
 
 namespace M30::Diagnostics { class DiagnosticsQueue; }
-class DiagnosticsQueueWriter;
+namespace M00::Queues { class DiagnosticsQueueWriter; }
 
 namespace M90::Log
 {
@@ -24,7 +24,7 @@ namespace M90::Log
 
         virtual void SetDiagnostics(
             M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
-            DiagnosticsQueueWriter& diagnosticsQueueWriter) = 0;
+            M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter) = 0;
 
         virtual void Entry(
             M30::Types::ETaskId taskId,

@@ -43,15 +43,15 @@ namespace M20::Applications
                  13424 // TODO: Replace by DS3231 date/time, e.g. Jan 1, 2025
              }}};
 
-    /* static */ void ApplicationsInfo::SetAssert(M90::Assert::IAssert &assert)
+    /* static */ void ApplicationsInfo::SetAssert(M90::Assert::IAssert& assert)
     {
-        _assert = &assert;
+        _assert =& assert;
     }
 
     /* static */ void ApplicationsInfo::SetNvsApplicationsInfo(
-        M20::Nvs::NvsApplicationsInfo &applicationsInfo)
+        M20::Nvs::NvsApplicationsInfo& applicationsInfo)
     {
-        _nvsApplicationsInfo = &applicationsInfo;
+        _nvsApplicationsInfo =& applicationsInfo;
     }
 
     /* static */ uint16_t ApplicationsInfo::GetNumberOfApplications()

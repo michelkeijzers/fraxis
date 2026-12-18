@@ -4,8 +4,8 @@
 namespace M40::PassiveBuzzer
 {
     PassiveBuzzerDomainModel::PassiveBuzzerDomainModel(
-        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &passiveBuzzerDeviceModel,
-        M50::IDeviceModel &deviceModel,
+        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
+        M50::IDeviceModel& deviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :

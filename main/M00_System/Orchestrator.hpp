@@ -13,41 +13,44 @@ namespace M10
     class Context;
 }
 
-class Orchestrator
+namespace M00
 {
-public:
-    explicit Orchestrator(
-        M10::Builder& builder);
+    class Orchestrator
+    {
+    public:
+        explicit Orchestrator(
+            M10::Builder& builder);
 
-    Orchestrator(
-        const Orchestrator&) = delete;
+        Orchestrator(
+            const Orchestrator&) = delete;
     
-    Orchestrator& operator=(
-        const Orchestrator&) = delete;
+        Orchestrator& operator=(
+            const Orchestrator&) = delete;
     
-    Orchestrator(
-        Orchestrator&&) = delete;
+        Orchestrator(
+            Orchestrator&&) = delete;
     
-    Orchestrator& operator=(
-        Orchestrator&&) = delete;
+        Orchestrator& operator=(
+            Orchestrator&&) = delete;
     
-    ~Orchestrator() = default;
+        ~Orchestrator() = default;
 
-    void Initialize();
+        void Initialize();
 
-    void StartTasks();
+        void StartTasks();
 
-private:
-    M10::Builder& _builder;
+    private:
+        M10::Builder& _builder;
 
-    M10::Context* _context = nullptr;
+        M10::Context* _context = nullptr;
 
-#ifdef ASSERTS_ENABLED
-    void ValidateDeviceSettings(
-        M90::Assert::IAssert& assert) const;
-#endif // ASSERTS_ENABLED
+    #ifdef ASSERTS_ENABLED
+        void ValidateDeviceSettings(
+            M90::Assert::IAssert& assert) const;
+    #endif // ASSERTS_ENABLED
 
-    void InitializeServices();
+        void InitializeServices();
     
-    void InitializeTasks();
-};
+        void InitializeTasks();
+    };
+}

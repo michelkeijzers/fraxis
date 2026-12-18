@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
 #include "../../M70_WindowsGdi/GdiSimulator.hpp"

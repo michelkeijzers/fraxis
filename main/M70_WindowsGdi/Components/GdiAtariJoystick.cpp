@@ -21,7 +21,7 @@ namespace M70::Components
 
     GdiAtariJoystick::GdiAtariJoystick(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
-        M90::Assert::IAssert &assert,
+        M90::Assert::IAssert& assert,
         M70::GdiScreen& gdiScreen,
         M30::Types::EJoystickId id,
         BitNumbers bitNumbers,
@@ -66,7 +66,7 @@ namespace M70::Components
     void GdiAtariJoystick::SetDeviceDriver(
         M60::I2c::IMcp23017DeviceDriver& deviceDriver)
     {
-        _deviceDriver = &deviceDriver;
+        _deviceDriver =& deviceDriver;
     }
 
     uint16_t GdiAtariJoystick::D(
@@ -232,19 +232,19 @@ namespace M70::Components
         uint16_t gpioStates = _mcp23017DeviceModel.GetGpioStates();
         gpioStates = static_cast<uint16_t>(_bitUtilities.SetBit(
             gpioStates, _bitNumbers.Up,
-            !(_pressedSwitches & (1 << static_cast<uint8_t>(ESwitchBitNumber::Up)))));
+            !(_pressedSwitches&  (1 << static_cast<uint8_t>(ESwitchBitNumber::Up)))));
         gpioStates = static_cast<uint16_t>(_bitUtilities.SetBit(
             gpioStates, _bitNumbers.Right,
-            !(_pressedSwitches & (1 << static_cast<uint8_t>(ESwitchBitNumber::Right)))));
+            !(_pressedSwitches&  (1 << static_cast<uint8_t>(ESwitchBitNumber::Right)))));
         gpioStates = static_cast<uint16_t>(_bitUtilities.SetBit(
             gpioStates, _bitNumbers.Down,
-            !(_pressedSwitches & (1 << static_cast<uint8_t>(ESwitchBitNumber::Down)))));
+            !(_pressedSwitches&  (1 << static_cast<uint8_t>(ESwitchBitNumber::Down)))));
         gpioStates = static_cast<uint16_t>(_bitUtilities.SetBit(
             gpioStates, _bitNumbers.Left,
-            !(_pressedSwitches & (1 << static_cast<uint8_t>(ESwitchBitNumber::Left)))));
+            !(_pressedSwitches&  (1 << static_cast<uint8_t>(ESwitchBitNumber::Left)))));
         gpioStates = static_cast<uint16_t>(_bitUtilities.SetBit(
             gpioStates, _bitNumbers.Button,
-            !(_pressedSwitches & (1 << static_cast<uint8_t>(ESwitchBitNumber::Button)))));
+            !(_pressedSwitches&  (1 << static_cast<uint8_t>(ESwitchBitNumber::Button)))));
 
         M80::I2cService::II2cService& i2cService = GetDeviceDriver().GetI2cDeviceDriver().GetI2c();
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
@@ -260,7 +260,7 @@ namespace M70::Components
         _hdc = hdc;
         POINT p;
         GetCursorPos(&p);
-        ScreenToClient(_gdiScreen.GetHwnd(), &p);
+        ScreenToClient(_gdiScreen.GetHwnd(),& p);
 
         const int width = D(WIDTH);
         const int height = D(HEIGHT);

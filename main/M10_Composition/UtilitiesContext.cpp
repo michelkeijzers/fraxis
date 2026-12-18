@@ -63,12 +63,12 @@ namespace M10
         _timeUtilities = std::move(timeUtilities);
     }
 
-    M90::Algorithm::IAlgorithm &UtilitiesContext::GetAlgorithm()
+    M90::Algorithm::IAlgorithm& UtilitiesContext::GetAlgorithm()
     {
         return *_algorithm;
     }
 
-    M90::Assert::IAssert &UtilitiesContext::GetAssert()
+    M90::Assert::IAssert& UtilitiesContext::GetAssert()
     {
         return *_assert; 
     }
@@ -78,22 +78,22 @@ namespace M10
         return *_containerUtilities;
     }
 
-    M90::Log::ILog &UtilitiesContext::GetLog() 
+    M90::Log::ILog& UtilitiesContext::GetLog() 
     {
         return *_log; 
     }
 
-    M90::Math::IMathUtilities &UtilitiesContext::GetMathUtilities()
+    M90::Math::IMathUtilities& UtilitiesContext::GetMathUtilities()
     {
         return *_mathUtilities;
     }
 
-    M90::String::IStringUtilities &UtilitiesContext::GetStringUtilities()
+    M90::String::IStringUtilities& UtilitiesContext::GetStringUtilities()
     {
         return *_stringUtilities;
     }
 
-    M90::Time::ITimeUtilities &UtilitiesContext::GetTimeUtilities()
+    M90::Time::ITimeUtilities& UtilitiesContext::GetTimeUtilities()
     {
         return *_timeUtilities;
     }

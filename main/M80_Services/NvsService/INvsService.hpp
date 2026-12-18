@@ -21,7 +21,7 @@ namespace M80::NvsService
     class INvsService : public IService
     {
       public:
-        INvsService &operator=(INvsService &&) = delete;
+        INvsService& operator=(INvsService &&) = delete;
 
         virtual ~INvsService() = default;
 
@@ -35,7 +35,7 @@ namespace M80::NvsService
 
         virtual esp_err_t ReadString(
             std::string_view key,
-            std::string &value) = 0;
+            std::string& value) = 0;
 
         virtual esp_err_t WriteString(
             std::string_view key, 
@@ -43,7 +43,7 @@ namespace M80::NvsService
 
         virtual esp_err_t ReadUint8(
             std::string_view key, 
-            uint8_t &value) = 0;
+            uint8_t& value) = 0;
 
         virtual esp_err_t WriteUint8(
             std::string_view key, 
@@ -51,7 +51,7 @@ namespace M80::NvsService
 
         virtual esp_err_t ReadUint16(
             std::string_view key, 
-            uint16_t &value) = 0;
+            uint16_t& value) = 0;
 
         virtual esp_err_t WriteUint16(
             std::string_view key, 
@@ -59,7 +59,7 @@ namespace M80::NvsService
 
         virtual esp_err_t ReadUint32(
             std::string_view key, 
-            uint32_t &value) = 0;
+            uint32_t& value) = 0;
 
         virtual esp_err_t WriteUint32(
             std::string_view key, 
@@ -68,7 +68,7 @@ namespace M80::NvsService
         virtual esp_err_t ReadBlob(
             std::string_view key, 
             uint8_t *data,
-            size_t &length) = 0;
+            size_t& length) = 0;
 
         virtual esp_err_t WriteBlob(
             std::string_view key, 

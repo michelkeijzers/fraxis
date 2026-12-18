@@ -18,7 +18,7 @@ namespace M10::Applications
 
         void Initialize();
 
-        M20::ApplicationsTask &GetTask();
+        M20::ApplicationsTask& GetTask();
 
         void SetTask(std::unique_ptr<M20::ApplicationsTask> task);
 

@@ -63,10 +63,10 @@ namespace M50::I2c
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         GetAssert().IsTrue(
             M30::Types::ETaskId::I2cTask, 
-            (_inputPinsMask & (1 << bit)) != 0, 
+            (_inputPinsMask&  (1 << bit)) != 0, 
             "bit is not an input pin");
 
-        return (_gpioStates & (1 << bit)) != 0;
+        return (_gpioStates&  (1 << bit)) != 0;
     }
 
     void Mcp23017DeviceModel::SetOutputBit(
@@ -76,7 +76,7 @@ namespace M50::I2c
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         GetAssert().IsFalse(
             M30::Types::ETaskId::I2cTask, 
-            (_inputPinsMask & (1 << bit)) != 0, 
+            (_inputPinsMask&  (1 << bit)) != 0, 
             "bit is not an output pin");
 
         uint16_t oldGpioStates = _gpioStates;

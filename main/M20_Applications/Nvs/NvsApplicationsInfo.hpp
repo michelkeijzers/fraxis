@@ -32,8 +32,8 @@ namespace M20::Nvs
         static const std::string NUMBER_OF_TIMES_STARTED_KEY;
         static const std::string LAST_START_TIMES_KEY;
 
-        explicit NvsApplicationsInfo(M80::NvsService::INvsService &nvsService,
-                                     M90::Assert::IAssert &assert);
+        explicit NvsApplicationsInfo(M80::NvsService::INvsService& nvsService,
+                                     M90::Assert::IAssert& assert);
 
         ~NvsApplicationsInfo() = default;
 
@@ -55,9 +55,9 @@ namespace M20::Nvs
         void Sync();
 
       private:
-        M80::NvsService::INvsService &_nvsService;
+        M80::NvsService::INvsService& _nvsService;
 
-        M90::Assert::IAssert &_assert;
+        M90::Assert::IAssert& _assert;
 
         void ReadFavorites();
 

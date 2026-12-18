@@ -15,7 +15,7 @@ namespace M27
 
     MenuApplication::MenuApplication(
         M80::RandomService::IRandomService& randomService,
-        M90::Assert::IAssert &assert,
+        M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Math::IMathUtilities& mathUtilities,
         M90::String::IStringUtilities& stringUtilities,

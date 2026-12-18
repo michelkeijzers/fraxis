@@ -4,7 +4,10 @@ namespace M10::Applications
 {
     class ApplicationsContext;
 }
+namespace M00
+{
 class WatchDog;
+}
 
 namespace M30::I2c
 {
@@ -82,29 +85,31 @@ namespace M90::Time
 
 namespace M10::Applications
 {
+using M00::WatchDog;
+
     class ApplicationsTaskBuilder
     {
       public:
         ApplicationsTaskBuilder() = default;
 
         void Build(
-            ApplicationsContext &applicationsContext,
-            M30::I2c::I2cInputQueue &i2cInputQueue,
-            M30::I2c::I2cOutputQueue &i2cOutputQueue,
-            M30::LedStrips::LedStripsQueue &ledStripsQueue,
-            M30::PassiveBuzzer::PassiveBuzzerQueue &passiveBuzzerQueue,
-            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-                &sevenSegmentsDisplaysQueue,
-            M30::Spi::SpiInputQueue &spiInputQueue,
-            M30::Spi::SpiOutputQueue &spiOutputQueue,
-            M81::RtosService::IRtosService &rtosService,
-            M80::NvsService::INvsService &nvsService,
-            M80::RandomService::IRandomService &randomService,
-            M90::Assert::IAssert &assert,
-            M90::Container::IContainerUtilities &containerUtilities,
-            M90::Log::ILog &log,
-            M90::Math::IMathUtilities &mathUtilities,
-            M90::String::IStringUtilities &stringUtilities,
-            M90::Time::ITimeUtilities &timeUtilities);
+            ApplicationsContext& applicationsContext,
+            M30::I2c::I2cInputQueue& i2cInputQueue,
+            M30::I2c::I2cOutputQueue& i2cOutputQueue,
+            M30::LedStrips::LedStripsQueue& ledStripsQueue,
+            M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
+            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue&
+                sevenSegmentsDisplaysQueue,
+            M30::Spi::SpiInputQueue& spiInputQueue,
+            M30::Spi::SpiOutputQueue& spiOutputQueue,
+            M81::RtosService::IRtosService& rtosService,
+            M80::NvsService::INvsService& nvsService,
+            M80::RandomService::IRandomService& randomService,
+            M90::Assert::IAssert& assert,
+            M90::Container::IContainerUtilities& containerUtilities,
+            M90::Log::ILog& log,
+            M90::Math::IMathUtilities& mathUtilities,
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Time::ITimeUtilities& timeUtilities);
     };
 } // namespace M10::Applications

@@ -27,7 +27,7 @@ namespace M10::Diagnostics
         // No functionality required.
     }
 
-    DiagnosticsTask &DiagnosticsContext::GetTask()
+    DiagnosticsTask& DiagnosticsContext::GetTask()
     {
         return *_task; 
     }
@@ -37,7 +37,7 @@ namespace M10::Diagnostics
         _task = std::move(task);
     }
 
-    M30::Diagnostics::DiagnosticsQueue &DiagnosticsContext::GetQueue()
+    M30::Diagnostics::DiagnosticsQueue& DiagnosticsContext::GetQueue()
     {
         return *_queue;
     }
@@ -54,7 +54,7 @@ namespace M10::Diagnostics
         _rtosQueue = std::move(queue);
     }
 
-    DiagnosticsQueueReader &DiagnosticsContext::GetQueueReader()
+    DiagnosticsQueueReader& DiagnosticsContext::GetQueueReader()
     {
         return *_queueReader;
     }
@@ -65,7 +65,7 @@ namespace M10::Diagnostics
         _queueReader = std::move(queueReader);
     }
 
-    DiagnosticsQueueWriter &DiagnosticsContext::GetQueueWriter()
+    DiagnosticsQueueWriter& DiagnosticsContext::GetQueueWriter()
     {
         return *_queueWriter;
     }
@@ -76,7 +76,7 @@ namespace M10::Diagnostics
         _queueWriter = std::move(queueWriter);
     }
 
-    DiagnosticsManager &DiagnosticsContext::GetDiagnosticsManager()
+    DiagnosticsManager& DiagnosticsContext::GetDiagnosticsManager()
     {
         return *_diagnosticsManager;
     }
@@ -87,7 +87,7 @@ namespace M10::Diagnostics
         _diagnosticsManager = std::move(diagnosticsManager);
     }
 
-    WatchDog &DiagnosticsContext::GetWatchDog() 
+    WatchDog& DiagnosticsContext::GetWatchDog() 
     {
         return *_watchDog; 
     }

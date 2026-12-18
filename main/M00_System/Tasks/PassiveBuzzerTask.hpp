@@ -27,40 +27,43 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class PassiveBuzzerTask : public M90::Task::Task
+namespace M00::Tasks
 {
-public:
-    explicit PassiveBuzzerTask(
-        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader, 
+    class PassiveBuzzerTask : public M90::Task::Task
+    {
+    public:
+        explicit PassiveBuzzerTask(
+            M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader, 
+            M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
+                passiveBuzzerTaskDeviceDriversDelegate,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
+
+        PassiveBuzzerTask(
+            const PassiveBuzzerTask&) = delete;
+    
+        PassiveBuzzerTask& operator=(
+            const PassiveBuzzerTask&) = delete;
+    
+        PassiveBuzzerTask(
+            PassiveBuzzerTask&&) = delete;
+    
+        PassiveBuzzerTask& operator=(
+            PassiveBuzzerTask&&) = delete;
+
+        ~PassiveBuzzerTask() override = default;
+
+        void Initialize() override;
+    
+        void Run() override;
+    
+        static void TaskEntry(
+            void* param);
+
+    private:
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader& _passiveBuzzerQueueReader;
+
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-            passiveBuzzerTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-
-    PassiveBuzzerTask(
-        const PassiveBuzzerTask&) = delete;
-    
-    PassiveBuzzerTask& operator=(
-        const PassiveBuzzerTask&) = delete;
-    
-    PassiveBuzzerTask(
-        PassiveBuzzerTask&&) = delete;
-    
-    PassiveBuzzerTask& operator=(
-        PassiveBuzzerTask&&) = delete;
-
-    ~PassiveBuzzerTask() override = default;
-
-    void Initialize() override;
-    
-    void Run() override;
-    
-    static void TaskEntry(
-        void* param);
-
-private:
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader& _passiveBuzzerQueueReader;
-
-    M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
-        _passiveBuzzerTaskDeviceDriversDelegate;
-};
+            _passiveBuzzerTaskDeviceDriversDelegate;
+    };
+}

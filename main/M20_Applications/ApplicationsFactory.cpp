@@ -11,11 +11,11 @@ namespace M20
     using M20::Applications::EApplicationId;
 
     ApplicationsFactory::Result ApplicationsFactory::Create(
-        EApplicationId id, ApplicationArena &arena,
-        M80::RandomService::IRandomService &randomService,
-        M90::Assert::IAssert &assert,
-        M90::String::IStringUtilities &stringUtilities,
-        ApplicationsManager &applicationsManager)
+        EApplicationId id, ApplicationArena& arena,
+        M80::RandomService::IRandomService& randomService,
+        M90::Assert::IAssert& assert,
+        M90::String::IStringUtilities& stringUtilities,
+        ApplicationsManager& applicationsManager)
     {
         switch (id)
         {
@@ -27,13 +27,13 @@ namespace M20
             return {new (arena.GetMemory().data()) Pong(
                         randomService, stringUtilities, applicationsManager),
 
-                    &DestroyApplication<Pong>};
+                   & DestroyApplication<Pong>};
 
         case EApplicationId::AutoRun:
             return {new (arena.GetMemory().data()) AutoRun(
                         randomService, stringUtilities, applicationsManager),
 
-                    &DestroyApplication<AutoRun>};
+                   & DestroyApplication<AutoRun>};
 
         default:
             assert.Fail(M30::Types::ETaskId::ApplicationsTask,

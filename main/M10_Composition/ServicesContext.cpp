@@ -86,47 +86,47 @@ namespace M10
         _pwmService = std::move(pwmService);
     }
 
-    M81::RtosService::IRtosService &ServicesContext::GetRtos()
+    M81::RtosService::IRtosService& ServicesContext::GetRtos()
     {
         return *_rtosService;
     }
 
-    M80::GpioService::IGpioService &ServicesContext::GetGpio()
+    M80::GpioService::IGpioService& ServicesContext::GetGpio()
     {
         return *_gpioService;
     }
 
-    M80::I2cService::II2cService &ServicesContext::GetI2c()
+    M80::I2cService::II2cService& ServicesContext::GetI2c()
     {
         return *_i2cService;
     }
 
-    M80::SpiService::ISpiService &ServicesContext::GetSpi()
+    M80::SpiService::ISpiService& ServicesContext::GetSpi()
     {
         return *_spiService;
     }
 
-    M80::RmtService::IRmtService &ServicesContext::GetRmt()
+    M80::RmtService::IRmtService& ServicesContext::GetRmt()
     {
         return *_rmtService;
     }
 
-    M80::RandomService::IRandomService &ServicesContext::GetRandom()
+    M80::RandomService::IRandomService& ServicesContext::GetRandom()
     {
         return *_randomService;
     }
 
-    M80::UartService::IUartService &ServicesContext::GetUart()
+    M80::UartService::IUartService& ServicesContext::GetUart()
     {
         return *_uartService;
     }
 
-    M80::NvsService::INvsService &ServicesContext::GetNvs()
+    M80::NvsService::INvsService& ServicesContext::GetNvs()
     {
         return *_nvsService;
     }
 
-    M80::PwmService::IPwmService &ServicesContext::GetPwm()
+    M80::PwmService::IPwmService& ServicesContext::GetPwm()
     {
         return *_pwmService;
     }

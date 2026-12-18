@@ -3,7 +3,10 @@
 #include "Context.hpp"
 #include <memory>
 
+namespace M00
+{
 class DiagnosticsManager;
+}
 namespace M30::I2c
 {
     class I2cInputQueue;
@@ -85,17 +88,17 @@ namespace M10
       public:
         explicit Builder();
 
-        Builder(const Builder &) = delete;
+        Builder(const Builder& ) = delete;
 
-        Builder &operator=(const Builder &) = delete;
+        Builder& operator=(const Builder& ) = delete;
 
         Builder(Builder &&) = delete;
 
-        Builder &operator=(Builder &&) = delete;
+        Builder& operator=(Builder &&) = delete;
 
         virtual ~Builder() = default;
 
-        Context &GetContext();
+        Context& GetContext();
 
         void Build();
 

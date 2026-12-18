@@ -1,6 +1,7 @@
 #include "Joystick.hpp"
 #include "../IoPins/IoPinsDomainModel.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../../M90_Utilities/Dirty/Dirty.hpp"
 

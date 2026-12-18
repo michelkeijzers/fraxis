@@ -47,7 +47,7 @@ namespace M40::I2c
     private:
         M90::Assert::IAssert& _assert;
     
-        M50::I2c::IMcp23017DeviceModel &_mcp23017DeviceModel;
+        M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
     
         M30::Types::ELedId _ledId;
     

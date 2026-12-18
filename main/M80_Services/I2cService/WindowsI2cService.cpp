@@ -4,6 +4,7 @@
 
 #include "WindowsI2cService.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017Registers.hpp"
 #include "../../M70_WindowsGdi/GdiSimulator.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
@@ -125,7 +126,7 @@ namespace M80::I2cService
             }
             else
             {
-                *byteToRead = _mcp23017_intcap & 0xff;
+                *byteToRead = _mcp23017_intcap&  0xff;
             }
         }
         return ESP_OK;

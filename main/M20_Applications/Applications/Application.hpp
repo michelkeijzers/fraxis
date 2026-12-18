@@ -27,23 +27,23 @@ namespace M20::Applications
     {
       public:
         Application(EApplicationId applicationId,
-                    M80::RandomService::IRandomService &randomService,
-                    M90::String::IStringUtilities &stringUtilities,
-                    M20::ApplicationsManager &applicationsManager);
+                    M80::RandomService::IRandomService& randomService,
+                    M90::String::IStringUtilities& stringUtilities,
+                    M20::ApplicationsManager& applicationsManager);
 
-        Application(const Application &) = delete;
+        Application(const Application& ) = delete;
 
-        Application &operator=(const Application &) = delete;
+        Application& operator=(const Application& ) = delete;
 
         Application(Application &&) = delete;
 
-        Application &operator=(Application &&) = delete;
+        Application& operator=(Application &&) = delete;
 
         ~Application() override = default;
 
-        M80::RandomService::IRandomService &GetRandom();
+        M80::RandomService::IRandomService& GetRandom();
 
-        M20::ApplicationsManager &GetApplicationsManager();
+        M20::ApplicationsManager& GetApplicationsManager();
 
         [[nodiscard]] bool IsFavorite() const;
 
@@ -67,16 +67,16 @@ namespace M20::Applications
 
         void Stop() override;
 
-        Send &GetSend();
+        Send& GetSend();
 
       private:
         EApplicationId _applicationId;
 
-        M80::RandomService::IRandomService &_randomService;
+        M80::RandomService::IRandomService& _randomService;
 
-        M90::String::IStringUtilities &_stringUtilities;
+        M90::String::IStringUtilities& _stringUtilities;
 
-        M20::ApplicationsManager &_applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
 
         EState _state;
 

@@ -6,9 +6,9 @@
 namespace M20::Applications
 {
     Application::Application(EApplicationId applicationId,
-                             M80::RandomService::IRandomService &randomService,
-                             M90::String::IStringUtilities &stringUtilities,
-                             ApplicationsManager &applicationsManager)
+                             M80::RandomService::IRandomService& randomService,
+                             M90::String::IStringUtilities& stringUtilities,
+                             ApplicationsManager& applicationsManager)
         : _applicationId(applicationId), _randomService(randomService),
           _stringUtilities(stringUtilities),
           _applicationsManager(applicationsManager),
@@ -18,17 +18,17 @@ namespace M20::Applications
         // No functionality required.
     }
 
-    M80::RandomService::IRandomService &Application::GetRandom()
+    M80::RandomService::IRandomService& Application::GetRandom()
     {
         return _randomService;
     }
 
-    ApplicationsManager &Application::GetApplicationsManager()
+    ApplicationsManager& Application::GetApplicationsManager()
     {
         return _applicationsManager;
     }
 
-    Send &Application::GetSend() { return _applicationsManager.GetSend(); }
+    Send& Application::GetSend() { return _applicationsManager.GetSend(); }
 
     bool Application::IsFavorite() const { return _isFavorite; }
 
@@ -70,7 +70,7 @@ namespace M20::Applications
     {
         using namespace M90::String;
 
-        Send &send = GetSend();
+        Send& send = GetSend();
         send.Line(0, _stringUtilities.LeftAlign(
                          ApplicationsInfo::GetNameById(_applicationId),
                          M40::I2c::Lcd2004DomainModel::LINE_WIDTH));

@@ -21,13 +21,13 @@
 namespace M10::Spi
 {
     void SpiTaskBuilder::Build(
-        M81::RtosService::IRtosService &rtosService,
-        SpiContext &context,
-        WatchDog &watchDog,
-        M80::SpiService::ISpiService &spiService,
-        M90::Assert::IAssert &assert,
-        M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities)
+        M81::RtosService::IRtosService& rtosService,
+        SpiContext& context,
+        WatchDog& watchDog,
+        M80::SpiService::ISpiService& spiService,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities)
 {
         (void)watchDog;   // TODO
         (void)spiService; // TODO
@@ -75,10 +75,10 @@ namespace M10::Spi
     }
 
     void SpiTaskBuilder::CreateTask(
-        SpiContext &context,
-        M81::RtosService::IRtosService &rtosService,
-        M90::Assert::IAssert &assert,
-        M90::Log::ILog &log)
+        SpiContext& context,
+        M81::RtosService::IRtosService& rtosService,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "SPI Task";
         constexpr uint16_t TASK_STACK_SIZE = 4096;
@@ -91,7 +91,7 @@ namespace M10::Spi
 
         M81::RtosTask::IRtosTask *SpiRtosTask = rtosService.CreateTask(
             SpiTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
-            TASK_CORE, &(context.GetTask()));
+            TASK_CORE,& (context.GetTask()));
 
         context.GetTask().SetRtosTask(*SpiRtosTask);
     }

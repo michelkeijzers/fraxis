@@ -1,5 +1,6 @@
 #include "PassiveBuzzerTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../M00_System/Tasks/PassiveBuzzerTask.hpp"
 #include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
@@ -15,12 +16,12 @@
 namespace M10::PassiveBuzzer
 {
     void PassiveBuzzerTaskBuilder::Build(
-        M81::RtosService::IRtosService &rtosService,
-        PassiveBuzzerContext &context, 
-        WatchDog &watchDog,
-        M90::Assert::IAssert &assert, 
-        M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities)
+        M81::RtosService::IRtosService& rtosService,
+        PassiveBuzzerContext& context, 
+        WatchDog& watchDog,
+        M90::Assert::IAssert& assert, 
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities)
     {
         (void)watchDog; // TODO
 
@@ -63,10 +64,10 @@ namespace M10::PassiveBuzzer
     }
 
     void PassiveBuzzerTaskBuilder::CreateTask(
-        PassiveBuzzerContext &context,
-        M81::RtosService::IRtosService &rtosService,
-        M90::Assert::IAssert &assert, 
-        M90::Log::ILog &log)
+        PassiveBuzzerContext& context,
+        M81::RtosService::IRtosService& rtosService,
+        M90::Assert::IAssert& assert, 
+        M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Passive Buzzer Task";
         constexpr uint16_t TASK_STACK_SIZE = 4096;
@@ -80,7 +81,7 @@ namespace M10::PassiveBuzzer
         M81::RtosTask::IRtosTask *passiveBuzzerRtosTask =
             rtosService.CreateTask(PassiveBuzzerTask::TaskEntry, TASK_NAME,
                                    TASK_STACK_SIZE, TASK_PRIORITY, TASK_CORE,
-                                   &(context.GetTask()));
+                                  & (context.GetTask()));
 
         context.GetTask().SetRtosTask(*passiveBuzzerRtosTask);
     }

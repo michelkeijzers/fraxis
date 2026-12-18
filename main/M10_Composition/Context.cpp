@@ -7,37 +7,37 @@ namespace M10
         // No actions required
     }
 
-    ServicesContext &Context::GetServices() 
+    ServicesContext& Context::GetServices() 
     {
         return _servicesContext; 
     }
 
-    UtilitiesContext &Context::GetUtilities()
+    UtilitiesContext& Context::GetUtilities()
     {
         return _utilitiesContext; 
     }
 
-    Applications::ApplicationsContext &Context::GetApplicationsContext()
+    Applications::ApplicationsContext& Context::GetApplicationsContext()
     {
         return _applicationsContext;
     }
 
-    Diagnostics::DiagnosticsContext &Context::GetDiagnosticsContext()
+    Diagnostics::DiagnosticsContext& Context::GetDiagnosticsContext()
     {
         return _diagnosticsContext;
     }
 
-    PassiveBuzzer::PassiveBuzzerContext &Context::GetPassiveBuzzerContext()
+    PassiveBuzzer::PassiveBuzzerContext& Context::GetPassiveBuzzerContext()
     {
         return _passiveBuzzerContext;
     }
 
-    I2c::I2cContext &Context::GetI2cContext() 
+    I2c::I2cContext& Context::GetI2cContext() 
     {
         return _i2cContext; 
     }
 
-    LedStrips::LedStripsContext &Context::GetLedStripsContext()
+    LedStrips::LedStripsContext& Context::GetLedStripsContext()
     {
         return _ledStripsContext;
     }
@@ -48,7 +48,7 @@ namespace M10
         return _sevenSegmentsDisplaysContext;
     }
 
-    Spi::SpiContext &Context::GetSpiContext() 
+    Spi::SpiContext& Context::GetSpiContext() 
     {
         return _spiContext; 
     }

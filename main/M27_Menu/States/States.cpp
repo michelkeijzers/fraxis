@@ -19,8 +19,8 @@ namespace M27::States
 
     States::States(
         M80::RandomService::IRandomService& randomService,
-        M90::Assert::IAssert &assert,
-        M90::Math::IMathUtilities &mathUtilities,
+        M90::Assert::IAssert& assert,
+        M90::Math::IMathUtilities& mathUtilities,
         M90::Time::ITimeUtilities& timeUtilities,
         ApplicationsManager& applicationsManager)
     :

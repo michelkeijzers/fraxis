@@ -133,7 +133,7 @@ namespace M60::I2c
             "Failed to write device address 2");
         _assert.Equals(
             M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterReadByte(cmd, &value),
+            GetI2c().MasterReadByte(cmd,& value),
             ESP_OK,
             "Failed to read value");
         _assert.Equals(

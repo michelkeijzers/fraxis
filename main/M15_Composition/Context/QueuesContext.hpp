@@ -9,7 +9,8 @@ class I2sOutputQueue;
 namespace M30::Spi { class SpiInputQueue; }
 namespace M30::Spi { class SpiOutputQueue; }
 namespace M30::Diagnostics { class DiagnosticsQueue; }
-class DiagnosticsQueueWriter;
+namespace M00::Queues { class DiagnosticsQueueWriter; }
+using M00::Queues::DiagnosticsQueueWriter;
 
 class QueuesContext
 {

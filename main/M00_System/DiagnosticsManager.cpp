@@ -5,52 +5,55 @@
 #include <chrono>
 #include <span>
 
-DiagnosticsManager::DiagnosticsManager(
-    M90::Assert::IAssert& assert,
-    M90::String::IStringUtilities& stringUtilities)
-:   
-    _assert(assert),
-    _stringUtilities(stringUtilities)
+namespace M00
 {
-    // No functionality required.
-}
-
-void DiagnosticsManager::OnTaskData(
-    M30::Types::ETaskId taskId, 
-    std::chrono::microseconds timeStamp,
-    uint32_t stackSize)
-{
-    TaskDataStruct taskData
+    DiagnosticsManager::DiagnosticsManager(
+        M90::Assert::IAssert& assert,
+        M90::String::IStringUtilities& stringUtilities)
+    :   
+        _assert(assert),
+        _stringUtilities(stringUtilities)
     {
-        static_cast<uint8_t>(taskId),
-        timeStamp,
-        stackSize
-    };
-    
-    auto bytes = std::as_bytes(std::span{ &taskData, 1 });
-    // TODO: Via usb (?)_uart.Send(bytes);
-}
+        // No functionality required.
+    }
 
-void DiagnosticsManager::OnLogEntry(
-    M30::Types::ETaskId taskId, 
-    std::chrono::microseconds timeStamp,
-    M30::Types::ELogLevel logLevel,
-    const char* text)
-{
-    _assert.IsNotNullptr(taskId, text, "text");
-
-    LogEntryStruct logEntry
+    void DiagnosticsManager::OnTaskData(
+        M30::Types::ETaskId taskId, 
+        std::chrono::microseconds timeStamp,
+        uint32_t stackSize)
     {
-        static_cast<uint8_t>(taskId),
-        timeStamp,
-        static_cast<uint8_t>(logLevel),
-        {}
-    };
-
-    _stringUtilities.CopyToBuffer(
-        std::string_view { text }, 
-        logEntry.text.data(), 
-        M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH);
+        TaskDataStruct taskData
+        {
+            static_cast<uint8_t>(taskId),
+            timeStamp,
+            stackSize
+        };
     
-    // TODO: via USB: _uart.Send(std::as_bytes(std::span{ &logEntry, 1 }));
+        auto bytes = std::as_bytes(std::span{& taskData, 1 });
+        // TODO: Via usb (?)_uart.Send(bytes);
+    }
+
+    void DiagnosticsManager::OnLogEntry(
+        M30::Types::ETaskId taskId, 
+        std::chrono::microseconds timeStamp,
+        M30::Types::ELogLevel logLevel,
+        const char* text)
+    {
+        _assert.IsNotNullptr(taskId, text, "text");
+
+        LogEntryStruct logEntry
+        {
+            static_cast<uint8_t>(taskId),
+            timeStamp,
+            static_cast<uint8_t>(logLevel),
+            {}
+        };
+
+        _stringUtilities.CopyToBuffer(
+            std::string_view { text }, 
+            logEntry.text.data(), 
+            M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH);
+    
+        // TODO: via USB: _uart.Send(std::as_bytes(std::span{& logEntry, 1 }));
+    }
 }

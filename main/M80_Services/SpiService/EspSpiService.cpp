@@ -52,10 +52,10 @@ namespace M80::SpiService
         devcfg.cs_ena_pretrans = 3;
 
         esp_err_t result = spi_bus_initialize(
-            static_cast<spi_host_device_t>(port), &buscfg, SPI_DMA_CH_AUTO);
+            static_cast<spi_host_device_t>(port),& buscfg, SPI_DMA_CH_AUTO);
         if (result != ESP_OK) return false;
 
-        return (spi_bus_add_device(static_cast<spi_host_device_t>(port), &devcfg, nullptr) == ESP_OK);
+        return (spi_bus_add_device(static_cast<spi_host_device_t>(port),& devcfg, nullptr) == ESP_OK);
     }
 
     bool EspSpiService::DriverInstall(
@@ -77,7 +77,7 @@ namespace M80::SpiService
         t.tx_buffer = dataOut;
         t.rx_buffer = dataIn;
 
-        return (spi_device_transmit(static_cast<spi_device_handle_t>(nullptr), &t) == ESP_OK);
+        return (spi_device_transmit(static_cast<spi_device_handle_t>(nullptr),& t) == ESP_OK);
     }
 
     bool EspSpiService::Write(
@@ -91,7 +91,7 @@ namespace M80::SpiService
         t.length = length * 8;
         t.tx_buffer = data;
 
-        return (spi_device_transmit(static_cast<spi_device_handle_t>(nullptr), &t) == ESP_OK);
+        return (spi_device_transmit(static_cast<spi_device_handle_t>(nullptr),& t) == ESP_OK);
     }
 
     bool EspSpiService::Read(
@@ -105,7 +105,7 @@ namespace M80::SpiService
         t.length = length * 8;
         t.rx_buffer = data;
 
-        return (spi_device_transmit(static_cast<spi_device_handle_t>(nullptr), &t) == ESP_OK);
+        return (spi_device_transmit(static_cast<spi_device_handle_t>(nullptr),& t) == ESP_OK);
     }
 
     void* EspSpiService::TransactionCreate(

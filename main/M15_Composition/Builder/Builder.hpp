@@ -3,8 +3,15 @@
 #include "../Context/Context.hpp"
 #include <memory>
 
+namespace M00
+{
 class WatchDog;
 class DiagnosticsManager;
+}
+namespace M00::Queues { class DiagnosticsQueueReader; }
+using M00::WatchDog;
+using M00::DiagnosticsManager;
+using M00::Queues::DiagnosticsQueueReader;
 namespace M30::Diagnostics { class DiagnosticsQueue; }
 namespace M30::I2c { class I2cInputQueue; }
 namespace M30::I2c { class I2cOutputQueue; }

@@ -15,7 +15,7 @@ namespace M20
         static constexpr uint16_t MAX_APPLICATION_SIZE = 4096;
         static constexpr size_t ARENA_ALIGNMENT = 16;
 
-        std::array<uint8_t, MAX_APPLICATION_SIZE> &GetMemory()
+        std::array<uint8_t, MAX_APPLICATION_SIZE>& GetMemory()
         {
             return _memory;
         }

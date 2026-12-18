@@ -15,7 +15,7 @@ namespace M10::Applications
         _task->Initialize(); 
     }
 
-    M20::ApplicationsTask &ApplicationsContext::GetTask() 
+    M20::ApplicationsTask& ApplicationsContext::GetTask() 
     {
         return *_task; 
     }

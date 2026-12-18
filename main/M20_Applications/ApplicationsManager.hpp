@@ -63,20 +63,20 @@ namespace M20
         };
 
         ApplicationsManager(
-            M80::RandomService::IRandomService &randomService,
-            M90::Assert::IAssert &assert,
-            M90::Container::IContainerUtilities &containerUtilities,
-            M90::Math::IMathUtilities &mathUtilities,
-            M90::String::IStringUtilities &stringUtilities,
-            M90::Time::ITimeUtilities &timeUtilities);
+            M80::RandomService::IRandomService& randomService,
+            M90::Assert::IAssert& assert,
+            M90::Container::IContainerUtilities& containerUtilities,
+            M90::Math::IMathUtilities& mathUtilities,
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Time::ITimeUtilities& timeUtilities);
 
-        ApplicationsManager(const ApplicationsManager &) = delete;
+        ApplicationsManager(const ApplicationsManager& ) = delete;
 
-        ApplicationsManager &operator=(const ApplicationsManager &) = delete;
+        ApplicationsManager& operator=(const ApplicationsManager& ) = delete;
 
         ApplicationsManager(ApplicationsManager &&) = delete;
 
-        ApplicationsManager &operator=(ApplicationsManager &&) = delete;
+        ApplicationsManager& operator=(ApplicationsManager &&) = delete;
 
         ~ApplicationsManager() override = default;
 
@@ -85,15 +85,15 @@ namespace M20
         ApplicationsFactory::Result
         CreateApplication(M20::Applications::EApplicationId applicationId);
 
-        [[nodiscard]] M20::Applications::Send &GetSend();
+        [[nodiscard]] M20::Applications::Send& GetSend();
 
-        M20::Queues::QueueWriters &GetQueueWriters();
-        void SetQueueWriters(M20::Queues::QueueWriters &queueWriters);
+        M20::Queues::QueueWriters& GetQueueWriters();
+        void SetQueueWriters(M20::Queues::QueueWriters& queueWriters);
 
-        void SetNvsSettings(M20::Nvs::NvsSettings &nvsSettings);
+        void SetNvsSettings(M20::Nvs::NvsSettings& nvsSettings);
 
         void SetNvsApplicationsInfo(
-            M20::Nvs::NvsApplicationsInfo &nvsApplicationsInfo);
+            M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo);
 
         void OnJoystickDirectionChanged(
             M30::Types::EJoystickId joystickId,
@@ -106,10 +106,10 @@ namespace M20
 
         void Run();
 
-        M20::IoStates::IoStates &GetIoStates();
+        M20::IoStates::IoStates& GetIoStates();
 
         M20::Applications::Application *GetActiveApplication();
-        void SetActiveApplication(M20::Applications::Application &application);
+        void SetActiveApplication(M20::Applications::Application& application);
 
         [[nodiscard]] bool IsPaused() const;
 
@@ -121,11 +121,11 @@ namespace M20
 
         void StopApplication(M20::Applications::EApplicationId applicationId);
 
-        M20::Nvs::NvsSettings &GetNvsSettings();
+        M20::Nvs::NvsSettings& GetNvsSettings();
 
         void SyncNvsSettings();
 
-        M20::Nvs::NvsApplicationsInfo &GetNvsApplicationsInfo();
+        M20::Nvs::NvsApplicationsInfo& GetNvsApplicationsInfo();
 
         void SyncNvsApplicationsInfo();
 
@@ -134,11 +134,11 @@ namespace M20
         [[nodiscard]] bool IsMenuApplicationActive() const;
 
       private:
-        M80::RandomService::IRandomService &_randomService;
+        M80::RandomService::IRandomService& _randomService;
 
-        M90::Assert::IAssert &_assert;
+        M90::Assert::IAssert& _assert;
 
-        M90::String::IStringUtilities &_stringUtilities;
+        M90::String::IStringUtilities& _stringUtilities;
 
         M20::Applications::Send _send;
 

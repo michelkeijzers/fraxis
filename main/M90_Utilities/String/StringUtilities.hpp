@@ -12,7 +12,7 @@ namespace M90::String
     {
     public:
         explicit StringUtilities(
-            M90::Assert::IAssert &assert);
+            M90::Assert::IAssert& assert);
 
         std::string Center(
             std::string_view text,
@@ -34,6 +34,6 @@ namespace M90::String
         M90::Assert::IAssert& GetAssert() override;
 
     private:
-        M90::Assert::IAssert &_assert;
+        M90::Assert::IAssert& _assert;
     };
 }

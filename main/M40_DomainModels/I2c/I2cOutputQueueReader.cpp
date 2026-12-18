@@ -11,7 +11,7 @@
 namespace M40::I2c
 {
     I2cOutputQueueReader::I2cOutputQueueReader(
-        M90::Assert::IAssert &assert,
+        M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
         M30::I2c::I2cOutputQueue& i2cOutputQueue, 

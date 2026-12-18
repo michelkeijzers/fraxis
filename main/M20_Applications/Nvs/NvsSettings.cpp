@@ -1,5 +1,6 @@
 #include "NvsSettings.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.hpp"
@@ -30,12 +31,12 @@ namespace M20::Nvs
         "last_tag_index";
 
     NvsSettings::NvsSettings(
-        M80::NvsService::INvsService &nvsService, M90::Assert::IAssert &assert,
-        M90::Log::ILog &log, M20::ApplicationsManager &applicationsManager,
-        M20::Queues::I2cOutputQueueWriter &i2cOutputQueueWriter,
-        M20::Queues::LedStripsQueueWriter &ledStripsQueueWriter,
+        M80::NvsService::INvsService& nvsService, M90::Assert::IAssert& assert,
+        M90::Log::ILog& log, M20::ApplicationsManager& applicationsManager,
+        M20::Queues::I2cOutputQueueWriter& i2cOutputQueueWriter,
+        M20::Queues::LedStripsQueueWriter& ledStripsQueueWriter,
         M20::Queues::SevenSegmentsDisplaysQueueWriter
-            &sevenSegmentsDisplaysQueueWriter)
+           & sevenSegmentsDisplaysQueueWriter)
         : _nvsService(nvsService), _assert(assert), _log(log),
           _applicationsManager(applicationsManager),
           _i2cOutputQueueWriter(i2cOutputQueueWriter),

@@ -3,7 +3,10 @@
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
 #include <memory>
 
+namespace M00::Tasks
+{
 class PassiveBuzzerTask;
+}
 
 namespace M30::PassiveBuzzer
 {
@@ -39,6 +42,8 @@ namespace M81::RtosQueue
 
 namespace M10::PassiveBuzzer
 {
+using M00::Tasks::PassiveBuzzerTask;
+
     class PassiveBuzzerContext
     {
       public:
@@ -48,39 +53,39 @@ namespace M10::PassiveBuzzer
 
         void Initialize();
 
-        PassiveBuzzerTask &GetTask();
+        PassiveBuzzerTask& GetTask();
 
         void SetTask(std::unique_ptr<PassiveBuzzerTask> task);
 
-        M30::PassiveBuzzer::PassiveBuzzerQueue &GetQueue();
+        M30::PassiveBuzzer::PassiveBuzzerQueue& GetQueue();
 
         void
         SetQueue(std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> queue);
 
         void SetRtosQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-        M40::PassiveBuzzer::PassiveBuzzerQueueReader &GetQueueReader();
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader& GetQueueReader();
 
         void SetQueueReader(
             std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader>
                 queueReader);
 
-        M40::PassiveBuzzer::PassiveBuzzerDomainModel &GetModel();
+        M40::PassiveBuzzer::PassiveBuzzerDomainModel& GetModel();
 
         void
         SetModel(std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel>
                      model);
 
-        M50::IDeviceModel &GetDeviceModel();
+        M50::IDeviceModel& GetDeviceModel();
 
-        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &
+        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& 
         GetPassiveBuzzerDeviceModel();
 
         void SetDeviceModel(
             std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>
                 deviceModel);
 
-        M60::PassiveBuzzer::PassiveBuzzerDeviceDriver &GetDeviceDriver();
+        M60::PassiveBuzzer::PassiveBuzzerDeviceDriver& GetDeviceDriver();
 
         void SetDeviceDriver(
             std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>

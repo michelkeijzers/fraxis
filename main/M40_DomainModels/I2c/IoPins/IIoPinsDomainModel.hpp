@@ -26,13 +26,13 @@ namespace M40::I2c
         virtual IJoystick& GetJoystick(
             M30::Types::EJoystickId joystickId);
     
-        virtual ILed &GetLedById(
+        virtual ILed& GetLedById(
             M30::Types::ELedId ledId);
     
-        virtual ISystemButton &GetSystemButton();
+        virtual ISystemButton& GetSystemButton();
 
         virtual void UpdateInputs();
 
-        virtual M50::I2c::IMcp23017DeviceModel &GetMcp23017DeviceModel();
+        virtual M50::I2c::IMcp23017DeviceModel& GetMcp23017DeviceModel();
     };
 }

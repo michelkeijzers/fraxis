@@ -18,34 +18,34 @@ namespace M10
       public:
         Context();
 
-        Context(const Context &) = default;
+        Context(const Context& ) = default;
 
-        Context &operator=(const Context &) = default;
+        Context& operator=(const Context& ) = default;
 
         Context(Context &&) = default;
 
-        Context &operator=(Context &&) = default;
+        Context& operator=(Context &&) = default;
 
         ~Context() = default;
 
-        UtilitiesContext &GetUtilities();
+        UtilitiesContext& GetUtilities();
 
-        ServicesContext &GetServices();
+        ServicesContext& GetServices();
 
-        Applications::ApplicationsContext &GetApplicationsContext();
+        Applications::ApplicationsContext& GetApplicationsContext();
 
-        Diagnostics::DiagnosticsContext &GetDiagnosticsContext();
+        Diagnostics::DiagnosticsContext& GetDiagnosticsContext();
 
-        I2c::I2cContext &GetI2cContext();
+        I2c::I2cContext& GetI2cContext();
 
-        LedStrips::LedStripsContext &GetLedStripsContext();
+        LedStrips::LedStripsContext& GetLedStripsContext();
 
-        PassiveBuzzer::PassiveBuzzerContext &GetPassiveBuzzerContext();
+        PassiveBuzzer::PassiveBuzzerContext& GetPassiveBuzzerContext();
 
-        SevenSegmentsDisplays::SevenSegmentsDisplaysContext &
+        SevenSegmentsDisplays::SevenSegmentsDisplaysContext& 
         GetSevenSegmentsDisplaysContext();
 
-        Spi::SpiContext &GetSpiContext();
+        Spi::SpiContext& GetSpiContext();
 
       private:
         UtilitiesContext _utilitiesContext;

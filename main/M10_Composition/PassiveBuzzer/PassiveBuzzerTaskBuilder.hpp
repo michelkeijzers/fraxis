@@ -4,8 +4,11 @@ namespace M10::PassiveBuzzer
 {
     class PassiveBuzzerContext;
 }
+namespace M00
+{
 class WatchDog;
 class DiagnosticsManager;
+}
 namespace M30::PassiveBuzzer
 {
     class PassiveBuzzerQueue;
@@ -33,24 +36,27 @@ namespace M90::String
 
 namespace M10::PassiveBuzzer
 {
+using M00::WatchDog;
+using M00::DiagnosticsManager;
+
     class PassiveBuzzerTaskBuilder
     {
       public:
         PassiveBuzzerTaskBuilder() = default;
 
         void Build(
-            M81::RtosService::IRtosService &rtosService,
-            PassiveBuzzerContext &context, 
-            WatchDog &watchDog,
-            M90::Assert::IAssert &assert, 
-            M90::Log::ILog &log,
-            M90::String::IStringUtilities &stringUtilities);
+            M81::RtosService::IRtosService& rtosService,
+            PassiveBuzzerContext& context, 
+            WatchDog& watchDog,
+            M90::Assert::IAssert& assert, 
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities);
 
       private:
         void CreateTask(
-            PassiveBuzzerContext &context,
-            M81::RtosService::IRtosService &rtosService,
-            M90::Assert::IAssert &assert, 
-            M90::Log::ILog &log);
+            PassiveBuzzerContext& context,
+            M81::RtosService::IRtosService& rtosService,
+            M90::Assert::IAssert& assert, 
+            M90::Log::ILog& log);
     };
 } // namespace M10::PassiveBuzzer

@@ -19,38 +19,41 @@ class MicroSdCard;
 namespace M30::Spi { class SpiOutputQueue; }
 class SpiInputQueueWriter;
 
-class SpiTask : public M90::Task::Task
+namespace M00::Tasks
 {
-public:
-    explicit SpiTask(
-        M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
-        M60::SpiService::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+    class SpiTask : public M90::Task::Task
+    {
+    public:
+        explicit SpiTask(
+            M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
+            M60::SpiService::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
 
-    SpiTask(
-        const SpiTask&) = delete;
+        SpiTask(
+            const SpiTask&) = delete;
     
-    SpiTask& operator=(
-        const SpiTask&) = delete;
+        SpiTask& operator=(
+            const SpiTask&) = delete;
     
-    SpiTask(
-        SpiTask&&) = delete;
+        SpiTask(
+            SpiTask&&) = delete;
     
-    SpiTask& operator=(
-        SpiTask&&) = delete;
+        SpiTask& operator=(
+            SpiTask&&) = delete;
 
-    ~SpiTask() override = default;
+        ~SpiTask() override = default;
 
-    void Initialize() override;
+        void Initialize() override;
     
-    void Run() override;
+        void Run() override;
     
-    static void TaskEntry(
-        void* param);
+        static void TaskEntry(
+            void* param);
 
-private:
-    M40::SpiService::SpiOutputQueueReader& _spiOutputQueueReader;
+    private:
+        M40::SpiService::SpiOutputQueueReader& _spiOutputQueueReader;
 
-    M60::SpiService::SpiTaskDeviceDriversDelegate& _spiTaskDeviceDriversDelegate;
-};
+        M60::SpiService::SpiTaskDeviceDriversDelegate& _spiTaskDeviceDriversDelegate;
+    };
+}

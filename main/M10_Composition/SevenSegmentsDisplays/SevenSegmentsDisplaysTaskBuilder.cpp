@@ -1,5 +1,6 @@
 #include "SevenSegmentsDisplaysTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
@@ -17,14 +18,14 @@
 namespace M10::SevenSegmentsDisplays
 {
     void SevenSegmentsDisplaysTaskBuilder::Build(
-        M81::RtosService::IRtosService &rtosService,
-        SevenSegmentsDisplaysContext &context,
-        WatchDog &watchDog,
-        M80::GpioService::IGpioService &gpioService,
-        M90::Assert::IAssert &assert, 
-        M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M90::Time::ITimeUtilities &timeUtilities)
+        M81::RtosService::IRtosService& rtosService,
+        SevenSegmentsDisplaysContext& context,
+        WatchDog& watchDog,
+        M80::GpioService::IGpioService& gpioService,
+        M90::Assert::IAssert& assert, 
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M90::Time::ITimeUtilities& timeUtilities)
     {
         (void)watchDog; // TODO
 
@@ -87,10 +88,10 @@ namespace M10::SevenSegmentsDisplays
     }
 
     void SevenSegmentsDisplaysTaskBuilder::CreateTask(
-        SevenSegmentsDisplaysContext &context,
-        M81::RtosService::IRtosService &rtosService,
-        M90::Assert::IAssert &assert, 
-        M90::Log::ILog &log)
+        SevenSegmentsDisplaysContext& context,
+        M81::RtosService::IRtosService& rtosService,
+        M90::Assert::IAssert& assert, 
+        M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Seven Segments Displays Task";
         constexpr uint16_t TASK_STACK_SIZE = 4096;
@@ -104,13 +105,13 @@ namespace M10::SevenSegmentsDisplays
         M81::RtosTask::IRtosTask *SevenSegmentsDisplaysRtosTask =
             rtosService.CreateTask(SevenSegmentsDisplaysTask::TaskEntry,
                                    TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
-                                   TASK_CORE, &(context.GetTask()));
+                                   TASK_CORE,& (context.GetTask()));
 
         context.GetTask().SetRtosTask(*SevenSegmentsDisplaysRtosTask);
     }
 
     uint8_t SevenSegmentsDisplaysTaskBuilder::GetDataPin(
-        M90::Assert::IAssert &assert, M30::Types::ETm1637Id tm1637Id) const
+        M90::Assert::IAssert& assert, M30::Types::ETm1637Id tm1637Id) const
     {
         uint8_t dataPin = 0;
 

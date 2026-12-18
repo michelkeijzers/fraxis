@@ -73,7 +73,7 @@ namespace M80::NvsService
         uint8_t& value)
     {
         size_t length = sizeof(value);
-        if (esp_err_t err = ReadBlob(key, &value, length); err != ESP_OK)
+        if (esp_err_t err = ReadBlob(key,& value, length); err != ESP_OK)
         {
             return err;
         }
@@ -88,7 +88,7 @@ namespace M80::NvsService
         std::string_view key,
         uint8_t value)
     {
-        return WriteBlob(key, &value, sizeof(value));
+        return WriteBlob(key,& value, sizeof(value));
     }
 
     esp_err_t WindowsNvsService::ReadUint16WhileInReadOnlyMode(

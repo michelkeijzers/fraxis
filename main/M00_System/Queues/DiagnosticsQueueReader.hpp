@@ -3,40 +3,46 @@
 #include "../../M30_Messages/QueueProcessor.hpp"
 
 namespace M30::Diagnostics { class DiagnosticsQueue; }
-class WatchDog;
-class DiagnosticsManager;
-
-class DiagnosticsQueueReader : public M30::QueueProcessor
+namespace M00
 {
-public:
-    DiagnosticsQueueReader(
-        M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue, 
-        WatchDog& watchDog, 
-        DiagnosticsManager& diagnosticsManager,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities);
+class DiagnosticsManager;
+class WatchDog;
+}
 
-    DiagnosticsQueueReader(
-        const DiagnosticsQueueReader&) = delete;
-    
-    DiagnosticsQueueReader& operator=(
-        const DiagnosticsQueueReader&) = delete;
-    
-    DiagnosticsQueueReader(
-        DiagnosticsQueueReader&&) = delete;
-    
-    DiagnosticsQueueReader& operator=(
-        DiagnosticsQueueReader&&) = delete;
+namespace M00::Queues
+{
+    class DiagnosticsQueueReader : public M30::QueueProcessor
+    {
+    public:
+        DiagnosticsQueueReader(
+            M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue, 
+            WatchDog& watchDog, 
+            DiagnosticsManager& diagnosticsManager,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities);
 
-    ~DiagnosticsQueueReader() override = default;
+        DiagnosticsQueueReader(
+            const DiagnosticsQueueReader&) = delete;
     
-    bool HandleMessage();
-
-private:
-    M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();
+        DiagnosticsQueueReader& operator=(
+            const DiagnosticsQueueReader&) = delete;
     
-    WatchDog& _watchDog;
+        DiagnosticsQueueReader(
+            DiagnosticsQueueReader&&) = delete;
+    
+        DiagnosticsQueueReader& operator=(
+            DiagnosticsQueueReader&&) = delete;
 
-    DiagnosticsManager& _diagnosticsManager;
-};
+        ~DiagnosticsQueueReader() override = default;
+    
+        bool HandleMessage();
+
+    private:
+        M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();
+    
+        WatchDog& _watchDog;
+
+        M00::DiagnosticsManager& _diagnosticsManager;
+    };
+}

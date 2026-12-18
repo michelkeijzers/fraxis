@@ -45,7 +45,7 @@ namespace M81::RtosTask
         LARGE_INTEGER li;
         li.QuadPart = -static_cast<LONGLONG>(ms) * 10000LL;  // 100ns units, negative = relative
 
-        SetWaitableTimer(timer, &li, 0, nullptr, nullptr, FALSE);
+        SetWaitableTimer(timer,& li, 0, nullptr, nullptr, FALSE);
         WaitForSingleObject(timer, ms * 1000);
         CloseHandle(timer);
 

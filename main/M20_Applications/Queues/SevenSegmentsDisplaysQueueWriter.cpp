@@ -10,22 +10,22 @@
 namespace M20::Queues
 {
     SevenSegmentsDisplaysQueueWriter::SevenSegmentsDisplaysQueueWriter(
-        M90::Assert::IAssert &assert, M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
+        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
         M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-            &sevenSegmentsDisplaysQueue,
-        ApplicationsManager &applicationsManager)
+           & sevenSegmentsDisplaysQueue,
+        ApplicationsManager& applicationsManager)
         : M30::QueueProcessor(assert, log, stringUtilities),
           _applicationsManager(applicationsManager)
     {
         SetQueue(sevenSegmentsDisplaysQueue);
     }
 
-    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue &
+    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& 
     SevenSegmentsDisplaysQueueWriter::GetSevenSegmentsDisplaysQueue()
     {
         return static_cast<
-            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue &>(
+            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& >(
             GetQueue());
     }
 

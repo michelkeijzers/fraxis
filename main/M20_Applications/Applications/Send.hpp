@@ -19,22 +19,22 @@ namespace M20::Applications
     class Send
     {
       public:
-        explicit Send(M90::Assert::IAssert &assert);
+        explicit Send(M90::Assert::IAssert& assert);
 
-        Send(const Send &) = delete;
+        Send(const Send& ) = delete;
 
-        Send &operator=(const Send &) = delete;
+        Send& operator=(const Send& ) = delete;
 
         Send(Send &&) = delete;
 
-        Send &operator=(Send &&) = delete;
+        Send& operator=(Send &&) = delete;
 
         ~Send() = default;
 
         /// @defgroup I2C @{
         ///   @defgroup MCP23017 @{
 
-        void SetQueueWriters(M20::Queues::QueueWriters &queueWriters);
+        void SetQueueWriters(M20::Queues::QueueWriters& queueWriters);
 
         void Led(M30::Types::ELedId ledId, bool state);
 
@@ -89,7 +89,7 @@ namespace M20::Applications
         // @} MicroSdCard
 
       private:
-        M90::Assert::IAssert &_assert;
+        M90::Assert::IAssert& _assert;
 
         M20::Queues::QueueWriters *_queueWriters;
     };

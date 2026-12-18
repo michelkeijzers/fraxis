@@ -34,22 +34,22 @@ namespace M20::Queues
     {
       public:
         SevenSegmentsDisplaysQueueWriter(
-            M90::Assert::IAssert &assert, M90::Log::ILog &log,
-            M90::String::IStringUtilities &stringUtilities,
+            M90::Assert::IAssert& assert, M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
             M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-                &i2cOutputQueue,
-            M20::ApplicationsManager &applicationsManager);
+               & i2cOutputQueue,
+            M20::ApplicationsManager& applicationsManager);
 
         SevenSegmentsDisplaysQueueWriter(
-            const SevenSegmentsDisplaysQueueWriter &) = delete;
+            const SevenSegmentsDisplaysQueueWriter& ) = delete;
 
-        SevenSegmentsDisplaysQueueWriter &
-        operator=(const SevenSegmentsDisplaysQueueWriter &) = delete;
+        SevenSegmentsDisplaysQueueWriter& 
+        operator=(const SevenSegmentsDisplaysQueueWriter& ) = delete;
 
         SevenSegmentsDisplaysQueueWriter(SevenSegmentsDisplaysQueueWriter &&) =
             delete;
 
-        SevenSegmentsDisplaysQueueWriter &
+        SevenSegmentsDisplaysQueueWriter& 
         operator=(SevenSegmentsDisplaysQueueWriter &&) = delete;
 
         ~SevenSegmentsDisplaysQueueWriter() override = default;
@@ -65,9 +65,9 @@ namespace M20::Queues
                             uint8_t second);
 
       private:
-        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue &
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& 
         GetSevenSegmentsDisplaysQueue();
 
-        M20::ApplicationsManager &_applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
     };
 } // namespace M20::Queues

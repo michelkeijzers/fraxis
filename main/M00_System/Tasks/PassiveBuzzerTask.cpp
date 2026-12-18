@@ -4,44 +4,47 @@
 
 #include "../../M90_Utilities/Log/Log.hpp"
 
-PassiveBuzzerTask::PassiveBuzzerTask(
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
-    M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate& 
-        passiveBuzzerTaskDeviceDriversDelegate,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-:   
-    Task(assert, log),
-    _passiveBuzzerQueueReader(passiveBuzzerQueueReader),
-    _passiveBuzzerTaskDeviceDriversDelegate(passiveBuzzerTaskDeviceDriversDelegate)
+namespace M00::Tasks
 {
-    // No functionality required.
-}
-
-void PassiveBuzzerTask::Initialize()
-{
-    _passiveBuzzerTaskDeviceDriversDelegate.Initialize();
-}
-
-void PassiveBuzzerTask::Run()
-{
-    GetLog().Entry(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
-    while (true)
+    PassiveBuzzerTask::PassiveBuzzerTask(
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
+        M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate& 
+            passiveBuzzerTaskDeviceDriversDelegate,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
+    :   
+        Task(assert, log),
+        _passiveBuzzerQueueReader(passiveBuzzerQueueReader),
+        _passiveBuzzerTaskDeviceDriversDelegate(passiveBuzzerTaskDeviceDriversDelegate)
     {
-        while (_passiveBuzzerQueueReader.HandleMessage())
-        {
-            // Endless loop.
-        }
-
-        _passiveBuzzerTaskDeviceDriversDelegate.Run();
-        GetRtosTask().DelayTask(1);
+        // No functionality required.
     }
-    GetLog().Exit(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
-}
 
-void PassiveBuzzerTask::TaskEntry(
-    void* param) // NOSONAR S5008: replace void*
-{
-    auto* self = static_cast<PassiveBuzzerTask*>(param);
-    self->Run();
+    void PassiveBuzzerTask::Initialize()
+    {
+        _passiveBuzzerTaskDeviceDriversDelegate.Initialize();
+    }
+
+    void PassiveBuzzerTask::Run()
+    {
+        GetLog().Entry(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
+        while (true)
+        {
+            while (_passiveBuzzerQueueReader.HandleMessage())
+            {
+                // Endless loop.
+            }
+
+            _passiveBuzzerTaskDeviceDriversDelegate.Run();
+            GetRtosTask().DelayTask(1);
+        }
+        GetLog().Exit(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");
+    }
+
+    void PassiveBuzzerTask::TaskEntry(
+        void* param) // NOSONAR S5008: replace void*
+    {
+        auto* self = static_cast<PassiveBuzzerTask*>(param);
+        self->Run();
+    }
 }

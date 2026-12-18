@@ -1,5 +1,6 @@
 #include "I2cTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../M00_System/Tasks/I2cTask.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
@@ -30,15 +31,15 @@
 namespace M10::I2c
 {
     void I2cTaskBuilder::Build(
-        I2cContext &context, WatchDog &watchDog,
-        M80::GpioService::IGpioService &gpioService,
-        M80::I2cService::II2cService &i2cService,
-        M81::RtosService::IRtosService &rtosService,
-        M90::Assert::IAssert &assert,
-        M90::Container::IContainerUtilities &containerUtilities,
-        M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M90::Time::ITimeUtilities &timeUtilities)
+        I2cContext& context, WatchDog& watchDog,
+        M80::GpioService::IGpioService& gpioService,
+        M80::I2cService::II2cService& i2cService,
+        M81::RtosService::IRtosService& rtosService,
+        M90::Assert::IAssert& assert,
+        M90::Container::IContainerUtilities& containerUtilities,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M90::Time::ITimeUtilities& timeUtilities)
     {
         (void)watchDog; // TODO
 
@@ -185,10 +186,10 @@ namespace M10::I2c
     }
 
     void I2cTaskBuilder::CreateTask(
-        I2cContext &context,
-        M81::RtosService::IRtosService &rtosService,
-        M90::Assert::IAssert &assert,
-        M90::Log::ILog &log)
+        I2cContext& context,
+        M81::RtosService::IRtosService& rtosService,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "I2C Task";
         constexpr uint16_t TASK_STACK_SIZE = 4096;
@@ -201,7 +202,7 @@ namespace M10::I2c
 
         M81::RtosTask::IRtosTask *i2cRtosTask = rtosService.CreateTask(
             I2cTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
-            TASK_CORE, &(context.GetTask()));
+            TASK_CORE,& (context.GetTask()));
 
         context.GetTask().SetRtosTask(*i2cRtosTask);
         context.GetLcd2004DeviceDriver().SetRtosTask(*i2cRtosTask);

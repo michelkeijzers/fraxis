@@ -205,7 +205,7 @@ foreach ($folder in $topLevelFolders) {
     Print-FolderTree $folder 0
 }
 
-# --- PRINT SIMULATOR & UNIT TESTS IN TREE VIEW ---
+# --- PRINT SIMULATOR&  UNIT TESTS IN TREE VIEW ---
 $simulatorDir  = Join-Path $projectRoot "Simulator" "Simulator"
 $unitTestsDir  = Join-Path $projectRoot "Simulator" "UnitTests"
 

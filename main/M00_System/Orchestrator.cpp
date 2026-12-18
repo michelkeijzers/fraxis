@@ -53,73 +53,76 @@ namespace M80
     }
 }
 
-Orchestrator::Orchestrator(
-    M10::Builder& builder)
-:   
-    _builder(builder)
+namespace M00
 {
-    // No functionality required.
-}
+    Orchestrator::Orchestrator(
+        M10::Builder& builder)
+    :   
+        _builder(builder)
+    {
+        // No functionality required.
+    }
 
-void Orchestrator::Initialize()
-{
-    _builder.Build();
-    _context = &_builder.GetContext();
+    void Orchestrator::Initialize()
+    {
+        _builder.Build();
+        _context =& _builder.GetContext();
 
-#ifdef ASSERTS_ENABLED
-    ValidateDeviceSettings(_context->GetUtilities().GetAssert());
-#endif
+    #ifdef ASSERTS_ENABLED
+        ValidateDeviceSettings(_context->GetUtilities().GetAssert());
+    #endif
 
-    InitializeServices();
+        InitializeServices();
 
-    InitializeTasks();
-}
+        InitializeTasks();
+    }
 
-#ifdef ASSERTS_ENABLED
-void Orchestrator::ValidateDeviceSettings(
-    M90::Assert::IAssert& assert) const
-{
-    DeviceSettingsValidator validator(assert);
-    validator.Validate();
-}
-#endif // TRACE_ENABLED
+    #ifdef ASSERTS_ENABLED
+    void Orchestrator::ValidateDeviceSettings(
+        M90::Assert::IAssert& assert) const
+    {
+        DeviceSettingsValidator validator(assert);
+        validator.Validate();
+    }
+    #endif // TRACE_ENABLED
 
-void Orchestrator::InitializeServices()
-{
-    M10::Context& contextRef = *_context;
+    void Orchestrator::InitializeServices()
+    {
+        M10::Context& contextRef = *_context;
 
-    auto& nvs = contextRef.GetServices().GetNvs();
-    nvs.Initialize();
-}
+        auto& nvs = contextRef.GetServices().GetNvs();
+        nvs.Initialize();
+    }
 
-void Orchestrator::InitializeTasks()
-{
-    M10::Context& contextRef = *_context;
+    void Orchestrator::InitializeTasks()
+    {
+        M10::Context& contextRef = *_context;
 
-    contextRef.GetApplicationsContext().Initialize();
-    contextRef.GetI2cContext().Initialize();
-    contextRef.GetDiagnosticsContext().Initialize();
-    contextRef.GetLedStripsContext().Initialize();
-    contextRef.GetPassiveBuzzerContext().Initialize();
-    contextRef.GetSevenSegmentsDisplaysContext().Initialize();
-    contextRef.GetSpiContext().Initialize();
-}
+        contextRef.GetApplicationsContext().Initialize();
+        contextRef.GetI2cContext().Initialize();
+        contextRef.GetDiagnosticsContext().Initialize();
+        contextRef.GetLedStripsContext().Initialize();
+        contextRef.GetPassiveBuzzerContext().Initialize();
+        contextRef.GetSevenSegmentsDisplaysContext().Initialize();
+        contextRef.GetSpiContext().Initialize();
+    }
 
-void Orchestrator::StartTasks()
-{
-    _context->GetUtilities().GetLog().Entry(
-        M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
+    void Orchestrator::StartTasks()
+    {
+        _context->GetUtilities().GetLog().Entry(
+            M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
 
-    M10::Context& contextRef = *_context;
+        M10::Context& contextRef = *_context;
 
-    contextRef.GetApplicationsContext().GetTask().GetRtosTask().Start();
-    contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();
-    contextRef.GetI2cContext().GetTask().GetRtosTask().Start();
-    contextRef.GetLedStripsContext().GetTask().GetRtosTask().Start();
-    contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
-    contextRef.GetSevenSegmentsDisplaysContext().GetTask().GetRtosTask().Start();
-    contextRef.GetSpiContext().GetTask().GetRtosTask().Start();
+        contextRef.GetApplicationsContext().GetTask().GetRtosTask().Start();
+        contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();
+        contextRef.GetI2cContext().GetTask().GetRtosTask().Start();
+        contextRef.GetLedStripsContext().GetTask().GetRtosTask().Start();
+        contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
+        contextRef.GetSevenSegmentsDisplaysContext().GetTask().GetRtosTask().Start();
+        contextRef.GetSpiContext().GetTask().GetRtosTask().Start();
 
-    _context->GetUtilities().GetLog().Exit(
-        M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
+        _context->GetUtilities().GetLog().Exit(
+            M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
+    }
 }

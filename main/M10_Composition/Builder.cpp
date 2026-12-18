@@ -76,7 +76,7 @@ namespace M10
 
     Builder::Builder() : _context(nullptr) {}
 
-    Context &Builder::GetContext() { return *_context; }
+    Context& Builder::GetContext() { return *_context; }
 
     /// @brief Builds all (most) instances used.
     /// @remarks The build order is not the same as the module numbers. The
@@ -104,16 +104,16 @@ namespace M10
 
         BuildUtilitiesContext();
 
-        auto &utilities = GetContext().GetUtilities();
-        M90::Algorithm::IAlgorithm &algorithm = utilities.GetAlgorithm();
-        M90::Assert::IAssert &assert = utilities.GetAssert();
-        M90::Container::IContainerUtilities &containerUtilities =
+        auto& utilities = GetContext().GetUtilities();
+        M90::Algorithm::IAlgorithm& algorithm = utilities.GetAlgorithm();
+        M90::Assert::IAssert& assert = utilities.GetAssert();
+        M90::Container::IContainerUtilities& containerUtilities =
             utilities.GetContainerUtilities();
-        M90::Log::ILog &log = utilities.GetLog();
-        M90::Math::IMathUtilities &mathUtilities = utilities.GetMathUtilities();
-        M90::String::IStringUtilities &stringUtilities =
+        M90::Log::ILog& log = utilities.GetLog();
+        M90::Math::IMathUtilities& mathUtilities = utilities.GetMathUtilities();
+        M90::String::IStringUtilities& stringUtilities =
             utilities.GetStringUtilities();
-        M90::Time::ITimeUtilities &timeUtilities = utilities.GetTimeUtilities();
+        M90::Time::ITimeUtilities& timeUtilities = utilities.GetTimeUtilities();
 
         BuildServicesContext();
 
@@ -121,31 +121,43 @@ namespace M10
         diagnosticsTaskBuilder.Build(
             GetContext().GetServices().GetRtos(),
             GetContext().GetDiagnosticsContext(),
-            GetContext().GetDiagnosticsContext().GetWatchDog(), assert, log,
-            stringUtilities, timeUtilities);
+            GetContext().GetDiagnosticsContext().GetWatchDog(),
+            assert, 
+            log,
+            stringUtilities, 
+            timeUtilities);
 
         I2cTaskBuilder i2cTaskBuilder;
-        i2cTaskBuilder.Build(GetContext().GetI2cContext(),
-                             GetContext().GetDiagnosticsContext().GetWatchDog(),
-                             GetContext().GetServices().GetGpio(),
-                             GetContext().GetServices().GetI2c(),
-                             GetContext().GetServices().GetRtos(), assert,
-                             containerUtilities, log, stringUtilities,
-                             timeUtilities);
+        i2cTaskBuilder.Build(
+            GetContext().GetI2cContext(),
+            GetContext().GetDiagnosticsContext().GetWatchDog(),
+            GetContext().GetServices().GetGpio(),
+            GetContext().GetServices().GetI2c(),
+            GetContext().GetServices().GetRtos(), 
+            assert,
+            containerUtilities, 
+            log, 
+            stringUtilities,
+            timeUtilities);
 
         LedStripsTaskBuilder ledStripsTaskBuilder;
         ledStripsTaskBuilder.Build(
             GetContext().GetServices().GetRtos(),
             GetContext().GetServices().GetRmt(),
             GetContext().GetLedStripsContext(),
-            GetContext().GetDiagnosticsContext().GetWatchDog(), algorithm,
-            assert, log, stringUtilities);
+            GetContext().GetDiagnosticsContext().GetWatchDog(), 
+            algorithm,
+            assert, 
+            log, 
+            stringUtilities);
 
         PassiveBuzzerTaskBuilder passiveBuzzerTaskBuilder;
         passiveBuzzerTaskBuilder.Build(
             GetContext().GetServices().GetRtos(),
             GetContext().GetPassiveBuzzerContext(),
-            GetContext().GetDiagnosticsContext().GetWatchDog(), assert, log,
+            GetContext().GetDiagnosticsContext().GetWatchDog(),
+            assert, 
+            log,
             stringUtilities);
 
         SevenSegmentsDisplaysTaskBuilder sevenSegmentsDisplaysTaskBuilder;
@@ -160,7 +172,10 @@ namespace M10
         spiTaskBuilder.Build(
             GetContext().GetServices().GetRtos(), GetContext().GetSpiContext(),
             GetContext().GetDiagnosticsContext().GetWatchDog(),
-            GetContext().GetServices().GetSpi(), assert, log, stringUtilities);
+            GetContext().GetServices().GetSpi(),
+            assert,
+            log, 
+            stringUtilities);
 
         ApplicationsTaskBuilder applicationsTaskBuilder;
         applicationsTaskBuilder.Build(
@@ -174,13 +189,18 @@ namespace M10
             GetContext().GetSpiContext().GetOutputQueue(),
             GetContext().GetServices().GetRtos(),
             GetContext().GetServices().GetNvs(),
-            GetContext().GetServices().GetRandom(), assert, containerUtilities,
-            log, mathUtilities, stringUtilities, timeUtilities);
+            GetContext().GetServices().GetRandom(), 
+            assert,
+            containerUtilities,
+            log, 
+            mathUtilities,
+            stringUtilities, 
+            timeUtilities);
     }
 
     void Builder::BuildUtilitiesContext()
     {
-        auto &utilities = GetContext().GetUtilities();
+        auto& utilities = GetContext().GetUtilities();
         utilities.SetAlgorithm(std::make_unique<M90::Algorithm::Algorithm>());
 
         // TimeUtilities needs to be made before Log as it is an input parameter

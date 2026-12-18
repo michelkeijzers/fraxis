@@ -8,7 +8,10 @@ namespace M81::RtosQueue
     class RtosQueue;
 }
 
+namespace M00::Tasks
+{
 class LedStripsTask;
+}
 
 namespace M30::LedStrips
 {
@@ -50,7 +53,9 @@ namespace M80::RmtService
 /// @rema
 namespace M10::LedStrips
 {
-    class LedStripsContext
+using M00::Tasks::LedStripsTask;
+
+class LedStripsContext
     {
       public:
         LedStripsContext();
@@ -59,43 +64,43 @@ namespace M10::LedStrips
 
         void Initialize();
 
-        LedStripsTask &GetTask();
+        LedStripsTask& GetTask();
 
         void SetTask(std::unique_ptr<LedStripsTask> task);
 
-        M30::LedStrips::LedStripsQueue &GetQueue();
+        M30::LedStrips::LedStripsQueue& GetQueue();
 
         void SetQueue(std::unique_ptr<M30::LedStrips::LedStripsQueue> queue);
 
         void SetRtosQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-        M40::LedStrips::LedStripsQueueReader &GetQueueReader();
+        M40::LedStrips::LedStripsQueueReader& GetQueueReader();
 
         void SetQueueReader(
             std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader);
 
-        M40::LedStrips::LedStripsDomainModel &GetModel();
+        M40::LedStrips::LedStripsDomainModel& GetModel();
 
         void
         SetModel(std::unique_ptr<M40::LedStrips::LedStripsDomainModel> model);
 
-        M50::IDeviceModel &GetDeviceModel();
+        M50::IDeviceModel& GetDeviceModel();
 
-        M50::Ws28xx::IWs28xxDeviceModel &GetWs28xxDeviceModel();
+        M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel();
 
         void SetDeviceModel(
             std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel);
 
-        M60::Ws28xx::Ws2812Rmt &GetWs2812Rmt();
+        M60::Ws28xx::Ws2812Rmt& GetWs2812Rmt();
 
         void SetWs2812Rmt(std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt);
 
-        M60::Ws28xx::IWs28xxDeviceDriver &GetDeviceDriver();
+        M60::Ws28xx::IWs28xxDeviceDriver& GetDeviceDriver();
 
         void SetDeviceDriver(
             std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver);
 
-        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate &
+        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& 
         GetTaskDeviceDriversDelegate();
 
         void SetTaskDeviceDriversDelegate(

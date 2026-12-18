@@ -15,13 +15,13 @@ namespace M20::Games
     {
       public:
         Game(M20::Applications::EApplicationId id,
-             M80::RandomService::IRandomService &randomService,
-             M90::String::IStringUtilities &stringUtilities,
-             M20::ApplicationsManager &applicationsManager);
+             M80::RandomService::IRandomService& randomService,
+             M90::String::IStringUtilities& stringUtilities,
+             M20::ApplicationsManager& applicationsManager);
 
         ~Game() = default;
 
-        const Highscores &GetHighscores() const;
+        const Highscores& GetHighscores() const;
 
       private:
         const Highscores _highscores;

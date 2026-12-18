@@ -47,38 +47,41 @@ namespace M50::I2c
 class RtosTask;
 class Lcd2004;
 
-class I2cTask : public M90::Task::Task
+namespace M00::Tasks
 {
-public:
-    explicit I2cTask(
-        M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+    class I2cTask : public M90::Task::Task
+    {
+    public:
+        explicit I2cTask(
+            M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
+            M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
 
-    I2cTask(
-        const I2cTask&) = delete;
+        I2cTask(
+            const I2cTask&) = delete;
     
-    I2cTask& operator=(
-        const I2cTask&) = delete;
+        I2cTask& operator=(
+            const I2cTask&) = delete;
     
-    I2cTask(
-        I2cTask&&) = delete;
+        I2cTask(
+            I2cTask&&) = delete;
     
-    I2cTask& operator=(
-        I2cTask&&) = delete;
+        I2cTask& operator=(
+            I2cTask&&) = delete;
 
-    ~I2cTask() override = default;
+        ~I2cTask() override = default;
 
-    void Initialize() override;
+        void Initialize() override;
     
-    void Run() override;
+        void Run() override;
     
-    static void TaskEntry(
-        void* param);
+        static void TaskEntry(
+            void* param);
 
-private:
-    M40::I2c::I2cOutputQueueReader& _i2cOutputQueueReader;
+    private:
+        M40::I2c::I2cOutputQueueReader& _i2cOutputQueueReader;
 
-    M60::I2c::I2cTaskDeviceDriversDelegate& _i2cTaskDeviceDriversDelegate;
-};
+        M60::I2c::I2cTaskDeviceDriversDelegate& _i2cTaskDeviceDriversDelegate;
+    };
+}

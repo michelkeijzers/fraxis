@@ -29,9 +29,9 @@ namespace M40::I2c
     {
     public:
         using JoystickArray = 
-            std::array<std::unique_ptr<Joystick>, DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS>;
+            std::array<std::unique_ptr<Joystick>, M00::DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS>;
         using LedArray = 
-            std::array<std::unique_ptr<Led>, DeviceSettings::MCP23017_NUMBER_OF_LEDS>;
+            std::array<std::unique_ptr<Led>, M00::DeviceSettings::MCP23017_NUMBER_OF_LEDS>;
 
         IoPinsDomainModel(
             M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
@@ -39,18 +39,18 @@ namespace M40::I2c
             JoystickArray& joysticks,
             LedArray& leds,
             std::unique_ptr<ISystemButton> systemButton,
-            M90::Assert::IAssert & assert,
+            M90::Assert::IAssert&  assert,
             M90::Log::ILog& log);
 
         IoPinsDomainModel(
-            const IoPinsDomainModel &) = delete;
+            const IoPinsDomainModel& ) = delete;
 
-        IoPinsDomainModel &operator=(const IoPinsDomainModel &) = delete;
+        IoPinsDomainModel& operator=(const IoPinsDomainModel& ) = delete;
 
         IoPinsDomainModel(
             IoPinsDomainModel &&) = delete;
 
-        IoPinsDomainModel &operator=(IoPinsDomainModel &&) = delete;
+        IoPinsDomainModel& operator=(IoPinsDomainModel &&) = delete;
 
         ~IoPinsDomainModel() override;
 

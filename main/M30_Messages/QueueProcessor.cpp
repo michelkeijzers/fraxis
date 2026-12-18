@@ -17,7 +17,7 @@ namespace M30
     void QueueProcessor::SetQueue(
         Queue& queue)
     {
-        _queue = &queue;
+        _queue =& queue;
     }
 
     Queue& QueueProcessor::GetQueue()

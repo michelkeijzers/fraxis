@@ -13,14 +13,23 @@
 
 namespace M10::Diagnostics
 {
+using M00::DiagnosticsManager;
+using M00::Queues::DiagnosticsQueueReader;
+using M00::Queues::DiagnosticsQueueWriter;
+using M00::Tasks::DiagnosticsTask;
+using M00::WatchDog;
+}
+
+namespace M10::Diagnostics
+{
     void DiagnosticsTaskBuilder::Build(
-        M81::RtosService::IRtosService &rtosService,
-        DiagnosticsContext &context, 
-        WatchDog &watchDog,
-        M90::Assert::IAssert &assert, 
-        M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M90::Time::ITimeUtilities &timeUtilities)
+        M81::RtosService::IRtosService& rtosService,
+        DiagnosticsContext& context, 
+        WatchDog& watchDog,
+        M90::Assert::IAssert& assert, 
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M90::Time::ITimeUtilities& timeUtilities)
     {
         (void)watchDog; // TODO
 
@@ -51,9 +60,9 @@ namespace M10::Diagnostics
     }
 
     void DiagnosticsTaskBuilder::CreateTask(
-        DiagnosticsContext &context,
-        M81::RtosService::IRtosService &rtosService,
-        M90::Assert::IAssert &assert, M90::Log::ILog &log)
+        DiagnosticsContext& context,
+        M81::RtosService::IRtosService& rtosService,
+        M90::Assert::IAssert& assert, M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Diagnostics Task";
         constexpr uint16_t TASK_STACK_SIZE = 4096;
@@ -65,7 +74,7 @@ namespace M10::Diagnostics
 
         M81::RtosTask::IRtosTask *ledStripsRtosTask = rtosService.CreateTask(
             DiagnosticsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
-            TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
+            TASK_PRIORITY, TASK_CORE,& (context.GetTask()));
 
         context.GetTask().SetRtosTask(*ledStripsRtosTask);
     }

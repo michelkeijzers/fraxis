@@ -11,10 +11,10 @@ namespace M20
       public:
         IEventListener() = default;
 
-        IEventListener(const IEventListener &) = delete;
-        IEventListener &operator=(const IEventListener &) = delete;
+        IEventListener(const IEventListener& ) = delete;
+        IEventListener& operator=(const IEventListener& ) = delete;
         IEventListener(IEventListener &&) = delete;
-        IEventListener &operator=(IEventListener &&) = delete;
+        IEventListener& operator=(IEventListener &&) = delete;
 
         virtual ~IEventListener() = default;
 

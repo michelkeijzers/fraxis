@@ -6,19 +6,19 @@
 namespace M20::Queues
 {
     SpiInputQueueReader::SpiInputQueueReader(
-        M90::Assert::IAssert &assert, M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M30::Spi::SpiInputQueue &spiInputQueue,
-        ApplicationsManager &applicationsManager)
+        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M30::Spi::SpiInputQueue& spiInputQueue,
+        ApplicationsManager& applicationsManager)
         : M30::QueueProcessor(assert, log, stringUtilities),
           _applicationsManager(applicationsManager)
     {
         SetQueue(spiInputQueue);
     }
 
-    M30::Spi::SpiInputQueue &SpiInputQueueReader::GetSpiInputQueue()
+    M30::Spi::SpiInputQueue& SpiInputQueueReader::GetSpiInputQueue()
     {
-        return static_cast<M30::Spi::SpiInputQueue &>(GetQueue());
+        return static_cast<M30::Spi::SpiInputQueue& >(GetQueue());
     }
 
     bool SpiInputQueueReader::HandleMessage() // NOSONAR TODO SPI  : 16404 bytes

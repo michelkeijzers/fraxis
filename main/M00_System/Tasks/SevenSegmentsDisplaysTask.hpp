@@ -14,41 +14,45 @@ namespace M90::Log
     class ILog;
 }
 
-class SevenSegmentsDisplaysTask : public M90::Task::Task
+namespace M00::Tasks
 {
-public:
-    SevenSegmentsDisplaysTask(
+    class SevenSegmentsDisplaysTask : public M90::Task::Task
+    {
+    public:
+        SevenSegmentsDisplaysTask(
+            M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
+                sevenSegmentsDisplaysQueueReader,
+            M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
+                sevenSegmentsDisplaysTaskDeviceDriversDelegate,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
+
+        SevenSegmentsDisplaysTask(
+            const SevenSegmentsDisplaysTask&) = delete;
+    
+        SevenSegmentsDisplaysTask& operator=(
+            const SevenSegmentsDisplaysTask&) = delete;
+    
+        SevenSegmentsDisplaysTask(
+            SevenSegmentsDisplaysTask&&) = delete;
+    
+        SevenSegmentsDisplaysTask& operator=(
+            SevenSegmentsDisplaysTask&&) = delete;
+
+        ~SevenSegmentsDisplaysTask() override = default;
+
+        void Initialize() override;
+    
+        void Run() override;
+    
+        static void TaskEntry(
+            void* param);
+
+    private:
         M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
-            sevenSegmentsDisplaysQueueReader,
-        M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
-            sevenSegmentsDisplaysTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+            _sevenSegmentsDisplaysQueueReader;
 
-    SevenSegmentsDisplaysTask(
-        const SevenSegmentsDisplaysTask&) = delete;
-    
-    SevenSegmentsDisplaysTask& operator=(
-        const SevenSegmentsDisplaysTask&) = delete;
-    
-    SevenSegmentsDisplaysTask(
-        SevenSegmentsDisplaysTask&&) = delete;
-    
-    SevenSegmentsDisplaysTask& operator=(
-        SevenSegmentsDisplaysTask&&) = delete;
-
-    ~SevenSegmentsDisplaysTask() override = default;
-
-    void Initialize() override;
-    
-    void Run() override;
-    
-    static void TaskEntry(
-        void* param);
-
-private:
-    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& _sevenSegmentsDisplaysQueueReader;
-
-    M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
-        _sevenSegmentsDisplaysTaskDeviceDriversDelegate;
-};
+        M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
+            _sevenSegmentsDisplaysTaskDeviceDriversDelegate;
+    };
+}

@@ -15,42 +15,48 @@ namespace M90::Log
     class ILog;
 }
 
-class WatchDog;
-class RtosTask;
-namespace M30::Diagnostics { class DiagnosticsQueue; }
-
-class DiagnosticsTask : public M90::Task::Task
+namespace M00::Queues
 {
-public:
-    explicit DiagnosticsTask(
-        WatchDog& watchDog,
-        DiagnosticsQueueReader& diagnosticsQueueReader,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+class DiagnosticsQueueReader;
+}
 
-    DiagnosticsTask(
-        const DiagnosticsTask&) = delete;
+class RtosTask;
 
-    DiagnosticsTask& operator=(
-        const DiagnosticsTask&) = delete;
+namespace M00::Tasks
+{
+    class DiagnosticsTask : public M90::Task::Task
+    {
+    public:
+        explicit DiagnosticsTask(
+            M00::WatchDog& watchDog,
+            M00::Queues::DiagnosticsQueueReader& diagnosticsQueueReader,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
 
-    DiagnosticsTask(
-        DiagnosticsTask&&) = delete;
+        DiagnosticsTask(
+            const DiagnosticsTask&) = delete;
 
-    DiagnosticsTask& operator=(
-        DiagnosticsTask&&) = delete;
+        DiagnosticsTask& operator=(
+            const DiagnosticsTask&) = delete;
 
-    ~DiagnosticsTask() override = default;
+        DiagnosticsTask(
+            DiagnosticsTask&&) = delete;
 
-    void Initialize() override;
+        DiagnosticsTask& operator=(
+            DiagnosticsTask&&) = delete;
+
+        ~DiagnosticsTask() override = default;
+
+        void Initialize() override;
     
-    void Run() override;
+        void Run() override;
     
-    static void TaskEntry(
-        void* param);
+        static void TaskEntry(
+            void* param);
 
-private:
-    DiagnosticsQueueReader& _diagnosticsQueueReader;
+    private:
+        M00::Queues::DiagnosticsQueueReader& _diagnosticsQueueReader;
 
-    WatchDog& _watchDog;
-};
+        M00::WatchDog& _watchDog;
+    };
+}

@@ -71,7 +71,7 @@ namespace M60::Ws28xx
 
             for (int bit = 23; bit >= 0; --bit)
             {
-                bool one = bits & (1 << bit);
+                bool one = bits&  (1 << bit);
 
                 symbols[idx].duration0 = one ? T1H : T0H;
                 symbols[idx].level0 = 1;

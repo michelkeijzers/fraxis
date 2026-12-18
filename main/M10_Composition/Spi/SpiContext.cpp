@@ -35,14 +35,14 @@ namespace M10::Spi
         // TODO (if needed).
     }
 
-    SpiTask &SpiContext::GetTask() { return *_task; }
+    SpiTask& SpiContext::GetTask() { return *_task; }
 
     void SpiContext::SetTask(std::unique_ptr<SpiTask> task)
     {
         _task = std::move(task);
     }
 
-    M30::Spi::SpiInputQueue &SpiContext::GetInputQueue()
+    M30::Spi::SpiInputQueue& SpiContext::GetInputQueue()
     {
         return *_inputQueue;
     }
@@ -59,7 +59,7 @@ namespace M10::Spi
         _rtosInputQueue = std::move(queue);
     }
 
-    M30::Spi::SpiOutputQueue &SpiContext::GetOutputQueue()
+    M30::Spi::SpiOutputQueue& SpiContext::GetOutputQueue()
     {
         return *_outputQueue;
     }
@@ -75,7 +75,7 @@ namespace M10::Spi
         _outputQueue = std::move(queue);
     }
 
-    M40::SpiService::SpiInputQueueWriter &SpiContext::GetInputQueueWriter()
+    M40::SpiService::SpiInputQueueWriter& SpiContext::GetInputQueueWriter()
     {
         return *_inputQueueWriter;
     }
@@ -86,7 +86,7 @@ namespace M10::Spi
         _inputQueueWriter = std::move(inputQueueWriter);
     }
 
-    M40::SpiService::SpiOutputQueueReader &SpiContext::GetOutputQueueReader()
+    M40::SpiService::SpiOutputQueueReader& SpiContext::GetOutputQueueReader()
     {
         return *_outputQueueReader;
     }
@@ -98,7 +98,7 @@ namespace M10::Spi
         _outputQueueReader = std::move(outputQueueReader);
     }
 
-    M40::SpiService::MicroSdCardDomainModel &SpiContext::GetModel()
+    M40::SpiService::MicroSdCardDomainModel& SpiContext::GetModel()
     {
         return *_model;
     }
@@ -109,7 +109,7 @@ namespace M10::Spi
         _model = std::move(model);
     }
 
-    M50::IDeviceModel &SpiContext::GetDeviceModel()
+    M50::IDeviceModel& SpiContext::GetDeviceModel()
     {
         return *_deviceModel; 
     }
@@ -125,7 +125,7 @@ namespace M10::Spi
         _deviceModel = std::move(deviceModel);
     }
 
-    M60::SpiService::ISpiDeviceDriver &SpiContext::GetSpiDeviceDriver()
+    M60::SpiService::ISpiDeviceDriver& SpiContext::GetSpiDeviceDriver()
     {
         return *_spiDeviceDriver;
     }
@@ -136,7 +136,7 @@ namespace M10::Spi
         _spiDeviceDriver = std::move(spiDeviceDriver);
     }
 
-    M60::SpiService::MicroSdCardDeviceDriver &SpiContext::GetDeviceDriver()
+    M60::SpiService::MicroSdCardDeviceDriver& SpiContext::GetDeviceDriver()
     {
         return *_deviceDriver;
     }

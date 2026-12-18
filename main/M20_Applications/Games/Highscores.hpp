@@ -13,7 +13,7 @@ namespace M20::Games
 
         Highscores();
 
-        const std::array<Highscore, MAX_NUMBER_OF_ENTRIES> &GetEntries() const;
+        const std::array<Highscore, MAX_NUMBER_OF_ENTRIES>& GetEntries() const;
 
       private:
         std::array<Highscore, MAX_NUMBER_OF_ENTRIES> _entries;

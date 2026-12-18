@@ -17,9 +17,9 @@ namespace M10
 {
     void EspBuilder::BuildServicesContext()
     {
-        M90::Assert::IAssert &assert = GetContext().GetUtilities().GetAssert();
+        M90::Assert::IAssert& assert = GetContext().GetUtilities().GetAssert();
 
-        auto &services = GetContext().GetServices();
+        auto& services = GetContext().GetServices();
         services.SetRtos(
             std::make_unique<M81::RtosService::EspRtosService>(assert));
         services.SetGpio(

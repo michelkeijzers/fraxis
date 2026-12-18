@@ -14,7 +14,7 @@ namespace M90::Time
 }
 
 namespace M30::Diagnostics { class DiagnosticsQueue; }
-class DiagnosticsQueueWriter;
+namespace M00::Queues { class DiagnosticsQueueWriter; }
 
 namespace M90::Log
 {
@@ -33,7 +33,7 @@ namespace M90::Log
 
         void SetDiagnostics(
             M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
-            DiagnosticsQueueWriter& diagnosticsQueueWriter) override;
+            M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter) override;
 
         void Entry(
             M30::Types::ETaskId taskId,
@@ -90,7 +90,7 @@ namespace M90::Log
 
         M30::Diagnostics::DiagnosticsQueue* _diagnosticsQueue;
         
-        DiagnosticsQueueWriter* _diagnosticsQueueWriter;
+        M00::Queues::DiagnosticsQueueWriter* _diagnosticsQueueWriter;
 
         std::array<char, BUFFER_SIZE> _buffer;
         

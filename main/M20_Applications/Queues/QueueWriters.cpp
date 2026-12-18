@@ -8,11 +8,11 @@
 namespace M20::Queues
 {
     QueueWriters::QueueWriters(
-        I2cOutputQueueWriter &i2cOutputQueueWriter,
-        LedStripsQueueWriter &ledStripsQueueWriter,
-        PassiveBuzzerQueueWriter &passiveBuzzerQueueWriter,
-        SevenSegmentsDisplaysQueueWriter &sevenSegmentsDisplaysQueueWriter,
-        SpiOutputQueueWriter &spiOutputQueueWriter)
+        I2cOutputQueueWriter& i2cOutputQueueWriter,
+        LedStripsQueueWriter& ledStripsQueueWriter,
+        PassiveBuzzerQueueWriter& passiveBuzzerQueueWriter,
+        SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter,
+        SpiOutputQueueWriter& spiOutputQueueWriter)
         : _i2cOutputQueueWriter(i2cOutputQueueWriter),
           _ledStripsQueueWriter(ledStripsQueueWriter),
           _passiveBuzzerQueueWriter(passiveBuzzerQueueWriter),
@@ -22,28 +22,28 @@ namespace M20::Queues
         // No functionality required.
     }
 
-    I2cOutputQueueWriter &QueueWriters::GetI2cOutputQueueWriter()
+    I2cOutputQueueWriter& QueueWriters::GetI2cOutputQueueWriter()
     {
         return _i2cOutputQueueWriter;
     }
 
-    LedStripsQueueWriter &QueueWriters::GetLedStripsQueueWriter()
+    LedStripsQueueWriter& QueueWriters::GetLedStripsQueueWriter()
     {
         return _ledStripsQueueWriter;
     }
 
-    PassiveBuzzerQueueWriter &QueueWriters::GetPassiveBuzzerQueueWriter()
+    PassiveBuzzerQueueWriter& QueueWriters::GetPassiveBuzzerQueueWriter()
     {
         return _passiveBuzzerQueueWriter;
     }
 
-    SevenSegmentsDisplaysQueueWriter &
+    SevenSegmentsDisplaysQueueWriter& 
     QueueWriters::GetSevenSegmentsDisplaysQueueWriter()
     {
         return _sevenSegmentsDisplaysQueueWriter;
     }
 
-    SpiOutputQueueWriter &QueueWriters::GetSpiOutputQueueWriter()
+    SpiOutputQueueWriter& QueueWriters::GetSpiOutputQueueWriter()
     {
         return _spiOutputQueueWriter;
     }

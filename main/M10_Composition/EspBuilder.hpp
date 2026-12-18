@@ -11,13 +11,13 @@ namespace M10
       public:
         EspBuilder() = default;
 
-        EspBuilder(const EspBuilder &) = delete;
+        EspBuilder(const EspBuilder& ) = delete;
 
-        EspBuilder &operator=(const EspBuilder &) = delete;
+        EspBuilder& operator=(const EspBuilder& ) = delete;
 
         EspBuilder(EspBuilder &&) = delete;
 
-        EspBuilder &operator=(EspBuilder &&) = delete;
+        EspBuilder& operator=(EspBuilder &&) = delete;
 
         ~EspBuilder() override = default;
 

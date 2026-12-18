@@ -38,18 +38,18 @@ namespace M20::Queues
     class I2cOutputQueueWriter : public M30::QueueProcessor
     {
       public:
-        I2cOutputQueueWriter(M90::Assert::IAssert &assert, M90::Log::ILog &log,
-                             M90::String::IStringUtilities &stringUtilities,
-                             M30::I2c::I2cOutputQueue &i2cOutputQueue,
-                             M20::ApplicationsManager &applicationsManager);
+        I2cOutputQueueWriter(M90::Assert::IAssert& assert, M90::Log::ILog& log,
+                             M90::String::IStringUtilities& stringUtilities,
+                             M30::I2c::I2cOutputQueue& i2cOutputQueue,
+                             M20::ApplicationsManager& applicationsManager);
 
-        I2cOutputQueueWriter(const I2cOutputQueueWriter &) = delete;
+        I2cOutputQueueWriter(const I2cOutputQueueWriter& ) = delete;
 
-        I2cOutputQueueWriter &operator=(const I2cOutputQueueWriter &) = delete;
+        I2cOutputQueueWriter& operator=(const I2cOutputQueueWriter& ) = delete;
 
         I2cOutputQueueWriter(I2cOutputQueueWriter &&) = delete;
 
-        I2cOutputQueueWriter &operator=(I2cOutputQueueWriter &&) = delete;
+        I2cOutputQueueWriter& operator=(I2cOutputQueueWriter &&) = delete;
 
         ~I2cOutputQueueWriter() override = default;
 
@@ -68,8 +68,8 @@ namespace M20::Queues
         void SendLcd2004Line(uint8_t lineNumber, std::string_view line);
 
       private:
-        M30::I2c::I2cOutputQueue &GetI2cOutputQueue();
+        M30::I2c::I2cOutputQueue& GetI2cOutputQueue();
 
-        M20::ApplicationsManager &_applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
     };
 } // namespace M20::Queues

@@ -22,26 +22,26 @@ namespace M20::Queues
     class SpiInputQueueReader : public M30::QueueProcessor
     {
       public:
-        SpiInputQueueReader(M90::Assert::IAssert &assert, M90::Log::ILog &log,
-                            M90::String::IStringUtilities &stringUtilities,
-                            M30::Spi::SpiInputQueue &spiInputQueue,
-                            M20::ApplicationsManager &applicationsManager);
+        SpiInputQueueReader(M90::Assert::IAssert& assert, M90::Log::ILog& log,
+                            M90::String::IStringUtilities& stringUtilities,
+                            M30::Spi::SpiInputQueue& spiInputQueue,
+                            M20::ApplicationsManager& applicationsManager);
 
-        SpiInputQueueReader(const SpiInputQueueReader &) = delete;
+        SpiInputQueueReader(const SpiInputQueueReader& ) = delete;
 
-        SpiInputQueueReader &operator=(const SpiInputQueueReader &) = delete;
+        SpiInputQueueReader& operator=(const SpiInputQueueReader& ) = delete;
 
         SpiInputQueueReader(SpiInputQueueReader &&) = delete;
 
-        SpiInputQueueReader &operator=(SpiInputQueueReader &&) = delete;
+        SpiInputQueueReader& operator=(SpiInputQueueReader &&) = delete;
 
         ~SpiInputQueueReader() override = default;
 
         bool HandleMessage();
 
       private:
-        M30::Spi::SpiInputQueue &GetSpiInputQueue();
+        M30::Spi::SpiInputQueue& GetSpiInputQueue();
 
-        M20::ApplicationsManager &_applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
     };
 } // namespace M20::Queues

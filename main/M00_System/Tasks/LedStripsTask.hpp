@@ -28,38 +28,41 @@ class RtosTask;
 class LedStrips;
 namespace M30::LedStrips { class LedStripsQueue; }
 
-class LedStripsTask : public M90::Task::Task
+namespace M00::Tasks
 {
-public:
-    explicit LedStripsTask(
-        M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
-        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+    class LedStripsTask : public M90::Task::Task
+    {
+    public:
+        explicit LedStripsTask(
+            M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
+            M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
 
-    LedStripsTask(
-        const LedStripsTask&) = delete;
+        LedStripsTask(
+            const LedStripsTask&) = delete;
     
-    LedStripsTask& operator=(
-        const LedStripsTask&) = delete;
+        LedStripsTask& operator=(
+            const LedStripsTask&) = delete;
     
-    LedStripsTask(
-        LedStripsTask&&) = delete;
+        LedStripsTask(
+            LedStripsTask&&) = delete;
     
-    LedStripsTask& operator=(
-        LedStripsTask&&) = delete;
+        LedStripsTask& operator=(
+            LedStripsTask&&) = delete;
 
-    ~LedStripsTask() override = default;
+        ~LedStripsTask() override = default;
     
-    void Initialize() override;
+        void Initialize() override;
 
-    void Run() override;
+        void Run() override;
     
-    static void TaskEntry(
-        void* param);
+        static void TaskEntry(
+            void* param);
 
-private:
-    M40::LedStrips::LedStripsQueueReader& _ledStripsQueueReader;
+    private:
+        M40::LedStrips::LedStripsQueueReader& _ledStripsQueueReader;
 
-    M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& _ws28xxTaskDeviceDriversDelegate;
-};
+        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& _ws28xxTaskDeviceDriversDelegate;
+    };
+}

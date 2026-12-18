@@ -71,7 +71,7 @@ namespace M70::Components
     void GdiButton::SetDeviceDriver(
         M60::I2c::IMcp23017DeviceDriver& deviceDriver)
     {
-        _deviceDriver = &deviceDriver;
+        _deviceDriver =& deviceDriver;
     }
 
     uint16_t GdiButton::D(
@@ -175,7 +175,7 @@ namespace M70::Components
             SetTextColor(*hdc, RGB(200, 200, 200));
 
             RECT r{ _x + WIDTH + 5, _y, _x + WIDTH + 70, _y + HEIGHT };
-            DrawTextA(*hdc, _text.c_str(), -1, &r,
+            DrawTextA(*hdc, _text.c_str(), -1,& r,
                 DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             SelectObject(*hdc, oldFont);
         }

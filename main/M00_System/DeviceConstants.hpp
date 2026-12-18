@@ -2,6 +2,8 @@
 
 #include <cstdint>
 
+namespace M00
+{
 class DeviceConstants
 {
 public:
@@ -10,3 +12,4 @@ public:
 
     static constexpr uint32_t SPI_DEFAULT_FREQUENCY = 20'000'000;
 };
+}

@@ -26,14 +26,14 @@ namespace M90::Math
             bool on) const
         {
             int mask = 1 << bitNumber;
-            return on ? (value | mask) : (value & ~mask);
+            return on ? (value | mask) : (value&  ~mask);
         }
 
         bool IsBitSet(
             int value,
             uint8_t bitNumber) const
         {
-            return (value & (1 << bitNumber)) != 0;
+            return (value&  (1 << bitNumber)) != 0;
         }
     };
 }

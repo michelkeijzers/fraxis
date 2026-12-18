@@ -13,7 +13,10 @@
 
 #include <memory>
 
+namespace M00::Tasks
+{
 class I2cTask;
+}
 
 namespace M30::I2c
 {
@@ -72,6 +75,8 @@ namespace M81::RtosQueue
 
 namespace M10::I2c
 {
+using M00::Tasks::I2cTask;
+
     class I2cContext
     {
       public:
@@ -87,15 +92,15 @@ namespace M10::I2c
 
         // Task
 
-        I2cTask &GetTask();
+        I2cTask& GetTask();
 
         void SetTask(std::unique_ptr<I2cTask> task);
 
         // Queues
 
-        M30::I2c::I2cInputQueue &GetInputQueue();
+        M30::I2c::I2cInputQueue& GetInputQueue();
 
-        M30::I2c::I2cOutputQueue &GetOutputQueue();
+        M30::I2c::I2cOutputQueue& GetOutputQueue();
 
         void SetInputQueue(
             std::unique_ptr<M30::I2c::I2cInputQueue> queue);
@@ -110,81 +115,81 @@ namespace M10::I2c
 
         // M30::Queue readers/writers
 
-        M40::I2c::I2cInputQueueWriter &GetInputQueueWriter();
+        M40::I2c::I2cInputQueueWriter& GetInputQueueWriter();
 
         void SetInputQueueWriter(
             std::unique_ptr<M40::I2c::I2cInputQueueWriter> inputQueueWriter);
 
-        M40::I2c::I2cOutputQueueReader &GetOutputQueueReader();
+        M40::I2c::I2cOutputQueueReader& GetOutputQueueReader();
 
         void SetOutputQueueReader(
             std::unique_ptr<M40::I2c::I2cOutputQueueReader> outputQueueReader);
 
         // Domain models
 
-        M40::I2c::DateTimeDomainModel &GetDateTimeDomainModel();
+        M40::I2c::DateTimeDomainModel& GetDateTimeDomainModel();
 
         void SetDateTimeDomainModel(
             std::unique_ptr<M40::I2c::DateTimeDomainModel> model);
 
-        M40::I2c::IoPinsDomainModel &GetIoPinsDomainModel();
+        M40::I2c::IoPinsDomainModel& GetIoPinsDomainModel();
 
         void SetIoPinsDomainModel(
             std::unique_ptr<M40::I2c::IoPinsDomainModel> model);
 
-        M40::I2c::Lcd2004DomainModel &GetLcd2004DomainModel();
+        M40::I2c::Lcd2004DomainModel& GetLcd2004DomainModel();
 
         void SetLcd2004DomainModel(
             std::unique_ptr<M40::I2c::Lcd2004DomainModel> model);
 
         // Device models
 
-        M50::IDeviceModel &GetDs3231BaseDeviceModel();
+        M50::IDeviceModel& GetDs3231BaseDeviceModel();
 
-        M50::I2c::IDs3231DeviceModel &GetDs3231DeviceModel();
+        M50::I2c::IDs3231DeviceModel& GetDs3231DeviceModel();
 
         void SetDs3231DeviceModel(
             std::unique_ptr<M50::I2c::Ds3231DeviceModel> deviceModel);
 
-        M50::IDeviceModel &GetLcd2004BaseDeviceModel();
+        M50::IDeviceModel& GetLcd2004BaseDeviceModel();
 
-        M50::I2c::ILcd2004DeviceModel &GetLcd2004DeviceModel();
+        M50::I2c::ILcd2004DeviceModel& GetLcd2004DeviceModel();
 
         void SetLcd2004DeviceModel(
             std::unique_ptr<M50::I2c::Lcd2004DeviceModel> deviceModel);
 
-        M50::IDeviceModel &GetMcp23017BaseDeviceModel();
+        M50::IDeviceModel& GetMcp23017BaseDeviceModel();
 
-        M50::I2c::IMcp23017DeviceModel &GetMcp23017DeviceModel();
+        M50::I2c::IMcp23017DeviceModel& GetMcp23017DeviceModel();
 
         void SetMcp23017DeviceModel(
             std::unique_ptr<M50::I2c::Mcp23017DeviceModel> deviceModel);
 
         // Device drivers
 
-        M60::I2c::II2cDeviceDriver &GetI2cDeviceDriver();
+        M60::I2c::II2cDeviceDriver& GetI2cDeviceDriver();
 
         void SetI2cDeviceDriver(
             std::unique_ptr<M60::I2c::I2cDeviceDriver> deviceDriver);
 
-        M60::I2c::IDs3231DeviceDriver &GetDs3231DeviceDriver();
+        M60::I2c::IDs3231DeviceDriver& GetDs3231DeviceDriver();
 
         void SetDs3231DeviceDriver(
             std::unique_ptr<M60::I2c::Ds3231DeviceDriver> deviceDriver);
 
-        M60::I2c::ILcd2004DeviceDriver &GetLcd2004DeviceDriver();
+        M60::I2c::ILcd2004DeviceDriver& GetLcd2004DeviceDriver();
 
         void SetLcd2004DeviceDriver(
             std::unique_ptr<M60::I2c::Lcd2004DeviceDriver> deviceDriver);
 
-        M60::I2c::IMcp23017DeviceDriver &GetMcp23017DeviceDriver();
+        M60::I2c::IMcp23017DeviceDriver& GetMcp23017DeviceDriver();
 
         void SetMcp23017DeviceDriver(
             std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> deviceDriver);
 
         // Task device drivers delegate
 
-        M60::I2c::I2cTaskDeviceDriversDelegate &GetTaskDeviceDriversDelegate();
+        M60::I2c::I2cTaskDeviceDriversDelegate& GetTaskDeviceDriversDelegate();
 
         void SetTaskDeviceDriversDelegate(
             std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate>

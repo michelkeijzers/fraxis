@@ -39,7 +39,7 @@ namespace M70::Components
     void GdiLedStrips::SetDeviceModel(
         M50::Ws28xx::IWs28xxDeviceModel& deviceModel)
     {
-        _deviceModel = &deviceModel;
+        _deviceModel =& deviceModel;
     }
 
     void GdiLedStrips::CreateBrushes()
@@ -84,7 +84,7 @@ namespace M70::Components
             RECT rectMain{
                  _x - 5, _y + D(ledStripIndex * WIDTH),
                 _x + D(LENGTH + 10), _y + D((ledStripIndex + 1) * WIDTH) };
-            FillRect(*hdc, &rectMain, _ledBackgroundBrush);
+            FillRect(*hdc,& rectMain, _ledBackgroundBrush);
         }
 
         const uint16_t numberOfLedsPerLedStrip = 

@@ -41,7 +41,7 @@ namespace M70::Components
     void GdiLcd2004::SetDeviceModel(
         M50::I2c::ILcd2004DeviceModel& deviceModel)
     {
-        _deviceModel = &deviceModel;
+        _deviceModel =& deviceModel;
     }
 
     uint16_t GdiLcd2004::D(
@@ -58,10 +58,10 @@ namespace M70::Components
         HDC* hdc)
     {
         RECT rectMain{ _x, _y, _x + D(LENGTH), _y + D(WIDTH) };
-        FillRect(*hdc, &rectMain, _backgroundBrush);
+        FillRect(*hdc,& rectMain, _backgroundBrush);
 
         RECT rectBezel{ _x + D(2), _y + D(3), _x + D(LENGTH - 2), _y + D(WIDTH - 3) };
-        FillRect(*hdc, &rectBezel, _bezelBrush);
+        FillRect(*hdc,& rectBezel, _bezelBrush);
 
         // Text
         SetTextColor(*hdc, RGB(0, 255, 0));

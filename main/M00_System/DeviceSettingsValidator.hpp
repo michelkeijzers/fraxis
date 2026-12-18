@@ -9,26 +9,29 @@ namespace M90::Assert
     class IAssert;
 } 
 
-class DeviceSettingsValidator
+namespace M00
 {
-public:
-    DeviceSettingsValidator(
-        M90::Assert::IAssert& assert);
+    class DeviceSettingsValidator
+    {
+    public:
+        DeviceSettingsValidator(
+            M90::Assert::IAssert& assert);
 
-    // TODO: copy/move constructors
+        // TODO: copy/move constructors
 
-    ~DeviceSettingsValidator() = default;
+        ~DeviceSettingsValidator() = default;
 
-    void Validate();
+        void Validate();
 
-private:
-    void ValidatePins();
+    private:
+        void ValidatePins();
     
-    void ValidateI2c();
+        void ValidateI2c();
     
-    void ValidateMcp23017();
+        void ValidateMcp23017();
 
-    M90::Assert::IAssert &_assert;
-};
+        M90::Assert::IAssert& _assert;
+    };
+}
 
 #endif // ASSERTS_ENABLED

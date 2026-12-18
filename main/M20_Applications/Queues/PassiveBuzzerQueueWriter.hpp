@@ -34,26 +34,26 @@ namespace M20::Queues
     {
       public:
         PassiveBuzzerQueueWriter(
-            M90::Assert::IAssert &assert, M90::Log::ILog &log,
-            M90::String::IStringUtilities &stringUtilities,
-            M30::PassiveBuzzer::PassiveBuzzerQueue &passiveBuzzerQueue,
-            M20::ApplicationsManager &applicationsManager);
+            M90::Assert::IAssert& assert, M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
+            M20::ApplicationsManager& applicationsManager);
 
-        PassiveBuzzerQueueWriter(const PassiveBuzzerQueueWriter &) = delete;
+        PassiveBuzzerQueueWriter(const PassiveBuzzerQueueWriter& ) = delete;
 
-        PassiveBuzzerQueueWriter &
-        operator=(const PassiveBuzzerQueueWriter &) = delete;
+        PassiveBuzzerQueueWriter& 
+        operator=(const PassiveBuzzerQueueWriter& ) = delete;
 
         PassiveBuzzerQueueWriter(PassiveBuzzerQueueWriter &&) = delete;
 
-        PassiveBuzzerQueueWriter &
+        PassiveBuzzerQueueWriter& 
         operator=(PassiveBuzzerQueueWriter &&) = delete;
 
         ~PassiveBuzzerQueueWriter() override = default;
 
       private:
-        M30::PassiveBuzzer::PassiveBuzzerQueue &GetPassiveBuzzerQueue();
+        M30::PassiveBuzzer::PassiveBuzzerQueue& GetPassiveBuzzerQueue();
 
-        M20::ApplicationsManager &_applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
     };
 } // namespace M20::Queues

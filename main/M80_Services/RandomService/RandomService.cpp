@@ -16,12 +16,12 @@ namespace M80::RandomService
 
     uint8_t RandomService::GetNext8()
     {
-        return GetRandom() & 0xFF;
+        return GetRandom()&  0xFF;
     }
 
     uint16_t RandomService::GetNext16()
     {
-        return GetRandom() & 0xFFFF;
+        return GetRandom()&  0xFFFF;
     }
 
     uint32_t RandomService::GetNext()

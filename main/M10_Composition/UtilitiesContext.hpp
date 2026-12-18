@@ -48,13 +48,13 @@ namespace M10
         // Do not make = default.
         UtilitiesContext();
 
-        UtilitiesContext(const UtilitiesContext &) = default;
+        UtilitiesContext(const UtilitiesContext& ) = default;
 
-        UtilitiesContext &operator=(const UtilitiesContext &) = default;
+        UtilitiesContext& operator=(const UtilitiesContext& ) = default;
 
         UtilitiesContext(UtilitiesContext &&) = default;
 
-        UtilitiesContext &operator=(UtilitiesContext &&) = default;
+        UtilitiesContext& operator=(UtilitiesContext &&) = default;
 
         // Do not make = default.
         ~UtilitiesContext();
@@ -88,19 +88,19 @@ namespace M10
 
         /// @}
 
-        M90::Algorithm::IAlgorithm &GetAlgorithm();
+        M90::Algorithm::IAlgorithm& GetAlgorithm();
 
-        M90::Assert::IAssert &GetAssert();
+        M90::Assert::IAssert& GetAssert();
 
-        M90::Container::IContainerUtilities &GetContainerUtilities();
+        M90::Container::IContainerUtilities& GetContainerUtilities();
 
-        M90::Log::ILog &GetLog();
+        M90::Log::ILog& GetLog();
 
-        M90::Math::IMathUtilities &GetMathUtilities();
+        M90::Math::IMathUtilities& GetMathUtilities();
 
-        M90::String::IStringUtilities &GetStringUtilities();
+        M90::String::IStringUtilities& GetStringUtilities();
 
-        M90::Time::ITimeUtilities &GetTimeUtilities();
+        M90::Time::ITimeUtilities& GetTimeUtilities();
 
       private:
         std::unique_ptr<M90::Algorithm::IAlgorithm> _algorithm;

@@ -5,10 +5,10 @@
 namespace M40::SevenSegmentsDisplays
 {
     Tm1637DomainModel::Tm1637DomainModel(
-        M50::SevenSegmentsDisplays::ITm1637DeviceModel &tm1637DeviceModel,
-        M50::IDeviceModel &deviceModel, 
-        M90::Assert::IAssert &assert,
-        M90::Log::ILog &log)
+        M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
+        M50::IDeviceModel& deviceModel, 
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
     :   
         DomainModel(deviceModel, assert, log),
         _format(Tm1637DomainModel::EFormat::Value), 
@@ -77,7 +77,7 @@ namespace M40::SevenSegmentsDisplays
         _format = EFormat::Time;
         _first = first;
         _second = second;
-        auto & tm1637DeviceModel = GetTm1637DeviceModel();
+        auto&  tm1637DeviceModel = GetTm1637DeviceModel();
 
         for (uint8_t index = 0; index < 4; index++)
         {

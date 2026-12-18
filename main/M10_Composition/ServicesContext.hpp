@@ -66,13 +66,13 @@ namespace M10
         // Do not make = default.
         ServicesContext();
 
-        ServicesContext(const ServicesContext &) = delete;
+        ServicesContext(const ServicesContext& ) = delete;
 
-        ServicesContext &operator=(const ServicesContext &) = delete;
+        ServicesContext& operator=(const ServicesContext& ) = delete;
 
         ServicesContext(ServicesContext &&) = delete;
 
-        ServicesContext &operator=(ServicesContext &&) = delete;
+        ServicesContext& operator=(ServicesContext &&) = delete;
 
         // Do not make = default.
         ~ServicesContext();
@@ -97,23 +97,23 @@ namespace M10
 
         void SetPwm(std::unique_ptr<M80::PwmService::IPwmService> pwmService);
 
-        M81::RtosService::IRtosService &GetRtos();
+        M81::RtosService::IRtosService& GetRtos();
 
-        M80::GpioService::IGpioService &GetGpio();
+        M80::GpioService::IGpioService& GetGpio();
 
-        M80::I2cService::II2cService &GetI2c();
+        M80::I2cService::II2cService& GetI2c();
 
-        M80::SpiService::ISpiService &GetSpi();
+        M80::SpiService::ISpiService& GetSpi();
 
-        M80::RmtService::IRmtService &GetRmt();
+        M80::RmtService::IRmtService& GetRmt();
 
-        M80::RandomService::IRandomService &GetRandom();
+        M80::RandomService::IRandomService& GetRandom();
 
-        M80::UartService::IUartService &GetUart();
+        M80::UartService::IUartService& GetUart();
 
-        M80::NvsService::INvsService &GetNvs();
+        M80::NvsService::INvsService& GetNvs();
 
-        M80::PwmService::IPwmService &GetPwm();
+        M80::PwmService::IPwmService& GetPwm();
 
       private:
         std::unique_ptr<M81::RtosService::IRtosService> _rtosService;

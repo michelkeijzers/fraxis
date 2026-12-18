@@ -55,13 +55,13 @@ namespace M60::I2c
         uint16_t inputPinsMask = _mcp23017DeviceModel.GetInputPinsMask();
 
         auto directionPortA = static_cast<uint8_t>(inputPinsMask >> 8);
-        auto directionPortB = static_cast<uint8_t>(inputPinsMask & 0xFF);
+        auto directionPortB = static_cast<uint8_t>(inputPinsMask&  0xFF);
 
         auto& deviceDriver = GetI2cDeviceDriver();
         deviceDriver.WriteRegister(
-            _mcp23017DeviceModel.GetI2cAddress(), MCP23017_IODIRA, &directionPortA, 1);
+            _mcp23017DeviceModel.GetI2cAddress(), MCP23017_IODIRA,& directionPortA, 1);
         deviceDriver.WriteRegister(
-            _mcp23017DeviceModel.GetI2cAddress(), MCP23017_IODIRB, &directionPortB, 1);
+            _mcp23017DeviceModel.GetI2cAddress(), MCP23017_IODIRB,& directionPortB, 1);
     }
 
     void Mcp23017DeviceDriver::Initialize()
@@ -102,7 +102,7 @@ namespace M60::I2c
         deviceDriver.WriteRegister(
             i2cAddress,
             MCP23017_GPINTENB,
-            static_cast<uint8_t>(inputPinsMask & 0xFF)); // Port B
+            static_cast<uint8_t>(inputPinsMask&  0xFF)); // Port B
 
         // Compare against previous value (default).
         deviceDriver.WriteRegister(i2cAddress, MCP23017_INTCONA, 0x00);
@@ -162,12 +162,12 @@ namespace M60::I2c
     void Mcp23017DeviceDriver::WriteGpios(
         uint16_t gpioStates)
     {
-        auto portA = static_cast<uint8_t>((gpioStates >> 8) & 0xFF);
-        auto portB = static_cast<uint8_t>(gpioStates & 0xFF);
+        auto portA = static_cast<uint8_t>((gpioStates >> 8)&  0xFF);
+        auto portB = static_cast<uint8_t>(gpioStates&  0xFF);
 
         auto& deviceDriver = GetI2cDeviceDriver();
         uint8_t i2cAddress = GetI2cAddress();
-        deviceDriver.WriteRegister(i2cAddress, MCP23017_OLATA, &portA, 1);
-        deviceDriver.WriteRegister(i2cAddress, MCP23017_OLATB, &portB, 1);
+        deviceDriver.WriteRegister(i2cAddress, MCP23017_OLATA,& portA, 1);
+        deviceDriver.WriteRegister(i2cAddress, MCP23017_OLATB,& portB, 1);
     }
 }

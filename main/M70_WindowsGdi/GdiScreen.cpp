@@ -2,6 +2,7 @@
 #include "Components/GdiAtariJoystick.hpp"
 #include "Components/GdiLcd2004.hpp"
 #include "../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../M15_Composition/Context/DeviceModelsContext.hpp"
 #include "../M15_Composition/Context/DeviceDriversContext.hpp"
 #include "../M30_Messages/Types.hpp"
@@ -206,11 +207,11 @@ namespace M70
         switch (id)
         {
         case  M30::Types::EJoystickId::Player1:
-            joystick = &_gdiAtariJoystickPlayer1;
+            joystick =& _gdiAtariJoystickPlayer1;
             break;
 
         case M30::Types::EJoystickId::Player2:
-            joystick = &_gdiAtariJoystickPlayer2;
+            joystick =& _gdiAtariJoystickPlayer2;
             break;
 
         default:
@@ -313,7 +314,7 @@ namespace M70
     {
         RECT rect = { D(DEVICE_X), D(DEVICE_Y),
             D(DEVICE_X + DEVICE_LENGTH), D(DEVICE_Y + DEVICE_WIDTH) };
-        FillRect(_memDC, &rect, _enclosureBrush);
+        FillRect(_memDC,& rect, _enclosureBrush);
         auto oldBrush = (HBRUSH)SelectObject(_memDC, _enclosureBrush);
         SetTextColor(_memDC, RGB(100, 0, 0));
         TextOutW(_memDC, D(350), D(50), L"FRAXIS", (int)wcslen(L"FRAXIS"));

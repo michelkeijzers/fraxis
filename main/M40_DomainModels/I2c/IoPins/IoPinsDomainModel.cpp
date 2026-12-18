@@ -53,7 +53,7 @@ namespace M40::I2c
         _joysticks[1]->UpdateInputs();
     }
 
-    M50::I2c::IMcp23017DeviceModel &IoPinsDomainModel::GetMcp23017DeviceModel()
+    M50::I2c::IMcp23017DeviceModel& IoPinsDomainModel::GetMcp23017DeviceModel()
     {
         return _mcp23017DeviceModel;
     }

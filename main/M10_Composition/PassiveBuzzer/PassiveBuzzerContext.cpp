@@ -25,7 +25,7 @@ namespace M10::PassiveBuzzer
         // TODO (if needed).
     }
 
-    PassiveBuzzerTask &PassiveBuzzerContext::GetTask()
+    PassiveBuzzerTask& PassiveBuzzerContext::GetTask()
     {
         return *_task; 
     }
@@ -35,7 +35,7 @@ namespace M10::PassiveBuzzer
         _task = std::move(task);
     }
 
-    M30::PassiveBuzzer::PassiveBuzzerQueue &PassiveBuzzerContext::GetQueue()
+    M30::PassiveBuzzer::PassiveBuzzerQueue& PassiveBuzzerContext::GetQueue()
     {
         return *_queue;
     }
@@ -52,7 +52,7 @@ namespace M10::PassiveBuzzer
         _rtosQueue = std::move(queue);
     }
 
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader &
+    M40::PassiveBuzzer::PassiveBuzzerQueueReader& 
     PassiveBuzzerContext::GetQueueReader()
     {
         return *_queueReader;
@@ -65,7 +65,7 @@ namespace M10::PassiveBuzzer
         _queueReader = std::move(queueReader);
     }
 
-    M40::PassiveBuzzer::PassiveBuzzerDomainModel &PassiveBuzzerContext::GetModel()
+    M40::PassiveBuzzer::PassiveBuzzerDomainModel& PassiveBuzzerContext::GetModel()
     {
         return *_model;
     }
@@ -76,7 +76,7 @@ namespace M10::PassiveBuzzer
         _model = std::move(model);
     }
 
-    M50::IDeviceModel &PassiveBuzzerContext::GetDeviceModel()
+    M50::IDeviceModel& PassiveBuzzerContext::GetDeviceModel()
     {
         return *_deviceModel;
     }
@@ -94,7 +94,7 @@ namespace M10::PassiveBuzzer
         _deviceModel = std::move(deviceModel);
     }
 
-    M60::PassiveBuzzer::PassiveBuzzerDeviceDriver &PassiveBuzzerContext::GetDeviceDriver()
+    M60::PassiveBuzzer::PassiveBuzzerDeviceDriver& PassiveBuzzerContext::GetDeviceDriver()
     {
         return *_deviceDriver;
     }

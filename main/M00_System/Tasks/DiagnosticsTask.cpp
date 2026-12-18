@@ -3,42 +3,45 @@
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 
-DiagnosticsTask::DiagnosticsTask(
-    WatchDog& watchDog,
-    DiagnosticsQueueReader& diagnosticsQueueReader,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-:   
-    Task(assert, log),
-    _diagnosticsQueueReader(diagnosticsQueueReader),
-    _watchDog(watchDog)
+namespace M00::Tasks
 {
-    // No actions required.
-}
-
-void DiagnosticsTask::Initialize()
-{
-}
-
-void DiagnosticsTask::Run()
-{
-    GetLog().Entry(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
-    while (true)
+    DiagnosticsTask::DiagnosticsTask(
+        M00::WatchDog& watchDog,
+        M00::Queues::DiagnosticsQueueReader& diagnosticsQueueReader,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log)
+    :   
+        Task(assert, log),
+        _diagnosticsQueueReader(diagnosticsQueueReader),
+        _watchDog(watchDog)
     {
-        while (_diagnosticsQueueReader.HandleMessage())
-        {
-            // Handle all messages until the queue is empty.
-        }
-
-        _watchDog.CheckTimeouts();
-        GetRtosTask().DelayTask(1);
+        // No actions required.
     }
-    GetLog().Exit(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
-}
 
-/* static */ void DiagnosticsTask::TaskEntry(
-    void* param) // NOSONAR: RTOS task entry must use void* by design
-{
-    auto* self = static_cast<DiagnosticsTask*>(param);
-    self->Run();
+    void DiagnosticsTask::Initialize()
+    {
+    }
+
+    void DiagnosticsTask::Run()
+    {
+        GetLog().Entry(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
+        while (true)
+        {
+            while (_diagnosticsQueueReader.HandleMessage())
+            {
+                // Handle all messages until the queue is empty.
+            }
+
+            _watchDog.CheckTimeouts();
+            GetRtosTask().DelayTask(1);
+        }
+        GetLog().Exit(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
+    }
+
+    /* static */ void DiagnosticsTask::TaskEntry(
+        void* param) // NOSONAR: RTOS task entry must use void* by design
+    {
+        auto* self = static_cast<DiagnosticsTask*>(param);
+        self->Run();
+    }
 }

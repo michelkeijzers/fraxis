@@ -42,10 +42,10 @@ namespace M90::Log
 
     void Log::SetDiagnostics(
         M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
-        DiagnosticsQueueWriter& diagnosticsQueueWriter)
+        M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter)
     {
-        _diagnosticsQueue = &diagnosticsQueue;
-        _diagnosticsQueueWriter = &diagnosticsQueueWriter;
+        _diagnosticsQueue =& diagnosticsQueue;
+        _diagnosticsQueueWriter =& diagnosticsQueueWriter;
     }
 
     void Log::Entry(
@@ -133,7 +133,7 @@ namespace M90::Log
 
             for (int i = BITS - 1; i >= 0; --i)
             {
-                bits[pos++] = (value >> i) & 1 ? '1' : '0';
+                bits[pos++] = (value >> i)&  1 ? '1' : '0';
                 // Add space after every 4 bits (except at the end)
                 if (i % 4 == 0 && i != 0)
                     bits[pos++] = ' ';

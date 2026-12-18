@@ -6,8 +6,13 @@ namespace M20
 {
     class ApplicationsTask;
 }
+namespace M00::Tasks
+{
 class SpiTask;
 class DiagnosticsTask;
+}
+using M00::Tasks::SpiTask;
+using M00::Tasks::DiagnosticsTask;
 class I2sTask;
 
 class TasksContext

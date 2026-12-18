@@ -20,8 +20,8 @@ namespace M40::I2c
     
         [[nodiscard]] virtual bool GetButtonState() const = 0;
 
-        [[nodiscard]] virtual M90::Dirty::IDirty &GetButtonStateDirty() = 0;
+        [[nodiscard]] virtual M90::Dirty::IDirty& GetButtonStateDirty() = 0;
 
-        [[nodiscard]] virtual M90::Dirty::IDirty &GetDirectionDirty() = 0;
+        [[nodiscard]] virtual M90::Dirty::IDirty& GetDirectionDirty() = 0;
     };
 }

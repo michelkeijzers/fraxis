@@ -30,10 +30,10 @@ namespace M20::Applications
             uint32_t releaseDate = 0; // TODO: Replace by DS3231 date/time
         };
 
-        static void SetAssert(M90::Assert::IAssert &assert);
+        static void SetAssert(M90::Assert::IAssert& assert);
 
         static void
-        SetNvsApplicationsInfo(M20::Nvs::NvsApplicationsInfo &applicationsInfo);
+        SetNvsApplicationsInfo(M20::Nvs::NvsApplicationsInfo& applicationsInfo);
 
         static uint16_t GetNumberOfApplications();
 

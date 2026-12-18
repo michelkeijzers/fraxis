@@ -18,18 +18,18 @@ namespace M20::Queues
     class LedStripsQueueWriter : public M30::QueueProcessor
     {
       public:
-        LedStripsQueueWriter(M90::Assert::IAssert &assert, M90::Log::ILog &log,
-                             M90::String::IStringUtilities &stringUtilities,
-                             M30::LedStrips::LedStripsQueue &i2cInputQueue,
-                             M20::ApplicationsManager &applicationsManager);
+        LedStripsQueueWriter(M90::Assert::IAssert& assert, M90::Log::ILog& log,
+                             M90::String::IStringUtilities& stringUtilities,
+                             M30::LedStrips::LedStripsQueue& i2cInputQueue,
+                             M20::ApplicationsManager& applicationsManager);
 
-        LedStripsQueueWriter(const LedStripsQueueWriter &) = delete;
+        LedStripsQueueWriter(const LedStripsQueueWriter& ) = delete;
 
-        LedStripsQueueWriter &operator=(const LedStripsQueueWriter &) = delete;
+        LedStripsQueueWriter& operator=(const LedStripsQueueWriter& ) = delete;
 
         LedStripsQueueWriter(LedStripsQueueWriter &&) = delete;
 
-        LedStripsQueueWriter &operator=(LedStripsQueueWriter &&) = delete;
+        LedStripsQueueWriter& operator=(LedStripsQueueWriter &&) = delete;
 
         ~LedStripsQueueWriter() override = default;
 
@@ -41,8 +41,8 @@ namespace M20::Queues
         void SendFrameReady();
 
       private:
-        M30::LedStrips::LedStripsQueue &GetLedStripsQueue();
+        M30::LedStrips::LedStripsQueue& GetLedStripsQueue();
 
-        M20::ApplicationsManager &_applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
     };
 } // namespace M20::Queues

@@ -20,46 +20,49 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class DiagnosticsQueueWriter : public M30::QueueProcessor
+namespace M00::Queues
 {
-public:
-    explicit DiagnosticsQueueWriter(
-        M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities);
+    class DiagnosticsQueueWriter : public M30::QueueProcessor
+    {
+    public:
+        explicit DiagnosticsQueueWriter(
+            M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities);
 
-    DiagnosticsQueueWriter(
-        const DiagnosticsQueueWriter&) = delete;
+        DiagnosticsQueueWriter(
+            const DiagnosticsQueueWriter&) = delete;
     
-    DiagnosticsQueueWriter& operator=(
-        const DiagnosticsQueueWriter&) = delete;
+        DiagnosticsQueueWriter& operator=(
+            const DiagnosticsQueueWriter&) = delete;
     
-    DiagnosticsQueueWriter(
-        DiagnosticsQueueWriter&&) = delete;
+        DiagnosticsQueueWriter(
+            DiagnosticsQueueWriter&&) = delete;
     
-    DiagnosticsQueueWriter& operator=(
-        DiagnosticsQueueWriter&&) = delete;
+        DiagnosticsQueueWriter& operator=(
+            DiagnosticsQueueWriter&&) = delete;
 
-    ~DiagnosticsQueueWriter() override = default;
+        ~DiagnosticsQueueWriter() override = default;
     
-    void SendHeartBeat(
-        M30::Types::ETaskId taskId, 
-        std::chrono::microseconds timeStamp);
+        void SendHeartBeat(
+            M30::Types::ETaskId taskId, 
+            std::chrono::microseconds timeStamp);
 
-    void SendTaskData(
-        M30::Types::ETaskId taskId, 
-        std::chrono::microseconds timeStamp,
-        uint32_t stackSize);
+        void SendTaskData(
+            M30::Types::ETaskId taskId, 
+            std::chrono::microseconds timeStamp,
+            uint32_t stackSize);
     
-    void SendLogEntry(
-        M30::Types::ETaskId taskId, 
-        std::chrono::microseconds timeStamp,
-        M30::Types::ELogLevel logLevel,
-        std::string_view text);
+        void SendLogEntry(
+            M30::Types::ETaskId taskId, 
+            std::chrono::microseconds timeStamp,
+            M30::Types::ELogLevel logLevel,
+            std::string_view text);
 
-private:
-    M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();
+    private:
+        M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();
 
-    M90::String::IStringUtilities& _stringUtilities;
-};
+        M90::String::IStringUtilities& _stringUtilities;
+    };
+}

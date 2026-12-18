@@ -30,11 +30,11 @@ namespace M20
         };
 
         static Result Create(M20::Applications::EApplicationId applicationId,
-                             ApplicationArena &arena,
-                             M80::RandomService::IRandomService &randomService,
-                             M90::Assert::IAssert &assert,
-                             M90::String::IStringUtilities &stringUtilities,
-                             ApplicationsManager &applicationsManager);
+                             ApplicationArena& arena,
+                             M80::RandomService::IRandomService& randomService,
+                             M90::Assert::IAssert& assert,
+                             M90::String::IStringUtilities& stringUtilities,
+                             ApplicationsManager& applicationsManager);
 
         template <typename T>
         static void

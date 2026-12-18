@@ -53,7 +53,7 @@ int APIENTRY wWinMain(
     M90::Time::WindowsHighResolutionTimer timer;
 
     M10::WindowsBuilder windowsBuilder;
-    Orchestrator orchestrator(windowsBuilder);
+    M00::Orchestrator orchestrator(windowsBuilder);
     orchestrator.Initialize();
     M10::Context& context = windowsBuilder.GetContext();
     M90::Assert::IAssert& assert = context.GetUtilities().GetAssert();
@@ -143,7 +143,7 @@ BOOL InitInstance(
     UpdateWindow(hWnd);
 
     RECT rc;
-    GetClientRect(hWnd, &rc);
+    GetClientRect(hWnd,& rc);
     gdiScreen.CreateMemoryDc(hWnd, (uint16_t)(rc.right - rc.left), (uint16_t)(rc.bottom - rc.top));
 
     UINT_PTR timerResult = 
@@ -296,13 +296,13 @@ LRESULT CALLBACK WndProc(
     case WM_PAINT:
     {
         PAINTSTRUCT ps;
-        HDC hdc = BeginPaint(hWnd, &ps);
+        HDC hdc = BeginPaint(hWnd,& ps);
 
         RECT rc;
-        GetClientRect(hWnd, &rc);
+        GetClientRect(hWnd,& rc);
         BitBlt(hdc, 0, 0, rc.right - rc.left, rc.bottom - rc.top,
             _gdiScreen->GetMemDc(), 0, 0, SRCCOPY);
-        EndPaint(hWnd, &ps);
+        EndPaint(hWnd,& ps);
     }
     break;
 

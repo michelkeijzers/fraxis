@@ -1,6 +1,7 @@
 #include "SystemButton.hpp"
 #include "../IoPins/IoPinsDomainModel.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 
 namespace M40::I2c

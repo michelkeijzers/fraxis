@@ -8,19 +8,19 @@
 namespace M20::Queues
 {
     SpiOutputQueueWriter::SpiOutputQueueWriter(
-        M90::Assert::IAssert &assert, M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M30::Spi::SpiOutputQueue &spiOutputQueue,
-        ApplicationsManager &applicationsManager)
+        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M30::Spi::SpiOutputQueue& spiOutputQueue,
+        ApplicationsManager& applicationsManager)
         : M30::QueueProcessor(assert, log, stringUtilities),
           _applicationsManager(applicationsManager)
     {
         SetQueue(spiOutputQueue);
     }
 
-    M30::Spi::SpiOutputQueue &SpiOutputQueueWriter::GetSpiOutputQueue()
+    M30::Spi::SpiOutputQueue& SpiOutputQueueWriter::GetSpiOutputQueue()
     {
-        return static_cast<M30::Spi::SpiOutputQueue &>(GetQueue());
+        return static_cast<M30::Spi::SpiOutputQueue& >(GetQueue());
     }
 
     // NOSONAR TODO SPI

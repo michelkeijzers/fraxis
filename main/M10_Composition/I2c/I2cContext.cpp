@@ -69,7 +69,7 @@ namespace M10::I2c
 
     // Task
 
-    I2cTask &I2cContext::GetTask() 
+    I2cTask& I2cContext::GetTask() 
     {
         return *_task; 
     }
@@ -81,12 +81,12 @@ namespace M10::I2c
 
     // Queues
 
-    M30::I2c::I2cInputQueue &I2cContext::GetInputQueue()
+    M30::I2c::I2cInputQueue& I2cContext::GetInputQueue()
     {
         return *_inputQueue;
     }
 
-    M30::I2c::I2cOutputQueue &I2cContext::GetOutputQueue()
+    M30::I2c::I2cOutputQueue& I2cContext::GetOutputQueue()
     {
         return *_outputQueue;
     }
@@ -118,7 +118,7 @@ namespace M10::I2c
 
     // M30::Queue readers/writers
 
-    M40::I2c::I2cInputQueueWriter &I2cContext::GetInputQueueWriter()
+    M40::I2c::I2cInputQueueWriter& I2cContext::GetInputQueueWriter()
     {
         return *_inputQueueWriter;
     }
@@ -129,7 +129,7 @@ namespace M10::I2c
         _inputQueueWriter = std::move(inputQueueWriter);
     }
 
-    M40::I2c::I2cOutputQueueReader &I2cContext::GetOutputQueueReader()
+    M40::I2c::I2cOutputQueueReader& I2cContext::GetOutputQueueReader()
     {
         return *_outputQueueReader;
     }
@@ -142,7 +142,7 @@ namespace M10::I2c
 
     // Domain models
 
-    M40::I2c::DateTimeDomainModel &I2cContext::GetDateTimeDomainModel()
+    M40::I2c::DateTimeDomainModel& I2cContext::GetDateTimeDomainModel()
     {
         return *_dateTimeDomainModel;
     }
@@ -153,7 +153,7 @@ namespace M10::I2c
         _dateTimeDomainModel = std::move(model);
     }
 
-    M40::I2c::IoPinsDomainModel &I2cContext::GetIoPinsDomainModel()
+    M40::I2c::IoPinsDomainModel& I2cContext::GetIoPinsDomainModel()
     {
         return *_ioPinsDomainModel;
     }
@@ -164,7 +164,7 @@ namespace M10::I2c
         _ioPinsDomainModel = std::move(model);
     }
 
-    M40::I2c::Lcd2004DomainModel &I2cContext::GetLcd2004DomainModel()
+    M40::I2c::Lcd2004DomainModel& I2cContext::GetLcd2004DomainModel()
     {
         return *_lcd2004DomainModel;
     }
@@ -177,12 +177,12 @@ namespace M10::I2c
 
     // Device models
 
-    M50::IDeviceModel &I2cContext::GetDs3231BaseDeviceModel()
+    M50::IDeviceModel& I2cContext::GetDs3231BaseDeviceModel()
     {
         return *_ds3231DeviceModel;
     }
 
-    M50::I2c::IDs3231DeviceModel &I2cContext::GetDs3231DeviceModel()
+    M50::I2c::IDs3231DeviceModel& I2cContext::GetDs3231DeviceModel()
     {
         return *_ds3231DeviceModel;
     }
@@ -193,12 +193,12 @@ namespace M10::I2c
         _ds3231DeviceModel = std::move(deviceModel);
     }
 
-    M50::IDeviceModel &I2cContext::GetLcd2004BaseDeviceModel()
+    M50::IDeviceModel& I2cContext::GetLcd2004BaseDeviceModel()
     {
         return *_lcd2004DeviceModel;
     }
 
-    M50::I2c::ILcd2004DeviceModel &I2cContext::GetLcd2004DeviceModel()
+    M50::I2c::ILcd2004DeviceModel& I2cContext::GetLcd2004DeviceModel()
     {
         return *_lcd2004DeviceModel;
     }
@@ -209,12 +209,12 @@ namespace M10::I2c
         _lcd2004DeviceModel = std::move(deviceModel);
     }
 
-    M50::IDeviceModel &I2cContext::GetMcp23017BaseDeviceModel()
+    M50::IDeviceModel& I2cContext::GetMcp23017BaseDeviceModel()
     {
         return *_mcp23017DeviceModel;
     }
 
-    M50::I2c::IMcp23017DeviceModel &I2cContext::GetMcp23017DeviceModel()
+    M50::I2c::IMcp23017DeviceModel& I2cContext::GetMcp23017DeviceModel()
     {
         return *_mcp23017DeviceModel;
     }
@@ -227,7 +227,7 @@ namespace M10::I2c
 
     // Device drivers
 
-    M60::I2c::II2cDeviceDriver &I2cContext::GetI2cDeviceDriver()
+    M60::I2c::II2cDeviceDriver& I2cContext::GetI2cDeviceDriver()
     {
         return *_i2cDeviceDriver;
     }
@@ -238,7 +238,7 @@ namespace M10::I2c
         _i2cDeviceDriver = std::move(i2cDeviceDriver);
     }
 
-    M60::I2c::IDs3231DeviceDriver &I2cContext::GetDs3231DeviceDriver()
+    M60::I2c::IDs3231DeviceDriver& I2cContext::GetDs3231DeviceDriver()
     {
         return *_ds3231DeviceDriver;
     }
@@ -249,7 +249,7 @@ namespace M10::I2c
         _ds3231DeviceDriver = std::move(deviceDriver);
     }
 
-    M60::I2c::ILcd2004DeviceDriver &I2cContext::GetLcd2004DeviceDriver()
+    M60::I2c::ILcd2004DeviceDriver& I2cContext::GetLcd2004DeviceDriver()
     {
         return *_lcd2004DeviceDriver;
     }
@@ -260,7 +260,7 @@ namespace M10::I2c
         _lcd2004DeviceDriver = std::move(deviceDriver);
     }
 
-    M60::I2c::IMcp23017DeviceDriver &I2cContext::GetMcp23017DeviceDriver()
+    M60::I2c::IMcp23017DeviceDriver& I2cContext::GetMcp23017DeviceDriver()
     {
         return *_mcp23017DeviceDriver;
     }
@@ -273,7 +273,7 @@ namespace M10::I2c
 
     // Task device drivers delegate
 
-    M60::I2c::I2cTaskDeviceDriversDelegate &
+    M60::I2c::I2cTaskDeviceDriversDelegate& 
     I2cContext::GetTaskDeviceDriversDelegate()
     {
         return *_taskDeviceDriversDelegate;

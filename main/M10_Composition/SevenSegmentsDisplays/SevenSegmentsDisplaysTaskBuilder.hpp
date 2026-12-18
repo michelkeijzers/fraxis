@@ -6,8 +6,11 @@ namespace M10::SevenSegmentsDisplays
 {
     class SevenSegmentsDisplaysContext;
 }
+namespace M00
+{
 class WatchDog;
 class DiagnosticsManager;
+}
 namespace M30::SevenSegmentsDisplays
 {
     class SevenSegmentsDisplaysQueue;
@@ -55,30 +58,33 @@ namespace M90::Time
 
 namespace M10::SevenSegmentsDisplays
 {
+using M00::WatchDog;
+using M00::DiagnosticsManager;
+
     class SevenSegmentsDisplaysTaskBuilder
     {
       public:
         SevenSegmentsDisplaysTaskBuilder() = default;
 
         void Build(
-            M81::RtosService::IRtosService &rtosService,
-            SevenSegmentsDisplaysContext &context, 
-            WatchDog &watchDog,
-            M80::GpioService::IGpioService &gpioService,
-            M90::Assert::IAssert &assert, 
-            M90::Log::ILog &log,
-            M90::String::IStringUtilities &stringUtilities,
-            M90::Time::ITimeUtilities &timeUtilities);
+            M81::RtosService::IRtosService& rtosService,
+            SevenSegmentsDisplaysContext& context, 
+            WatchDog& watchDog,
+            M80::GpioService::IGpioService& gpioService,
+            M90::Assert::IAssert& assert, 
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Time::ITimeUtilities& timeUtilities);
 
       private:
         void CreateTask(
-            SevenSegmentsDisplaysContext &context,
-            M81::RtosService::IRtosService &rtosService,
-            M90::Assert::IAssert &assert, 
-            M90::Log::ILog &log);
+            SevenSegmentsDisplaysContext& context,
+            M81::RtosService::IRtosService& rtosService,
+            M90::Assert::IAssert& assert, 
+            M90::Log::ILog& log);
 
         uint8_t GetDataPin(
-            M90::Assert::IAssert &assert,
+            M90::Assert::IAssert& assert,
             M30::Types::ETm1637Id) const;
     };
 } // namespace M10::SevenSegmentsDisplays

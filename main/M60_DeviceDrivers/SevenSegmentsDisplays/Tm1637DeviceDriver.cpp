@@ -120,7 +120,7 @@ namespace M60::SevenSegmentsDisplays
 
             GetAssert().Equals(
                 M30::Types::ETaskId::I2cTask, GetGpio().SetLevel(
-                    _dataPin, (data >> index) & 0x01),  // NOSONAR: ESP32 expects uint8_t
+                    _dataPin, (data >> index)&  0x01),  // NOSONAR: ESP32 expects uint8_t
                 ESP_OK,
                 "Data pin set level");
             GetGpio().DelayUs(3);

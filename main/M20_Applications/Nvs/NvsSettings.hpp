@@ -57,21 +57,21 @@ namespace M20::Nvs
 
         static const std::string LAST_SELECTED_TAG_INDEX_KEY;
 
-        NvsSettings(M80::NvsService::INvsService &nvsService,
-                    M90::Assert::IAssert &assert, M90::Log::ILog &log,
-                    M20::ApplicationsManager &applicationsManager,
-                    M20::Queues::I2cOutputQueueWriter &i2cOutputQueueWriter,
-                    M20::Queues::LedStripsQueueWriter &ledStripsQueueWriter,
+        NvsSettings(M80::NvsService::INvsService& nvsService,
+                    M90::Assert::IAssert& assert, M90::Log::ILog& log,
+                    M20::ApplicationsManager& applicationsManager,
+                    M20::Queues::I2cOutputQueueWriter& i2cOutputQueueWriter,
+                    M20::Queues::LedStripsQueueWriter& ledStripsQueueWriter,
                     M20::Queues::SevenSegmentsDisplaysQueueWriter
-                        &sevenSegmentsDisplaysQueueWriter);
+                       & sevenSegmentsDisplaysQueueWriter);
 
-        NvsSettings(const NvsSettings &) = delete;
+        NvsSettings(const NvsSettings& ) = delete;
 
-        NvsSettings &operator=(const NvsSettings &) = delete;
+        NvsSettings& operator=(const NvsSettings& ) = delete;
 
         NvsSettings(NvsSettings &&) = delete;
 
-        NvsSettings &operator=(NvsSettings &&) = delete;
+        NvsSettings& operator=(NvsSettings &&) = delete;
 
         ~NvsSettings() = default;
 
@@ -147,20 +147,20 @@ namespace M20::Nvs
 
         void SyncLastSelectedTagIndexToNvs();
 
-        M80::NvsService::INvsService &_nvsService;
+        M80::NvsService::INvsService& _nvsService;
 
-        M90::Assert::IAssert &_assert;
+        M90::Assert::IAssert& _assert;
 
-        M90::Log::ILog &_log;
+        M90::Log::ILog& _log;
 
-        M20::ApplicationsManager &_applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
 
-        M20::Queues::I2cOutputQueueWriter &_i2cOutputQueueWriter;
+        M20::Queues::I2cOutputQueueWriter& _i2cOutputQueueWriter;
 
-        M20::Queues::LedStripsQueueWriter &_ledStripsQueueWriter;
+        M20::Queues::LedStripsQueueWriter& _ledStripsQueueWriter;
 
         M20::Queues::SevenSegmentsDisplaysQueueWriter
-            &_sevenSegmentsDisplaysQueueWriter;
+           & _sevenSegmentsDisplaysQueueWriter;
 
         M27::MenuApplication *GetMenuApplication();
 

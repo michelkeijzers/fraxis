@@ -77,6 +77,6 @@ namespace M40::LedStrips
 
         M50::Ws28xx::IWs28xxDeviceModel& _ws28xxDeviceModel;
 
-        M90::Algorithm::IAlgorithm &_algorithm;
+        M90::Algorithm::IAlgorithm& _algorithm;
     };
 }

@@ -41,7 +41,7 @@ namespace M81::RtosService
             stackSize / 4,       // Stack size in words (not bytes!)
             param,               // Parameter
             priority,            // Priority
-            &taskHandle,         // Task handle (optional)
+           & taskHandle,         // Task handle (optional)
             core                 // Core ID (0 or 1)
         );
         GetAssert().Equals(M30::Types::ETaskId::System, result, pdPASS, "Failed to create task");

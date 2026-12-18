@@ -1,5 +1,6 @@
 #include "LedStripsTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
+using M00::DeviceSettings;
 #include "../../M00_System/Tasks/LedStripsTask.hpp"
 #include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
@@ -18,14 +19,14 @@
 namespace M10::LedStrips
 {
     void LedStripsTaskBuilder::Build(
-        M81::RtosService::IRtosService &rtosService,
-        M80::RmtService::IRmtService &rmtService,
-        LedStripsContext &context,
-        WatchDog &watchDog, 
-        M90::Algorithm::IAlgorithm &algorithm,
-        M90::Assert::IAssert &assert,
-        M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities)
+        M81::RtosService::IRtosService& rtosService,
+        M80::RmtService::IRmtService& rmtService,
+        LedStripsContext& context,
+        WatchDog& watchDog, 
+        M90::Algorithm::IAlgorithm& algorithm,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities)
     {
         (void)watchDog; // TODO
 
@@ -69,8 +70,8 @@ namespace M10::LedStrips
     }
 
     void LedStripsTaskBuilder::CreateTask(
-        LedStripsContext &context, M81::RtosService::IRtosService &rtosService,
-        M90::Assert::IAssert &assert, M90::Log::ILog &log)
+        LedStripsContext& context, M81::RtosService::IRtosService& rtosService,
+        M90::Assert::IAssert& assert, M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Led Strips Task";
         constexpr uint16_t TASK_STACK_SIZE = 4096;
@@ -83,7 +84,7 @@ namespace M10::LedStrips
 
         M81::RtosTask::IRtosTask *ledStripsRtosTask = rtosService.CreateTask(
             LedStripsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
-            TASK_CORE, &(context.GetTask()));
+            TASK_CORE,& (context.GetTask()));
 
         context.GetTask().SetRtosTask(*ledStripsRtosTask);
     }

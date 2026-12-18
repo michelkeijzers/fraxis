@@ -8,10 +8,10 @@
 namespace M40::I2c
 {
     I2cInputQueueWriter::I2cInputQueueWriter(
-        M90::Assert::IAssert &assert, M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M30::I2c::I2cInputQueue &i2cInputQueue,
-        IoPinsDomainModel &ioPins)
+        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M30::I2c::I2cInputQueue& i2cInputQueue,
+        IoPinsDomainModel& ioPins)
     :
         M30::QueueProcessor(assert, log, stringUtilities), 
         
@@ -20,9 +20,9 @@ namespace M40::I2c
         SetQueue(i2cInputQueue);
     }
 
-    M30::I2c::I2cInputQueue &I2cInputQueueWriter::GetI2cInputQueue()
+    M30::I2c::I2cInputQueue& I2cInputQueueWriter::GetI2cInputQueue()
     {
-        return static_cast<M30::I2c::I2cInputQueue &>(GetQueue());
+        return static_cast<M30::I2c::I2cInputQueue& >(GetQueue());
     }
 
     void I2cInputQueueWriter::SendMessages()
@@ -32,7 +32,7 @@ namespace M40::I2c
         SendSystemButtonMessage(_ioPins.GetSystemButton());
     }
 
-    void I2cInputQueueWriter::SendJoystickMessages(IJoystick &joystick)
+    void I2cInputQueueWriter::SendJoystickMessages(IJoystick& joystick)
     {
         if (joystick.GetButtonStateDirty().IsDirty())
         {
@@ -56,9 +56,9 @@ namespace M40::I2c
     }
 
     void I2cInputQueueWriter::SendSystemButtonMessage(
-        ISystemButton &systemButton)
+        ISystemButton& systemButton)
     {
-        M90::Dirty::Dirty &dirty = systemButton.GetStateDirty();
+        M90::Dirty::Dirty& dirty = systemButton.GetStateDirty();
         if (dirty.IsDirty())
         {
             M30::I2c::I2cInputQueue::Message message{};

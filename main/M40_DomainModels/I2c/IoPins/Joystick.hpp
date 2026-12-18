@@ -39,9 +39,9 @@ namespace M40::I2c
     
         [[nodiscard]] bool GetButtonState() const override;
 
-        [[nodiscard]] M90::Dirty::IDirty &GetButtonStateDirty() override;
+        [[nodiscard]] M90::Dirty::IDirty& GetButtonStateDirty() override;
 
-        [[nodiscard]] M90::Dirty::IDirty &GetDirectionDirty() override;
+        [[nodiscard]] M90::Dirty::IDirty& GetDirectionDirty() override;
 
     private:
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;

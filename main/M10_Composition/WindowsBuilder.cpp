@@ -15,9 +15,9 @@ namespace M10
 {
     void WindowsBuilder::BuildServicesContext()
     {
-        M90::Assert::IAssert &assert = GetContext().GetUtilities().GetAssert();
+        M90::Assert::IAssert& assert = GetContext().GetUtilities().GetAssert();
 
-        ServicesContext &servicesContext = GetContext().GetServices();
+        ServicesContext& servicesContext = GetContext().GetServices();
         servicesContext.SetRtos(
             std::make_unique<M81::RtosService::WindowsRtosService>(assert));
         servicesContext.SetGpio(

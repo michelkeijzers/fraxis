@@ -8,6 +8,10 @@
 #include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
 #include <memory>
 
+namespace M00::Queues { class DiagnosticsQueueReader; }
+
+using M00::Queues::DiagnosticsQueueReader;
+
 class DomainModelsQueueProcessorsContext
 {
 public:

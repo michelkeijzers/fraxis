@@ -9,7 +9,7 @@ extern "C" void app_main(
     void)
 {
     M10::EspBuilder espBuilder;
-    Orchestrator orchestrator(espBuilder);
+    M00::Orchestrator orchestrator(espBuilder);
     orchestrator.Initialize();
     orchestrator.StartTasks();
 }

@@ -6,19 +6,19 @@
 namespace M20::Queues
 {
     I2cInputQueueReader::I2cInputQueueReader(
-        M90::Assert::IAssert &assert, M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M30::I2c::I2cInputQueue &i2cInputQueue,
-        ApplicationsManager &applicationsManager)
+        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M30::I2c::I2cInputQueue& i2cInputQueue,
+        ApplicationsManager& applicationsManager)
         : M30::QueueProcessor(assert, log, stringUtilities),
           _applicationsManager(applicationsManager)
     {
         SetQueue(i2cInputQueue);
     }
 
-    M30::I2c::I2cInputQueue &I2cInputQueueReader::GetI2cInputQueue()
+    M30::I2c::I2cInputQueue& I2cInputQueueReader::GetI2cInputQueue()
     {
-        return static_cast<M30::I2c::I2cInputQueue &>(GetQueue());
+        return static_cast<M30::I2c::I2cInputQueue& >(GetQueue());
     }
 
     bool I2cInputQueueReader::HandleMessage()

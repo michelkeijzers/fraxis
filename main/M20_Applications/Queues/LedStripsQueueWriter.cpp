@@ -6,19 +6,19 @@
 namespace M20::Queues
 {
     LedStripsQueueWriter::LedStripsQueueWriter(
-        M90::Assert::IAssert &assert, M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M30::LedStrips::LedStripsQueue &ledStripsQueue,
-        ApplicationsManager &applicationsManager)
+        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M30::LedStrips::LedStripsQueue& ledStripsQueue,
+        ApplicationsManager& applicationsManager)
         : M30::QueueProcessor(assert, log, stringUtilities),
           _applicationsManager(applicationsManager)
     {
         SetQueue(ledStripsQueue);
     }
 
-    M30::LedStrips::LedStripsQueue &LedStripsQueueWriter::GetLedStripsQueue()
+    M30::LedStrips::LedStripsQueue& LedStripsQueueWriter::GetLedStripsQueue()
     {
-        return static_cast<M30::LedStrips::LedStripsQueue &>(GetQueue());
+        return static_cast<M30::LedStrips::LedStripsQueue& >(GetQueue());
     }
 
     void LedStripsQueueWriter::SendLedStripsBrightness(uint8_t brightness)

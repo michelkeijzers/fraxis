@@ -89,7 +89,7 @@ namespace M80::I2sService
             return 0;
         }
 
-        std::memcpy(buffer, &_inputData[_inputPosition], bytesToRead);
+        std::memcpy(buffer,& _inputData[_inputPosition], bytesToRead);
         _inputPosition += samplesToRead;
 
         if (_inputPosition >= _inputData.size())

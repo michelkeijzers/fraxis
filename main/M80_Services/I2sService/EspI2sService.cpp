@@ -56,12 +56,12 @@ namespace M80::I2sService
         uint8_t port)
     {
         i2s_port_t i2sPort = static_cast<i2s_port_t>(port);
-        esp_err_t result = i2s_driver_install(i2sPort, &_config, 0, nullptr);
+        esp_err_t result = i2s_driver_install(i2sPort,& _config, 0, nullptr);
         if (result != ESP_OK)
         {
             return false;
         }
-        result = i2s_set_pin(i2sPort, &_pinConfig);
+        result = i2s_set_pin(i2sPort,& _pinConfig);
         return result == ESP_OK;
     }
 
@@ -89,7 +89,7 @@ namespace M80::I2sService
         size_t bytesRead = 0;
 
         constexpr TickType_t infiniteWait = static_cast<TickType_t>(-1);
-        esp_err_t result = i2s_read(i2sPort, buffer, length, &bytesRead, infiniteWait);
+        esp_err_t result = i2s_read(i2sPort, buffer, length,& bytesRead, infiniteWait);
         if (result != ESP_OK)
         {
             return 0;
@@ -107,7 +107,7 @@ namespace M80::I2sService
         size_t bytesWritten = 0;
 
         constexpr TickType_t infiniteWait = static_cast<TickType_t>(-1);
-        esp_err_t result = i2s_write(i2sPort, buffer, length, &bytesWritten, infiniteWait);
+        esp_err_t result = i2s_write(i2sPort, buffer, length,& bytesWritten, infiniteWait);
 
         if (result != ESP_OK)
         {

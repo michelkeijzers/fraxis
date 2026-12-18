@@ -37,7 +37,7 @@ namespace M80::I2cService
         conf.sda_pullup_en = GPIO_PULLUP_ENABLE;
         conf.scl_pullup_en = GPIO_PULLUP_ENABLE;
         conf.master.clk_speed = { frequency };
-        return i2c_param_config(static_cast<i2c_port_t>(port), &conf);
+        return i2c_param_config(static_cast<i2c_port_t>(port),& conf);
     }
 
     esp_err_t EspI2cService::DriverInstall(

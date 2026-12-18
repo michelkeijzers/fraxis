@@ -36,7 +36,7 @@ namespace M80::UartService
         cfg.flow_ctrl = UART_HW_FLOWCTRL_DISABLE;
         cfg.source_clk = UART_SCLK_APB;
 
-        uart_param_config(UART_NUM_1, &cfg);
+        uart_param_config(UART_NUM_1,& cfg);
 
         uart_set_pin(
             UART_NUM_1,

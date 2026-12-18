@@ -43,7 +43,7 @@ namespace M80::NvsService
                 GetPartition().data(),
                 GetNamespace().data(),
                 ReadWriteModeToNvsReadWriteMode(GetReadWriteMode()),
-                &_handle);
+               & _handle);
         }
         return ESP_OK;
     }
@@ -60,7 +60,7 @@ namespace M80::NvsService
         std::string& value)
     {
         size_t length = 0;
-        return nvs_get_str(_handle, key.data(), value.data(), &length);
+        return nvs_get_str(_handle, key.data(), value.data(),& length);
     }
 
     esp_err_t EspNvsService::WriteUint8WhileInReadWriteMode(
@@ -74,7 +74,7 @@ namespace M80::NvsService
         std::string_view key,
         uint8_t& value)
     {
-        return nvs_get_u8(_handle, key.data(), &value);
+        return nvs_get_u8(_handle, key.data(),& value);
     }
 
     esp_err_t EspNvsService::WriteUint16WhileInReadWriteMode(
@@ -88,7 +88,7 @@ namespace M80::NvsService
         std::string_view key,
         uint16_t& value)
     {
-        return nvs_get_u16(_handle, key.data(), &value);
+        return nvs_get_u16(_handle, key.data(),& value);
     }
 
     esp_err_t EspNvsService::WriteUint32WhileInReadWriteMode(
@@ -102,7 +102,7 @@ namespace M80::NvsService
         std::string_view key,
         uint32_t& value)
     {
-        return nvs_get_u32(_handle, key.data(), &value);
+        return nvs_get_u32(_handle, key.data(),& value);
     }
 
     esp_err_t EspNvsService::WriteBlobWhileInReadWriteMode(
@@ -118,7 +118,7 @@ namespace M80::NvsService
         uint8_t* data,
         size_t& length)
     {
-        return nvs_get_blob(_handle, key.data(), data, &length);
+        return nvs_get_blob(_handle, key.data(), data,& length);
     }
 
     esp_err_t EspNvsService::EraseKey(

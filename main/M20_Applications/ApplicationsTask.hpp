@@ -66,29 +66,29 @@ namespace M20
     {
       public:
         ApplicationsTask(
-            M30::I2c::I2cInputQueue &i2cInputQueue,
-            M30::I2c::I2cOutputQueue &i2cOutputQueue,
-            M30::LedStrips::LedStripsQueue &ledStripsQueue,
-            M30::PassiveBuzzer::PassiveBuzzerQueue &passiveBuzzerQueue,
+            M30::I2c::I2cInputQueue& i2cInputQueue,
+            M30::I2c::I2cOutputQueue& i2cOutputQueue,
+            M30::LedStrips::LedStripsQueue& ledStripsQueue,
+            M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
             M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-                &sevenSegmentsDisplaysQueue,
-            M30::Spi::SpiInputQueue &spiInputQueue,
-            M30::Spi::SpiOutputQueue &spiOutputQueue,
-            M80::NvsService::INvsService &nvsService,
-            M80::RandomService::IRandomService &randomService,
-            M90::Assert::IAssert &assert,
-            M90::Container::IContainerUtilities &containerUtilities,
-            M90::Log::ILog &log, M90::Math::IMathUtilities &mathUtilities,
-            M90::String::IStringUtilities &stringUtilities,
-            M90::Time::ITimeUtilities &timeUtilities);
+               & sevenSegmentsDisplaysQueue,
+            M30::Spi::SpiInputQueue& spiInputQueue,
+            M30::Spi::SpiOutputQueue& spiOutputQueue,
+            M80::NvsService::INvsService& nvsService,
+            M80::RandomService::IRandomService& randomService,
+            M90::Assert::IAssert& assert,
+            M90::Container::IContainerUtilities& containerUtilities,
+            M90::Log::ILog& log, M90::Math::IMathUtilities& mathUtilities,
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Time::ITimeUtilities& timeUtilities);
 
-        ApplicationsTask(const ApplicationsTask &) = delete;
+        ApplicationsTask(const ApplicationsTask& ) = delete;
 
-        ApplicationsTask &operator=(const ApplicationsTask &) = delete;
+        ApplicationsTask& operator=(const ApplicationsTask& ) = delete;
 
         ApplicationsTask(ApplicationsTask &&) = delete;
 
-        ApplicationsTask &operator=(ApplicationsTask &&) = delete;
+        ApplicationsTask& operator=(ApplicationsTask &&) = delete;
 
         ~ApplicationsTask() override = default;
 
@@ -99,37 +99,37 @@ namespace M20
         static void TaskEntry(void *param);
 
       private:
-        M90::Assert::IAssert &_assert;
+        M90::Assert::IAssert& _assert;
 
         M20::ApplicationsManager _applicationsManager;
 
-        M30::I2c::I2cInputQueue &_i2cInputQueue;
+        M30::I2c::I2cInputQueue& _i2cInputQueue;
 
         M20::Queues::I2cInputQueueReader _i2cInputQueueReader;
 
-        M30::I2c::I2cOutputQueue &_i2cOutputQueue;
+        M30::I2c::I2cOutputQueue& _i2cOutputQueue;
 
         M20::Queues::I2cOutputQueueWriter _i2cOutputQueueWriter;
 
-        M30::PassiveBuzzer::PassiveBuzzerQueue &_passiveBuzzerQueue;
+        M30::PassiveBuzzer::PassiveBuzzerQueue& _passiveBuzzerQueue;
 
         M20::Queues::PassiveBuzzerQueueWriter _passiveBuzzerQueueWriter;
 
         M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-            &_sevenSegmentsDisplaysQueue;
+           & _sevenSegmentsDisplaysQueue;
 
         M20::Queues::SevenSegmentsDisplaysQueueWriter
             _sevenSegmentsDisplaysQueueWriter;
 
-        M30::Spi::SpiInputQueue &_spiInputQueue;
+        M30::Spi::SpiInputQueue& _spiInputQueue;
 
         M20::Queues::SpiInputQueueReader _spiInputQueueReader;
 
-        M30::Spi::SpiOutputQueue &_spiOutputQueue;
+        M30::Spi::SpiOutputQueue& _spiOutputQueue;
 
         M20::Queues::SpiOutputQueueWriter _spiOutputQueueWriter;
 
-        M30::LedStrips::LedStripsQueue &_ledStripsQueue;
+        M30::LedStrips::LedStripsQueue& _ledStripsQueue;
 
         M20::Queues::LedStripsQueueWriter _ledStripsQueueWriter;
 

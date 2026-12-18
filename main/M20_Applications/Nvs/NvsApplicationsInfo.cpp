@@ -18,7 +18,7 @@ namespace M20::Nvs
         "last_start_tims";
 
     NvsApplicationsInfo::NvsApplicationsInfo(
-        M80::NvsService::INvsService &nvsService, M90::Assert::IAssert &assert)
+        M80::NvsService::INvsService& nvsService, M90::Assert::IAssert& assert)
         : _nvsService(nvsService), _assert(assert), _favorites(),
           _numberOfTimesStarted(), _lastStartTimes(), _favoritesDirty(false),
           _numberOfTimesStartedDirty(false), _lastStartTimesDirty(false)

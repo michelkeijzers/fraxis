@@ -60,7 +60,7 @@ namespace M27::Renderer
             uint16_t selectedIndex);
 
     private:
-        M90::Assert::IAssert &_assert;
+        M90::Assert::IAssert& _assert;
 
         M90::String::IStringUtilities& _stringUtilities;
 

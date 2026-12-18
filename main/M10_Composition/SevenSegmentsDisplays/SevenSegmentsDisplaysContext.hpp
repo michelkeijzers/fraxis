@@ -8,7 +8,10 @@
 #include <array>
 #include <memory>
 
+namespace M00::Tasks
+{
 class SevenSegmentsDisplaysTask;
+}
 
 namespace M30::SevenSegmentsDisplays
 {
@@ -48,6 +51,8 @@ namespace M81::RtosQueue
 /// @rema
 namespace M10::SevenSegmentsDisplays
 {
+using M00::Tasks::SevenSegmentsDisplaysTask;
+
     class SevenSegmentsDisplaysContext
     {
       public:
@@ -57,11 +62,11 @@ namespace M10::SevenSegmentsDisplays
 
         void Initialize();
 
-        SevenSegmentsDisplaysTask &GetTask();
+        SevenSegmentsDisplaysTask& GetTask();
 
         void SetTask(std::unique_ptr<SevenSegmentsDisplaysTask> task);
 
-        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue &GetQueue();
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& GetQueue();
 
         void SetQueue(
             std::unique_ptr<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue> queue);
@@ -76,18 +81,18 @@ namespace M10::SevenSegmentsDisplays
 
         M40::SevenSegmentsDisplays::Tm1637DomainModel& GetModel(M30::Types::ETm1637Id tm1637Id);
 
-        M40::SevenSegmentsDisplays::Tm1637DomainModelArray &GetModels();
+        M40::SevenSegmentsDisplays::Tm1637DomainModelArray& GetModels();
 
         void SetModel(
             M30::Types::ETm1637Id tm1637id,
             std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637DomainModel> model);
 
-        M50::IDeviceModel &GetDeviceModel(M30::Types::ETm1637Id tm1637id);
+        M50::IDeviceModel& GetDeviceModel(M30::Types::ETm1637Id tm1637id);
 
-        M50::SevenSegmentsDisplays::ITm1637DeviceModel &
+        M50::SevenSegmentsDisplays::ITm1637DeviceModel& 
         GetTm1637DeviceModel(M30::Types::ETm1637Id tm1637id);
 
-        M50::SevenSegmentsDisplays::Tm1637DeviceModelArray &
+        M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& 
         GetTm1637DeviceModels();
 
         void SetDeviceModel(
@@ -95,10 +100,10 @@ namespace M10::SevenSegmentsDisplays
             std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel>
                 deviceModel);
 
-        M60::SevenSegmentsDisplays::ITm1637DeviceDriver &
+        M60::SevenSegmentsDisplays::ITm1637DeviceDriver& 
         GetDeviceDriver(M30::Types::ETm1637Id tm1637id);
 
-        M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray &GetDeviceDrivers();
+        M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray& GetDeviceDrivers();
 
         void SetDeviceDriver(
             M30::Types::ETm1637Id tm1637id,
@@ -106,7 +111,7 @@ namespace M10::SevenSegmentsDisplays
                 deviceDriver);
 
         M60::SevenSegmentsDisplays::
-            SevenSegmentsDisplaysTaskDeviceDriversDelegate &
+            SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
             GetTaskDeviceDriversDelegate();
 
         void SetTaskDeviceDriversDelegate(

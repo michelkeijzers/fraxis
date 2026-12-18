@@ -63,10 +63,10 @@ namespace M20::Applications
 
         IApplication() = default;
 
-        IApplication(const IApplication &) = delete;
-        IApplication &operator=(const IApplication &) = delete;
+        IApplication(const IApplication& ) = delete;
+        IApplication& operator=(const IApplication& ) = delete;
         IApplication(IApplication &&) = delete;
-        IApplication &operator=(IApplication &&) = delete;
+        IApplication& operator=(IApplication &&) = delete;
 
         virtual ~IApplication() =
             default; // NOSONAR VCR001 Function definition not found

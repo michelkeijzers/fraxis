@@ -14,7 +14,7 @@ namespace M40::I2c
     {
     public:
         explicit SystemButton(
-            M50::I2c::IMcp23017DeviceModel &mcp23017DeviceModel);
+            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel);
 
         SystemButton(
             const SystemButton&) = default;
@@ -37,7 +37,7 @@ namespace M40::I2c
         M90::Dirty::Dirty& GetStateDirty() override;
 
     private:
-        M50::I2c::IMcp23017DeviceModel &_mcp23017DeviceModel;
+        M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
         
         bool _state;
         

@@ -39,7 +39,7 @@ namespace M70::Components
     void GdiTm1637::SetDeviceModel(
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& deviceModel)
     {
-        _deviceModel = &deviceModel;
+        _deviceModel =& deviceModel;
     }
 
     uint16_t GdiTm1637::D(
@@ -61,7 +61,7 @@ namespace M70::Components
             _y + D(WIDTH)
         };
 
-        FillRect(*hdc, &rect, _backgroundBrush);
+        FillRect(*hdc,& rect, _backgroundBrush);
 
         if (GetDeviceModel().IsEnabled())
         {
@@ -70,7 +70,7 @@ namespace M70::Components
             std::string outputStr = GetStringRepresentation();
             auto outputLength = static_cast<int>(outputStr.size());
             SIZE sz{};
-            GetTextExtentPoint32A(*hdc, outputStr.c_str(), outputLength, &sz);
+            GetTextExtentPoint32A(*hdc, outputStr.c_str(), outputLength,& sz);
             TextOutA(
                 *hdc,
                 rect.right - sz.cx,

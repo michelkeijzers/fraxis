@@ -9,19 +9,19 @@
 namespace M20::Queues
 {
     I2cOutputQueueWriter::I2cOutputQueueWriter(
-        M90::Assert::IAssert &assert, M90::Log::ILog &log,
-        M90::String::IStringUtilities &stringUtilities,
-        M30::I2c::I2cOutputQueue &i2cOutputQueue,
-        ApplicationsManager &applicationsManager)
+        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M30::I2c::I2cOutputQueue& i2cOutputQueue,
+        ApplicationsManager& applicationsManager)
         : M30::QueueProcessor(assert, log, stringUtilities),
           _applicationsManager(applicationsManager)
     {
         SetQueue(i2cOutputQueue);
     }
 
-    M30::I2c::I2cOutputQueue &I2cOutputQueueWriter::GetI2cOutputQueue()
+    M30::I2c::I2cOutputQueue& I2cOutputQueueWriter::GetI2cOutputQueue()
     {
-        return static_cast<M30::I2c::I2cOutputQueue &>(GetQueue());
+        return static_cast<M30::I2c::I2cOutputQueue& >(GetQueue());
     }
 
     void I2cOutputQueueWriter::SendLed(M30::Types::ELedId ledId, bool state)

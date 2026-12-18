@@ -12,15 +12,15 @@ namespace M20::Applications
 {
     using M20::Queues::QueueWriters;
 
-    Send::Send(M90::Assert::IAssert &assert)
+    Send::Send(M90::Assert::IAssert& assert)
         : _assert(assert), _queueWriters(nullptr)
     {
         // No functionality required.
     }
 
-    void Send::SetQueueWriters(QueueWriters &queueWriters)
+    void Send::SetQueueWriters(QueueWriters& queueWriters)
     {
-        _queueWriters = &queueWriters;
+        _queueWriters =& queueWriters;
     }
 
     void Send::Led(M30::Types::ELedId ledId, bool state)

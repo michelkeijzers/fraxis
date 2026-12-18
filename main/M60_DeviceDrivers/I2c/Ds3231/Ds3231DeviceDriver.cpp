@@ -28,7 +28,7 @@ namespace M60::I2c
     void Ds3231DeviceDriver::SetRtosTask(
         M81::RtosTask::IRtosTask& rtosTask)
     {
-        _rtosTask = &rtosTask;
+        _rtosTask =& rtosTask;
     }
 
     void Ds3231DeviceDriver::Initialize()
@@ -97,6 +97,6 @@ namespace M60::I2c
     uint8_t Ds3231DeviceDriver::BcdToDecimal(
         uint8_t value)
     {
-        return static_cast<uint8_t>(((value >> 4) * 10) + (value & 0x0F));
+        return static_cast<uint8_t>(((value >> 4) * 10) + (value&  0x0F));
     }
 }
