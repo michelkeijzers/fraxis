@@ -163,7 +163,7 @@ set(COMPONENT_SRCS
     "M81_RtosServices/RtosTask/EspRtosTask.cpp"
     "M81_RtosServices/RtosTask/RtosTask.cpp"
 
-    "M90_Utilities/algorithm/Algorithm.cpp"
+    "M90_Utilities/Algorithm/Algorithm.cpp"
     "M90_Utilities/Assert/Assert.cpp"
     "M90_Utilities/Container/ContainerUtilities.cpp"
     "M90_Utilities/Dirty/Dirty.cpp"
