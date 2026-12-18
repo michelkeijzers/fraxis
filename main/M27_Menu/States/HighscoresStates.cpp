@@ -3,11 +3,15 @@
 #include "../../M20_Applications/ApplicationsManager.hpp"
 #include <cstdint>
 
-HighscoresStates::HighscoresStates(
-    States& states,
-    ApplicationsManager& applicationsManager)
-    :
-    _states(states),
-    _applicationsManager(applicationsManager)
+namespace M27::States
 {
+    HighscoresStates::HighscoresStates(
+        States& states,
+        ApplicationsManager& applicationsManager)
+    :
+        _states(states),
+        _applicationsManager(applicationsManager)
+    {
+        // No functionality required.
+    }
 }

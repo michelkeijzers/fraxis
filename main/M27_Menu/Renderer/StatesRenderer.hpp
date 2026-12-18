@@ -10,76 +10,83 @@ namespace M90::Container
     class IContainerUtilities;
 }
 
-class Renderer;
-class States;
-
-class StatesRenderer
+namespace M27::States
 {
-public:
-    StatesRenderer(
-        Renderer& renderer,
-        States& states,
-        M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities);
+    class States;
+}
 
-    StatesRenderer(
-        const StatesRenderer&) = delete;
-    
-    StatesRenderer& operator=(
-        const StatesRenderer&) = delete;
-    
-    StatesRenderer(
-        StatesRenderer&&) = delete;
-    
-    StatesRenderer& operator=(
-        StatesRenderer&&) = delete;
+namespace M27::Renderer
+{
+    class Renderer;
 
-    virtual ~StatesRenderer() = default;
+    class StatesRenderer
+    {
+    public:
+        StatesRenderer(
+            Renderer& renderer,
+            M27::States::States& states,
+            M90::Assert::IAssert& assert,
+            M90::Container::IContainerUtilities& containerUtilities);
 
-    void RenderS000();
+        StatesRenderer(
+            const StatesRenderer&) = delete;
     
-    void RenderS010();
+        StatesRenderer& operator=(
+            const StatesRenderer&) = delete;
     
-    void RenderS020();
+        StatesRenderer(
+            StatesRenderer&&) = delete;
     
-    void RenderS021();
-    
-    void RenderS030();
-    
-    void RenderS040();
-    
-    //void RenderS041(); // NOSONAR VCR001 TODO Menu
-    
-    //void RenderS043();
-    
-    //void RenderS044();
-    
-    //void RenderS045();
-    
-    void RenderS050();
-    
-    //void RenderS060(); // NOSONAR VCR001 TODO menu
-    
-    //void RenderS061();
-    
-    //void RenderS070();
-    
-    //void RenderS071();
-    
-    //void RenderS072();
-    
-    //void RenderS080();
-    
-    //void RenderS090();
-    
-    void RenderDefault();
+        StatesRenderer& operator=(
+            StatesRenderer&&) = delete;
 
-private:
-    Renderer& _renderer;
+        virtual ~StatesRenderer() = default;
 
-    States& _states;
+        void RenderS000();
+    
+        void RenderS010();
+    
+        void RenderS020();
+    
+        void RenderS021();
+    
+        void RenderS030();
+    
+        void RenderS040();
+    
+        //void RenderS041(); // NOSONAR VCR001 TODO Menu
+    
+        //void RenderS043();
+    
+        //void RenderS044();
+    
+        //void RenderS045();
+    
+        void RenderS050();
+    
+        //void RenderS060(); // NOSONAR VCR001 TODO menu
+    
+        //void RenderS061();
+    
+        //void RenderS070();
+    
+        //void RenderS071();
+    
+        //void RenderS072();
+    
+        //void RenderS080();
+    
+        //void RenderS090();
+    
+        void RenderDefault();
 
-    M90::Assert::IAssert& _assert;
+    private:
+        Renderer& _renderer;
 
-    M90::Container::IContainerUtilities& _containerUtilities;
-};
+        M27::States::States& _states;
+
+        M90::Assert::IAssert& _assert;
+
+        M90::Container::IContainerUtilities& _containerUtilities;
+    };
+}

@@ -133,8 +133,8 @@ public:
 
     void SyncNvsApplicationsInfo();
 
-    MenuApplication* GetMenuApplication();
-    
+    M27::MenuApplication* GetMenuApplication();
+
     [[nodiscard]] bool IsMenuApplicationActive() const;
 
 private:
@@ -153,9 +153,9 @@ private:
     NvsApplicationsInfo* _nvsApplicationsInfo = nullptr;
     
     IoStates _ioStates;
-    
-    MenuApplication _menuApplication;
-    
+
+    M27::MenuApplication _menuApplication;
+
     ApplicationArena _applicationArena;
     
     Application* _activeApplication = nullptr;

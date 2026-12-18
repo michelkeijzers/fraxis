@@ -3,7 +3,6 @@
 #include <chrono>
 #include <cstdint>
 
-class States;
 class ApplicationsManager;
 
 namespace M90::Time
@@ -11,35 +10,40 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class SettingsStates
+namespace M27::States
 {
-public:
-    explicit SettingsStates(
-        ApplicationsManager& applicationsManager,
-        M90::Time::ITimeUtilities& timeUtilities);
+    class States;
 
-    SettingsStates(
-        const SettingsStates&) = delete;
+    class SettingsStates
+    {
+    public:
+        explicit SettingsStates(
+            ApplicationsManager& applicationsManager,
+            M90::Time::ITimeUtilities& timeUtilities);
 
-    SettingsStates& operator=(
-        const SettingsStates&) = delete;
+        SettingsStates(
+            const SettingsStates&) = delete;
 
-    SettingsStates(
-        SettingsStates&&) = delete;
+        SettingsStates& operator=(
+            const SettingsStates&) = delete;
 
-    SettingsStates& operator=(
-        SettingsStates&&) = delete;
+        SettingsStates(
+            SettingsStates&&) = delete;
 
-    ~SettingsStates() = default;
+        SettingsStates& operator=(
+            SettingsStates&&) = delete;
 
-    void CheckSyncNvsSettings();
+        ~SettingsStates() = default;
 
-private:
-    const std::chrono::microseconds NVS_SYNC_TIME = std::chrono::microseconds(10'000'000);
+        void CheckSyncNvsSettings();
 
-    ApplicationsManager& _applicationsManager;
+    private:
+        const std::chrono::microseconds NVS_SYNC_TIME = std::chrono::microseconds(10'000'000);
 
-    std::chrono::microseconds _timeSinceNvsSync;
+        ApplicationsManager& _applicationsManager;
 
-    M90::Time::ITimeUtilities& _timeUtilities;
-};
+        std::chrono::microseconds _timeSinceNvsSync;
+
+        M90::Time::ITimeUtilities& _timeUtilities;
+    };
+}

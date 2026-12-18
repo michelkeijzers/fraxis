@@ -7,296 +7,299 @@
 #include <algorithm>
 #include <random>
 
-ApplicationSelectionStates::ApplicationSelectionStates(
-    M90::Assert::IAssert& assert,
-	States& states,
-    ApplicationsManager& applicationsManager,
-    M80::RandomService::IRandomService& randomService)
-:
-    _assert(assert),
-	_states(states),
-    _applicationsManager(applicationsManager),
-    _randomService(randomService)
+namespace M27::States
 {
-}
-
-std::vector<Application::ETag> ApplicationSelectionStates::GetSelectableTags() const
-{
-    return _selectableTags;
-}
-
-std::vector<uint16_t> ApplicationSelectionStates::GetSelectableApplicationIndices() const
-{
-    return _selectableApplicationIndices;
-}
-
-uint16_t ApplicationSelectionStates::GetSelectedApplicationIndex() const
-{
-    return _applicationsManager.GetNvsSettings().GetLastSelectedApplicationIndex();
-}
-
-void ApplicationSelectionStates::SetSelectedApplicationIndex(
-    uint16_t index)
-{
-    _applicationsManager.GetNvsSettings().SetLastSelectedApplicationIndex(index);
-}
-
-ApplicationSelectionStates::EViewMode ApplicationSelectionStates::GetSelectedViewMode() const
-{
-    return static_cast<EViewMode>(
-        _applicationsManager.GetNvsSettings().GetLastSelectedViewModeIndex());
-}
-
-void ApplicationSelectionStates::SetSelectedViewMode(
-    EViewMode selectedViewMode)
-{
-    _applicationsManager.GetNvsSettings().SetLastSelectedViewModeIndex(
-        static_cast<uint8_t>(selectedViewMode));
-}
-
-void ApplicationSelectionStates::ModifySelectedViewMode(
-    bool increase)
-{
-    const auto last = static_cast<uint8_t>(EViewMode::Last);
-    const int delta = increase ? 1 : -1;
-    const int current = static_cast<int>(GetSelectedViewMode());
-    const int count = static_cast<int>(last);
-    const int wrapped = ((current + delta) % count + count) % count;
-    const auto applicationViewModeIndex = static_cast<uint8_t>(wrapped);
-
-    _applicationsManager.GetNvsSettings().SetLastSelectedViewModeIndex(applicationViewModeIndex);
-}
-
-uint8_t ApplicationSelectionStates::GetSelectedTagIndex() const
-{
-    return _applicationsManager.GetNvsSettings().GetLastSelectedTagIndex();
-}
-
-void ApplicationSelectionStates::SetSelectedTagIndex(
-    uint8_t selectedTagIndex)
-{
-    _applicationsManager.GetNvsSettings().SetLastSelectedTagIndex(selectedTagIndex);
-}
-
-Application::EType ApplicationSelectionStates::GetSelectedApplicationType() const
-{
-    return static_cast<Application::EType>(
-        _applicationsManager.GetNvsSettings().GetLastSelectedApplicationTypeIndex());
-}
-
-void ApplicationSelectionStates::SetSelectedApplicationType(
-    Application::EType applicationType)
-{
-    _applicationsManager.GetNvsSettings().SetLastSelectedApplicationTypeIndex(
-        static_cast<uint8_t>(applicationType));
-}
-
-void ApplicationSelectionStates::ModifySelectedApplicationType(
-    bool increase)
-{
-    const auto last = static_cast<uint8_t>(Application::EType::Last);
-    const int delta = increase ? 1 : -1;
-    const int current = static_cast<int>(GetSelectedApplicationType());
-    const int count = static_cast<int>(last);
-    const int wrapped = ((current + delta) % count + count) % count;
-    const auto applicationTypeIndex = static_cast<uint8_t>(wrapped);
-
-    _applicationsManager.GetNvsSettings().SetLastSelectedApplicationTypeIndex(applicationTypeIndex);
-}
-
-void ApplicationSelectionStates::FilterSelectableTags()
-{
-    _selectableTags.clear();
-    for (uint16_t applicationIndex = 0; 
-        applicationIndex < ApplicationsInfo::GetNumberOfApplications();
-        applicationIndex++)
+    ApplicationSelectionStates::ApplicationSelectionStates(
+        M90::Assert::IAssert& assert,
+	    States& states,
+        ApplicationsManager& applicationsManager,
+        M80::RandomService::IRandomService& randomService)
+    :
+        _assert(assert),
+	    _states(states),
+        _applicationsManager(applicationsManager),
+        _randomService(randomService)
     {
-        FilterSelectableTagFromApplicationIndex(applicationIndex);
     }
-}
 
-void ApplicationSelectionStates::FilterSelectableTagFromApplicationIndex(
-    uint16_t applicationIndex)
-{
-
-    if (ApplicationsInfo::GetTypeByIndex(applicationIndex) == GetSelectedApplicationType())
+    std::vector<Application::ETag> ApplicationSelectionStates::GetSelectableTags() const
     {
-        for (IApplication::ETag tag : ApplicationsInfo::GetTagsByIndex(applicationIndex))
+        return _selectableTags;
+    }
+
+    std::vector<uint16_t> ApplicationSelectionStates::GetSelectableApplicationIndices() const
+    {
+        return _selectableApplicationIndices;
+    }
+
+    uint16_t ApplicationSelectionStates::GetSelectedApplicationIndex() const
+    {
+        return _applicationsManager.GetNvsSettings().GetLastSelectedApplicationIndex();
+    }
+
+    void ApplicationSelectionStates::SetSelectedApplicationIndex(
+        uint16_t index)
+    {
+        _applicationsManager.GetNvsSettings().SetLastSelectedApplicationIndex(index);
+    }
+
+    ApplicationSelectionStates::EViewMode ApplicationSelectionStates::GetSelectedViewMode() const
+    {
+        return static_cast<EViewMode>(
+            _applicationsManager.GetNvsSettings().GetLastSelectedViewModeIndex());
+    }
+
+    void ApplicationSelectionStates::SetSelectedViewMode(
+        EViewMode selectedViewMode)
+    {
+        _applicationsManager.GetNvsSettings().SetLastSelectedViewModeIndex(
+            static_cast<uint8_t>(selectedViewMode));
+    }
+
+    void ApplicationSelectionStates::ModifySelectedViewMode(
+        bool increase)
+    {
+        const auto last = static_cast<uint8_t>(EViewMode::Last);
+        const int delta = increase ? 1 : -1;
+        const int current = static_cast<int>(GetSelectedViewMode());
+        const int count = static_cast<int>(last);
+        const int wrapped = ((current + delta) % count + count) % count;
+        const auto applicationViewModeIndex = static_cast<uint8_t>(wrapped);
+
+        _applicationsManager.GetNvsSettings().SetLastSelectedViewModeIndex(applicationViewModeIndex);
+    }
+
+    uint8_t ApplicationSelectionStates::GetSelectedTagIndex() const
+    {
+        return _applicationsManager.GetNvsSettings().GetLastSelectedTagIndex();
+    }
+
+    void ApplicationSelectionStates::SetSelectedTagIndex(
+        uint8_t selectedTagIndex)
+    {
+        _applicationsManager.GetNvsSettings().SetLastSelectedTagIndex(selectedTagIndex);
+    }
+
+    Application::EType ApplicationSelectionStates::GetSelectedApplicationType() const
+    {
+        return static_cast<Application::EType>(
+            _applicationsManager.GetNvsSettings().GetLastSelectedApplicationTypeIndex());
+    }
+
+    void ApplicationSelectionStates::SetSelectedApplicationType(
+        Application::EType applicationType)
+    {
+        _applicationsManager.GetNvsSettings().SetLastSelectedApplicationTypeIndex(
+            static_cast<uint8_t>(applicationType));
+    }
+
+    void ApplicationSelectionStates::ModifySelectedApplicationType(
+        bool increase)
+    {
+        const auto last = static_cast<uint8_t>(Application::EType::Last);
+        const int delta = increase ? 1 : -1;
+        const int current = static_cast<int>(GetSelectedApplicationType());
+        const int count = static_cast<int>(last);
+        const int wrapped = ((current + delta) % count + count) % count;
+        const auto applicationTypeIndex = static_cast<uint8_t>(wrapped);
+
+        _applicationsManager.GetNvsSettings().SetLastSelectedApplicationTypeIndex(applicationTypeIndex);
+    }
+
+    void ApplicationSelectionStates::FilterSelectableTags()
+    {
+        _selectableTags.clear();
+        for (uint16_t applicationIndex = 0; 
+            applicationIndex < ApplicationsInfo::GetNumberOfApplications();
+            applicationIndex++)
         {
-            if (std::find(_selectableTags.begin(), _selectableTags.end(), tag) ==
-                _selectableTags.end())
+            FilterSelectableTagFromApplicationIndex(applicationIndex);
+        }
+    }
+
+    void ApplicationSelectionStates::FilterSelectableTagFromApplicationIndex(
+        uint16_t applicationIndex)
+    {
+
+        if (ApplicationsInfo::GetTypeByIndex(applicationIndex) == GetSelectedApplicationType())
+        {
+            for (IApplication::ETag tag : ApplicationsInfo::GetTagsByIndex(applicationIndex))
             {
-                _selectableTags.push_back(tag);
+                if (std::find(_selectableTags.begin(), _selectableTags.end(), tag) ==
+                    _selectableTags.end())
+                {
+                    _selectableTags.push_back(tag);
+                }
             }
         }
     }
-}
 
-void ApplicationSelectionStates::FilterSelectableApplications()
-{
-    _selectableApplicationIndices.clear();
-    for (uint16_t applicationIndex = 0; 
-        applicationIndex < ApplicationsInfo::GetNumberOfApplications();
-        applicationIndex++)
+    void ApplicationSelectionStates::FilterSelectableApplications()
     {
-        if (const std::string_view menuName(MenuApplication::NAME.data(), 
-            MenuApplication::NAME.size());
-            ApplicationsInfo::GetNameByIndex(applicationIndex) == menuName)
+        _selectableApplicationIndices.clear();
+        for (uint16_t applicationIndex = 0; 
+            applicationIndex < ApplicationsInfo::GetNumberOfApplications();
+            applicationIndex++)
         {
-            continue;
-        }
+            if (const std::string_view menuName(M27::MenuApplication::NAME.data(),
+                M27::MenuApplication::NAME.size());
+                ApplicationsInfo::GetNameByIndex(applicationIndex) == menuName)
+            {
+                continue;
+            }
 
-        if (ApplicationsInfo::GetTypeByIndex(applicationIndex) != GetSelectedApplicationType())
+            if (ApplicationsInfo::GetTypeByIndex(applicationIndex) != GetSelectedApplicationType())
+            {
+                continue;
+            }
+
+            bool append = false;
+            switch (GetSelectedViewMode())
+            {
+            using enum EViewMode;
+            case All: 
+                append = true;
+                break;
+
+            case Alphabetic:
+                append = true;
+                break;
+
+            case Favorites:
+                append = ApplicationsInfo::GetFavoriteByIndex(applicationIndex);
+                break;
+
+            case New: 
+                append = true;
+                break;
+
+            case MostUsed:
+                append = true;
+                break;
+
+            case Random:
+                append = true;
+                break;
+
+            case Recent:
+                append = true;
+                break;
+
+            case Tag:
+            {
+                FilterSelectableApplicationsByTags(applicationIndex, append);
+                break;
+            }
+        
+            default:
+                _assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Unknown tag");
+                break;
+            }
+
+            if (append)
+            {
+                _selectableApplicationIndices.push_back(applicationIndex);
+            }
+        }
+    }
+
+    void ApplicationSelectionStates::FilterSelectableApplicationsByTags(
+        uint16_t applicationIndex, 
+        bool& append)
+    {
+        for (IApplication::ETag tag : ApplicationsInfo::GetTagsByIndex(applicationIndex))
         {
-            continue;
+            if (tag == _selectableTags[GetSelectedTagIndex()])
+            {
+                append = true;
+                break;
+            }
         }
+    }
 
-        bool append = false;
+    void ApplicationSelectionStates::SortSelectableApplications()
+    {
         switch (GetSelectedViewMode())
         {
         using enum EViewMode;
-        case All: 
-            append = true;
-            break;
-
-        case Alphabetic:
-            append = true;
-            break;
-
-        case Favorites:
-            append = ApplicationsInfo::GetFavoriteByIndex(applicationIndex);
-            break;
-
-        case New: 
-            append = true;
-            break;
-
-        case MostUsed:
-            append = true;
-            break;
-
-        case Random:
-            append = true;
+        // Sort All, Alphabetic (obvious), Favorites and Tag view mode alphabetically.
+        case All: // fallthrough
+        case Alphabetic: // fallthrough
+        case Favorites: // fallthrough
+        case Tag: // fallthrough
+            std::sort(
+                _selectableApplicationIndices.begin(),
+                _selectableApplicationIndices.end(),
+                [](uint16_t a, uint16_t b)
+                {
+                    return 
+                        ApplicationsInfo::GetNameByIndex(a) >
+                        ApplicationsInfo::GetNameByIndex(b);
+                }
+            );
             break;
 
         case Recent:
-            append = true;
-            break;
-
-        case Tag:
         {
-            FilterSelectableApplicationsByTags(applicationIndex, append);
-            break;
+            std::sort(
+                _selectableApplicationIndices.begin(),
+                _selectableApplicationIndices.end(),
+                [](uint16_t a, uint16_t b)
+                {
+                    return
+                        ApplicationsInfo::GetLastStartTimeByIndex(a) >
+                        ApplicationsInfo::GetLastStartTimeByIndex(b);
+                }
+            );
         }
-        
+        break;
+
+        case New:
+        {
+            std::sort(
+                _selectableApplicationIndices.begin(),
+                _selectableApplicationIndices.end(),
+                [](uint16_t a, uint16_t b)
+                {
+                    return
+                        ApplicationsInfo::GetReleaseDateByIndex(a) >
+                        ApplicationsInfo::GetReleaseDateByIndex(b);
+                }
+            );
+        }
+        break;
+
+        case MostUsed:
+        {
+            std::sort(
+                _selectableApplicationIndices.begin(),
+                _selectableApplicationIndices.end(),
+                [](uint16_t a, uint16_t b)
+                {
+                    return 
+                        ApplicationsInfo::GetNumberOfStartsByIndex(a) >
+                        ApplicationsInfo::GetNumberOfStartsByIndex(b);
+                }
+            );
+        }
+        break;
+
+        case Random:
+        {
+            /// @details S2245: not for security reasons, but for randomizing the order of applications
+            std::mt19937 rng{ _randomService.GetNext() }; // NOSONAR S2245
+
+            std::shuffle( // NOSONAR S2245
+                _selectableApplicationIndices.begin(),
+                _selectableApplicationIndices.end(),
+                rng
+            );
+        }
+        break;
+
         default:
             _assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Unknown tag");
             break;
         }
-
-        if (append)
-        {
-            _selectableApplicationIndices.push_back(applicationIndex);
-        }
-    }
-}
-
-void ApplicationSelectionStates::FilterSelectableApplicationsByTags(
-    uint16_t applicationIndex, 
-    bool& append)
-{
-    for (IApplication::ETag tag : ApplicationsInfo::GetTagsByIndex(applicationIndex))
-    {
-        if (tag == _selectableTags[GetSelectedTagIndex()])
-        {
-            append = true;
-            break;
-        }
-    }
-}
-
-void ApplicationSelectionStates::SortSelectableApplications()
-{
-    switch (GetSelectedViewMode())
-    {
-    using enum EViewMode;
-    // Sort All, Alphabetic (obvious), Favorites and Tag view mode alphabetically.
-    case All: // fallthrough
-    case Alphabetic: // fallthrough
-    case Favorites: // fallthrough
-    case Tag: // fallthrough
-        std::sort(
-            _selectableApplicationIndices.begin(),
-            _selectableApplicationIndices.end(),
-            [](uint16_t a, uint16_t b)
-            {
-                return 
-                    ApplicationsInfo::GetNameByIndex(a) >
-                    ApplicationsInfo::GetNameByIndex(b);
-            }
-        );
-        break;
-
-    case Recent:
-    {
-        std::sort(
-            _selectableApplicationIndices.begin(),
-            _selectableApplicationIndices.end(),
-            [](uint16_t a, uint16_t b)
-            {
-                return
-                    ApplicationsInfo::GetLastStartTimeByIndex(a) >
-                    ApplicationsInfo::GetLastStartTimeByIndex(b);
-            }
-        );
-    }
-    break;
-
-    case New:
-    {
-        std::sort(
-            _selectableApplicationIndices.begin(),
-            _selectableApplicationIndices.end(),
-            [](uint16_t a, uint16_t b)
-            {
-                return
-                    ApplicationsInfo::GetReleaseDateByIndex(a) >
-                    ApplicationsInfo::GetReleaseDateByIndex(b);
-            }
-        );
-    }
-    break;
-
-    case MostUsed:
-    {
-        std::sort(
-            _selectableApplicationIndices.begin(),
-            _selectableApplicationIndices.end(),
-            [](uint16_t a, uint16_t b)
-            {
-                return 
-                    ApplicationsInfo::GetNumberOfStartsByIndex(a) >
-                    ApplicationsInfo::GetNumberOfStartsByIndex(b);
-            }
-        );
-    }
-    break;
-
-    case Random:
-    {
-        /// @details S2245: not for security reasons, but for randomizing the order of applications
-        std::mt19937 rng{ _randomService.GetNext() }; // NOSONAR S2245
-
-        std::shuffle( // NOSONAR S2245
-            _selectableApplicationIndices.begin(),
-            _selectableApplicationIndices.end(),
-            rng
-        );
-    }
-    break;
-
-    default:
-        _assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Unknown tag");
-        break;
     }
 }

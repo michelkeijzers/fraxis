@@ -16,7 +16,6 @@ namespace M90::Assert
     class IAssert;
 }
 
-class MenuApplication;
 class ApplicationsManager;
 
 class NvsApplicationsInfo

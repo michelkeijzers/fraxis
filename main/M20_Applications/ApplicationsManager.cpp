@@ -309,7 +309,7 @@ void ApplicationsManager::SetNvsApplicationsInfo(
     _nvsApplicationsInfo = &nvsApplicationsInfo;
 }
 
-MenuApplication* ApplicationsManager::GetMenuApplication()
+M27::MenuApplication* ApplicationsManager::GetMenuApplication()
 {
     return &_menuApplication;
 }

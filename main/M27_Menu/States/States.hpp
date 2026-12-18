@@ -28,117 +28,120 @@ namespace M90::Math
     class IMathUtilities;
 }
 
-class States 
+namespace M27::States
 {
-private:
-    static constexpr std::chrono::microseconds WELCOME_STATE_TIME = 
-        std::chrono::microseconds(2'000'000);
-
-public:
-    enum class EState : uint16_t
+    class States
     {
-        S000_Welcome = 0,
-        S010_SelectApplicationType = 10,
-        S020_SelectViewMode = 20,
-        S021_SelectTag = 21,
-        S030_SelectApplication = 30,
-        S040_ApplicationMode = 40,
-        S050_Highscores = 50,
-        S900_SettingInteger = 900,
-        S902_SettingEnum = 902,
-        S903_EnterPlayerId = 903
+    private:
+        static constexpr std::chrono::microseconds WELCOME_STATE_TIME = 
+            std::chrono::microseconds(2'000'000);
+
+    public:
+        enum class EState : uint16_t
+        {
+            S000_Welcome = 0,
+            S010_SelectApplicationType = 10,
+            S020_SelectViewMode = 20,
+            S021_SelectTag = 21,
+            S030_SelectApplication = 30,
+            S040_ApplicationMode = 40,
+            S050_Highscores = 50,
+            S900_SettingInteger = 900,
+            S902_SettingEnum = 902,
+            S903_EnterPlayerId = 903
+        };
+
+        States(
+            M80::RandomService::IRandomService& randomService,
+            M90::Assert::IAssert& assert,
+            M90::Math::IMathUtilities& mathUtilities,
+            M90::Time::ITimeUtilities& timeUtilities,
+            ApplicationsManager& applicationsManager);
+
+        States(
+            const States&) = delete;
+    
+        States& operator=(
+            const States&) = delete;
+    
+        States(
+            States&&) = delete;
+    
+        States& operator=(
+            States&&) = delete;
+
+        ~States() = default;
+
+        [[nodiscard]] ApplicationModesStates& GetApplicationModesStates();
+    
+        [[nodiscard]] ApplicationSelectionStates& GetApplicationSelectionStates();
+    
+        // [[nodiscard]] HighscoresStates& GetHighscoresStates(); // NOSONAR VCR001 TODO highscores
+
+        [[nodiscard]] EState GetCurrentState() const;
+
+        [[nodiscard]] bool GetSwapFavoriteStatus() const;
+    
+        [[nodiscard]] uint8_t GetSelectedHighscoreIndex() const;
+
+        bool OnTimePassed();
+    
+        void OnSystemButtonPressed();
+    
+        void OnJoystickDirectionChanged(
+            M30::Types::EJoystickDirection direction);
+    
+        void OnJoystickUp();
+    
+        void OnJoystickRight();
+    
+        void OnJoystickDown();
+    
+        void OnJoystickLeft();
+    
+        void OnJoystickButtonPressed();
+    
+        void StartApplication();
+    
+        void ResumeApplication();
+    
+        void StopApplication();
+    
+    private:
+        static constexpr uint8_t MAX_HIGH_SCORES_ENTRIES = 10;
+
+        ApplicationsManager& _applicationsManager;
+
+        ApplicationModesStates _applicationModesStates;
+    
+        ApplicationSelectionStates _applicationSelectionStates;
+    
+        HighscoresStates _highscoresStates;
+    
+        SettingsStates _settingsStates;
+
+        EState _currentState;
+    
+        EState _previousState;
+    
+        std::chrono::microseconds _timeInCurrentState;
+
+        /// @details although std::set is a better type functionally, it can cause heap fragmentation.
+        uint8_t _selectedHighscoreIndex;
+
+        bool _swapFavoriteStatus;
+
+        M90::Math::IMathUtilities& _mathUtilities;
+
+        void SetStateIf(
+            bool condition, 
+            EState newState);
+
+        void SetState(
+            EState newState);
+
+        void ExecuteCurrentState();
+
+        M90::Time::ITimeUtilities& _timeUtilities;
     };
-
-    States(
-        M80::RandomService::IRandomService& randomService,
-        M90::Assert::IAssert& assert,
-        M90::Math::IMathUtilities& mathUtilities,
-        M90::Time::ITimeUtilities& timeUtilities,
-        ApplicationsManager& applicationsManager);
-
-    States(
-        const States&) = delete;
-    
-    States& operator=(
-        const States&) = delete;
-    
-    States(
-        States&&) = delete;
-    
-    States& operator=(
-        States&&) = delete;
-
-    ~States() = default;
-
-    [[nodiscard]] ApplicationModesStates& GetApplicationModesStates();
-    
-    [[nodiscard]] ApplicationSelectionStates& GetApplicationSelectionStates();
-    
-    // [[nodiscard]] HighscoresStates& GetHighscoresStates(); // NOSONAR VCR001 TODO highscores
-
-    [[nodiscard]] EState GetCurrentState() const;
-
-    [[nodiscard]] bool GetSwapFavoriteStatus() const;
-    
-    [[nodiscard]] uint8_t GetSelectedHighscoreIndex() const;
-
-    bool OnTimePassed();
-    
-    void OnSystemButtonPressed();
-    
-    void OnJoystickDirectionChanged(
-        M30::Types::EJoystickDirection direction);
-    
-    void OnJoystickUp();
-    
-    void OnJoystickRight();
-    
-    void OnJoystickDown();
-    
-    void OnJoystickLeft();
-    
-    void OnJoystickButtonPressed();
-    
-    void StartApplication();
-    
-    void ResumeApplication();
-    
-    void StopApplication();
-    
-private:
-    static constexpr uint8_t MAX_HIGH_SCORES_ENTRIES = 10;
-
-    ApplicationsManager& _applicationsManager;
-
-    ApplicationModesStates _applicationModesStates;
-    
-    ApplicationSelectionStates _applicationSelectionStates;
-    
-    HighscoresStates _highscoresStates;
-    
-    SettingsStates _settingsStates;
-
-    EState _currentState;
-    
-    EState _previousState;
-    
-    std::chrono::microseconds _timeInCurrentState;
-
-    /// @details although std::set is a better type functionally, it can cause heap fragmentation.
-    uint8_t _selectedHighscoreIndex;
-
-    bool _swapFavoriteStatus;
-
-    M90::Math::IMathUtilities& _mathUtilities;
-
-    void SetStateIf(
-        bool condition, 
-        EState newState);
-
-    void SetState(
-        EState newState);
-
-    void ExecuteCurrentState();
-
-    M90::Time::ITimeUtilities& _timeUtilities;
-};
+}

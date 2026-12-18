@@ -9,7 +9,6 @@ namespace M90::Assert
     class IAssert;
 }
 
-class States;
 class ApplicationsManager;
 
 namespace M80::RandomService
@@ -17,89 +16,94 @@ namespace M80::RandomService
     class IRandomService;
 }
 
-class ApplicationSelectionStates
+namespace M27::States
 {
-public:
-    ApplicationSelectionStates(
-        M90::Assert::IAssert& assert,
-        States& states,
-        ApplicationsManager& applicationsManager,
-        M80::RandomService::IRandomService& randomService);
+    class States;
 
-    ApplicationSelectionStates(
-        const ApplicationSelectionStates&) = delete;
-    
-    ApplicationSelectionStates& operator=(
-        const ApplicationSelectionStates&) = delete;
-    
-    ApplicationSelectionStates(
-        ApplicationSelectionStates&&) = delete;
-    
-    ApplicationSelectionStates& operator=(
-        ApplicationSelectionStates&&) = delete;
-
-    ~ApplicationSelectionStates() = default;
-
-    enum class EViewMode : uint8_t
+    class ApplicationSelectionStates
     {
-        All,
-        Recent,
-        MostUsed,
-        Favorites,
-        Alphabetic,
-        Tag,
-        New,
-        Random,
-        Last
-    };
+    public:
+        ApplicationSelectionStates(
+            M90::Assert::IAssert& assert,
+            States& states,
+            ApplicationsManager& applicationsManager,
+            M80::RandomService::IRandomService& randomService);
 
-    static constexpr uint8_t NUMBER_OF_VIEW_MODES = static_cast<uint8_t>(EViewMode::Last);
+        ApplicationSelectionStates(
+            const ApplicationSelectionStates&) = delete;
+    
+        ApplicationSelectionStates& operator=(
+            const ApplicationSelectionStates&) = delete;
+    
+        ApplicationSelectionStates(
+            ApplicationSelectionStates&&) = delete;
+    
+        ApplicationSelectionStates& operator=(
+            ApplicationSelectionStates&&) = delete;
 
-    [[nodiscard]] uint16_t GetSelectedApplicationIndex() const;
-    void SetSelectedApplicationIndex(
-        uint16_t selectedApplicationIndex);
+        ~ApplicationSelectionStates() = default;
 
-    [[nodiscard]] EViewMode GetSelectedViewMode() const;
+        enum class EViewMode : uint8_t
+        {
+            All,
+            Recent,
+            MostUsed,
+            Favorites,
+            Alphabetic,
+            Tag,
+            New,
+            Random,
+            Last
+        };
 
-    void SetSelectedViewMode(
-        EViewMode selectedViewMode);
-    void ModifySelectedViewMode(
-        bool increase);
+        static constexpr uint8_t NUMBER_OF_VIEW_MODES = static_cast<uint8_t>(EViewMode::Last);
 
-    [[nodiscard]] uint8_t GetSelectedTagIndex() const;
-    void SetSelectedTagIndex(
-        uint8_t selectedTagIndex);
+        [[nodiscard]] uint16_t GetSelectedApplicationIndex() const;
+        void SetSelectedApplicationIndex(
+            uint16_t selectedApplicationIndex);
 
-    [[nodiscard]] std::vector<Application::ETag> GetSelectableTags() const;
+        [[nodiscard]] EViewMode GetSelectedViewMode() const;
 
-    [[nodiscard]] Application::EType GetSelectedApplicationType() const;
-    void SetSelectedApplicationType(
-        Application::EType applicationType);
-    void ModifySelectedApplicationType(
-        bool increase);
+        void SetSelectedViewMode(
+            EViewMode selectedViewMode);
+        void ModifySelectedViewMode(
+            bool increase);
 
-    void FilterSelectableTags();
+        [[nodiscard]] uint8_t GetSelectedTagIndex() const;
+        void SetSelectedTagIndex(
+            uint8_t selectedTagIndex);
 
-    void FilterSelectableApplications();
+        [[nodiscard]] std::vector<Application::ETag> GetSelectableTags() const;
 
-    [[nodiscard]] std::vector<uint16_t> GetSelectableApplicationIndices() const;
-    void SortSelectableApplications();
+        [[nodiscard]] Application::EType GetSelectedApplicationType() const;
+        void SetSelectedApplicationType(
+            Application::EType applicationType);
+        void ModifySelectedApplicationType(
+            bool increase);
 
-private:
-    M90::Assert::IAssert& _assert;
+        void FilterSelectableTags();
 
-    void FilterSelectableTagFromApplicationIndex(
-        uint16_t applicationIndex);
+        void FilterSelectableApplications();
 
-    void FilterSelectableApplicationsByTags(
-        uint16_t applicationIndex,
-        bool& append);
+        [[nodiscard]] std::vector<uint16_t> GetSelectableApplicationIndices() const;
+        void SortSelectableApplications();
+
+    private:
+        M90::Assert::IAssert& _assert;
+
+        void FilterSelectableTagFromApplicationIndex(
+            uint16_t applicationIndex);
+
+        void FilterSelectableApplicationsByTags(
+            uint16_t applicationIndex,
+            bool& append);
         
-    States& _states;
-    ApplicationsManager& _applicationsManager;
+        States& _states;
+        ApplicationsManager& _applicationsManager;
 
-    std::vector<uint16_t> _selectableApplicationIndices;
-    std::vector<Application::ETag> _selectableTags;
+        std::vector<uint16_t> _selectableApplicationIndices;
+        std::vector<Application::ETag> _selectableTags;
 
-    M80::RandomService::IRandomService& _randomService;
-};
+        M80::RandomService::IRandomService& _randomService;
+    };
+}

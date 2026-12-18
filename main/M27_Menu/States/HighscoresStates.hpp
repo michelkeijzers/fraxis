@@ -2,24 +2,28 @@
 
 #include <cstdint>
 
-class States;
 class ApplicationsManager;
 
-class HighscoresStates
+namespace M27::States
 {
-public:
-    HighscoresStates(
-        States& states,
-        ApplicationsManager& applicationsManager);
+    class States;
 
-    HighscoresStates(const HighscoresStates&) = delete;
-    HighscoresStates& operator=(const HighscoresStates&) = delete;
-    HighscoresStates(HighscoresStates&&) = delete;
-    HighscoresStates& operator=(HighscoresStates&&) = delete;
+    class HighscoresStates
+    {
+    public:
+        HighscoresStates(
+            States& states,
+            ApplicationsManager& applicationsManager);
 
-    ~HighscoresStates() = default;
+        HighscoresStates(const HighscoresStates&) = delete;
+        HighscoresStates& operator=(const HighscoresStates&) = delete;
+        HighscoresStates(HighscoresStates&&) = delete;
+        HighscoresStates& operator=(HighscoresStates&&) = delete;
 
-private:
-    States& _states;
-    ApplicationsManager& _applicationsManager;
-};
+        ~HighscoresStates() = default;
+
+    private:
+        States& _states;
+        ApplicationsManager& _applicationsManager;
+    };
+}

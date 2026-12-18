@@ -1,6 +1,5 @@
 builder:
 - Put comment groups 
-- M30 namespace
 - M27 namespace
 - M20 - M24 namespace 
 

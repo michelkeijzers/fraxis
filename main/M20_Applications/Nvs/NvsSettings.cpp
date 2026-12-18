@@ -162,7 +162,8 @@ void NvsSettings::ReadLastSelectedViewModeIndex()
     if (_nvsService.ReadUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex))
     {
         GetMenuApplication()->GetStates().GetApplicationSelectionStates().SetSelectedViewMode(
-            static_cast<ApplicationSelectionStates::EViewMode>(_lastSelectedViewModeIndex));
+            static_cast<M27::States::ApplicationSelectionStates::EViewMode>(
+                _lastSelectedViewModeIndex));
     }
     else
     {
@@ -431,7 +432,7 @@ void NvsSettings::SyncLastSelectedTagIndexToNvs()
     }
 }
 
-MenuApplication* NvsSettings::GetMenuApplication()
+M27::MenuApplication* NvsSettings::GetMenuApplication()
 {
     return _applicationsManager.GetMenuApplication();
 }

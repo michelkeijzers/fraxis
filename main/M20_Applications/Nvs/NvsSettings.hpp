@@ -18,8 +18,12 @@ namespace M90::Log
 }
 
 class Context;
-class MenuApplication;
 class ApplicationsManager;
+
+namespace M27
+{
+    class MenuApplication;
+}
 class I2cOutputQueueWriter;
 class LedStripsQueueWriter;
 class SevenSegmentsDisplaysQueueWriter;
@@ -159,7 +163,7 @@ private:
 
     SevenSegmentsDisplaysQueueWriter& _sevenSegmentsDisplaysQueueWriter;
 
-    MenuApplication *GetMenuApplication();
+    M27::MenuApplication *GetMenuApplication();
 
     uint8_t _nvsVersion;
     

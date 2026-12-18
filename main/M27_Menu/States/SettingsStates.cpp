@@ -4,24 +4,27 @@
 #include "../../M90_Utilities/Time/TimeUtilities.hpp"
 #include <cstdint>
 
-SettingsStates::SettingsStates(
-    ApplicationsManager& applicationsManager,
-    M90::Time::ITimeUtilities& timeUtilities)
-:
-    _applicationsManager(applicationsManager),
-    _timeSinceNvsSync(timeUtilities.GetCurrentTimeInUs()),
-    _timeUtilities(timeUtilities)
+namespace M27::States
 {
-    //  No functionality required.
-}
-
-void SettingsStates::CheckSyncNvsSettings()
-{
-    if (std::chrono::microseconds elapsedMsSinceNvsSync =
-        _timeUtilities.GetUsSince(_timeSinceNvsSync);
-        elapsedMsSinceNvsSync >= NVS_SYNC_TIME)
+    SettingsStates::SettingsStates(
+        ApplicationsManager& applicationsManager,
+        M90::Time::ITimeUtilities& timeUtilities)
+    :
+        _applicationsManager(applicationsManager),
+        _timeSinceNvsSync(timeUtilities.GetCurrentTimeInUs()),
+        _timeUtilities(timeUtilities)
     {
-        _applicationsManager.SyncNvsSettings();
-        _applicationsManager.SyncNvsApplicationsInfo();
+        //  No functionality required.
+    }
+
+    void SettingsStates::CheckSyncNvsSettings()
+    {
+        if (std::chrono::microseconds elapsedMsSinceNvsSync =
+            _timeUtilities.GetUsSince(_timeSinceNvsSync);
+            elapsedMsSinceNvsSync >= NVS_SYNC_TIME)
+        {
+            _applicationsManager.SyncNvsSettings();
+            _applicationsManager.SyncNvsApplicationsInfo();
+        }
     }
 }

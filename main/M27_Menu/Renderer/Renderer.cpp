@@ -11,256 +11,259 @@
 #include <cstdlib>
 #include <algorithm>
 
-Renderer::Renderer(
-    M90::Assert::IAssert& assert,
-    M90::Container::IContainerUtilities& containerUtilities,
-    M90::String::IStringUtilities& stringUtilities,
-    const ApplicationsManager& applicationsManager,
-    States& states)
-:
-    _assert(assert),
-    _stringUtilities(stringUtilities),
-    _statesRenderer(*this, states, assert, containerUtilities),
-    _applicationsManager(applicationsManager),
-    _states(states),
-    _previousResult({}),
-    _currentResult({}),
-    _iterationLines({})
+namespace M27::Renderer
 {
-    // No functioality required.
-}
+    Renderer::Renderer(
+        M90::Assert::IAssert& assert,
+        M90::Container::IContainerUtilities& containerUtilities,
+        M90::String::IStringUtilities& stringUtilities,
+        const ApplicationsManager& applicationsManager,
+        M27::States::States& states)
+    :
+        _assert(assert),
+        _stringUtilities(stringUtilities),
+        _statesRenderer(*this, states, assert, containerUtilities),
+        _applicationsManager(applicationsManager),
+        _states(states),
+        _previousResult({}),
+        _currentResult({}),
+        _iterationLines({})
+    {
+        // No functioality required.
+    }
 
-std::array<std::string, Renderer::NUMBER_OF_LINES> Renderer::Render()
-{
-    _previousResult = _currentResult; // Copy by value
+    std::array<std::string, Renderer::NUMBER_OF_LINES> Renderer::Render()
+    {
+        _previousResult = _currentResult; // Copy by value
     
-    for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
-    {
-        _currentResult[index] = "";
-    }
-
-    using enum States::EState;
-    switch (_states.GetCurrentState())
-    {
-    case S000_Welcome:                   
-        _statesRenderer.RenderS000(); 
-        break;
-
-    case S010_SelectApplicationType:     
-        _statesRenderer.RenderS010(); 
-        break;
-
-    case S020_SelectViewMode:   
-        _statesRenderer.RenderS020(); 
-        break;
-
-    case S021_SelectTag:   
-        _statesRenderer.RenderS021(); 
-        break;
-
-    case S030_SelectApplication:  
-        _statesRenderer.RenderS030(); 
-        break;
-
-    case S040_ApplicationMode:
-        _statesRenderer.RenderS040(); 
-        break;
-
-    case S050_Highscores:  
-        _statesRenderer.RenderS050(); 
-        break;
-
-    default:            
-        _statesRenderer.RenderDefault();
-        break;
-    }
-
-    for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
-    {
-        _currentResult[index] = 
-            _stringUtilities.LeftAlign(_currentResult[index], M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
-        _assert.Equals(
-            M30::Types::ETaskId::ApplicationsTask,
-            static_cast<uint8_t>(_currentResult[index].size()),
-            M40::I2c::Lcd2004DomainModel::LINE_WIDTH,
-            "_currentResult.line" + std::to_string(index + 1)); // NOSONAR: No std::format
-    }
-
-    return _currentResult;
-}
-
-char Renderer::CalculateSymbol(
-    uint8_t lineIndex,
-    int16_t itemIndex,
-    uint16_t selectedItemIndex,
-    uint16_t numberOfItems) const
-{
-    if (itemIndex == selectedItemIndex)
-    {
-        return '>';
-    }
-    else if (lineIndex == 0)
-    {
-        if (itemIndex == 0) return '-';
-        return '^';
-    }
-    else if (lineIndex == 1)
-    {
-        if (itemIndex == numberOfItems - 1)
+        for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
         {
-            return '_';
+            _currentResult[index] = "";
+        }
+
+        using enum M27::States::States::EState;
+        switch (_states.GetCurrentState())
+        {
+        case S000_Welcome:                   
+            _statesRenderer.RenderS000(); 
+            break;
+
+        case S010_SelectApplicationType:     
+            _statesRenderer.RenderS010(); 
+            break;
+
+        case S020_SelectViewMode:   
+            _statesRenderer.RenderS020(); 
+            break;
+
+        case S021_SelectTag:   
+            _statesRenderer.RenderS021(); 
+            break;
+
+        case S030_SelectApplication:  
+            _statesRenderer.RenderS030(); 
+            break;
+
+        case S040_ApplicationMode:
+            _statesRenderer.RenderS040(); 
+            break;
+
+        case S050_Highscores:  
+            _statesRenderer.RenderS050(); 
+            break;
+
+        default:            
+            _statesRenderer.RenderDefault();
+            break;
+        }
+
+        for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
+        {
+            _currentResult[index] = 
+                _stringUtilities.LeftAlign(_currentResult[index], M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
+            _assert.Equals(
+                M30::Types::ETaskId::ApplicationsTask,
+                static_cast<uint8_t>(_currentResult[index].size()),
+                M40::I2c::Lcd2004DomainModel::LINE_WIDTH,
+                "_currentResult.line" + std::to_string(index + 1)); // NOSONAR: No std::format
+        }
+
+        return _currentResult;
+    }
+
+    char Renderer::CalculateSymbol(
+        uint8_t lineIndex,
+        int16_t itemIndex,
+        uint16_t selectedItemIndex,
+        uint16_t numberOfItems) const
+    {
+        if (itemIndex == selectedItemIndex)
+        {
+            return '>';
+        }
+        else if (lineIndex == 0)
+        {
+            if (itemIndex == 0) return '-';
+            return '^';
+        }
+        else if (lineIndex == 1)
+        {
+            if (itemIndex == numberOfItems - 1)
+            {
+                return '_';
+            }
+        }
+        else if (lineIndex == 2)
+        {
+            if (itemIndex == numberOfItems - 1)
+            {
+                return '_';
+            }
+            return 'v';
+        }
+
+        return ' ';
+    };
+
+    std::string Renderer::GetHighscoreName(
+        uint8_t index) const
+    {
+        // Implement your logic to get the highscore name based on the index
+        const char* name;
+        switch (index)
+        {
+        case 0: 
+            name = "PM10"; 
+            break;
+
+        case 1: 
+            name = "PM20"; 
+            break;
+
+        case 2: 
+            name = "PM30"; 
+            break;
+
+        case 3:
+            name = "PM40";
+            break;
+
+        default: name = 
+            "UNKNOWN"; 
+            break;
+        }
+
+        return name;
+    }
+
+    uint32_t Renderer::GetHighscoreValue(
+        uint8_t index) const
+    {
+        // NOSONAR TODO: highscore. Implement your logic to get the highscore value based on the index
+        return 100'000U - 1000U * static_cast<uint32_t>(index + 1U);
+    }
+
+    bool Renderer::IsDirty() const
+    {
+        return (_previousResult != _currentResult);
+    }
+
+    std::array<std::string, Renderer::NUMBER_OF_LINES> Renderer::GetCurrentResult() const
+    {
+        return _currentResult;
+    }
+
+    std::string_view Renderer::GetCurrentApplicationName() const
+    {
+        return ApplicationsInfo::GetNameByIndex(
+            _states.GetApplicationSelectionStates().GetSelectedApplicationIndex());
+    }
+
+
+    void Renderer::RenderItems(
+        std::span<const std::string_view> stringsToShow,
+        uint16_t selectedIndex)
+    {
+        std::array<int16_t, NUMBER_OF_ITEM_LINES> lineItemIndices = {};
+        const auto numberOfItems = static_cast<uint16_t>(stringsToShow.size());
+
+        if (selectedIndex == 0)
+        {
+            lineItemIndices[0] = 0;
+            lineItemIndices[1] = 1;
+            lineItemIndices[2] = 2;
+        }
+        else if ((selectedIndex == numberOfItems - 1) && (selectedIndex < stringsToShow.size()))
+        {
+            lineItemIndices[0] = static_cast<int16_t>(selectedIndex - 2U);
+            lineItemIndices[1] = static_cast<int16_t>(selectedIndex - 1U);
+            lineItemIndices[2] = static_cast<int16_t>(selectedIndex);
+        }
+        else
+        {
+            lineItemIndices[0] = static_cast<int16_t>(selectedIndex - 1U);
+            lineItemIndices[1] = static_cast<int16_t>(selectedIndex);
+            lineItemIndices[2] = static_cast<int16_t>(selectedIndex + 1U);
+        }
+
+        while (lineItemIndices[0] < 0)
+        {
+            lineItemIndices[0]++;
+            lineItemIndices[1]++;
+            lineItemIndices[2]++;
+        }
+
+        for (uint8_t index = 0; index < 3; index++)
+        {
+            if (lineItemIndices[index] >= stringsToShow.size())
+            {
+                lineItemIndices[index] = -1;
+            }
+        }
+
+        FillCurrentResult(lineItemIndices, selectedIndex, numberOfItems, stringsToShow);
+    }
+
+    void Renderer::FillCurrentResult(
+        const std::array<int16_t, NUMBER_OF_ITEM_LINES>& lineItemIndices,
+        uint16_t selectedItemIndex,
+        uint16_t numberOfItems,
+        std::span<const std::string_view> stringsToShow)
+    {
+        for (uint8_t lineIndex = 0; lineIndex < NUMBER_OF_ITEM_LINES; lineIndex++)
+        {
+            _iterationLines[lineIndex] =
+            {
+                CalculateSymbol(
+                    lineIndex, 
+                    lineItemIndices[lineIndex],
+                    selectedItemIndex, 
+                    numberOfItems),
+                lineItemIndices[lineIndex]
+            };
+
+            const int16_t itemIndex = _iterationLines[lineIndex].index;
+
+            if (itemIndex >= 0 && itemIndex < numberOfItems)
+            {
+                _currentResult[static_cast<size_t>(lineIndex) + 1] =
+                    std::string(1, _iterationLines[lineIndex].symbol) + " " +
+                    std::string(stringsToShow[static_cast<size_t>(itemIndex)]);
+            }
         }
     }
-    else if (lineIndex == 2)
+
+    void Renderer::SetCurrentResultLine(
+        uint8_t lineIndex,
+        std::string_view lineText)
     {
-        if (itemIndex == numberOfItems - 1)
-        {
-            return '_';
-        }
-        return 'v';
+        _currentResult[lineIndex] = lineText;
     }
 
-    return ' ';
-};
-
-std::string Renderer::GetHighscoreName(
-    uint8_t index) const
-{
-    // Implement your logic to get the highscore name based on the index
-    const char* name;
-    switch (index)
+    void Renderer::AppendToCurrentResultLine(
+        uint8_t lineIndex,
+        std::string_view lineText)
     {
-    case 0: 
-        name = "PM10"; 
-        break;
-
-    case 1: 
-        name = "PM20"; 
-        break;
-
-    case 2: 
-        name = "PM30"; 
-        break;
-
-    case 3:
-        name = "PM40";
-        break;
-
-    default: name = 
-        "UNKNOWN"; 
-        break;
+        _currentResult[lineIndex] += lineText;
     }
-
-    return name;
-}
-
-uint32_t Renderer::GetHighscoreValue(
-    uint8_t index) const
-{
-    // NOSONAR TODO: highscore. Implement your logic to get the highscore value based on the index
-    return 100'000U - 1000U * static_cast<uint32_t>(index + 1U);
-}
-
-bool Renderer::IsDirty() const
-{
-    return (_previousResult != _currentResult);
-}
-
-std::array<std::string, Renderer::NUMBER_OF_LINES> Renderer::GetCurrentResult() const
-{
-    return _currentResult;
-}
-
-std::string_view Renderer::GetCurrentApplicationName() const
-{
-    return ApplicationsInfo::GetNameByIndex(
-        _states.GetApplicationSelectionStates().GetSelectedApplicationIndex());
-}
-
-
-void Renderer::RenderItems(
-    std::span<const std::string_view> stringsToShow,
-    uint16_t selectedIndex)
-{
-    std::array<int16_t, NUMBER_OF_ITEM_LINES> lineItemIndices = {};
-    const auto numberOfItems = static_cast<uint16_t>(stringsToShow.size());
-
-    if (selectedIndex == 0)
-    {
-        lineItemIndices[0] = 0;
-        lineItemIndices[1] = 1;
-        lineItemIndices[2] = 2;
-    }
-    else if ((selectedIndex == numberOfItems - 1) && (selectedIndex < stringsToShow.size()))
-    {
-        lineItemIndices[0] = static_cast<int16_t>(selectedIndex - 2U);
-        lineItemIndices[1] = static_cast<int16_t>(selectedIndex - 1U);
-        lineItemIndices[2] = static_cast<int16_t>(selectedIndex);
-    }
-    else
-    {
-        lineItemIndices[0] = static_cast<int16_t>(selectedIndex - 1U);
-        lineItemIndices[1] = static_cast<int16_t>(selectedIndex);
-        lineItemIndices[2] = static_cast<int16_t>(selectedIndex + 1U);
-    }
-
-    while (lineItemIndices[0] < 0)
-    {
-        lineItemIndices[0]++;
-        lineItemIndices[1]++;
-        lineItemIndices[2]++;
-    }
-
-    for (uint8_t index = 0; index < 3; index++)
-    {
-        if (lineItemIndices[index] >= stringsToShow.size())
-        {
-            lineItemIndices[index] = -1;
-        }
-    }
-
-    FillCurrentResult(lineItemIndices, selectedIndex, numberOfItems, stringsToShow);
-}
-
-void Renderer::FillCurrentResult(
-    const std::array<int16_t, NUMBER_OF_ITEM_LINES>& lineItemIndices,
-    uint16_t selectedItemIndex,
-    uint16_t numberOfItems,
-    std::span<const std::string_view> stringsToShow)
-{
-    for (uint8_t lineIndex = 0; lineIndex < NUMBER_OF_ITEM_LINES; lineIndex++)
-    {
-        _iterationLines[lineIndex] =
-        {
-            CalculateSymbol(
-                lineIndex, 
-                lineItemIndices[lineIndex],
-                selectedItemIndex, 
-                numberOfItems),
-            lineItemIndices[lineIndex]
-        };
-
-        const int16_t itemIndex = _iterationLines[lineIndex].index;
-
-        if (itemIndex >= 0 && itemIndex < numberOfItems)
-        {
-            _currentResult[static_cast<size_t>(lineIndex) + 1] =
-                std::string(1, _iterationLines[lineIndex].symbol) + " " +
-                std::string(stringsToShow[static_cast<size_t>(itemIndex)]);
-        }
-    }
-}
-
-void Renderer::SetCurrentResultLine(
-    uint8_t lineIndex,
-    std::string_view lineText)
-{
-    _currentResult[lineIndex] = lineText;
-}
-
-void Renderer::AppendToCurrentResultLine(
-    uint8_t lineIndex,
-    std::string_view lineText)
-{
-    _currentResult[lineIndex] += lineText;
 }

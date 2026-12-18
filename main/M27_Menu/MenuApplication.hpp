@@ -29,54 +29,57 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class MenuApplication : public Application
+namespace M27
 {
-public:
-#ifdef __INTELLISENSE__
-#pragma diag_suppress 28
-#endif
-    static const std::array<char, 5> NAME;
+    class MenuApplication : public Application
+    {
+    public:
+    #ifdef __INTELLISENSE__
+    #pragma diag_suppress 28
+    #endif
+        static const std::array<char, 5> NAME;
 
-    MenuApplication(
-        M80::RandomService::IRandomService& randomService,
-        M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::Math::IMathUtilities& mathUtilities,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities,
-        ApplicationsManager& applicationsManager);
+        MenuApplication(
+            M80::RandomService::IRandomService& randomService,
+            M90::Assert::IAssert& assert,
+            M90::Container::IContainerUtilities& containerUtilities,
+            M90::Math::IMathUtilities& mathUtilities,
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Time::ITimeUtilities& timeUtilities,
+            ApplicationsManager& applicationsManager);
 
-    void Start() override;
+        void Start() override;
 
-    void Pause() override;
+        void Pause() override;
     
-    void Resume() override;
+        void Resume() override;
     
-    void Stop() override;
+        void Stop() override;
     
-    void Tick() override;
+        void Tick() override;
 
-    void OnJoystickDirectionChanged(
-        M30::Types::EJoystickId joystickId, 
-        M30::Types::EJoystickDirection direction) override;
+        void OnJoystickDirectionChanged(
+            M30::Types::EJoystickId joystickId, 
+            M30::Types::EJoystickDirection direction) override;
         
-    void OnJoystickButtonChanged(
-        M30::Types::EJoystickId joystickId, 
-        bool state) override;
+        void OnJoystickButtonChanged(
+            M30::Types::EJoystickId joystickId, 
+            bool state) override;
 
-    void OnSystemButtonChanged(
-        bool state) override;
+        void OnSystemButtonChanged(
+            bool state) override;
     
-    States& GetStates();
-    
-private:
-    // NOLINTNEXTLINE(cppcoreguidelines-avoid-const-or-ref-data-members)
-    ApplicationsManager& _applicationsManager;
-    
-    States _states;
-    
-    Renderer _renderer;
+        M27::States::States& GetStates();
 
-    void Render(
-        bool alwaysRender = false);
-};
+    private:
+        // NOLINTNEXTLINE(cppcoreguidelines-avoid-const-or-ref-data-members)
+        ApplicationsManager& _applicationsManager;
+
+        M27::States::States _states;
+
+        M27::Renderer::Renderer _renderer;
+
+        void Render(
+            bool alwaysRender = false);
+    };
+}
