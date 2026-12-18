@@ -2,7 +2,7 @@
 #include "../ApplicationsManager.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
+#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
 
@@ -49,7 +49,7 @@ void I2cOutputQueueWriter::SendLcd2004PredefinedCharacter(
 void I2cOutputQueueWriter::SendLcd2004CustomCharacter(
     uint8_t slotIndex,
     std::array<uint8_t, 
-    M40::I2c::Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data)
+    M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data)
 {
     I2cOutputQueue::Message message {};
     message.type = I2cOutputQueue::Message::EType::Lcd2004CustomCharacter;
@@ -69,6 +69,6 @@ void I2cOutputQueueWriter::SendLcd2004Line(
     message.type = I2cOutputQueue::Message::EType::Lcd2004Line;
     message.lcd2004Line.number = lineNumber;
     GetStringUtilities().CopyToBuffer(
-        line, message.lcd2004Line.content.data(), M40::I2c::Lcd2004::LINE_WIDTH + 1);
+        line, message.lcd2004Line.content.data(), M40::I2c::Lcd2004DomainModel::LINE_WIDTH + 1);
     GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
 }

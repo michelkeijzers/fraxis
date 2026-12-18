@@ -18,14 +18,14 @@ namespace M90::Log
 namespace M40::Spi
 {
     class spiInputQueue;
-    class MicroSdCard;
+    class MicroSdCardDomainModel;
 
     class SpiInputQueueWriter : public QueueProcessor
     {
     public:
         SpiInputQueueWriter(
             SpiInputQueue& spiInputQueue,
-            MicroSdCard& microSdCard,
+            MicroSdCardDomainModel& microSdCard,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -51,7 +51,7 @@ namespace M40::Spi
     private:
         SpiInputQueue& GetSpiInputQueue();
 
-        MicroSdCard& _microSdCard;
+        MicroSdCardDomainModel& _microSdCard;
 
         M90::Log::ILog& _log;
     };

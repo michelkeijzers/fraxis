@@ -1,5 +1,5 @@
 #include "LedStripsQueueReader.hpp"
-#include "LedStrips.hpp"
+#include "LedStripsDomainModel.hpp"
 #include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
@@ -8,7 +8,7 @@ namespace M40::LedStrips
 {
     LedStripsQueueReader::LedStripsQueueReader(
         LedStripsQueue& ledStripsQueue, 
-        LedStrips& ledStrips,
+        LedStripsDomainModel& ledStrips,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
@@ -49,13 +49,13 @@ namespace M40::LedStrips
                             Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.xPosition,
                             0, 
-                            LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP, 
+                            LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
                             "Hor x");
                         GetAssert().IsBetween(
                             Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.yPosition,
                             0, 
-                            LedStrips::NUMBER_OF_LED_STRIPS, 
+                            LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
                             "Hor y");
                     }
                     else
@@ -64,13 +64,13 @@ namespace M40::LedStrips
                             Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.xPosition,
                             0, 
-                            LedStrips::NUMBER_OF_LED_STRIPS, 
+                            LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
                             "Ver x");
                         GetAssert().IsBetween(
                             Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.yPosition,
                             0, 
-                            LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP, 
+                            LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
                             "Ver y");
 
                     }

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../../M00_System/DeviceSettings.hpp"
-#include "../../M40_DomainModels/LedStrips/LedStrips.hpp"
-#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
+#include "../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
+#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
 #include "../../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../../M40_DomainModels/I2s/I2sMixer/I2sMixer.hpp"
@@ -28,10 +28,10 @@ public:
     ~DomainModelsContext() = default;
 
     void SetLedStrips(
-        std::unique_ptr<M40::LedStrips::LedStrips> ledStrips);
+        std::unique_ptr<M40::LedStrips::LedStripsDomainModel> ledStrips);
         
     void SetMicroSdCard(
-        std::unique_ptr<M40::Spi::MicroSdCard> microSdCard);
+        std::unique_ptr<M40::Spi::MicroSdCardDomainModel> microSdCard);
         
     void SetI2sDac(
         std::unique_ptr<M40::I2s::I2sDac> i2sDac);
@@ -42,9 +42,9 @@ public:
     void SetI2sMixer(
         std::unique_ptr<M40::I2s::I2sMixer> i2sMixer);
         
-    M40::LedStrips::LedStrips& GetLedStrips();
+    M40::LedStrips::LedStripsDomainModel& GetLedStrips();
     
-    M40::Spi::MicroSdCard& GetMicroSdCard();
+    M40::Spi::MicroSdCardDomainModel& GetMicroSdCard();
     
     M40::I2s::I2sDac& GetI2sDac();
     
@@ -53,9 +53,9 @@ public:
     M40::I2s::I2sMixer& GetI2sMixer();
 
 private:
-    std::unique_ptr<M40::LedStrips::LedStrips> _ledStrips = nullptr;
+    std::unique_ptr<M40::LedStrips::LedStripsDomainModel> _ledStrips = nullptr;
     
-    std::unique_ptr<M40::Spi::MicroSdCard> _microSdCard = nullptr;
+    std::unique_ptr<M40::Spi::MicroSdCardDomainModel> _microSdCard = nullptr;
     
     std::unique_ptr<M40::I2s::I2sDac> _i2sDac = nullptr;
     

@@ -4,7 +4,7 @@
 #include <vector>
 #include <string>
 
-class MicroSdCard;
+class MicroSdCardDomainModel;
 
 namespace M40::I2s
 {
@@ -20,7 +20,7 @@ namespace M40::I2s
         ~SdCardAudio() = default;
 
         void SetMicroSdCard(
-            MicroSdCard& microSdCard);
+            MicroSdCardDomainModel& microSdCard);
 
         bool LoadSample(
             uint8_t sampleId,
@@ -45,7 +45,7 @@ namespace M40::I2s
             const std::string& filename);
 
     private:
-        MicroSdCard* _microSdCard;
+        MicroSdCardDomainModel* _microSdCard;
 
         std::vector<int16_t> _samples[MAX_SAMPLES];
 

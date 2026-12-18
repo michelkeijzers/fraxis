@@ -11,14 +11,14 @@ namespace M90::Log
 
 namespace M40::LedStrips
 {
-    class LedStrips;
+    class LedStripsDomainModel;
 
     class LedStripsQueueReader : public QueueProcessor
     {
     public:
         LedStripsQueueReader(
             LedStripsQueue& ledStripsQueue,
-            LedStrips& ledStrips,
+            LedStripsDomainModel& ledStrips,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -42,6 +42,6 @@ namespace M40::LedStrips
     private:
         LedStripsQueue& GetLedStripsQueue();
     
-        LedStrips& _ledStrips;
+        LedStripsDomainModel& _ledStrips;
     };
 }

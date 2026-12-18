@@ -2,7 +2,7 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 #include "../../M30_Messages/Types.hpp"
-#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
+#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include <cstdint>
 #include <string>

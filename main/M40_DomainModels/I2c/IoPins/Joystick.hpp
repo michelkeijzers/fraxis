@@ -10,7 +10,7 @@ class IMcp23017DeviceModel;
 
 namespace M40::I2c
 {
-    class IoPins;
+    class IoPinsDomainModel;
 
     class Joystick : public IJoystick
     {

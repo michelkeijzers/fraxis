@@ -1,10 +1,10 @@
-#include "LedStrips.hpp"
+#include "LedStripsDomainModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../M90_Utilities/Algorithm/Algorithm.hpp"
 
 namespace M40::LedStrips
 {
-    LedStrips::LedStrips(
+    LedStripsDomainModel::LedStripsDomainModel(
         M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
         M50::IDeviceModel& deviceModel,
         M90::Assert::IAssert& assert,
@@ -19,33 +19,33 @@ namespace M40::LedStrips
     {
         Color black(0, 0, 0);
         for (uint8_t ledStripIndex = 0; 
-            ledStripIndex < LedStrips::NUMBER_OF_LED_STRIPS; 
+            ledStripIndex < LedStripsDomainModel::NUMBER_OF_LED_STRIPS; 
             ledStripIndex++)
         {
-            for (uint8_t ledIndex = 0; ledIndex < LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP; ledIndex++)
+            for (uint8_t ledIndex = 0; ledIndex < LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP; ledIndex++)
             {
                 _leds[ledIndex][ledStripIndex] = black;
             }
         }
     }
 
-    Types::ELedStripsOrientation LedStrips::GetOrientation() const
+    Types::ELedStripsOrientation LedStripsDomainModel::GetOrientation() const
     {
         return _orientation;
     }
 
-    M50::Ws28xx::IWs28xxDeviceModel& LedStrips::GetWs28xxDeviceModel()
+    M50::Ws28xx::IWs28xxDeviceModel& LedStripsDomainModel::GetWs28xxDeviceModel()
     {
         return _ws28xxDeviceModel;
     }
 
-    void LedStrips::SetBrightness(
+    void LedStripsDomainModel::SetBrightness(
         uint8_t brightness)
     {
         GetWs28xxDeviceModel().SetBrightness(brightness);
     }
 
-    void LedStrips::SetPixel(
+    void LedStripsDomainModel::SetPixel(
         Position position,
         Color color)
     {
@@ -57,12 +57,12 @@ namespace M40::LedStrips
         GetWs28xxDeviceModel().SetPixel(ledIndex, color.GetRed(), color.GetGreen(), color.GetBlue());
     }
 
-    void LedStrips::SetFrameReady()
+    void LedStripsDomainModel::SetFrameReady()
     {
         GetWs28xxDeviceModel().SetFrameReady();
     }
 
-    void LedStrips::SwapXyIfVertical(
+    void LedStripsDomainModel::SwapXyIfVertical(
         Position& position) const
     {
         if (_orientation == Types::ELedStripsOrientation::Vertical)
@@ -85,7 +85,7 @@ namespace M40::LedStrips
     ///  y = 0 :  (start of led strip 0:     0   1   2   3   4   5 ...  65  66  67  68  69  70  71 (end of led strip   0)
 
     /// @return 
-    uint16_t LedStrips::GetDeviceModelLedIndex(
+    uint16_t LedStripsDomainModel::GetDeviceModelLedIndex(
         Position& position) const
     {
         uint8_t x = position.GetX();

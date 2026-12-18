@@ -18,10 +18,10 @@ namespace M40::I2c
     class ILed;
     class ISystemButton;
 
-    class IIoPins
+    class IIoPinsDomainModel
     {
     public:
-        virtual ~IIoPins() = default;
+        virtual ~IIoPinsDomainModel() = default;
 
         virtual IJoystick& GetJoystick(
             Types::EJoystickId joystickId);

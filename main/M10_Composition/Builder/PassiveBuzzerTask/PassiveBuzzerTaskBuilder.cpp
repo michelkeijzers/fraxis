@@ -3,7 +3,7 @@
 #include "../../../M00_System/Tasks/PassiveBuzzerTask.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
-#include "../../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
+#include "../../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 #include "../../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
 #include "../../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
@@ -33,7 +33,7 @@ void PassiveBuzzerTaskBuilder::Build(
             assert, log, stringUtilities));
 
     context.SetModel(
-        std::make_unique<M40::PassiveBuzzer::PassiveBuzzer>(
+        std::make_unique<M40::PassiveBuzzer::PassiveBuzzerDomainModel>(
             context.GetPassiveBuzzerDeviceModel(),
             context.GetDeviceModel(),
             assert,

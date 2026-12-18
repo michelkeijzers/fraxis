@@ -2,7 +2,7 @@
 #include "../ApplicationsManager.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M30_Messages/Types.hpp"
-#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
+#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
 
 SpiOutputQueueWriter::SpiOutputQueueWriter(

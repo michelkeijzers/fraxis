@@ -2,7 +2,7 @@
 #include "../ApplicationsManager.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
-#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
+#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
 

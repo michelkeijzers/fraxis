@@ -1,10 +1,10 @@
-#include "MicroSdCard.hpp"
+#include "MicroSdCardDomainModel.hpp"
 #include "../../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../../M90_Utilities/Assert/Assert.hpp"
 
 namespace M40::Spi
 {
-    MicroSdCard::MicroSdCard(
+    MicroSdCardDomainModel::MicroSdCardDomainModel(
         M50::IDeviceModel& deviceModel,
         M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
         M90::Assert::IAssert& assert,
@@ -17,33 +17,33 @@ namespace M40::Spi
         // No functionality required
     }
 
-    void MicroSdCard::Initialize()
+    void MicroSdCardDomainModel::Initialize()
     {
         _isInitialized = true;
     }
 
-    bool MicroSdCard::IsInitialized() const
+    bool MicroSdCardDomainModel::IsInitialized() const
     {
         return _isInitialized;
     }
 
-    M90::Dirty::Dirty& MicroSdCard::GetDirty()
+    M90::Dirty::Dirty& MicroSdCardDomainModel::GetDirty()
     {
         return _dirty;
     }
 
-    bool MicroSdCard::OpenFile(
+    bool MicroSdCardDomainModel::OpenFile(
         std::string_view filePath)
     {
         return GetMicroSdCardDeviceModel().OpenFile(filePath);
     }
 
-    bool MicroSdCard::CloseFile()
+    bool MicroSdCardDomainModel::CloseFile()
     {
         return GetMicroSdCardDeviceModel().CloseFile();
     }
 
-    bool MicroSdCard::ReadFile(
+    bool MicroSdCardDomainModel::ReadFile(
         uint8_t* buffer,
         size_t length,
         size_t* bytesRead)
@@ -51,7 +51,7 @@ namespace M40::Spi
         return GetMicroSdCardDeviceModel().ReadFile(buffer, length, bytesRead);
     }
 
-    bool MicroSdCard::WriteFile(
+    bool MicroSdCardDomainModel::WriteFile(
         const uint8_t* buffer,
         size_t length,
         size_t* bytesWritten)
@@ -59,37 +59,37 @@ namespace M40::Spi
         return GetMicroSdCardDeviceModel().WriteFile(buffer, length, bytesWritten);
     }
 
-    bool MicroSdCard::SeekFile(
+    bool MicroSdCardDomainModel::SeekFile(
         size_t offset,
         uint8_t origin)
     {
         return GetMicroSdCardDeviceModel().SeekFile(offset, origin);
     }
 
-    size_t MicroSdCard::GetFileSize()
+    size_t MicroSdCardDomainModel::GetFileSize()
     {
         return GetMicroSdCardDeviceModel().GetFileSize();
     }
 
-    bool MicroSdCard::FileExists(
+    bool MicroSdCardDomainModel::FileExists(
         std::string_view filePath)
     {
         return GetMicroSdCardDeviceModel().FileExists(filePath);
     }
 
-    bool MicroSdCard::DeleteFile(
+    bool MicroSdCardDomainModel::DeleteFile(
         std::string_view filePath)
     {
         return GetMicroSdCardDeviceModel().DeleteFile(filePath);
     }
 
-    bool MicroSdCard::ListFiles(
+    bool MicroSdCardDomainModel::ListFiles(
         std::vector<std::string>& fileList)
     {
         return GetMicroSdCardDeviceModel().ListFiles(fileList);
     }
 
-    M50::Spi::IMicroSdCardDeviceModel& MicroSdCard::GetMicroSdCardDeviceModel()
+    M50::Spi::IMicroSdCardDeviceModel& MicroSdCardDomainModel::GetMicroSdCardDeviceModel()
     {
         return _microSdCardDeviceModel;
     }

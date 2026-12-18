@@ -1,5 +1,5 @@
 #include "Ds3231DeviceModel.hpp"
-#include "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
+#include "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"
 #include "../../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 
 namespace M50::I2c

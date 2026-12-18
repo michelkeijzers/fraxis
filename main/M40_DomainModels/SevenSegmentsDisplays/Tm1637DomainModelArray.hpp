@@ -6,9 +6,9 @@
 
 namespace M40::SevenSegmentsDisplays
 {
-    class Tm1637;
+    class Tm1637DomainModel;
 
-    using Tm1637Array = std::array<
-        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637>, 
+    using Tm1637DomainModelArray = std::array<
+        std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637DomainModel>, 
         static_cast<uint8_t>(Types::ETm1637Id::Last)>;
 }

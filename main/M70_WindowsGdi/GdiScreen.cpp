@@ -2,10 +2,10 @@
 #include "Components/GdiAtariJoystick.hpp"
 #include "Components/GdiLcd2004.hpp"
 #include "../M00_System/DeviceSettings.hpp"
-#include "../M10_Composition/Context/DeviceModelsContext.hpp"
-#include "../M10_Composition/Context/DeviceDriversContext.hpp"
+#include "../M15_Composition/Context/DeviceModelsContext.hpp"
+#include "../M15_Composition/Context/DeviceDriversContext.hpp"
 #include "../M30_Messages/Types.hpp"
-#include "../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../M90_Utilities/Assert/Assert.hpp"
 #include <Windows.h>

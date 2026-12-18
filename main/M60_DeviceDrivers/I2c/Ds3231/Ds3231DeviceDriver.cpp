@@ -1,6 +1,6 @@
 #include "Ds3231DeviceDriver.hpp"
 #include "../../I2c/I2cDeviceDriver.hpp"
-#include "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
+#include "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"
 #include "../../../M81_RtosServices/RtosTask/IRtosTask.hpp"
 
 namespace M60::I2c

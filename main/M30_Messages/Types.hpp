@@ -4,7 +4,7 @@
 
 namespace M40::SevenSegmentsDisplays
 {
-    class Tm1637;
+    class Tm1637DomainModel;
 }
 
 class Types

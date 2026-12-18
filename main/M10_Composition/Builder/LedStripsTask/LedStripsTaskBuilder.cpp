@@ -3,7 +3,7 @@
 #include "../../../M00_System/Tasks/LedStripsTask.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/LedStrips/LedStripsQueue.hpp"
-#include "../../../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
 #include "../../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
@@ -33,7 +33,7 @@ void LedStripsTaskBuilder::Build(
     context.SetQueue(std::make_unique<LedStripsQueue>(*rtosQueue));
     context.SetRtosQueue(std::move(rtosQueue));
 
-    uint16_t numberOfLeds = M40::LedStrips::LedStrips::NUMBER_OF_LEDS;
+    uint16_t numberOfLeds = M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LEDS;
 
     context.SetDeviceModel(
         std::make_unique<M50::Ws28xx::Ws28xxDeviceModel>(
@@ -44,7 +44,7 @@ void LedStripsTaskBuilder::Build(
             stringUtilities));
 
     context.SetModel(
-        std::make_unique<M40::LedStrips::LedStrips>(
+        std::make_unique<M40::LedStrips::LedStripsDomainModel>(
             context.GetWs28xxDeviceModel(),
             context.GetDeviceModel(),
             assert,

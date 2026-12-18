@@ -1,5 +1,5 @@
 #include "SpiInputQueueWriter.hpp"
-#include "MicroSdCard/MicroSdCard.hpp"
+#include "MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"   
 #include "../../M90_Utilities/Log/Log.hpp" 
 
@@ -7,7 +7,7 @@ namespace M40::Spi
 {
     SpiInputQueueWriter::SpiInputQueueWriter(
         SpiInputQueue& spiInputQueue,
-        MicroSdCard& microSdCard,
+        MicroSdCardDomainModel& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)

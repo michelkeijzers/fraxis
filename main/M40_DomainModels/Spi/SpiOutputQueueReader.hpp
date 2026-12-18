@@ -12,14 +12,14 @@ namespace M90::Assert
 
 namespace M40::Spi
 {
-    class MicroSdCard;
+    class MicroSdCardDomainModel;
 
     class SpiOutputQueueReader : public QueueProcessor
     {
     public:
         SpiOutputQueueReader(
             SpiOutputQueue& spiOutputQueue,
-            MicroSdCard& microSdCard,
+            MicroSdCardDomainModel& microSdCard,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -43,6 +43,6 @@ namespace M40::Spi
     private:
         SpiOutputQueue& GetSpiOutputQueue();
 
-        MicroSdCard& _microSdCard;
+        MicroSdCardDomainModel& _microSdCard;
     };
 }

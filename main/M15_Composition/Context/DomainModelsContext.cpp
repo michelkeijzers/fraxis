@@ -1,13 +1,13 @@
 #include "DomainModelsContext.hpp"
 
 void DomainModelsContext::SetLedStrips(
-    std::unique_ptr<M40::LedStrips::LedStrips> ledStrips)
+    std::unique_ptr<M40::LedStrips::LedStripsDomainModel> ledStrips)
 {
     _ledStrips = std::move(ledStrips);
 }
 
 void DomainModelsContext::SetMicroSdCard(
-    std::unique_ptr<M40::Spi::MicroSdCard> microSdCard)
+    std::unique_ptr<M40::Spi::MicroSdCardDomainModel> microSdCard)
 {
     _microSdCard = std::move(microSdCard);
 }
@@ -30,12 +30,12 @@ void DomainModelsContext::SetI2sMixer(
     _i2sMixer = std::move(i2sMixer);
 }
 
-M40::LedStrips::LedStrips& DomainModelsContext::GetLedStrips()
+M40::LedStrips::LedStripsDomainModel& DomainModelsContext::GetLedStrips()
 {
     return *_ledStrips; 
 }
 
-M40::Spi::MicroSdCard& DomainModelsContext::GetMicroSdCard()
+M40::Spi::MicroSdCardDomainModel& DomainModelsContext::GetMicroSdCard()
 {
     return *_microSdCard; 
 }

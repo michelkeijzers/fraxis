@@ -4,9 +4,9 @@
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
-#include "../../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
-#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
+#include "../../../M40_DomainModels/I2c/DateTime/DateTimeDomainModel.hpp"
+#include "../../../M40_DomainModels/I2c/IoPins/IoPinsDomainModel.hpp"
+#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../../M40_DomainModels/I2c/IoPins/Joystick.hpp"
@@ -130,20 +130,20 @@ void I2cTaskBuilder::Build(
             stringUtilities));
 
     context.SetDateTimeDomainModel(
-        std::make_unique<M40::I2c::DateTime>(
+        std::make_unique<M40::I2c::DateTimeDomainModel>(
             context.GetDs3231BaseDeviceModel(),
             context.GetDs3231DeviceModel(),
             assert,
             log));
 
     context.SetLcd2004DomainModel(
-        std::make_unique<M40::I2c::Lcd2004>(
+        std::make_unique<M40::I2c::Lcd2004DomainModel>(
             context.GetLcd2004BaseDeviceModel(),
             context.GetLcd2004DeviceModel(),
             assert,
             log));
 
-    M40::I2c::IoPins::JoystickArray joystickArray;
+    M40::I2c::IoPinsDomainModel::JoystickArray joystickArray;
     joystickArray[static_cast<std::size_t>(Types::EJoystickId::Player1)] =
         std::make_unique<M40::I2c::Joystick>(
             context.GetMcp23017DeviceModel(), Types::EJoystickId::Player1);
@@ -151,7 +151,7 @@ void I2cTaskBuilder::Build(
         std::make_unique<M40::I2c::Joystick>(
             context.GetMcp23017DeviceModel(), Types::EJoystickId::Player2);
 
-    M40::I2c::IoPins::LedArray ledArray{};
+    M40::I2c::IoPinsDomainModel::LedArray ledArray{};
     ledArray[static_cast<std::size_t>(Types::ELedId::Player1)] =
         std::make_unique<M40::I2c::Led>(
             assert, context.GetMcp23017DeviceModel(), Types::ELedId::Player1);
@@ -172,7 +172,7 @@ void I2cTaskBuilder::Build(
         context.GetMcp23017DeviceModel());
 
     context.SetIoPinsDomainModel(
-        std::make_unique<M40::I2c::IoPins>(
+        std::make_unique<M40::I2c::IoPinsDomainModel>(
             context.GetMcp23017DeviceModel(),
             context.GetMcp23017BaseDeviceModel(),
             joystickArray,

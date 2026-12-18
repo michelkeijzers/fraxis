@@ -17,28 +17,28 @@ namespace M50::SevenSegmentsDisplays
 
 namespace M40::SevenSegmentsDisplays
 {
-    class Tm1637 : public DomainModel
+    class Tm1637DomainModel : public DomainModel
     {
     public:
-        Tm1637(
+        Tm1637DomainModel(
             M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
             M50::IDeviceModel& deviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
-        Tm1637(
-            const Tm1637&) = delete;
+        Tm1637DomainModel(
+            const Tm1637DomainModel&) = delete;
 
-        Tm1637& operator=(
-            const Tm1637&) = delete;
+        Tm1637DomainModel& operator=(
+            const Tm1637DomainModel&) = delete;
 
-        Tm1637(
-            Tm1637&&) = delete;
+        Tm1637DomainModel(
+            Tm1637DomainModel&&) = delete;
     
-        Tm1637& operator=(
-            Tm1637&&) = delete;
+        Tm1637DomainModel& operator=(
+            Tm1637DomainModel&&) = delete;
 
-        ~Tm1637() override = default;
+        ~Tm1637DomainModel() override = default;
 
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetTm1637DeviceModel();
 

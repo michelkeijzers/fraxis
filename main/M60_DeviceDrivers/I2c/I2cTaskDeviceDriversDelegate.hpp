@@ -8,7 +8,7 @@
 namespace M40::I2c
 {
     class I2cInputQueueWriter;
-    class IoPins;
+    class IoPinsDomainModel;
 }
 
 namespace M50::I2c
@@ -51,7 +51,7 @@ namespace M60::I2c
 
         explicit I2cTaskDeviceDriversDelegate(
             M40::I2c::I2cInputQueueWriter& inputQueueWriter,
-            M40::I2c::IoPins& ioPins,
+            M40::I2c::IoPinsDomainModel& ioPins,
             M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
             M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,
@@ -80,7 +80,7 @@ namespace M60::I2c
     private:
         M40::I2c::I2cInputQueueWriter& _i2cInputQueueWriter;
 
-        M40::I2c::IoPins& _ioPins;
+        M40::I2c::IoPinsDomainModel& _ioPins;
             
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
 

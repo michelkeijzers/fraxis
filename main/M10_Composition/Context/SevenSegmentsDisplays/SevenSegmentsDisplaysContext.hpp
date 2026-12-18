@@ -2,7 +2,7 @@
 
 #include "../../../M30_Messages/Types.hpp"
 #include "../../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
-#include "../../../M40_DomainModels/SevenSegmentsDisplays/Tm1637Array.hpp"
+#include "../../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModelArray.hpp"
 #include "../../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModelArray.hpp"
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriverArray.hpp"
 #include <memory>
@@ -15,7 +15,7 @@ class SevenSegmentsDisplaysQueue;
 namespace M40::SevenSegmentsDisplays
 {
     class SevenSegmentsDisplaysQueueReader;
-    class Tm1637;
+    class Tm1637DomainModel;
 }
 
 namespace M50
@@ -70,14 +70,14 @@ public:
     void SetQueueReader(
         std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> queueReader);
 
-    M40::SevenSegmentsDisplays::Tm1637& GetModel(
+    M40::SevenSegmentsDisplays::Tm1637DomainModel& GetModel(
         Types::ETm1637Id tm1637Id);
 
-    M40::SevenSegmentsDisplays::Tm1637Array& GetModels();
+    M40::SevenSegmentsDisplays::Tm1637DomainModelArray& GetModels();
 
     void SetModel(
         Types::ETm1637Id tm1637id,
-        std::unique_ptr < M40::SevenSegmentsDisplays::Tm1637> model);
+        std::unique_ptr < M40::SevenSegmentsDisplays::Tm1637DomainModel> model);
 
     M50::IDeviceModel& GetDeviceModel(
         Types::ETm1637Id tm1637id);
@@ -116,7 +116,7 @@ private:
 
     std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> _queueReader;
 
-    M40::SevenSegmentsDisplays::Tm1637Array _models;
+    M40::SevenSegmentsDisplays::Tm1637DomainModelArray _models;
 
     M50::SevenSegmentsDisplays::Tm1637DeviceModelArray _deviceModels;
 

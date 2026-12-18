@@ -9,10 +9,10 @@ namespace M50::I2c
 
 namespace M40::I2c
 {
-    class IDateTime
+    class IDateTimeDomainModel
     {
     public:
-        virtual ~IDateTime() = default;
+        virtual ~IDateTimeDomainModel() = default;
 
         [[nodiscard]] virtual M50::I2c::IDs3231DeviceModel& GetDs3231DeviceModel() = 0;
 

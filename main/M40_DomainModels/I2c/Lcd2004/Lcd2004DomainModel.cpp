@@ -1,10 +1,10 @@
-#include "Lcd2004.hpp"
+#include "Lcd2004DomainModel.hpp"
 #include "../../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M40::I2c
 {
-    Lcd2004::Lcd2004(
+    Lcd2004DomainModel::Lcd2004DomainModel(
         M50::IDeviceModel& deviceModel,
         M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
         M90::Assert::IAssert& assert,
@@ -17,21 +17,21 @@ namespace M40::I2c
         // No functionality required
     }
 
-    void Lcd2004::SetPredefinedCharacter(
+    void Lcd2004DomainModel::SetPredefinedCharacter(
         uint8_t slotIndex,
         uint8_t predefinedCharacterIndex)
     {
         GetLcd2004DeviceModel().SetPredefinedCharacterIndex(slotIndex, predefinedCharacterIndex);
     }
 
-    void Lcd2004::SetCustomCharacter(
+    void Lcd2004DomainModel::SetCustomCharacter(
         uint8_t slotIndex,
         std::array<uint8_t, CUSTOM_CHARACTER_DATA_LENGTH> data)
     {
         GetLcd2004DeviceModel().SetCustomCharacterData(slotIndex, data);
     }
 
-    void Lcd2004::SetLine(
+    void Lcd2004DomainModel::SetLine(
         uint8_t lineNumber, 
         std::string_view line)
     {
@@ -45,7 +45,7 @@ namespace M40::I2c
         GetLcd2004DeviceModel().SetLine(lineNumber, line);
     }
 
-    M50::I2c::ILcd2004DeviceModel& Lcd2004::GetLcd2004DeviceModel()
+    M50::I2c::ILcd2004DeviceModel& Lcd2004DomainModel::GetLcd2004DeviceModel()
     {
         return _lcd2004DeviceModel;
     }

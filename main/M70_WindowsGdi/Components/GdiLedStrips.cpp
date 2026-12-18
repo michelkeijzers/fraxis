@@ -1,5 +1,5 @@
 #include "GdiLedStrips.hpp"
-#include "../../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../../M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include <Windows.h>
@@ -78,7 +78,7 @@ namespace M70::Components
         // Draw the LED strips background
         for (
             uint16_t ledStripIndex = 0;
-            ledStripIndex < M40::LedStrips::LedStrips::NUMBER_OF_LED_STRIPS;
+            ledStripIndex < M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LED_STRIPS;
             ledStripIndex++)
         {
             RECT rectMain{
@@ -88,7 +88,7 @@ namespace M70::Components
         }
 
         const uint16_t numberOfLedsPerLedStrip = 
-            M40::LedStrips::LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP;
+            M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP;
 
         /// @details: See class details.
         const auto* leds = GetDeviceModel().GetLeds();

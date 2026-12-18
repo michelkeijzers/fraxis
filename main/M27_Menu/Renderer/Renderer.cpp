@@ -3,7 +3,7 @@
 #include "../../M20_Applications/Games/Game.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"
-#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
+#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../M90_Utilities/String/IStringUtilities.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Math/MathUtilities.hpp"
@@ -78,11 +78,11 @@ std::array<std::string, Renderer::NUMBER_OF_LINES> Renderer::Render()
     for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
     {
         _currentResult[index] = 
-            _stringUtilities.LeftAlign(_currentResult[index], M40::I2c::Lcd2004::LINE_WIDTH);
+            _stringUtilities.LeftAlign(_currentResult[index], M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
         _assert.Equals(
             Types::ETaskId::ApplicationsTask,
             static_cast<uint8_t>(_currentResult[index].size()),
-            M40::I2c::Lcd2004::LINE_WIDTH,
+            M40::I2c::Lcd2004DomainModel::LINE_WIDTH,
             "_currentResult.line" + std::to_string(index + 1)); // NOSONAR: No std::format
     }
 

@@ -15,7 +15,7 @@ class LedStripsQueue;
 namespace M40::LedStrips
 {
     class LedStripsQueueReader;
-    class LedStrips;
+    class LedStripsDomainModel;
 }
 
 namespace M50
@@ -72,10 +72,10 @@ public:
     void SetQueueReader(
         std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader);
 
-    M40::LedStrips::LedStrips& GetModel();
+    M40::LedStrips::LedStripsDomainModel& GetModel();
 
     void SetModel(
-        std::unique_ptr < M40::LedStrips::LedStrips> model);
+        std::unique_ptr < M40::LedStrips::LedStripsDomainModel> model);
 
     M50::IDeviceModel& GetDeviceModel();
 
@@ -109,7 +109,7 @@ private:
 
     std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _queueReader;
 
-    std::unique_ptr<M40::LedStrips::LedStrips> _model;
+    std::unique_ptr<M40::LedStrips::LedStripsDomainModel> _model;
 
     std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> _deviceModel;
 

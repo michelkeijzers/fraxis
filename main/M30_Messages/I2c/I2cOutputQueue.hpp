@@ -2,7 +2,7 @@
 
 #include "../Types.hpp"
 #include "../Queue.hpp"
-#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
+#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include <array>
 #include <memory> 
 
@@ -59,14 +59,14 @@ public:
             struct
             {
                 uint8_t slotIndex = 0;
-                std::array<uint8_t, M40::I2c::Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data = {};
+                std::array<uint8_t, M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data = {};
             } lcd2004CustomCharacter;
 
             struct
             {
                 uint8_t number = 0;
                 // Add one byte for ending \0
-                std::array<char, M40::I2c::Lcd2004::LINE_WIDTH + 1> content = {};
+                std::array<char, M40::I2c::Lcd2004DomainModel::LINE_WIDTH + 1> content = {};
             } lcd2004Line;
         };
     };

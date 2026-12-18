@@ -2,7 +2,7 @@
 
 #include "IDs3231DeviceDriver.hpp"
 #include "../../DeviceDriver.hpp"
-#include  "../../../M40_DomainModels/I2c/DateTime/IDateTime.hpp"
+#include  "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"
 #include <cstdint>
 
 namespace M50::I2c

@@ -1,7 +1,7 @@
 #include "LedStripsContext.hpp"
 #include "../../../M00_System/Tasks/LedStripsTask.hpp"
 #include "../../../M30_Messages/LedStrips/LedStripsQueue.hpp"
-#include "../../../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
 #include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
@@ -72,13 +72,13 @@ void LedStripsContext::SetQueueReader(
     _queueReader = std::move(queueReader);
 }
 
-M40::LedStrips::LedStrips& LedStripsContext::GetModel()
+M40::LedStrips::LedStripsDomainModel& LedStripsContext::GetModel()
 {
     return *_model;
 }
 
 void LedStripsContext::SetModel(
-    std::unique_ptr < M40::LedStrips::LedStrips> model)
+    std::unique_ptr < M40::LedStrips::LedStripsDomainModel> model)
 {
     _model = std::move(model);
 }

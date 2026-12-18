@@ -1,8 +1,8 @@
 #include "I2cOutputQueueReader.hpp"
-#include "IoPins/IoPins.hpp"
-#include "Lcd2004/Lcd2004.hpp"
+#include "IoPins/IoPinsDomainModel.hpp"
+#include "Lcd2004/Lcd2004DomainModel.hpp"
 #include "IoPins/ILed.hpp"
-#include "../SevenSegmentsDisplays/Tm1637.hpp"
+#include "../SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
@@ -15,8 +15,8 @@ namespace M40::I2c
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
         I2cOutputQueue& i2cOutputQueue, 
-        Lcd2004& lcd2004, 
-        IoPins& ioPins)
+        Lcd2004DomainModel& lcd2004, 
+        IoPinsDomainModel& ioPins)
     :  
         QueueProcessor(assert, log, stringUtilities),
         _lcd2004(lcd2004), 

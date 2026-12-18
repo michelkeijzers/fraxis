@@ -1,6 +1,6 @@
 #pragma once
 
-#include "IDateTime.hpp"
+#include "IDateTimeDomainModel.hpp"
 #include "../../DomainModel.hpp"
 #include <cstdint>
 
@@ -11,28 +11,28 @@ namespace M50::I2c
 
 namespace M40::I2c
 {
-    class DateTime : public DomainModel, public IDateTime
+    class DateTimeDomainModel : public DomainModel, public IDateTimeDomainModel
     {
     public:
-        DateTime(
+        DateTimeDomainModel(
             M50::IDeviceModel& deviceModel,
             M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
-        DateTime(
-            const DateTime&) = delete;
+        DateTimeDomainModel(
+            const DateTimeDomainModel&) = delete;
 
-        DateTime& operator=(
-            const DateTime&) = delete;
+        DateTimeDomainModel& operator=(
+            const DateTimeDomainModel&) = delete;
 
-        DateTime(
-            DateTime&&) = delete;
+        DateTimeDomainModel(
+            DateTimeDomainModel&&) = delete;
 
-        DateTime& operator=(
-            DateTime&&) = delete;
+        DateTimeDomainModel& operator=(
+            DateTimeDomainModel&&) = delete;
 
-        ~DateTime() override = default;
+        ~DateTimeDomainModel() override = default;
 
         [[nodiscard]] M50::I2c::IDs3231DeviceModel& GetDs3231DeviceModel() override;
 

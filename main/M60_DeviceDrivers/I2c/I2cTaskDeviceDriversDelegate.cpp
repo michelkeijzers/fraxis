@@ -1,5 +1,5 @@
 #include "I2cTaskDeviceDriversDelegate.hpp"
-#include "../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
+#include "../../M40_DomainModels/I2c/IoPins/IoPinsDomainModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/IMcp23017DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
@@ -10,7 +10,7 @@ namespace M60::I2c
 {
     I2cTaskDeviceDriversDelegate::I2cTaskDeviceDriversDelegate(
         M40::I2c::I2cInputQueueWriter& inputQueueWriter,
-        M40::I2c::IoPins& ioPins,
+        M40::I2c::IoPinsDomainModel& ioPins,
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
         M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,

@@ -1,4 +1,4 @@
-#include "IoPins.hpp"
+#include "IoPinsDomainModel.hpp"
 #include "Joystick.hpp"
 #include "Led.hpp" 
 #include "SystemButton.hpp"
@@ -9,7 +9,7 @@
 
 namespace M40::I2c
 {
-    IoPins::IoPins(
+    IoPinsDomainModel::IoPinsDomainModel(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M50::IDeviceModel& deviceModel,
         JoystickArray& joysticks,
@@ -27,33 +27,33 @@ namespace M40::I2c
         // No functionality required.
     }
 
-    IoPins::~IoPins() = default;
+    IoPinsDomainModel::~IoPinsDomainModel() = default;
 
-    IJoystick& IoPins::GetJoystick(
+    IJoystick& IoPinsDomainModel::GetJoystick(
         Types::EJoystickId joystickId)
     {
         return *_joysticks[static_cast<std::size_t>(joystickId)];
     }
 
-    ILed& IoPins::GetLedById(
+    ILed& IoPinsDomainModel::GetLedById(
         Types::ELedId ledId)
     {
         return *_leds[static_cast<size_t>(ledId)];
     }
 
-    ISystemButton& IoPins::GetSystemButton()
+    ISystemButton& IoPinsDomainModel::GetSystemButton()
     {
         return *_systemButton;
     }
 
-    void IoPins::UpdateInputs()
+    void IoPinsDomainModel::UpdateInputs()
     {
         _systemButton->UpdateInput();
         _joysticks[0]->UpdateInputs();
         _joysticks[1]->UpdateInputs();
     }
 
-    M50::I2c::IMcp23017DeviceModel &IoPins::GetMcp23017DeviceModel()
+    M50::I2c::IMcp23017DeviceModel &IoPinsDomainModel::GetMcp23017DeviceModel()
     {
         return _mcp23017DeviceModel;
     }

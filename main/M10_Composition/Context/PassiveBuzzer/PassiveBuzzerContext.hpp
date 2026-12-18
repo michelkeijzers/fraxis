@@ -10,7 +10,7 @@ class PassiveBuzzerQueue;
 namespace M40::PassiveBuzzer
 {
     class PassiveBuzzerQueueReader;
-    class PassiveBuzzer;
+    class PassiveBuzzerDomainModel;
 }
 
 namespace M50
@@ -61,10 +61,10 @@ public:
     void SetQueueReader(
         std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> queueReader);
 
-    M40::PassiveBuzzer::PassiveBuzzer& GetModel();
+    M40::PassiveBuzzer::PassiveBuzzerDomainModel& GetModel();
 
     void SetModel(
-        std::unique_ptr < M40::PassiveBuzzer::PassiveBuzzer> model);
+        std::unique_ptr < M40::PassiveBuzzer::PassiveBuzzerDomainModel> model);
 
     M50::IDeviceModel& GetDeviceModel();
 
@@ -93,7 +93,7 @@ private:
 
     std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> _queueReader;
 
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzer> _model;
+    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel> _model;
 
     std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> _deviceModel;
 

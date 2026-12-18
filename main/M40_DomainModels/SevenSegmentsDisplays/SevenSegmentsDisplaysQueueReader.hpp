@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Tm1637Array.hpp"
+#include "Tm1637DomainModelArray.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/QueueProcessor.hpp"
 #include <array> 
@@ -9,14 +9,14 @@ class SevenSegmentsDisplaysQueue;
 
 namespace M40::SevenSegmentsDisplays
 {
-    class Tm1637;
+    class Tm1637DomainModel;
 
     class SevenSegmentsDisplaysQueueReader : public QueueProcessor
     {
     public:
         SevenSegmentsDisplaysQueueReader(
             SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-            Tm1637Array& tm1637Array,
+            Tm1637DomainModelArray& tm1637Array,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -40,9 +40,9 @@ namespace M40::SevenSegmentsDisplays
     private:
         SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
     
-        Tm1637& GetTm1637ById(
+        Tm1637DomainModel& GetTm1637ById(
             Types::ETm1637Id tm1637Id);
 
-        M40::SevenSegmentsDisplays::Tm1637Array& _tm1637Array;
+        M40::SevenSegmentsDisplays::Tm1637DomainModelArray& _tm1637Array;
     };
 }

@@ -1,5 +1,5 @@
 #include "SpiOutputQueueReader.hpp"
-#include "MicroSdCard/MicroSdCard.hpp"
+#include "MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
@@ -9,7 +9,7 @@ namespace M40::Spi
 {
     SpiOutputQueueReader::SpiOutputQueueReader(
         SpiOutputQueue& spiOutputQueue,
-        MicroSdCard& microSdCard,
+        MicroSdCardDomainModel& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)

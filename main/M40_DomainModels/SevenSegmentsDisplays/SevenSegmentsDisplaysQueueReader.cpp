@@ -1,5 +1,5 @@
 #include "SevenSegmentsDisplaysQueueReader.hpp"
-#include "../SevenSegmentsDisplays/Tm1637.hpp"
+#include "../SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
@@ -9,7 +9,7 @@ namespace M40::SevenSegmentsDisplays
 {
     SevenSegmentsDisplaysQueueReader::SevenSegmentsDisplaysQueueReader(
         SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-        M40::SevenSegmentsDisplays::Tm1637Array& tm1637Array,
+        M40::SevenSegmentsDisplays::Tm1637DomainModelArray& tm1637Array,
         M90::Assert::IAssert &assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
@@ -38,28 +38,28 @@ namespace M40::SevenSegmentsDisplays
             {
                 case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Enable:
                 {
-                    Tm1637& tm1637 = GetTm1637ById(message.tm1637Enable.id);
+                    Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Enable.id);
                     tm1637.Enable(message.tm1637Enable.on);
                 }
                 break;
 
                 case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Brightness:
                 {
-                    Tm1637& tm1637 = GetTm1637ById(message.tm1637Brightness.id);
+                    Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Brightness.id);
                     tm1637.SetBrightness(message.tm1637Brightness.brightness);
                 }
                 break;
 
                 case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Value:
                 {
-                    Tm1637& tm1637 = GetTm1637ById(message.tm1637Value.id);
+                    Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Value.id);
                     tm1637.SetValue(message.tm1637Value.value);
                 }
                 break;
 
                 case SevenSegmentsDisplaysQueue::Message::EType::Tm1637Time:
                 {
-                    Tm1637& tm1637 = GetTm1637ById(message.tm1637Time.id);
+                    Tm1637DomainModel& tm1637 = GetTm1637ById(message.tm1637Time.id);
                     GetAssert().Equals(
                         Types::ETaskId::SevenSegmentsDisplaysTask,
                         tm1637.GetTm1637DeviceModel().GetNumberOfDigits(),
@@ -79,7 +79,7 @@ namespace M40::SevenSegmentsDisplays
         return handled;
     }
 
-    Tm1637& SevenSegmentsDisplaysQueueReader::GetTm1637ById(
+    Tm1637DomainModel& SevenSegmentsDisplaysQueueReader::GetTm1637ById(
         Types::ETm1637Id tm1637Id)
     {
         return *_tm1637Array[static_cast<uint8_t>(tm1637Id)];

@@ -75,10 +75,10 @@ public:
     void SetOutputQueueReader(
         std::unique_ptr<M40::Spi::SpiOutputQueueReader> outputQueueReader);
 
-    M40::Spi::MicroSdCard& GetModel();
+    M40::Spi::MicroSdCardDomainModel& GetModel();
 
     void SetModel(
-        std::unique_ptr<M40::Spi::MicroSdCard> model);
+        std::unique_ptr<M40::Spi::MicroSdCardDomainModel> model);
 
     M50::IDeviceModel& GetDeviceModel();
 
@@ -118,7 +118,7 @@ private:
 
     std::unique_ptr<M40::Spi::SpiOutputQueueReader> _outputQueueReader;
 
-    std::unique_ptr<M40::Spi::MicroSdCard> _model;
+    std::unique_ptr<M40::Spi::MicroSdCardDomainModel> _model;
 
     std::unique_ptr<M50::Spi::MicroSdCardDeviceModel> _deviceModel;
 

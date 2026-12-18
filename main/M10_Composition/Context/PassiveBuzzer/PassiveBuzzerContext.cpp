@@ -62,13 +62,13 @@ void PassiveBuzzerContext::SetQueueReader(
     _queueReader = std::move(queueReader);
 }
 
-M40::PassiveBuzzer::PassiveBuzzer& PassiveBuzzerContext::GetModel()
+M40::PassiveBuzzer::PassiveBuzzerDomainModel& PassiveBuzzerContext::GetModel()
 {
     return *_model;
 }
 
 void PassiveBuzzerContext::SetModel(
-    std::unique_ptr < M40::PassiveBuzzer::PassiveBuzzer> model)
+    std::unique_ptr < M40::PassiveBuzzer::PassiveBuzzerDomainModel> model)
 {
     _model = std::move(model);
 }

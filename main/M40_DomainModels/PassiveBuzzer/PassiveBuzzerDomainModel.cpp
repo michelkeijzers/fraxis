@@ -1,9 +1,9 @@
-#include "PassiveBuzzer.hpp"
+#include "PassiveBuzzerDomainModel.hpp"
 #include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp" 
 
 namespace M40::PassiveBuzzer
 {
-    PassiveBuzzer::PassiveBuzzer(
+    PassiveBuzzerDomainModel::PassiveBuzzerDomainModel(
         M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &passiveBuzzerDeviceModel,
         M50::IDeviceModel &deviceModel,
         M90::Assert::IAssert& assert,
@@ -17,33 +17,33 @@ namespace M40::PassiveBuzzer
         // No functionality required.
     }
 
-    void PassiveBuzzer::SetFrequency(
+    void PassiveBuzzerDomainModel::SetFrequency(
         uint32_t frequency)
     {
         _frequency = frequency;
     }
 
-    uint32_t PassiveBuzzer::GetFrequency() const
+    uint32_t PassiveBuzzerDomainModel::GetFrequency() const
     {
         return _frequency;
     }
 
-    void PassiveBuzzer::Start()
+    void PassiveBuzzerDomainModel::Start()
     {
         _isPlaying = true;
     }
 
-    void PassiveBuzzer::Stop()
+    void PassiveBuzzerDomainModel::Stop()
     {
         _isPlaying = false;
     }
 
-    bool PassiveBuzzer::IsPlaying() const
+    bool PassiveBuzzerDomainModel::IsPlaying() const
     {
         return _isPlaying;
     }
 
-    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& PassiveBuzzer::GetPassiveBuzzerDeviceModel()
+    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& PassiveBuzzerDomainModel::GetPassiveBuzzerDeviceModel()
     {
         return _passiveBuzzerDeviceModel;
     }

@@ -11,9 +11,9 @@ namespace M40::I2c
 {
     class I2cOutputQueueReader;
     class I2cInputQueueWriter;
-    class IoPins;
-    class Lcd2004;
-    class DateTime;
+    class IoPinsDomainModel;
+    class Lcd2004DomainModel;
+    class DateTimeDomainModel;
 }
 
 namespace M50::I2c

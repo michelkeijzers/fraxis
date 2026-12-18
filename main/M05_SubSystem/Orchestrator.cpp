@@ -10,7 +10,7 @@
 #include "../M10_Composition/Context/DeviceDriversContext.hpp"
 #include "../M10_Composition/Context/Context.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
-#include "../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
+#include "../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
 #include "../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"

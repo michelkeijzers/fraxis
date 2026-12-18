@@ -61,7 +61,7 @@
     <ClCompile Include="..\..\main\M30_Messages\QueueProcessor.cpp">
       <Filter>main\M30_Messages</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.cpp">
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.cpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.cpp">
@@ -79,7 +79,7 @@
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp">
       <Filter>main\M40_DomainModels\I2c</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStrips.cpp">
+    <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStripsDomainModel.cpp">
       <Filter>main\M40_DomainModels\LedStrips</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.cpp">
@@ -265,7 +265,7 @@
     <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.cpp">
       <Filter>main\M40_DomainModels\Spi</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCard.cpp">
+    <ClCompile Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.cpp">
       <Filter>main\M40_DomainModels\Spi\MicroSdCard</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.cpp">
@@ -415,7 +415,7 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.cpp">
       <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzer.cpp">
+    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.cpp">
       <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.cpp">
@@ -433,10 +433,10 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.cpp">
       <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637.cpp">
+    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.cpp">
       <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004.cpp">
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.cpp">
       <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.cpp">
@@ -499,7 +499,7 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp">
       <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.cpp">
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.cpp">
       <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M10_Composition\Builder\PassiveBuzzerTask\PassiveBuzzerTaskBuilder.cpp">
@@ -637,7 +637,7 @@
     <ClInclude Include="..\..\main\M30_Messages\Types.hpp">
       <Filter>main\M30_Messages</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.hpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.hpp">
@@ -655,7 +655,7 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp">
       <Filter>main\M40_DomainModels\I2c</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStrips.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsDomainModel.hpp">
       <Filter>main\M40_DomainModels\LedStrips</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.hpp">
@@ -865,7 +865,7 @@
     <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.hpp">
       <Filter>main\M40_DomainModels\Spi</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCard.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.hpp">
       <Filter>main\M40_DomainModels\Spi\MicroSdCard</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.hpp">
@@ -1078,7 +1078,7 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzer.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.hpp">
       <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.hpp">
@@ -1096,10 +1096,10 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.hpp">
       <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.hpp">
       <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\ITm1637DeviceDriver.hpp">
@@ -1189,7 +1189,7 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp">
       <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPins.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPinsDomainModel.hpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp">
@@ -1201,7 +1201,7 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004DomainModel.hpp">
       <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp">
@@ -1219,10 +1219,10 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\IDs3231DeviceModel.hpp">
       <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.hpp">
       <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTime.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTimeDomainModel.hpp">
       <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\IDs3231DeviceDriver.hpp">
@@ -1276,7 +1276,7 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.hpp">
       <Filter>main\M10_Composition\Context\SevenSegmentsDisplays</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637Array.hpp">
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelArray.hpp">
       <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelArray.hpp">

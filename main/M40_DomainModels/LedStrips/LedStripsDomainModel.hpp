@@ -19,7 +19,7 @@ namespace M90::Algorithm
 
 namespace M40::LedStrips
 {
-    class LedStrips : public DomainModel
+    class LedStripsDomainModel : public DomainModel
     {
     public:
         static constexpr uint8_t NUMBER_OF_LED_STRIPS = 5;
@@ -28,26 +28,26 @@ namespace M40::LedStrips
         
         static constexpr uint16_t NUMBER_OF_LEDS = NUMBER_OF_LED_STRIPS * NUMBER_OF_LEDS_PER_LED_STRIP;
 
-        explicit LedStrips(
+        explicit LedStripsDomainModel(
             M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
             M50::IDeviceModel& deviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::Algorithm::IAlgorithm& algorithm);
 
-        LedStrips(
-            const LedStrips&) = delete;
+        LedStripsDomainModel(
+            const LedStripsDomainModel&) = delete;
 
-        LedStrips& operator=(
-            const LedStrips&) = delete;
+        LedStripsDomainModel& operator=(
+            const LedStripsDomainModel&) = delete;
     
-        LedStrips(
-            LedStrips&&) = delete;
+        LedStripsDomainModel(
+            LedStripsDomainModel&&) = delete;
     
-        LedStrips& operator=(
-            LedStrips&&) = delete;
+        LedStripsDomainModel& operator=(
+            LedStripsDomainModel&&) = delete;
 
-        ~LedStrips() override = default;
+        ~LedStripsDomainModel() override = default;
 
         M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel();
     

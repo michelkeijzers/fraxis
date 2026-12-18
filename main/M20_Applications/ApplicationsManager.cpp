@@ -10,8 +10,8 @@
 #include "../M24_Utilities/AutoRun.hpp"
 #include "../M27_Menu/MenuApplication.hpp"
 #include "../M30_Messages/Types.hpp"
-#include "../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
-#include "../M40_DomainModels/LedStrips/LedStrips.hpp"
+#include "../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
+#include "../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../M81_RtosServices/Rtos/Rtos.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../M81_RtosServices/RtosTask/RtosTask.hpp"
@@ -266,9 +266,9 @@ void ApplicationsManager::ResetLeds()
 void ApplicationsManager::ClearLedStrips()
 {
     Send& send = _menuApplication.GetSend();
-    for (uint8_t x = 0; x < M40::LedStrips::LedStrips::NUMBER_OF_LEDS_PER_LED_STRIP; x++)
+    for (uint8_t x = 0; x < M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP; x++)
     {
-        for (uint8_t y = 0; y < M40::LedStrips::LedStrips::NUMBER_OF_LED_STRIPS; y++)
+        for (uint8_t y = 0; y < M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LED_STRIPS; y++)
         {
             send.Pixel(x, y, 0, 0, 0);
         }

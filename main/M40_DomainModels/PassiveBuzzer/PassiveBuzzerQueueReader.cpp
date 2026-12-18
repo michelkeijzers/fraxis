@@ -6,7 +6,7 @@ namespace M40::PassiveBuzzer
 {
     PassiveBuzzerQueueReader::PassiveBuzzerQueueReader(
         PassiveBuzzerQueue& passiveBuzzerQueue,
-        PassiveBuzzer& passiveBuzzer,
+        PassiveBuzzerDomainModel& passiveBuzzer,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)

@@ -14,7 +14,7 @@ namespace M50::Spi
 
 namespace M40::Spi
 {
-    class MicroSdCard : public DomainModel
+    class MicroSdCardDomainModel : public DomainModel
     {
     public:
         static constexpr size_t MAX_FILE_PATH_LENGTH = 256;
@@ -23,25 +23,25 @@ namespace M40::Spi
     
         static constexpr size_t MAX_READ_BUFFER_SIZE = 512;
 
-        MicroSdCard(
+        MicroSdCardDomainModel(
             M50::IDeviceModel& deviceModel,
             M50::Spi::IMicroSdCardDeviceModel& microSdCardDeviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
        
-        MicroSdCard(
-            const MicroSdCard&) = delete;
+        MicroSdCardDomainModel(
+            const MicroSdCardDomainModel&) = delete;
     
-        MicroSdCard& operator=(
-            const MicroSdCard&) = delete;
+        MicroSdCardDomainModel& operator=(
+            const MicroSdCardDomainModel&) = delete;
     
-        MicroSdCard(
-            MicroSdCard&&) = delete;
+        MicroSdCardDomainModel(
+            MicroSdCardDomainModel&&) = delete;
     
-        MicroSdCard& operator=(
-            MicroSdCard&&) = delete;
+        MicroSdCardDomainModel& operator=(
+            MicroSdCardDomainModel&&) = delete;
     
-        ~MicroSdCard() override = default;
+        ~MicroSdCardDomainModel() override = default;
 
         void Initialize();
         [[nodiscard]] bool IsInitialized() const;

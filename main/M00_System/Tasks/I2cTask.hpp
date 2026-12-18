@@ -7,7 +7,7 @@
 namespace M40::I2c
 {
     class I2cOutputQueueReader;
-    class IoPins;
+    class IoPinsDomainModel;
 }
 
 namespace M90::Assert

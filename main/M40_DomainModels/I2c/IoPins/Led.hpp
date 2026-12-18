@@ -15,7 +15,7 @@ namespace M90::Assert
 
 namespace M40::I2c
 {
-    class IoPins;
+    class IoPinsDomainModel;
 
     class Led : public ILed
     {

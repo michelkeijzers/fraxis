@@ -2,7 +2,7 @@
 #include "../ApplicationsManager.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
-#include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
+#include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"

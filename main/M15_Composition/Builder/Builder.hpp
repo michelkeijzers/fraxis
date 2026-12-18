@@ -24,9 +24,9 @@ namespace M40::I2c
 {
     class I2cOutputQueueReader;
     class I2cInputQueueWriter;
-    class IoPins;
-    class Lcd2004;
-    class DateTime;
+    class IoPinsDomainModel;
+    class Lcd2004DomainModel;
+    class DateTimeDomainModel;
 }
 
 namespace M40::I2s
@@ -40,7 +40,7 @@ namespace M40::Spi
 {
     class SpiInputQueueWriter;
     class SpiOutputQeuueReader;
-    class MicroSdCard;
+    class MicroSdCardDomainModel;
 }
 
 namespace M50::I2c
@@ -164,22 +164,22 @@ protected:
         SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         SpiInputQueue& spiInputQueue,
         SpiOutputQueue& spiOutputQueue,
-        M40::I2c::Lcd2004& lcd2004,
-        M40::I2c::IoPins& ioPins,
+        M40::I2c::Lcd2004DomainModel& lcd2004,
+        M40::I2c::IoPinsDomainModel& ioPins,
         M40::I2s::I2sDac& i2sDac,
         M40::I2s::I2sMicrophone& i2sMicrophone,
         M40::I2s::I2sMixer& i2sMixer,
-        M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
-        M40::SevenSegmentsDisplays::Tm1637& tm1637Player1,
-        M40::SevenSegmentsDisplays::Tm1637& tm1637Player2,
-        M40::Spi::MicroSdCard& microSdCard,
+        M40::SevenSegmentsDisplays::Tm1637DomainModel& tm1637CentralPanel,
+        M40::SevenSegmentsDisplays::Tm1637DomainModel& tm1637Player1,
+        M40::SevenSegmentsDisplays::Tm1637DomainModel& tm1637Player2,
+        M40::Spi::MicroSdCardDomainModel& microSdCard,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities);
 
     virtual void BuildTaskDeviceDriversDelegates(
         M40::I2c::I2cInputQueueWriter& i2cInputQueueWriter,
-        M40::I2c::IoPins& ioPins,
+        M40::I2c::IoPinsDomainModel& ioPins,
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
         M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,

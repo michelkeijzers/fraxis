@@ -17,7 +17,7 @@ namespace M50::I2c
 
 namespace M40::I2c
 {
-    class Lcd2004 : public DomainModel
+    class Lcd2004DomainModel : public DomainModel
     {
     public:
         static constexpr uint8_t NUMBER_OF_LINES = 4;
@@ -28,28 +28,25 @@ namespace M40::I2c
 
         static constexpr uint8_t CUSTOM_CHARACTER_DATA_LENGTH = 8; // bytes for data
 
-        explicit Lcd2004(
+        explicit Lcd2004DomainModel(
             M50::IDeviceModel& deviceModel,
             M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
-        Lcd2004(
-            const Lcd2004&) = delete;
+        Lcd2004DomainModel(
+            const Lcd2004DomainModel&) = delete;
     
-        Lcd2004& operator=(
-            const Lcd2004&) = delete;
+        Lcd2004DomainModel& operator=(
+            const Lcd2004DomainModel&) = delete;
     
-        Lcd2004(
-            Lcd2004&&) = delete;
+        Lcd2004DomainModel(
+            Lcd2004DomainModel&&) = delete;
     
-        Lcd2004& operator=(
-            Lcd2004&&) = delete;
+        Lcd2004DomainModel& operator=(
+            Lcd2004DomainModel&&) = delete;
 
-        ~Lcd2004() override = default;
-
-        void SetSpecificTypedDeviceModel(
-            M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel);
+        ~Lcd2004DomainModel() override = default;
 
         void SetPredefinedCharacter(
             uint8_t slotIndex,

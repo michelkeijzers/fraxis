@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../TaskDeviceDriversDelegate.hpp"
-#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzer.hpp"
+#include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 #include "../../M30_Messages/Types.hpp"
 
 #include <cstdint>

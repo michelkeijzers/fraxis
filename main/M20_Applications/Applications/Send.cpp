@@ -5,7 +5,7 @@
 #include "../Queues/SevenSegmentsDisplaysQueueWriter.hpp"
 #include "../Queues/LedStripsQueueWriter.hpp"
 #include "../../M30_Messages/Types.hpp"
-#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
+#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 
 Send::Send(
@@ -44,7 +44,7 @@ void Send::PredefinedCharacter(
 
 void Send::CustomCharacter(
     uint8_t slotIndex,
-    std::array<uint8_t, M40::I2c::Lcd2004::CUSTOM_CHARACTER_DATA_LENGTH> data)
+    std::array<uint8_t, M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data)
 {
     _assert.IsNotNullptr(
         Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
@@ -58,7 +58,7 @@ void Send::Line(
     _assert.Equals(
         Types::ETaskId::ApplicationsTask, 
         static_cast<uint8_t>(line.length()), 
-        M40::I2c::Lcd2004::LINE_WIDTH, 
+        M40::I2c::Lcd2004DomainModel::LINE_WIDTH, 
         "Line lengths must be exactly 20 characters");
 
     _assert.IsNotNullptr(

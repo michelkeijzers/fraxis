@@ -22,16 +22,16 @@
 #include "../../M30_Messages/DateTime/DateTimeOutputQueue.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Joystick.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/Led.hpp"
-#include "../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
+#include "../../M40_DomainModels/I2c/IoPins/IoPinsDomainModel.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
 #include "../../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
 #include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
-#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
+#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../M40_DomainModels/I2s/I2sMicrophone/I2sMicrophone.hpp"
 #include "../../M40_DomainModels/I2s/I2sDac/I2sDac.hpp"
-#include "../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
+#include "../../M40_DomainModels/I2c/DateTime/DateTimeDomainModel.hpp"
 #include "../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
@@ -262,14 +262,14 @@ void Builder::BuildDomainModelsContext(
     auto &mcp23017DeviceModel =
         GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel();
 
-    M40::I2c::IoPins::JoystickArray joysticks =
+    M40::I2c::IoPinsDomainModel::JoystickArray joysticks =
     {
         std::make_unique<M40::I2c::Joystick>(mcp23017DeviceModel, Types::EJoystickId::Player1),
         std::make_unique<M40::I2c::Joystick>(mcp23017DeviceModel, Types::EJoystickId::Player2)
     };
     GetContext().GetDomainModels().SetJoysticks(joysticks);
 
-    M40::I2c::IoPins::LedArray leds =
+    M40::I2c::IoPinsDomainModel::LedArray leds =
     {
         std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::Player1),
         std::make_unique<M40::I2c::Led>(assert, mcp23017DeviceModel, Types::ELedId::Player2),
@@ -284,7 +284,7 @@ void Builder::BuildDomainModelsContext(
         std::make_unique<M40::I2c::SystemButton>(mcp23017DeviceModel));
 
     GetContext().GetDomainModels().SetIoPins(
-        std::make_unique<M40::I2c::IoPins>(
+        std::make_unique<M40::I2c::IoPinsDomainModel>(
             GetContext().GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
             GetContext().GetDeviceModels().GetMcp23017DeviceModel(),
             GetContext().GetDomainModels().GetJoysticks(),
@@ -294,35 +294,35 @@ void Builder::BuildDomainModelsContext(
             log));
 
     GetContext().GetDomainModels().SetLcd2004(
-        std::make_unique<M40::I2c::Lcd2004>(
+        std::make_unique<M40::I2c::Lcd2004DomainModel>(
             GetContext().GetDeviceModels().GetSpecificTypedLcd2004DeviceModel(),
             GetContext().GetDeviceModels().GetLcd2004DeviceModel(),
             assert, 
             log));
 
      GetContext().GetDomainModels().SetTm1637CentralPanel(
-         std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
+         std::make_unique<M40::SevenSegmentsDisplays::Tm1637DomainModel>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelCentralPanel(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelCentralPanel(),
             assert, 
             log));
 
      GetContext().GetDomainModels().SetTm1637Player1(
-        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
+        std::make_unique<M40::SevenSegmentsDisplays::Tm1637DomainModel>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer1(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer1(),
             assert,
             log));
 
      GetContext().GetDomainModels().SetTm1637Player2(
-        std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
+        std::make_unique<M40::SevenSegmentsDisplays::Tm1637DomainModel>(
             GetContext().GetDeviceModels().GetSpecificTypedTm1637DeviceModelPlayer2(),
             GetContext().GetDeviceModels().GetTm1637DeviceModelPlayer2(),
             assert, 
             log));
 
     GetContext().GetDomainModels().SetMicroSdCard(
-        std::make_unique<M40::Spi::MicroSdCard>(
+        std::make_unique<M40::Spi::MicroSdCardDomainModel>(
             GetContext().GetDeviceModels().GetSpecificTypedMicroSdCardDeviceModel(),
             GetContext().GetDeviceModels().GetMicroSdCardDeviceModel(),
             assert,
@@ -346,7 +346,7 @@ void Builder::BuildDomainModelsContext(
         std::make_unique<M40::I2s::I2sMixer>());
 
     GetContext().GetDomainModels().SetDateTime(
-        std::make_unique<M40::I2c::DateTime>(
+        std::make_unique<M40::I2c::DateTimeDomainModel>(
             GetContext().GetDeviceModels().GetSpecificTypedDs3231DeviceModel(),
             GetContext().GetDeviceModels().GetDs3231DeviceModel(),
             assert,
@@ -364,15 +364,15 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
     SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
     SpiInputQueue& spiInputQueue,
     SpiOutputQueue& spiOutputQueue,
-    M40::I2c::Lcd2004& lcd2004,
-    M40::I2c::IoPins& ioPins,
+    M40::I2c::Lcd2004DomainModel& lcd2004,
+    M40::I2c::IoPinsDomainModel& ioPins,
     M40::I2s::I2sDac& i2sDac,
     M40::I2s::I2sMicrophone& i2sMicrophone,
     M40::I2s::I2sMixer& i2sMixer,
-    M40::SevenSegmentsDisplays::Tm1637& tm1637CentralPanel,
-    M40::SevenSegmentsDisplays::Tm1637 &tm1637Player1,
-    M40::SevenSegmentsDisplays::Tm1637 &tm1637Player2,
-    M40::Spi::MicroSdCard& microSdCard,
+    M40::SevenSegmentsDisplays::Tm1637DomainModel& tm1637CentralPanel,
+    M40::SevenSegmentsDisplays::Tm1637DomainModel &tm1637Player1,
+    M40::SevenSegmentsDisplays::Tm1637DomainModel &tm1637Player2,
+    M40::Spi::MicroSdCardDomainModel& microSdCard,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities)
@@ -439,7 +439,7 @@ void Builder::BuildDomainModelsQueueProcessorsContext(
 
 void Builder::BuildTaskDeviceDriversDelegates(
     M40::I2c::I2cInputQueueWriter& i2cInputQueueWriter, 
-    M40::I2c::IoPins& ioPins,
+    M40::I2c::IoPinsDomainModel& ioPins,
     M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
     M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
     M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,

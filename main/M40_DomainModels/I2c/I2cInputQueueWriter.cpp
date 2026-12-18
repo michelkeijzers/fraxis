@@ -1,5 +1,5 @@
 #include "I2cInputQueueWriter.hpp"
-#include "IoPins/IoPins.hpp"
+#include "IoPins/IoPinsDomainModel.hpp"
 #include "IoPins/IJoystick.hpp"
 #include "IoPins/SystemButton.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"   
@@ -11,7 +11,7 @@ namespace M40::I2c
         M90::Assert::IAssert &assert, M90::Log::ILog &log,
         M90::String::IStringUtilities &stringUtilities,
         I2cInputQueue &i2cInputQueue,
-        IoPins &ioPins)
+        IoPinsDomainModel &ioPins)
     :
         QueueProcessor(assert, log, stringUtilities), 
         

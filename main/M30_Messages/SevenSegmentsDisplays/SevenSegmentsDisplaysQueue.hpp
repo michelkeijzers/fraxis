@@ -2,7 +2,7 @@
 
 #include "../Types.hpp"
 #include "../Queue.hpp"
-#include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
+#include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include <array>
 
 namespace M81::RtosQueue

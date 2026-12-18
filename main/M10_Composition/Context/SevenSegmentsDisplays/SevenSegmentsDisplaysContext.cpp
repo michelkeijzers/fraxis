@@ -2,7 +2,7 @@
 #include "../../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
-#include "../../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
+#include "../../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include "../../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
@@ -76,20 +76,20 @@ void SevenSegmentsDisplaysContext::SetQueueReader(
     _queueReader = std::move(queueReader);
 }
 
-M40::SevenSegmentsDisplays::Tm1637& SevenSegmentsDisplaysContext::GetModel(
+M40::SevenSegmentsDisplays::Tm1637DomainModel& SevenSegmentsDisplaysContext::GetModel(
     Types::ETm1637Id tm1637Id)
 {
     return *_models[static_cast<uint8_t>(tm1637Id)];
 }
 
-M40::SevenSegmentsDisplays::Tm1637Array& SevenSegmentsDisplaysContext::GetModels()
+M40::SevenSegmentsDisplays::Tm1637DomainModelArray& SevenSegmentsDisplaysContext::GetModels()
 {
     return _models;
 }
 
 void SevenSegmentsDisplaysContext::SetModel(
     Types::ETm1637Id tm1637Id,
-    std::unique_ptr < M40::SevenSegmentsDisplays::Tm1637> model)
+    std::unique_ptr < M40::SevenSegmentsDisplays::Tm1637DomainModel> model)
 {
     _models[static_cast<uint8_t>(tm1637Id)] = std::move(model);
 }

@@ -7,9 +7,9 @@ class I2cOutputQueue;
 
 namespace M40::I2c
 {
-    class Lcd2004;
-    class Tm1637;
-    class IoPins;
+    class Lcd2004DomainModel;
+    class Tm1637DomainModel;
+    class IoPinsDomainModel;
 
     class I2cOutputQueueReader : public QueueProcessor
     {
@@ -19,8 +19,8 @@ namespace M40::I2c
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
             I2cOutputQueue& i2cOutputQueue,  
-            Lcd2004& lcd2004, 
-            IoPins& ioPins);
+            Lcd2004DomainModel& lcd2004, 
+            IoPinsDomainModel& ioPins);
 
         I2cOutputQueueReader(
             const I2cOutputQueueReader&) = default;
@@ -41,11 +41,11 @@ namespace M40::I2c
     private:
         I2cOutputQueue& GetI2cOutputQueue();
     
-        Tm1637& GetTm1637ById(
+        Tm1637DomainModel& GetTm1637ById(
             Types::ETm1637Id tm1637Id);
 
-        Lcd2004& _lcd2004;
+        Lcd2004DomainModel& _lcd2004;
 
-        IoPins& _ioPins;
+        IoPinsDomainModel& _ioPins;
     };
 }

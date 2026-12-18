@@ -2,9 +2,9 @@
 #include "../../../M00_System/Tasks/I2cTask.hpp"
 #include "../../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
-#include "../../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
-#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
+#include "../../../M40_DomainModels/I2c/DateTime/DateTimeDomainModel.hpp"
+#include "../../../M40_DomainModels/I2c/IoPins/IoPinsDomainModel.hpp"
+#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
@@ -140,35 +140,35 @@ void I2cContext::SetOutputQueueReader(
 
 // Domain models
 
-M40::I2c::DateTime& I2cContext::GetDateTimeDomainModel()
+M40::I2c::DateTimeDomainModel& I2cContext::GetDateTimeDomainModel()
 {
     return *_dateTimeDomainModel;
 }
 
 void I2cContext::SetDateTimeDomainModel(
-    std::unique_ptr<M40::I2c::DateTime> model)
+    std::unique_ptr<M40::I2c::DateTimeDomainModel> model)
 {
     _dateTimeDomainModel = std::move(model);
 }
 
-M40::I2c::IoPins& I2cContext::GetIoPinsDomainModel()
+M40::I2c::IoPinsDomainModel& I2cContext::GetIoPinsDomainModel()
 {
     return *_ioPinsDomainModel;
 }
 
 void I2cContext::SetIoPinsDomainModel(
-    std::unique_ptr<M40::I2c::IoPins> model)
+    std::unique_ptr<M40::I2c::IoPinsDomainModel> model)
 {
     _ioPinsDomainModel = std::move(model);
 }
 
-M40::I2c::Lcd2004& I2cContext::GetLcd2004DomainModel()
+M40::I2c::Lcd2004DomainModel& I2cContext::GetLcd2004DomainModel()
 {
     return *_lcd2004DomainModel;
 }
 
 void I2cContext::SetLcd2004DomainModel(
-    std::unique_ptr<M40::I2c::Lcd2004> model)
+    std::unique_ptr<M40::I2c::Lcd2004DomainModel> model)
 {
     _lcd2004DomainModel = std::move(model);
 }

@@ -22,9 +22,9 @@ namespace M40::I2c
 {
     class I2cOutputQueueReader;
     class I2c;
-    class DateTime;
-    class IoPins;
-    class Lcd2004;
+    class DateTimeDomainModel;
+    class IoPinsDomainModel;
+    class Lcd2004DomainModel;
 }
 
 namespace M50
@@ -116,20 +116,20 @@ public:
 
     // Domain models
 
-    M40::I2c::DateTime& GetDateTimeDomainModel();
+    M40::I2c::DateTimeDomainModel& GetDateTimeDomainModel();
 
     void SetDateTimeDomainModel(
-        std::unique_ptr<M40::I2c::DateTime> model);
+        std::unique_ptr<M40::I2c::DateTimeDomainModel> model);
 
-    M40::I2c::IoPins& GetIoPinsDomainModel();
+    M40::I2c::IoPinsDomainModel& GetIoPinsDomainModel();
 
     void SetIoPinsDomainModel(
-        std::unique_ptr<M40::I2c::IoPins> model);
+        std::unique_ptr<M40::I2c::IoPinsDomainModel> model);
 
-    M40::I2c::Lcd2004& GetLcd2004DomainModel();
+    M40::I2c::Lcd2004DomainModel& GetLcd2004DomainModel();
 
     void SetLcd2004DomainModel(
-        std::unique_ptr<M40::I2c::Lcd2004> model);
+        std::unique_ptr<M40::I2c::Lcd2004DomainModel> model);
 
     // Device models
 
@@ -207,11 +207,11 @@ private:
 
     // Domain models
 
-    std::unique_ptr<M40::I2c::DateTime> _dateTimeDomainModel;
+    std::unique_ptr<M40::I2c::DateTimeDomainModel> _dateTimeDomainModel;
     
-    std::unique_ptr<M40::I2c::Lcd2004> _lcd2004DomainModel;
+    std::unique_ptr<M40::I2c::Lcd2004DomainModel> _lcd2004DomainModel;
     
-    std::unique_ptr<M40::I2c::IoPins> _ioPinsDomainModel;
+    std::unique_ptr<M40::I2c::IoPinsDomainModel> _ioPinsDomainModel;
 
     // Device models
 

@@ -4,7 +4,7 @@
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../../M30_Messages/Spi/SpiOutputQueue.hpp"
-#include "../../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
+#include "../../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
 #include "../../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
 #include "../../../M50_DeviceModels/DeviceModel.hpp"
@@ -56,7 +56,7 @@ void SpiTaskBuilder::Build(
             stringUtilities));
 
     context.SetModel(
-        std::make_unique<M40::Spi::MicroSdCard>(
+        std::make_unique<M40::Spi::MicroSdCardDomainModel>(
             context.GetDeviceModel(),
             context.GetMicroSdCardDeviceModel(),
             assert,

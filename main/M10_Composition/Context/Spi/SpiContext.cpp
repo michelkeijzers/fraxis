@@ -1,7 +1,7 @@
 #include "SpiContext.hpp"
 #include "../../../M00_System/Tasks/SpiTask.hpp"
 #include "../../../M30_Messages/Spi/SpiOutputQueue.hpp"
-#include "../../../M40_DomainModels/Spi/MicroSdCard/MicroSdCard.hpp"
+#include "../../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../../M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
 #include "../../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
@@ -100,13 +100,13 @@ void SpiContext::SetOutputQueueReader(
     _outputQueueReader = std::move(outputQueueReader);
 }
 
-M40::Spi::MicroSdCard& SpiContext::GetModel()
+M40::Spi::MicroSdCardDomainModel& SpiContext::GetModel()
 {
     return *_model;
 }
 
 void SpiContext::SetModel(
-    std::unique_ptr<M40::Spi::MicroSdCard> model)
+    std::unique_ptr<M40::Spi::MicroSdCardDomainModel> model)
 {
     _model = std::move(model);
 }

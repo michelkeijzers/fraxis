@@ -84,9 +84,9 @@ set(COMPONENT_SRCS
     "M30_Messages/QueueProcessor.cpp"
 
     "M40_DomainModels/DomainModel.cpp"
-    "M40_DomainModels/LedStrips/LedStrips.cpp"
+    "M40_DomainModels/LedStrips/LedStripsDomainModel.cpp"
     "M40_DomainModels/LedStrips/LedStripsQueueReader.cpp"
-    "M40_DomainModels/Spi/MicroSdCard/MicroSdCard.cpp"
+    "M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.cpp"
     "M40_DomainModels/Spi/SpiOutputQueueReader.cpp"
     "M40_DomainModels/Spi/SpiInputQueueWriter.cpp"
     "M40_DomainModels/I2s/I2s.cpp"

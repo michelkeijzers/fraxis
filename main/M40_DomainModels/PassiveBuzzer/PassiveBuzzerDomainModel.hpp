@@ -11,28 +11,28 @@ namespace M50::PassiveBuzzer
 
 namespace M40::PassiveBuzzer
 {
-    class PassiveBuzzer : public DomainModel
+    class PassiveBuzzerDomainModel : public DomainModel
     {
     public:
-        PassiveBuzzer(
+        PassiveBuzzerDomainModel(
             M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &passiveBuzzerDeviceModel,
             M50::IDeviceModel &deviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
-        PassiveBuzzer(
-            const PassiveBuzzer&) = delete;
+        PassiveBuzzerDomainModel(
+            const PassiveBuzzerDomainModel&) = delete;
 
-        PassiveBuzzer& operator=(
-            const PassiveBuzzer&) = delete;
+        PassiveBuzzerDomainModel& operator=(
+            const PassiveBuzzerDomainModel&) = delete;
 
-        PassiveBuzzer(
-            PassiveBuzzer&&) = delete;
+        PassiveBuzzerDomainModel(
+            PassiveBuzzerDomainModel&&) = delete;
 
-        PassiveBuzzer& operator=(
-            PassiveBuzzer&&) = delete;
+        PassiveBuzzerDomainModel& operator=(
+            PassiveBuzzerDomainModel&&) = delete;
 
-        ~PassiveBuzzer() override = default;
+        ~PassiveBuzzerDomainModel() override = default;
 
         void SetFrequency(
             uint32_t frequency);

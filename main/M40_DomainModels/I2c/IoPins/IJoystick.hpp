@@ -5,7 +5,7 @@
 
 namespace M40::I2c
 {
-    class IoPins;
+    class IoPinsDomainModel;
 
     class IJoystick
     {

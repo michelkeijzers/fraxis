@@ -1,17 +1,17 @@
-#include "Tm1637.hpp"
+#include "Tm1637DomainModel.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 
 namespace M40::SevenSegmentsDisplays
 {
-    Tm1637::Tm1637(
+    Tm1637DomainModel::Tm1637DomainModel(
         M50::SevenSegmentsDisplays::ITm1637DeviceModel &tm1637DeviceModel,
         M50::IDeviceModel &deviceModel, 
         M90::Assert::IAssert &assert,
         M90::Log::ILog &log)
     :   
         DomainModel(deviceModel, assert, log),
-        _format(Tm1637::EFormat::Value), 
+        _format(Tm1637DomainModel::EFormat::Value), 
         _value(0),
         _first(0),
         _second(0),
@@ -20,19 +20,19 @@ namespace M40::SevenSegmentsDisplays
         // No functionality required
     }
 
-    M50::SevenSegmentsDisplays::ITm1637DeviceModel& Tm1637::GetTm1637DeviceModel()
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel& Tm1637DomainModel::GetTm1637DeviceModel()
     {
         return _tm1637DeviceModel;
     }
 
-    void Tm1637::Enable(
+    void Tm1637DomainModel::Enable(
         bool on)
     {
         auto& tm1637DeviceModel = GetTm1637DeviceModel();
         tm1637DeviceModel.Enable(on);
     }
 
-    void Tm1637::SetBrightness(
+    void Tm1637DomainModel::SetBrightness(
         uint8_t brightness)
     {
         auto& tm1637DeviceModel = GetTm1637DeviceModel();
@@ -41,7 +41,7 @@ namespace M40::SevenSegmentsDisplays
 
     /// @brief Sets a value with format 12345678 where indices are: 7,6,5,4,3,2,1,0
     /// @param value 
-    void Tm1637::SetValue(
+    void Tm1637DomainModel::SetValue(
         uint32_t value)
     {
         _format = EFormat::Value;
@@ -70,7 +70,7 @@ namespace M40::SevenSegmentsDisplays
     /// Example:  ____12:34 Note that the colon is always at index 2
     /// @param first 
     /// @param second 
-    void Tm1637::SetTime(
+    void Tm1637DomainModel::SetTime(
         uint8_t first, 
         uint8_t second)
     {

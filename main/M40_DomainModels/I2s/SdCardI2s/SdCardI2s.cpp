@@ -11,7 +11,7 @@ namespace M40::I2s
     }
 
     void SdCardAudio::SetMicroSdCard(
-        MicroSdCard& microSdCard)
+        MicroSdCardDomainModel& microSdCard)
     {
         _microSdCard = &microSdCard;
     }

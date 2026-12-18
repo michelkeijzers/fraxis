@@ -3,7 +3,7 @@
 #include "../../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
-#include "../../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
+#include "../../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include "../../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
 #include "../../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
@@ -50,7 +50,7 @@ void SevenSegmentsDisplaysTaskBuilder::Build(
 
         context.SetModel(
             tm1637Id,
-            std::make_unique<M40::SevenSegmentsDisplays::Tm1637>(
+            std::make_unique<M40::SevenSegmentsDisplays::Tm1637DomainModel>(
                 context.GetTm1637DeviceModel(tm1637Id),
                 context.GetDeviceModel(tm1637Id),
                 assert,

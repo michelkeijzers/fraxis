@@ -9,7 +9,7 @@ class I2cInputQueue;
 
 namespace M40::I2c
 {
-    class IoPins;
+    class IoPinsDomainModel;
     class IJoystick;
     class ISystemButton;
 
@@ -22,7 +22,7 @@ namespace M40::I2c
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
             I2cInputQueue& i2cInputQueue, 
-            IoPins& ioPins);
+            IoPinsDomainModel& ioPins);
 
         I2cInputQueueWriter(
             const I2cInputQueueWriter&) = delete;
@@ -49,6 +49,6 @@ namespace M40::I2c
         void SendSystemButtonMessage(
             ISystemButton& systemButton);
 
-        IoPins& _ioPins;
+        IoPinsDomainModel& _ioPins;
     };
 }
