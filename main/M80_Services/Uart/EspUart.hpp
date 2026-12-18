@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "uart.hpp"
+#include "Uart.hpp"
 
 namespace M90::Assert
 {
