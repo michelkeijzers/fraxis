@@ -1,6 +1,6 @@
 #include "I2cDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
-#include "../../M80_Services/I2c/I2c.hpp"
+#include "../../M80_Services/I2cService/I2cService.hpp"
 
 #ifdef ESP_PLATFORM
 #include "esp_err.h"
@@ -15,14 +15,14 @@ namespace M60::I2c
         uint8_t sdaPin,
         uint8_t sclPin,
         uint32_t frequency,
-        M80::I2c::II2c& i2c,
+        M80::I2cService::II2cService& i2cService,
         M90::Assert::IAssert& assert)
     : 
         _port(port),
         _sdaPin(sdaPin),
         _sclPin(sclPin),
         _frequency(frequency),
-        _i2c(i2c),
+        _i2cService(i2cService),
         _assert(assert)
     {
         AssertValidPort(port);
@@ -32,9 +32,9 @@ namespace M60::I2c
             "i2c Frequency should be 100 or 400 KHz");
     }
 
-    M80::I2c::II2c& I2cDeviceDriver::GetI2c()
+    M80::I2cService::II2cService& I2cDeviceDriver::GetI2c()
     {
-        return _i2c;
+        return _i2cService;
     }
 
     void I2cDeviceDriver::AssertValidPort(

@@ -10,9 +10,9 @@ namespace M80::GpioService
     class IGpioService;
 }
 
-namespace M80::I2c
+namespace M80::I2cService
 {
-    class II2c;
+    class II2cService;
 }
 
 namespace M81::Rtos
@@ -54,7 +54,7 @@ public:
         I2cContext& context,
         WatchDog& watchDog,
         M80::GpioService::IGpioService& gpioService,
-        M80::I2c::II2c& i2cService,
+        M80::I2cService::II2cService& i2cService,
         M81::Rtos::IRtos& rtosService,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,

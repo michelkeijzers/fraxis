@@ -29,7 +29,7 @@ namespace M60::I2c
             uint8_t sdaPin,
             uint8_t sclPin,
             uint32_t frequency,
-            M80::I2c::II2c& i2c,
+            M80::I2cService::II2cService& i2cService,
             M90::Assert::IAssert& assert);
 
         I2cDeviceDriver(
@@ -47,7 +47,7 @@ namespace M60::I2c
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         ~I2cDeviceDriver() override = default;
 
-        M80::I2c::II2c& GetI2c() override;
+        M80::I2cService::II2cService& GetI2c() override;
                 
         void Initialize() override;
 
@@ -94,7 +94,7 @@ namespace M60::I2c
         
         uint32_t _frequency;
 
-        M80::I2c::II2c& _i2c;
+        M80::I2cService::II2cService& _i2cService;
 
         M90::Assert::IAssert& _assert;
     };

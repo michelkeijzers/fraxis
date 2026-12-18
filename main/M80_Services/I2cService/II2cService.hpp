@@ -1,4 +1,4 @@
-// @file I2c.hpp
+// @file I2cService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
@@ -13,26 +13,26 @@
 #include <cstdint>
 #include <stddef.h>
 
-namespace M80::I2c
+namespace M80::I2cService
 {
-    class II2c
+    class II2cService
     {
     public:
-        II2c() = default;
+        II2cService() = default;
 
-        II2c(
-            const II2c&) = delete;
+        II2cService(
+            const II2cService&) = delete;
 
-        II2c& operator=(
-            const II2c&) = delete;
+        II2cService& operator=(
+            const II2cService&) = delete;
 
-        II2c(
-            II2c&&) = delete;
+        II2cService(
+            II2cService&&) = delete;
 
-        II2c& operator=(
-            II2c&&) = delete;
+        II2cService& operator=(
+            II2cService&&) = delete;
 
-        virtual ~II2c() = default;
+        virtual ~II2cService() = default;
 
         virtual bool IsValidPort(
             uint8_t port) = 0;

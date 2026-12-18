@@ -118,11 +118,11 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp">
       <Filter>main\M70_WindowsGdi</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2c\EspI2c.cpp">
-      <Filter>main\M80_Services\I2c</Filter>
+    <ClCompile Include="..\..\main\M80_Services\I2cService\EspI2cService.cpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2c\WindowsI2c.cpp">
-      <Filter>main\M80_Services\I2c</Filter>
+    <ClCompile Include="..\..\main\M80_Services\I2cService\WindowsI2cService.cpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\Random\EspRandom.cpp">
       <Filter>main\M80_Services\Random</Filter>
@@ -367,8 +367,8 @@
     <ClCompile Include="..\..\main\M80_Services\Service.cpp">
       <Filter>main\M80_Services</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2c\I2c.cpp">
-      <Filter>main\M80_Services\I2c</Filter>
+    <ClCompile Include="..\..\main\M80_Services\I2cService\I2cService.cpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M81_RtosServices\Rtos\Rtos.cpp">
       <Filter>main\M81_RtosServices\Rtos</Filter>
@@ -706,14 +706,14 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\IGdiMouseInput.hpp">
       <Filter>main\M70_WindowsGdi</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2c\EspI2c.hpp">
-      <Filter>main\M80_Services\I2c</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2cService\EspI2cService.hpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2c\I2c.hpp">
-      <Filter>main\M80_Services\I2c</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2cService\I2cService.hpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2c\WindowsI2c.hpp">
-      <Filter>main\M80_Services\I2c</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2cService\WindowsI2cService.hpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\Intellisense\EspBypass.hpp">
       <Filter>main\M80_Services\Intellisense</Filter>
@@ -982,8 +982,8 @@
     <ClInclude Include="..\..\main\M81_RtosServices\Rtos\IRtos.hpp">
       <Filter>main\M81_RtosServices\Rtos</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2c\II2c.hpp">
-      <Filter>main\M80_Services\I2c</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2cService\II2cService.hpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\Nvs\INvs.hpp">
       <Filter>main\M80_Services\Nvs</Filter>
@@ -1525,7 +1525,7 @@
     <Filter Include="main\M70_WindowsGdi\Components">
       <UniqueIdentifier>{aa2bcd33-02c0-413f-8fc1-9b0c9b861703}</UniqueIdentifier>
     </Filter>
-    <Filter Include="main\M80_Services\I2c">
+    <Filter Include="main\M80_Services\I2cService">
       <UniqueIdentifier>{c5fcc814-0c08-4541-bab9-721c5511be22}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M80_Services\Intellisense">

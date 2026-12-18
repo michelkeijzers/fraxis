@@ -9,9 +9,9 @@ namespace M80
         class IGpioService;
     }
 
-    namespace I2c
+    namespace I2cService
     {
-        class II2c;
+        class II2cService;
     }
 
     namespace Nvs
@@ -86,7 +86,7 @@ public:
         std::unique_ptr<M80::GpioService::IGpioService> gpioService);
 
     void SetI2c(
-        std::unique_ptr<M80::I2c::II2c> i2c);
+        std::unique_ptr<M80::I2cService::II2cService> i2cService);
 
     void SetSpi(
         std::unique_ptr<M80::Spi::ISpi> spi);
@@ -110,7 +110,7 @@ public:
 
     M80::GpioService::IGpioService& GetGpio();    
 
-    M80::I2c::II2c& GetI2c();  
+    M80::I2cService::II2cService& GetI2c();  
 
     M80::Spi::ISpi& GetSpi();
 
@@ -129,7 +129,7 @@ private:
 
     std::unique_ptr<M80::GpioService::IGpioService> _gpioService;
 
-    std::unique_ptr<M80::I2c::II2c> _i2c;
+    std::unique_ptr<M80::I2cService::II2cService> _i2cService;
 
     std::unique_ptr<M80::Spi::ISpi> _spi;
 

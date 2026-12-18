@@ -1,5 +1,5 @@
 #include "../M80_Services/GpioService/IGpioService.hpp"
-#include "../M80_Services/I2c/I2c.hpp"
+#include "../M80_Services/I2cService/I2cService.hpp"
 #include "../M80_Services/Spi/Spi.hpp"
 #include "../M80_Services/Rmt/Rmt.hpp"
 #include "../M81_RtosServices/Rtos/Rtos.hpp"
@@ -14,7 +14,7 @@ ServicesContext::ServicesContext()
 :
     _rtos(nullptr),
     _gpioService(nullptr),
-    _i2c(nullptr),
+    _i2cService(nullptr),
     _spi(nullptr),
     _rmt(nullptr),
     _random(nullptr),
@@ -43,9 +43,9 @@ void ServicesContext::SetGpio(
 }
 
 void ServicesContext::SetI2c(
-    std::unique_ptr<M80::I2c::II2c> i2c)
+    std::unique_ptr<M80::I2cService::II2cService> i2cService)
 {
-    _i2c = std::move(i2c);
+    _i2cService = std::move(i2cService);
 }
 
 void ServicesContext::SetSpi(
@@ -94,9 +94,9 @@ M80::GpioService::IGpioService& ServicesContext::GetGpio()
     return *_gpioService;
 }
 
-M80::I2c::II2c& ServicesContext::GetI2c()
+M80::I2cService::II2cService& ServicesContext::GetI2c()
 {
-    return *_i2c;
+    return *_i2cService;
 }
 
 M80::Spi::ISpi& ServicesContext::GetSpi()

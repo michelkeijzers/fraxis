@@ -3,7 +3,7 @@
 #include "EspBuilder.hpp"
 
 #include "../M80_Services/GpioService/EspGpioService.hpp"
-#include "../M80_Services/I2c/EspI2c.hpp"
+#include "../M80_Services/I2cService/EspI2cService.hpp"
 #include "../M80_Services/Spi/EspSpi.hpp"
 #include "../M80_Services/Rmt/EspRmt.hpp"
 #include "../M81_RtosServices/Rtos/EspRtos.hpp"
@@ -21,7 +21,7 @@ void EspBuilder::BuildServicesContext()
     auto& services = GetContext().GetServices();
     services.SetRtos(std::make_unique<M81::Rtos::EspRtos>(assert));
     services.SetGpio(std::make_unique<M80::GpioService::EspGpioService>(assert));
-    services.SetI2c(std::make_unique<M80::I2c::EspI2c>(assert));
+    services.SetI2c(std::make_unique<M80::I2cService::EspI2cService>(assert));
     services.SetSpi(std::make_unique<M80::Spi::EspSpi>(assert));
     services.SetRmt(std::make_unique<M80::Rmt::EspRmt>(assert));
     services.SetRandom(std::make_unique<M80::Random::EspRandom>(assert));

@@ -1,7 +1,7 @@
 #include "WindowsBuilder.hpp"
 
 #include "../M80_Services/GpioService/WindowsGpioService.hpp"
-#include "../M80_Services/I2c/WindowsI2c.hpp"
+#include "../M80_Services/I2cService/WindowsI2cService.hpp"
 #include "../M80_Services/Spi/WindowsSpi.hpp"
 #include "../M80_Services/Rmt/WindowsRmt.hpp"
 #include "../M80_Services/Random/WindowsRandom.hpp"
@@ -18,7 +18,7 @@ void WindowsBuilder::BuildServicesContext()
     ServicesContext& servicesContext = GetContext().GetServices();
     servicesContext.SetRtos(std::make_unique<M81::Rtos::WindowsRtos>(assert));
     servicesContext.SetGpio(std::make_unique<M80::GpioService::WindowsGpioService>(assert));
-    servicesContext.SetI2c(std::make_unique<M80::I2c::WindowsI2c>(assert));
+    servicesContext.SetI2c(std::make_unique<M80::I2cService::WindowsI2cService>(assert));
     servicesContext.SetSpi(std::make_unique<M80::Spi::WindowsSpi>(assert));
     servicesContext.SetRmt(std::make_unique<M80::Rmt::WindowsRmt>(assert));
     servicesContext.SetRandom(std::make_unique<M80::Random::WindowsRandom>(assert));

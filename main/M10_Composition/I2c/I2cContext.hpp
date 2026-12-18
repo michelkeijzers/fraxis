@@ -54,9 +54,9 @@ namespace M60::I2c
     class I2cTaskDeviceDriversDelegate;
 }
 
-namespace M80::I2c
+namespace M80::I2cService
 {
-    class I2c;
+    class I2cService;
 };
 
 namespace M81::RtosQueue
@@ -238,5 +238,5 @@ private:
 
     // Service 
 
-    std::unique_ptr<M80::I2c::I2c> _service;
+    std::unique_ptr<M80::I2cService::I2cService> _i2cService;
 };

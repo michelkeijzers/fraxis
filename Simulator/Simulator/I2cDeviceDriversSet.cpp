@@ -35,9 +35,9 @@
 //        // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
 //        ~I2cDeviceDriver() override;
 //
-//        M80::I2c::II2c& GetI2c();
+//        M80::I2cService::II2cService& GetI2c();
 //        void SetI2c(
-//            M80::I2c::II2c& i2c);
+//            M80::I2cService::II2cService& i2cService);
 //
 //        void SetConfiguration(
 //            uint8_t port,
@@ -90,6 +90,6 @@
 //
 //        uint32_t _frequency;
 //
-//        M80::I2c::II2c* _i2c;
+//        M80::I2cService::II2cService* _i2cService;
 //    };
 //}

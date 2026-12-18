@@ -140,8 +140,8 @@ set(COMPONENT_SRCS
     
     "M80_Services/GpioService/GpioService.cpp"
     "M80_Services/GpioService/EspGpioService.cpp"
-    "M80_Services/I2c/EspI2c.cpp"
-    "M80_Services/I2c/I2c.cpp"
+    "M80_Services/I2cService/EspI2cService.cpp"
+    "M80_Services/I2cService/I2cService.cpp"
     "M80_Services/Spi/Spi.cpp"
     "M80_Services/Spi/EspSpi.cpp"
     "M80_Services/Nvs/Nvs.cpp"

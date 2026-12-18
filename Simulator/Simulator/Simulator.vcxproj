@@ -331,10 +331,10 @@
     <ClInclude Include="..\..\main\M80_Services\GpioService\GpioService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\GpioService\IGpioService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\EspI2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\I2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\II2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\WindowsI2c.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\EspI2cService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\I2cService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\II2cService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\WindowsI2cService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\I2s\EspI2sService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\I2s\I2sService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\I2s\II2sService.hpp" />
@@ -544,9 +544,9 @@
     <ClCompile Include="..\..\main\M80_Services\GpioService\EspGpioService.cpp" />
     <ClCompile Include="..\..\main\M80_Services\GpioService\GpioService.cpp" />
     <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\EspI2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\I2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\WindowsI2c.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2cService\EspI2cService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2cService\I2cService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2cService\WindowsI2cService.cpp" />
     <ClCompile Include="..\..\main\M80_Services\I2s\EspI2sService.cpp" />
     <ClCompile Include="..\..\main\M80_Services\I2s\I2sService.cpp" />
     <ClCompile Include="..\..\main\M80_Services\I2s\WindowsI2sService.cpp" />

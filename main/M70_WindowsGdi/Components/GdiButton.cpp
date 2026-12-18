@@ -2,7 +2,7 @@
 #include "../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
-#include "../../M80_Services/I2c/WindowsI2c.hpp"
+#include "../../M80_Services/I2cService/WindowsI2cService.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Math/BitUtilities.hpp"
@@ -141,11 +141,11 @@ namespace M70::Components
         uint16_t gpioStates = _mcp23017DeviceModel.GetGpioStates();
         gpioStates = static_cast<uint16_t>(
             _bitUtilities.SetBit(gpioStates, _bitNumber, !on)); // Active low
-        M80::I2c::II2c& i2c = GetDeviceDriver().GetI2cDeviceDriver().GetI2c();
+        M80::I2cService::II2cService& i2cService = GetDeviceDriver().GetI2cDeviceDriver().GetI2c();
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-static-cast-downcast)
-        auto windowsI2c = static_cast<M80::I2c::WindowsI2c*>(&i2c);
-        _assert.IsNotNullptr(Types::ETaskId::System, windowsI2c, "WindowsI2c");
-        windowsI2c->SetMcp23017IntCapReturn(gpioStates);
+        auto windowsI2cService = static_cast<M80::I2cService::WindowsI2cService*>(&i2cService);
+        _assert.IsNotNullptr(Types::ETaskId::System, windowsI2cService, "WindowsI2cService");
+        windowsI2cService->SetMcp23017IntCapReturn(gpioStates);
         M60::I2c::Mcp23017DeviceDriver::SetInterruptTriggered();
     }
 

@@ -1,28 +1,39 @@
-// @file WindowsI2c.hpp
+// @file EspI2cService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
+#ifdef ESP_PLATFORM
+
 #pragma once
 
-#include "I2c.hpp"
+#include "I2cService.hpp"
 
 namespace M90::Assert
 {
     class IAssert;
 }
 
-namespace M80::I2c
+namespace M80::I2cService
 {
-    class WindowsI2c : public I2c
+    class EspI2cService : public I2cService
     {
     public:
-        explicit WindowsI2c(
+        explicit EspI2cService(
             M90::Assert::IAssert& assert);
 
-        ~WindowsI2c() = default;
+        EspI2cService(
+            const EspI2cService&) = delete;
 
-        void SetMcp23017IntCapReturn(
-            uint16_t mcp23017_intcap);
+        EspI2cService& operator=(
+            const EspI2cService&) = delete;
+        
+        EspI2cService(
+            EspI2cService&&) = delete;
+        
+        EspI2cService& operator=(
+            EspI2cService&&) = delete;
+
+        ~EspI2cService() override = default;
 
     private:
         bool IsValidPort(
@@ -92,12 +103,7 @@ namespace M80::I2c
             uint8_t port,
             void* cmd,
             uint32_t timeoutInMs) override;
-
-    private:
-        uint8_t _deviceAddress;
-
-        uint8_t _registerAddress;
-
-        uint16_t _mcp23017_intcap;
     };
 }
+
+#endif

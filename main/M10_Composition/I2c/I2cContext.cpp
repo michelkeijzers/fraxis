@@ -13,7 +13,7 @@
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
-#include "../../M80_Services/I2c/I2c.hpp"
+#include "../../M80_Services/I2cService/I2cService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
 #include <utility>
@@ -40,7 +40,7 @@ I2cContext::I2cContext()
     _lcd2004DeviceDriver(nullptr),
     _mcp23017DeviceDriver(nullptr),
     _taskDeviceDriversDelegate(nullptr),
-    _service(nullptr)
+    _i2cService(nullptr)
 {
     // No functionality required.
 }

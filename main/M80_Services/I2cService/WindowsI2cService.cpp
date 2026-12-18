@@ -1,32 +1,32 @@
-// @file WindowsI2c.cpp
+// @file WindowsI2cService.cpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "WindowsI2c.hpp"
+#include "WindowsI2cService.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017Registers.hpp"
 #include "../../M70_WindowsGdi/GdiSimulator.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include <windows.h> // NOSONAR S3806 non portable path
 
-namespace M80::I2c
+namespace M80::I2cService
 {
-    WindowsI2c::WindowsI2c(
+    WindowsI2cService::WindowsI2cService(
         M90::Assert::IAssert& assert)
     :
-        I2c(assert),
+        I2cService(assert),
         _deviceAddress(0),
         _registerAddress(0),
         _mcp23017_intcap(0)
     {}
 
-    bool WindowsI2c::IsValidPort(
+    bool WindowsI2cService::IsValidPort(
         uint8_t port)
     {
         return (port == 0) || (port == 1);
     }
 
-    esp_err_t WindowsI2c::ParamConfig(
+    esp_err_t WindowsI2cService::ParamConfig(
         uint8_t /* port */,
         uint8_t /* sdaPin */,
         uint8_t /* sclPin */,
@@ -35,13 +35,13 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::DriverInstall(
+    esp_err_t WindowsI2cService::DriverInstall(
         uint8_t /* port */)
     {
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterWriteToDevice(
+    esp_err_t WindowsI2cService::MasterWriteToDevice(
         uint8_t /* port */,
         uint8_t deviceAddress,
         const uint8_t* /* data */,
@@ -57,7 +57,7 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterReadFromDevice(
+    esp_err_t WindowsI2cService::MasterReadFromDevice(
         uint8_t /* port */,
         uint8_t /* deviceAddress */,
         uint8_t* /* data */,
@@ -67,24 +67,24 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    void* WindowsI2c::CmdLinkCreate() // NOSONAR: ESP expects void*
+    void* WindowsI2cService::CmdLinkCreate() // NOSONAR: ESP expects void*
     {
         return (void*)0x12345678;
     }
 
-    void WindowsI2c::CmdLinkDelete(
+    void WindowsI2cService::CmdLinkDelete(
         void* /* cmd */) // NOSONAR: ESP expects void*
     {
         // No return value.
     }
 
-    esp_err_t WindowsI2c::MasterStart(
+    esp_err_t WindowsI2cService::MasterStart(
         void* /* cmd */) // NOSONAR: ESP expects void*
     {
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterWriteDeviceAddress(
+    esp_err_t WindowsI2cService::MasterWriteDeviceAddress(
         void* /* cmd */, // NOSONAR: ESP expects void*
         uint8_t deviceAddress)
     {
@@ -98,7 +98,7 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterWriteRegisterAddress(
+    esp_err_t WindowsI2cService::MasterWriteRegisterAddress(
         void* /* cmd */,  // NOSONAR: ESP expects void*
         uint8_t registerAddress)
     {
@@ -106,14 +106,14 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterWriteByte(
+    esp_err_t WindowsI2cService::MasterWriteByte(
         void* /* cmd */,  // NOSONAR: ESP expects void*
         uint8_t /* byteToWrite */)
     {
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterReadByte(
+    esp_err_t WindowsI2cService::MasterReadByte(
         void* /* cmd */,  // NOSONAR: ESP expects void*
         uint8_t* byteToRead)
     {
@@ -131,7 +131,7 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterWrite(
+    esp_err_t WindowsI2cService::MasterWrite(
         void* /* cmd */, // NOSONAR: ESP expects void*
         const uint8_t* /* data */,
         size_t /* length */)
@@ -139,7 +139,7 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterRead(
+    esp_err_t WindowsI2cService::MasterRead(
         void* /* cmd */,  // NOSONAR: ESP expects void*
         uint8_t* /* data */,
         size_t /* length */)
@@ -147,13 +147,13 @@ namespace M80::I2c
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterStop(
+    esp_err_t WindowsI2cService::MasterStop(
         void* /* cmd */) // NOSONAR: ESP expects void*
     {
         return ESP_OK;
     }
 
-    esp_err_t WindowsI2c::MasterCmdBegin(
+    esp_err_t WindowsI2cService::MasterCmdBegin(
         uint8_t /* port */,
         void* /* cmd */,  // NOSONAR: ESP expects void*
         uint32_t /* timeoutInMs */)
@@ -163,7 +163,7 @@ namespace M80::I2c
 
     /// @brief Sets MCP23017 INTCAP_A/INTCAP_B values to return for MasterReadByte
     /// @param mcp23017_intcap 
-    void WindowsI2c::SetMcp23017IntCapReturn(
+    void WindowsI2cService::SetMcp23017IntCapReturn(
         uint16_t mcp23017_intcap)
     {
         _mcp23017_intcap = mcp23017_intcap;
