@@ -1,53 +1,55 @@
 #include "Context.hpp"
 
-Context::Context()
-:
-    _utilitiesContext()
+namespace M10
 {
-    // No actions required
-}
+    Context::Context() : _utilitiesContext()
+    {
+        // No actions required
+    }
 
-ServicesContext& Context::GetServices() 
-{ 
-    return _servicesContext; 
-}
+    ServicesContext &Context::GetServices() 
+    {
+        return _servicesContext; 
+    }
 
-UtilitiesContext &Context::GetUtilities() 
-{
-    return _utilitiesContext;
-}
+    UtilitiesContext &Context::GetUtilities()
+    {
+        return _utilitiesContext; 
+    }
 
-ApplicationsContext& Context::GetApplicationsContext()
-{
-    return _applicationsContext;
-}
+    Applications::ApplicationsContext &Context::GetApplicationsContext()
+    {
+        return _applicationsContext;
+    }
 
-DiagnosticsContext& Context::GetDiagnosticsContext()
-{
-    return _diagnosticsContext;
-}
+    Diagnostics::DiagnosticsContext &Context::GetDiagnosticsContext()
+    {
+        return _diagnosticsContext;
+    }
 
-PassiveBuzzerContext& Context::GetPassiveBuzzerContext()
-{
-    return _passiveBuzzerContext;
-}
+    PassiveBuzzer::PassiveBuzzerContext &Context::GetPassiveBuzzerContext()
+    {
+        return _passiveBuzzerContext;
+    }
 
-I2cContext& Context::GetI2cContext()
-{
-    return _i2cContext;
-}
+    I2c::I2cContext &Context::GetI2cContext() 
+    {
+        return _i2cContext; 
+    }
 
-LedStripsContext& Context::GetLedStripsContext()
-{
-    return _ledStripsContext;
-}
+    LedStrips::LedStripsContext &Context::GetLedStripsContext()
+    {
+        return _ledStripsContext;
+    }
 
-SevenSegmentsDisplaysContext& Context::GetSevenSegmentsDisplaysContext()
-{
-    return _sevenSegmentsDisplaysContext;
-}
+    SevenSegmentsDisplays::SevenSegmentsDisplaysContext&
+    Context::GetSevenSegmentsDisplaysContext()
+    {
+        return _sevenSegmentsDisplaysContext;
+    }
 
-SpiContext& Context::GetSpiContext()
-{
-    return _spiContext;
-}
+    Spi::SpiContext &Context::GetSpiContext() 
+    {
+        return _spiContext; 
+    }
+} // namespace M10

@@ -7,66 +7,67 @@ namespace M81::RtosQueue
 #include <memory>
 
 class DiagnosticsTask;
-namespace M30::Diagnostics { class DiagnosticsQueue; }
+namespace M30::Diagnostics
+{
+    class DiagnosticsQueue;
+}
 class DiagnosticsQueueReader;
 class DiagnosticsQueueWriter;
 class DiagnosticsManager;
 class WatchDog;
 
-class DiagnosticsContext
+namespace M10::Diagnostics
 {
-public:
-    DiagnosticsContext();
+    class DiagnosticsContext
+    {
+      public:
+        DiagnosticsContext();
 
-    ~DiagnosticsContext();
+        ~DiagnosticsContext();
 
-    void Initialize();
+        void Initialize();
 
-    DiagnosticsTask& GetTask();
+        DiagnosticsTask &GetTask();
 
-    void SetTask(
-        std::unique_ptr<DiagnosticsTask> task);
+        void SetTask(std::unique_ptr<DiagnosticsTask> task);
 
-    M30::Diagnostics::DiagnosticsQueue& GetQueue();
+        M30::Diagnostics::DiagnosticsQueue &GetQueue();
 
-    void SetQueue(
-        std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> queue);
+        void
+        SetQueue(std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> queue);
 
-    void SetRtosQueue(
-        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+        void SetRtosQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-    DiagnosticsQueueReader& GetQueueReader();
+        DiagnosticsQueueReader &GetQueueReader();
 
-    void SetQueueReader(
-        std::unique_ptr<DiagnosticsQueueReader> queueReader);
+        void SetQueueReader(std::unique_ptr<DiagnosticsQueueReader> queueReader);
 
-    DiagnosticsQueueWriter& GetQueueWriter();
+        DiagnosticsQueueWriter &GetQueueWriter();
 
-    void SetQueueWriter(
-        std::unique_ptr<DiagnosticsQueueWriter> queueWriter);
+        void SetQueueWriter(std::unique_ptr<DiagnosticsQueueWriter> queueWriter);
 
-    DiagnosticsManager& GetDiagnosticsManager();
+        DiagnosticsManager &GetDiagnosticsManager();
 
-    void SetDiagnosticsManager(
-        std::unique_ptr<DiagnosticsManager> diagnosticsManager);
+        void SetDiagnosticsManager(
+            std::unique_ptr<DiagnosticsManager> diagnosticsManager);
 
-    WatchDog& GetWatchDog();
+        WatchDog &GetWatchDog();
 
-    void SetWatchDog(
-        std::unique_ptr<WatchDog> watchDog);
+        void SetWatchDog(std::unique_ptr<WatchDog> watchDog);
 
-private:
-    std::unique_ptr<DiagnosticsTask> _task;
+      private:
+        std::unique_ptr<DiagnosticsTask> _task;
 
-    std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> _queue;
+        std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> _queue;
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
+        std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 
-    std::unique_ptr<DiagnosticsQueueReader> _queueReader;
+        std::unique_ptr<DiagnosticsQueueReader> _queueReader;
 
-    std::unique_ptr<DiagnosticsQueueWriter> _queueWriter;
+        std::unique_ptr<DiagnosticsQueueWriter> _queueWriter;
 
-    std::unique_ptr<DiagnosticsManager> _diagnosticsManager;
+        std::unique_ptr<DiagnosticsManager> _diagnosticsManager;
 
-    std::unique_ptr<WatchDog> _watchDog;
-};
+        std::unique_ptr<WatchDog> _watchDog;
+    };
+} // namespace M10::Diagnostics

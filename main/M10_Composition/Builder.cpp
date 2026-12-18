@@ -1,25 +1,18 @@
 #include "Builder.hpp"
-#include "Applications/ApplicationsTaskBuilder.hpp"
-#include "Diagnostics/DiagnosticsTaskBuilder.hpp"
-#include "I2c/I2cTaskBuilder.hpp"
-#include "LedStrips/LedStripsTaskBuilder.hpp"
-#include "PassiveBuzzer/PassiveBuzzerTaskBuilder.hpp"
-#include "SevenSegmentsDisplays/SevenSegmentsDisplaysTaskBuilder.hpp"
-#include "Spi/SpiTaskBuilder.hpp"
 #include "../M00_System/Tasks/I2cTask.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
 #include "../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../M30_Messages/I2c/I2cOutputQueue.hpp"
-#include "../M40_DomainModels/I2c/IoPins/Joystick.hpp"
-#include "../M40_DomainModels/I2c/IoPins/Led.hpp"
-#include "../M40_DomainModels/I2c/IoPins/IoPinsDomainModel.hpp"
-#include "../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
+#include "../M40_DomainModels/I2c/DateTime/DateTimeDomainModel.hpp"
 #include "../M40_DomainModels/I2c/I2cInputQueueWriter.hpp"
 #include "../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
-#include "../M40_DomainModels/I2c/DateTime/DateTimeDomainModel.hpp"
+#include "../M40_DomainModels/I2c/IoPins/IoPinsDomainModel.hpp"
+#include "../M40_DomainModels/I2c/IoPins/Joystick.hpp"
+#include "../M40_DomainModels/I2c/IoPins/Led.hpp"
+#include "../M40_DomainModels/I2c/IoPins/SystemButton.hpp"
+#include "../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
-#include "../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../M81_RtosServices/RtosService/RtosService.hpp"
 #include "../M81_RtosServices/RtosTask/RtosTask.hpp"
@@ -29,6 +22,13 @@
 #include "../M90_Utilities/Log/Log.hpp"
 #include "../M90_Utilities/String/StringUtilities.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
+#include "Applications/ApplicationsTaskBuilder.hpp"
+#include "Diagnostics/DiagnosticsTaskBuilder.hpp"
+#include "I2c/I2cTaskBuilder.hpp"
+#include "LedStrips/LedStripsTaskBuilder.hpp"
+#include "PassiveBuzzer/PassiveBuzzerTaskBuilder.hpp"
+#include "SevenSegmentsDisplays/SevenSegmentsDisplaysTaskBuilder.hpp"
+#include "Spi/SpiTaskBuilder.hpp"
 #include <memory>
 
 namespace M80::RandomService
@@ -62,156 +62,143 @@ namespace M90
     {
         class IStringUtilities;
     }
-}
+} // namespace M90
 
-Builder::Builder()
-: 
-    _context(nullptr) 
+namespace M10
 {
-}
+    using Applications::ApplicationsTaskBuilder;
+    using Diagnostics::DiagnosticsTaskBuilder;
+    using I2c::I2cTaskBuilder;
+    using LedStrips::LedStripsTaskBuilder;
+    using PassiveBuzzer::PassiveBuzzerTaskBuilder;
+    using SevenSegmentsDisplays::SevenSegmentsDisplaysTaskBuilder;
+    using Spi::SpiTaskBuilder;
 
-Context& Builder::GetContext() 
-{
-    return *_context; 
-}
+    Builder::Builder() : _context(nullptr) {}
 
-/// @brief Builds all (most) instances used. 
-/// @remarks The build order is not the same as the module numbers. The build order is
-/// - M90 Utilities
-/// - M80 Services
-/// - M00 System, Isolated instances (e.g. WatchDog and DiagnosticsManager)
-/// - M30 Queues
-/// - M50 Device Models (models are needed by M60 Device Drivers).
-/// - M60 Device Drivers, except the task drivers delegates as some need M50 and/or M40.
-/// - M40 Domain Models, models themselves
-/// - M40 Domain Models, queue processors (depending on domain models)
-/// - M60 Device Drivers, device drivers delegates. 
-/// 
-/// This module does not build:
-/// - M20 Applications; these are built via the Orchestrator as the separate applications are built 
-///   dynamically within M20.
-/// - M10 Composition; this module, created by M00 Orchestrator.
-/// - M00 Orchestrator, instantiates/uses this module.
-void Builder::Build()
-{
-    _context = std::make_unique<Context>();
+    Context &Builder::GetContext() { return *_context; }
 
-    BuildUtilitiesContext();
+    /// @brief Builds all (most) instances used.
+    /// @remarks The build order is not the same as the module numbers. The
+    /// build order is
+    /// - M90 Utilities
+    /// - M80 Services
+    /// - M00 System, Isolated instances (e.g. WatchDog and DiagnosticsManager)
+    /// - M30 Queues
+    /// - M50 Device Models (models are needed by M60 Device Drivers).
+    /// - M60 Device Drivers, except the task drivers delegates as some need M50
+    /// and/or M40.
+    /// - M40 Domain Models, models themselves
+    /// - M40 Domain Models, queue processors (depending on domain models)
+    /// - M60 Device Drivers, device drivers delegates.
+    ///
+    /// This module does not build:
+    /// - M20 Applications; these are built via the Orchestrator as the separate
+    /// applications are built
+    ///   dynamically within M20.
+    /// - M10 Composition; this module, created by M00 Orchestrator.
+    /// - M00 Orchestrator, instantiates/uses this module.
+    void Builder::Build()
+    {
+        _context = std::make_unique<Context>();
 
-    auto& utilities = GetContext().GetUtilities();
-    M90::Algorithm::IAlgorithm& algorithm = utilities.GetAlgorithm();
-    M90::Assert::IAssert& assert = utilities.GetAssert();
-    M90::Container::IContainerUtilities& containerUtilities = utilities.GetContainerUtilities();
-    M90::Log::ILog& log = utilities.GetLog();
-    M90::Math::IMathUtilities& mathUtilities = utilities.GetMathUtilities();
-    M90::String::IStringUtilities& stringUtilities = utilities.GetStringUtilities();
-    M90::Time::ITimeUtilities& timeUtilities = utilities.GetTimeUtilities();
+        BuildUtilitiesContext();
 
-    BuildServicesContext();
+        auto &utilities = GetContext().GetUtilities();
+        M90::Algorithm::IAlgorithm &algorithm = utilities.GetAlgorithm();
+        M90::Assert::IAssert &assert = utilities.GetAssert();
+        M90::Container::IContainerUtilities &containerUtilities =
+            utilities.GetContainerUtilities();
+        M90::Log::ILog &log = utilities.GetLog();
+        M90::Math::IMathUtilities &mathUtilities = utilities.GetMathUtilities();
+        M90::String::IStringUtilities &stringUtilities =
+            utilities.GetStringUtilities();
+        M90::Time::ITimeUtilities &timeUtilities = utilities.GetTimeUtilities();
 
-    DiagnosticsTaskBuilder diagnosticsTaskBuilder;
-    diagnosticsTaskBuilder.Build(
-        GetContext().GetServices().GetRtos(),
-        GetContext().GetDiagnosticsContext(),
-        GetContext().GetDiagnosticsContext().GetWatchDog(),
-        assert,
-        log,
-        stringUtilities,
-        timeUtilities);
+        BuildServicesContext();
 
-    I2cTaskBuilder i2cTaskBuilder;
-    i2cTaskBuilder.Build(
-        GetContext().GetI2cContext(), 
-        GetContext().GetDiagnosticsContext().GetWatchDog(), 
-        GetContext().GetServices().GetGpio(),
-        GetContext().GetServices().GetI2c(),
-        GetContext().GetServices().GetRtos(),
-        assert,
-        containerUtilities,
-        log,
-        stringUtilities, 
-        timeUtilities);
+        DiagnosticsTaskBuilder diagnosticsTaskBuilder;
+        diagnosticsTaskBuilder.Build(
+            GetContext().GetServices().GetRtos(),
+            GetContext().GetDiagnosticsContext(),
+            GetContext().GetDiagnosticsContext().GetWatchDog(), assert, log,
+            stringUtilities, timeUtilities);
 
-    LedStripsTaskBuilder ledStripsTaskBuilder;
-    ledStripsTaskBuilder.Build(
-        GetContext().GetServices().GetRtos(),
-        GetContext().GetServices().GetRmt(),
-        GetContext().GetLedStripsContext(), 
-        GetContext().GetDiagnosticsContext().GetWatchDog(),
-        algorithm,
-        assert,
-        log,
-        stringUtilities);
+        I2cTaskBuilder i2cTaskBuilder;
+        i2cTaskBuilder.Build(GetContext().GetI2cContext(),
+                             GetContext().GetDiagnosticsContext().GetWatchDog(),
+                             GetContext().GetServices().GetGpio(),
+                             GetContext().GetServices().GetI2c(),
+                             GetContext().GetServices().GetRtos(), assert,
+                             containerUtilities, log, stringUtilities,
+                             timeUtilities);
 
-    PassiveBuzzerTaskBuilder passiveBuzzerTaskBuilder;
-    passiveBuzzerTaskBuilder.Build(
-        GetContext().GetServices().GetRtos(),
-        GetContext().GetPassiveBuzzerContext(),
-        GetContext().GetDiagnosticsContext().GetWatchDog(),
-        assert,
-        log,
-        stringUtilities);
+        LedStripsTaskBuilder ledStripsTaskBuilder;
+        ledStripsTaskBuilder.Build(
+            GetContext().GetServices().GetRtos(),
+            GetContext().GetServices().GetRmt(),
+            GetContext().GetLedStripsContext(),
+            GetContext().GetDiagnosticsContext().GetWatchDog(), algorithm,
+            assert, log, stringUtilities);
 
-    SevenSegmentsDisplaysTaskBuilder sevenSegmentsDisplaysTaskBuilder;
-    sevenSegmentsDisplaysTaskBuilder.Build(
-        GetContext().GetServices().GetRtos(),
-        GetContext().GetSevenSegmentsDisplaysContext(),
-        GetContext().GetDiagnosticsContext().GetWatchDog(),
-        GetContext().GetServices().GetGpio(),
-        assert,
-        log,
-        stringUtilities, 
-        timeUtilities);
+        PassiveBuzzerTaskBuilder passiveBuzzerTaskBuilder;
+        passiveBuzzerTaskBuilder.Build(
+            GetContext().GetServices().GetRtos(),
+            GetContext().GetPassiveBuzzerContext(),
+            GetContext().GetDiagnosticsContext().GetWatchDog(), assert, log,
+            stringUtilities);
 
-    SpiTaskBuilder spiTaskBuilder;
-    spiTaskBuilder.Build(
-        GetContext().GetServices().GetRtos(), 
-        GetContext().GetSpiContext(),
-        GetContext().GetDiagnosticsContext().GetWatchDog(),
-        GetContext().GetServices().GetSpi(),
-        assert,
-        log,
-        stringUtilities);
+        SevenSegmentsDisplaysTaskBuilder sevenSegmentsDisplaysTaskBuilder;
+        sevenSegmentsDisplaysTaskBuilder.Build(
+            GetContext().GetServices().GetRtos(),
+            GetContext().GetSevenSegmentsDisplaysContext(),
+            GetContext().GetDiagnosticsContext().GetWatchDog(),
+            GetContext().GetServices().GetGpio(), assert, log, stringUtilities,
+            timeUtilities);
 
-    ApplicationsTaskBuilder applicationsTaskBuilder;
-    applicationsTaskBuilder.Build(
-        GetContext().GetApplicationsContext(),
-        GetContext().GetI2cContext().GetInputQueue(),
-        GetContext().GetI2cContext().GetOutputQueue(),
-        GetContext().GetLedStripsContext().GetQueue(),
-        GetContext().GetPassiveBuzzerContext().GetQueue(),
-        GetContext().GetSevenSegmentsDisplaysContext().GetQueue(),
-        GetContext().GetSpiContext().GetInputQueue(),
-        GetContext().GetSpiContext().GetOutputQueue(),
-        GetContext().GetServices().GetRtos(),
-        GetContext().GetServices().GetNvs(),
-        GetContext().GetServices().GetRandom(),
-        assert,
-        containerUtilities,
-        log,
-        mathUtilities,
-        stringUtilities,
-        timeUtilities);
-}
+        SpiTaskBuilder spiTaskBuilder;
+        spiTaskBuilder.Build(
+            GetContext().GetServices().GetRtos(), GetContext().GetSpiContext(),
+            GetContext().GetDiagnosticsContext().GetWatchDog(),
+            GetContext().GetServices().GetSpi(), assert, log, stringUtilities);
 
-void Builder::BuildUtilitiesContext()
-{
-    auto& utilities = GetContext().GetUtilities();
-    utilities.SetAlgorithm(
-        std::make_unique<M90::Algorithm::Algorithm>());
+        ApplicationsTaskBuilder applicationsTaskBuilder;
+        applicationsTaskBuilder.Build(
+            GetContext().GetApplicationsContext(),
+            GetContext().GetI2cContext().GetInputQueue(),
+            GetContext().GetI2cContext().GetOutputQueue(),
+            GetContext().GetLedStripsContext().GetQueue(),
+            GetContext().GetPassiveBuzzerContext().GetQueue(),
+            GetContext().GetSevenSegmentsDisplaysContext().GetQueue(),
+            GetContext().GetSpiContext().GetInputQueue(),
+            GetContext().GetSpiContext().GetOutputQueue(),
+            GetContext().GetServices().GetRtos(),
+            GetContext().GetServices().GetNvs(),
+            GetContext().GetServices().GetRandom(), assert, containerUtilities,
+            log, mathUtilities, stringUtilities, timeUtilities);
+    }
 
-    // TimeUtilities needs to be made before Log as it is an input parameter for Assert.
-    utilities.SetTimeUtilities(
-        std::make_unique<M90::Time::TimeUtilities>());
+    void Builder::BuildUtilitiesContext()
+    {
+        auto &utilities = GetContext().GetUtilities();
+        utilities.SetAlgorithm(std::make_unique<M90::Algorithm::Algorithm>());
 
-    // Log needs to be made before Assert as it is an input parameter for Assert.
-    utilities.SetLog(
-        std::make_unique<M90::Log::Log>(utilities.GetTimeUtilities()));
-    utilities.SetAssert(
-        std::make_unique<M90::Assert::Assert>(utilities.GetLog()));
+        // TimeUtilities needs to be made before Log as it is an input parameter
+        // for Assert.
+        utilities.SetTimeUtilities(
+            std::make_unique<M90::Time::TimeUtilities>());
 
-    utilities.SetContainerUtilities(
-        std::make_unique<M90::Container::ContainerUtilities>());
-    utilities.SetStringUtilities(
-        std::make_unique<M90::String::StringUtilities>(utilities.GetAssert()));
-}
+        // Log needs to be made before Assert as it is an input parameter for
+        // Assert.
+        utilities.SetLog(
+            std::make_unique<M90::Log::Log>(utilities.GetTimeUtilities()));
+        utilities.SetAssert(
+            std::make_unique<M90::Assert::Assert>(utilities.GetLog()));
+
+        utilities.SetContainerUtilities(
+            std::make_unique<M90::Container::ContainerUtilities>());
+        utilities.SetStringUtilities(
+            std::make_unique<M90::String::StringUtilities>(
+                utilities.GetAssert()));
+    }
+} // namespace M10

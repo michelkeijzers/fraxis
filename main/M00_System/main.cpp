@@ -5,12 +5,10 @@
 #include "../M10_Composition/EspBuilder.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
 
-class Context;
-
 extern "C" void app_main(
     void)
 {
-    EspBuilder espBuilder;
+    M10::EspBuilder espBuilder;
     Orchestrator orchestrator(espBuilder);
     orchestrator.Initialize();
     orchestrator.StartTasks();

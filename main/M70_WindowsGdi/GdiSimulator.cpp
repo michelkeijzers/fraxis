@@ -52,10 +52,10 @@ int APIENTRY wWinMain(
 
     M90::Time::WindowsHighResolutionTimer timer;
 
-    WindowsBuilder windowsBuilder;
+    M10::WindowsBuilder windowsBuilder;
     Orchestrator orchestrator(windowsBuilder);
     orchestrator.Initialize();
-    Context& context = windowsBuilder.GetContext();
+    M10::Context& context = windowsBuilder.GetContext();
     M90::Assert::IAssert& assert = context.GetUtilities().GetAssert();
     _gdiScreen = new M70::GdiScreen(
         context.GetI2cContext().GetMcp23017DeviceModel(),

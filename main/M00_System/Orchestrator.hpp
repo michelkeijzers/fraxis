@@ -7,14 +7,17 @@ namespace M90::Assert
     class IAssert;
 }
 
-class Builder;
-class Context;
+namespace M10
+{
+    class Builder;
+    class Context;
+}
 
 class Orchestrator
 {
 public:
     explicit Orchestrator(
-        Builder& builder);
+        M10::Builder& builder);
 
     Orchestrator(
         const Orchestrator&) = delete;
@@ -35,9 +38,9 @@ public:
     void StartTasks();
 
 private:
-    Builder& _builder;
-    
-    Context* _context = nullptr;
+    M10::Builder& _builder;
+
+    M10::Context* _context = nullptr;
 
 #ifdef ASSERTS_ENABLED
     void ValidateDeviceSettings(

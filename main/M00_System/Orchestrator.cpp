@@ -54,7 +54,7 @@ namespace M80
 }
 
 Orchestrator::Orchestrator(
-    Builder& builder)
+    M10::Builder& builder)
 :   
     _builder(builder)
 {
@@ -86,7 +86,7 @@ void Orchestrator::ValidateDeviceSettings(
 
 void Orchestrator::InitializeServices()
 {
-    Context& contextRef = *_context;
+    M10::Context& contextRef = *_context;
 
     auto& nvs = contextRef.GetServices().GetNvs();
     nvs.Initialize();
@@ -94,7 +94,7 @@ void Orchestrator::InitializeServices()
 
 void Orchestrator::InitializeTasks()
 {
-    Context& contextRef = *_context;
+    M10::Context& contextRef = *_context;
 
     contextRef.GetApplicationsContext().Initialize();
     contextRef.GetI2cContext().Initialize();
@@ -110,7 +110,7 @@ void Orchestrator::StartTasks()
     _context->GetUtilities().GetLog().Entry(
         M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
 
-    Context& contextRef = *_context;
+    M10::Context& contextRef = *_context;
 
     contextRef.GetApplicationsContext().GetTask().GetRtosTask().Start();
     contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();

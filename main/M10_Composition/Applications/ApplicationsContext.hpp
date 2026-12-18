@@ -7,20 +7,22 @@ namespace M20
     class ApplicationsTask;
 }
 
-class ApplicationsContext
+namespace M10::Applications
 {
-public:
-    ApplicationsContext();
+    class ApplicationsContext
+    {
+      public:
+        ApplicationsContext();
 
-    ~ApplicationsContext();
+        ~ApplicationsContext();
 
-    void Initialize();
+        void Initialize();
 
-    M20::ApplicationsTask& GetTask();
+        M20::ApplicationsTask &GetTask();
 
-    void SetTask(
-        std::unique_ptr<M20::ApplicationsTask> task);
+        void SetTask(std::unique_ptr<M20::ApplicationsTask> task);
 
-private:
-    std::unique_ptr<M20::ApplicationsTask> _task;
-};
+      private:
+        std::unique_ptr<M20::ApplicationsTask> _task;
+    };
+} // namespace M10::Applications

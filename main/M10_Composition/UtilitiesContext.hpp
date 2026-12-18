@@ -38,85 +38,84 @@ namespace M90
     {
         class ITimeUtilities;
     }
-}
+} // namespace M90
 
-class UtilitiesContext
+namespace M10
 {
-public:
-    // Do not make = default.
-    UtilitiesContext();
-    
-    UtilitiesContext(
-        const UtilitiesContext&) = default;
+    class UtilitiesContext
+    {
+      public:
+        // Do not make = default.
+        UtilitiesContext();
 
-    UtilitiesContext &operator=(
-        const UtilitiesContext&) = default;
+        UtilitiesContext(const UtilitiesContext &) = default;
 
-    UtilitiesContext(
-        UtilitiesContext&&) = default;
+        UtilitiesContext &operator=(const UtilitiesContext &) = default;
 
-    UtilitiesContext &operator=(
-        UtilitiesContext&&) = default;
-    
-    // Do not make = default.
-    ~UtilitiesContext();
+        UtilitiesContext(UtilitiesContext &&) = default;
 
-    /// @name Utility setters
-    /// @brief Set methods. Some of these methods need e.g. assert or other utilities, so a single
-    /// Set methods setting all (just created) instances is not possible.
-    /// Also depending on the dependencies, the order of calling Set methods is
-    /// important.
-    /// @{
+        UtilitiesContext &operator=(UtilitiesContext &&) = default;
 
-    void SetAlgorithm(
-        std::unique_ptr<M90::Algorithm::IAlgorithm> algorithm);
+        // Do not make = default.
+        ~UtilitiesContext();
 
-    void SetAssert(
-        std::unique_ptr<M90::Assert::IAssert> assert);
+        /// @name Utility setters
+        /// @brief Set methods. Some of these methods need e.g. assert or other
+        /// utilities, so a single Set methods setting all (just created)
+        /// instances is not possible. Also depending on the dependencies, the
+        /// order of calling Set methods is important.
+        /// @{
 
-    void SetContainerUtilities(
-        std::unique_ptr<M90::Container::IContainerUtilities> containerUtilities);
+        void
+        SetAlgorithm(std::unique_ptr<M90::Algorithm::IAlgorithm> algorithm);
 
-    void SetLog(
-        std::unique_ptr<M90::Log::ILog> log);
+        void SetAssert(std::unique_ptr<M90::Assert::IAssert> assert);
 
-    void SetMathUtilities(
-        std::unique_ptr<M90::Math::IMathUtilities> mathUtilities);
+        void SetContainerUtilities(
+            std::unique_ptr<M90::Container::IContainerUtilities>
+                containerUtilities);
 
-    void SetStringUtilities(
-        std::unique_ptr<M90::String::IStringUtilities> stringUtilities);
+        void SetLog(std::unique_ptr<M90::Log::ILog> log);
 
-    void SetTimeUtilities(
-        std::unique_ptr<M90::Time::ITimeUtilities> timeUtilities);
+        void SetMathUtilities(
+            std::unique_ptr<M90::Math::IMathUtilities> mathUtilities);
 
-    /// @}
+        void SetStringUtilities(
+            std::unique_ptr<M90::String::IStringUtilities> stringUtilities);
 
-    M90::Algorithm::IAlgorithm& GetAlgorithm();
-    
-    M90::Assert::IAssert &GetAssert();
+        void SetTimeUtilities(
+            std::unique_ptr<M90::Time::ITimeUtilities> timeUtilities);
 
-    M90::Container::IContainerUtilities& GetContainerUtilities();
+        /// @}
 
-    M90::Log::ILog& GetLog();
+        M90::Algorithm::IAlgorithm &GetAlgorithm();
 
-    M90::Math::IMathUtilities& GetMathUtilities();
+        M90::Assert::IAssert &GetAssert();
 
-    M90::String::IStringUtilities& GetStringUtilities();
+        M90::Container::IContainerUtilities &GetContainerUtilities();
 
-    M90::Time::ITimeUtilities& GetTimeUtilities();
-      
-private:
-    std::unique_ptr<M90::Algorithm::IAlgorithm> _algorithm;
+        M90::Log::ILog &GetLog();
 
-    std::unique_ptr<M90::Assert::IAssert> _assert;
+        M90::Math::IMathUtilities &GetMathUtilities();
 
-    std::unique_ptr<M90::Container::IContainerUtilities> _containerUtilities;
+        M90::String::IStringUtilities &GetStringUtilities();
 
-    std::unique_ptr<M90::Log::ILog> _log;
+        M90::Time::ITimeUtilities &GetTimeUtilities();
 
-    std::unique_ptr<M90::Math::IMathUtilities> _mathUtilities;
+      private:
+        std::unique_ptr<M90::Algorithm::IAlgorithm> _algorithm;
 
-    std::unique_ptr<M90::String::IStringUtilities> _stringUtilities;
+        std::unique_ptr<M90::Assert::IAssert> _assert;
 
-    std::unique_ptr<M90::Time::ITimeUtilities> _timeUtilities;
-};
+        std::unique_ptr<M90::Container::IContainerUtilities>
+            _containerUtilities;
+
+        std::unique_ptr<M90::Log::ILog> _log;
+
+        std::unique_ptr<M90::Math::IMathUtilities> _mathUtilities;
+
+        std::unique_ptr<M90::String::IStringUtilities> _stringUtilities;
+
+        std::unique_ptr<M90::Time::ITimeUtilities> _timeUtilities;
+    };
+} // namespace M10

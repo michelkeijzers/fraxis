@@ -58,8 +58,10 @@ namespace M80
     }
 }
 
+using M10::Context;
+
 Orchestrator::Orchestrator(
-    Builder& builder)
+    M10::Builder& builder)
 :   
     _builder(builder)
 {

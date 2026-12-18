@@ -2,16 +2,16 @@
 
 #include "Builder.hpp"
 
-// Forward declarations of Context
-class Context;
-
-class WindowsBuilder : public Builder
+namespace M10
 {
-public:
-    explicit WindowsBuilder() = default;
+    class WindowsBuilder : public Builder
+    {
+      public:
+        explicit WindowsBuilder() = default;
 
-    ~WindowsBuilder() = default;
+        ~WindowsBuilder() = default;
 
-protected:
-    void BuildServicesContext() override;
-};
+      protected:
+        void BuildServicesContext() override;
+    };
+} // namespace M10

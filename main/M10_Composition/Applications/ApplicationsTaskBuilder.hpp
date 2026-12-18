@@ -1,15 +1,39 @@
 #pragma once
 
-class ApplicationsContext;
+namespace M10::Applications
+{
+    class ApplicationsContext;
+}
 class WatchDog;
 
-namespace M30::I2c { class I2cInputQueue; }
-namespace M30::I2c { class I2cOutputQueue; }
-namespace M30::LedStrips { class LedStripsQueue; }
-namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
-namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
-namespace M30::Spi { class SpiInputQueue; }
-namespace M30::Spi { class SpiOutputQueue; }
+namespace M30::I2c
+{
+    class I2cInputQueue;
+}
+namespace M30::I2c
+{
+    class I2cOutputQueue;
+}
+namespace M30::LedStrips
+{
+    class LedStripsQueue;
+}
+namespace M30::PassiveBuzzer
+{
+    class PassiveBuzzerQueue;
+}
+namespace M30::SevenSegmentsDisplays
+{
+    class SevenSegmentsDisplaysQueue;
+}
+namespace M30::Spi
+{
+    class SpiInputQueue;
+}
+namespace M30::Spi
+{
+    class SpiOutputQueue;
+}
 
 namespace M80::NvsService
 {
@@ -56,27 +80,31 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class ApplicationsTaskBuilder
+namespace M10::Applications
 {
-public:
-    ApplicationsTaskBuilder() = default;
+    class ApplicationsTaskBuilder
+    {
+      public:
+        ApplicationsTaskBuilder() = default;
 
-    void Build(
-        ApplicationsContext& applicationsContext,
-        M30::I2c::I2cInputQueue& i2cInputQueue,
-        M30::I2c::I2cOutputQueue& i2cOutputQueue,
-        M30::LedStrips::LedStripsQueue& ledStripsQueue,
-        M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
-        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-        M30::Spi::SpiInputQueue& spiInputQueue,
-        M30::Spi::SpiOutputQueue& spiOutputQueue,
-        M81::RtosService::IRtosService& rtosService,
-        M80::NvsService::INvsService& nvsService,
-        M80::RandomService::IRandomService& randomService,
-        M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::Log::ILog& log,
-        M90::Math::IMathUtilities& mathUtilities,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities);
-};
+        void Build(
+            ApplicationsContext &applicationsContext,
+            M30::I2c::I2cInputQueue &i2cInputQueue,
+            M30::I2c::I2cOutputQueue &i2cOutputQueue,
+            M30::LedStrips::LedStripsQueue &ledStripsQueue,
+            M30::PassiveBuzzer::PassiveBuzzerQueue &passiveBuzzerQueue,
+            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
+                &sevenSegmentsDisplaysQueue,
+            M30::Spi::SpiInputQueue &spiInputQueue,
+            M30::Spi::SpiOutputQueue &spiOutputQueue,
+            M81::RtosService::IRtosService &rtosService,
+            M80::NvsService::INvsService &nvsService,
+            M80::RandomService::IRandomService &randomService,
+            M90::Assert::IAssert &assert,
+            M90::Container::IContainerUtilities &containerUtilities,
+            M90::Log::ILog &log,
+            M90::Math::IMathUtilities &mathUtilities,
+            M90::String::IStringUtilities &stringUtilities,
+            M90::Time::ITimeUtilities &timeUtilities);
+    };
+} // namespace M10::Applications

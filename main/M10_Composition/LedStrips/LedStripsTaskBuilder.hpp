@@ -1,9 +1,15 @@
 #pragma once
 
-class LedStripsContext;
+namespace M10::LedStrips
+{
+    class LedStripsContext;
+}
 class WatchDog;
 class DiagnosticsManager;
-namespace M30::LedStrips { class LedStripsQueue; }
+namespace M30::LedStrips
+{
+    class LedStripsQueue;
+}
 
 namespace M40::LedStrips
 {
@@ -45,25 +51,28 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class LedStripsTaskBuilder
+namespace M10::LedStrips
 {
-public:
-    LedStripsTaskBuilder() = default;
+    class LedStripsTaskBuilder
+    {
+      public:
+        LedStripsTaskBuilder() = default;
 
-    void Build(
-        M81::RtosService::IRtosService& rtosService,
-        M80::RmtService::IRmtService& rmtService,
-        LedStripsContext& context,
-        WatchDog& watchDog,
-        M90::Algorithm::IAlgorithm& algorithm,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities);
+        void Build(
+            M81::RtosService::IRtosService &rtosService,
+            M80::RmtService::IRmtService &rmtService,
+            LedStripsContext &context, 
+            WatchDog &watchDog,
+            M90::Algorithm::IAlgorithm &algorithm,
+            M90::Assert::IAssert &assert, 
+            M90::Log::ILog &log,
+            M90::String::IStringUtilities &stringUtilities);
 
-private:
-    void CreateTask(
-        LedStripsContext& context,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-};
+      private:
+        void CreateTask(
+            LedStripsContext &context,
+            M81::RtosService::IRtosService &rtosService,
+            M90::Assert::IAssert &assert,
+            M90::Log::ILog &log);
+    };
+} // namespace M10::LedStrips

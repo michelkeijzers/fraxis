@@ -1,8 +1,14 @@
 #pragma once
 
-class DiagnosticsContext;
+namespace M10::Diagnostics
+{
+    class DiagnosticsContext;
+}
 class WatchDog;
-namespace M30::Diagnostics { class DiagnosticsQueue; }
+namespace M30::Diagnostics
+{
+    class DiagnosticsQueue;
+}
 
 namespace M81::RtosService
 {
@@ -29,24 +35,24 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class DiagnosticsTaskBuilder
+namespace M10::Diagnostics
 {
-public:
-    DiagnosticsTaskBuilder() = default;
+    class DiagnosticsTaskBuilder
+    {
+      public:
+        DiagnosticsTaskBuilder() = default;
 
-    void Build(
-        M81::RtosService::IRtosService& rtosService,
-        DiagnosticsContext& context,
-        WatchDog& watchDog,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities);
+        void Build(
+            M81::RtosService::IRtosService &rtosService,
+            DiagnosticsContext &context, WatchDog &watchDog,
+            M90::Assert::IAssert &assert, M90::Log::ILog &log,
+            M90::String::IStringUtilities &stringUtilities,
+            M90::Time::ITimeUtilities &timeUtilities);
 
-private:
-    void CreateTask(
-        DiagnosticsContext& context,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-};
+      private:
+        void CreateTask(
+            DiagnosticsContext &context,
+            M81::RtosService::IRtosService &rtosService,
+            M90::Assert::IAssert &assert, M90::Log::ILog &log);
+    };
+} // namespace M10::Diagnostics

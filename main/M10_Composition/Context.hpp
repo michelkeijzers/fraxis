@@ -1,70 +1,70 @@
 #pragma once
 
-#include "UtilitiesContext.hpp"
-#include "ServicesContext.hpp"
 #include "Applications/ApplicationsContext.hpp"
 #include "Diagnostics/DiagnosticsContext.hpp"
 #include "I2c/I2cContext.hpp"
 #include "LedStrips/LedStripsContext.hpp"
 #include "PassiveBuzzer/PassiveBuzzerContext.hpp"
+#include "ServicesContext.hpp"
 #include "SevenSegmentsDisplays/SevenSegmentsDisplaysContext.hpp"
 #include "Spi/SpiContext.hpp"
+#include "UtilitiesContext.hpp"
 #include <memory>
 
-
-class Context
+namespace M10
 {
-public:
-    Context();
+    class Context
+    {
+      public:
+        Context();
 
-    Context(
-        const Context&) = default;
+        Context(const Context &) = default;
 
-    Context& operator=(
-        const Context&) = default;
+        Context &operator=(const Context &) = default;
 
-    Context(
-        Context&&) = default;
+        Context(Context &&) = default;
 
-    Context& operator=(
-        Context&&) = default;
+        Context &operator=(Context &&) = default;
 
-    ~Context() = default;
+        ~Context() = default;
 
-    UtilitiesContext &GetUtilities();
+        UtilitiesContext &GetUtilities();
 
-    ServicesContext& GetServices();
-    
-    ApplicationsContext& GetApplicationsContext();
+        ServicesContext &GetServices();
 
-    DiagnosticsContext& GetDiagnosticsContext();
+        Applications::ApplicationsContext &GetApplicationsContext();
 
-    I2cContext& GetI2cContext();
+        Diagnostics::DiagnosticsContext &GetDiagnosticsContext();
 
-    LedStripsContext& GetLedStripsContext();
+        I2c::I2cContext &GetI2cContext();
 
-    PassiveBuzzerContext& GetPassiveBuzzerContext();
+        LedStrips::LedStripsContext &GetLedStripsContext();
 
-    SevenSegmentsDisplaysContext& GetSevenSegmentsDisplaysContext();
+        PassiveBuzzer::PassiveBuzzerContext &GetPassiveBuzzerContext();
 
-    SpiContext& GetSpiContext();
+        SevenSegmentsDisplays::SevenSegmentsDisplaysContext &
+        GetSevenSegmentsDisplaysContext();
 
-private:
-    UtilitiesContext _utilitiesContext;
+        Spi::SpiContext &GetSpiContext();
 
-    ServicesContext _servicesContext;
+      private:
+        UtilitiesContext _utilitiesContext;
 
-    ApplicationsContext _applicationsContext;
+        ServicesContext _servicesContext;
 
-    DiagnosticsContext _diagnosticsContext;
+        Applications::ApplicationsContext _applicationsContext;
 
-    I2cContext _i2cContext;
+        Diagnostics::DiagnosticsContext _diagnosticsContext;
 
-    LedStripsContext _ledStripsContext;
+        I2c::I2cContext _i2cContext;
 
-    PassiveBuzzerContext _passiveBuzzerContext;
+        LedStrips::LedStripsContext _ledStripsContext;
 
-    SevenSegmentsDisplaysContext _sevenSegmentsDisplaysContext;
+        PassiveBuzzer::PassiveBuzzerContext _passiveBuzzerContext;
 
-    SpiContext _spiContext;
-};
+        SevenSegmentsDisplays::SevenSegmentsDisplaysContext
+            _sevenSegmentsDisplaysContext;
+
+        Spi::SpiContext _spiContext;
+    };
+} // namespace M10

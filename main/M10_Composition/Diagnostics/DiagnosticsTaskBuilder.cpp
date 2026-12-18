@@ -1,89 +1,72 @@
 #include "DiagnosticsTaskBuilder.hpp"
-#include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueReader.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
+#include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
-#include "DiagnosticsContext.hpp"
-#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
+#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M90_Utilities/Log/ILog.hpp"
+#include "DiagnosticsContext.hpp"
 #include <memory>
 #include <utility>
 
-void DiagnosticsTaskBuilder::Build(
-    M81::RtosService::IRtosService& rtosService,
-    DiagnosticsContext& context,
-    WatchDog& watchDog,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::String::IStringUtilities& stringUtilities,
-    M90::Time::ITimeUtilities& timeUtilities)
+namespace M10::Diagnostics
 {
-    (void)watchDog; // TODO
+    void DiagnosticsTaskBuilder::Build(
+        M81::RtosService::IRtosService &rtosService,
+        DiagnosticsContext &context, 
+        WatchDog &watchDog,
+        M90::Assert::IAssert &assert, 
+        M90::Log::ILog &log,
+        M90::String::IStringUtilities &stringUtilities,
+        M90::Time::ITimeUtilities &timeUtilities)
+    {
+        (void)watchDog; // TODO
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
-        M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
-        M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.SetQueue(std::make_unique<M30::Diagnostics::DiagnosticsQueue>(*rtosQueue));
-    context.SetRtosQueue(std::move(rtosQueue));
+        std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
+            rtosService.CreateQueue(
+                M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
+                M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
+        context.SetQueue(
+            std::make_unique<M30::Diagnostics::DiagnosticsQueue>(*rtosQueue));
+        context.SetRtosQueue(std::move(rtosQueue));
 
-    context.SetDiagnosticsManager(
-        std::make_unique<DiagnosticsManager>(
-            assert,
-            stringUtilities));
+        context.SetDiagnosticsManager(
+            std::make_unique<DiagnosticsManager>(assert, stringUtilities));
 
-    context.SetQueueReader(
-        std::make_unique<DiagnosticsQueueReader>(
-            context.GetQueue(),
-            context.GetWatchDog(),
-            context.GetDiagnosticsManager(),
-            assert,
-            log,
-            stringUtilities));
+        context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
+            context.GetQueue(), context.GetWatchDog(),
+            context.GetDiagnosticsManager(), assert, log, stringUtilities));
 
-    context.SetQueueWriter(
-        std::make_unique<DiagnosticsQueueWriter>(
-            context.GetQueue(),
-            assert,
-            log,
-            stringUtilities));
+        context.SetQueueWriter(std::make_unique<DiagnosticsQueueWriter>(
+            context.GetQueue(), assert, log, stringUtilities));
 
-    context.SetWatchDog(
-        std::make_unique<WatchDog>(
-            context.GetDiagnosticsManager(),
-            timeUtilities));
+        context.SetWatchDog(std::make_unique<WatchDog>(
+            context.GetDiagnosticsManager(), timeUtilities));
 
-    log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
+        log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
 
-    CreateTask(context, rtosService, assert, log);
-}
+        CreateTask(context, rtosService, assert, log);
+    }
 
-void DiagnosticsTaskBuilder::CreateTask(
-    DiagnosticsContext& context,
-    M81::RtosService::IRtosService& rtosService,
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log)
-{
-    constexpr const char* TASK_NAME = "Diagnostics Task";
-    constexpr uint16_t TASK_STACK_SIZE = 4096;
-    constexpr uint8_t TASK_PRIORITY = 3;
-    constexpr uint8_t TASK_CORE = 1;
+    void DiagnosticsTaskBuilder::CreateTask(
+        DiagnosticsContext &context,
+        M81::RtosService::IRtosService &rtosService,
+        M90::Assert::IAssert &assert, M90::Log::ILog &log)
+    {
+        constexpr const char *TASK_NAME = "Diagnostics Task";
+        constexpr uint16_t TASK_STACK_SIZE = 4096;
+        constexpr uint8_t TASK_PRIORITY = 3;
+        constexpr uint8_t TASK_CORE = 1;
 
-    context.SetTask(
-        std::make_unique<DiagnosticsTask>(
-            context.GetWatchDog(),
-            context.GetQueueReader(),
-            assert,
-            log));
+        context.SetTask(std::make_unique<DiagnosticsTask>(
+            context.GetWatchDog(), context.GetQueueReader(), assert, log));
 
-    M81::RtosTask::IRtosTask* ledStripsRtosTask = rtosService.CreateTask(
-        DiagnosticsTask::TaskEntry,
-        TASK_NAME,
-        TASK_STACK_SIZE,
-        TASK_PRIORITY,
-        TASK_CORE,
-        &(context.GetTask()));
+        M81::RtosTask::IRtosTask *ledStripsRtosTask = rtosService.CreateTask(
+            DiagnosticsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
+            TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
 
-    context.GetTask().SetRtosTask(*ledStripsRtosTask);
-}
+        context.GetTask().SetRtosTask(*ledStripsRtosTask);
+    }
+} // namespace M10::Diagnostics

@@ -1,9 +1,20 @@
 #pragma once
 
-class I2cContext;
+namespace M10::I2c
+{
+    class I2cContext;
+}
+
 class WatchDog;
-namespace M30::I2c { class I2cInputQueue; }
-namespace M30::I2c { class I2cOutputQueue; }
+
+namespace M30::I2c
+{
+    class I2cInputQueue;
+}
+namespace M30::I2c
+{
+    class I2cOutputQueue;
+}
 
 namespace M80::GpioService
 {
@@ -45,27 +56,28 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class I2cTaskBuilder
+namespace M10::I2c
 {
-public:
-    I2cTaskBuilder() = default;
+    class I2cTaskBuilder
+    {
+      public:
+        I2cTaskBuilder() = default;
 
-    void Build(
-        I2cContext& context,
-        WatchDog& watchDog,
-        M80::GpioService::IGpioService& gpioService,
-        M80::I2cService::II2cService& i2cService,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities);
+        void Build(
+            I2cContext &context, WatchDog &watchDog,
+            M80::GpioService::IGpioService &gpioService,
+            M80::I2cService::II2cService &i2cService,
+            M81::RtosService::IRtosService &rtosService,
+            M90::Assert::IAssert &assert,
+            M90::Container::IContainerUtilities &containerUtilities,
+            M90::Log::ILog &log,
+            M90::String::IStringUtilities &stringUtilities,
+            M90::Time::ITimeUtilities &timeUtilities);
 
-private:
-    void CreateTask(
-        I2cContext& context,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-};
+      private:
+        void CreateTask(
+            I2cContext &context,
+            M81::RtosService::IRtosService &rtosService,
+            M90::Assert::IAssert &assert, M90::Log::ILog &log);
+    };
+} // namespace M10::I2c

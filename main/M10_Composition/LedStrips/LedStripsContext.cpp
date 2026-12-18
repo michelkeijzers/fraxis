@@ -8,128 +8,130 @@
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
-LedStripsContext::LedStripsContext()
-:
-    _task(nullptr),
-    _queue(nullptr),
-    _rtosQueue(nullptr),
-    _queueReader(nullptr),
-    _model(nullptr),
-    _deviceModel(nullptr),
-    _ws2812Rmt(nullptr),
-    _deviceDriver(nullptr),
-    _taskDeviceDriversDelegate(nullptr)
+namespace M10::LedStrips
 {
-    // No functionality required.
-}
+    LedStripsContext::LedStripsContext()
+    :
+        _task(nullptr),
+        _queue(nullptr), 
+        _rtosQueue(nullptr),
+        _queueReader(nullptr), 
+        _model(nullptr),
+        _deviceModel(nullptr),
+        _ws2812Rmt(nullptr), 
+        _deviceDriver(nullptr),
+        _taskDeviceDriversDelegate(nullptr)
+    {
+        // No functionality required.
+    }
 
-LedStripsContext::~LedStripsContext() = default;
+    LedStripsContext::~LedStripsContext() = default;
 
-void LedStripsContext::Initialize()
-{
-    GetDeviceModel().Initialize();
-    GetWs2812Rmt().Initialize();
-    _deviceDriver.get()->Initialize();
-    GetTaskDeviceDriversDelegate().Initialize();
-}
+    void LedStripsContext::Initialize()
+    {
+        GetDeviceModel().Initialize();
+        GetWs2812Rmt().Initialize();
+        _deviceDriver.get()->Initialize();
+        GetTaskDeviceDriversDelegate().Initialize();
+    }
 
-LedStripsTask& LedStripsContext::GetTask()
-{
-    return *_task;
-}
+    LedStripsTask &LedStripsContext::GetTask() 
+    {
+        return *_task; 
+    }
 
-void LedStripsContext::SetTask(
-    std::unique_ptr<LedStripsTask> task)
-{
-    _task = std::move(task);
-}
+    void LedStripsContext::SetTask(std::unique_ptr<LedStripsTask> task)
+    {
+        _task = std::move(task);
+    }
 
-M30::LedStrips::LedStripsQueue& LedStripsContext::GetQueue()
-{
-    return *_queue;
-}
+    M30::LedStrips::LedStripsQueue &LedStripsContext::GetQueue()
+    {
+        return *_queue;
+    }
 
-void LedStripsContext::SetQueue(
-    std::unique_ptr<M30::LedStrips::LedStripsQueue> queue)
-{
-    _queue = std::move(queue);
-}
+    void LedStripsContext::SetQueue(
+        std::unique_ptr<M30::LedStrips::LedStripsQueue> queue)
+    {
+        _queue = std::move(queue);
+    }
 
-void LedStripsContext::SetRtosQueue(
-    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
-{
-    _rtosQueue = std::move(queue);
-}
+    void LedStripsContext::SetRtosQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
+    {
+        _rtosQueue = std::move(queue);
+    }
 
-M40::LedStrips::LedStripsQueueReader& LedStripsContext::GetQueueReader()
-{
-    return *_queueReader;
-}
+    M40::LedStrips::LedStripsQueueReader &LedStripsContext::GetQueueReader()
+    {
+        return *_queueReader;
+    }
 
-void LedStripsContext::SetQueueReader(
-    std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader)
-{
-    _queueReader = std::move(queueReader);
-}
+    void LedStripsContext::SetQueueReader(
+        std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader)
+    {
+        _queueReader = std::move(queueReader);
+    }
 
-M40::LedStrips::LedStripsDomainModel& LedStripsContext::GetModel()
-{
-    return *_model;
-}
+    M40::LedStrips::LedStripsDomainModel &LedStripsContext::GetModel()
+    {
+        return *_model;
+    }
 
-void LedStripsContext::SetModel(
-    std::unique_ptr < M40::LedStrips::LedStripsDomainModel> model)
-{
-    _model = std::move(model);
-}
+    void LedStripsContext::SetModel(
+        std::unique_ptr<M40::LedStrips::LedStripsDomainModel> model)
+    {
+        _model = std::move(model);
+    }
 
-M50::IDeviceModel& LedStripsContext::GetDeviceModel()
-{
-    return *_deviceModel;
-}
+    M50::IDeviceModel &LedStripsContext::GetDeviceModel()
+    {
+        return *_deviceModel;
+    }
 
-M50::Ws28xx::IWs28xxDeviceModel& LedStripsContext::GetWs28xxDeviceModel()
-{
-    return *_deviceModel;
-}
+    M50::Ws28xx::IWs28xxDeviceModel &LedStripsContext::GetWs28xxDeviceModel()
+    {
+        return *_deviceModel;
+    }
 
-void LedStripsContext::SetDeviceModel(
-    std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel)
-{
-    _deviceModel = std::move(deviceModel);
-}
+    void LedStripsContext::SetDeviceModel(
+        std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel)
+    {
+        _deviceModel = std::move(deviceModel);
+    }
 
-M60::Ws28xx::Ws2812Rmt& LedStripsContext::GetWs2812Rmt()
-{
-    return *_ws2812Rmt;
-}
+    M60::Ws28xx::Ws2812Rmt &LedStripsContext::GetWs2812Rmt()
+    {
+        return *_ws2812Rmt;
+    }
 
-void LedStripsContext::SetWs2812Rmt(
-    std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt)
-{
-    _ws2812Rmt = std::move(ws2812Rmt);
-}
+    void LedStripsContext::SetWs2812Rmt(
+        std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt)
+    {
+        _ws2812Rmt = std::move(ws2812Rmt);
+    }
 
-M60::Ws28xx::IWs28xxDeviceDriver& LedStripsContext::GetDeviceDriver()
-{
-    return *_deviceDriver;
-}
+    M60::Ws28xx::IWs28xxDeviceDriver &LedStripsContext::GetDeviceDriver()
+    {
+        return *_deviceDriver;
+    }
 
-void LedStripsContext::SetDeviceDriver(
-    std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver)
-{
-    _deviceDriver = std::move(deviceDriver);
-}
+    void LedStripsContext::SetDeviceDriver(
+        std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver)
+    {
+        _deviceDriver = std::move(deviceDriver);
+    }
 
-M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate&
+    M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate &
     LedStripsContext::GetTaskDeviceDriversDelegate()
-{
-    return *_taskDeviceDriversDelegate;
-}
+    {
+        return *_taskDeviceDriversDelegate;
+    }
 
-void LedStripsContext::SetTaskDeviceDriversDelegate(
-    std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
-        taskDeviceDriversDelegate)
-{
-    _taskDeviceDriversDelegate = std::move(taskDeviceDriversDelegate);
-}
+    void LedStripsContext::SetTaskDeviceDriversDelegate(
+        std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
+            taskDeviceDriversDelegate)
+    {
+        _taskDeviceDriversDelegate = std::move(taskDeviceDriversDelegate);
+    }
+} // namespace M10::LedStrips

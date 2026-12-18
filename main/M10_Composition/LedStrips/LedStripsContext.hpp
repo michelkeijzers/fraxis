@@ -10,13 +10,16 @@ namespace M81::RtosQueue
 
 class LedStripsTask;
 
-namespace M30::LedStrips { class LedStripsQueue; }
+namespace M30::LedStrips
+{
+    class LedStripsQueue;
+}
 
 namespace M40::LedStrips
 {
     class LedStripsQueueReader;
     class LedStripsDomainModel;
-}
+} // namespace M40::LedStrips
 
 namespace M50
 {
@@ -27,7 +30,7 @@ namespace M50::Ws28xx
 {
     class IWs28xxDeviceModel;
     class Ws28xxDeviceModel;
-}
+} // namespace M50::Ws28xx
 
 namespace M60::Ws28xx
 {
@@ -35,87 +38,88 @@ namespace M60::Ws28xx
     class Ws2812Rmt;
     class Ws28xxDeviceDriver;
     class Ws28xxTaskDeviceDriversDelegate;
-}
+} // namespace M60::Ws28xx
 
 namespace M80::RmtService
 {
     class IRmtService;
     class Rmt;
-}
+} // namespace M80::RmtService
 
 /// @brief Led strips context.
 /// @rema
-class LedStripsContext
+namespace M10::LedStrips
 {
-public:
-    LedStripsContext();
+    class LedStripsContext
+    {
+      public:
+        LedStripsContext();
 
-    ~LedStripsContext();
+        ~LedStripsContext();
 
-    void Initialize();
+        void Initialize();
 
-    LedStripsTask& GetTask();
+        LedStripsTask &GetTask();
 
-    void SetTask(
-        std::unique_ptr<LedStripsTask> task);
+        void SetTask(std::unique_ptr<LedStripsTask> task);
 
-    M30::LedStrips::LedStripsQueue& GetQueue();
+        M30::LedStrips::LedStripsQueue &GetQueue();
 
-    void SetQueue(
-        std::unique_ptr<M30::LedStrips::LedStripsQueue> queue);
+        void SetQueue(std::unique_ptr<M30::LedStrips::LedStripsQueue> queue);
 
-    void SetRtosQueue(
-        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+        void SetRtosQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-    M40::LedStrips::LedStripsQueueReader& GetQueueReader();
+        M40::LedStrips::LedStripsQueueReader &GetQueueReader();
 
-    void SetQueueReader(
-        std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader);
+        void SetQueueReader(
+            std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader);
 
-    M40::LedStrips::LedStripsDomainModel& GetModel();
+        M40::LedStrips::LedStripsDomainModel &GetModel();
 
-    void SetModel(
-        std::unique_ptr < M40::LedStrips::LedStripsDomainModel> model);
+        void
+        SetModel(std::unique_ptr<M40::LedStrips::LedStripsDomainModel> model);
 
-    M50::IDeviceModel& GetDeviceModel();
+        M50::IDeviceModel &GetDeviceModel();
 
-    M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel();
+        M50::Ws28xx::IWs28xxDeviceModel &GetWs28xxDeviceModel();
 
-    void SetDeviceModel(
-        std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel);
+        void SetDeviceModel(
+            std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel);
 
-    M60::Ws28xx::Ws2812Rmt& GetWs2812Rmt();
+        M60::Ws28xx::Ws2812Rmt &GetWs2812Rmt();
 
-    void SetWs2812Rmt(
-        std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt);
+        void SetWs2812Rmt(std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt);
 
-    M60::Ws28xx::IWs28xxDeviceDriver& GetDeviceDriver();
+        M60::Ws28xx::IWs28xxDeviceDriver &GetDeviceDriver();
 
-    void SetDeviceDriver(
-        std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver);
+        void SetDeviceDriver(
+            std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver);
 
-    M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& GetTaskDeviceDriversDelegate();
+        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate &
+        GetTaskDeviceDriversDelegate();
 
-    void SetTaskDeviceDriversDelegate(
+        void SetTaskDeviceDriversDelegate(
+            std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
+                taskDeviceDriversDelegate);
+
+      private:
+        std::unique_ptr<LedStripsTask> _task;
+
+        std::unique_ptr<M30::LedStrips::LedStripsQueue> _queue;
+
+        std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
+
+        std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _queueReader;
+
+        std::unique_ptr<M40::LedStrips::LedStripsDomainModel> _model;
+
+        std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> _deviceModel;
+
+        std::unique_ptr<M60::Ws28xx::Ws2812Rmt> _ws2812Rmt;
+
+        std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _deviceDriver;
+
         std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
-            taskDeviceDriversDelegate);
-
-private:
-    std::unique_ptr<LedStripsTask> _task;
-
-    std::unique_ptr<M30::LedStrips::LedStripsQueue> _queue;
-
-    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
-
-    std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _queueReader;
-
-    std::unique_ptr<M40::LedStrips::LedStripsDomainModel> _model;
-
-    std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> _deviceModel;
-
-    std::unique_ptr<M60::Ws28xx::Ws2812Rmt> _ws2812Rmt;
-
-    std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _deviceDriver;
-
-    std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate> _taskDeviceDriversDelegate;
-};
+            _taskDeviceDriversDelegate;
+    };
+} // namespace M10::LedStrips

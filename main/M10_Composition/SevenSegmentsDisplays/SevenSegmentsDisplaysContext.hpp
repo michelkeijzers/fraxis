@@ -5,18 +5,21 @@
 #include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModelArray.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModelArray.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriverArray.hpp"
-#include <memory>
 #include <array>
+#include <memory>
 
 class SevenSegmentsDisplaysTask;
 
-namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
+namespace M30::SevenSegmentsDisplays
+{
+    class SevenSegmentsDisplaysQueue;
+}
 
 namespace M40::SevenSegmentsDisplays
 {
     class SevenSegmentsDisplaysQueueReader;
     class Tm1637DomainModel;
-}
+} // namespace M40::SevenSegmentsDisplays
 
 namespace M50
 {
@@ -27,14 +30,14 @@ namespace M50::SevenSegmentsDisplays
 {
     class ITm1637DeviceModel;
     class Tm1637DeviceModel;
-}
+} // namespace M50::SevenSegmentsDisplays
 
 namespace M60::SevenSegmentsDisplays
 {
     class ITm1637DeviceDriver;
     class Tm1637DeviceDriver;
     class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
-}
+} // namespace M60::SevenSegmentsDisplays
 
 namespace M81::RtosQueue
 {
@@ -43,85 +46,91 @@ namespace M81::RtosQueue
 
 /// @brief Led strips context.
 /// @rema
-class SevenSegmentsDisplaysContext
+namespace M10::SevenSegmentsDisplays
 {
-public:
-    SevenSegmentsDisplaysContext();
+    class SevenSegmentsDisplaysContext
+    {
+      public:
+        SevenSegmentsDisplaysContext();
 
-    ~SevenSegmentsDisplaysContext();
+        ~SevenSegmentsDisplaysContext();
 
-    void Initialize();
+        void Initialize();
 
-    SevenSegmentsDisplaysTask& GetTask();
+        SevenSegmentsDisplaysTask &GetTask();
 
-    void SetTask(
-        std::unique_ptr<SevenSegmentsDisplaysTask> task);
+        void SetTask(std::unique_ptr<SevenSegmentsDisplaysTask> task);
 
-    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& GetQueue();
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue &GetQueue();
 
-    void SetQueue(
-        std::unique_ptr<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue> queue);
+        void SetQueue(
+            std::unique_ptr<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue> queue);
 
-    void SetRtosQueue(
-        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+        void SetRtosQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-    M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& GetQueueReader();
+        M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& GetQueueReader();
 
-    void SetQueueReader(
-        std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> queueReader);
+        void SetQueueReader(
+            std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>
+                queueReader);
 
-    M40::SevenSegmentsDisplays::Tm1637DomainModel& GetModel(
-        M30::Types::ETm1637Id tm1637Id);
+        M40::SevenSegmentsDisplays::Tm1637DomainModel& GetModel(M30::Types::ETm1637Id tm1637Id);
 
-    M40::SevenSegmentsDisplays::Tm1637DomainModelArray& GetModels();
+        M40::SevenSegmentsDisplays::Tm1637DomainModelArray &GetModels();
 
-    void SetModel(
-        M30::Types::ETm1637Id tm1637id,
-        std::unique_ptr < M40::SevenSegmentsDisplays::Tm1637DomainModel> model);
+        void SetModel(
+            M30::Types::ETm1637Id tm1637id,
+            std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637DomainModel> model);
 
-    M50::IDeviceModel& GetDeviceModel(
-        M30::Types::ETm1637Id tm1637id);
+        M50::IDeviceModel &GetDeviceModel(M30::Types::ETm1637Id tm1637id);
 
-    M50::SevenSegmentsDisplays::ITm1637DeviceModel& GetTm1637DeviceModel(
-        M30::Types::ETm1637Id tm1637id);
+        M50::SevenSegmentsDisplays::ITm1637DeviceModel &
+        GetTm1637DeviceModel(M30::Types::ETm1637Id tm1637id);
 
-    M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& GetTm1637DeviceModels();
+        M50::SevenSegmentsDisplays::Tm1637DeviceModelArray &
+        GetTm1637DeviceModels();
 
-    void SetDeviceModel(
-        M30::Types::ETm1637Id tm1637id,
-        std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel> deviceModel);
+        void SetDeviceModel(
+            M30::Types::ETm1637Id tm1637id,
+            std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel>
+                deviceModel);
 
-    M60::SevenSegmentsDisplays::ITm1637DeviceDriver& GetDeviceDriver(
-        M30::Types::ETm1637Id tm1637id);
+        M60::SevenSegmentsDisplays::ITm1637DeviceDriver &
+        GetDeviceDriver(M30::Types::ETm1637Id tm1637id);
 
-    M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray& GetDeviceDrivers();
+        M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray &GetDeviceDrivers();
 
-    void SetDeviceDriver(
-        M30::Types::ETm1637Id tm1637id,
-        std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver> deviceDriver);
+        void SetDeviceDriver(
+            M30::Types::ETm1637Id tm1637id,
+            std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>
+                deviceDriver);
 
-    M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
-        GetTaskDeviceDriversDelegate();
+        M60::SevenSegmentsDisplays::
+            SevenSegmentsDisplaysTaskDeviceDriversDelegate &
+            GetTaskDeviceDriversDelegate();
 
-    void SetTaskDeviceDriversDelegate(
-        std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate>
-            taskDeviceDriversDelegate);
+        void SetTaskDeviceDriversDelegate(
+            std::unique_ptr<M60::SevenSegmentsDisplays::
+                SevenSegmentsDisplaysTaskDeviceDriversDelegate> taskDeviceDriversDelegate);
 
-private:
-    std::unique_ptr<SevenSegmentsDisplaysTask> _task;
+      private:
+        std::unique_ptr<SevenSegmentsDisplaysTask> _task;
 
-    std::unique_ptr<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue> _queue;
+        std::unique_ptr<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue>
+            _queue;
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
+        std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 
-    std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> _queueReader;
+        std::unique_ptr<
+            M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> _queueReader;
 
-    M40::SevenSegmentsDisplays::Tm1637DomainModelArray _models;
+        M40::SevenSegmentsDisplays::Tm1637DomainModelArray _models;
 
-    M50::SevenSegmentsDisplays::Tm1637DeviceModelArray _deviceModels;
+        M50::SevenSegmentsDisplays::Tm1637DeviceModelArray _deviceModels;
 
-    M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray _deviceDrivers; 
+        M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray _deviceDrivers;
 
-    std::unique_ptr<M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate> 
-        _taskDeviceDriversDelegate;
-};
+        std::unique_ptr<M60::SevenSegmentsDisplays::
+            SevenSegmentsDisplaysTaskDeviceDriversDelegate> _taskDeviceDriversDelegate;
+    };
+} // namespace M10::SevenSegmentsDisplays

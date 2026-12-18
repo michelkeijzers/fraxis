@@ -4,30 +4,26 @@
 
 #include "Builder.hpp"
 
-// Forward declarations of Context
-class Context;
-
-class EspBuilder : public Builder
+namespace M10
 {
-public:
-    EspBuilder() = default;
+    class EspBuilder : public Builder
+    {
+      public:
+        EspBuilder() = default;
 
-    EspBuilder(
-        const EspBuilder&) = delete;
+        EspBuilder(const EspBuilder &) = delete;
 
-    EspBuilder& operator=(
-        const EspBuilder&) = delete;
-    
-    EspBuilder(
-        EspBuilder&&) = delete;
-    
-    EspBuilder& operator=(
-        EspBuilder&&) = delete;
-    
-    ~EspBuilder() override = default;
+        EspBuilder &operator=(const EspBuilder &) = delete;
 
-protected:
-    void BuildServicesContext() override;
-};
+        EspBuilder(EspBuilder &&) = delete;
+
+        EspBuilder &operator=(EspBuilder &&) = delete;
+
+        ~EspBuilder() override = default;
+
+      protected:
+        void BuildServicesContext() override;
+    };
+} // namespace M10
 
 #endif // ESP_PLATFORM

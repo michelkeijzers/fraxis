@@ -4,8 +4,14 @@
 #include <memory>
 
 class DiagnosticsManager;
-namespace M30::I2c { class I2cInputQueue; }
-namespace M30::I2c { class I2cOutputQueue; }
+namespace M30::I2c
+{
+    class I2cInputQueue;
+}
+namespace M30::I2c
+{
+    class I2cOutputQueue;
+}
 
 namespace M40::I2c
 {
@@ -14,13 +20,13 @@ namespace M40::I2c
     class IoPinsDomainModel;
     class Lcd2004DomainModel;
     class DateTimeDomainModel;
-}
+} // namespace M40::I2c
 
 namespace M50::I2c
 {
     class IMcp23017DeviceModel;
     class ILcd2004DeviceModel;
-}
+} // namespace M50::I2c
 
 namespace M60::I2c
 {
@@ -72,34 +78,33 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class Builder
+namespace M10
 {
-public:
-    explicit Builder();
+    class Builder
+    {
+      public:
+        explicit Builder();
 
-    Builder(
-        const Builder&) = delete;
-    
-    Builder& operator=(
-        const Builder&) = delete;
-    
-    Builder(
-        Builder&&) = delete;
-    
-    Builder& operator=(
-        Builder&&) = delete;
+        Builder(const Builder &) = delete;
 
-    virtual ~Builder() = default;
+        Builder &operator=(const Builder &) = delete;
 
-    Context& GetContext();
-    
-    void Build();
+        Builder(Builder &&) = delete;
 
-protected:
-    virtual void BuildUtilitiesContext();
+        Builder &operator=(Builder &&) = delete;
 
-    virtual void BuildServicesContext() = 0;
+        virtual ~Builder() = default;
 
-private:
-    std::unique_ptr<Context> _context;
-};
+        Context &GetContext();
+
+        void Build();
+
+      protected:
+        virtual void BuildUtilitiesContext();
+
+        virtual void BuildServicesContext() = 0;
+
+      private:
+        std::unique_ptr<Context> _context;
+    };
+} // namespace M10

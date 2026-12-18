@@ -5,13 +5,16 @@
 
 class PassiveBuzzerTask;
 
-namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
+namespace M30::PassiveBuzzer
+{
+    class PassiveBuzzerQueue;
+}
 
 namespace M40::PassiveBuzzer
 {
     class PassiveBuzzerQueueReader;
     class PassiveBuzzerDomainModel;
-}
+} // namespace M40::PassiveBuzzer
 
 namespace M50
 {
@@ -21,84 +24,96 @@ namespace M50
 namespace M50::PassiveBuzzer
 {
     class PassiveBuzzerDeviceModel;
-}   
+}
 
 namespace M60::PassiveBuzzer
 {
     class PassiveBuzzerDeviceDriver;
     class PassiveBuzzerTaskDeviceDriversDelegate;
-}
+} // namespace M60::PassiveBuzzer
 
 namespace M81::RtosQueue
 {
     class RtosQueue;
 }
 
-class PassiveBuzzerContext
+namespace M10::PassiveBuzzer
 {
-public:
-    PassiveBuzzerContext();
+    class PassiveBuzzerContext
+    {
+      public:
+        PassiveBuzzerContext();
 
-    ~PassiveBuzzerContext() = default;
+        ~PassiveBuzzerContext() = default;
 
-    void Initialize();
+        void Initialize();
 
-    PassiveBuzzerTask& GetTask();
+        PassiveBuzzerTask &GetTask();
 
-    void SetTask(
-        std::unique_ptr<PassiveBuzzerTask> task);
+        void SetTask(std::unique_ptr<PassiveBuzzerTask> task);
 
-    M30::PassiveBuzzer::PassiveBuzzerQueue& GetQueue();
+        M30::PassiveBuzzer::PassiveBuzzerQueue &GetQueue();
 
-    void SetQueue(
-        std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> queue);
+        void
+        SetQueue(std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> queue);
 
-    void SetRtosQueue(
-        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+        void SetRtosQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-    M40::PassiveBuzzer::PassiveBuzzerQueueReader& GetQueueReader();
+        M40::PassiveBuzzer::PassiveBuzzerQueueReader &GetQueueReader();
 
-    void SetQueueReader(
-        std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> queueReader);
+        void SetQueueReader(
+            std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader>
+                queueReader);
 
-    M40::PassiveBuzzer::PassiveBuzzerDomainModel& GetModel();
+        M40::PassiveBuzzer::PassiveBuzzerDomainModel &GetModel();
 
-    void SetModel(
-        std::unique_ptr < M40::PassiveBuzzer::PassiveBuzzerDomainModel> model);
+        void
+        SetModel(std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel>
+                     model);
 
-    M50::IDeviceModel& GetDeviceModel();
+        M50::IDeviceModel &GetDeviceModel();
 
-    M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetPassiveBuzzerDeviceModel();
+        M50::PassiveBuzzer::IPassiveBuzzerDeviceModel &
+        GetPassiveBuzzerDeviceModel();
 
-    void SetDeviceModel(
-        std::unique_ptr < M50::PassiveBuzzer::PassiveBuzzerDeviceModel> deviceModel);
+        void SetDeviceModel(
+            std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>
+                deviceModel);
 
-    M60::PassiveBuzzer::PassiveBuzzerDeviceDriver& GetDeviceDriver();
+        M60::PassiveBuzzer::PassiveBuzzerDeviceDriver &GetDeviceDriver();
 
-    void SetDeviceDriver(
-        std::unique_ptr <M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> deviceDriver);
+        void SetDeviceDriver(
+            std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>
+                deviceDriver);
 
-    M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate& GetTaskDeviceDriversDelegate();
+        M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
+            GetTaskDeviceDriversDelegate();
 
-    void SetTaskDeviceDriversDelegate(
-        std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>
-            taskDeviceDriversDelegate);
+        void SetTaskDeviceDriversDelegate(
+            std::unique_ptr<
+                M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>
+                taskDeviceDriversDelegate);
 
-private:
-    std::unique_ptr<PassiveBuzzerTask> _task;
+      private:
+        std::unique_ptr<PassiveBuzzerTask> _task;
 
-    std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> _queue;
+        std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> _queue;
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
+        std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> _queueReader;
+        std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader>
+            _queueReader;
 
-    std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel> _model;
+        std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel> _model;
 
-    std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel> _deviceModel;
+        std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>
+            _deviceModel;
 
-    std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver> _deviceDriver;
+        std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>
+            _deviceDriver;
 
-    std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>
-        _taskDeviceDriversDelegate = nullptr;
-};
+        std::unique_ptr<
+            M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>
+            _taskDeviceDriversDelegate = nullptr;
+    };
+} // namespace M10::PassiveBuzzer

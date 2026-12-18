@@ -2,10 +2,16 @@
 
 #include "../../M30_Messages/Types.hpp"
 
-class SevenSegmentsDisplaysContext;
+namespace M10::SevenSegmentsDisplays
+{
+    class SevenSegmentsDisplaysContext;
+}
 class WatchDog;
 class DiagnosticsManager;
-namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
+namespace M30::SevenSegmentsDisplays
+{
+    class SevenSegmentsDisplaysQueue;
+}
 
 namespace M40::SevenSegmentsDisplays
 {
@@ -47,29 +53,32 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
-class SevenSegmentsDisplaysTaskBuilder
+namespace M10::SevenSegmentsDisplays
 {
-public:
-    SevenSegmentsDisplaysTaskBuilder() = default;
+    class SevenSegmentsDisplaysTaskBuilder
+    {
+      public:
+        SevenSegmentsDisplaysTaskBuilder() = default;
 
-    void Build(
-        M81::RtosService::IRtosService& rtosService,
-        SevenSegmentsDisplaysContext& context,
-        WatchDog& watchDog,
-        M80::GpioService::IGpioService& gpioService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities);
+        void Build(
+            M81::RtosService::IRtosService &rtosService,
+            SevenSegmentsDisplaysContext &context, 
+            WatchDog &watchDog,
+            M80::GpioService::IGpioService &gpioService,
+            M90::Assert::IAssert &assert, 
+            M90::Log::ILog &log,
+            M90::String::IStringUtilities &stringUtilities,
+            M90::Time::ITimeUtilities &timeUtilities);
 
-private:
-    void CreateTask(
-        SevenSegmentsDisplaysContext& context,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
+      private:
+        void CreateTask(
+            SevenSegmentsDisplaysContext &context,
+            M81::RtosService::IRtosService &rtosService,
+            M90::Assert::IAssert &assert, 
+            M90::Log::ILog &log);
 
-    uint8_t GetDataPin(
-        M90::Assert::IAssert& assert,
-        M30::Types::ETm1637Id) const;
-};
+        uint8_t GetDataPin(
+            M90::Assert::IAssert &assert,
+            M30::Types::ETm1637Id) const;
+    };
+} // namespace M10::SevenSegmentsDisplays

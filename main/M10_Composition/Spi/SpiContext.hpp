@@ -8,14 +8,20 @@
 
 class SpiTask;
 
-namespace M30::Spi { class SpiInputQueue; }
-namespace M30::Spi { class SpiOutputQueue; }
+namespace M30::Spi
+{
+    class SpiInputQueue;
+}
+namespace M30::Spi
+{
+    class SpiOutputQueue;
+}
 
 namespace M40::SpiService
 {
     class SpiQueueReader;
     class Spi;
-}
+} // namespace M40::SpiService
 
 namespace M50
 {
@@ -26,106 +32,107 @@ namespace M50::SpiService
 {
     class IMicroSdCardDeviceModel;
     class MicroSdCardDeviceModel;
-}   
+} // namespace M50::SpiService
 
 namespace M60::SpiService
 {
     class SpiDeviceDriver;
     class MicroSdCardDeviceDriver;
     class SpiTaskDeviceDriversDelegate;
-}
+} // namespace M60::SpiService
 
-class SpiContext
+namespace M10::Spi
 {
-public:
-    SpiContext();
+    class SpiContext
+    {
+      public:
+        SpiContext();
 
-    ~SpiContext();
+        ~SpiContext();
 
-    void Initialize();
+        void Initialize();
 
-    SpiTask& GetTask();
+        SpiTask &GetTask();
 
-    void SetTask(
-        std::unique_ptr<SpiTask> task);
+        void SetTask(std::unique_ptr<SpiTask> task);
 
-    M30::Spi::SpiInputQueue& GetInputQueue();
+        M30::Spi::SpiInputQueue &GetInputQueue();
 
-    M30::Spi::SpiOutputQueue& GetOutputQueue();
+        M30::Spi::SpiOutputQueue &GetOutputQueue();
 
-    void SetInputQueue(
-        std::unique_ptr<M30::Spi::SpiInputQueue> queue);
+        void SetInputQueue(std::unique_ptr<M30::Spi::SpiInputQueue> queue);
 
-    void SetRtosInputQueue(
-        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+        void SetRtosInputQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-    void SetOutputQueue(
-        std::unique_ptr<M30::Spi::SpiOutputQueue> queue);
+        void SetOutputQueue(std::unique_ptr<M30::Spi::SpiOutputQueue> queue);
 
-    void SetRtosOutputQueue(
-        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+        void SetRtosOutputQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
-    M40::SpiService::SpiInputQueueWriter& GetInputQueueWriter();
+        M40::SpiService::SpiInputQueueWriter &GetInputQueueWriter();
 
-    void SetInputQueueWriter(
-        std::unique_ptr<M40::SpiService::SpiInputQueueWriter> inputQueueWriter);
+        void SetInputQueueWriter(
+            std::unique_ptr<M40::SpiService::SpiInputQueueWriter> inputQueueWriter);
 
-    M40::SpiService::SpiOutputQueueReader& GetOutputQueueReader();
+        M40::SpiService::SpiOutputQueueReader &GetOutputQueueReader();
 
-    void SetOutputQueueReader(
-        std::unique_ptr<M40::SpiService::SpiOutputQueueReader> outputQueueReader);
+        void SetOutputQueueReader(
+            std::unique_ptr<M40::SpiService::SpiOutputQueueReader>
+                outputQueueReader);
 
-    M40::SpiService::MicroSdCardDomainModel& GetModel();
+        M40::SpiService::MicroSdCardDomainModel &GetModel();
 
-    void SetModel(
-        std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> model);
+        void SetModel(
+            std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> model);
 
-    M50::IDeviceModel& GetDeviceModel();
+        M50::IDeviceModel &GetDeviceModel();
 
-    M50::SpiService::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
+        M50::SpiService::IMicroSdCardDeviceModel &GetMicroSdCardDeviceModel();
 
-    void SetDeviceModel(
-        std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel> deviceModel);
+        void
+        SetDeviceModel(std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel>
+                           deviceModel);
 
-    M60::SpiService::ISpiDeviceDriver& GetSpiDeviceDriver();
+        M60::SpiService::ISpiDeviceDriver &GetSpiDeviceDriver();
 
-    void SetSpiDeviceDriver(
-        std::unique_ptr<M60::SpiService::SpiDeviceDriver> spiDeviceDriver);
-   
-    M60::SpiService::MicroSdCardDeviceDriver& GetDeviceDriver();
+        void SetSpiDeviceDriver(
+            std::unique_ptr<M60::SpiService::SpiDeviceDriver> spiDeviceDriver);
 
-    void SetDeviceDriver(
-        std::unique_ptr <M60::SpiService::MicroSdCardDeviceDriver> deviceDriver);
+        M60::SpiService::MicroSdCardDeviceDriver &GetDeviceDriver();
 
-    M60::SpiService::SpiTaskDeviceDriversDelegate& GetTaskDeviceDriversDelegate();
+        void SetDeviceDriver(
+            std::unique_ptr<M60::SpiService::MicroSdCardDeviceDriver>
+                deviceDriver);
 
-    void SetTaskDeviceDriversDelegate(
-        std::unique_ptr<M60::SpiService::SpiTaskDeviceDriversDelegate>
-            taskDeviceDriversDelegate);
+        M60::SpiService::SpiTaskDeviceDriversDelegate &
+        GetTaskDeviceDriversDelegate();
 
-private:
-    std::unique_ptr<SpiTask> _task;
+        void SetTaskDeviceDriversDelegate(
+            std::unique_ptr<M60::SpiService::SpiTaskDeviceDriversDelegate> 
+                taskDeviceDriversDelegate);
 
-    std::unique_ptr<M30::Spi::SpiInputQueue> _inputQueue;
+      private:
+        std::unique_ptr<SpiTask> _task;
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosInputQueue;
+        std::unique_ptr<M30::Spi::SpiInputQueue> _inputQueue;
 
-    std::unique_ptr<M30::Spi::SpiOutputQueue> _outputQueue;
+        std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosInputQueue;
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosOutputQueue;
+        std::unique_ptr<M30::Spi::SpiOutputQueue> _outputQueue;
 
-    std::unique_ptr<M40::SpiService::SpiInputQueueWriter> _inputQueueWriter;
+        std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosOutputQueue;
 
-    std::unique_ptr<M40::SpiService::SpiOutputQueueReader> _outputQueueReader;
+        std::unique_ptr<M40::SpiService::SpiInputQueueWriter> _inputQueueWriter;
 
-    std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> _model;
+        std::unique_ptr<M40::SpiService::SpiOutputQueueReader> _outputQueueReader;
 
-    std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel> _deviceModel;
+        std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> _model;
 
-    std::unique_ptr<M60::SpiService::SpiDeviceDriver> _spiDeviceDriver;
+        std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel> _deviceModel;
 
-    std::unique_ptr<M60::SpiService::MicroSdCardDeviceDriver> _deviceDriver;
+        std::unique_ptr<M60::SpiService::SpiDeviceDriver> _spiDeviceDriver;
 
-    std::unique_ptr<M60::SpiService::SpiTaskDeviceDriversDelegate>
-        _taskDeviceDriversDelegate;
-};
+        std::unique_ptr<M60::SpiService::MicroSdCardDeviceDriver> _deviceDriver;
+
+        std::unique_ptr<M60::SpiService::SpiTaskDeviceDriversDelegate> _taskDeviceDriversDelegate;
+    };
+} // namespace M10::Spi

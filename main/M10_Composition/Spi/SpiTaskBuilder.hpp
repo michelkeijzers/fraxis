@@ -1,9 +1,18 @@
 #pragma once
 
-class SpiContext;
+namespace M10::Spi
+{
+    class SpiContext;
+}
 class WatchDog;
-namespace M30::Spi { class SpiInputQueue; }
-namespace M30::Spi { class SpiOutputQueue; }
+namespace M30::Spi
+{
+    class SpiInputQueue;
+}
+namespace M30::Spi
+{
+    class SpiOutputQueue;
+}
 
 namespace M80::SpiService
 {
@@ -30,24 +39,26 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class SpiTaskBuilder
+namespace M10::Spi
 {
-public:
-    SpiTaskBuilder() = default;
+    class SpiTaskBuilder
+    {
+      public:
+        SpiTaskBuilder() = default;
 
-    void Build(
-        M81::RtosService::IRtosService& rtosService,
-        SpiContext& context,
-        WatchDog& watchDog,
-        M80::SpiService::ISpiService& spiService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities);
+        void Build(
+            M81::RtosService::IRtosService &rtosService,
+            SpiContext &context, WatchDog &watchDog,
+            M80::SpiService::ISpiService &spiService,
+            M90::Assert::IAssert &assert, 
+            M90::Log::ILog &log,
+            M90::String::IStringUtilities &stringUtilities);
 
-private:
-    void CreateTask(
-        SpiContext& context,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-};
+      private:
+        void CreateTask(
+            SpiContext &context,
+            M81::RtosService::IRtosService &rtosService,
+            M90::Assert::IAssert &assert,
+            M90::Log::ILog &log);
+    };
+} // namespace M10::Spi
