@@ -2,9 +2,9 @@
 
 #include <cstdint>
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class IGpio;
+    class IGpioService;
 }
 
 using InterruptFunctionPointer = void (*)(void*);

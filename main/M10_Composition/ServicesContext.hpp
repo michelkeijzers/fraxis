@@ -4,9 +4,9 @@
 
 namespace M80
 {
-    namespace Gpio
+    namespace GpioService
     {
-        class IGpio;
+        class IGpioService;
     }
 
     namespace I2c
@@ -83,7 +83,7 @@ public:
         std::unique_ptr<M81::Rtos::IRtos> rtos);
 
     void SetGpio(
-        std::unique_ptr<M80::Gpio::IGpio> gpio);
+        std::unique_ptr<M80::GpioService::IGpioService> gpioService);
 
     void SetI2c(
         std::unique_ptr<M80::I2c::II2c> i2c);
@@ -108,7 +108,7 @@ public:
 
     M81::Rtos::IRtos& GetRtos();    
 
-    M80::Gpio::IGpio& GetGpio();    
+    M80::GpioService::IGpioService& GetGpio();    
 
     M80::I2c::II2c& GetI2c();  
 
@@ -127,7 +127,7 @@ public:
 private:
     std::unique_ptr<M81::Rtos::IRtos> _rtos;
 
-    std::unique_ptr<M80::Gpio::IGpio> _gpio;
+    std::unique_ptr<M80::GpioService::IGpioService> _gpioService;
 
     std::unique_ptr<M80::I2c::II2c> _i2c;
 

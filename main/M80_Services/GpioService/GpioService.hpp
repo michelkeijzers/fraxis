@@ -1,10 +1,10 @@
-// @file Gpio.hpp
+// @file GpioService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 
-#include "IGpio.hpp"
+#include "IGpioService.hpp"
 #include "../Service.hpp"
 
 namespace M90::Assert
@@ -12,27 +12,27 @@ namespace M90::Assert
     class IAssert;
 }
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class Gpio : public Service, public IGpio
+    class GpioService : public Service, public IGpioService
     {
     public:
-        explicit Gpio(
+        explicit GpioService(
             M90::Assert::IAssert& assert);
 
-        Gpio(
-            const Gpio&) = delete;
+        GpioService(
+            const GpioService&) = delete;
         
-        Gpio& operator=(
-            const Gpio&) = delete;
+        GpioService& operator=(
+            const GpioService&) = delete;
         
-        Gpio(
-            Gpio&&) = delete;
+        GpioService(
+            GpioService&&) = delete;
         
-        Gpio& operator=(
-            Gpio&&) = delete;
+        GpioService& operator=(
+            GpioService&&) = delete;
 
-        virtual ~Gpio() = default;
+        virtual ~GpioService() = default;
 
         esp_err_t InstallIsrService() override;
 

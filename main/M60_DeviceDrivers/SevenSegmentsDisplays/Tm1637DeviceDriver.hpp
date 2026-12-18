@@ -19,7 +19,7 @@ namespace M60::SevenSegmentsDisplays
             M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
             uint8_t dataPin,
             uint8_t clockPin,
-            M80::Gpio::IGpio& gpio,
+            M80::GpioService::IGpioService& gpioService,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities);
 
@@ -45,7 +45,7 @@ namespace M60::SevenSegmentsDisplays
     private:
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& _tm1637DeviceModel;
 
-        M80::Gpio::IGpio& GetGpio();
+        M80::GpioService::IGpioService& GetGpio();
 
         void Start();
         
@@ -57,6 +57,6 @@ namespace M60::SevenSegmentsDisplays
 
         uint8_t _clockPin;
 
-        M80::Gpio::IGpio& _gpio;
+        M80::GpioService::IGpioService& _gpioService;
     };
 }

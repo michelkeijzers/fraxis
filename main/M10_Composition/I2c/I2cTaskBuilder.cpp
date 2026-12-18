@@ -31,7 +31,7 @@
 void I2cTaskBuilder::Build(
     I2cContext& context,
     WatchDog& watchDog,
-    M80::Gpio::IGpio& gpioService,
+    M80::GpioService::IGpioService& gpioService,
     M80::I2c::II2c& i2cService,
     M81::Rtos::IRtos& rtosService,
     M90::Assert::IAssert& assert,

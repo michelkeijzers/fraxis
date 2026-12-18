@@ -7,7 +7,7 @@
 #include "EspUart.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
 #include "driver/uart.h"
-#include "driver/gpio.h"
+#include "driver/Gpio.h"
 #include <cstring>
 
 namespace M80::Uart

@@ -1,4 +1,4 @@
-// @file Gpio.hpp
+// @file IGpioService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
@@ -13,15 +13,15 @@
 
 #include <cstdint>
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class IGpio
+    class IGpioService
     {
     public:
-        IGpio& operator=(
-            IGpio&&) = delete;
+        IGpioService& operator=(
+            IGpioService&&) = delete;
 
-        virtual ~IGpio() = default;
+        virtual ~IGpioService() = default;
 
         virtual esp_err_t ConfigAsOutput(
             uint8_t pin) = 0;

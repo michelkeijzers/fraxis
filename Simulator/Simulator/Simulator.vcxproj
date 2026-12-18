@@ -327,10 +327,10 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\GdiScreen.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\GdiSimulator.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\IGdiMouseInput.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\EspGpio.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\Gpio.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\IGpio.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\WindowsGpio.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\EspGpioService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\GpioService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\IGpioService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\I2c\EspI2c.hpp" />
     <ClInclude Include="..\..\main\M80_Services\I2c\I2c.hpp" />
     <ClInclude Include="..\..\main\M80_Services\I2c\II2c.hpp" />
@@ -541,9 +541,9 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiScreen.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\EspGpio.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\Gpio.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\WindowsGpio.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\GpioService\EspGpioService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\GpioService\GpioService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp" />
     <ClCompile Include="..\..\main\M80_Services\I2c\EspI2c.cpp" />
     <ClCompile Include="..\..\main\M80_Services\I2c\I2c.cpp" />
     <ClCompile Include="..\..\main\M80_Services\I2c\WindowsI2c.cpp" />

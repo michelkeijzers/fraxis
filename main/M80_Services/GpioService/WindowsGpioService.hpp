@@ -5,7 +5,7 @@
 #pragma once
 
 #include "../WindowsEspErr.hpp"
-#include "Gpio.hpp"
+#include "GpioService.hpp"
 #include <chrono>
 
 namespace M90::Assert
@@ -18,15 +18,15 @@ namespace M90::Assert
 #pragma warning(disable : 4250)
 #endif
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class WindowsGpio : public Gpio
+    class WindowsGpioService : public GpioService
     {
     public:
-        explicit WindowsGpio(
+        explicit WindowsGpioService(
             M90::Assert::IAssert& assert);
 
-        ~WindowsGpio() = default;
+        ~WindowsGpioService() = default;
 
         esp_err_t ConfigAsOutput(
             uint8_t pin) override;

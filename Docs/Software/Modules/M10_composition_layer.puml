@@ -144,7 +144,7 @@ package "Context" as ContextPackage
         + Set(\nRtos rtos, \nGpio gpio, \nI2c i2c, \nSpi spi, \nRmt rmt, \nRandom random, \nUart uart, \nNvs nvs, 
            Pwm pwm, \nI2s i2s)
         + GetRtos() : Rtos& 
-        + GetGpio() : Gpio&
+        + GetGpio() : GpioService&
         + GetI2c() : I2c&
         + GetSpi() : Spi&
         + GetRmt() : Rmt&
@@ -154,7 +154,7 @@ package "Context" as ContextPackage
         + GetPwm() : Pwm& 
         + GetI2s() : I2s&
         - _rtos : Rtos 
-        - _gpio : Gpio
+        - _gpioService : GpioService
         - _i2c : I2c
         - _spi : Spi
         - _rmt : Rmt

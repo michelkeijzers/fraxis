@@ -12,9 +12,9 @@ namespace M40::SevenSegmentsDisplays
     class SevenSegmentsDisplaysQueueReader;
 }
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class IGpio;
+    class IGpioService;
 }
 
 namespace M81::Rtos
@@ -56,7 +56,7 @@ public:
         M81::Rtos::IRtos& rtos,
         SevenSegmentsDisplaysContext& context,
         WatchDog& watchDog,
-        M80::Gpio::IGpio& gpio,
+        M80::GpioService::IGpioService& gpioService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,

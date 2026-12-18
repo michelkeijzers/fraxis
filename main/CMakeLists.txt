@@ -138,8 +138,8 @@ set(COMPONENT_SRCS
     "M60_DeviceDrivers/DeviceDriver.cpp"
     "M60_DeviceDrivers/TaskDeviceDriversDelegate.cpp"
     
-    "M80_Services/Gpio/Gpio.cpp"
-    "M80_Services/Gpio/EspGpio.cpp"
+    "M80_Services/GpioService/GpioService.cpp"
+    "M80_Services/GpioService/EspGpioService.cpp"
     "M80_Services/I2c/EspI2c.cpp"
     "M80_Services/I2c/I2c.cpp"
     "M80_Services/Spi/Spi.cpp"

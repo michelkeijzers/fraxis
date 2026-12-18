@@ -18,7 +18,7 @@ void SevenSegmentsDisplaysTaskBuilder::Build(
     M81::Rtos::IRtos& rtosService,
     SevenSegmentsDisplaysContext& context,
     WatchDog& watchDog,
-    M80::Gpio::IGpio& gpio,
+    M80::GpioService::IGpioService& gpioService,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log,
     M90::String::IStringUtilities& stringUtilities,
@@ -63,7 +63,7 @@ void SevenSegmentsDisplaysTaskBuilder::Build(
                 context.GetTm1637DeviceModel(tm1637Id),
                 GetDataPin(assert, tm1637Id),
                 DeviceSettings::PIN_TM1637_CLOCK,
-                gpio,
+                gpioService,
                 assert,
                 stringUtilities));
     }

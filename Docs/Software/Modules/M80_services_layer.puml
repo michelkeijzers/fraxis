@@ -175,9 +175,9 @@ package "RTOS Task Package" as RtosTaskPackage
 
 package "Gpio Package" as GpioPackage
 {
-    class Gpio
+    class GpioService
     {
-        + Gpio()
+        + GpioService()
         + ConfigAsOutput(uint8_t pin) : bool <<pure virtual>>
         + ConfigAsInterruptInput(uint8_t pin) : bool <<pure virtual>>
         + SetLevel(uint8_t pin, bool level) : bool  <<pure virtual>>
@@ -188,9 +188,9 @@ package "Gpio Package" as GpioPackage
         - bool _isIsrServiceInstalled <<static>>
     }
 
-    class EspGpio
+    class EspGpioService
     {
-        - EspGpio()
+        - EspGpioService()
         - ConfigAsOutput(uint8_t pin) : bool
         - ConfigAsInterruptInput(uint8_t pin) : bool
         - SetLevel(uint8_t pin, bool level) : bool
@@ -203,8 +203,8 @@ package "Gpio Package" as GpioPackage
     {
     }
 
-    EspGpio -u-|> Gpio
-    WindowsGpio -u-|> Gpio
+    EspGpioService -u-|> GpioService
+    WindowsGpio -u-|> GpioService
 }
 
 
@@ -306,7 +306,7 @@ package "Rmt Package" as RmtPackage
     WindowsRmt -u-|> Rmt
 }
 
-EspGpio -u[hidden]--- I2c
+EspGpioService -u[hidden]--- I2c
 Random  -u[hidden]--- EspIntellisense
 
 package "UART Package" as UartPackage

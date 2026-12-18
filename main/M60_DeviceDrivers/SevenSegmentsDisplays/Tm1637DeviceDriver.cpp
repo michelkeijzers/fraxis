@@ -1,6 +1,6 @@
 #include "Tm1637DeviceDriver.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
-#include "../../M80_Services/Gpio/Gpio.hpp"
+#include "../../M80_Services/GpioService/GpioService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M60::SevenSegmentsDisplays
@@ -10,7 +10,7 @@ namespace M60::SevenSegmentsDisplays
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
         uint8_t dataPin,
         uint8_t clockPin,
-        M80::Gpio::IGpio& gpio,
+        M80::GpioService::IGpioService& gpioService,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)
     :
@@ -18,7 +18,7 @@ namespace M60::SevenSegmentsDisplays
         _tm1637DeviceModel(tm1637DeviceModel),
         _dataPin(dataPin),
         _clockPin(clockPin),
-        _gpio(gpio)
+        _gpioService(gpioService)
     {
         assert.IsEsp32Pin(Types::ETaskId::I2cTask, uint8_t(clockPin), "Clock pin");
         assert.IsEsp32Pin(Types::ETaskId::I2cTask, uint8_t(dataPin), "Data pin");
@@ -43,9 +43,9 @@ namespace M60::SevenSegmentsDisplays
         MarkInitialized();
     }
 
-    M80::Gpio::IGpio& Tm1637DeviceDriver::GetGpio()
+    M80::GpioService::IGpioService& Tm1637DeviceDriver::GetGpio()
     {
-        return _gpio;
+        return _gpioService;
     }
 
     void Tm1637DeviceDriver::SendToDisplay()

@@ -10,9 +10,9 @@ namespace M50
     class IDeviceModel;
 }
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class IGpio;
+    class IGpioService;
 }
 
 namespace M90::String
@@ -38,7 +38,7 @@ namespace M60::I2c
             I2c::II2cDeviceDriver& i2cDeviceDriver,
             bool enableInterrupt,
             uint8_t interruptPin,
-            M80::Gpio::IGpio& gpio,
+            M80::GpioService::IGpioService& gpioService,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities);
 
@@ -72,7 +72,7 @@ namespace M60::I2c
 
     private:
 
-        [[nodiscard]] M80::Gpio::IGpio& GetGpio();
+        [[nodiscard]] M80::GpioService::IGpioService& GetGpio();
 
         void SendInputPinsMask();
 
@@ -92,7 +92,7 @@ namespace M60::I2c
 
         M60::I2c::II2cDeviceDriver& _i2cDeviceDriver;
 
-        M80::Gpio::IGpio& _gpio;
+        M80::GpioService::IGpioService& _gpioService;
 
         bool _enableInterrupt;
 

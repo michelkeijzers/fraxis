@@ -87,7 +87,7 @@ package "MCP23017 DeviceDriver"
     abstract class Mcp23017DeviceDriver <<I2cTask>> #yellow
     {
         + Mcp23017DeviceDriver();
-        + SetGpio(Gpio& gpio);
+        + SetGpio(GpioService& gpioService);
         + SetI2cDeviceDriver(I2cDeviceDriver& i2cDeviceDriver);
         + SetInterruptConfiguration(bool enableInterrupt, uint8_t interruptPin);
         + Initialize() override;
@@ -97,7 +97,7 @@ package "MCP23017 DeviceDriver"
         + ReadLastInterrupGpioStates() : uint16_t
         + ReadFromDriver()
         + WriteToDriver()
-        - GetGpio() : Gpio&
+        - GetGpio() : GpioService&
         - SendInputPinsMask()
         - InitializeInterrupts()
         - InitializeInterruptOnEsp(uint8_t interruptPin)
@@ -108,7 +108,7 @@ package "MCP23017 DeviceDriver"
         - uint8_t _interruptPin;
         - I2cDeviceDriver* _i2cDeviceDriver;     
         - uint8_t _i2cAddress;
-        - Gpio* _gpio;
+        - GpioService* _gpioService;
     }
 
     Mcp23017DeviceDriver -u-|> DeviceDriver
@@ -166,17 +166,17 @@ Lcd2004DeviceDriver  o--- I2cDeviceDriver
 class Tm1637DeviceDriver <<I2cTask>> #yellow
 {
     + Tm1637DeviceDriver()
-    + SetGpio(Gpio& gpio)
+    + SetGpio(GpioService& gpioService)
     + SetPinsConfiguration(uint8_t clockPin, uint8_t dataPin)
     + Initialize()
     + SendToDisplay()
-    - Gpio& GetGpio()
+    - GpioService& GetGpio()
     - Start()
     - void WriteByte(uint8_t byte)
     - void Stop()
     - uint8_t _clockPin
     - uint8_t _dataPin
-    - Gpio* _gpio
+    - GpioService* _gpioService
 }
 
 class I2cTask <<M00 Composition>> #yellow {}

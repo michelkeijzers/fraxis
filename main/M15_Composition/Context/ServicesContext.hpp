@@ -6,7 +6,7 @@ namespace M80
 {
     namespace Gpio
     {
-        class IGpio;
+        class IGpioService;
     }
 
     namespace I2s
@@ -83,7 +83,7 @@ public:
         std::unique_ptr<M81::Rtos::IRtos> rtos);
 
     void SetGpio(
-        std::unique_ptr<M80::Gpio::IGpio> gpio);
+        std::unique_ptr<M80::Gpio::IGpioService> gpioService);
 
     void SetSpi(
         std::unique_ptr<M80::Spi::ISpi> spi);
@@ -108,7 +108,7 @@ public:
 
     M81::Rtos::IRtos& GetRtos();    
 
-    M80::Gpio::IGpio& GetGpio();    
+    M80::Gpio::IGpioService& GetGpio();    
 
     M80::Spi::ISpi& GetSpi();
 
@@ -127,7 +127,7 @@ public:
 private:
     std::unique_ptr<M81::Rtos::IRtos> _rtos;
 
-    std::unique_ptr<M80::Gpio::IGpio> _gpio;
+    std::unique_ptr<M80::Gpio::IGpioService> _gpioService;
 
     std::unique_ptr<M80::Spi::ISpi> _spi;
 

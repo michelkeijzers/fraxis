@@ -140,7 +140,7 @@ Lcd2004Driver --> GdiLcd2004
 package "M80 Services Layer" as ServicesLayer #grey
 {
     class Intellisense {}
-    class Gpio {}
+    class GpioService {}
     class I2c {}
     class Rmt {}
     class Rtos {}

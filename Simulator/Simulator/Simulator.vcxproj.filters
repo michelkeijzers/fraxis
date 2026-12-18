@@ -22,9 +22,6 @@
     <ClCompile Include="..\..\main\M10_Composition\WindowsBuilder.cpp">
       <Filter>main\M10_Composition</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition.cpp">
-      <Filter>main\M10_Composition</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M10_Composition\ServicesContext.cpp">
       <Filter>main\M10_Composition</Filter>
     </ClCompile>
@@ -120,15 +117,6 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp">
       <Filter>main\M70_WindowsGdi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Gpio\EspGpio.cpp">
-      <Filter>main\M80_Services\Gpio</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Gpio\Gpio.cpp">
-      <Filter>main\M80_Services\Gpio</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Gpio\WindowsGpio.cpp">
-      <Filter>main\M80_Services\Gpio</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\I2c\EspI2c.cpp">
       <Filter>main\M80_Services\I2c</Filter>
@@ -568,6 +556,15 @@
     <ClCompile Include="..\..\main\M10_Composition\Context.cpp">
       <Filter>main\M10_Composition</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\GpioService\EspGpioService.cpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\GpioService\GpioService.cpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -593,9 +590,6 @@
       <Filter>main\M10_Composition</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M10_Composition\WindowsBuilder.hpp">
-      <Filter>main\M10_Composition</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition.hpp">
       <Filter>main\M10_Composition</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M10_Composition\ServicesContext.hpp">
@@ -711,15 +705,6 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M70_WindowsGdi\IGdiMouseInput.hpp">
       <Filter>main\M70_WindowsGdi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Gpio\EspGpio.hpp">
-      <Filter>main\M80_Services\Gpio</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Gpio\Gpio.hpp">
-      <Filter>main\M80_Services\Gpio</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Gpio\WindowsGpio.hpp">
-      <Filter>main\M80_Services\Gpio</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2c\EspI2c.hpp">
       <Filter>main\M80_Services\I2c</Filter>
@@ -996,9 +981,6 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M81_RtosServices\Rtos\IRtos.hpp">
       <Filter>main\M81_RtosServices\Rtos</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Gpio\IGpio.hpp">
-      <Filter>main\M80_Services\Gpio</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2c\II2c.hpp">
       <Filter>main\M80_Services\I2c</Filter>
@@ -1303,6 +1285,18 @@
     <ClInclude Include="..\..\main\M10_Composition\Context.hpp">
       <Filter>main\M10_Composition</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\EspGpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\GpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\IGpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1531,9 +1525,6 @@
     <Filter Include="main\M70_WindowsGdi\Components">
       <UniqueIdentifier>{aa2bcd33-02c0-413f-8fc1-9b0c9b861703}</UniqueIdentifier>
     </Filter>
-    <Filter Include="main\M80_Services\Gpio">
-      <UniqueIdentifier>{34ad9f68-e006-4150-a132-3c802cbb08b1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="main\M80_Services\I2c">
       <UniqueIdentifier>{c5fcc814-0c08-4541-bab9-721c5511be22}</UniqueIdentifier>
     </Filter>
@@ -1743,6 +1734,9 @@
     </Filter>
     <Filter Include="main\M10_Composition\I2c">
       <UniqueIdentifier>{a1abf985-218b-4fd3-bcfd-772d31ee8cbd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\GpioService">
+      <UniqueIdentifier>{34ad9f68-e006-4150-a132-3c802cbb08b1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

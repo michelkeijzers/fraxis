@@ -3,9 +3,9 @@
 #include "../DeviceDriver.hpp"
 #include <cstdint>
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class IGpio;
+    class IGpioService;
 }
 
 namespace M90::Assert

@@ -4,7 +4,7 @@
 #include "../../../M50_DeviceModels/IDeviceModel.hpp"
 #include "../../I2c/I2cDeviceDriver.hpp"
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
-#include "../../../M80_Services/Gpio/Gpio.hpp"
+#include "../../../M80_Services/GpioService/GpioService.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 
 #ifdef ESP_PLATFORM
@@ -23,14 +23,14 @@ namespace M60::I2c
         I2c::II2cDeviceDriver& i2cDeviceDriver,
         bool enableInterrupt,
         uint8_t interruptPin,
-        M80::Gpio::IGpio& gpio,
+        M80::GpioService::IGpioService& gpioService,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities)
     :
         DeviceDriver(deviceModel,assert, stringUtilities),
         _mcp23017DeviceModel(mcp23017DeviceModel),
         _i2cDeviceDriver(i2cDeviceDriver),
-        _gpio(gpio),
+        _gpioService(gpioService),
         _enableInterrupt(enableInterrupt),
         _interruptPin(interruptPin)
     {
@@ -113,12 +113,12 @@ namespace M60::I2c
         deviceDriver.ReadRegister(i2cAddress, MCP23017_INTCAPB);
     }
 
-    M80::Gpio::IGpio& Mcp23017DeviceDriver::GetGpio()
+    M80::GpioService::IGpioService& Mcp23017DeviceDriver::GetGpio()
     {
-        return _gpio;
+        return _gpioService;
     }
 
-    /// @brief Reads GPIO states from last interrupt.
+    /// @brief Reads GpioService states from last interrupt.
     /// @details ReadRegister of INTCAPA/B does NOT reset output pins and leaves the actual output 
     /// state unchanged.
     /// @return 

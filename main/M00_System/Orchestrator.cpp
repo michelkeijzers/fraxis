@@ -22,7 +22,7 @@
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../M80_Services/Nvs/INvs.hpp"
 #include "../M80_Services/Pwm/IPwm.hpp"
-#include "../M80_Services/Gpio/Gpio.hpp"
+#include "../M80_Services/GpioService/GpioService.hpp"
 #include "../M80_Services/I2c/I2c.hpp"
 #include "../M80_Services/Spi/Spi.hpp"
 #include "../M81_RtosServices/RtosTask/IRtosTask.hpp"

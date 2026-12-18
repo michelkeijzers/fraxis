@@ -24,7 +24,7 @@
 #include "../M60_DeviceDrivers/I2s/Max53987a/Max53987aDeviceDriver.hpp"
 #include "../M80_Services/Nvs/INvs.hpp"
 #include "../M80_Services/Pwm/IPwm.hpp"
-#include "../M80_Services/Gpio/Gpio.hpp"
+#include "../M80_Services/Gpio/GpioService.hpp"
 #include "../M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
 #include <list>

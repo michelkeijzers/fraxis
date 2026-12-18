@@ -1,24 +1,24 @@
-// @file EspGpio.cpp
+// @file EspGpioService.cpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
 #ifdef ESP_PLATFORM
 
-#include "EspGpio.hpp"
+#include "EspGpioService.hpp"
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    EspGpio::EspGpio(
+    EspGpioService::EspGpioService(
         M90::Assert::IAssert& assert)
     :
-        Gpio(assert)
+        GpioService(assert)
     {
         // No functionality required.
     }
 
-    esp_err_t EspGpio::ConfigAsOutput(
+    esp_err_t EspGpioService::ConfigAsOutput(
         uint8_t pin)
     {
         gpio_config_t cfg = {
@@ -31,7 +31,7 @@ namespace M80::Gpio
         return gpio_config(&cfg);
     }
 
-    esp_err_t EspGpio::ConfigAsInterruptInput(
+    esp_err_t EspGpioService::ConfigAsInterruptInput(
         uint8_t pin)
     {
         gpio_config_t cfg = {
@@ -44,19 +44,19 @@ namespace M80::Gpio
         return gpio_config(&cfg);
     }
 
-    esp_err_t EspGpio::SetLevel(
+    esp_err_t EspGpioService::SetLevel(
         uint8_t pin,
         bool level)
     {
         return gpio_set_level(static_cast<gpio_num_t>(pin), level);
     }
 
-    esp_err_t EspGpio::InstallIsrServiceWhenNotInstalledYet()
+    esp_err_t EspGpioService::InstallIsrServiceWhenNotInstalledYet()
     {
         return gpio_install_isr_service(0);
     }
 
-    esp_err_t EspGpio::AddMcp23017InterruptHandler(
+    esp_err_t EspGpioService::AddMcp23017InterruptHandler(
         int pin,
         void (*interruptCallbackFunction)(void*),
         void* arg)
@@ -65,7 +65,7 @@ namespace M80::Gpio
             static_cast<gpio_num_t>(pin), interruptCallbackFunction, arg);
     }
 
-    void EspGpio::DelayUs(
+    void EspGpioService::DelayUs(
         uint32_t us)
     {
         esp_rom_delay_us(us);

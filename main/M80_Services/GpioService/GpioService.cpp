@@ -1,14 +1,14 @@
-// @file Gpio.cpp
+// @file GpioService.cpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "Gpio.hpp"
+#include "GpioService.hpp"
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    /* static */ bool Gpio::_isIsrServiceInstalled = false;
+    /* static */ bool GpioService::_isIsrServiceInstalled = false;
 
-    Gpio::Gpio(
+    GpioService::GpioService(
         M90::Assert::IAssert& assert)
     :
         Service(assert)
@@ -16,7 +16,7 @@ namespace M80::Gpio
         // No functionality required.
     }
 
-    esp_err_t Gpio::InstallIsrService()
+    esp_err_t GpioService::InstallIsrService()
     {
         if (!_isIsrServiceInstalled)
         {

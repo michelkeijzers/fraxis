@@ -47,8 +47,8 @@ namespace M50::I2c
         return _gpioStates;
     }
 
-    /// @brief Sets the GPIO states.
-    /// @details The GPIO states are set by theI2c driver delegate in M60 DeviceDrivers layer, after an 
+    /// @brief Sets the GpioService states.
+    /// @details The GpioService states are set by theI2c driver delegate in M60 DeviceDrivers layer, after an 
     /// MCP23017 interrupt has been triggered.
     void Mcp23017DeviceModel::SetGpioStates(
         uint16_t gpioStates)

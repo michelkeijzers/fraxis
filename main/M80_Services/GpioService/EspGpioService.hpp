@@ -1,4 +1,4 @@
-// @file EspGpio.hpp
+// @file EspGpioService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
@@ -6,31 +6,31 @@
 
 #pragma once
 
-#include "Gpio.hpp"
+#include "GpioService.hpp"
 
 namespace M90::Assert
 {
     class IAssert;
 }
 
-namespace M80::Gpio
+namespace M80::GpioService
 {
-    class EspGpio : public Gpio
+    class EspGpioService : public GpioService
     {
     public:
-        explicit EspGpio(
+        explicit EspGpioService(
             M90::Assert::IAssert& assert);
 
-        EspGpio(
-            const EspGpio&) = delete;
-        EspGpio& operator=(
-            const EspGpio&) = delete;
-        EspGpio(
-            EspGpio&&) = delete;
-        EspGpio& operator=(
-            EspGpio&&) = delete;
+        EspGpioService(
+            const EspGpioService&) = delete;
+        EspGpioService& operator=(
+            const EspGpioService&) = delete;
+        EspGpioService(
+            EspGpioService&&) = delete;
+        EspGpioService& operator=(
+            EspGpioService&&) = delete;
 
-        ~EspGpio() override = default;
+        ~EspGpioService() override = default;
 
     private:
         esp_err_t ConfigAsOutput(
