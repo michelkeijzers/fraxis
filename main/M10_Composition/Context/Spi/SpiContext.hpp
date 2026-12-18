@@ -56,8 +56,14 @@ public:
     void SetInputQueue(
         std::unique_ptr<SpiInputQueue> queue);
 
+    void SetRtosInputQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+
     void SetOutputQueue(
         std::unique_ptr<SpiOutputQueue> queue);
+
+    void SetRtosOutputQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
     M40::Spi::SpiInputQueueWriter& GetInputQueueWriter();
 
@@ -102,7 +108,11 @@ private:
 
     std::unique_ptr<SpiInputQueue> _inputQueue;
 
+    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosInputQueue;
+
     std::unique_ptr<SpiOutputQueue> _outputQueue;
+
+    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosOutputQueue;
 
     std::unique_ptr<M40::Spi::SpiInputQueueWriter> _inputQueueWriter;
 

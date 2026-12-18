@@ -6,10 +6,13 @@
 #include "../../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
 #include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
 #include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
 LedStripsContext::LedStripsContext()
-    :
+:
+    _task(nullptr),
     _queue(nullptr),
+    _rtosQueue(nullptr),
     _queueReader(nullptr),
     _model(nullptr),
     _deviceModel(nullptr),
@@ -50,6 +53,12 @@ void LedStripsContext::SetQueue(
     std::unique_ptr<LedStripsQueue> queue)
 {
     _queue = std::move(queue);
+}
+
+void LedStripsContext::SetRtosQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
+{
+    _rtosQueue = std::move(queue);
 }
 
 M40::LedStrips::LedStripsQueueReader& LedStripsContext::GetQueueReader()

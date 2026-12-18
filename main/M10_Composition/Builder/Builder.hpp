@@ -100,47 +100,6 @@ protected:
 
     virtual void BuildServicesContext() = 0;
 
-    virtual void BuildDeviceDriversContext(
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities);
-        
-    virtual void BuildDeviceModelsContext(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::String::IStringUtilities& stringUtilities);
-
-    virtual void BuildDomainModelsContext(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-    
-    virtual void BuildDomainModelsQueueProcessorsContext(
-        I2cInputQueue& i2cInputQueue,
-        I2cOutputQueue& i2cOutputQueue,
-        M40::I2c::Lcd2004& lcd2004,
-        M40::I2c::IoPins& ioPins,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities);
-
-    virtual void BuildTaskDeviceDriversDelegates(
-        M40::I2c::I2cInputQueueWriter& i2cInputQueueWriter,
-        M40::I2c::IoPins& ioPins,
-        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
-        M60::I2c::ILcd2004DeviceDriver& lcd2004DeviceDriver,
-        M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::Time::ITimeUtilities& timeUtilities);
-
-    virtual void BuildQueuesContext();
-    
-    virtual void BuildTasksContext(
-        M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
-        M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log);
-
 private:
     std::unique_ptr<Context> _context;
 };

@@ -9,6 +9,7 @@
 #include "Rtos.hpp"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include <memory>
 
 namespace RtosTask
 {
@@ -50,7 +51,7 @@ namespace M81::Rtos
             uint8_t core,
             void* param) override;
 
-        RtosQueue::IRtosQueue* CreateQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> CreateQueue(
             uint32_t queueLength,
             uint32_t itemSize) override;
     };

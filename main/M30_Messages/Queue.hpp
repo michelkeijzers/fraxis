@@ -1,14 +1,18 @@
 #pragma once
 
+#include <memory>
+
 namespace M81::RtosQueue
 {
+    class RtosQueue;
     class IRtosQueue;
 }
 
 class Queue
 {
 public:
-    Queue();
+    Queue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
     Queue(
         const Queue&) = delete;
@@ -24,11 +28,8 @@ public:
 
     virtual ~Queue() = default;
 
-    void SetRtosQueue(
-        M81::RtosQueue::IRtosQueue& rtosQueue);
-
     M81::RtosQueue::IRtosQueue& GetRtosQueue();
 
 private:
-    M81::RtosQueue::IRtosQueue* _rtosQueue;
+    M81::RtosQueue::IRtosQueue& _rtosQueue;
 };

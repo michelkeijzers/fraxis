@@ -8,6 +8,7 @@
 #include "../../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
 #include <utility>
 
@@ -21,11 +22,11 @@ void PassiveBuzzerTaskBuilder::Build(
 {
     (void)watchDog; // TODO
 
-    context.SetQueue(std::make_unique<PassiveBuzzerQueue>());
-    auto* passiveBuzzerRtosQueue = rtos.CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtos.CreateQueue(
         PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH,
         PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.GetQueue().SetRtosQueue(*passiveBuzzerRtosQueue);
+    context.SetQueue(std::make_unique<PassiveBuzzerQueue>(*rtosQueue));
+    context.SetRtosQueue(std::move(rtosQueue));
 
     context.SetDeviceModel(
         std::make_unique<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>(

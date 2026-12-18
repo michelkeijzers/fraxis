@@ -11,11 +11,12 @@
 #include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
 #include "../../../M80_Services/Rmt/Rmt.hpp"
 #include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
 #include <utility>
 
 void LedStripsTaskBuilder::Build(
-    M81::Rtos::IRtos& rtos,
+    M81::Rtos::IRtos& rtosService,
     M80::Rmt::IRmt& rmt,
     LedStripsContext& context,
     WatchDog& watchDog,
@@ -26,11 +27,11 @@ void LedStripsTaskBuilder::Build(
 {
     (void)watchDog; // TODO
 
-    context.SetQueue(std::make_unique<LedStripsQueue>());
-    auto* ledStripsRtosQueue = rtos.CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
         LedStripsQueue::MESSAGE_QUEUE_LENGTH,
         LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.GetQueue().SetRtosQueue(*ledStripsRtosQueue);
+    context.SetQueue(std::make_unique<LedStripsQueue>(*rtosQueue));
+    context.SetRtosQueue(std::move(rtosQueue));
 
     uint16_t numberOfLeds = M40::LedStrips::LedStrips::NUMBER_OF_LEDS;
 
@@ -80,7 +81,7 @@ void LedStripsTaskBuilder::Build(
             assert,
             log));
 
-    CreateTask(context, rtos, assert, log);
+    CreateTask(context, rtosService, assert, log);
 }
 
 void LedStripsTaskBuilder::CreateTask(

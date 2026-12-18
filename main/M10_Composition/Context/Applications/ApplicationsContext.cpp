@@ -2,6 +2,8 @@
 #include "../../../M20_Applications/ApplicationsTask.hpp"
 
 ApplicationsContext::ApplicationsContext()
+:
+    _task(nullptr)
 {
     // No functionality required.
 }
@@ -10,7 +12,7 @@ ApplicationsContext::~ApplicationsContext() = default;
 
 void ApplicationsContext::Initialize()
 {
-    // TODO (if needed).
+    _task->Initialize();
 }
 
 ApplicationsTask& ApplicationsContext::GetTask()

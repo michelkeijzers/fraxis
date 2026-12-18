@@ -1,5 +1,9 @@
 #pragma once
 
+namespace M81::RtosQueue
+{
+    class RtosQueue;
+}
 #include <memory>
 
 class DiagnosticsTask;
@@ -28,6 +32,9 @@ public:
     void SetQueue(
         std::unique_ptr<DiagnosticsQueue> queue);
 
+    void SetRtosQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+
     DiagnosticsQueueReader& GetQueueReader();
 
     void SetQueueReader(
@@ -52,6 +59,8 @@ private:
     std::unique_ptr<DiagnosticsTask> _task;
 
     std::unique_ptr<DiagnosticsQueue> _queue;
+
+    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 
     std::unique_ptr<DiagnosticsQueueReader> _queueReader;
 

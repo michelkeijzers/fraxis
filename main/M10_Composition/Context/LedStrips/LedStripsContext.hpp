@@ -3,6 +3,11 @@
 #include "../../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
 #include <memory>
 
+namespace M81::RtosQueue
+{
+    class RtosQueue;
+}
+
 class LedStripsTask;
 
 class LedStripsQueue;
@@ -59,6 +64,9 @@ public:
     void SetQueue(
         std::unique_ptr<LedStripsQueue> queue);
 
+    void SetRtosQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
+
     M40::LedStrips::LedStripsQueueReader& GetQueueReader();
 
     void SetQueueReader(
@@ -96,6 +104,8 @@ private:
     std::unique_ptr<LedStripsTask> _task;
 
     std::unique_ptr<LedStripsQueue> _queue;
+
+    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 
     std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _queueReader;
 

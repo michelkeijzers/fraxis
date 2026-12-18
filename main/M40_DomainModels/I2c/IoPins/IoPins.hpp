@@ -38,19 +38,21 @@ namespace M40::I2c
             M50::IDeviceModel& deviceModel,
             JoystickArray& joysticks,
             LedArray& leds,
-            ISystemButton& systemButton,
+            std::unique_ptr<ISystemButton> systemButton,
             M90::Assert::IAssert & assert,
             M90::Log::ILog& log);
 
         IoPins(
-            const IoPins &) = default;
+            const IoPins &) = delete;
 
-        IoPins &operator=(const IoPins &) = default;
+        IoPins &operator=(const IoPins &) = delete;
 
         IoPins(
-            IoPins &&) = default;
+            IoPins &&) = delete;
 
-        IoPins &operator=(IoPins &&) = default;
+        IoPins &operator=(IoPins &&) = delete;
+
+        ~IoPins() override;
 
         IJoystick& GetJoystick(
             Types::EJoystickId joystickId);
@@ -66,11 +68,11 @@ namespace M40::I2c
 
     private:
         JoystickArray _joysticks;
-    
+
         LedArray _leds;
-    
-        ISystemButton& _systemButton;
-        
+
+        std::unique_ptr<ISystemButton> _systemButton;
+
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
     };
 }

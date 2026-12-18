@@ -8,13 +8,14 @@
 namespace M50::I2c
 {
     Lcd2004DeviceModel::Lcd2004DeviceModel(
+        uint8_t i2cAddress,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::String::IStringUtilities& stringUtilities)
-        :
+    :
         DeviceModel(assert, log, stringUtilities),
-        _i2cAddress(0),
+        _i2cAddress(i2cAddress),
         _cursorPositionX(0),
         _cursorPositionY(0),
         _cursorEnabled(false),
@@ -38,11 +39,6 @@ namespace M50::I2c
     uint8_t Lcd2004DeviceModel::GetI2cAddress() const
     {
         return _i2cAddress;
-    }
-
-    void Lcd2004DeviceModel::SetI2cAddress(uint8_t i2cAddress)
-    {
-        _i2cAddress = i2cAddress;
     }
 
     void Lcd2004DeviceModel::Initialize()

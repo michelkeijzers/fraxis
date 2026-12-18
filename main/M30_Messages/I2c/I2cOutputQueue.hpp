@@ -4,11 +4,18 @@
 #include "../Queue.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
 #include <array>
+#include <memory> 
+
+namespace M81::RtosQueue
+{
+    class IRtosQueue;
+}
 
 class I2cOutputQueue : public Queue
 {
 public:
-    I2cOutputQueue() = default;
+    I2cOutputQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
     I2cOutputQueue(
         const I2cOutputQueue&) = delete;

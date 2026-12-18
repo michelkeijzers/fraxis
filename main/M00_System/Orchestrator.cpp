@@ -7,8 +7,6 @@
 #include "Tasks/SevenSegmentsDisplaysTask.hpp"
 #include "Tasks/SpiTask.hpp"
 #include "../M10_Composition/Builder/Builder.hpp"
-#include "../M10_Composition/Context/DeviceModelsContext.hpp"
-#include "../M10_Composition/Context/DeviceDriversContext.hpp"
 #include "../M10_Composition/Context/Context.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
 #include "../M40_DomainModels/I2c/IoPins/IoPins.hpp"
@@ -25,6 +23,8 @@
 #include "../M80_Services/Nvs/INvs.hpp"
 #include "../M80_Services/Pwm/IPwm.hpp"
 #include "../M80_Services/Gpio/Gpio.hpp"
+#include "../M80_Services/I2c/I2c.hpp"
+#include "../M80_Services/Spi/Spi.hpp"
 #include "../M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
 #include <list>
@@ -58,6 +58,7 @@ Orchestrator::Orchestrator(
 :   
     _builder(builder)
 {
+    // No functionality required.
 }
 
 void Orchestrator::Initialize()
@@ -71,12 +72,6 @@ void Orchestrator::Initialize()
 
     InitializeServices();
 
-    CreateLinks();
-
-    InitializeDeviceModels();
-
-    InitializeDevicesDrivers();
-
     InitializeTasks();
 }
 
@@ -89,34 +84,6 @@ void Orchestrator::ValidateDeviceSettings(
 }
 #endif // TRACE_ENABLED
 
-void Orchestrator::CreateLinks()
-{
-    // TODO: All following methods should be removed (top to bottom).
-    LinkDeviceDriversToI2cTask();
-
-    // Link all instances from bottom to top. 
-    // All other instances have been coupled in the constructors in the build phase.
-    LinkServicesToQueues();
-}
-
-void Orchestrator::LinkDeviceDriversToI2cTask()
-{
-    Context& contextRef = *_context;
-    DeviceDriversContext& deviceDriversContext = contextRef.GetDeviceDrivers();
-
-    deviceDriversContext.GetSpecificTypedLcd2004DeviceDriver().SetRtosTask(
-        contextRef.GetTasks().GetI2cTask().GetRtosTask());
-}
-
-void Orchestrator::LinkServicesToQueues()
-{
-    Context& contextRef = *_context;
-
-    contextRef.GetUtilities().GetLog().SetDiagnostics(
-        contextRef.GetDiagnosticsContext().GetQueue(),
-        contextRef.GetDiagnosticsContext().GetQueueWriter());
-}
-
 void Orchestrator::InitializeServices()
 {
     Context& contextRef = *_context;
@@ -125,64 +92,12 @@ void Orchestrator::InitializeServices()
     nvs.Initialize();
 }
 
-void Orchestrator::InitializeDeviceModels()
-{
-    Context& contextRef = *_context;
-    auto& deviceModels = contextRef.GetDeviceModels();
-
-    auto& lcd2004DeviceModel = deviceModels.GetSpecificTypedLcd2004DeviceModel();
-    lcd2004DeviceModel.SetI2cAddress(DeviceSettings::I2C_ADDRESS_LCD2004);
-    deviceModels.GetLcd2004DeviceModel().Initialize();
-    std::list inputBits = // uint8_t
-    {
-        DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP,
-        DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN,
-        DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT,
-        DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT,
-        DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON,
-        DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP,
-        DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN,
-        DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT,
-        DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT,
-        DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON,
-        DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON
-    };
-
-    auto& mcp23017DeviceModel = deviceModels.GetSpecificTypedMcp23017DeviceModel();
-    mcp23017DeviceModel.SetInputBits(inputBits);
-    mcp23017DeviceModel.SetI2cAddress(DeviceSettings::I2C_ADDRESS_MCP23017);
-    deviceModels.GetMcp23017DeviceModel().Initialize();
-}
-
-void Orchestrator::InitializeDevicesDrivers()
-{
-    Context& contextRef = *_context;
-    DeviceDriversContext& deviceDriversContext = contextRef.GetDeviceDrivers();
-
-    deviceDriversContext.GetI2cTypedI2cDeviceDriver().Initialize();
-
-    auto& lcd2004DeviceDriver = static_cast<M60::I2c::Lcd2004DeviceDriver&>(
-        contextRef.GetDeviceDrivers().GetLcd2004DeviceDriver());
-    lcd2004DeviceDriver.Initialize();
-
-    auto& mcp23017DeviceDriver = static_cast<M60::I2c::Mcp23017DeviceDriver&>(
-        contextRef.GetDeviceDrivers().GetMcp23017DeviceDriver());
-    mcp23017DeviceDriver.Initialize();
-
-    // DS3231 RTC.
-    auto& ds3231DeviceDriver = contextRef.GetDeviceDrivers().GetSpecificTypedDs3231DeviceDriver();
-    ds3231DeviceDriver.SetRtosTask(contextRef.GetTasks().GetI2cTask().GetRtosTask());
-    contextRef.GetDeviceDrivers().GetDs3231DeviceDriver().Initialize();
-}
-
 void Orchestrator::InitializeTasks()
 {
     Context& contextRef = *_context;
 
-    auto& i2cTask = contextRef.GetTasks().GetI2cTask();
-    i2cTask.Initialize();
-
     contextRef.GetApplicationsContext().Initialize();
+    contextRef.GetI2cContext().Initialize();
     contextRef.GetDiagnosticsContext().Initialize();
     contextRef.GetLedStripsContext().Initialize();
     contextRef.GetPassiveBuzzerContext().Initialize();
@@ -196,11 +111,9 @@ void Orchestrator::StartTasks()
 
     Context& contextRef = *_context;
 
-    auto& i2cTask = contextRef.GetTasks().GetI2cTask();
-    i2cTask.GetRtosTask().Start();
-
     contextRef.GetApplicationsContext().GetTask().GetRtosTask().Start();
     contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();
+    contextRef.GetI2cContext().GetTask().GetRtosTask().Start();
     contextRef.GetLedStripsContext().GetTask().GetRtosTask().Start();
     contextRef.GetPassiveBuzzerContext().GetTask().GetRtosTask().Start();
     contextRef.GetSevenSegmentsDisplaysContext().GetTask().GetRtosTask().Start();

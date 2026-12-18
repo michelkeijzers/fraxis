@@ -51,7 +51,8 @@ namespace M70
         HDC GetMemDc();
 
         void SetDeviceModels(
-            ::DeviceModelsContext& deviceModelsContext,
+            M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
+            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
             M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
             M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& tm1637DeviceModelArray);
 

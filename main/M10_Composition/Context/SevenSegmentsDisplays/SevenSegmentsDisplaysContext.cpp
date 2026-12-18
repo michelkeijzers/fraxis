@@ -6,10 +6,13 @@
 #include "../../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
 SevenSegmentsDisplaysContext::SevenSegmentsDisplaysContext()
-    :
+:
+    _task(nullptr),
     _queue(nullptr),
+    _rtosQueue(nullptr),
     _queueReader(nullptr),
     _models({ nullptr } ),
     _deviceModels({ nullptr }),
@@ -54,6 +57,12 @@ void SevenSegmentsDisplaysContext::SetQueue(
     std::unique_ptr<SevenSegmentsDisplaysQueue> queue)
 {
     _queue = std::move(queue);
+}
+
+void SevenSegmentsDisplaysContext::SetRtosQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
+{
+    _rtosQueue = std::move(queue);
 }
 
 M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& SevenSegmentsDisplaysContext::GetQueueReader()

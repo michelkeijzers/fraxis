@@ -4,15 +4,28 @@
 #include "Position.hpp"
 #include "../Queue.hpp"
 
+namespace M81::RtosQueue
+{
+    class RtosQueue;
+}
+
 class LedStripsQueue : public Queue
 {
 public:
-    LedStripsQueue();
+    LedStripsQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
-    LedStripsQueue(const LedStripsQueue&) = delete;
-    LedStripsQueue& operator=(const LedStripsQueue&) = delete;
-    LedStripsQueue(LedStripsQueue&&) = delete;
-    LedStripsQueue& operator=(LedStripsQueue&&) = delete;
+    LedStripsQueue(
+        const LedStripsQueue&) = delete;
+
+    LedStripsQueue& operator=(
+        const LedStripsQueue&) = delete;
+
+    LedStripsQueue(
+        LedStripsQueue&&) = delete;
+
+    LedStripsQueue& operator=(
+        LedStripsQueue&&) = delete;
 
     ~LedStripsQueue() override = default;
 

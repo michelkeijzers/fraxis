@@ -1,5 +1,4 @@
 #include "../M10_Composition/Context/Context.hpp"
-#include "../M10_Composition/Context/DomainModelsContext.hpp"
 #include "../M80_Services/Random/IRandom.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp"
@@ -39,21 +38,21 @@ ApplicationsTask::ApplicationsTask(
         assert,
         log,
         stringUtilities,
-        _i2cInputQueue,
+        i2cInputQueue,
         _applicationsManager),
     _i2cOutputQueue(i2cOutputQueue),
     _i2cOutputQueueWriter(
         assert,
         log,
         stringUtilities,
-        _i2cOutputQueue,
+        i2cOutputQueue,
         _applicationsManager),
     _passiveBuzzerQueue(passiveBuzzerQueue),
     _passiveBuzzerQueueWriter(
         assert, 
         log,
         stringUtilities, 
-        _passiveBuzzerQueue,
+        passiveBuzzerQueue,
         _applicationsManager),
     _sevenSegmentsDisplaysQueue(sevenSegmentsDisplaysQueue),
     _sevenSegmentsDisplaysQueueWriter(
@@ -67,21 +66,21 @@ ApplicationsTask::ApplicationsTask(
         assert,
         log,
         stringUtilities, 
-        _spiInputQueue, 
+        spiInputQueue, 
         _applicationsManager),
     _spiOutputQueue(spiOutputQueue),
     _spiOutputQueueWriter(
         assert, 
         log,
         stringUtilities, 
-        _spiOutputQueue, 
+        spiOutputQueue, 
         _applicationsManager),
     _ledStripsQueue(ledStripsQueue),
     _ledStripsQueueWriter(
         assert, 
         log, 
         stringUtilities, 
-        _ledStripsQueue, 
+        ledStripsQueue, 
         _applicationsManager),
     _queueWriters(
         _i2cOutputQueueWriter,

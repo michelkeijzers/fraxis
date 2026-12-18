@@ -1,0 +1,71 @@
+#pragma once
+
+class I2cContext;
+class WatchDog;
+class I2cInputQueue;
+class I2cOutputQueue;
+
+namespace M80::Gpio
+{
+    class IGpio;
+}
+
+namespace M80::I2c
+{
+    class II2c;
+}
+
+namespace M81::Rtos
+{
+    class IRtos;
+}
+
+namespace M90::Assert
+{
+    class IAssert;
+}
+
+namespace M90::Container
+{
+    class IContainerUtilities;
+}
+
+namespace M90::Log
+{
+    class ILog;
+}
+
+namespace M90::String
+{
+    class IStringUtilities;
+}
+
+namespace M90::Time
+{
+    class ITimeUtilities;
+}
+
+class I2cTaskBuilder
+{
+public:
+    I2cTaskBuilder() = default;
+
+    void Build(
+        I2cContext& context,
+        WatchDog& watchDog,
+        M80::Gpio::IGpio& gpioService,
+        M80::I2c::II2c& i2cService,
+        M81::Rtos::IRtos& rtosService,
+        M90::Assert::IAssert& assert,
+        M90::Container::IContainerUtilities& containerUtilities,
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities,
+        M90::Time::ITimeUtilities& timeUtilities);
+
+private:
+    void CreateTask(
+        I2cContext& context,
+        M81::Rtos::IRtos& rtos,
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log);
+};

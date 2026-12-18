@@ -5,12 +5,18 @@
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <array>
 
+namespace M81::RtosQueue
+{
+    class IRtosQueue;
+}
+
 class SpiInputQueue : public Queue
 {
 public:
     constexpr static uint16_t SPI_BUFFER_SIZE = 512; // TODO
 
-    SpiInputQueue() = default;
+    SpiInputQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
     SpiInputQueue(
         const SpiInputQueue&) = delete;

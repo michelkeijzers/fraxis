@@ -44,19 +44,7 @@ private:
         M90::Assert::IAssert& assert) const;
 #endif // ASSERTS_ENABLED
 
-    void CreateLinks();
-
-    void LinkDeviceModelsToDeviceDrivers();
-    
     void InitializeServices();
-    
-    void LinkDeviceDriversToI2cTask();
-    
-    void LinkServicesToQueues();
-
-    void InitializeDeviceModels();
-    
-    void InitializeDevicesDrivers();
     
     void InitializeTasks();
 };

@@ -2,10 +2,13 @@
 #include "../../../M00_System/Tasks/PassiveBuzzerTask.hpp"
 #include "../../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
 PassiveBuzzerContext::PassiveBuzzerContext()
 :
+    _task(nullptr),
     _queue(nullptr),
+    _rtosQueue(nullptr),
     _queueReader(nullptr),
     _model(nullptr),
     _deviceModel(nullptr),
@@ -40,6 +43,12 @@ void PassiveBuzzerContext::SetQueue(
     std::unique_ptr<PassiveBuzzerQueue> queue)
 {
     _queue = std::move(queue);
+}
+
+void PassiveBuzzerContext::SetRtosQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
+{
+    _rtosQueue = std::move(queue);
 }
 
 M40::PassiveBuzzer::PassiveBuzzerQueueReader& PassiveBuzzerContext::GetQueueReader()

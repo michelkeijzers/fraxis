@@ -29,6 +29,11 @@ namespace M60::PassiveBuzzer
     class PassiveBuzzerTaskDeviceDriversDelegate;
 }
 
+namespace M81::RtosQueue
+{
+    class RtosQueue;
+}
+
 class PassiveBuzzerContext
 {
 public:
@@ -47,6 +52,9 @@ public:
 
     void SetQueue(
         std::unique_ptr<PassiveBuzzerQueue> queue);
+
+    void SetRtosQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
     M40::PassiveBuzzer::PassiveBuzzerQueueReader& GetQueueReader();
 
@@ -80,6 +88,8 @@ private:
     std::unique_ptr<PassiveBuzzerTask> _task;
 
     std::unique_ptr<PassiveBuzzerQueue> _queue;
+
+    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 
     std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader> _queueReader;
 

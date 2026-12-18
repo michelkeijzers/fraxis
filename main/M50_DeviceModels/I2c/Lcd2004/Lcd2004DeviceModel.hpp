@@ -4,7 +4,7 @@
 #include "../../DeviceModel.hpp"
 #include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
 #include "../../../M60_DeviceDrivers/I2c/Lcd2004/ILcd2004DeviceDriver.hpp"
-
+#include <cstdint>
 
 /// @class Lcd2004DeviceModel 
 /// @brief  LCD 2004 device model class
@@ -47,6 +47,7 @@ namespace M50::I2c
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Lcd2004DeviceModel(
+            uint8_t i2cAddress,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::Container::IContainerUtilities& containerUtilities,
@@ -68,9 +69,6 @@ namespace M50::I2c
         ~Lcd2004DeviceModel() override;
 
         [[nodiscard]] uint8_t GetI2cAddress() const override;
-
-        void SetI2cAddress(
-            uint8_t i2cAddress) override;
 
         void Initialize() override;
 
@@ -121,6 +119,7 @@ namespace M50::I2c
 
     private:
         static constexpr uint8_t FULL_LINE_STRATEGY_CHARACTERS = 17; // See @details above
+        
         uint8_t _i2cAddress;
 
         std::array<std::string, NUMBER_OF_LINES> _previousLines;

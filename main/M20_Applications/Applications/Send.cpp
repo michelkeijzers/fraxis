@@ -14,6 +14,7 @@ Send::Send(
     _assert(assert),
     _queueWriters(nullptr)
 {
+    // No functionality required.
 }
 
 void Send::SetQueueWriters(

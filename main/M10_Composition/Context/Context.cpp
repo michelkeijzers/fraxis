@@ -2,35 +2,9 @@
 
 Context::Context()
 :
-    _utilitiesContext(),
-    _deviceDriversContext(_utilitiesContext.GetAssert())
+    _utilitiesContext()
 {
     // No actions required
-}
-
-DomainModelsContext& Context::GetDomainModels() 
-{
-    return _domainModelsContext; 
-}
-
-DomainModelsQueueProcessorsContext& Context::GetDomainModelsQueueProcessorsContext()
-{
-    return _domainModelsQueueProcessorsContext;
-}
-
-DeviceDriversContext& Context::GetDeviceDrivers()
-{
-    return _deviceDriversContext;
-}
-
-TaskDeviceDriversDelegatesContext& Context::GetTaskDeviceDriversDelegates()
-{
-    return _taskDeviceDriversDelegatesContext;
-}
-
-DeviceModelsContext& Context::GetDeviceModels() 
-{ 
-    return _deviceModelsContext;
 }
 
 ServicesContext& Context::GetServices() 
@@ -41,15 +15,6 @@ ServicesContext& Context::GetServices()
 UtilitiesContext &Context::GetUtilities() 
 {
     return _utilitiesContext;
-}
-
-TasksContext &Context::GetTasks() {
-    return _tasksContext; 
-}
-
-QueuesContext& Context::GetQueues() 
-{ 
-    return _queuesContext;
 }
 
 ApplicationsContext& Context::GetApplicationsContext()
@@ -65,6 +30,11 @@ DiagnosticsContext& Context::GetDiagnosticsContext()
 PassiveBuzzerContext& Context::GetPassiveBuzzerContext()
 {
     return _passiveBuzzerContext;
+}
+
+I2cContext& Context::GetI2cContext()
+{
+    return _i2cContext;
 }
 
 LedStripsContext& Context::GetLedStripsContext()

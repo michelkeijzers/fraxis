@@ -8,12 +8,18 @@
 #include <chrono>
 #include <array>
 
+namespace M81::RtosQueue
+{
+    class IRtosQueue;
+}
+
 class DiagnosticsQueue : public Queue
 {
 public:
     const static uint8_t MAX_LOG_ENTRY_TEXT_LENGTH = 255;
 
-    DiagnosticsQueue() = default;
+    DiagnosticsQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
     DiagnosticsQueue(
         const DiagnosticsQueue&) = delete;

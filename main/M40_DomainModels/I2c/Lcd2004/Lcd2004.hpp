@@ -29,9 +29,10 @@ namespace M40::I2c
         static constexpr uint8_t CUSTOM_CHARACTER_DATA_LENGTH = 8; // bytes for data
 
         explicit Lcd2004(
-           M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
-           M50::IDeviceModel& deviceModel, M90::Assert::IAssert& assert,
-           M90::Log::ILog& log);
+            M50::IDeviceModel& deviceModel,
+            M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog& log);
 
         Lcd2004(
             const Lcd2004&) = delete;

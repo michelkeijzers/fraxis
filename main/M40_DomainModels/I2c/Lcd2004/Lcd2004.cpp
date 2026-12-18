@@ -5,8 +5,8 @@
 namespace M40::I2c
 {
     Lcd2004::Lcd2004(
-        M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
         M50::IDeviceModel& deviceModel,
+        M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     : 

@@ -6,11 +6,13 @@
 #include "../../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../Context/Diagnostics/DiagnosticsContext.hpp"
 #include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
+#include "../../../M90_Utilities/Log/ILog.hpp"
 #include <memory>
 #include <utility>
 
 void DiagnosticsTaskBuilder::Build(
-    M81::Rtos::IRtos& rtos,
+    M81::Rtos::IRtos& rtosService,
     DiagnosticsContext& context,
     WatchDog& watchDog,
     M90::Assert::IAssert& assert,
@@ -20,11 +22,11 @@ void DiagnosticsTaskBuilder::Build(
 {
     (void)watchDog; // TODO
 
-    context.SetQueue(std::make_unique<DiagnosticsQueue>());
-    auto* diagnosticsRtosQueue = rtos.CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
         DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
         DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.GetQueue().SetRtosQueue(*diagnosticsRtosQueue);
+    context.SetQueue(std::make_unique<DiagnosticsQueue>(*rtosQueue));
+    context.SetRtosQueue(std::move(rtosQueue));
 
     context.SetDiagnosticsManager(
         std::make_unique<DiagnosticsManager>(
@@ -51,8 +53,10 @@ void DiagnosticsTaskBuilder::Build(
         std::make_unique<WatchDog>(
             context.GetDiagnosticsManager(),
             timeUtilities));
-    
-    CreateTask(context, rtos, assert, log);
+
+    log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
+
+    CreateTask(context, rtosService, assert, log);
 }
 
 void DiagnosticsTaskBuilder::CreateTask(

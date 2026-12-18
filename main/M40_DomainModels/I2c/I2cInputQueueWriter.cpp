@@ -10,8 +10,12 @@ namespace M40::I2c
     I2cInputQueueWriter::I2cInputQueueWriter(
         M90::Assert::IAssert &assert, M90::Log::ILog &log,
         M90::String::IStringUtilities &stringUtilities,
-        I2cInputQueue &i2cInputQueue, IoPins &ioPins)
-        : QueueProcessor(assert, log, stringUtilities), _ioPins(ioPins)
+        I2cInputQueue &i2cInputQueue,
+        IoPins &ioPins)
+    :
+        QueueProcessor(assert, log, stringUtilities), 
+        
+        _ioPins(ioPins)
     {
         SetQueue(i2cInputQueue);
     }

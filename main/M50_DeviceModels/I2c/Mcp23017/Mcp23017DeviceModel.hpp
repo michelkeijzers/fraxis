@@ -4,6 +4,7 @@
 #include "../../DeviceModel.hpp"
 #include <list>
 #include <cstdint>
+#include <list>
 
 namespace M50::I2c
 {
@@ -12,6 +13,8 @@ namespace M50::I2c
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         Mcp23017DeviceModel(
+            uint8_t i2cAddress,
+            std::list<uint8_t>& inputBits,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -32,12 +35,6 @@ namespace M50::I2c
         ~Mcp23017DeviceModel() override;
 
         [[nodiscard]] uint8_t GetI2cAddress() const override;
-
-        void SetI2cAddress(
-            uint8_t i2cAddress) override;
-
-        void SetInputBits(
-            std::list<uint8_t>& inputBits) override;
 
         void Initialize() override;
 

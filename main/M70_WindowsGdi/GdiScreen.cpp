@@ -162,17 +162,18 @@ namespace M70
     }
 
     void GdiScreen::SetDeviceModels(
-        ::DeviceModelsContext& deviceModelsContext, 
+        M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
+        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
         M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& tm1637DeviceModelArray)
     {
-        _gdiLcd2004.SetDeviceModel(deviceModelsContext.GetSpecificTypedLcd2004DeviceModel());
+        _gdiLcd2004.SetDeviceModel(lcd2004DeviceModel);
         _gdiLedStrips.SetDeviceModel(ws28xxDeviceModel);
-        _gdiPauseLed.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
-        _gdiSelectLed.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
-        _gdiSetupLed.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
-        _gdiPlayer1Led.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
-        _gdiPlayer2Led.SetDeviceModel(deviceModelsContext.GetSpecificTypedMcp23017DeviceModel());
+        _gdiPauseLed.SetDeviceModel(mcp23017DeviceModel);
+        _gdiSelectLed.SetDeviceModel(mcp23017DeviceModel);
+        _gdiSetupLed.SetDeviceModel(mcp23017DeviceModel);
+        _gdiPlayer1Led.SetDeviceModel(mcp23017DeviceModel);
+        _gdiPlayer2Led.SetDeviceModel(mcp23017DeviceModel);
         _gdiTm1637CentralPanel.SetDeviceModel(
             *tm1637DeviceModelArray[static_cast<uint8_t>(Types::ETm1637Id::CentralPanel)]);
         _gdiTm1637Player1.SetDeviceModel(

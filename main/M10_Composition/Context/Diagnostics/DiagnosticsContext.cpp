@@ -3,11 +3,13 @@
 #include "../../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
 DiagnosticsContext::DiagnosticsContext()
 :
     _task(nullptr),
     _queue(nullptr),
+    _rtosQueue(nullptr),
     _queueReader(nullptr),
     _queueWriter(nullptr),
     _diagnosticsManager(nullptr),
@@ -43,6 +45,12 @@ void DiagnosticsContext::SetQueue(
     std::unique_ptr<DiagnosticsQueue> queue)
 {
     _queue = std::move(queue);
+}
+
+void DiagnosticsContext::SetRtosQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
+{
+    _rtosQueue = std::move(queue);
 }
 
 DiagnosticsQueueReader& DiagnosticsContext::GetQueueReader()

@@ -3,17 +3,30 @@
 #include <cstdint>
 #include <array>
 
+namespace M81::RtosQueue
+{
+    class IRtosQueue;
+}
+
 class SpiOutputQueue : public Queue
 {
 public:
     static constexpr uint16_t SPI_BUFFER_SIZE = 512;
 
-    SpiOutputQueue() = default;
+    SpiOutputQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
-    SpiOutputQueue(const SpiOutputQueue&) = delete;
-    SpiOutputQueue& operator=(const SpiOutputQueue&) = delete;
-    SpiOutputQueue(SpiOutputQueue&&) = delete;
-    SpiOutputQueue& operator=(SpiOutputQueue&&) = delete;
+    SpiOutputQueue(
+        const SpiOutputQueue&) = delete;
+
+    SpiOutputQueue& operator=(
+        const SpiOutputQueue&) = delete;
+
+    SpiOutputQueue(
+        SpiOutputQueue&&) = delete;
+
+    SpiOutputQueue& operator=(
+        SpiOutputQueue&&) = delete;
 
     ~SpiOutputQueue() override = default;
 

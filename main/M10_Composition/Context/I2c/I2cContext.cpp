@@ -1,126 +1,285 @@
-#include "LedStripsContext.hpp"
-#include "../../../M00_System/Tasks/LedStripsTask.hpp"
-#include "../../../M30_Messages/LedStrips/LedStripsQueue.hpp"
-#include "../../../M40_DomainModels/LedStrips/LedStrips.hpp"
-#include "../../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
-#include "../../../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
-#include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
-#include "../../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
+#include "I2cContext.hpp"
+#include "../../../M00_System/Tasks/I2cTask.hpp"
+#include "../../../M30_Messages/I2c/I2cInputQueue.hpp"
+#include "../../../M30_Messages/I2c/I2cOutputQueue.hpp"
+#include "../../../M40_DomainModels/I2c/DateTime/DateTime.hpp"
+#include "../../../M40_DomainModels/I2c/IoPins/IoPins.hpp"
+#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004.hpp"
+#include "../../../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
+#include "../../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
+#include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
+#include "../../../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.hpp"
+#include "../../../M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
+#include "../../../M80_Services/I2c/I2c.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
-LedStripsContext::LedStripsContext()
-    :
-    _queue(nullptr),
-    _queueReader(nullptr),
-    _model(nullptr),
-    _deviceModel(nullptr),
-    _ws2812Rmt(nullptr),
-    _deviceDriver(nullptr),
-    _taskDeviceDriversDelegate(nullptr)
+#include <utility>
+
+// Constructors/destructor
+
+I2cContext::I2cContext()
+:
+    _task(nullptr),
+    _inputQueue(nullptr),
+    _rtosInputQueue(nullptr),
+    _outputQueue(nullptr),
+    _rtosOutputQueue(nullptr),
+    _inputQueueWriter(nullptr),
+    _outputQueueReader(nullptr),
+    _dateTimeDomainModel(nullptr),
+    _lcd2004DomainModel(nullptr),
+    _ioPinsDomainModel(nullptr),
+    _ds3231DeviceModel(nullptr),
+    _lcd2004DeviceModel(nullptr),
+    _Mcp23017DeviceModel(nullptr),
+    _i2cDeviceDriver(nullptr),
+    _ds3231DeviceDriver(nullptr),
+    _lcd2004DeviceDriver(nullptr),
+    _mcp23017DeviceDriver(nullptr),
+    _taskDeviceDriversDelegate(nullptr),
+    _service(nullptr)
 {
     // No functionality required.
 }
 
-LedStripsContext::~LedStripsContext() = default;
+I2cContext::~I2cContext() = default;
 
-void LedStripsContext::Initialize()
+// Initialization
+
+void I2cContext::Initialize()
 {
-    GetDeviceModel().Initialize();
-    GetWs2812Rmt().Initialize();
-    _deviceDriver.get()->Initialize();
+    GetI2cDeviceDriver().Initialize();
+
+    GetDs3231BaseDeviceModel().Initialize();
+    _ds3231DeviceDriver->Initialize();
+
+    GetLcd2004BaseDeviceModel().Initialize();
+    _lcd2004DeviceDriver->Initialize();
+
+    GetMcp23017BaseDeviceModel().Initialize();
+    _mcp23017DeviceDriver->Initialize();
+
     GetTaskDeviceDriversDelegate().Initialize();
 }
 
-LedStripsTask& LedStripsContext::GetTask()
+// Task 
+
+I2cTask& I2cContext::GetTask()
 {
     return *_task;
 }
 
-void LedStripsContext::SetTask(
-    std::unique_ptr<LedStripsTask> task)
+void I2cContext::SetTask(
+    std::unique_ptr<I2cTask> task)
 {
     _task = std::move(task);
 }
 
-LedStripsQueue& LedStripsContext::GetQueue()
+// Queues
+
+I2cInputQueue& I2cContext::GetInputQueue()
 {
-    return *_queue;
+    return *_inputQueue;
 }
 
-void LedStripsContext::SetQueue(
-    std::unique_ptr<LedStripsQueue> queue)
+I2cOutputQueue& I2cContext::GetOutputQueue()
 {
-    _queue = std::move(queue);
+    return *_outputQueue;
 }
 
-M40::LedStrips::LedStripsQueueReader& LedStripsContext::GetQueueReader()
+void I2cContext::SetInputQueue(
+    std::unique_ptr<I2cInputQueue> queue)
 {
-    return *_queueReader;
+    _inputQueue = std::move(queue);
 }
 
-void LedStripsContext::SetQueueReader(
-    std::unique_ptr<M40::LedStrips::LedStripsQueueReader> queueReader)
+void I2cContext::SetRtosInputQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
 {
-    _queueReader = std::move(queueReader);
+    _rtosInputQueue = std::move(queue);
 }
 
-M40::LedStrips::LedStrips& LedStripsContext::GetModel()
+void I2cContext::SetOutputQueue(
+    std::unique_ptr<I2cOutputQueue> queue)
 {
-    return *_model;
+    _outputQueue = std::move(queue);
 }
 
-void LedStripsContext::SetModel(
-    std::unique_ptr < M40::LedStrips::LedStrips> model)
+void I2cContext::SetRtosOutputQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
 {
-    _model = std::move(model);
+    _rtosOutputQueue = std::move(queue);
 }
 
-M50::IDeviceModel& LedStripsContext::GetDeviceModel()
+// Queue readers/writers
+
+M40::I2c::I2cInputQueueWriter& I2cContext::GetInputQueueWriter()
 {
-    return *_deviceModel;
+    return *_inputQueueWriter;
 }
 
-M50::Ws28xx::IWs28xxDeviceModel& LedStripsContext::GetWs28xxDeviceModel()
+void I2cContext::SetInputQueueWriter(
+    std::unique_ptr<M40::I2c::I2cInputQueueWriter> inputQueueWriter)
 {
-    return *_deviceModel;
+    _inputQueueWriter = std::move(inputQueueWriter);
 }
 
-void LedStripsContext::SetDeviceModel(
-    std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel)
+M40::I2c::I2cOutputQueueReader& I2cContext::GetOutputQueueReader()
 {
-    _deviceModel = std::move(deviceModel);
+    return *_outputQueueReader;
 }
 
-M60::Ws28xx::Ws2812Rmt& LedStripsContext::GetWs2812Rmt()
+void I2cContext::SetOutputQueueReader(
+    std::unique_ptr<M40::I2c::I2cOutputQueueReader> outputQueueReader)
 {
-    return *_ws2812Rmt;
+    _outputQueueReader = std::move(outputQueueReader);
 }
 
-void LedStripsContext::SetWs2812Rmt(
-    std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt)
+// Domain models
+
+M40::I2c::DateTime& I2cContext::GetDateTimeDomainModel()
 {
-    _ws2812Rmt = std::move(ws2812Rmt);
+    return *_dateTimeDomainModel;
 }
 
-M60::Ws28xx::IWs28xxDeviceDriver& LedStripsContext::GetDeviceDriver()
+void I2cContext::SetDateTimeDomainModel(
+    std::unique_ptr<M40::I2c::DateTime> model)
 {
-    return *_deviceDriver;
+    _dateTimeDomainModel = std::move(model);
 }
 
-void LedStripsContext::SetDeviceDriver(
-    std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver)
+M40::I2c::IoPins& I2cContext::GetIoPinsDomainModel()
 {
-    _deviceDriver = std::move(deviceDriver);
+    return *_ioPinsDomainModel;
 }
 
-M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate&
-    LedStripsContext::GetTaskDeviceDriversDelegate()
+void I2cContext::SetIoPinsDomainModel(
+    std::unique_ptr<M40::I2c::IoPins> model)
+{
+    _ioPinsDomainModel = std::move(model);
+}
+
+M40::I2c::Lcd2004& I2cContext::GetLcd2004DomainModel()
+{
+    return *_lcd2004DomainModel;
+}
+
+void I2cContext::SetLcd2004DomainModel(
+    std::unique_ptr<M40::I2c::Lcd2004> model)
+{
+    _lcd2004DomainModel = std::move(model);
+}
+
+// Device models
+
+M50::IDeviceModel& I2cContext::GetDs3231BaseDeviceModel()
+{
+    return *_ds3231DeviceModel;
+}
+
+M50::I2c::IDs3231DeviceModel& I2cContext::GetDs3231DeviceModel()
+{
+    return *_ds3231DeviceModel;
+}
+
+void I2cContext::SetDs3231DeviceModel(
+    std::unique_ptr<M50::I2c::Ds3231DeviceModel> deviceModel)
+{
+    _ds3231DeviceModel = std::move(deviceModel);
+}
+
+M50::IDeviceModel& I2cContext::GetLcd2004BaseDeviceModel()
+{
+    return *_lcd2004DeviceModel;
+}
+
+M50::I2c::ILcd2004DeviceModel& I2cContext::GetLcd2004DeviceModel()
+{
+    return *_lcd2004DeviceModel;
+}
+
+void I2cContext::SetLcd2004DeviceModel(
+    std::unique_ptr<M50::I2c::Lcd2004DeviceModel> deviceModel)
+{
+    _lcd2004DeviceModel = std::move(deviceModel);
+}
+
+M50::IDeviceModel& I2cContext::GetMcp23017BaseDeviceModel()
+{
+    return *_Mcp23017DeviceModel;
+}
+
+M50::I2c::IMcp23017DeviceModel& I2cContext::GetMcp23017DeviceModel()
+{
+    return *_Mcp23017DeviceModel;
+}
+
+void I2cContext::SetMcp23017DeviceModel(
+    std::unique_ptr<M50::I2c::Mcp23017DeviceModel> deviceModel)
+{
+    _Mcp23017DeviceModel = std::move(deviceModel);
+}
+
+// Device drivers
+
+M60::I2c::II2cDeviceDriver& I2cContext::GetI2cDeviceDriver()
+{
+    return *_i2cDeviceDriver;
+}
+
+void I2cContext::SetI2cDeviceDriver(
+    std::unique_ptr<M60::I2c::I2cDeviceDriver> i2cDeviceDriver)
+{
+    _i2cDeviceDriver = std::move(i2cDeviceDriver);
+}
+
+M60::I2c::IDs3231DeviceDriver& I2cContext::GetDs3231DeviceDriver()
+{
+    return *_ds3231DeviceDriver;
+}
+
+void I2cContext::SetDs3231DeviceDriver(
+    std::unique_ptr<M60::I2c::Ds3231DeviceDriver> deviceDriver)
+{
+    _ds3231DeviceDriver = std::move(deviceDriver);
+}
+
+M60::I2c::ILcd2004DeviceDriver& I2cContext::GetLcd2004DeviceDriver()
+{
+    return *_lcd2004DeviceDriver;
+}
+
+void I2cContext::SetLcd2004DeviceDriver(
+    std::unique_ptr<M60::I2c::Lcd2004DeviceDriver> deviceDriver)
+{
+    _lcd2004DeviceDriver = std::move(deviceDriver);
+}
+
+M60::I2c::IMcp23017DeviceDriver& I2cContext::GetMcp23017DeviceDriver()
+{
+    return *_mcp23017DeviceDriver;
+}
+
+void I2cContext::SetMcp23017DeviceDriver(
+    std::unique_ptr<M60::I2c::Mcp23017DeviceDriver> deviceDriver)
+{
+    _mcp23017DeviceDriver = std::move(deviceDriver);
+}
+
+// Task device drivers delegate
+
+M60::I2c::I2cTaskDeviceDriversDelegate&
+I2cContext::GetTaskDeviceDriversDelegate()
 {
     return *_taskDeviceDriversDelegate;
 }
 
-void LedStripsContext::SetTaskDeviceDriversDelegate(
-    std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
-        taskDeviceDriversDelegate)
+void I2cContext::SetTaskDeviceDriversDelegate(
+    std::unique_ptr<M60::I2c::I2cTaskDeviceDriversDelegate>
+    taskDeviceDriversDelegate)
 {
     _taskDeviceDriversDelegate = std::move(taskDeviceDriversDelegate);
 }

@@ -15,11 +15,12 @@
 #include "../../../M60_DeviceDrivers/Spi/SpiTaskDeviceDriversDelegate.hpp"
 #include "../../../M80_Services/Spi/Spi.hpp"
 #include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
 #include <utility>
 
 void SpiTaskBuilder::Build(
-    M81::Rtos::IRtos& rtos,
+    M81::Rtos::IRtos& rtosService,
     SpiContext& context,
     WatchDog& watchDog,
     M80::Spi::ISpi& spi,
@@ -30,18 +31,17 @@ void SpiTaskBuilder::Build(
     (void)watchDog; // TODO
     (void)spi; // TODO
 
-    context.SetInputQueue(std::make_unique<SpiInputQueue>());
-    context.SetOutputQueue(std::make_unique<SpiOutputQueue>());
-
-    auto* spiRtosInputQueue = rtos.CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosInputQueue = rtosService.CreateQueue(
         SpiInputQueue::MESSAGE_QUEUE_LENGTH,
         SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.GetInputQueue().SetRtosQueue(*spiRtosInputQueue);
+    context.SetInputQueue(std::make_unique<SpiInputQueue>(*rtosInputQueue));
+    context.SetRtosInputQueue(std::move(rtosInputQueue));
 
-    auto* spiRtosOutputQueue = rtos.CreateQueue(
-        SpiOutputQueue::MESSAGE_QUEUE_LENGTH,
-        SpiOutputQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.GetOutputQueue().SetRtosQueue(*spiRtosOutputQueue);
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosOutputQueue = rtosService.CreateQueue(
+        SpiInputQueue::MESSAGE_QUEUE_LENGTH,
+        SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetOutputQueue(std::make_unique<SpiOutputQueue>(*rtosOutputQueue));
+    context.SetRtosOutputQueue(std::move(rtosOutputQueue));
 
     context.SetDeviceModel(
         std::make_unique<M50::Spi::MicroSdCardDeviceModel>(
@@ -75,7 +75,7 @@ void SpiTaskBuilder::Build(
             assert,
             log));
 
-    CreateTask(context, rtos, assert, log);
+    CreateTask(context, rtosService, assert, log);
 }
 
 void SpiTaskBuilder::CreateTask(

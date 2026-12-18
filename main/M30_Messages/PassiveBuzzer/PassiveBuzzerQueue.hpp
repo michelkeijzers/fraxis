@@ -6,10 +6,16 @@
 // Do not remove cstddef, needed for size_t in ESP build.
 #include <cstddef>
 
+namespace M81::RtosQueue
+{
+    class IRtosQueue;
+};
+
 class PassiveBuzzerQueue : public Queue
 {
 public:
-    PassiveBuzzerQueue() = default;
+    PassiveBuzzerQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
     ~PassiveBuzzerQueue() override = default;
 

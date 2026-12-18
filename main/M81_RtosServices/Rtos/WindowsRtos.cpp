@@ -31,12 +31,11 @@ namespace M81::Rtos
         return task.release(); // NOSONAR S5025
     }
 
-    RtosQueue::IRtosQueue* WindowsRtos::CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> WindowsRtos::CreateQueue(
         uint32_t queueLength,
         uint32_t itemSize)
     {
-        auto queue = std::make_unique<RtosQueue::WindowsRtosQueue>(
+        return std::make_unique<RtosQueue::WindowsRtosQueue>(
             GetAssert(), queueLength, itemSize);
-        return queue.release(); // NOSONAR S5025
     }
 }

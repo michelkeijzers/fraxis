@@ -6,16 +6,22 @@
 namespace M50::I2c
 {
     Mcp23017DeviceModel::Mcp23017DeviceModel(
+        uint8_t i2cAddress,
+        std::list<uint8_t>& inputBits,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
-        :
+    :
         DeviceModel(assert, log, stringUtilities),
-        _i2cAddress(0),
+        _i2cAddress(i2cAddress),
         _inputPinsMask(0),
         _gpioStates(0)
     {
-        // No functionality required
+        for (auto bit : inputBits)
+        {
+            _inputPinsMask |= (1 << bit);
+            _gpioStates |= (1 << bit); // Set input bits to 1
+        }
     }
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -24,23 +30,6 @@ namespace M50::I2c
     uint8_t Mcp23017DeviceModel::GetI2cAddress() const
     {
         return _i2cAddress;
-    }
-
-    void Mcp23017DeviceModel::SetI2cAddress(
-        uint8_t i2cAddress)
-    {
-        _i2cAddress = i2cAddress;
-    }
-
-    void Mcp23017DeviceModel::SetInputBits(
-        std::list<uint8_t>& inputBits)
-    {
-        _inputPinsMask = 0;
-        for (auto bit : inputBits)
-        {
-            _inputPinsMask |= (1 << bit);
-            _gpioStates |= (1 << bit); // Set input bits to 1
-        }
     }
 
     void Mcp23017DeviceModel::Initialize()

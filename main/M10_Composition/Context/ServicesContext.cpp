@@ -22,6 +22,7 @@ ServicesContext::ServicesContext()
     _nvs(nullptr),
     _pwm(nullptr)
 {
+    // No functionality required.
 }
 
 ServicesContext::~ServicesContext() // NOSONAR S3490: no isdefault 

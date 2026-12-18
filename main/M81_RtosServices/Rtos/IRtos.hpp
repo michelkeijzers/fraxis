@@ -6,12 +6,13 @@
 
 #include "../../M80_Services/Service.hpp"
 #include <cstdint>
+#include <memory>
 
 namespace M81
 {
     namespace RtosQueue
     {
-        class IRtosQueue;
+        class RtosQueue;
     }
 
     namespace RtosTask
@@ -42,7 +43,7 @@ namespace M81::Rtos
             uint8_t core,
             void* param) = 0;
 
-        virtual M81::RtosQueue::IRtosQueue* CreateQueue(
+        virtual std::unique_ptr<M81::RtosQueue::RtosQueue> CreateQueue(
             uint32_t queueLength,
             uint32_t itemSize) = 0;
     };

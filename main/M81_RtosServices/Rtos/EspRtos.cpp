@@ -12,6 +12,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
+#include <memory>
 
 namespace M81::Rtos
 {
@@ -49,11 +50,12 @@ namespace M81::Rtos
         return new RtosTask::EspRtosTask(GetAssert(), taskHandle);
     }
 
-    RtosQueue::IRtosQueue* EspRtos::CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> EspRtos::CreateQueue(
         uint32_t queueLength,
         uint32_t itemSize)
     {
-        return new RtosQueue::EspRtosQueue(GetAssert(), queueLength, itemSize);
+        return std::make_unique<M81::RtosQueue::EspRtosQueue>(
+            GetAssert(), queueLength, itemSize);
     }
 }
 

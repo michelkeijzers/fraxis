@@ -5,10 +5,16 @@
 #include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637.hpp"
 #include <array>
 
+namespace M81::RtosQueue
+{
+    class IRtosQueue;
+}
+
 class SevenSegmentsDisplaysQueue : public Queue
 {
 public:
-    SevenSegmentsDisplaysQueue() = default;
+    SevenSegmentsDisplaysQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
     SevenSegmentsDisplaysQueue(
         const SevenSegmentsDisplaysQueue&) = delete;

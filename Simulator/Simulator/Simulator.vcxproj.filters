@@ -28,22 +28,7 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\Context.cpp">
       <Filter>main\M10_Composition\Context</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\DeviceDriversContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\DeviceModelsContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M10_Composition\Context\ServicesContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\QueuesContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\TasksContext.cpp">
       <Filter>main\M10_Composition\Context</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp">
@@ -490,14 +475,8 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IInterruptHandler.cpp">
       <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.cpp">
       <Filter>main\M60_DeviceDrivers</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.cpp">
-      <Filter>main\M10_Composition\Context</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp">
       <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
@@ -583,6 +562,12 @@
     <ClCompile Include="..\..\main\M10_Composition\Context\Applications\ApplicationsContext.cpp">
       <Filter>main\M10_Composition\Context\Applications</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context\I2c\I2cContext.cpp">
+      <Filter>main\M10_Composition\Context\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder\I2cTask\I2cTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Builder\I2cTask</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="targetver.h" />
@@ -616,22 +601,7 @@
     <ClInclude Include="..\..\main\M10_Composition\Context\Context.hpp">
       <Filter>main\M10_Composition\Context</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\DeviceDriversContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\DeviceModelsContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M10_Composition\Context\ServicesContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\QueuesContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\TasksContext.hpp">
       <Filter>main\M10_Composition\Context</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp">
@@ -1186,17 +1156,11 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\I2c</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\ITaskDeviceDriversDelegate.hpp">
       <Filter>main\M60_DeviceDrivers</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.hpp">
       <Filter>main\M60_DeviceDrivers</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.hpp">
-      <Filter>main\M10_Composition\Context</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
@@ -1332,6 +1296,12 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M10_Composition\Context\Applications\ApplicationsContext.hpp">
       <Filter>main\M10_Composition\Context\Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context\I2c\I2cContext.hpp">
+      <Filter>main\M10_Composition\Context\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder\I2cTask\I2cTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Builder\I2cTask</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1767,6 +1737,12 @@
     </Filter>
     <Filter Include="main\M10_Composition\Context\Applications">
       <UniqueIdentifier>{6dafcc23-eb90-42a2-a501-7744c9cb2a5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Context\I2c">
+      <UniqueIdentifier>{cb75f0dd-018a-48dc-8b3c-a01814d3331d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Builder\I2cTask">
+      <UniqueIdentifier>{a1abf985-218b-4fd3-bcfd-772d31ee8cbd}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

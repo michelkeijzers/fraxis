@@ -4,10 +4,16 @@
 #include "../Queue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
+namespace M81::RtosQueue
+{
+    class IRtosQueue;
+}
+
 class I2cInputQueue : public Queue
 {
 public:
-    I2cInputQueue() = default;
+    I2cInputQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue);
 
     I2cInputQueue(
         const I2cInputQueue&) = delete;

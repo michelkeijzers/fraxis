@@ -4,8 +4,8 @@
 namespace M40::I2c
 {
     DateTime::DateTime(
-        M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
         M50::IDeviceModel& deviceModel,
+        M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     : 

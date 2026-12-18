@@ -58,7 +58,7 @@ int APIENTRY wWinMain(
     Context& context = windowsBuilder.GetContext();
     M90::Assert::IAssert& assert = context.GetUtilities().GetAssert();
     _gdiScreen = new M70::GdiScreen(
-        context.GetDeviceModels().GetSpecificTypedMcp23017DeviceModel(),
+        context.GetI2cContext().GetMcp23017DeviceModel(),
         assert);
     
     wcscpy_s(szWindowClass, L"GdiSimulatorWindowClass");
@@ -67,10 +67,11 @@ int APIENTRY wWinMain(
     MyRegisterClass(hInstance);
 
     _gdiScreen->SetDeviceModels(
-        context.GetDeviceModels(), 
-        context.GetLedStripsContext().GetWs28xxDeviceModel(), 
+        context.GetI2cContext().GetLcd2004DeviceModel(),
+        context.GetI2cContext().GetMcp23017DeviceModel(),
+        context.GetLedStripsContext().GetWs28xxDeviceModel(),
         context.GetSevenSegmentsDisplaysContext().GetTm1637DeviceModels());
-    _gdiScreen->SetDeviceDrivers(context.GetDeviceDrivers().GetSpecificTypedMcp23017DeviceDriver());
+    _gdiScreen->SetDeviceDrivers(context.GetI2cContext().GetMcp23017DeviceDriver());
 
     if (!InitInstance(hInstance, nCmdShow, *_gdiScreen, assert))
     {

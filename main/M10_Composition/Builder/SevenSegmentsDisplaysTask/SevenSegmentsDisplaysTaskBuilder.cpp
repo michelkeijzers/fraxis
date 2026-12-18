@@ -9,12 +9,13 @@
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include "../../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
 #include "../../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 #include <memory>
 #include <utility>
 
 void SevenSegmentsDisplaysTaskBuilder::Build(
-    M81::Rtos::IRtos& rtos,
+    M81::Rtos::IRtos& rtosService,
     SevenSegmentsDisplaysContext& context,
     WatchDog& watchDog,
     M80::Gpio::IGpio& gpio,
@@ -25,11 +26,11 @@ void SevenSegmentsDisplaysTaskBuilder::Build(
 {
     (void)watchDog; // TODO
 
-    context.SetQueue(std::make_unique<SevenSegmentsDisplaysQueue>());
-    auto* SevenSegmentsDisplaysRtosQueue = rtos.CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
         SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH,
         SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE);
-    context.GetQueue().SetRtosQueue(*SevenSegmentsDisplaysRtosQueue);
+    context.SetQueue(std::make_unique<SevenSegmentsDisplaysQueue>(*rtosQueue));
+    context.SetRtosQueue(std::move(rtosQueue));
 
     for (auto tm1637Id = static_cast<Types::ETm1637Id>(0);
         tm1637Id < Types::ETm1637Id::Last;
@@ -84,7 +85,7 @@ void SevenSegmentsDisplaysTaskBuilder::Build(
                 log,
                 timeUtilities));
 
-    CreateTask(context, rtos, assert, log);
+    CreateTask(context, rtosService, assert, log);
 }
 
 void SevenSegmentsDisplaysTaskBuilder::CreateTask(

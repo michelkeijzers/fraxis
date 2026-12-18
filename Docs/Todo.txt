@@ -1,3 +1,18 @@
+builder:
+- M50: change drevicemodels to GetBaseXxx and Getxxx instead of Get and Getxxx
+- Combine M10 builder/contexts
+- In M40 replace xxx to XxxDomainModel
+- Replace local variables and arguments names removing prefix when clear (e.g. driver i.s.o. 
+   xxxdriver).
+- Rename M80 classes to Services
+- Rename M90 classes to Helpers ?
+- Put comment groups 
+- M30 namespace
+- M27 namespace
+- M20 - M24 namespace 
+
+- Move I2s back 
+
 hardware:
 - wire pins for twisting sub + add gnd pins
 - wire pins for twisting main + add gnd pins

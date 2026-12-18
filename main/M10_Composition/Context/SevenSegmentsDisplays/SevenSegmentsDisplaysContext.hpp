@@ -36,6 +36,11 @@ namespace M60::SevenSegmentsDisplays
     class SevenSegmentsDisplaysTaskDeviceDriversDelegate;
 }
 
+namespace M81::RtosQueue
+{
+    class RtosQueue;
+}
+
 /// @brief Led strips context.
 /// @rema
 class SevenSegmentsDisplaysContext
@@ -56,6 +61,9 @@ public:
 
     void SetQueue(
         std::unique_ptr<SevenSegmentsDisplaysQueue> queue);
+
+    void SetRtosQueue(
+        std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
     M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& GetQueueReader();
 
@@ -103,6 +111,8 @@ private:
     std::unique_ptr<SevenSegmentsDisplaysTask> _task;
 
     std::unique_ptr<SevenSegmentsDisplaysQueue> _queue;
+
+    std::unique_ptr<M81::RtosQueue::RtosQueue> _rtosQueue;
 
     std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> _queueReader;
 

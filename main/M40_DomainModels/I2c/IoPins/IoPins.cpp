@@ -14,18 +14,20 @@ namespace M40::I2c
         M50::IDeviceModel& deviceModel,
         JoystickArray& joysticks,
         LedArray& leds,
-        ISystemButton& systemButton,
+        std::unique_ptr<ISystemButton> systemButton,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :   
         DomainModel(deviceModel, assert, log),
         _joysticks(std::move(joysticks)),
         _leds(std::move(leds)),
-        _systemButton(systemButton),
+        _systemButton(std::move(systemButton)),
         _mcp23017DeviceModel(mcp23017DeviceModel)
     {
         // No functionality required.
     }
+
+    IoPins::~IoPins() = default;
 
     IJoystick& IoPins::GetJoystick(
         Types::EJoystickId joystickId)
@@ -41,12 +43,12 @@ namespace M40::I2c
 
     ISystemButton& IoPins::GetSystemButton()
     {
-        return _systemButton;
+        return *_systemButton;
     }
 
     void IoPins::UpdateInputs()
     {
-        _systemButton.UpdateInput();
+        _systemButton->UpdateInput();
         _joysticks[0]->UpdateInputs();
         _joysticks[1]->UpdateInputs();
     }

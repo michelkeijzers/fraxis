@@ -12,12 +12,6 @@ namespace M50::I2c
 
         [[nodiscard]] uint8_t virtual GetI2cAddress() const = 0;
 
-        virtual void SetI2cAddress(
-            uint8_t i2cAddress) = 0;
-
-        virtual void SetInputBits(
-            std::list<uint8_t>& inputBits) = 0;
-
         [[nodiscard]] virtual uint16_t GetInputPinsMask() const = 0;
 
         [[nodiscard]] virtual uint16_t GetGpioStates() const = 0;

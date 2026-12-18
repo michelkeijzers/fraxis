@@ -6,11 +6,15 @@
 #include "../../../M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
 #include "../../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../../../M60_DeviceDrivers/Spi/SpiTaskDeviceDriversDelegate.hpp"
+#include "../../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
 SpiContext::SpiContext()
 :
+    _task(nullptr),
     _inputQueue(nullptr),
+    _rtosInputQueue(nullptr),
     _outputQueue(nullptr),
+    _rtosOutputQueue(nullptr),
     _inputQueueWriter(nullptr),
     _outputQueueReader(nullptr),
     _model(nullptr),
@@ -51,9 +55,21 @@ void SpiContext::SetInputQueue(
     _inputQueue = std::move(queue);
 }
 
+void SpiContext::SetRtosInputQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
+{
+    _rtosInputQueue = std::move(queue);
+}
+
 SpiOutputQueue& SpiContext::GetOutputQueue()
 {
     return *_outputQueue;
+}
+
+void SpiContext::SetRtosOutputQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> queue)
+{
+    _rtosOutputQueue = std::move(queue);
 }
 
 void SpiContext::SetOutputQueue(
