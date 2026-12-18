@@ -1,14 +1,14 @@
 #pragma once
 
-#include "../Applications/IApplication.hpp"
 #include "../Applications/ApplicationIds.hpp"
 #include "../Applications/ApplicationsInfo.hpp"
-#include <string>
+#include "../Applications/IApplication.hpp"
 #include <array>
+#include <string>
 
 namespace M80::NvsService
 {
-    class  INvsService;
+    class INvsService;
 }
 
 namespace M90::Assert
@@ -16,73 +16,77 @@ namespace M90::Assert
     class IAssert;
 }
 
-class ApplicationsManager;
-
-class NvsApplicationsInfo
+namespace M20
 {
-public:
-    static const std::string NAMESPACE;
+    class ApplicationsManager;
+}
 
-    static const std::string FAVORITES_KEY;
-    static const std::string NUMBER_OF_TIMES_STARTED_KEY;
-    static const std::string LAST_START_TIMES_KEY;
+namespace M20::Nvs
+{
+    class NvsApplicationsInfo
+    {
+      public:
+        static const std::string NAMESPACE;
 
-    explicit NvsApplicationsInfo(
-        M80::NvsService::INvsService& nvsService,
-        M90::Assert::IAssert& assert);
+        static const std::string FAVORITES_KEY;
+        static const std::string NUMBER_OF_TIMES_STARTED_KEY;
+        static const std::string LAST_START_TIMES_KEY;
 
-    ~NvsApplicationsInfo() = default;
+        explicit NvsApplicationsInfo(M80::NvsService::INvsService &nvsService,
+                                     M90::Assert::IAssert &assert);
 
-    void Read();
+        ~NvsApplicationsInfo() = default;
 
-    bool GetFavorite(
-        uint16_t applicationIndex) const;
-    
-    void SetFavorite(
-        uint16_t applicationIndex, 
-        bool isFavorite);
-    
-    uint16_t GetNumberOfTimesStarted(
-        uint16_t applicationIndex) const;
-    
-    void IncreaseNumberOfTimesStarted(
-        uint16_t applicationIndex);
+        void Read();
 
-    uint32_t GetLastStartTime(
-        uint16_t applicationIndex) const;
-    
-    void SetLastStartTime(
-        uint16_t applicationIndex, 
-        uint32_t lastStartTime);
+        bool GetFavorite(uint16_t applicationIndex) const;
 
-    void Sync();
+        void SetFavorite(uint16_t applicationIndex, bool isFavorite);
 
-private:
-    M80::NvsService::INvsService& _nvsService;
+        uint16_t GetNumberOfTimesStarted(uint16_t applicationIndex) const;
 
-    M90::Assert::IAssert &_assert;
+        void IncreaseNumberOfTimesStarted(uint16_t applicationIndex);
 
-    void ReadFavorites();
-    
-    void ReadNumberOfTimesStarted();
-    
-    void ReadLastStartTimes();
+        uint32_t GetLastStartTime(uint16_t applicationIndex) const;
 
-    void SyncFavorites();
-    
-    void SyncNumberOfTimesStarted();
-    
-    void SyncLastStartTimes();
+        void SetLastStartTime(uint16_t applicationIndex,
+                              uint32_t lastStartTime);
 
-    std::array<bool, ApplicationsInfo::NUMBER_OF_APPLICATIONS> _favorites;
-    
-    std::array<uint16_t, ApplicationsInfo::NUMBER_OF_APPLICATIONS> _numberOfTimesStarted;
-    
-    std::array<uint32_t, ApplicationsInfo::NUMBER_OF_APPLICATIONS> _lastStartTimes;
+        void Sync();
 
-    bool _favoritesDirty;
-    
-    bool _numberOfTimesStartedDirty;
-    
-    bool _lastStartTimesDirty;
-};
+      private:
+        M80::NvsService::INvsService &_nvsService;
+
+        M90::Assert::IAssert &_assert;
+
+        void ReadFavorites();
+
+        void ReadNumberOfTimesStarted();
+
+        void ReadLastStartTimes();
+
+        void SyncFavorites();
+
+        void SyncNumberOfTimesStarted();
+
+        void SyncLastStartTimes();
+
+        std::array<bool,
+                   M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
+            _favorites;
+
+        std::array<uint16_t,
+                   M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
+            _numberOfTimesStarted;
+
+        std::array<uint32_t,
+                   M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
+            _lastStartTimes;
+
+        bool _favoritesDirty;
+
+        bool _numberOfTimesStartedDirty;
+
+        bool _lastStartTimesDirty;
+    };
+} // namespace M20::Nvs

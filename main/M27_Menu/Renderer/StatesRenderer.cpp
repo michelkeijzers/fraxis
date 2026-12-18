@@ -8,6 +8,9 @@
 
 namespace M27::Renderer
 {
+    using M20::Applications::Application;
+    using M20::Applications::ApplicationsInfo;
+
     StatesRenderer::StatesRenderer(
         Renderer& renderer,
         M27::States::States& states,

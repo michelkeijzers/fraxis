@@ -1,6 +1,9 @@
 #include "IEventListener.hpp"
 
-void IEventListener::OnSdCardRead()
+namespace M20
 {
-    // No actions required
-}
+    void IEventListener::OnSdCardRead()
+    {
+        // No actions required
+    }
+} // namespace M20

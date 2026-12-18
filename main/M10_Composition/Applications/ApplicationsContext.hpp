@@ -2,7 +2,10 @@
 
 #include <memory>
 
-class ApplicationsTask;
+namespace M20
+{
+    class ApplicationsTask;
+}
 
 class ApplicationsContext
 {
@@ -13,11 +16,11 @@ public:
 
     void Initialize();
 
-    ApplicationsTask& GetTask();
+    M20::ApplicationsTask& GetTask();
 
     void SetTask(
-        std::unique_ptr<ApplicationsTask> task);
+        std::unique_ptr<M20::ApplicationsTask> task);
 
 private:
-    std::unique_ptr<ApplicationsTask> _task;
+    std::unique_ptr<M20::ApplicationsTask> _task;
 };

@@ -2,20 +2,21 @@
 
 #include "../../M30_Messages/Types.hpp"
 
-class JoystickState
+namespace M20::IoStates
 {
-public:
-    JoystickState();
-    
-    [[nodiscard]] M30::Types::EJoystickDirection GetDirection() const;
-    void SetDirection(
-        M30::Types::EJoystickDirection direction);
+    class JoystickState
+    {
+      public:
+        JoystickState();
 
-    [[nodiscard]] bool GetButtonState() const;
-    void SetButtonState(
-        bool state);
+        [[nodiscard]] M30::Types::EJoystickDirection GetDirection() const;
+        void SetDirection(M30::Types::EJoystickDirection direction);
 
-private:
-    M30::Types::EJoystickDirection _direction;
-    bool _buttonState;
-};
+        [[nodiscard]] bool GetButtonState() const;
+        void SetButtonState(bool state);
+
+      private:
+        M30::Types::EJoystickDirection _direction;
+        bool _buttonState;
+    };
+} // namespace M20::IoStates

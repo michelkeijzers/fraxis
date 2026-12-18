@@ -15,13 +15,13 @@ void ApplicationsContext::Initialize()
     _task->Initialize();
 }
 
-ApplicationsTask& ApplicationsContext::GetTask()
+M20::ApplicationsTask& ApplicationsContext::GetTask()
 {
     return *_task;
 }
 
 void ApplicationsContext::SetTask(
-    std::unique_ptr<ApplicationsTask> task)
+    std::unique_ptr<M20::ApplicationsTask> task)
 {
     _task = std::move(task);
 }

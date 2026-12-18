@@ -1,20 +1,21 @@
 #pragma once
 
+#include "Highscore.hpp"
 #include <array>
 #include <cstdint>
-#include "Highscore.hpp"
 
-class Highscore;
-
-class Highscores
+namespace M20::Games
 {
-public:
-    static constexpr uint8_t MAX_NUMBER_OF_ENTRIES = 25;
+    class Highscores
+    {
+      public:
+        static constexpr uint8_t MAX_NUMBER_OF_ENTRIES = 25;
 
-    Highscores();
+        Highscores();
 
-    const std::array<Highscore, MAX_NUMBER_OF_ENTRIES>& GetEntries() const;
+        const std::array<Highscore, MAX_NUMBER_OF_ENTRIES> &GetEntries() const;
 
-private:
-    std::array<Highscore, MAX_NUMBER_OF_ENTRIES> _entries;
-};
+      private:
+        std::array<Highscore, MAX_NUMBER_OF_ENTRIES> _entries;
+    };
+} // namespace M20::Games

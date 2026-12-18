@@ -5,6 +5,12 @@
 #include "../M80_Services/RandomService/RandomService.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp" 
 
+using M20::Applications::EApplicationId;
+using M20::Applications::IApplication;
+using M20::Applications::Send;
+using M20::ApplicationsManager;
+using M20::Games::Game;
+
 class ApplicationsContext;
 
 static constexpr std::array<IApplication::ETag, 3> TAGS =

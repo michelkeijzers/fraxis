@@ -2,42 +2,46 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 
-namespace M30::Spi { class SpiInputQueue; }
-class ApplicationsManager;
+namespace M30::Spi
+{
+    class SpiInputQueue;
+}
+
+namespace M20
+{
+    class ApplicationsManager;
+}
 
 namespace M90::Log
 {
     class ILog;
 }
 
-class SpiInputQueueReader : public M30::QueueProcessor
+namespace M20::Queues
 {
-public:
-    SpiInputQueueReader(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M30::Spi::SpiInputQueue& spiInputQueue, 
-        ApplicationsManager& applicationsManager);
+    class SpiInputQueueReader : public M30::QueueProcessor
+    {
+      public:
+        SpiInputQueueReader(M90::Assert::IAssert &assert, M90::Log::ILog &log,
+                            M90::String::IStringUtilities &stringUtilities,
+                            M30::Spi::SpiInputQueue &spiInputQueue,
+                            M20::ApplicationsManager &applicationsManager);
 
-    SpiInputQueueReader(
-        const SpiInputQueueReader&) = delete;
-    
-    SpiInputQueueReader& operator=(
-        const SpiInputQueueReader&) = delete;
-    
-    SpiInputQueueReader(
-        SpiInputQueueReader&&) = delete;
-    
-    SpiInputQueueReader& operator=(
-        SpiInputQueueReader&&) = delete;
+        SpiInputQueueReader(const SpiInputQueueReader &) = delete;
 
-    ~SpiInputQueueReader() override = default;
-    
-    bool HandleMessage();
+        SpiInputQueueReader &operator=(const SpiInputQueueReader &) = delete;
 
-private:
-    M30::Spi::SpiInputQueue& GetSpiInputQueue();
+        SpiInputQueueReader(SpiInputQueueReader &&) = delete;
 
-    ApplicationsManager& _applicationsManager;
-};
+        SpiInputQueueReader &operator=(SpiInputQueueReader &&) = delete;
+
+        ~SpiInputQueueReader() override = default;
+
+        bool HandleMessage();
+
+      private:
+        M30::Spi::SpiInputQueue &GetSpiInputQueue();
+
+        M20::ApplicationsManager &_applicationsManager;
+    };
+} // namespace M20::Queues

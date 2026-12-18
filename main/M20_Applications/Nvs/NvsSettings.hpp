@@ -17,167 +17,167 @@ namespace M90::Log
     class ILog;
 }
 
-class Context;
-class ApplicationsManager;
+namespace M20
+{
+    class ApplicationsManager;
+}
+
+namespace M20::Queues
+{
+    class I2cOutputQueueWriter;
+    class LedStripsQueueWriter;
+    class SevenSegmentsDisplaysQueueWriter;
+} // namespace M20::Queues
 
 namespace M27
 {
     class MenuApplication;
 }
-class I2cOutputQueueWriter;
-class LedStripsQueueWriter;
-class SevenSegmentsDisplaysQueueWriter;
 
-class NvsSettings // NOSONAR TODO nvsService: >35 methods
+namespace M20::Nvs
 {
-public:
-    static const std::string NAMESPACE;
+    class NvsSettings
+    {
+      public:
+        static const std::string NAMESPACE;
 
-    static const std::string NVS_VERSION_KEY;
+        static const std::string NVS_VERSION_KEY;
 
-    static const std::string LOG_LEVELS_KEY;
-    
-    static const std::string SEVEN_SEGMENT_BRIGHTNESS_KEY;
-    
-    static const std::string LED_STRIPS_BRIGHTNESS_KEY;
-    
-    static const std::string LAST_SELECTED_APPLICATION_INDEX_KEY;
-    
-    static const std::string LAST_SELECTED_VIEW_MODE_INDEX_KEY;
-    
-    static const std::string LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY;
-    
-    static const std::string LAST_SELECTED_TAG_INDEX_KEY;
+        static const std::string LOG_LEVELS_KEY;
 
-    NvsSettings(
-        M80::NvsService::INvsService& nvsService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        ApplicationsManager& applicationsManager,
-        I2cOutputQueueWriter& i2cOutputQueueWriter, 
-        LedStripsQueueWriter& ledStripsQueueWriter,
-        SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter);
+        static const std::string SEVEN_SEGMENT_BRIGHTNESS_KEY;
 
-    NvsSettings(
-        const NvsSettings&) = delete;
-    
-    NvsSettings& operator=(
-        const NvsSettings&) = delete;
-    
-    NvsSettings(
-        NvsSettings&&) = delete;
-    
-    NvsSettings& operator=(
-        NvsSettings&&) = delete;
+        static const std::string LED_STRIPS_BRIGHTNESS_KEY;
 
-    ~NvsSettings() = default;
+        static const std::string LAST_SELECTED_APPLICATION_INDEX_KEY;
 
-    void Read();
+        static const std::string LAST_SELECTED_VIEW_MODE_INDEX_KEY;
 
-    [[nodiscard]] uint8_t GetNvsVersion() const;
+        static const std::string LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY;
 
-    [[nodiscard]] uint32_t GetLogLevels() const;
-    
-    void SetLogLevels(
-        uint32_t logLevels);
+        static const std::string LAST_SELECTED_TAG_INDEX_KEY;
 
-    [[nodiscard]] uint8_t Get7SegmentsBrightness() const;
+        NvsSettings(M80::NvsService::INvsService &nvsService,
+                    M90::Assert::IAssert &assert, M90::Log::ILog &log,
+                    M20::ApplicationsManager &applicationsManager,
+                    M20::Queues::I2cOutputQueueWriter &i2cOutputQueueWriter,
+                    M20::Queues::LedStripsQueueWriter &ledStripsQueueWriter,
+                    M20::Queues::SevenSegmentsDisplaysQueueWriter
+                        &sevenSegmentsDisplaysQueueWriter);
 
-    void Set7SegmentsBrightness(
-        uint8_t brightness);
+        NvsSettings(const NvsSettings &) = delete;
 
-    [[nodiscard]] uint8_t GetLedStripsBrightness() const;
-    
-    void SetLedStripsBrightness(
-        uint8_t brightness);
+        NvsSettings &operator=(const NvsSettings &) = delete;
 
-    [[nodiscard]] uint16_t GetLastSelectedApplicationIndex() const;
-    
-    void SetLastSelectedApplicationIndex(
-        uint16_t lastSelectedApplicationIndex);
+        NvsSettings(NvsSettings &&) = delete;
 
-    [[nodiscard]] uint8_t GetLastSelectedViewModeIndex() const;
-    
-    void SetLastSelectedViewModeIndex(
-        uint8_t lastSelectedViewModeIndex);
+        NvsSettings &operator=(NvsSettings &&) = delete;
 
-    [[nodiscard]] uint8_t GetLastSelectedApplicationTypeIndex() const;
-    
-    void SetLastSelectedApplicationTypeIndex(
-        uint8_t lastSelectedApplicationTypeIndex);
+        ~NvsSettings() = default;
 
-    [[nodiscard]] uint8_t GetLastSelectedTagIndex() const;
-    
-    void SetLastSelectedTagIndex(
-        uint8_t lastSelectedTagIndex);
+        void Read();
 
-    /// @brief Sync settings.
-    void Sync();
+        [[nodiscard]] uint8_t GetNvsVersion() const;
 
-private:
-    void ReadNvsVersion();
-    
-    void ReadLogLevels();
-    
-    void Read7SegmentsBrightness();
-    
-    void ReadLedStripsBrightness();
-    
-    void ReadApplicationSettings();
-    
-    void ReadLastSelectedApplicationIndex();
-    
-    void ReadLastSelectedViewModeIndex();
-    
-    void ReadLastSelectedApplicationTypeIndex();
-    
-    void ReadLastSelectedTagIndex();
+        [[nodiscard]] uint32_t GetLogLevels() const;
 
-    void SyncLogLevelsToNvs();
-    
-    void Sync7SegmentsBrightnessToNvs();
-    
-    void SyncLedStripsBrightnessToNvs();
-    
-    void SyncApplicationSettingsToNvs();
-    
-    void SyncLastSelectedApplicationIndexToNvs();
-    
-    void SyncLastSelectedViewModeIndexToNvs();
-    
-    void SyncLastSelectedApplicationTypeIndexToNvs();
-    
-    void SyncLastSelectedTagIndexToNvs();
+        void SetLogLevels(uint32_t logLevels);
 
-    M80::NvsService::INvsService& _nvsService;
+        [[nodiscard]] uint8_t Get7SegmentsBrightness() const;
 
-    M90::Assert::IAssert &_assert;
+        void Set7SegmentsBrightness(uint8_t brightness);
 
-    M90::Log::ILog& _log;
+        [[nodiscard]] uint8_t GetLedStripsBrightness() const;
 
-    ApplicationsManager &_applicationsManager;
+        void SetLedStripsBrightness(uint8_t brightness);
 
-    I2cOutputQueueWriter &_i2cOutputQueueWriter;
+        [[nodiscard]] uint16_t GetLastSelectedApplicationIndex() const;
 
-    LedStripsQueueWriter &_ledStripsQueueWriter;
+        void
+        SetLastSelectedApplicationIndex(uint16_t lastSelectedApplicationIndex);
 
-    SevenSegmentsDisplaysQueueWriter& _sevenSegmentsDisplaysQueueWriter;
+        [[nodiscard]] uint8_t GetLastSelectedViewModeIndex() const;
 
-    M27::MenuApplication *GetMenuApplication();
+        void SetLastSelectedViewModeIndex(uint8_t lastSelectedViewModeIndex);
 
-    uint8_t _nvsVersion;
-    
-    uint32_t _logLevels;
-    
-    uint8_t _sevenSegmentsBrightness;
-    
-    uint8_t _ledStripsBrightness;
-    
-    uint16_t _lastSelectedApplicationIndex;
-    
-    uint8_t _lastSelectedViewModeIndex;
-    
-    uint8_t _lastSelectedApplicationTypeIndex;
-    
-    uint8_t _lastSelectedTagIndex;
-};
+        [[nodiscard]] uint8_t GetLastSelectedApplicationTypeIndex() const;
+
+        void SetLastSelectedApplicationTypeIndex(
+            uint8_t lastSelectedApplicationTypeIndex);
+
+        [[nodiscard]] uint8_t GetLastSelectedTagIndex() const;
+
+        void SetLastSelectedTagIndex(uint8_t lastSelectedTagIndex);
+
+        /// @brief Sync settings.
+        void Sync();
+
+      private:
+        void ReadNvsVersion();
+
+        void ReadLogLevels();
+
+        void Read7SegmentsBrightness();
+
+        void ReadLedStripsBrightness();
+
+        void ReadApplicationSettings();
+
+        void ReadLastSelectedApplicationIndex();
+
+        void ReadLastSelectedViewModeIndex();
+
+        void ReadLastSelectedApplicationTypeIndex();
+
+        void ReadLastSelectedTagIndex();
+
+        void SyncLogLevelsToNvs();
+
+        void Sync7SegmentsBrightnessToNvs();
+
+        void SyncLedStripsBrightnessToNvs();
+
+        void SyncApplicationSettingsToNvs();
+
+        void SyncLastSelectedApplicationIndexToNvs();
+
+        void SyncLastSelectedViewModeIndexToNvs();
+
+        void SyncLastSelectedApplicationTypeIndexToNvs();
+
+        void SyncLastSelectedTagIndexToNvs();
+
+        M80::NvsService::INvsService &_nvsService;
+
+        M90::Assert::IAssert &_assert;
+
+        M90::Log::ILog &_log;
+
+        M20::ApplicationsManager &_applicationsManager;
+
+        M20::Queues::I2cOutputQueueWriter &_i2cOutputQueueWriter;
+
+        M20::Queues::LedStripsQueueWriter &_ledStripsQueueWriter;
+
+        M20::Queues::SevenSegmentsDisplaysQueueWriter
+            &_sevenSegmentsDisplaysQueueWriter;
+
+        M27::MenuApplication *GetMenuApplication();
+
+        uint8_t _nvsVersion;
+
+        uint32_t _logLevels;
+
+        uint8_t _sevenSegmentsBrightness;
+
+        uint8_t _ledStripsBrightness;
+
+        uint16_t _lastSelectedApplicationIndex;
+
+        uint8_t _lastSelectedViewModeIndex;
+
+        uint8_t _lastSelectedApplicationTypeIndex;
+
+        uint8_t _lastSelectedTagIndex;
+    };
+} // namespace M20::Nvs

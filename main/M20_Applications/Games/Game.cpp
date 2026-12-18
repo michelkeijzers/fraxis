@@ -2,17 +2,18 @@
 #include "../../M20_Applications/ApplicationsManager.hpp"
 #include "../../M30_Messages/Types.hpp"
 
-Game::Game(
-    EApplicationId id,
-    M80::RandomService::IRandomService& randomService,
-    M90::String::IStringUtilities& stringUtilities,
-    ApplicationsManager& applicationsManager) 
-:   
-    Application(id, randomService, stringUtilities, applicationsManager)
+namespace M20::Games
 {
-}
+    using M20::Applications::EApplicationId;
 
-const Highscores& Game::GetHighscores() const
-{
-    return _highscores;
-}
+    Game::Game(EApplicationId id,
+               M80::RandomService::IRandomService &randomService,
+               M90::String::IStringUtilities &stringUtilities,
+               ApplicationsManager &applicationsManager)
+        : M20::Applications::Application(id, randomService, stringUtilities,
+                                         applicationsManager)
+    {
+    }
+
+    const Highscores &Game::GetHighscores() const { return _highscores; }
+} // namespace M20::Games

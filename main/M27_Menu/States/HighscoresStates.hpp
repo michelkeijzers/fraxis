@@ -2,10 +2,15 @@
 
 #include <cstdint>
 
-class ApplicationsManager;
+namespace M20
+{
+    class ApplicationsManager;
+}
 
 namespace M27::States
 {
+    using M20::ApplicationsManager;
+
     class States;
 
     class HighscoresStates

@@ -1,38 +1,39 @@
 #include "I2cInputQueueReader.hpp"
-#include "../ApplicationsManager.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
+#include "../ApplicationsManager.hpp"
 
-I2cInputQueueReader::I2cInputQueueReader(
-    M90::Assert::IAssert& assert,
-    M90::Log::ILog& log,
-    M90::String::IStringUtilities& stringUtilities,
-    M30::I2c::I2cInputQueue& i2cInputQueue, 
-    ApplicationsManager& applicationsManager)
-: 
-    M30::QueueProcessor(assert, log, stringUtilities),
-    _applicationsManager(applicationsManager) 
+namespace M20::Queues
 {
-    SetQueue(i2cInputQueue);
-}
-
-M30::I2c::I2cInputQueue& I2cInputQueueReader::GetI2cInputQueue()
-{
-    return static_cast<M30::I2c::I2cInputQueue&>(GetQueue());
-}
-
-bool I2cInputQueueReader::HandleMessage() 
-{
-    bool handled = false;
-
-    if (M30::I2c::I2cInputQueue::Message message{}; 
-        GetI2cInputQueue().GetRtosQueue().Receive(&message, 0))
+    I2cInputQueueReader::I2cInputQueueReader(
+        M90::Assert::IAssert &assert, M90::Log::ILog &log,
+        M90::String::IStringUtilities &stringUtilities,
+        M30::I2c::I2cInputQueue &i2cInputQueue,
+        ApplicationsManager &applicationsManager)
+        : M30::QueueProcessor(assert, log, stringUtilities),
+          _applicationsManager(applicationsManager)
     {
-        switch (message.type)
+        SetQueue(i2cInputQueue);
+    }
+
+    M30::I2c::I2cInputQueue &I2cInputQueueReader::GetI2cInputQueue()
+    {
+        return static_cast<M30::I2c::I2cInputQueue &>(GetQueue());
+    }
+
+    bool I2cInputQueueReader::HandleMessage()
+    {
+        bool handled = false;
+
+        if (M30::I2c::I2cInputQueue::Message message{};
+            GetI2cInputQueue().GetRtosQueue().Receive(&message, 0))
         {
+            switch (message.type)
+            {
             case M30::I2c::I2cInputQueue::Message::EType::JoystickDirection:
                 _applicationsManager.OnJoystickDirectionChanged(
-                    message.joystickDirection.id, message.joystickDirection.direction);
+                    message.joystickDirection.id,
+                    message.joystickDirection.direction);
                 break;
 
             case M30::I2c::I2cInputQueue::Message::EType::JoystickButton:
@@ -41,14 +42,17 @@ bool I2cInputQueueReader::HandleMessage()
                 break;
 
             case M30::I2c::I2cInputQueue::Message::EType::SystemButton:
-                _applicationsManager.OnSystemButtonChanged(message.systemButton.pressed);
+                _applicationsManager.OnSystemButtonChanged(
+                    message.systemButton.pressed);
                 break;
 
             default:
-                GetAssert().Fail(M30::Types::ETaskId::ApplicationsTask, "Unknown message type");
+                GetAssert().Fail(M30::Types::ETaskId::ApplicationsTask,
+                                 "Unknown message type");
                 break;
+            }
+            handled = true;
         }
-        handled = true;
+        return handled;
     }
-    return handled;
-}
+} // namespace M20::Queues

@@ -11,7 +11,16 @@
 #include <chrono>
 #include <vector>
 
-class ApplicationsManager;
+namespace M20
+{
+    class ApplicationsManager;
+}
+
+namespace M27::States
+{
+    using M20::ApplicationsManager;
+    using M20::Applications::Application;
+}
 
 namespace M80::RandomService
 {

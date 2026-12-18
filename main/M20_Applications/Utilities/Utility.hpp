@@ -2,9 +2,12 @@
 
 #include "../Applications/Application.hpp"
 
-class Utility : public Application
+namespace M20::Utilities
 {
-public:
-    Utility() = default;
-    ~Utility() = default;
-};
+    class Utility : public M20::Applications::Application
+    {
+      public:
+        Utility() = default;
+        ~Utility() = default;
+    };
+} // namespace M20::Utilities

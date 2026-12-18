@@ -1,14 +1,16 @@
 #pragma once
 
-class ButtonState
+namespace M20::IoStates
 {
-public:
-    ButtonState();
-    
-    [[nodiscard]] bool GetState() const;
-    void SetState(
-        bool state);
+    class ButtonState
+    {
+      public:
+        ButtonState();
 
-private:
-    bool _state;
-};
+        [[nodiscard]] bool GetState() const;
+        void SetState(bool state);
+
+      private:
+        bool _state;
+    };
+} // namespace M20::IoStates

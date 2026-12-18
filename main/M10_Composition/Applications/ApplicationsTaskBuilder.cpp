@@ -34,7 +34,7 @@ void ApplicationsTaskBuilder::Build(
     // This alone is twice: (4 + 2 + 1) * nr of applications.
 
     applicationsContext.SetTask(
-        std::make_unique<ApplicationsTask>(
+        std::make_unique<M20::ApplicationsTask>(
             i2cInputQueue,
             i2cOutputQueue,
             ledStripsQueue,
@@ -52,7 +52,7 @@ void ApplicationsTaskBuilder::Build(
             timeUtilities));
 
     M81::RtosTask::IRtosTask* applicationsRtosTask = rtosService.CreateTask(
-        ApplicationsTask::TaskEntry,
+        M20::ApplicationsTask::TaskEntry,
         TASK_NAME,
         TASK_STACK_SIZE,
         TASK_PRIORITY,

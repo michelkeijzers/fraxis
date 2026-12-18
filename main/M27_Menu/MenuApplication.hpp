@@ -7,7 +7,10 @@
 #include <vector>
 #include <array>
 
-class ApplicationsManager;
+namespace M20
+{
+    class ApplicationsManager;
+}
 
 namespace M90::Container
 {
@@ -31,7 +34,7 @@ namespace M90::Time
 
 namespace M27
 {
-    class MenuApplication : public Application
+    class MenuApplication : public M20::Applications::Application
     {
     public:
     #ifdef __INTELLISENSE__
@@ -46,7 +49,7 @@ namespace M27
             M90::Math::IMathUtilities& mathUtilities,
             M90::String::IStringUtilities& stringUtilities,
             M90::Time::ITimeUtilities& timeUtilities,
-            ApplicationsManager& applicationsManager);
+            M20::ApplicationsManager& applicationsManager);
 
         void Start() override;
 
@@ -73,7 +76,7 @@ namespace M27
 
     private:
         // NOLINTNEXTLINE(cppcoreguidelines-avoid-const-or-ref-data-members)
-        ApplicationsManager& _applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
 
         M27::States::States _states;
 

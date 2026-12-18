@@ -1,31 +1,25 @@
 #include "JoystickState.hpp"
 #include "../../M30_Messages/Types.hpp"
 
-JoystickState::JoystickState() 
-: _direction(
-    M30::Types::EJoystickDirection::Centered), 
-    _buttonState(false) 
+namespace M20::IoStates
 {
-}
+    JoystickState::JoystickState()
+        : _direction(M30::Types::EJoystickDirection::Centered),
+          _buttonState(false)
+    {
+    }
 
-M30::Types::EJoystickDirection JoystickState::GetDirection() const
-{
-    return _direction; 
-}
+    M30::Types::EJoystickDirection JoystickState::GetDirection() const
+    {
+        return _direction;
+    }
 
-void JoystickState::SetDirection(
-    M30::Types::EJoystickDirection direction)
-{
-    _direction = direction; 
-}
+    void JoystickState::SetDirection(M30::Types::EJoystickDirection direction)
+    {
+        _direction = direction;
+    }
 
-bool JoystickState::GetButtonState() const
-{
-    return _buttonState; 
-}
+    bool JoystickState::GetButtonState() const { return _buttonState; }
 
-void JoystickState::SetButtonState(
-    bool state)
-{
-    _buttonState = state; 
-}
+    void JoystickState::SetButtonState(bool state) { _buttonState = state; }
+} // namespace M20::IoStates

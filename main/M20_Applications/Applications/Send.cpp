@@ -1,133 +1,124 @@
 #include "Send.hpp"
-#include "../Queues/QueueWriters.hpp"
-#include "../Queues/I2cOutputQueueWriter.hpp"
-#include "../Queues/PassiveBuzzerQueueWriter.hpp"
-#include "../Queues/SevenSegmentsDisplaysQueueWriter.hpp"
-#include "../Queues/LedStripsQueueWriter.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../Queues/I2cOutputQueueWriter.hpp"
+#include "../Queues/LedStripsQueueWriter.hpp"
+#include "../Queues/PassiveBuzzerQueueWriter.hpp"
+#include "../Queues/QueueWriters.hpp"
+#include "../Queues/SevenSegmentsDisplaysQueueWriter.hpp"
 
-Send::Send(
-    M90::Assert::IAssert& assert)
-: 
-    _assert(assert),
-    _queueWriters(nullptr)
+namespace M20::Applications
 {
-    // No functionality required.
-}
+    using M20::Queues::QueueWriters;
 
-void Send::SetQueueWriters(
-    QueueWriters& queueWriters)
-{
-    _queueWriters = &queueWriters;
-}
+    Send::Send(M90::Assert::IAssert &assert)
+        : _assert(assert), _queueWriters(nullptr)
+    {
+        // No functionality required.
+    }
 
-void Send::Led(
-    M30::Types::ELedId ledId, 
-    bool state)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetI2cOutputQueueWriter().SendLed(ledId, state);
-}
+    void Send::SetQueueWriters(QueueWriters &queueWriters)
+    {
+        _queueWriters = &queueWriters;
+    }
 
-void Send::PredefinedCharacter(
-    uint8_t slotIndex,
-    uint8_t predefinedCharacterIndex)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetI2cOutputQueueWriter().SendLcd2004PredefinedCharacter(
-        slotIndex, predefinedCharacterIndex);
-}
+    void Send::Led(M30::Types::ELedId ledId, bool state)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLed(ledId, state);
+    }
 
-void Send::CustomCharacter(
-    uint8_t slotIndex,
-    std::array<uint8_t, M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetI2cOutputQueueWriter().SendLcd2004CustomCharacter(slotIndex, data);
-}
+    void Send::PredefinedCharacter(uint8_t slotIndex,
+                                   uint8_t predefinedCharacterIndex)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004PredefinedCharacter(
+            slotIndex, predefinedCharacterIndex);
+    }
 
-void Send::Line(
-    uint8_t lineNumber, 
-    std::string_view line)
-{
-    _assert.Equals(
-        M30::Types::ETaskId::ApplicationsTask, 
-        static_cast<uint8_t>(line.length()), 
-        M40::I2c::Lcd2004DomainModel::LINE_WIDTH, 
-        "Line lengths must be exactly 20 characters");
+    void Send::CustomCharacter(
+        uint8_t slotIndex,
+        std::array<uint8_t,
+                   M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH>
+            data)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004CustomCharacter(
+            slotIndex, data);
+    }
 
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetI2cOutputQueueWriter().SendLcd2004Line(lineNumber, line);
-}
+    void Send::Line(uint8_t lineNumber, std::string_view line)
+    {
+        _assert.Equals(M30::Types::ETaskId::ApplicationsTask,
+                       static_cast<uint8_t>(line.length()),
+                       M40::I2c::Lcd2004DomainModel::LINE_WIDTH,
+                       "Line lengths must be exactly 20 characters");
 
-void Send::Tm1637Enable(
-    M30::Types::ETm1637Id tm1637Id,
-    bool on)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetSevenSegmentsDisplaysQueueWriter().SendTm1637Enable(tm1637Id, on);
-}
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004Line(lineNumber,
+                                                                 line);
+    }
 
-void Send::Tm1637Brightness(
-    M30::Types::ETm1637Id tm1637Id, 
-    uint8_t brightness)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetSevenSegmentsDisplaysQueueWriter().SendTm1637Brightness(
-        tm1637Id, brightness);
-}
+    void Send::Tm1637Enable(M30::Types::ETm1637Id tm1637Id, bool on)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetSevenSegmentsDisplaysQueueWriter().SendTm1637Enable(
+            tm1637Id, on);
+    }
 
-void Send::Value(
-    M30::Types::ETm1637Id tm1637Id, 
-    uint32_t value)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetSevenSegmentsDisplaysQueueWriter().SendTm1637Value(tm1637Id, value);
-}
+    void Send::Tm1637Brightness(M30::Types::ETm1637Id tm1637Id,
+                                uint8_t brightness)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetSevenSegmentsDisplaysQueueWriter()
+            .SendTm1637Brightness(tm1637Id, brightness);
+    }
 
-void Send::Time(
-    M30::Types::ETm1637Id tm1637Id, 
-    uint8_t first, 
-    uint8_t second)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetSevenSegmentsDisplaysQueueWriter().SendTm1637Time(
-        tm1637Id, first, second);
-}
+    void Send::Value(M30::Types::ETm1637Id tm1637Id, uint32_t value)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetSevenSegmentsDisplaysQueueWriter().SendTm1637Value(
+            tm1637Id, value);
+    }
 
-void Send::LedStripsBrightness(
-    uint8_t brightness)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetLedStripsQueueWriter().SendLedStripsBrightness(brightness);
-}
+    void Send::Time(M30::Types::ETm1637Id tm1637Id, uint8_t first,
+                    uint8_t second)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetSevenSegmentsDisplaysQueueWriter().SendTm1637Time(
+            tm1637Id, first, second);
+    }
 
-void Send::Pixel(
-    uint8_t x, 
-    uint8_t y, 
-    uint8_t red, 
-    uint8_t green, 
-    uint8_t blue)
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetLedStripsQueueWriter().SendPixel(x, y, red, green, blue);
-}
+    void Send::LedStripsBrightness(uint8_t brightness)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetLedStripsQueueWriter().SendLedStripsBrightness(
+            brightness);
+    }
 
-void Send::FrameReady()
-{
-    _assert.IsNotNullptr(
-        M30::Types::ETaskId::ApplicationsTask, _queueWriters, "_queueWriters");
-    _queueWriters->GetLedStripsQueueWriter().SendFrameReady();
-}
+    void Send::Pixel(uint8_t x, uint8_t y, uint8_t red, uint8_t green,
+                     uint8_t blue)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetLedStripsQueueWriter().SendPixel(x, y, red, green,
+                                                           blue);
+    }
+
+    void Send::FrameReady()
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetLedStripsQueueWriter().SendFrameReady();
+    }
+} // namespace M20::Applications

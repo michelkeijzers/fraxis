@@ -9,7 +9,10 @@ namespace M90::Assert
     class IAssert;
 }
 
-class ApplicationsManager;
+namespace M20
+{
+    class ApplicationsManager;
+}
 
 namespace M80::RandomService
 {
@@ -18,6 +21,10 @@ namespace M80::RandomService
 
 namespace M27::States
 {
+    using M20::ApplicationsManager;
+    using M20::Applications::Application;
+    using M20::Applications::IApplication;
+
     class States;
 
     class ApplicationSelectionStates

@@ -22,7 +22,7 @@ TasksContext::~TasksContext() // NOSONAR S3490: no isdefault
 
 void TasksContext::Set(
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    std::unique_ptr<ApplicationsTask> applicationsTask,
+    std::unique_ptr<M20::ApplicationsTask> applicationsTask,
     std::unique_ptr<SpiTask> spiTask,
     std::unique_ptr<DiagnosticsTask> diagnosticsTask,
     std::unique_ptr<I2sTask> i2sTask)
@@ -33,7 +33,7 @@ void TasksContext::Set(
     _i2sTask = std::move(i2sTask);
 }
 
-ApplicationsTask& TasksContext::GetApplicationsTask() 
+M20::ApplicationsTask& TasksContext::GetApplicationsTask()
 {
     return *_applicationsTask; 
 }

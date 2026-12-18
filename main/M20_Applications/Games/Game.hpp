@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Highscores.hpp"
 #include "../Applications/Application.hpp"
+#include "Highscores.hpp"
 #include <string>
 
 namespace M80::RandomService
@@ -9,21 +9,21 @@ namespace M80::RandomService
     class IRandomService;
 }
 
-class ApplicationsManager;
-
-class Game : public Application
+namespace M20::Games
 {
-public:
-    Game(
-        EApplicationId id,
-        M80::RandomService::IRandomService& randomService,
-        M90::String::IStringUtilities& stringUtilities,
-        ApplicationsManager& applicationsManager);
+    class Game : public M20::Applications::Application
+    {
+      public:
+        Game(M20::Applications::EApplicationId id,
+             M80::RandomService::IRandomService &randomService,
+             M90::String::IStringUtilities &stringUtilities,
+             M20::ApplicationsManager &applicationsManager);
 
-    ~Game() = default;
+        ~Game() = default;
 
-    const Highscores& GetHighscores() const;
-    
-private:
-    const Highscores _highscores;
-};
+        const Highscores &GetHighscores() const;
+
+      private:
+        const Highscores _highscores;
+    };
+} // namespace M20::Games

@@ -1,19 +1,15 @@
 builder:
 - Put comment groups 
-- M27 namespace
 - M20 - M24 namespace 
 
 
-- M40 namespace
 - M40 interfaces
 - M2x context removal
 - M2x interfaces
-- M2x namespace
 - M10 cleanup
 	- sort params / group < 7 using structs, using context to prevent passing
     - use callback (?)
 	- tasks creation like queues
-- M10 namespace
 
 - Move I2s back, plus add in new style
 

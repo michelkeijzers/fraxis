@@ -2,10 +2,13 @@
 
 #include <cstdint>
 
-enum class EApplicationId : uint8_t
+namespace M20::Applications
 {
-    Menu,
-    Pong,
-    AutoRun,
-    Count // Last item
-};
+    enum class EApplicationId
+    {
+        Menu,
+        Pong,
+        AutoRun,
+        Count // Last item
+    };
+}

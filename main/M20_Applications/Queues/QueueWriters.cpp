@@ -5,43 +5,46 @@
 #include "SevenSegmentsDisplaysQueueWriter.hpp"
 #include "SpiOutputQueueWriter.hpp"
 
-QueueWriters::QueueWriters(
-    I2cOutputQueueWriter& i2cOutputQueueWriter, 
-    LedStripsQueueWriter& ledStripsQueueWriter,
-    PassiveBuzzerQueueWriter& passiveBuzzerQueueWriter,
-    SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter,
-    SpiOutputQueueWriter& spiOutputQueueWriter)
-:
-    _i2cOutputQueueWriter(i2cOutputQueueWriter),
-    _ledStripsQueueWriter(ledStripsQueueWriter),
-    _passiveBuzzerQueueWriter(passiveBuzzerQueueWriter),
-    _sevenSegmentsDisplaysQueueWriter(sevenSegmentsDisplaysQueueWriter),
-    _spiOutputQueueWriter(spiOutputQueueWriter)
+namespace M20::Queues
 {
-    // No functionality required.
-}
+    QueueWriters::QueueWriters(
+        I2cOutputQueueWriter &i2cOutputQueueWriter,
+        LedStripsQueueWriter &ledStripsQueueWriter,
+        PassiveBuzzerQueueWriter &passiveBuzzerQueueWriter,
+        SevenSegmentsDisplaysQueueWriter &sevenSegmentsDisplaysQueueWriter,
+        SpiOutputQueueWriter &spiOutputQueueWriter)
+        : _i2cOutputQueueWriter(i2cOutputQueueWriter),
+          _ledStripsQueueWriter(ledStripsQueueWriter),
+          _passiveBuzzerQueueWriter(passiveBuzzerQueueWriter),
+          _sevenSegmentsDisplaysQueueWriter(sevenSegmentsDisplaysQueueWriter),
+          _spiOutputQueueWriter(spiOutputQueueWriter)
+    {
+        // No functionality required.
+    }
 
-I2cOutputQueueWriter& QueueWriters::GetI2cOutputQueueWriter() 
-{
-    return _i2cOutputQueueWriter; 
-}
+    I2cOutputQueueWriter &QueueWriters::GetI2cOutputQueueWriter()
+    {
+        return _i2cOutputQueueWriter;
+    }
 
-LedStripsQueueWriter& QueueWriters::GetLedStripsQueueWriter()
-{
-    return _ledStripsQueueWriter;
-}
+    LedStripsQueueWriter &QueueWriters::GetLedStripsQueueWriter()
+    {
+        return _ledStripsQueueWriter;
+    }
 
-PassiveBuzzerQueueWriter& QueueWriters::GetPassiveBuzzerQueueWriter()
-{
-    return _passiveBuzzerQueueWriter;
-}
+    PassiveBuzzerQueueWriter &QueueWriters::GetPassiveBuzzerQueueWriter()
+    {
+        return _passiveBuzzerQueueWriter;
+    }
 
-SevenSegmentsDisplaysQueueWriter& QueueWriters::GetSevenSegmentsDisplaysQueueWriter()
-{
-    return _sevenSegmentsDisplaysQueueWriter;
-}
+    SevenSegmentsDisplaysQueueWriter &
+    QueueWriters::GetSevenSegmentsDisplaysQueueWriter()
+    {
+        return _sevenSegmentsDisplaysQueueWriter;
+    }
 
-SpiOutputQueueWriter& QueueWriters::GetSpiOutputQueueWriter()
-{
-    return _spiOutputQueueWriter;
-}
+    SpiOutputQueueWriter &QueueWriters::GetSpiOutputQueueWriter()
+    {
+        return _spiOutputQueueWriter;
+    }
+} // namespace M20::Queues

@@ -9,100 +9,88 @@ namespace M90::Assert
     class IAssert;
 }
 
-class QueueWriters;
-
-class Send
+namespace M20::Queues
 {
-public:
-    explicit Send(
-        M90::Assert::IAssert& assert);
+    class QueueWriters;
+}
 
-    Send(
-        const Send&) = delete;
-    
-    Send& operator=(
-        const Send&) = delete;
-    
-    Send(
-        Send&&) = delete;
-    
-    Send& operator=(
-        Send&&) = delete;
+namespace M20::Applications
+{
+    class Send
+    {
+      public:
+        explicit Send(M90::Assert::IAssert &assert);
 
-    ~Send() = default;
+        Send(const Send &) = delete;
 
-    /// @defgroup I2C @{
-    ///   @defgroup MCP23017 @{
-    
-    void SetQueueWriters(
-        QueueWriters& queueWriters);
+        Send &operator=(const Send &) = delete;
 
-    void Led(
-        M30::Types::ELedId ledId, bool state);
-    
-    ///   @} MCP23017
+        Send(Send &&) = delete;
 
-    ///   @defgroup LCD2004 @{
-    
-    void PredefinedCharacter(
-        uint8_t slotIndex,
-        uint8_t predefinedCharacterIndex);
-    
-    void CustomCharacter(
-        uint8_t slotIndex,
-        std::array<uint8_t, M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data);
-    
-    void Line(
-        uint8_t lineNumber, std::string_view line);
-    
-    ///   @} LCD2004
-    /// @} I2C
-    
-    /// @defgroup TM1637 @{
+        Send &operator=(Send &&) = delete;
 
-    void Tm1637Enable(
-        M30::Types::ETm1637Id tm1637Id,
-        bool enable);
+        ~Send() = default;
 
-    void Tm1637Brightness(
-        M30::Types::ETm1637Id tm1637Id,
-        uint8_t brightness);
-        
-    void Value(
-        M30::Types::ETm1637Id tm1637Id, 
-        uint32_t value);
+        /// @defgroup I2C @{
+        ///   @defgroup MCP23017 @{
 
-    void Time(
-        M30::Types::ETm1637Id tm1637Id, 
-        uint8_t first, 
-        uint8_t second);
-    
-    /// @} TM1637
+        void SetQueueWriters(M20::Queues::QueueWriters &queueWriters);
 
-    /// @defgroup LedStrips @{
-    
-    void LedStripsBrightness(
-    uint8_t brightness);
+        void Led(M30::Types::ELedId ledId, bool state);
 
-    void Pixel(
-        uint8_t x_position, 
-        uint8_t y_position, 
-        uint8_t red, 
-        uint8_t green, 
-        uint8_t blue);
-    
-    void FrameReady();
-    
-    /// @} LedStrips
+        ///   @} MCP23017
 
-    /// @defgroup MicroSdCard @{
-    
-    // NOSONAR TODO SPI
+        ///   @defgroup LCD2004 @{
 
-    // @} MicroSdCard
+        void PredefinedCharacter(uint8_t slotIndex,
+                                 uint8_t predefinedCharacterIndex);
 
-private:
-    M90::Assert::IAssert& _assert;
+        void CustomCharacter(
+            uint8_t slotIndex,
+            std::array<
+                uint8_t,
+                M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH>
+                data);
 
-    QueueWriters* _queueWriters;
-};
+        void Line(uint8_t lineNumber, std::string_view line);
+
+        ///   @} LCD2004
+        /// @} I2C
+
+        /// @defgroup TM1637 @{
+
+        void Tm1637Enable(M30::Types::ETm1637Id tm1637Id, bool enable);
+
+        void Tm1637Brightness(M30::Types::ETm1637Id tm1637Id,
+                              uint8_t brightness);
+
+        void Value(M30::Types::ETm1637Id tm1637Id, uint32_t value);
+
+        void Time(M30::Types::ETm1637Id tm1637Id, uint8_t first,
+                  uint8_t second);
+
+        /// @} TM1637
+
+        /// @defgroup LedStrips @{
+
+        void LedStripsBrightness(uint8_t brightness);
+
+        void Pixel(uint8_t x_position, uint8_t y_position, uint8_t red,
+                   uint8_t green, uint8_t blue);
+
+        void FrameReady();
+
+        /// @} LedStrips
+
+        /// @defgroup MicroSdCard @{
+
+        // NOSONAR TODO SPI
+
+        // @} MicroSdCard
+
+      private:
+        M90::Assert::IAssert &_assert;
+
+        M20::Queues::QueueWriters *_queueWriters;
+    };
+} // namespace M20::Applications

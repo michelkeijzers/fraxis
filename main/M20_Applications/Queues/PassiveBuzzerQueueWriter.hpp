@@ -4,9 +4,9 @@
 #include "../../M30_Messages/Types.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
+#include <array>
 #include <cstdint>
 #include <string>
-#include <array>
 
 namespace M90::Assert
 {
@@ -18,35 +18,42 @@ namespace M90::String
     class IStringUtilities;
 }
 
-namespace M30::PassiveBuzzer { class PassiveBuzzerQueue; }
-class ApplicationsManager;
-
-class PassiveBuzzerQueueWriter : public M30::QueueProcessor
+namespace M30::PassiveBuzzer
 {
-public:
-    PassiveBuzzerQueueWriter(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
-        ApplicationsManager& applicationsManager);
+    class PassiveBuzzerQueue;
+}
 
-    PassiveBuzzerQueueWriter(
-        const PassiveBuzzerQueueWriter&) = delete;
+namespace M20
+{
+    class ApplicationsManager;
+}
 
-    PassiveBuzzerQueueWriter& operator=(
-        const PassiveBuzzerQueueWriter&) = delete;
+namespace M20::Queues
+{
+    class PassiveBuzzerQueueWriter : public M30::QueueProcessor
+    {
+      public:
+        PassiveBuzzerQueueWriter(
+            M90::Assert::IAssert &assert, M90::Log::ILog &log,
+            M90::String::IStringUtilities &stringUtilities,
+            M30::PassiveBuzzer::PassiveBuzzerQueue &passiveBuzzerQueue,
+            M20::ApplicationsManager &applicationsManager);
 
-    PassiveBuzzerQueueWriter(
-        PassiveBuzzerQueueWriter&&) = delete;
+        PassiveBuzzerQueueWriter(const PassiveBuzzerQueueWriter &) = delete;
 
-    PassiveBuzzerQueueWriter& operator=(
-        PassiveBuzzerQueueWriter&&) = delete;
+        PassiveBuzzerQueueWriter &
+        operator=(const PassiveBuzzerQueueWriter &) = delete;
 
-    ~PassiveBuzzerQueueWriter() override = default;
+        PassiveBuzzerQueueWriter(PassiveBuzzerQueueWriter &&) = delete;
 
-private:
-    M30::PassiveBuzzer::PassiveBuzzerQueue& GetPassiveBuzzerQueue();
+        PassiveBuzzerQueueWriter &
+        operator=(PassiveBuzzerQueueWriter &&) = delete;
 
-    ApplicationsManager& _applicationsManager;
-};
+        ~PassiveBuzzerQueueWriter() override = default;
+
+      private:
+        M30::PassiveBuzzer::PassiveBuzzerQueue &GetPassiveBuzzerQueue();
+
+        M20::ApplicationsManager &_applicationsManager;
+    };
+} // namespace M20::Queues

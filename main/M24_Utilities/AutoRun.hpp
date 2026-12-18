@@ -2,18 +2,23 @@
 #include "../M30_Messages/Types.hpp"
 #include <string>
 
+namespace M20
+{
+    class ApplicationsManager;
+}
+
 namespace M80::RandomService
 {
     class IRandomService;
 }
 
-class AutoRun : public Application
+class AutoRun : public M20::Applications::Application
 {
 public:
     AutoRun(
         M80::RandomService::IRandomService& randomService,
         M90::String::IStringUtilities& stringUtilities,
-        ApplicationsManager& applicationsManager);
+        M20::ApplicationsManager& applicationsManager);
     
     void Tick() override;
 

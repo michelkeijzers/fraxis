@@ -1,12 +1,15 @@
 #pragma once
 
+#include "../IEventListener.hpp"
 #include "ApplicationIds.hpp"
 #include "IApplication.hpp"
-#include "../IEventListener.hpp"
 #include "Send.hpp"
 #include <string>
 
-class ApplicationsManager;
+namespace M20
+{
+    class ApplicationsManager;
+}
 
 namespace M80::RandomService
 {
@@ -18,78 +21,73 @@ namespace M90::String
     class IStringUtilities;
 }
 
-class Application : public IApplication, public IEventListener
+namespace M20::Applications
 {
-public:
-    Application(
-        EApplicationId applicationId,
-        M80::RandomService::IRandomService& randomService,
-        M90::String::IStringUtilities& stringUtilities,
-        ApplicationsManager& applicationsManager);
-        
-    Application(
-        const Application&) = delete;
-    
-    Application& operator=(
-        const Application&) = delete;
-    
-    Application(
-        Application&&) = delete;
-    
-    Application& operator=(
-        Application&&) = delete;
+    class Application : public IApplication, public M20::IEventListener
+    {
+      public:
+        Application(EApplicationId applicationId,
+                    M80::RandomService::IRandomService &randomService,
+                    M90::String::IStringUtilities &stringUtilities,
+                    M20::ApplicationsManager &applicationsManager);
 
-    ~Application() override = default;
+        Application(const Application &) = delete;
 
-    M80::RandomService::IRandomService& GetRandom();
+        Application &operator=(const Application &) = delete;
 
-    ApplicationsManager& GetApplicationsManager();
+        Application(Application &&) = delete;
 
-    [[nodiscard]] bool IsFavorite() const;
-    
-    void SetFavorite(
-        bool isFavorite);
+        Application &operator=(Application &&) = delete;
 
-    [[nodiscard]] uint32_t GetNumberOfStarts() const;
-    
-    void SetNumberOfStarts(
-        uint32_t numberOfStarts);
+        ~Application() override = default;
 
-    [[nodiscard]] uint32_t GetLastStartTime() const;
-    
-    void SetLastStartTime(
-        uint32_t lastStartTime);
+        M80::RandomService::IRandomService &GetRandom();
 
-    [[nodiscard]] EState GetState() const;
-    
-    void Start() override;
-    
-    void Pause() override;
-    
-    void Resume() override;
-    
-    void Stop() override;
+        M20::ApplicationsManager &GetApplicationsManager();
 
-    Send& GetSend();
+        [[nodiscard]] bool IsFavorite() const;
 
-private:
-    EApplicationId _applicationId;
+        void SetFavorite(bool isFavorite);
 
-    M80::RandomService::IRandomService& _randomService;
+        [[nodiscard]] uint32_t GetNumberOfStarts() const;
 
-    M90::String::IStringUtilities& _stringUtilities;
-    
-    ApplicationsManager& _applicationsManager;
-    
-    EState _state;
+        void SetNumberOfStarts(uint32_t numberOfStarts);
 
-    // To be defined after _applicationsManager because of -w ordering
+        [[nodiscard]] uint32_t GetLastStartTime() const;
 
-    bool _isFavorite;
-    
-    uint32_t _numberOfStarts;
-    
-    uint32_t _lastStartTime;
+        void SetLastStartTime(uint32_t lastStartTime);
 
-    void DisplayName();
-};
+        [[nodiscard]] EState GetState() const;
+
+        void Start() override;
+
+        void Pause() override;
+
+        void Resume() override;
+
+        void Stop() override;
+
+        Send &GetSend();
+
+      private:
+        EApplicationId _applicationId;
+
+        M80::RandomService::IRandomService &_randomService;
+
+        M90::String::IStringUtilities &_stringUtilities;
+
+        M20::ApplicationsManager &_applicationsManager;
+
+        EState _state;
+
+        // To be defined after _applicationsManager because of -w ordering
+
+        bool _isFavorite;
+
+        uint32_t _numberOfStarts;
+
+        uint32_t _lastStartTime;
+
+        void DisplayName();
+    };
+} // namespace M20::Applications

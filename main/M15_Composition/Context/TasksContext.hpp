@@ -2,7 +2,10 @@
 
 #include <memory>
 
-class ApplicationsTask;
+namespace M20
+{
+    class ApplicationsTask;
+}
 class SpiTask;
 class DiagnosticsTask;
 class I2sTask;
@@ -29,12 +32,12 @@ public:
     ~TasksContext();
 
     void Set(
-        std::unique_ptr<ApplicationsTask> applicationsTask,
+        std::unique_ptr<M20::ApplicationsTask> applicationsTask,
         std::unique_ptr<SpiTask> spiTask,
         std::unique_ptr<DiagnosticsTask> diagnosticsTask,
         std::unique_ptr<I2sTask> i2sTask);
 
-    ApplicationsTask& GetApplicationsTask();
+    M20::ApplicationsTask& GetApplicationsTask();
     
     SpiTask& GetSpiTask();
     
@@ -43,7 +46,7 @@ public:
     I2sTask& GetI2sTask();
 
 private:
-    std::unique_ptr<ApplicationsTask> _applicationsTask;
+    std::unique_ptr<M20::ApplicationsTask> _applicationsTask;
     
     std::unique_ptr<SpiTask> _spiTask;
     

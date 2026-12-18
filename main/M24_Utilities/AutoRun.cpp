@@ -4,6 +4,12 @@
 #include "../M30_Messages/Types.hpp"
 #include "../M80_Services/RandomService/RandomService.hpp"
 
+using M20::Applications::Application;
+using M20::Applications::EApplicationId;
+using M20::Applications::IApplication;
+using M20::Applications::Send;
+using M20::ApplicationsManager;
+
 static constexpr std::array<IApplication::ETag, 3> TAGS =
 {
     IApplication::ETag::LedStrips,
@@ -14,7 +20,7 @@ static constexpr std::array<IApplication::ETag, 3> TAGS =
 AutoRun::AutoRun(
     M80::RandomService::IRandomService& randomService,
     M90::String::IStringUtilities& stringUtilities,
-    ApplicationsManager& applicationsManager) 
+    M20::ApplicationsManager& applicationsManager)
 :   
     Application(EApplicationId::AutoRun, randomService, stringUtilities, applicationsManager),
     _step(0),

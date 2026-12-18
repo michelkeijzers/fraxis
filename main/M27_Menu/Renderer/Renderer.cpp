@@ -2,6 +2,7 @@
 #include "StatesRenderer.hpp"
 #include "../../M20_Applications/Games/Game.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
+#include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../M90_Utilities/String/IStringUtilities.hpp"
@@ -13,6 +14,8 @@
 
 namespace M27::Renderer
 {
+    using M20::Applications::ApplicationsInfo;
+
     Renderer::Renderer(
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,

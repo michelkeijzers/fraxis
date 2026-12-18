@@ -7,6 +7,8 @@
 
 namespace M27
 {
+    using M20::Applications::Send;
+
     // Name "MENU"
     /* static */ const std::array<char, 5> MenuApplication::NAME =
         {'M', 'E', 'N', 'U', '\0'}; 
@@ -18,9 +20,9 @@ namespace M27
         M90::Math::IMathUtilities& mathUtilities,
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities,
-        ApplicationsManager& applicationsManager) 
+        M20::ApplicationsManager& applicationsManager)
     :   
-        Application(EApplicationId::Menu, randomService, stringUtilities, applicationsManager),
+        Application(M20::Applications::EApplicationId::Menu, randomService, stringUtilities, applicationsManager),
         _applicationsManager(applicationsManager),
         _states(randomService, assert, mathUtilities, timeUtilities, applicationsManager),
         _renderer(assert, containerUtilities, stringUtilities, applicationsManager, _states)

@@ -13,6 +13,8 @@
 
 namespace M27::States
 {
+    using M20::Applications::ApplicationsInfo;
+    using M20::Applications::EApplicationId;
     using namespace std;
 
     States::States(

@@ -3,18 +3,23 @@
 
 #include <string>
 
+namespace M20
+{
+    class ApplicationsManager;
+}
+
 namespace M80::RandomService
 {
     class IRandomService;
 }
 
-class Pong : public Game
+class Pong : public M20::Games::Game
 {
 public:
     Pong(
         M80::RandomService::IRandomService& randomService,
         M90::String::IStringUtilities& stringUtilities,
-        ApplicationsManager& applicationsManager);
+        M20::ApplicationsManager& applicationsManager);
 
     void Tick() override;
 

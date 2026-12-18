@@ -1,4 +1,5 @@
 #include "ApplicationSelectionStates.hpp"
+#include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"
 #include "../../M20_Applications/Nvs/NvsSettings.hpp"
 #include "../../M80_Services/RandomService/RandomService.hpp"
@@ -9,6 +10,8 @@
 
 namespace M27::States
 {
+    using M20::Applications::ApplicationsInfo;
+
     ApplicationSelectionStates::ApplicationSelectionStates(
         M90::Assert::IAssert& assert,
 	    States& states,

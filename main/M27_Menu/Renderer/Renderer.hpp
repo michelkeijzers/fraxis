@@ -8,7 +8,15 @@
 #include <string_view>
 #include <vector>
 
-class ApplicationsManager;
+namespace M20
+{
+    class ApplicationsManager;
+}
+
+namespace M27::Renderer
+{
+    using M20::ApplicationsManager;
+}
 
 namespace M90::String
 {

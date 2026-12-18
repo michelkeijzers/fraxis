@@ -1,20 +1,12 @@
 #include "Highscore.hpp"
-#include <cstring>
 #include "../../M90_Utilities/String/StringUtilities.hpp"
+#include <cstring>
 
-Highscore::Highscore()
-:
-    _name {},
-    _score(0)
+namespace M20::Games
 {
-}
+    Highscore::Highscore() : _name{}, _score(0) {}
 
-std::string_view Highscore::GetName() const
-{
-    return _name.data();
-}
+    std::string_view Highscore::GetName() const { return _name.data(); }
 
-uint32_t Highscore::GetScore() const
-{
-    return _score;
-}
+    uint32_t Highscore::GetScore() const { return _score; }
+} // namespace M20::Games

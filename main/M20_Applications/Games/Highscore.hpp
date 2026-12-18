@@ -1,30 +1,33 @@
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <string_view>
-#include <array>
 
-class Highscore
+namespace M20::Games
 {
-public:
-    static constexpr uint8_t MAX_NAME_LENGTH = 8;
+    class Highscore
+    {
+      public:
+        static constexpr uint8_t MAX_NAME_LENGTH = 8;
 
-    Highscore();
+        Highscore();
 
-    ~Highscore() = default;
-    
-    std::string_view GetName() const;
-  
-    uint32_t GetScore() const;
+        ~Highscore() = default;
 
-private:
-    std::array<char, MAX_NAME_LENGTH> _name;
-    
-    uint32_t _score;
-};
+        std::string_view GetName() const;
+
+        uint32_t GetScore() const;
+
+      private:
+        std::array<char, MAX_NAME_LENGTH> _name;
+
+        uint32_t _score;
+    };
+} // namespace M20::Games
 
 // TODO
-//void Highscore::Set(
+// void Highscore::Set(
 //    std::string_view name,
 //    uint32_t score)
 //{

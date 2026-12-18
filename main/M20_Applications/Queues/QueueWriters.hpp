@@ -1,54 +1,52 @@
 #pragma once
 
-class I2cOutputQueueWriter;
-class LedStripsQueueWriter;
-class PassiveBuzzerQueueWriter;
-class SevenSegmentsDisplaysQueueWriter;
-class SpiOutputQueueWriter;
-
-class QueueWriters
+namespace M20::Queues
 {
-public:
-    QueueWriters(
-        I2cOutputQueueWriter& i2cOutputQueueWriter,
-        LedStripsQueueWriter& ledStripsQueueWriter,
-        PassiveBuzzerQueueWriter& passiveBuzzerQueueWriter,
-        SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter,
-        SpiOutputQueueWriter& spiOutputQueueWriter);
+    class I2cOutputQueueWriter;
+    class LedStripsQueueWriter;
+    class PassiveBuzzerQueueWriter;
+    class SevenSegmentsDisplaysQueueWriter;
+    class SpiOutputQueueWriter;
 
-    QueueWriters(
-        const QueueWriters&) = delete;
+    class QueueWriters
+    {
+      public:
+        QueueWriters(
+            I2cOutputQueueWriter &i2cOutputQueueWriter,
+            LedStripsQueueWriter &ledStripsQueueWriter,
+            PassiveBuzzerQueueWriter &passiveBuzzerQueueWriter,
+            SevenSegmentsDisplaysQueueWriter &sevenSegmentsDisplaysQueueWriter,
+            SpiOutputQueueWriter &spiOutputQueueWriter);
 
-    QueueWriters& operator=(
-        const QueueWriters&) = delete;
+        QueueWriters(const QueueWriters &) = delete;
 
-    QueueWriters(
-        QueueWriters&&) = delete;
+        QueueWriters &operator=(const QueueWriters &) = delete;
 
-    QueueWriters& operator=(
-        QueueWriters&&) = delete;
+        QueueWriters(QueueWriters &&) = delete;
 
-    ~QueueWriters() = default;
+        QueueWriters &operator=(QueueWriters &&) = delete;
 
-    I2cOutputQueueWriter& GetI2cOutputQueueWriter();
+        ~QueueWriters() = default;
 
-    LedStripsQueueWriter& GetLedStripsQueueWriter();
+        I2cOutputQueueWriter &GetI2cOutputQueueWriter();
 
-    PassiveBuzzerQueueWriter& GetPassiveBuzzerQueueWriter();
+        LedStripsQueueWriter &GetLedStripsQueueWriter();
 
-    SevenSegmentsDisplaysQueueWriter& GetSevenSegmentsDisplaysQueueWriter();
+        PassiveBuzzerQueueWriter &GetPassiveBuzzerQueueWriter();
 
-    SpiOutputQueueWriter& GetSpiOutputQueueWriter();
+        SevenSegmentsDisplaysQueueWriter &GetSevenSegmentsDisplaysQueueWriter();
 
+        SpiOutputQueueWriter &GetSpiOutputQueueWriter();
 
-private:
-    I2cOutputQueueWriter& _i2cOutputQueueWriter;
+      private:
+        I2cOutputQueueWriter &_i2cOutputQueueWriter;
 
-    LedStripsQueueWriter& _ledStripsQueueWriter;
+        LedStripsQueueWriter &_ledStripsQueueWriter;
 
-    PassiveBuzzerQueueWriter& _passiveBuzzerQueueWriter;
-    
-    SevenSegmentsDisplaysQueueWriter& _sevenSegmentsDisplaysQueueWriter;
-   
-    SpiOutputQueueWriter& _spiOutputQueueWriter;
-};
+        PassiveBuzzerQueueWriter &_passiveBuzzerQueueWriter;
+
+        SevenSegmentsDisplaysQueueWriter &_sevenSegmentsDisplaysQueueWriter;
+
+        SpiOutputQueueWriter &_spiOutputQueueWriter;
+    };
+} // namespace M20::Queues

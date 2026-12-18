@@ -4,9 +4,9 @@
 #include "../../M30_Messages/Types.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModelArray.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
+#include <array>
 #include <cstdint>
 #include <string>
-#include <array>
 
 namespace M90::Assert
 {
@@ -18,52 +18,56 @@ namespace M90::String
     class IStringUtilities;
 }
 
-namespace M30::SevenSegmentsDisplays { class SevenSegmentsDisplaysQueue; }
-class ApplicationsManager;
-
-class SevenSegmentsDisplaysQueueWriter : public M30::QueueProcessor
+namespace M30::SevenSegmentsDisplays
 {
-public:
-    SevenSegmentsDisplaysQueueWriter(
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& i2cOutputQueue,
-        ApplicationsManager& applicationsManager);
+    class SevenSegmentsDisplaysQueue;
+}
 
-    SevenSegmentsDisplaysQueueWriter(
-        const SevenSegmentsDisplaysQueueWriter&) = delete;
-    
-    SevenSegmentsDisplaysQueueWriter& operator=(
-        const SevenSegmentsDisplaysQueueWriter&) = delete;
-    
-    SevenSegmentsDisplaysQueueWriter(
-        SevenSegmentsDisplaysQueueWriter&&) = delete;
-    
-    SevenSegmentsDisplaysQueueWriter& operator=(
-        SevenSegmentsDisplaysQueueWriter&&) = delete;
+namespace M20
+{
+    class ApplicationsManager;
+}
 
-    ~SevenSegmentsDisplaysQueueWriter() override = default;
-    
-    void SendTm1637Enable(
-        M30::Types::ETm1637Id tm1637Id,
-        bool enable);
+namespace M20::Queues
+{
+    class SevenSegmentsDisplaysQueueWriter : public M30::QueueProcessor
+    {
+      public:
+        SevenSegmentsDisplaysQueueWriter(
+            M90::Assert::IAssert &assert, M90::Log::ILog &log,
+            M90::String::IStringUtilities &stringUtilities,
+            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
+                &i2cOutputQueue,
+            M20::ApplicationsManager &applicationsManager);
 
-    void SendTm1637Brightness(
-        M30::Types::ETm1637Id tm1637Id, 
-        uint8_t brightness);
+        SevenSegmentsDisplaysQueueWriter(
+            const SevenSegmentsDisplaysQueueWriter &) = delete;
 
-    void SendTm1637Value(
-        M30::Types::ETm1637Id tm1637Id, 
-        uint32_t value);
-    
-    void SendTm1637Time(
-        M30::Types::ETm1637Id tm1637Id,
-        uint8_t first,
-        uint8_t second);
+        SevenSegmentsDisplaysQueueWriter &
+        operator=(const SevenSegmentsDisplaysQueueWriter &) = delete;
 
-private:
-    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& GetSevenSegmentsDisplaysQueue();
+        SevenSegmentsDisplaysQueueWriter(SevenSegmentsDisplaysQueueWriter &&) =
+            delete;
 
-    ApplicationsManager& _applicationsManager;
-};
+        SevenSegmentsDisplaysQueueWriter &
+        operator=(SevenSegmentsDisplaysQueueWriter &&) = delete;
+
+        ~SevenSegmentsDisplaysQueueWriter() override = default;
+
+        void SendTm1637Enable(M30::Types::ETm1637Id tm1637Id, bool enable);
+
+        void SendTm1637Brightness(M30::Types::ETm1637Id tm1637Id,
+                                  uint8_t brightness);
+
+        void SendTm1637Value(M30::Types::ETm1637Id tm1637Id, uint32_t value);
+
+        void SendTm1637Time(M30::Types::ETm1637Id tm1637Id, uint8_t first,
+                            uint8_t second);
+
+      private:
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue &
+        GetSevenSegmentsDisplaysQueue();
+
+        M20::ApplicationsManager &_applicationsManager;
+    };
+} // namespace M20::Queues
