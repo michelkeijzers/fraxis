@@ -1,5 +1,5 @@
 #include "MenuApplication.hpp"
-#include "../M10_Composition/Context/Context.hpp"
+#include "../M10_Composition/Context.hpp"
 #include "../M20_Applications/ApplicationsManager.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"

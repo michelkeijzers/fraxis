@@ -1,5 +1,5 @@
 #include "AutoRun.hpp"
-#include "../M10_Composition/Context/Context.hpp"
+#include "../M10_Composition/Context.hpp"
 #include "../M20_Applications/ApplicationsManager.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M80_Services/Random/Random.hpp"

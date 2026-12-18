@@ -1,8 +1,8 @@
 #ifdef ESP_PLATFORM
 
 #include "Orchestrator.hpp"
-#include "../M10_Composition/Context/Context.hpp"
-#include "../M10_Composition/Builder/EspBuilder.hpp"
+#include "../M10_Composition/Context.hpp"
+#include "../M10_Composition/EspBuilder.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
 
 class Context;

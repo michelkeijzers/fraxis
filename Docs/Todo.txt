@@ -1,5 +1,4 @@
 builder:
-- M40: change to domainmodels
 - Combine M10 builder/contexts
 - Replace local variables and arguments names removing prefix when clear (e.g. driver i.s.o. 
    xxxdriver).

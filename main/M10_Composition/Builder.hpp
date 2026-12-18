@@ -1,0 +1,105 @@
+#pragma once
+
+#include "Context.hpp"
+#include <memory>
+
+class DiagnosticsManager;
+class I2cInputQueue;
+class I2cOutputQueue;
+
+namespace M40::I2c
+{
+    class I2cOutputQueueReader;
+    class I2cInputQueueWriter;
+    class IoPinsDomainModel;
+    class Lcd2004DomainModel;
+    class DateTimeDomainModel;
+}
+
+namespace M50::I2c
+{
+    class IMcp23017DeviceModel;
+    class ILcd2004DeviceModel;
+}
+
+namespace M60::I2c
+{
+    class I2cTaskDeviceDriversDelegate;
+}
+
+namespace M80::Random
+{
+    class IRandom;
+}
+
+namespace M80::Uart
+{
+    class IUart;
+}
+
+namespace M90::Assert
+{
+    class IAssert;
+}
+
+namespace M90::Log
+{
+    class ILog;
+}
+
+namespace M90::Container
+{
+    class IContainerUtilities;
+}
+
+namespace M90::Log
+{
+    class Ilog;
+}
+
+namespace M90::Math
+{
+    class IMathUtilities;
+}
+
+namespace M90::String
+{
+    class IStringUtilities;
+}
+
+namespace M90::Time
+{
+    class ITimeUtilities;
+}
+
+class Builder
+{
+public:
+    explicit Builder();
+
+    Builder(
+        const Builder&) = delete;
+    
+    Builder& operator=(
+        const Builder&) = delete;
+    
+    Builder(
+        Builder&&) = delete;
+    
+    Builder& operator=(
+        Builder&&) = delete;
+
+    virtual ~Builder() = default;
+
+    Context& GetContext();
+    
+    void Build();
+
+protected:
+    virtual void BuildUtilitiesContext();
+
+    virtual void BuildServicesContext() = 0;
+
+private:
+    std::unique_ptr<Context> _context;
+};
