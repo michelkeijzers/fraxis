@@ -21,8 +21,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Configure ESP32-S3 target
-        run: idf.py set-target esp32s3
-
-      - name: Build firmware
-        run: idf.py build
+      - name: Configure and build ESP32-S3 firmware
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          idf.py set-target esp32s3
+          idf.py build
