@@ -1,0 +1,34 @@
+name: Doxygen documentation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: doxygen-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Doxygen and Graphviz
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends doxygen graphviz
+
+      - name: Generate HTML documentation
+        run: doxygen Doxyfile
+
+      - name: Upload generated documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: doxygen-html
+          path: build/doxygen/html
+          if-no-files-found: error
+          retention-days: 14

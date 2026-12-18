@@ -1,5 +1,4 @@
 builder:
-- Combine M10 builder/contexts
 - Replace local variables and arguments names removing prefix when clear (e.g. driver i.s.o. 
    xxxdriver).
 - Rename M80 classes to Services
@@ -11,37 +10,24 @@ builder:
 
 - Move I2s back, plus add in new style
 
-hardware:
-- wire pins for twisting sub + add gnd pins
-- wire pins for twisting main + add gnd pins
-- relayout sub pcb
-- route sub pcb
-- remove JST XH sheet main
-- remove JST XH sheet sub
-- tinkercad main 
-- tinkercad sub (later)
-
 - M40 namespace
 - M40 interfaces
 - M2x context removal
 - M2x interfaces
 - M2x namespace
 - M10 cleanup
-	- THINK ABOUT building per group (i2s, i2c etc)
 	- sort params / group < 7 using structs, using context to prevent passing
-   - Check for other direction dependencies, use callback (?)
-	- remove links whever possible
+    - use callback (?)
+	- tasks creation like queues
 - M10 namespace
-- Name files
+
+- file headers
 // @file ServiceEspI2sService.cpp
 // @author Michel Keijzers
 // @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
-- Services postfix, e.g. I2sService to prevent namespace clashes
-- Empty lines between methods/properties
+
 - Unit tests
-
-
 
 NVS
 v NVS ApplicationsInfo/settings,
@@ -76,3 +62,11 @@ IMPROVEMENTS / TECHNICAL DEBT
 - Not full Context passing to classes, but smallest scope of context
 - lcd cursor commmands
 
+
+hardware:
+- create md
+  - wire pins for twisting sub + add gnd pins
+  - wire pins for twisting main + add gnd pins
+- tinkercad main 
+- remove (?) sub
+- add texts/labels to silscreen

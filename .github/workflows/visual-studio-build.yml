@@ -1,0 +1,26 @@
+name: Visual Studio build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-studio-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build simulator
+        run: msbuild Simulator/Simulator/Simulator.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m
