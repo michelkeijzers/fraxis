@@ -7,7 +7,7 @@
 #include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
-#include "../../M80_Services/Nvs/\INvs.hpp"
+#include "../../M80_Services/Nvs/INvs.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 
