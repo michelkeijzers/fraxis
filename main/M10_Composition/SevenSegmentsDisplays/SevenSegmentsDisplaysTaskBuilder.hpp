@@ -17,9 +17,9 @@ namespace M80::GpioService
     class IGpioService;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos;
+    class IRtosService;
 }
 
 namespace M90::Algorithm
@@ -53,7 +53,7 @@ public:
     SevenSegmentsDisplaysTaskBuilder() = default;
 
     void Build(
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         SevenSegmentsDisplaysContext& context,
         WatchDog& watchDog,
         M80::GpioService::IGpioService& gpioService,
@@ -65,7 +65,7 @@ public:
 private:
     void CreateTask(
         SevenSegmentsDisplaysContext& context,
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 

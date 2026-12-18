@@ -5,9 +5,9 @@ class WatchDog;
 class DiagnosticsManager;
 class PassiveBuzzerQueue;
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos;
+    class IRtosService;
 }
 
 namespace M90::Assert
@@ -31,7 +31,7 @@ public:
     PassiveBuzzerTaskBuilder() = default;
 
     void Build(
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         PassiveBuzzerContext& context,
         WatchDog& watchDog,
         M90::Assert::IAssert& assert,
@@ -41,7 +41,7 @@ public:
 private:
     void CreateTask(
         PassiveBuzzerContext& context,
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 };

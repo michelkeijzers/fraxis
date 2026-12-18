@@ -376,10 +376,10 @@
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\IRtosTask.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\EspRtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\IRtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\Rtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\IRtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Algorithm\Algorithm.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Algorithm\IAlgorithm.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Assert\Assert.hpp" />
@@ -575,9 +575,9 @@
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\EspRtos.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\Rtos.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Assert\Assert.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Container\ContainerUtilities.cpp" />

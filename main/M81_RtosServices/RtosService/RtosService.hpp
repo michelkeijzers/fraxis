@@ -1,11 +1,11 @@
-// @file Rtos.hpp
+// @file RtosService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 
 #include "../../M80_Services/Service.hpp"
-#include "IRtos.hpp"
+#include "IRtosService.hpp"
 #include <cstdint>
 
 #ifdef _MSC_VER
@@ -31,29 +31,29 @@ namespace M90::Assert
     class IAssert;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class Rtos : public M80::Service, public IRtos
+    class RtosService : public M80::Service, public IRtosService
     {
     public:
         using TaskFunction_t = void (*)(void*);
 
-        explicit Rtos(
+        explicit RtosService(
             M90::Assert::IAssert& assert);
 
-        Rtos(
-            const Rtos&) = delete;
+        RtosService(
+            const RtosService&) = delete;
 
-        Rtos& operator=(
-            const Rtos&) = delete;
+        RtosService& operator=(
+            const RtosService&) = delete;
 
-        Rtos(
-            Rtos&&) = delete;
+        RtosService(
+            RtosService&&) = delete;
         
-        Rtos& operator=(
-            Rtos&&) = delete;
+        RtosService& operator=(
+            RtosService&&) = delete;
 
-        virtual ~Rtos() = default;
+        virtual ~RtosService() = default;
     };
 }
 

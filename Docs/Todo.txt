@@ -1,13 +1,9 @@
 builder:
-- Replace local variables and arguments names removing prefix when clear (e.g. driver i.s.o. 
-   xxxdriver).
-- Rename M90 classes to Helpers ?
 - Put comment groups 
 - M30 namespace
 - M27 namespace
 - M20 - M24 namespace 
 
-- Move I2s back, plus add in new style
 
 - M40 namespace
 - M40 interfaces
@@ -19,6 +15,9 @@ builder:
     - use callback (?)
 	- tasks creation like queues
 - M10 namespace
+
+- Move I2s back, plus add in new style
+
 
 - file headers
 // @file ServiceEspI2sService.cpp

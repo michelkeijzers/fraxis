@@ -2,7 +2,7 @@
 #include "../M80_Services/I2cService/I2cService.hpp"
 #include "../M80_Services/SpiService/SpiService.hpp"
 #include "../M80_Services/RmtService/RmtService.hpp"
-#include "../M81_RtosServices/Rtos/Rtos.hpp"
+#include "../M81_RtosServices/RtosService/RtosService.hpp"
 #include "../M80_Services/RandomService/IRandomService.hpp"
 #include "../M80_Services/UartService/UartService.hpp"
 #include "../M80_Services/NvsService/NvsService.hpp"
@@ -12,7 +12,7 @@
 
 ServicesContext::ServicesContext()
 :
-    _rtos(nullptr),
+    _rtosService(nullptr),
     _gpioService(nullptr),
     _i2cService(nullptr),
     _spiService(nullptr),
@@ -31,9 +31,9 @@ ServicesContext::~ServicesContext() // NOSONAR S3490: no isdefault
 }
 
 void ServicesContext::SetRtos(
-    std::unique_ptr<M81::Rtos::IRtos> rtos)
+    std::unique_ptr<M81::RtosService::IRtosService> rtosService)
 {
-    _rtos = std::move(rtos);
+    _rtosService = std::move(rtosService);
 }
 
 void ServicesContext::SetGpio(
@@ -84,9 +84,9 @@ void ServicesContext::SetPwm(
     _pwmService = std::move(pwmService);
 }
 
-M81::Rtos::IRtos& ServicesContext::GetRtos()
+M81::RtosService::IRtosService& ServicesContext::GetRtos()
 {
-    return *_rtos;
+    return *_rtosService;
 }
 
 M80::GpioService::IGpioService& ServicesContext::GetGpio()

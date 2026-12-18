@@ -8,7 +8,7 @@
 #include "../M80_Services/UartService/WindowsUartService.hpp"
 #include "../M80_Services/NvsService/WindowsNvsService.hpp"
 #include "../M80_Services/PwmService/WindowsPwmService.hpp"
-#include "../M81_RtosServices/Rtos/WindowsRtos.hpp"
+#include "../M81_RtosServices/RtosService/WindowsRtosService.hpp"
 #include "../M81_RtosServices/RtosQueue/WindowsRtosQueue.hpp"
 
 void WindowsBuilder::BuildServicesContext()
@@ -16,7 +16,7 @@ void WindowsBuilder::BuildServicesContext()
     M90::Assert::IAssert& assert = GetContext().GetUtilities().GetAssert();
 
     ServicesContext& servicesContext = GetContext().GetServices();
-    servicesContext.SetRtos(std::make_unique<M81::Rtos::WindowsRtos>(assert));
+    servicesContext.SetRtos(std::make_unique<M81::RtosService::WindowsRtosService>(assert));
     servicesContext.SetGpio(std::make_unique<M80::GpioService::WindowsGpioService>(assert));
     servicesContext.SetI2c(std::make_unique<M80::I2cService::WindowsI2cService>(assert));
     servicesContext.SetSpi(std::make_unique<M80::SpiService::WindowsSpiService>(assert));

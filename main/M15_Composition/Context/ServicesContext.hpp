@@ -47,9 +47,9 @@ namespace M80
 
 namespace M81
 {
-    namespace Rtos
+    namespace RtosService
     {
-        class IRtos;
+        class IRtosService;
     }
 
     namespace RtosQueue
@@ -80,7 +80,7 @@ public:
     ~ServicesContext();
 
     void SetRtos(
-        std::unique_ptr<M81::Rtos::IRtos> rtos);
+        std::unique_ptr<M81::RtosService::IRtosService> rtosService);
 
     void SetGpio(
         std::unique_ptr<M80::Gpio::IGpioService> gpioService);
@@ -106,7 +106,7 @@ public:
     void SetI2sService(
         std::unique_ptr<M80::I2sService::II2sService> i2sService);
 
-    M81::Rtos::IRtos& GetRtos();    
+    M81::RtosService::IRtosService& GetRtos();    
 
     M80::Gpio::IGpioService& GetGpio();    
 
@@ -125,7 +125,7 @@ public:
     M80::I2sService::II2sService& GetI2s();
 
 private:
-    std::unique_ptr<M81::Rtos::IRtos> _rtos;
+    std::unique_ptr<M81::RtosService::IRtosService> _rtosService;
 
     std::unique_ptr<M80::Gpio::IGpioService> _gpioService;
 

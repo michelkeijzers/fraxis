@@ -10,13 +10,13 @@
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
 #include "../../M80_Services/RmtService/RmtService.hpp"
-#include "../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
 #include <utility>
 
 void LedStripsTaskBuilder::Build(
-    M81::Rtos::IRtos& rtosService,
+    M81::RtosService::IRtosService& rtosService,
     M80::RmtService::IRmtService& rmtService,
     LedStripsContext& context,
     WatchDog& watchDog,
@@ -86,7 +86,7 @@ void LedStripsTaskBuilder::Build(
 
 void LedStripsTaskBuilder::CreateTask(
     LedStripsContext& context,
-    M81::Rtos::IRtos& rtos,
+    M81::RtosService::IRtosService& rtosService,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 {
@@ -102,7 +102,7 @@ void LedStripsTaskBuilder::CreateTask(
             assert,
             log));
 
-    M81::RtosTask::IRtosTask* ledStripsRtosTask = rtos.CreateTask(
+    M81::RtosTask::IRtosTask* ledStripsRtosTask = rtosService.CreateTask(
         LedStripsTask::TaskEntry,
         TASK_NAME,
         TASK_STACK_SIZE,

@@ -1,7 +1,7 @@
 #include "ApplicationsTaskBuilder.hpp"
 #include "ApplicationsContext.hpp"
 #include "../../M20_Applications/ApplicationsTask.hpp"
-#include "../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include <memory>
 #include <utility>
 
@@ -14,7 +14,7 @@ void ApplicationsTaskBuilder::Build(
     SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
     SpiInputQueue& spiInputQueue,
     SpiOutputQueue& spiOutputQueue,
-    M81::Rtos::IRtos& rtos,
+    M81::RtosService::IRtosService& rtosService,
     M80::NvsService::INvsService& nvsService,
     M80::RandomService::IRandomService& randomService,
     M90::Assert::IAssert& assert,
@@ -51,7 +51,7 @@ void ApplicationsTaskBuilder::Build(
             stringUtilities,
             timeUtilities));
 
-    M81::RtosTask::IRtosTask* applicationsRtosTask = rtos.CreateTask(
+    M81::RtosTask::IRtosTask* applicationsRtosTask = rtosService.CreateTask(
         ApplicationsTask::TaskEntry,
         TASK_NAME,
         TASK_STACK_SIZE,

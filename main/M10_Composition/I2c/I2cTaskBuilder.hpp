@@ -15,9 +15,9 @@ namespace M80::I2cService
     class II2cService;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos;
+    class IRtosService;
 }
 
 namespace M90::Assert
@@ -55,7 +55,7 @@ public:
         WatchDog& watchDog,
         M80::GpioService::IGpioService& gpioService,
         M80::I2cService::II2cService& i2cService,
-        M81::Rtos::IRtos& rtosService,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities,
         M90::Log::ILog& log,
@@ -65,7 +65,7 @@ public:
 private:
     void CreateTask(
         I2cContext& context,
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 };

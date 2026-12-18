@@ -7,13 +7,13 @@
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
 #include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
-#include "../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
 #include <utility>
 
 void PassiveBuzzerTaskBuilder::Build(
-    M81::Rtos::IRtos& rtos,
+    M81::RtosService::IRtosService& rtosService,
     PassiveBuzzerContext& context,
     WatchDog& watchDog,
     M90::Assert::IAssert& assert,
@@ -22,7 +22,7 @@ void PassiveBuzzerTaskBuilder::Build(
 {
     (void)watchDog; // TODO
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtos.CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue = rtosService.CreateQueue(
         PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH,
         PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE);
     context.SetQueue(std::make_unique<PassiveBuzzerQueue>(*rtosQueue));
@@ -60,12 +60,12 @@ void PassiveBuzzerTaskBuilder::Build(
             assert,
             log));
 
-    CreateTask(context, rtos, assert, log);
+    CreateTask(context, rtosService, assert, log);
 }
 
 void PassiveBuzzerTaskBuilder::CreateTask(
     PassiveBuzzerContext& context,
-    M81::Rtos::IRtos& rtos,
+    M81::RtosService::IRtosService& rtosService,
     M90::Assert::IAssert & assert,
     M90::Log::ILog & log)
 {
@@ -82,7 +82,7 @@ void PassiveBuzzerTaskBuilder::CreateTask(
             log));
 
 
-    M81::RtosTask::IRtosTask* passiveBuzzerRtosTask = rtos.CreateTask(
+    M81::RtosTask::IRtosTask* passiveBuzzerRtosTask = rtosService.CreateTask(
         PassiveBuzzerTask::TaskEntry,
         TASK_NAME,
         TASK_STACK_SIZE,

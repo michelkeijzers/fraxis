@@ -16,9 +16,9 @@ namespace M80::NvsService
     class INvsService;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos;
+    class IRtosService;
 }
 
 namespace M90::Assert
@@ -70,7 +70,7 @@ public:
         SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
         SpiInputQueue& spiInputQueue,
         SpiOutputQueue& spiOutputQueue,
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M80::NvsService::INvsService& nvsService,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,

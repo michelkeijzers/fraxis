@@ -1,10 +1,10 @@
-// @file WindowsRtos.hpp
+// @file WindowsRtosService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
 #pragma once
 
-#include "Rtos.hpp"
+#include "RtosService.hpp"
 #include <cstdint>
 #include <memory>
 
@@ -26,24 +26,24 @@ namespace M81
 #pragma warning(disable : 4250)
 #endif
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class WindowsRtos : public Rtos
+    class WindowsRtosService : public RtosService
     {
     public:
-        explicit WindowsRtos(
+        explicit WindowsRtosService(
             M90::Assert::IAssert& assert);
 
-        WindowsRtos& operator=(
-            const WindowsRtos&) = delete;
+        WindowsRtosService& operator=(
+            const WindowsRtosService&) = delete;
 
-        WindowsRtos(
-            WindowsRtos&&) = delete;
+        WindowsRtosService(
+            WindowsRtosService&&) = delete;
 
-        WindowsRtos& operator=(
-            WindowsRtos&&) = delete;
+        WindowsRtosService& operator=(
+            WindowsRtosService&&) = delete;
 
-        virtual ~WindowsRtos() = default;
+        virtual ~WindowsRtosService() = default;
 
         RtosTask::IRtosTask* CreateTask(
             TaskFunction_t taskFunction,

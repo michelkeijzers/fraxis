@@ -21,7 +21,7 @@
 #include "../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
-#include "../M81_RtosServices/Rtos/Rtos.hpp"
+#include "../M81_RtosServices/RtosService/RtosService.hpp"
 #include "../M81_RtosServices/RtosTask/RtosTask.hpp"
 #include "../M90_Utilities/Algorithm/Algorithm.hpp"
 #include "../M90_Utilities/Assert/Assert.hpp"

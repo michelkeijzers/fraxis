@@ -5,14 +5,14 @@
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "DiagnosticsContext.hpp"
-#include "../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/Log/ILog.hpp"
 #include <memory>
 #include <utility>
 
 void DiagnosticsTaskBuilder::Build(
-    M81::Rtos::IRtos& rtosService,
+    M81::RtosService::IRtosService& rtosService,
     DiagnosticsContext& context,
     WatchDog& watchDog,
     M90::Assert::IAssert& assert,
@@ -61,7 +61,7 @@ void DiagnosticsTaskBuilder::Build(
 
 void DiagnosticsTaskBuilder::CreateTask(
     DiagnosticsContext& context,
-    M81::Rtos::IRtos& rtos,
+    M81::RtosService::IRtosService& rtosService,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 {
@@ -77,7 +77,7 @@ void DiagnosticsTaskBuilder::CreateTask(
             assert,
             log));
 
-    M81::RtosTask::IRtosTask* ledStripsRtosTask = rtos.CreateTask(
+    M81::RtosTask::IRtosTask* ledStripsRtosTask = rtosService.CreateTask(
         DiagnosticsTask::TaskEntry,
         TASK_NAME,
         TASK_STACK_SIZE,

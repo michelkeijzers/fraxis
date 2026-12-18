@@ -10,9 +10,9 @@ namespace M80::SpiService
     class ISpiService;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos;
+    class IRtosService;
 }
 
 namespace M90::Assert
@@ -36,7 +36,7 @@ public:
     SpiTaskBuilder() = default;
 
     void Build(
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         SpiContext& context,
         WatchDog& watchDog,
         M80::SpiService::ISpiService& spiService,
@@ -47,7 +47,7 @@ public:
 private:
     void CreateTask(
         SpiContext& context,
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 };

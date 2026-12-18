@@ -313,11 +313,11 @@
     <ClCompile Include="..\UnitTests\M81_RtosServices\RtosTask\EspRtosTaskTests.cpp">
       <Filter>main\M81_RtosServices\RtosTask</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\EspRtos.cpp">
-      <Filter>main\M81_RtosServices\Rtos</Filter>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.cpp">
-      <Filter>main\M81_RtosServices\Rtos</Filter>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.cpp">
       <Filter>main\M81_RtosServices\RtosQueue</Filter>
@@ -370,8 +370,8 @@
     <ClCompile Include="..\..\main\M80_Services\I2cService\I2cService.cpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\Rtos.cpp">
-      <Filter>main\M81_RtosServices\Rtos</Filter>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.cpp">
       <Filter>main\M81_RtosServices\RtosQueue</Filter>
@@ -916,14 +916,14 @@
     <ClInclude Include="..\..\main\M80_Services\WindowsEspErr.hpp">
       <Filter>main\M80_Services</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\EspRtos.hpp">
-      <Filter>main\M81_RtosServices\Rtos</Filter>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\Rtos.hpp">
-      <Filter>main\M81_RtosServices\Rtos</Filter>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.hpp">
-      <Filter>main\M81_RtosServices\Rtos</Filter>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.hpp">
       <Filter>main\M81_RtosServices\RtosQueue</Filter>
@@ -979,8 +979,8 @@
     <ClInclude Include="..\..\main\M80_Services\RandomService\IRandomService.hpp">
       <Filter>main\M80_Services\RandomService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\IRtos.hpp">
-      <Filter>main\M81_RtosServices\Rtos</Filter>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\IRtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2cService\II2cService.hpp">
       <Filter>main\M80_Services\I2cService</Filter>
@@ -1549,7 +1549,7 @@
     <Filter Include="main\M81_RtosServices">
       <UniqueIdentifier>{a387e0f0-70a2-47ee-937e-7bdea2e874ea}</UniqueIdentifier>
     </Filter>
-    <Filter Include="main\M81_RtosServices\Rtos">
+    <Filter Include="main\M81_RtosServices\RtosService">
       <UniqueIdentifier>{55687959-6509-405c-9883-dd0e39669ba3}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M81_RtosServices\RtosQueue">

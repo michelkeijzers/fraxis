@@ -12,7 +12,7 @@
 #include "../M30_Messages/Types.hpp"
 #include "../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
-#include "../M81_RtosServices/Rtos/Rtos.hpp"
+#include "../M81_RtosServices/RtosService/RtosService.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../M81_RtosServices/RtosTask/RtosTask.hpp"
 #include "../M90_Utilities/Log/ILog.hpp"

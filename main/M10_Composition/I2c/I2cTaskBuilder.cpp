@@ -23,7 +23,7 @@
 #include "../../M60_DeviceDrivers/I2c/Mcp23017/IMcp23017DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
 #include "../../M80_Services/I2cService/I2cService.hpp"
-#include "../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include <memory>
 #include <utility>
@@ -33,7 +33,7 @@ void I2cTaskBuilder::Build(
     WatchDog& watchDog,
     M80::GpioService::IGpioService& gpioService,
     M80::I2cService::II2cService& i2cService,
-    M81::Rtos::IRtos& rtosService,
+    M81::RtosService::IRtosService& rtosService,
     M90::Assert::IAssert& assert,
     M90::Container::IContainerUtilities& containerUtilities,
     M90::Log::ILog& log,
@@ -214,7 +214,7 @@ void I2cTaskBuilder::Build(
 
 void I2cTaskBuilder::CreateTask(
     I2cContext& context,
-    M81::Rtos::IRtos& rtosService,
+    M81::RtosService::IRtosService& rtosService,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 {

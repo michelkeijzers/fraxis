@@ -1,4 +1,4 @@
-// @file IRtos.hpp
+// @file IRtosService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
@@ -26,14 +26,14 @@ namespace M90::Assert
     class IAssert;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos : public M80::IService
+    class IRtosService : public M80::IService
     {
     public:
         using TaskFunction_t = void (*)(void*);
 
-        virtual ~IRtos() = default;
+        virtual ~IRtosService() = default;
 
         virtual M81::RtosTask::IRtosTask* CreateTask(
             TaskFunction_t taskFunction,

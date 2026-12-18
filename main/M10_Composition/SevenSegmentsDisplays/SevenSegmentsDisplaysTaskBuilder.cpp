@@ -8,14 +8,14 @@
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/Tm1637DeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
-#include "../../M81_RtosServices/Rtos/IRtos.hpp"
+#include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include <memory>
 #include <utility>
 
 void SevenSegmentsDisplaysTaskBuilder::Build(
-    M81::Rtos::IRtos& rtosService,
+    M81::RtosService::IRtosService& rtosService,
     SevenSegmentsDisplaysContext& context,
     WatchDog& watchDog,
     M80::GpioService::IGpioService& gpioService,
@@ -90,7 +90,7 @@ void SevenSegmentsDisplaysTaskBuilder::Build(
 
 void SevenSegmentsDisplaysTaskBuilder::CreateTask(
     SevenSegmentsDisplaysContext& context,
-    M81::Rtos::IRtos& rtos,
+    M81::RtosService::IRtosService& rtosService,
     M90::Assert::IAssert& assert,
     M90::Log::ILog& log)
 {
@@ -106,7 +106,7 @@ void SevenSegmentsDisplaysTaskBuilder::CreateTask(
             assert,
             log));
 
-    M81::RtosTask::IRtosTask* SevenSegmentsDisplaysRtosTask = rtos.CreateTask(
+    M81::RtosTask::IRtosTask* SevenSegmentsDisplaysRtosTask = rtosService.CreateTask(
         SevenSegmentsDisplaysTask::TaskEntry,
         TASK_NAME,
         TASK_STACK_SIZE,

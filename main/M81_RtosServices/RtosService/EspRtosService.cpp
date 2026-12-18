@@ -1,10 +1,10 @@
-// @file EspRtos.cpp
+// @file EspRtosService.cpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
 #ifdef ESP_PLATFORM
 
-#include "EspRtos.hpp"
+#include "EspRtosService.hpp"
 #include "../RtosTask/EspRtosTask.hpp"
 #include "../RtosQueue/EspRtosQueue.hpp"
 #include "../../M80_Services/Intellisense/EspBypass.hpp"
@@ -14,17 +14,17 @@
 #include "freertos/queue.h"
 #include <memory>
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    EspRtos::EspRtos(
+    EspRtosService::EspRtosService(
         M90::Assert::IAssert& assert)
     :
-        Rtos(assert)
+        RtosService(assert)
     {
         // No actions required
     }
 
-    RtosTask::IRtosTask* EspRtos::CreateTask(
+    RtosTask::IRtosTask* EspRtosService::CreateTask(
         TaskFunction_t taskFunction,
         const char* name,
         uint32_t stackSize,
@@ -50,7 +50,7 @@ namespace M81::Rtos
         return new RtosTask::EspRtosTask(GetAssert(), taskHandle);
     }
 
-    std::unique_ptr<M81::RtosQueue::RtosQueue> EspRtos::CreateQueue(
+    std::unique_ptr<M81::RtosQueue::RtosQueue> EspRtosService::CreateQueue(
         uint32_t queueLength,
         uint32_t itemSize)
     {

@@ -1,4 +1,4 @@
-// @file EspRtos.hpp
+// @file EspRtosService.hpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "Rtos.hpp"
+#include "RtosService.hpp"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include <memory>
@@ -21,27 +21,27 @@ namespace RtosQueue
     class RtosQueue;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class EspRtos : public Rtos
+    class EspRtosService : public RtosService
     {
     public:
-        explicit EspRtos(
+        explicit EspRtosService(
             M90::Assert::IAssert& assert);
 
-        EspRtos(
-            const EspRtos&) = delete;
+        EspRtosService(
+            const EspRtosService&) = delete;
 
-        EspRtos& operator=(
-            const EspRtos&) = delete;
+        EspRtosService& operator=(
+            const EspRtosService&) = delete;
 
-        EspRtos(
-            EspRtos&&) = delete;
+        EspRtosService(
+            EspRtosService&&) = delete;
 
-        EspRtos& operator=(
-            EspRtos&&) = delete;
+        EspRtosService& operator=(
+            EspRtosService&&) = delete;
 
-        virtual ~EspRtos() = default;
+        virtual ~EspRtosService() = default;
 
         RtosTask::IRtosTask* CreateTask(
             TaskFunction_t taskFunction,

@@ -15,9 +15,9 @@ namespace M80::RmtService
     class IRmtService;
 }
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos;
+    class IRtosService;
 }
 
 namespace M90::Algorithm
@@ -51,7 +51,7 @@ public:
     LedStripsTaskBuilder() = default;
 
     void Build(
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M80::RmtService::IRmtService& rmtService,
         LedStripsContext& context,
         WatchDog& watchDog,
@@ -63,7 +63,7 @@ public:
 private:
     void CreateTask(
         LedStripsContext& context,
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 };

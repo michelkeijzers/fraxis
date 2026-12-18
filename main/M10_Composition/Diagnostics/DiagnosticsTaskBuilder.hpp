@@ -4,9 +4,9 @@ class DiagnosticsContext;
 class WatchDog;
 class DiagnosticsQueue;
 
-namespace M81::Rtos
+namespace M81::RtosService
 {
-    class IRtos;
+    class IRtosService;
 }
 
 namespace M90::Assert
@@ -35,7 +35,7 @@ public:
     DiagnosticsTaskBuilder() = default;
 
     void Build(
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         DiagnosticsContext& context,
         WatchDog& watchDog,
         M90::Assert::IAssert& assert,
@@ -46,7 +46,7 @@ public:
 private:
     void CreateTask(
         DiagnosticsContext& context,
-        M81::Rtos::IRtos& rtos,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log);
 };
