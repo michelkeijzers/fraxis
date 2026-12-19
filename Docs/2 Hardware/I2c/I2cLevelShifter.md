@@ -1,8 +1,35 @@
-# BSS138 for I2c Bus
+# I2C Level Shifter
 
-## Level converter
+## Goal
 
-A BSS138 level convert will be used. 
+Finding out how to level shift I2C.
+
+## Description
+
+An ESP32 uses 3.3V.
+The LCD2004 needs 5V I2C signals.
+
+## Alternatives
+
+1. Basic components
+2. BSS138 module level converter
+
+## Pro/Cons
+
+| Property | Alternative 1 | Alternative 2 | Comment |
+| -- | -- | -- | -- |
+| Soldering easyness | +++++ | +++ |  Alternative 1 via PCBA
+| Cost | +++ | +++ | Alternative 1 all basic components at JLCPCB
+| PCB space | +++ | +++ | Alternative 1 more components but small
+| PCB pin layout | +++ | ++ | Alternative 1 can be laid out freely
+
+## Decision
+
+Alternative 1
+
+## Reasons
+
+All pros for alternative 1.
 
 ## I2c components
 

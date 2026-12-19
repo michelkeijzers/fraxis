@@ -1066,6 +1066,284 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "PCM_SparkFun-Resistor:10k_4x0603_Array"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "10k"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+				(at 0 -4.318 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor Array"
+				(at 0 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "PROD_ID" "RES-22662"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "SparkFun R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "10k_4x0603_Array_0_1"
+				(polyline
+					(pts
+						(xy -1.524 0) (xy -1.143 1.016) (xy -0.762 0) (xy -0.381 -1.016) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0.381 1.016) (xy 0.762 0) (xy 1.143 -1.016) (xy 1.524 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "10k_4x0603_Array_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "10k_4x0603_Array_2_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "10k_4x0603_Array_3_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "10k_4x0603_Array_4_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power global)
 			(pin_numbers
@@ -1265,34 +1543,28 @@
 		(uuid "0823f6f2-8465-4b75-b50d-c864950ae268")
 	)
 	(junction
+		(at 125.73 30.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4e25be5e-51b5-4ae7-9092-ede90115e662")
+	)
+	(junction
 		(at 134.62 231.14)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "544d9011-65c4-4b33-8b71-feb5d7be642f")
 	)
 	(junction
-		(at 48.26 53.34)
+		(at 49.53 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a1a46869-90ea-491f-9c72-8da4db1b53a6")
-	)
-	(junction
-		(at 125.73 30.48)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "abc9e92e-61b1-4b1f-aa7f-ceae627521e8")
+		(uuid "b6e9ab8c-fd97-4920-b34f-4110be0373eb")
 	)
 	(junction
 		(at 85.09 223.52)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b91632ca-4263-4046-a67f-94a0913f1854")
-	)
-	(junction
-		(at 125.73 54.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bee9103a-e305-4327-90f4-fff6d01866c3")
 	)
 	(junction
 		(at 132.08 182.88)
@@ -1304,7 +1576,7 @@
 		(at 48.26 29.21)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "efc5f578-785b-4304-8e77-33bd5b181f1a")
+		(uuid "e5e37e8a-f49f-4ea2-b18f-710921402fb6")
 	)
 	(junction
 		(at 304.8 187.96)
@@ -1312,15 +1584,21 @@
 		(color 0 0 0 0)
 		(uuid "f9e1450b-e1f2-4f86-ac17-380c7fbfd330")
 	)
+	(junction
+		(at 125.73 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fbb90991-3be7-4c9e-a760-0dddf9e0db49")
+	)
 	(wire
 		(pts
-			(xy 57.15 53.34) (xy 48.26 53.34)
+			(xy 49.53 90.17) (xy 60.96 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0059087d-d55b-40ac-b063-3afa8c329d1a")
+		(uuid "19bf4e0a-6ff1-4328-afee-f4a40b7225dc")
 	)
 	(wire
 		(pts
@@ -1334,7 +1612,7 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 54.61) (xy 125.73 54.61)
+			(xy 134.62 90.17) (xy 125.73 90.17)
 		)
 		(stroke
 			(width 0)
@@ -1503,7 +1781,7 @@
 		(uuid "0b0cb799-e549-49ef-ad9e-ea8e201f3bfc")
 	)
 	(label "HC_SR04_ECHO_P2_LEFT_5V"
-		(at 118.11 30.48 180)
+		(at 120.65 30.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1543,7 +1821,7 @@
 		(uuid "5a97d8e4-af9d-40d4-a669-fa176c56eb9f")
 	)
 	(label "HC_SR04_ECHO_P1_LEFT_5V"
-		(at 40.64 29.21 180)
+		(at 43.18 29.21 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1553,7 +1831,7 @@
 		(uuid "9bea5cd7-a865-4849-92bb-e20d3925b7d0")
 	)
 	(label "HC_SR04_ECHO_P2_RIGHT_5V"
-		(at 118.11 54.61 180)
+		(at 120.65 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1573,7 +1851,7 @@
 		(uuid "ac3fcfa7-1c45-4439-ad78-7a7ba3d061d4")
 	)
 	(label "HC_SR04_ECHO_P1_RIGHT_5V"
-		(at 40.64 53.34 180)
+		(at 44.45 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1702,7 +1980,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P1_RIGHT"
 		(shape output)
-		(at 57.15 53.34 0)
+		(at 60.96 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1735,7 +2013,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P2_RIGHT"
 		(shape output)
-		(at 134.62 54.61 0)
+		(at 134.62 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1867,9 +2145,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 48.26 57.15 180)
-		(unit 1)
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 48.26 36.83 90)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1877,9 +2155,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "085a0966-5838-462a-a741-f0ed6918b6c4")
-		(property "Reference" "R43"
-			(at 50.8 55.8799 0)
+		(uuid "0e2ec3b4-c986-48b4-8838-5a375bb19c70")
+		(property "Reference" "R19"
+			(at 50.8 35.5599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1889,8 +2167,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1.2K"
-			(at 50.8 58.4199 0)
+		(property "Value" "1K"
+			(at 50.8 38.0999 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1900,8 +2178,8 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 50.038 57.15 90)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 52.578 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1911,8 +2189,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 48.26 57.15 0)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 57.15 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1922,8 +2200,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 48.26 57.15 0)
+		(property "Description" "Resistor Array"
+			(at 59.69 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1933,24 +2211,53 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "e1f2c3eb-1dd3-4395-9f57-c51d9301c90e")
+		(property "PROD_ID" "RES-22662"
+			(at 54.61 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "07852c81-d193-4086-ae9d-564970fac85a")
+		)
+		(pin "6"
+			(uuid "b620216c-2c7b-4533-a6bf-9f3e859064d7")
+		)
+		(pin "5"
+			(uuid "3d399315-caee-4829-b5e9-c8064072ae79")
 		)
 		(pin "2"
-			(uuid "b1952710-e594-4ddb-9a6e-6b64c6b85a8b")
+			(uuid "09f5aeae-3862-4c75-93b9-3cc4f7332b1c")
+		)
+		(pin "8"
+			(uuid "39940fb5-a390-48bd-b854-d986c1a87a91")
+		)
+		(pin "3"
+			(uuid "5e211ef0-f1ee-484a-9ed1-91095579042a")
+		)
+		(pin "1"
+			(uuid "2dd6d2ae-380a-4860-ad58-8752e9d0809f")
+		)
+		(pin "4"
+			(uuid "14cf1f9a-c95e-44e1-81bd-3bb34c6f2fc3")
 		)
 		(instances
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R43")
-					(unit 1)
+					(reference "R19")
+					(unit 3)
 				)
 			)
 		)
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 48.26 36.83 0)
+		(at 48.26 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1961,7 +2268,7 @@
 		(fields_autoplaced yes)
 		(uuid "0ed6ce0d-071a-4b88-ad62-38347a70de6d")
 		(property "Reference" "#PWR042"
-			(at 48.26 43.18 0)
+			(at 48.26 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1972,7 +2279,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 48.26 41.91 0)
+			(at 48.26 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1982,7 +2289,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 36.83 0)
+			(at 48.26 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1993,7 +2300,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 36.83 0)
+			(at 48.26 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2004,7 +2311,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 48.26 36.83 0)
+			(at 48.26 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2022,6 +2329,117 @@
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
 					(reference "#PWR042")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 48.26 31.75 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "11615875-02f8-4bf4-b09b-31c3a46e61cf")
+		(property "Reference" "R19"
+			(at 50.8 30.4799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1K"
+			(at 50.8 33.0199 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 52.578 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 57.15 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 59.69 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 54.61 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "07852c81-d193-4086-ae9d-564970fac85a")
+		)
+		(pin "6"
+			(uuid "b620216c-2c7b-4533-a6bf-9f3e859064d7")
+		)
+		(pin "5"
+			(uuid "3d399315-caee-4829-b5e9-c8064072ae79")
+		)
+		(pin "2"
+			(uuid "09f5aeae-3862-4c75-93b9-3cc4f7332b1c")
+		)
+		(pin "8"
+			(uuid "39940fb5-a390-48bd-b854-d986c1a87a91")
+		)
+		(pin "3"
+			(uuid "5e211ef0-f1ee-484a-9ed1-91095579042a")
+		)
+		(pin "1"
+			(uuid "2dd6d2ae-380a-4860-ad58-8752e9d0809f")
+		)
+		(pin "4"
+			(uuid "14cf1f9a-c95e-44e1-81bd-3bb34c6f2fc3")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R19")
+					(unit 2)
 				)
 			)
 		)
@@ -2192,7 +2610,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 48.26 60.96 0)
+		(at 49.53 100.33 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2203,7 +2621,7 @@
 		(fields_autoplaced yes)
 		(uuid "160a03b3-19b0-4f4c-a61f-831c03767e98")
 		(property "Reference" "#PWR048"
-			(at 48.26 67.31 0)
+			(at 49.53 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2214,7 +2632,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 48.26 66.04 0)
+			(at 49.53 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2224,7 +2642,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 60.96 0)
+			(at 49.53 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2235,7 +2653,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 60.96 0)
+			(at 49.53 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2246,7 +2664,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 48.26 60.96 0)
+			(at 49.53 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2263,166 +2681,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
 					(reference "#PWR048")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 121.92 30.48 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1dd1794c-2cbf-4579-a7fe-a43516846a1b")
-		(property "Reference" "R46"
-			(at 121.92 24.13 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1K"
-			(at 121.92 26.67 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 121.92 32.258 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 121.92 30.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aa34f4af-5e54-419c-b956-c6a6526f070d")
-		)
-		(pin "2"
-			(uuid "81ddef2f-616b-4e57-9c03-f3170f053136")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R46")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 121.92 54.61 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2c10f9f8-7923-4bce-a769-353838ef17d7")
-		(property "Reference" "R47"
-			(at 121.92 48.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1K"
-			(at 121.92 50.8 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 121.92 56.388 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 121.92 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0ce87629-8086-4988-86d3-558a36ef526f")
-		)
-		(pin "2"
-			(uuid "7551d688-b216-478a-ade3-bce6b42f1e29")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R47")
 					(unit 1)
 				)
 			)
@@ -2583,88 +2841,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
 					(reference "C21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 48.26 33.02 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4628f831-a336-4718-8e38-c095fad59e43")
-		(property "Reference" "R41"
-			(at 50.8 31.7499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "1.2K"
-			(at 50.8 34.2899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 50.038 33.02 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 48.26 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 48.26 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "12776dfa-9d0b-4b09-9557-3940074a2a60")
-		)
-		(pin "2"
-			(uuid "4c275bf5-bf41-4ecc-8c6b-e2cda673a1f9")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R41")
 					(unit 1)
 				)
 			)
@@ -2907,6 +3083,226 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 125.73 33.02 90)
+		(unit 4)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5d2a514c-3735-4643-9e61-4cf51513cd92")
+		(property "Reference" "R20"
+			(at 128.27 31.7499 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1K"
+			(at 128.27 34.2899 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 130.048 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 134.62 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 137.16 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 132.08 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3de5c018-94cf-4cce-a1a7-bdc120bc94ba")
+		)
+		(pin "4"
+			(uuid "47325c11-621d-4855-9201-9763e09e528d")
+		)
+		(pin "5"
+			(uuid "c97fc47b-ccc7-4201-a767-98ba0965117f")
+		)
+		(pin "6"
+			(uuid "6969c1bf-7d35-47c5-97fd-4e6e205b8706")
+		)
+		(pin "7"
+			(uuid "2bb649d1-a206-4365-b0b4-dade178e6c4f")
+		)
+		(pin "3"
+			(uuid "c1ac3850-8e98-4050-9aed-3b6014175d0b")
+		)
+		(pin "2"
+			(uuid "fa8e453a-ba6f-4605-bff5-7c5cf47b5bd9")
+		)
+		(pin "8"
+			(uuid "c5d4085d-e35c-4451-8ec7-8d7b4e6575df")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R20")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 123.19 30.48 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5ffb0e3c-8ee0-4b0c-b233-19668657507d")
+		(property "Reference" "R20"
+			(at 123.19 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1K"
+			(at 123.19 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 123.19 34.798 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 123.19 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 123.19 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 123.19 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3de5c018-94cf-4cce-a1a7-bdc120bc94ba")
+		)
+		(pin "4"
+			(uuid "47325c11-621d-4855-9201-9763e09e528d")
+		)
+		(pin "5"
+			(uuid "c97fc47b-ccc7-4201-a767-98ba0965117f")
+		)
+		(pin "6"
+			(uuid "6969c1bf-7d35-47c5-97fd-4e6e205b8706")
+		)
+		(pin "7"
+			(uuid "2bb649d1-a206-4365-b0b4-dade178e6c4f")
+		)
+		(pin "3"
+			(uuid "c1ac3850-8e98-4050-9aed-3b6014175d0b")
+		)
+		(pin "2"
+			(uuid "fa8e453a-ba6f-4605-bff5-7c5cf47b5bd9")
+		)
+		(pin "8"
+			(uuid "c5d4085d-e35c-4451-8ec7-8d7b4e6575df")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R20")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 132.08 182.88 0)
 		(unit 1)
@@ -3067,9 +3463,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 125.73 34.29 180)
-		(unit 1)
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 46.99 90.17 0)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3077,173 +3473,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "72561fe0-5a6d-4aa9-85ec-d4f7de1e2618")
-		(property "Reference" "R48"
-			(at 128.27 33.0199 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "1.2K"
-			(at 128.27 35.5599 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 127.508 34.29 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 125.73 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 125.73 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9c9edaf2-42a1-41fc-8907-01fd45092b4c")
-		)
-		(pin "2"
-			(uuid "ad60b979-b8ec-47df-afb8-236c4153fa87")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R48")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 125.73 58.42 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "776d5617-e641-4ff1-b7f1-195bf639755e")
-		(property "Reference" "R49"
-			(at 128.27 57.1499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "1.2K"
-			(at 128.27 59.6899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 127.508 58.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 125.73 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 125.73 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e6011547-5a10-446b-bf77-f06829d5c93a")
-		)
-		(pin "2"
-			(uuid "d000134c-020c-454f-b0f0-b8ccb3ede90a")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R49")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 44.45 53.34 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7d96d721-9c6e-439b-a02d-49ef1d7b2831")
-		(property "Reference" "R40"
-			(at 44.45 46.99 90)
+		(uuid "76debf5b-e627-447a-b705-1b09b16150d1")
+		(property "Reference" "R19"
+			(at 46.99 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3253,7 +3485,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 44.45 49.53 90)
+			(at 46.99 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3262,8 +3494,8 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 44.45 55.118 90)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 46.99 94.488 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3273,8 +3505,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 44.45 53.34 0)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 46.99 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3284,8 +3516,130 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 44.45 53.34 0)
+		(property "Description" "Resistor Array"
+			(at 46.99 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 46.99 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "07852c81-d193-4086-ae9d-564970fac85a")
+		)
+		(pin "6"
+			(uuid "b620216c-2c7b-4533-a6bf-9f3e859064d7")
+		)
+		(pin "5"
+			(uuid "3d399315-caee-4829-b5e9-c8064072ae79")
+		)
+		(pin "2"
+			(uuid "09f5aeae-3862-4c75-93b9-3cc4f7332b1c")
+		)
+		(pin "8"
+			(uuid "39940fb5-a390-48bd-b854-d986c1a87a91")
+		)
+		(pin "3"
+			(uuid "5e211ef0-f1ee-484a-9ed1-91095579042a")
+		)
+		(pin "1"
+			(uuid "2dd6d2ae-380a-4860-ad58-8752e9d0809f")
+		)
+		(pin "4"
+			(uuid "14cf1f9a-c95e-44e1-81bd-3bb34c6f2fc3")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R19")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 49.53 97.79 90)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "84d6e8e6-8414-4577-bc92-db66405b544e")
+		(property "Reference" "R20"
+			(at 52.07 96.5199 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1K"
+			(at 52.07 99.0599 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 53.848 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 58.42 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 60.96 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 55.88 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3296,16 +3650,34 @@
 			)
 		)
 		(pin "1"
-			(uuid "4df45209-51f8-4d98-9730-a77d1e089c91")
+			(uuid "3de5c018-94cf-4cce-a1a7-bdc120bc94ba")
+		)
+		(pin "4"
+			(uuid "47325c11-621d-4855-9201-9763e09e528d")
+		)
+		(pin "5"
+			(uuid "c97fc47b-ccc7-4201-a767-98ba0965117f")
+		)
+		(pin "6"
+			(uuid "6969c1bf-7d35-47c5-97fd-4e6e205b8706")
+		)
+		(pin "7"
+			(uuid "2bb649d1-a206-4365-b0b4-dade178e6c4f")
+		)
+		(pin "3"
+			(uuid "c1ac3850-8e98-4050-9aed-3b6014175d0b")
 		)
 		(pin "2"
-			(uuid "b12054b5-b83c-479a-bd5c-4331c084bee9")
+			(uuid "fa8e453a-ba6f-4605-bff5-7c5cf47b5bd9")
+		)
+		(pin "8"
+			(uuid "c5d4085d-e35c-4451-8ec7-8d7b4e6575df")
 		)
 		(instances
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R40")
-					(unit 1)
+					(reference "R20")
+					(unit 2)
 				)
 			)
 		)
@@ -3701,6 +4073,115 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 123.19 90.17 180)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a3a4b280-7ff7-4f62-bc40-7a7866c85dba")
+		(property "Reference" "R21"
+			(at 123.19 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 123.19 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 123.19 85.852 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 123.19 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 123.19 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 123.19 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "83c8e5d6-4a03-4a8d-9a08-f6b97efa6a0c")
+		)
+		(pin "2"
+			(uuid "6694e482-a138-4d00-98de-3a2c86b7e270")
+		)
+		(pin "1"
+			(uuid "a0f8e42d-05ce-4a23-b030-202ecdc18075")
+		)
+		(pin "4"
+			(uuid "dc9b46be-f806-4dee-9ae7-5dcafe0396d9")
+		)
+		(pin "5"
+			(uuid "0211ae41-93b4-4d1a-8e8a-85c5b0827a27")
+		)
+		(pin "6"
+			(uuid "22db8e40-8a17-4f7b-9c04-37be978d41cb")
+		)
+		(pin "3"
+			(uuid "47fa8d67-1865-489e-be35-3dae5f2dad32")
+		)
+		(pin "8"
+			(uuid "b5b7898a-ba72-4862-8b66-86c15e4697ad")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R21")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 130.81 226.06 90)
 		(unit 1)
@@ -3775,6 +4256,228 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
 					(reference "R45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 125.73 97.79 270)
+		(unit 4)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a582692a-2880-4aa3-a9c4-548903f7703f")
+		(property "Reference" "R21"
+			(at 128.27 96.5199 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 128.27 99.0599 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 121.412 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 116.84 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 114.3 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 119.38 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "83c8e5d6-4a03-4a8d-9a08-f6b97efa6a0c")
+		)
+		(pin "2"
+			(uuid "6694e482-a138-4d00-98de-3a2c86b7e270")
+		)
+		(pin "1"
+			(uuid "a0f8e42d-05ce-4a23-b030-202ecdc18075")
+		)
+		(pin "4"
+			(uuid "dc9b46be-f806-4dee-9ae7-5dcafe0396d9")
+		)
+		(pin "5"
+			(uuid "0211ae41-93b4-4d1a-8e8a-85c5b0827a27")
+		)
+		(pin "6"
+			(uuid "22db8e40-8a17-4f7b-9c04-37be978d41cb")
+		)
+		(pin "3"
+			(uuid "47fa8d67-1865-489e-be35-3dae5f2dad32")
+		)
+		(pin "8"
+			(uuid "b5b7898a-ba72-4862-8b66-86c15e4697ad")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R21")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 49.53 92.71 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a5abfc58-ce4e-4c43-bb61-aa7ad963c069")
+		(property "Reference" "R20"
+			(at 52.07 91.4399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1K"
+			(at 52.07 93.9799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 53.848 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 58.42 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 60.96 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 55.88 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3de5c018-94cf-4cce-a1a7-bdc120bc94ba")
+		)
+		(pin "4"
+			(uuid "47325c11-621d-4855-9201-9763e09e528d")
+		)
+		(pin "5"
+			(uuid "c97fc47b-ccc7-4201-a767-98ba0965117f")
+		)
+		(pin "6"
+			(uuid "6969c1bf-7d35-47c5-97fd-4e6e205b8706")
+		)
+		(pin "7"
+			(uuid "2bb649d1-a206-4365-b0b4-dade178e6c4f")
+		)
+		(pin "3"
+			(uuid "c1ac3850-8e98-4050-9aed-3b6014175d0b")
+		)
+		(pin "2"
+			(uuid "fa8e453a-ba6f-4605-bff5-7c5cf47b5bd9")
+		)
+		(pin "8"
+			(uuid "c5d4085d-e35c-4451-8ec7-8d7b4e6575df")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -4105,86 +4808,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 44.45 29.21 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b64ae86f-c9f5-477a-a9ce-75950c7417b4")
-		(property "Reference" "R37"
-			(at 44.45 22.86 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1K"
-			(at 44.45 25.4 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 44.45 30.988 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 44.45 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 44.45 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d1a536ef-7011-45f7-a6f3-b73bc9be4bdd")
-		)
-		(pin "2"
-			(uuid "932d7e44-cfad-41e7-8383-ee756b36b35c")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
-					(reference "R37")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 323.85 99.06 0)
 		(unit 1)
@@ -4508,7 +5131,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 125.73 62.23 0)
+		(at 125.73 100.33 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4519,7 +5142,7 @@
 		(fields_autoplaced yes)
 		(uuid "d16fa5c9-674c-4645-b497-5936c0fe82e4")
 		(property "Reference" "#PWR053"
-			(at 125.73 68.58 0)
+			(at 125.73 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4530,7 +5153,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 125.73 67.31 0)
+			(at 125.73 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4540,7 +5163,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 62.23 0)
+			(at 125.73 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4551,7 +5174,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 62.23 0)
+			(at 125.73 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4562,7 +5185,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 62.23 0)
+			(at 125.73 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4741,6 +5364,117 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 125.73 92.71 270)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d812870a-220c-40bb-86e5-923e44ba58c2")
+		(property "Reference" "R21"
+			(at 128.27 91.4399 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 128.27 93.9799 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 121.412 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 116.84 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 114.3 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 119.38 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "83c8e5d6-4a03-4a8d-9a08-f6b97efa6a0c")
+		)
+		(pin "2"
+			(uuid "6694e482-a138-4d00-98de-3a2c86b7e270")
+		)
+		(pin "1"
+			(uuid "a0f8e42d-05ce-4a23-b030-202ecdc18075")
+		)
+		(pin "4"
+			(uuid "dc9b46be-f806-4dee-9ae7-5dcafe0396d9")
+		)
+		(pin "5"
+			(uuid "0211ae41-93b4-4d1a-8e8a-85c5b0827a27")
+		)
+		(pin "6"
+			(uuid "22db8e40-8a17-4f7b-9c04-37be978d41cb")
+		)
+		(pin "3"
+			(uuid "47fa8d67-1865-489e-be35-3dae5f2dad32")
+		)
+		(pin "8"
+			(uuid "b5b7898a-ba72-4862-8b66-86c15e4697ad")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R21")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 232.41 99.06 0)
 		(unit 1)
@@ -4819,8 +5553,119 @@
 		)
 	)
 	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 125.73 38.1 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ed8fcd32-b4fd-4195-be74-d5f00a4097e3")
+		(property "Reference" "R21"
+			(at 128.27 36.8299 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 128.27 39.3699 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 130.048 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 134.62 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 137.16 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 132.08 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "83c8e5d6-4a03-4a8d-9a08-f6b97efa6a0c")
+		)
+		(pin "2"
+			(uuid "6694e482-a138-4d00-98de-3a2c86b7e270")
+		)
+		(pin "1"
+			(uuid "a0f8e42d-05ce-4a23-b030-202ecdc18075")
+		)
+		(pin "4"
+			(uuid "dc9b46be-f806-4dee-9ae7-5dcafe0396d9")
+		)
+		(pin "5"
+			(uuid "0211ae41-93b4-4d1a-8e8a-85c5b0827a27")
+		)
+		(pin "6"
+			(uuid "22db8e40-8a17-4f7b-9c04-37be978d41cb")
+		)
+		(pin "3"
+			(uuid "47fa8d67-1865-489e-be35-3dae5f2dad32")
+		)
+		(pin "8"
+			(uuid "b5b7898a-ba72-4862-8b66-86c15e4697ad")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 125.73 38.1 0)
+		(at 125.73 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4831,7 +5676,7 @@
 		(fields_autoplaced yes)
 		(uuid "f000d620-2b4b-46b2-8b9d-1d3b3be3cd5d")
 		(property "Reference" "#PWR052"
-			(at 125.73 44.45 0)
+			(at 125.73 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4842,7 +5687,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 125.73 43.18 0)
+			(at 125.73 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4852,7 +5697,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 38.1 0)
+			(at 125.73 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4863,7 +5708,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 38.1 0)
+			(at 125.73 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4874,7 +5719,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 38.1 0)
+			(at 125.73 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5049,6 +5894,115 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
 					(reference "J70")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
+		(at 45.72 29.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f3a13721-21ff-493d-9bf3-c4021a1937cb")
+		(property "Reference" "R19"
+			(at 45.72 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1K"
+			(at 45.72 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
+			(at 45.72 33.528 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
+			(at 45.72 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor Array"
+			(at 45.72 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PROD_ID" "RES-22662"
+			(at 45.72 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "7"
+			(uuid "07852c81-d193-4086-ae9d-564970fac85a")
+		)
+		(pin "6"
+			(uuid "b620216c-2c7b-4533-a6bf-9f3e859064d7")
+		)
+		(pin "5"
+			(uuid "3d399315-caee-4829-b5e9-c8064072ae79")
+		)
+		(pin "2"
+			(uuid "09f5aeae-3862-4c75-93b9-3cc4f7332b1c")
+		)
+		(pin "8"
+			(uuid "39940fb5-a390-48bd-b854-d986c1a87a91")
+		)
+		(pin "3"
+			(uuid "5e211ef0-f1ee-484a-9ed1-91095579042a")
+		)
+		(pin "1"
+			(uuid "2dd6d2ae-380a-4860-ad58-8752e9d0809f")
+		)
+		(pin "4"
+			(uuid "14cf1f9a-c95e-44e1-81bd-3bb34c6f2fc3")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/7ab847a4-04af-4a7a-ba63-741c25a98164"
+					(reference "R19")
 					(unit 1)
 				)
 			)

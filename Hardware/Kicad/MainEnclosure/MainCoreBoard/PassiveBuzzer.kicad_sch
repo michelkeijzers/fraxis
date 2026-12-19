@@ -714,7 +714,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PCM_Transistor_BJT_AKL:2N2222"
+		(symbol "PCM_Transistor_BJT_AKL:SS9013"
 			(pin_names
 				(hide yes)
 			)
@@ -734,7 +734,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "2N2222"
+			(property "Value" "SS9013"
 				(at 5.08 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -745,7 +745,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "PCM_Package_TO_SOT_THT_AKL:TO-18-3_EBC"
+			(property "Footprint" "PCM_Package_TO_SOT_THT_AKL:TO-92_Inline_Wide_EBC"
 				(at 5.08 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -756,7 +756,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.farnell.com/datasheets/296640.pdf"
+			(property "Datasheet" "http://web.nuu.edu.tw/~marilyn/meilingweb/electronique%20TP/C9013.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -767,7 +767,7 @@
 					)
 				)
 			)
-			(property "Description" "NPN TO-18 transistor, 30V, 0.8A, 500mW, Alternate KiCAD Library"
+			(property "Description" "NPN TO-92 transistor, 20V, 500mA, 625mW, Complementary to SS9012, Alternate KiCAD Library"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -778,7 +778,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "transistor NPN 2N2222"
+			(property "ki_keywords" "transistor NPN SS9013"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -789,7 +789,7 @@
 					)
 				)
 			)
-			(symbol "2N2222_0_1"
+			(symbol "SS9013_0_1"
 				(polyline
 					(pts
 						(xy 0.635 1.905) (xy 0.635 -1.905) (xy 0.635 -1.905)
@@ -850,7 +850,7 @@
 					)
 				)
 			)
-			(symbol "2N2222_1_1"
+			(symbol "SS9013_1_1"
 				(pin passive line
 					(at 2.54 -5.08 90)
 					(length 2.54)
@@ -1037,16 +1037,16 @@
 		(uuid "7da6502f-dd6f-42ff-a114-02fd3de3d1bf")
 	)
 	(junction
-		(at 62.23 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "036feec0-972f-4f44-a0bd-7bb846720ec7")
-	)
-	(junction
 		(at 49.53 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7404afa1-0625-4b2c-a486-475cbe50cba5")
+	)
+	(junction
+		(at 62.23 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b73aaa1a-4414-4add-864d-9af023aa383d")
 	)
 	(wire
 		(pts
@@ -1139,89 +1139,6 @@
 			(justify right)
 		)
 		(uuid "f776dd36-03f7-4463-8fe4-b6a6ff7260a2")
-	)
-	(symbol
-		(lib_id "PCM_Transistor_BJT_AKL:2N2222")
-		(at 67.31 63.5 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1e35c833-0fde-41ac-b1c4-583c053b891d")
-		(property "Reference" "Q1"
-			(at 67.31 54.61 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "2N2222"
-			(at 67.31 57.15 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 64.77 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.farnell.com/datasheets/296640.pdf"
-			(at 67.31 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "NPN TO-18 transistor, 30V, 0.8A, 500mW, Alternate KiCAD Library"
-			(at 67.31 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "e31a0493-fa65-41be-8875-fdbcd8649e94")
-		)
-		(pin "2"
-			(uuid "7e315fd3-20ae-4e42-92ab-17e9aff63cf9")
-		)
-		(pin "1"
-			(uuid "d782cb1a-9c2b-4ecf-93f1-af8a989c6eee")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/8a35b23b-dbe4-4106-93b6-736fbf084971"
-					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "PCM_Elektuur:R")
@@ -1561,6 +1478,89 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/8a35b23b-dbe4-4106-93b6-736fbf084971"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_Transistor_BJT_AKL:SS9013")
+		(at 67.31 63.5 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "eeed0916-6b03-4b12-a765-74918f3a3eaa")
+		(property "Reference" "Q4"
+			(at 67.31 54.61 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS9013"
+			(at 67.31 57.15 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 64.77 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://web.nuu.edu.tw/~marilyn/meilingweb/electronique%20TP/C9013.pdf"
+			(at 67.31 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "NPN TO-92 transistor, 20V, 500mA, 625mW, Complementary to SS9012, Alternate KiCAD Library"
+			(at 67.31 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "c0d40513-2cf2-4093-9ece-971cbc67bddf")
+		)
+		(pin "2"
+			(uuid "0e2adcab-b5f6-4384-971c-9cb16bd1f4ee")
+		)
+		(pin "1"
+			(uuid "c0e32df7-7a3a-4b16-8a27-bc573d186e49")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/8a35b23b-dbe4-4106-93b6-736fbf084971"
+					(reference "Q4")
 					(unit 1)
 				)
 			)
