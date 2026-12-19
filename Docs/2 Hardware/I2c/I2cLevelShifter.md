@@ -45,4 +45,13 @@ The following components are used on the I2c bus:
 For the 3.3V side, the parallel resistance is 1 / (1/10K + 1/10K + 1/4.3K) = 2.31 kΩ. 
 For the 5V side, the parallel resistance is 1 / (1/10K + 1/4.7K) = 3.2 kΩ.
 
-No additional pullups are needed for both 5V and 3.3V sides. 
+No additional pullup resistors are needed for both 5V and 3.3V sides. 
+
+### Alternative BSS138 -> 7N002
+
+Currently, the BSS138 transistor is a promotional extended part. In case it will be non promotional, replace it with a 7N002 transistor which is a basic part at JLCPCB.
+
+### Resistor Arrays/Networks
+
+Instead of 4.7 kΩ resistors, arrays/networks will be used. 
+Note that at JLCPCB, the following values are basic parts: 1 kΩ, 4.7 kΩ, 10 kΩ.
