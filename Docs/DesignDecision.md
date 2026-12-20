@@ -19,7 +19,8 @@
 
 ## Decision
 
-Alternative 1
+Alternative 1 + Reason
 
-## Reasons
+## Consequences
+
 

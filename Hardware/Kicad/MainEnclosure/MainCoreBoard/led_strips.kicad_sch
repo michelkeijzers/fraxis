@@ -1281,7 +1281,7 @@
 	)
 	(text "LED STRIPS EDGE PADS"
 		(exclude_from_sim no)
-		(at 92.456 143.002 0)
+		(at 93.726 162.052 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1295,7 +1295,7 @@
 	)
 	(text "74AHCT125 LED STRIPS LEVEL SHIFTER DISABLED CHANNELS"
 		(exclude_from_sim no)
-		(at 99.06 107.188 0)
+		(at 100.33 126.238 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1309,7 +1309,7 @@
 	)
 	(text "74AHCT125 LED STRIPS LEVEL SHIFTER ENABLED CHANNEL"
 		(exclude_from_sim no)
-		(at 104.648 70.104 0)
+		(at 108.966 69.088 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1323,7 +1323,7 @@
 	)
 	(text "5 WS2812B LED STRIPS\n"
 		(exclude_from_sim no)
-		(at 97.282 199.898 0)
+		(at 98.552 218.948 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1337,7 +1337,7 @@
 	)
 	(text "1000 uf + 0.1 uF at begin/end"
 		(exclude_from_sim no)
-		(at 85.344 207.01 0)
+		(at 86.614 226.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1361,7 +1361,7 @@
 	)
 	(text "1000 uf + 0.1 uF at begin/end"
 		(exclude_from_sim no)
-		(at 179.07 221.996 0)
+		(at 180.34 228.346 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1380,7 +1380,7 @@
 		(uuid "f8ef4216-7114-49dd-990e-f3bcbc9bb297")
 	)
 	(junction
-		(at 123.19 236.22)
+		(at 124.46 242.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "07789610-6e0e-4d93-80da-03ae20e5d6a3")
@@ -1392,25 +1392,25 @@
 		(uuid "1420018e-fb0f-4ec7-8316-dc6d10b17134")
 	)
 	(junction
-		(at 22.86 220.98)
+		(at 24.13 240.03)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "58cb1381-bbc9-455a-80db-342aefcc7c2c")
 	)
 	(no_connect
-		(at 166.37 233.68)
+		(at 167.64 240.03)
 		(uuid "51577f07-cdbf-4339-9485-f89c90a37e67")
 	)
 	(no_connect
-		(at 85.09 118.11)
+		(at 86.36 137.16)
 		(uuid "5ad65a3d-3223-4623-ae62-2bd6c199f586")
 	)
 	(no_connect
-		(at 66.04 218.44)
+		(at 67.31 237.49)
 		(uuid "a52800d6-ec39-42e2-904b-b86ccfe20f85")
 	)
 	(no_connect
-		(at 69.85 118.11)
+		(at 71.12 137.16)
 		(uuid "e48fadd3-4ad2-4dee-a9ba-e505f642ba78")
 	)
 	(no_connect
@@ -1419,7 +1419,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 228.6) (xy 147.32 228.6)
+			(xy 124.46 234.95) (xy 148.59 234.95)
 		)
 		(stroke
 			(width 0)
@@ -1449,7 +1449,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 236.22) (xy 123.19 237.49)
+			(xy 124.46 242.57) (xy 124.46 243.84)
 		)
 		(stroke
 			(width 0)
@@ -1469,7 +1469,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 231.14) (xy 142.24 238.76)
+			(xy 143.51 237.49) (xy 143.51 245.11)
 		)
 		(stroke
 			(width 0)
@@ -1489,7 +1489,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 213.36) (xy 22.86 228.6)
+			(xy 24.13 232.41) (xy 24.13 247.65)
 		)
 		(stroke
 			(width 0)
@@ -1519,7 +1519,7 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 223.52) (xy 66.04 223.52)
+			(xy 43.18 242.57) (xy 67.31 242.57)
 		)
 		(stroke
 			(width 0)
@@ -1529,7 +1529,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 220.98) (xy 66.04 220.98)
+			(xy 24.13 240.03) (xy 67.31 240.03)
 		)
 		(stroke
 			(width 0)
@@ -1549,7 +1549,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 231.14) (xy 147.32 231.14)
+			(xy 143.51 237.49) (xy 148.59 237.49)
 		)
 		(stroke
 			(width 0)
@@ -1559,7 +1559,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 228.6) (xy 123.19 236.22)
+			(xy 124.46 234.95) (xy 124.46 242.57)
 		)
 		(stroke
 			(width 0)
@@ -1579,7 +1579,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 213.36) (xy 46.99 213.36)
+			(xy 24.13 232.41) (xy 48.26 232.41)
 		)
 		(stroke
 			(width 0)
@@ -1589,7 +1589,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 238.76) (xy 166.37 238.76)
+			(xy 143.51 245.11) (xy 167.64 245.11)
 		)
 		(stroke
 			(width 0)
@@ -1599,7 +1599,7 @@
 	)
 	(polyline
 		(pts
-			(xy 11.43 100.33) (xy 200.66 100.33)
+			(xy 12.7 119.38) (xy 201.93 119.38)
 		)
 		(stroke
 			(width 0)
@@ -1609,7 +1609,7 @@
 	)
 	(polyline
 		(pts
-			(xy 10.16 138.43) (xy 199.39 138.43)
+			(xy 11.43 157.48) (xy 200.66 157.48)
 		)
 		(stroke
 			(width 0)
@@ -1619,7 +1619,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 236.22) (xy 166.37 236.22)
+			(xy 124.46 242.57) (xy 167.64 242.57)
 		)
 		(stroke
 			(width 0)
@@ -1629,7 +1629,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 87.63) (xy 57.15 87.63)
+			(xy 62.23 105.41) (xy 60.96 105.41)
 		)
 		(stroke
 			(width 0)
@@ -1639,7 +1639,7 @@
 	)
 	(polyline
 		(pts
-			(xy 9.525 191.135) (xy 198.755 191.135)
+			(xy 10.795 210.185) (xy 200.025 210.185)
 		)
 		(stroke
 			(width 0)
@@ -1659,7 +1659,7 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 215.9) (xy 46.99 215.9)
+			(xy 43.18 234.95) (xy 48.26 234.95)
 		)
 		(stroke
 			(width 0)
@@ -1669,7 +1669,7 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 215.9) (xy 41.91 223.52)
+			(xy 43.18 234.95) (xy 43.18 242.57)
 		)
 		(stroke
 			(width 0)
@@ -1688,7 +1688,7 @@
 		(uuid "0b9e5d94-49b0-4c6d-bc34-8f58a56b7e13")
 	)
 	(label "LED_STRIP_DATA_CP_5V"
-		(at 171.45 86.36 0)
+		(at 175.26 104.14 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1698,7 +1698,7 @@
 		(uuid "0bcbb1ce-e2b8-4dd7-8a7a-40b82aa376d0")
 	)
 	(label "5V"
-		(at 142.24 231.14 180)
+		(at 143.51 237.49 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1708,7 +1708,7 @@
 		(uuid "478aaeaa-82bb-46ed-80a3-9313bbbfbf29")
 	)
 	(label "LED_STRIP_DATA_P1_5V"
-		(at 58.42 87.63 0)
+		(at 62.23 105.41 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1728,7 +1728,7 @@
 		(uuid "5541d083-95f5-412a-b61f-32883aa6a210")
 	)
 	(label "LED_STRIP_DATA_CP_5V"
-		(at 45.72 171.45 180)
+		(at 46.99 190.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1738,7 +1738,7 @@
 		(uuid "5c1e9e1a-ab66-4c40-a952-eba623c81df3")
 	)
 	(label "LED_STRIP_DATA_P1_5V"
-		(at 46.99 210.82 180)
+		(at 48.26 229.87 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1748,7 +1748,7 @@
 		(uuid "65c5a430-7086-4272-9107-2f7871aff1f5")
 	)
 	(label "5V"
-		(at 41.91 215.9 180)
+		(at 43.18 234.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1758,7 +1758,7 @@
 		(uuid "76889f13-0cca-4b0f-8965-ee0519eac067")
 	)
 	(label "LED_STRIP_DATA_P2_5V"
-		(at 45.72 162.56 180)
+		(at 46.99 181.61 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1768,7 +1768,7 @@
 		(uuid "a1143329-ec8e-4db1-afcb-af8327efa72c")
 	)
 	(label "LED_STRIP_DATA_P2_5V"
-		(at 114.3 81.28 0)
+		(at 116.84 105.41 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1778,7 +1778,7 @@
 		(uuid "ca694c28-ec08-4eae-b4b8-5a075506c110")
 	)
 	(label "LED_STRIP_DATA_P2_5V"
-		(at 147.32 226.06 180)
+		(at 148.59 232.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1788,7 +1788,7 @@
 		(uuid "fc76c04c-8b0a-49dc-ae68-cf1b3e658277")
 	)
 	(label "LED_STRIP_DATA_P1_5V"
-		(at 45.72 153.67 180)
+		(at 46.99 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1799,7 +1799,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_CP_3V3"
 		(shape input)
-		(at 156.21 86.36 180)
+		(at 160.02 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1810,7 +1810,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_P1_3V3"
 		(shape input)
-		(at 41.91 87.63 180)
+		(at 45.72 105.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1821,7 +1821,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 77.47 124.46 270)
+		(at 78.74 143.51 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1843,7 +1843,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_P2_3V3"
 		(shape input)
-		(at 99.06 81.28 180)
+		(at 101.6 105.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1854,7 +1854,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 133.35 152.4 0)
+		(at 134.62 171.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1865,7 +1865,7 @@
 		(fields_autoplaced yes)
 		(uuid "02a28fc6-16f9-4c4f-bc58-2f95a18f9b1f")
 		(property "Reference" "J53"
-			(at 135.89 151.1299 0)
+			(at 137.16 170.1799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1876,7 +1876,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_LED_STRIP_P1_GND"
-			(at 135.89 153.6699 0)
+			(at 137.16 172.7199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1887,7 +1887,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 133.35 152.4 0)
+			(at 134.62 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1898,7 +1898,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 152.4 0)
+			(at 134.62 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1909,7 +1909,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 133.35 152.4 0)
+			(at 134.62 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1933,7 +1933,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 71.12 220.98 0)
+		(at 72.39 240.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1943,7 +1943,7 @@
 		(dnp no)
 		(uuid "05ae914f-5fe9-4e60-9c4a-a3c32b25faeb")
 		(property "Reference" "J42"
-			(at 69.85 212.344 0)
+			(at 71.12 231.394 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1954,7 +1954,7 @@
 			)
 		)
 		(property "Value" "Led Strip 1 End"
-			(at 61.976 214.884 0)
+			(at 63.246 233.934 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1965,7 +1965,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 220.98 0)
+			(at 72.39 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1976,7 +1976,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 220.98 0)
+			(at 72.39 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1987,7 +1987,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 71.12 220.98 0)
+			(at 72.39 240.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2017,7 +2017,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 133.35 170.18 0)
+		(at 134.62 189.23 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2028,7 +2028,7 @@
 		(fields_autoplaced yes)
 		(uuid "063f3bec-96df-4c66-b48f-7ca83a6a503e")
 		(property "Reference" "J62"
-			(at 135.89 168.9099 0)
+			(at 137.16 187.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2039,7 +2039,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_LED_STRIP_CP_GND"
-			(at 135.89 171.4499 0)
+			(at 137.16 190.4999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2050,7 +2050,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 133.35 170.18 0)
+			(at 134.62 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2061,7 +2061,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 170.18 0)
+			(at 134.62 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2072,7 +2072,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 133.35 170.18 0)
+			(at 134.62 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2096,7 +2096,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 58.42 153.67 0)
+		(at 59.69 172.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2107,7 +2107,7 @@
 		(fields_autoplaced yes)
 		(uuid "1e5e36b3-ca9d-4997-aa7a-96c4b7a525c1")
 		(property "Reference" "J51"
-			(at 60.96 152.3999 0)
+			(at 62.23 171.4499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2118,7 +2118,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_LED_STRIP_DATA_P1_5V"
-			(at 60.96 154.9399 0)
+			(at 62.23 173.9899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2129,7 +2129,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 58.42 153.67 0)
+			(at 59.69 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2140,7 +2140,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 153.67 0)
+			(at 59.69 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2151,7 +2151,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 58.42 153.67 0)
+			(at 59.69 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2175,7 +2175,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 133.35 161.29 0)
+		(at 134.62 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2186,7 +2186,7 @@
 		(fields_autoplaced yes)
 		(uuid "2fcde6fa-68ee-40a0-a804-b087f3ed48ff")
 		(property "Reference" "J54"
-			(at 135.89 160.0199 0)
+			(at 137.16 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2197,7 +2197,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_LED_STRIP_P2_GND"
-			(at 135.89 162.5599 0)
+			(at 137.16 181.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2208,7 +2208,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 133.35 161.29 0)
+			(at 134.62 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2219,7 +2219,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 161.29 0)
+			(at 134.62 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2230,7 +2230,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 133.35 161.29 0)
+			(at 134.62 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2338,7 +2338,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 128.27 152.4 0)
+		(at 129.54 171.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2348,7 +2348,7 @@
 		(dnp no)
 		(uuid "380c931c-9f65-4ad0-bec1-9a6239a7a58a")
 		(property "Reference" "#PWR031"
-			(at 128.27 158.75 0)
+			(at 129.54 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2359,7 +2359,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 128.27 156.464 0)
+			(at 129.54 175.514 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2369,7 +2369,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 152.4 0)
+			(at 129.54 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2380,7 +2380,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 152.4 0)
+			(at 129.54 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2391,7 +2391,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 152.4 0)
+			(at 129.54 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2415,7 +2415,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 52.07 213.36 0)
+		(at 53.34 232.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
@@ -2425,7 +2425,7 @@
 		(dnp no)
 		(uuid "3a04bc80-61a8-43ef-9f6e-1b659fdf2e62")
 		(property "Reference" "J36"
-			(at 54.61 204.978 0)
+			(at 55.88 224.028 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2436,7 +2436,7 @@
 			)
 		)
 		(property "Value" "Led Strip 1 Begin"
-			(at 42.926 207.264 0)
+			(at 44.196 226.314 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2447,7 +2447,7 @@
 			)
 		)
 		(property "Footprint" "Connector_AMASS:AMASS_MR30PW-FB_1x03_P3.50mm_Horizontal"
-			(at 52.07 213.36 0)
+			(at 53.34 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2458,7 +2458,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 52.07 213.36 0)
+			(at 53.34 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2469,7 +2469,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 52.07 213.36 0)
+			(at 53.34 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2578,7 +2578,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 163.83 92.71 0)
+		(at 167.64 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2588,7 +2588,7 @@
 		(dnp no)
 		(uuid "3b66deb4-c25b-472b-9ce5-05974c9dc14e")
 		(property "Reference" "#PWR047"
-			(at 163.83 99.06 0)
+			(at 167.64 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2599,7 +2599,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 163.957 97.1042 0)
+			(at 167.767 114.8842 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2609,7 +2609,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 163.83 92.71 0)
+			(at 167.64 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2620,7 +2620,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 163.83 92.71 0)
+			(at 167.64 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2631,7 +2631,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 163.83 92.71 0)
+			(at 167.64 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2654,7 +2654,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 49.53 162.56 270)
+		(at 50.8 181.61 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2665,7 +2665,7 @@
 		(fields_autoplaced yes)
 		(uuid "578b59e5-ac91-4c77-afe8-24f3165c1837")
 		(property "Reference" "R8"
-			(at 49.53 156.21 90)
+			(at 50.8 175.26 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2675,7 +2675,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 49.53 158.75 90)
+			(at 50.8 177.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2685,7 +2685,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 49.53 160.782 90)
+			(at 50.8 179.832 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2696,7 +2696,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 162.56 0)
+			(at 50.8 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2707,7 +2707,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 49.53 162.56 0)
+			(at 50.8 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2734,7 +2734,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 49.53 171.45 270)
+		(at 50.8 190.5 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2745,7 +2745,7 @@
 		(fields_autoplaced yes)
 		(uuid "7343c23a-2fcb-4cab-bf17-3cf1f7642dd6")
 		(property "Reference" "R36"
-			(at 49.53 165.1 90)
+			(at 50.8 184.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2755,7 +2755,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 49.53 167.64 90)
+			(at 50.8 186.69 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2765,7 +2765,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 49.53 169.672 90)
+			(at 50.8 188.722 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2776,7 +2776,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 171.45 0)
+			(at 50.8 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2787,7 +2787,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 49.53 171.45 0)
+			(at 50.8 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2814,7 +2814,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 49.53 153.67 270)
+		(at 50.8 172.72 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2825,7 +2825,7 @@
 		(fields_autoplaced yes)
 		(uuid "83282f29-7919-4437-8ca8-4565a14c3648")
 		(property "Reference" "R9"
-			(at 49.53 147.32 90)
+			(at 50.8 166.37 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2835,7 +2835,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 49.53 149.86 90)
+			(at 50.8 168.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2845,7 +2845,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 49.53 151.892 90)
+			(at 50.8 170.942 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2856,7 +2856,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 153.67 0)
+			(at 50.8 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2867,7 +2867,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 49.53 153.67 0)
+			(at 50.8 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2894,7 +2894,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 58.42 162.56 0)
+		(at 59.69 181.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2905,7 +2905,7 @@
 		(fields_autoplaced yes)
 		(uuid "848b5ef0-2e03-4069-b804-766ab93748b7")
 		(property "Reference" "J52"
-			(at 60.96 161.2899 0)
+			(at 62.23 180.3399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2916,7 +2916,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_LED_STRIP_DATA_P2_5V"
-			(at 60.96 163.8299 0)
+			(at 62.23 182.8799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2927,7 +2927,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 58.42 162.56 0)
+			(at 59.69 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2938,7 +2938,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 162.56 0)
+			(at 59.69 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2949,7 +2949,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 58.42 162.56 0)
+			(at 59.69 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3054,7 +3054,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74AHCT125")
-		(at 106.68 81.28 0)
+		(at 109.22 105.41 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3064,7 +3064,7 @@
 		(dnp no)
 		(uuid "96c28945-1d48-4dc4-857d-c75b836318cf")
 		(property "Reference" "U5"
-			(at 106.68 72.39 0)
+			(at 109.22 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3074,7 +3074,7 @@
 			)
 		)
 		(property "Value" "74AHCT125"
-			(at 106.68 74.93 0)
+			(at 109.22 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3084,7 +3084,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 106.68 81.28 0)
+			(at 109.22 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3095,7 +3095,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 106.68 81.28 0)
+			(at 109.22 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3106,7 +3106,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 106.68 81.28 0)
+			(at 109.22 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3169,7 +3169,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74AHCT125")
-		(at 49.53 87.63 0)
+		(at 53.34 105.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3180,7 +3180,7 @@
 		(fields_autoplaced yes)
 		(uuid "9f48108e-0773-4761-9d2a-f1759ac3680d")
 		(property "Reference" "U5"
-			(at 49.53 78.74 0)
+			(at 53.34 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3190,7 +3190,7 @@
 			)
 		)
 		(property "Value" "74AHCT125"
-			(at 49.53 81.28 0)
+			(at 53.34 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3200,7 +3200,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 49.53 87.63 0)
+			(at 53.34 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3211,7 +3211,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 49.53 87.63 0)
+			(at 53.34 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3222,7 +3222,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 49.53 87.63 0)
+			(at 53.34 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3285,7 +3285,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 152.4 228.6 0)
+		(at 153.67 234.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3295,7 +3295,7 @@
 		(dnp no)
 		(uuid "ac632a93-dcf5-4437-bfab-c1d85e0de285")
 		(property "Reference" "J64"
-			(at 151.13 219.964 0)
+			(at 152.4 226.314 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3306,7 +3306,7 @@
 			)
 		)
 		(property "Value" "Led Strip 2 Begin"
-			(at 139.954 222.758 0)
+			(at 141.224 229.108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3317,7 +3317,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 152.4 228.6 0)
+			(at 153.67 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3328,7 +3328,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 228.6 0)
+			(at 153.67 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3339,7 +3339,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 152.4 228.6 0)
+			(at 153.67 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3453,7 +3453,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 128.27 170.18 0)
+		(at 129.54 189.23 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3463,7 +3463,7 @@
 		(dnp no)
 		(uuid "b8120c2a-fa0f-4ed6-bfc1-55e6c23503f0")
 		(property "Reference" "#PWR039"
-			(at 128.27 176.53 0)
+			(at 129.54 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3474,7 +3474,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 128.27 174.244 0)
+			(at 129.54 193.294 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3484,7 +3484,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 170.18 0)
+			(at 129.54 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3495,7 +3495,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 170.18 0)
+			(at 129.54 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3506,7 +3506,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 170.18 0)
+			(at 129.54 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3608,7 +3608,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74AHCT125")
-		(at 163.83 86.36 0)
+		(at 167.64 104.14 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3618,7 +3618,7 @@
 		(dnp no)
 		(uuid "b9ff5310-fb90-452e-8899-97aa52f53676")
 		(property "Reference" "U5"
-			(at 163.83 77.47 0)
+			(at 167.64 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3628,7 +3628,7 @@
 			)
 		)
 		(property "Value" "74AHCT125"
-			(at 163.83 80.01 0)
+			(at 167.64 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3638,7 +3638,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 163.83 86.36 0)
+			(at 167.64 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3649,7 +3649,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 163.83 86.36 0)
+			(at 167.64 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3660,7 +3660,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 163.83 86.36 0)
+			(at 167.64 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3723,7 +3723,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 22.86 228.6 0)
+		(at 24.13 247.65 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3734,7 +3734,7 @@
 		(fields_autoplaced yes)
 		(uuid "cd5e5cf2-f74a-4e80-9088-6b4b6a6af4a5")
 		(property "Reference" "#PWR034"
-			(at 22.86 234.95 0)
+			(at 24.13 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3745,7 +3745,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 22.86 233.68 0)
+			(at 24.13 252.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3755,7 +3755,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 228.6 0)
+			(at 24.13 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3766,7 +3766,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 228.6 0)
+			(at 24.13 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3777,7 +3777,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 22.86 228.6 0)
+			(at 24.13 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3802,7 +3802,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 106.68 87.63 0)
+		(at 109.22 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3812,7 +3812,7 @@
 		(dnp no)
 		(uuid "d21760d8-e872-4c65-9f98-926101a04d98")
 		(property "Reference" "#PWR046"
-			(at 106.68 93.98 0)
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3823,7 +3823,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 106.807 92.0242 0)
+			(at 109.347 116.1542 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3833,7 +3833,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 106.68 87.63 0)
+			(at 109.22 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3844,7 +3844,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 87.63 0)
+			(at 109.22 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3855,7 +3855,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 106.68 87.63 0)
+			(at 109.22 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3996,7 +3996,7 @@
 	)
 	(symbol
 		(lib_id "74xx:74AHCT125")
-		(at 77.47 118.11 0)
+		(at 78.74 137.16 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4006,7 +4006,7 @@
 		(dnp no)
 		(uuid "d9791430-5d94-4cad-877c-398b987c4c2d")
 		(property "Reference" "U5"
-			(at 77.47 109.22 0)
+			(at 78.74 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4016,7 +4016,7 @@
 			)
 		)
 		(property "Value" "74AHCT125"
-			(at 77.47 111.76 0)
+			(at 78.74 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4026,7 +4026,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-14_W7.62mm"
-			(at 77.47 118.11 0)
+			(at 78.74 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4037,7 +4037,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
-			(at 77.47 118.11 0)
+			(at 78.74 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4048,7 +4048,7 @@
 			)
 		)
 		(property "Description" "Quadruple Bus Buffer Gates With 3-State Outputs"
-			(at 77.47 118.11 0)
+			(at 78.74 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4111,7 +4111,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 171.45 236.22 0)
+		(at 172.72 242.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4121,7 +4121,7 @@
 		(dnp no)
 		(uuid "dccdd065-f2dd-4417-826f-94ea2c14509b")
 		(property "Reference" "J65"
-			(at 170.18 227.584 0)
+			(at 171.45 233.934 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4132,7 +4132,7 @@
 			)
 		)
 		(property "Value" "Led Strip 2 End"
-			(at 162.306 230.124 0)
+			(at 163.576 236.474 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4143,7 +4143,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Connector:ScrewTerminal_1x03_P5.0mm"
-			(at 171.45 236.22 0)
+			(at 172.72 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4154,7 +4154,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 171.45 236.22 0)
+			(at 172.72 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4165,7 +4165,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 171.45 236.22 0)
+			(at 172.72 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4196,7 +4196,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 49.53 93.98 0)
+		(at 53.34 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4206,7 +4206,7 @@
 		(dnp no)
 		(uuid "df5a657a-53e5-4fb3-b74b-9b530595ee44")
 		(property "Reference" "#PWR044"
-			(at 49.53 100.33 0)
+			(at 53.34 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4217,7 +4217,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 49.657 98.3742 0)
+			(at 53.467 116.1542 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4227,7 +4227,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 49.53 93.98 0)
+			(at 53.34 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4238,7 +4238,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 93.98 0)
+			(at 53.34 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4249,7 +4249,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 49.53 93.98 0)
+			(at 53.34 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4272,7 +4272,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 58.42 171.45 0)
+		(at 59.69 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4283,7 +4283,7 @@
 		(fields_autoplaced yes)
 		(uuid "e6b23667-68a9-46d7-82d2-b46bb000cf1d")
 		(property "Reference" "J63"
-			(at 60.96 170.1799 0)
+			(at 62.23 189.2299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4294,7 +4294,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_LED_STRIP_DATA_CP_5V"
-			(at 60.96 172.7199 0)
+			(at 62.23 191.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4305,7 +4305,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 58.42 171.45 0)
+			(at 59.69 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4316,7 +4316,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 171.45 0)
+			(at 59.69 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4327,7 +4327,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 58.42 171.45 0)
+			(at 59.69 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4351,7 +4351,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 128.27 161.29 0)
+		(at 129.54 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4361,7 +4361,7 @@
 		(dnp no)
 		(uuid "f7759b76-bd73-4cb1-b0fa-bb1a0ff2f996")
 		(property "Reference" "#PWR032"
-			(at 128.27 167.64 0)
+			(at 129.54 186.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4372,7 +4372,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 128.27 165.354 0)
+			(at 129.54 184.404 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4382,7 +4382,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 161.29 0)
+			(at 129.54 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4393,7 +4393,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 161.29 0)
+			(at 129.54 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4404,7 +4404,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 161.29 0)
+			(at 129.54 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4506,7 +4506,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 123.19 237.49 0)
+		(at 124.46 243.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4517,7 +4517,7 @@
 		(fields_autoplaced yes)
 		(uuid "fd5181ca-8e68-4ff4-ba7f-6dceaa7ab006")
 		(property "Reference" "#PWR040"
-			(at 123.19 243.84 0)
+			(at 124.46 250.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4528,7 +4528,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 123.19 242.57 0)
+			(at 124.46 248.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4538,7 +4538,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 123.19 237.49 0)
+			(at 124.46 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4549,7 +4549,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 123.19 237.49 0)
+			(at 124.46 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4560,7 +4560,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 123.19 237.49 0)
+			(at 124.46 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

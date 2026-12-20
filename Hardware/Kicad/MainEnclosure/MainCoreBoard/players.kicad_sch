@@ -775,7 +775,7 @@
 		)
 		(uuid "89539998-99f9-4d38-a32f-438fb243e23e")
 	)
-	(text "TM1637's"
+	(text "TM1637s"
 		(exclude_from_sim no)
 		(at 112.014 21.59 0)
 		(effects

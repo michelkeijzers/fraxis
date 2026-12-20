@@ -45,8 +45,16 @@ Regarding the value:
 - 2.2 kΩ: Best allround value. Strong enough for a longer wire, well within sink capacity of knob/gnd return.
 - 4.7 kΩ: Lower current, but less forgiving in a busy 9mm MDF enclosure than 2.2 kΩ.
 
-Instead of separate 4.7 kΩ resistors, networks (arrays) will be used. 
-Note that at JLCPCB, the following resistor networks are basic parts
-- 1 kΩ
-- 4.7 kΩ
-- 10 kΩ
+Out of these values, 1 kΩ will be used, because 2.2 kΩ is not a basic part in JLCPCB and current is not an issue. 
+
+## Consequences
+
+When 1 kΩ resistors are used, the current per input is 3.3V / 1 kΩ = 3.3 mA. 
+Per joystick maximum 3 inputs can be active (e.g. left/right cannot be active simultaneously). For two joysticks this results in 2 * 3 * 3.3 mA = 19.8 mA
+For the system button it is one times 3.3 mA = 3.3 mA
+For the 5 leds, the maximum current is limited to 10 mA per led, resulting in 50 mA.
+This totals to 19.8 + 3.3 + 50 = 73.1 mA
+
+The MCP2301 can handle 25 mA per pin and 125 mA total which is way within limits.
+
+See: <TODO> Mcp23017 LED resistors

@@ -1931,6 +1931,20 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "LOGOS"
+		(exclude_from_sim no)
+		(at 137.16 232.156 0)
+		(effects
+			(font
+				(size 2.0066 2.0066)
+				(thickness 0.4013)
+				(bold yes)
+				(italic yes)
+			)
+			(justify bottom)
+		)
+		(uuid "1f07a336-b898-48bd-b0ec-e64a9c9ca80e")
+	)
 	(text "ESP32 & SPI & UART"
 		(exclude_from_sim no)
 		(at 107.188 28.194 0)
@@ -1958,6 +1972,20 @@
 		)
 		(uuid "69179891-ed01-4b36-943c-f761a668c5aa")
 	)
+	(text "HEADERS"
+		(exclude_from_sim no)
+		(at 52.578 233.172 0)
+		(effects
+			(font
+				(size 2.0066 2.0066)
+				(thickness 0.4013)
+				(bold yes)
+				(italic yes)
+			)
+			(justify bottom)
+		)
+		(uuid "6d248c69-0453-4137-a157-d34a8b0fae2f")
+	)
 	(text "SPI SD CARD READER\n"
 		(exclude_from_sim no)
 		(at 97.536 130.048 0)
@@ -1972,58 +2000,72 @@
 		)
 		(uuid "95dfb323-b8d8-4c79-89f5-709d07610e68")
 	)
+	(text "ESP32 S3 DEV BOARD"
+		(exclude_from_sim no)
+		(at 103.124 39.878 0)
+		(effects
+			(font
+				(size 2.0066 2.0066)
+				(thickness 0.4013)
+				(bold yes)
+				(italic yes)
+			)
+			(justify bottom)
+		)
+		(uuid "cc28c9c7-0d02-4a1f-8bd3-3bbf9affbad7")
+	)
 	(junction
-		(at 116.84 92.71)
+		(at 116.84 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4c6566d2-c59a-4b6e-b6f8-67e2775c0801")
 	)
 	(no_connect
-		(at 116.84 74.93)
+		(at 116.84 85.09)
 		(uuid "090ee299-86e7-4889-879a-d85eba207d56")
 	)
 	(no_connect
-		(at 116.84 69.85)
+		(at 116.84 80.01)
 		(uuid "104ce6f9-618b-49bc-89d6-0363588bed81")
 	)
 	(no_connect
-		(at 86.36 72.39)
+		(at 86.36 82.55)
 		(uuid "1712d751-47d7-47e1-9a07-0e8baa7dea5d")
 	)
 	(no_connect
-		(at 116.84 46.99)
+		(at 116.84 57.15)
 		(uuid "3506fbf8-920e-455f-bae7-6ae119a55fc6")
 	)
 	(no_connect
-		(at 86.36 41.91)
+		(at 86.36 52.07)
 		(uuid "45329556-98e1-487c-88c8-aad5cd7b6a4e")
 	)
 	(no_connect
-		(at 116.84 72.39)
+		(at 116.84 82.55)
 		(uuid "495578b0-27b8-4919-afb2-c2ece9150ddd")
 	)
 	(no_connect
-		(at 116.84 87.63)
+		(at 116.84 97.79)
 		(uuid "5f484b25-021b-4c34-b434-337fa67e0a49")
 	)
 	(no_connect
-		(at 86.36 44.45)
+		(at 86.36 54.61)
 		(uuid "7016354a-7dff-4324-87d9-2016c4dc2d01")
 	)
 	(no_connect
-		(at 116.84 44.45)
+		(at 116.84 54.61)
 		(uuid "9a8ac47b-be08-432c-a0ca-7bb164cb3efb")
 	)
 	(no_connect
-		(at 116.84 67.31)
+		(at 116.84 77.47)
 		(uuid "a6ba7950-9db3-4c10-98bc-38b6d0a31b2d")
 	)
 	(no_connect
-		(at 86.36 46.99)
+		(at 86.36 57.15)
 		(uuid "bf6b873f-18d7-4475-a35a-ce1da5b2a780")
 	)
 	(no_connect
-		(at 116.84 90.17)
+		(at 116.84 100.33)
 		(uuid "ea5c81e0-c5cf-4939-abac-7d0620809d14")
 	)
 	(bus
@@ -2038,7 +2080,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 95.25) (xy 116.84 92.71)
+			(xy 116.84 105.41) (xy 116.84 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2056,9 +2098,19 @@
 		)
 		(uuid "6adeea40-acb3-4616-b49f-ce9275809234")
 	)
+	(polyline
+		(pts
+			(xy 90.17 223.52) (xy 90.17 252.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b36c2b7-0321-4402-ae43-fb53dc096388")
+	)
 	(wire
 		(pts
-			(xy 116.84 92.71) (xy 121.92 92.71)
+			(xy 116.84 102.87) (xy 121.92 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2068,7 +2120,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 41.91) (xy 123.19 41.91)
+			(xy 116.84 52.07) (xy 123.19 52.07)
 		)
 		(stroke
 			(width 0)
@@ -2078,7 +2130,7 @@
 	)
 	(polyline
 		(pts
-			(xy 197.485 114.3) (xy 11.43 114.3)
+			(xy 197.485 124.46) (xy 11.43 124.46)
 		)
 		(stroke
 			(width 0)
@@ -2098,7 +2150,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 95.25) (xy 86.36 95.25)
+			(xy 82.55 105.41) (xy 86.36 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2117,7 +2169,7 @@
 		(uuid "df9fa167-c483-4d5a-bec3-b3a1775533b8")
 	)
 	(label "UART_RX"
-		(at 116.84 80.01 0)
+		(at 116.84 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2127,7 +2179,7 @@
 		(uuid "15e92236-79c1-4f65-9283-4207ba373de3")
 	)
 	(label "SPI_MISO"
-		(at 86.36 87.63 180)
+		(at 86.36 97.79 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2157,7 +2209,7 @@
 		(uuid "82c08d3b-eeec-42af-9aee-b880f5af13a9")
 	)
 	(label "SPI_CS"
-		(at 86.36 80.01 180)
+		(at 86.36 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2187,7 +2239,7 @@
 		(uuid "9bf03f99-e016-4cf7-a9d2-8dd865900e63")
 	)
 	(label "SPI_MOSI"
-		(at 86.36 82.55 180)
+		(at 86.36 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2217,7 +2269,7 @@
 		(uuid "c2acadf0-e6fb-4085-a7d8-d1f7a88389c6")
 	)
 	(label "SPI_SCK"
-		(at 86.36 85.09 180)
+		(at 86.36 95.25 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2237,7 +2289,7 @@
 		(uuid "cf86a3c9-4407-47cd-86d0-e8311dc93f3f")
 	)
 	(label "UART_TX"
-		(at 116.84 82.55 0)
+		(at 116.84 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2248,7 +2300,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P2_RIGHT"
 		(shape output)
-		(at 86.36 74.93 180)
+		(at 86.36 85.09 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2259,7 +2311,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P1_LEFT"
 		(shape output)
-		(at 116.84 59.69 0)
+		(at 116.84 69.85 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2270,7 +2322,7 @@
 	)
 	(hierarchical_label "MCP23017_INT_AB"
 		(shape input)
-		(at 116.84 54.61 0)
+		(at 116.84 64.77 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2281,7 +2333,7 @@
 	)
 	(hierarchical_label "CP_TM1637_DIN"
 		(shape output)
-		(at 86.36 59.69 180)
+		(at 86.36 69.85 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2292,7 +2344,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_LEFT"
 		(shape output)
-		(at 116.84 49.53 0)
+		(at 116.84 59.69 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2303,7 +2355,7 @@
 	)
 	(hierarchical_label "TM1637_SHARED_CLK"
 		(shape output)
-		(at 86.36 52.07 180)
+		(at 86.36 62.23 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2314,7 +2366,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 86.36 92.71 180)
+		(at 86.36 102.87 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2325,7 +2377,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_CP_3V3"
 		(shape output)
-		(at 116.84 64.77 0)
+		(at 116.84 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2336,7 +2388,7 @@
 	)
 	(hierarchical_label "I2C_SCL_3V3"
 		(shape output)
-		(at 86.36 77.47 180)
+		(at 86.36 87.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2347,7 +2399,7 @@
 	)
 	(hierarchical_label "I2S_BCLK"
 		(shape output)
-		(at 86.36 62.23 180)
+		(at 86.36 72.39 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2358,7 +2410,7 @@
 	)
 	(hierarchical_label "P2_TM1637_DIN"
 		(shape output)
-		(at 86.36 57.15 180)
+		(at 86.36 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2369,7 +2421,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P1_RIGHT"
 		(shape output)
-		(at 116.84 57.15 0)
+		(at 116.84 67.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2380,7 +2432,7 @@
 	)
 	(hierarchical_label "I2S_WS_LRCLK"
 		(shape output)
-		(at 86.36 64.77 180)
+		(at 86.36 74.93 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2391,7 +2443,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P2_LEFT"
 		(shape output)
-		(at 116.84 77.47 0)
+		(at 116.84 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2402,7 +2454,7 @@
 	)
 	(hierarchical_label "P1_TM1637_DIN"
 		(shape output)
-		(at 86.36 54.61 180)
+		(at 86.36 64.77 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2413,7 +2465,7 @@
 	)
 	(hierarchical_label "I2S_MAX98357A"
 		(shape output)
-		(at 86.36 67.31 180)
+		(at 86.36 77.47 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2424,7 +2476,7 @@
 	)
 	(hierarchical_label "I2S_INMP441_DIN"
 		(shape output)
-		(at 116.84 62.23 0)
+		(at 116.84 72.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2435,7 +2487,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_RIGHT"
 		(shape output)
-		(at 116.84 52.07 0)
+		(at 116.84 62.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2446,7 +2498,7 @@
 	)
 	(hierarchical_label "I2C_SDA_3V3"
 		(shape bidirectional)
-		(at 86.36 69.85 180)
+		(at 86.36 80.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2457,7 +2509,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_P2_3V3"
 		(shape output)
-		(at 86.36 90.17 180)
+		(at 86.36 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2468,7 +2520,7 @@
 	)
 	(hierarchical_label "LED_STRIP_DATA_P1_3V3"
 		(shape output)
-		(at 116.84 85.09 0)
+		(at 116.84 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2479,7 +2531,7 @@
 	)
 	(hierarchical_label "PASSIVE_BUZZER"
 		(shape output)
-		(at 86.36 49.53 180)
+		(at 86.36 59.69 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2725,7 +2777,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Mechanical:MountingHole_M3")
-		(at 17.78 260.35 0)
+		(at 30.48 252.73 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2736,7 +2788,7 @@
 		(fields_autoplaced yes)
 		(uuid "2194e66b-1c12-491d-91de-60de43ed8b9a")
 		(property "Reference" "H1"
-			(at 21.59 259.0799 0)
+			(at 34.29 251.4599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2747,7 +2799,7 @@
 			)
 		)
 		(property "Value" "MountingHole_M3"
-			(at 21.59 261.6199 0)
+			(at 34.29 253.9999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2758,7 +2810,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 17.78 264.16 0)
+			(at 30.48 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2769,7 +2821,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 17.78 260.35 0)
+			(at 30.48 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2780,7 +2832,7 @@
 			)
 		)
 		(property "Description" "3.2mm Diameter Mounting Hole (M3)"
-			(at 17.78 260.35 0)
+			(at 30.48 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2801,7 +2853,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Mechanical:MountingHole_M3")
-		(at 17.78 269.24 0)
+		(at 30.48 261.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2812,7 +2864,7 @@
 		(fields_autoplaced yes)
 		(uuid "3cac7ecb-1b2c-47d9-b4a0-1c9fef27d7e7")
 		(property "Reference" "H2"
-			(at 21.59 267.9699 0)
+			(at 34.29 260.3499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2823,7 +2875,7 @@
 			)
 		)
 		(property "Value" "MountingHole_M3"
-			(at 21.59 270.5099 0)
+			(at 34.29 262.8899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2834,7 +2886,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 17.78 273.05 0)
+			(at 30.48 265.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2845,7 +2897,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 17.78 269.24 0)
+			(at 30.48 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2856,7 +2908,7 @@
 			)
 		)
 		(property "Description" "3.2mm Diameter Mounting Hole (M3)"
-			(at 17.78 269.24 0)
+			(at 30.48 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3036,7 +3088,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 121.92 92.71 0)
+		(at 121.92 102.87 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3047,7 +3099,7 @@
 		(dnp no)
 		(uuid "6ffb39e9-bf6a-4a49-bd2a-068b87cfad32")
 		(property "Reference" "#PWR050"
-			(at 121.92 99.06 0)
+			(at 121.92 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3058,7 +3110,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 121.793 97.1042 0)
+			(at 121.793 107.2642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3068,7 +3120,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 121.92 92.71 0)
+			(at 121.92 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3079,7 +3131,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 121.92 92.71 0)
+			(at 121.92 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3090,7 +3142,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 121.92 92.71 0)
+			(at 121.92 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3113,7 +3165,7 @@
 	)
 	(symbol
 		(lib_id "ESP32_S3_DevKit_New:ESP32-S3-MINI-1-NEW")
-		(at 101.6 69.85 0)
+		(at 101.6 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3123,7 +3175,7 @@
 		(dnp no)
 		(uuid "7b052934-6858-4efe-87ed-5442257f1eb8")
 		(property "Reference" "U12"
-			(at 101.6 35.306 0)
+			(at 101.6 45.466 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3133,7 +3185,7 @@
 			)
 		)
 		(property "Value" "ESP32-S3-DEVKIT-C1"
-			(at 101.854 38.1 0)
+			(at 101.854 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3143,7 +3195,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Espressif:ESP32-S3-DevKitC"
-			(at 116.84 99.06 0)
+			(at 116.84 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3154,7 +3206,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
-			(at 101.6 29.21 0)
+			(at 101.6 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3165,7 +3217,7 @@
 			)
 		)
 		(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna"
-			(at 101.6 26.67 0)
+			(at 101.6 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3319,7 +3371,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 82.55 95.25 0)
+		(at 82.55 105.41 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3330,7 +3382,7 @@
 		(dnp no)
 		(uuid "801bb347-c57a-49ee-ab79-c206b56deca2")
 		(property "Reference" "#PWR049"
-			(at 82.55 101.6 0)
+			(at 82.55 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3341,7 +3393,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 82.423 99.6442 0)
+			(at 82.423 109.8042 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3351,7 +3403,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 82.55 95.25 0)
+			(at 82.55 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3362,7 +3414,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82.55 95.25 0)
+			(at 82.55 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3373,7 +3425,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82.55 95.25 0)
+			(at 82.55 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3397,7 +3449,7 @@
 	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
-		(at 123.19 41.91 0)
+		(at 123.19 52.07 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3408,7 +3460,7 @@
 		(dnp no)
 		(uuid "8c86fdcd-6564-4bbe-9dc3-e63be8cc6647")
 		(property "Reference" "#PWR051"
-			(at 123.19 48.26 0)
+			(at 123.19 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3419,7 +3471,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 123.063 46.3042 0)
+			(at 123.063 56.4642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3429,7 +3481,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 123.19 41.91 0)
+			(at 123.19 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3440,7 +3492,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 123.19 41.91 0)
+			(at 123.19 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3451,7 +3503,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 123.19 41.91 0)
+			(at 123.19 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3474,7 +3526,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Mechanical:MountingHole_M3")
-		(at 44.45 260.35 0)
+		(at 57.15 252.73 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3485,7 +3537,7 @@
 		(fields_autoplaced yes)
 		(uuid "bc9317ed-d371-4114-bffd-eb7968193982")
 		(property "Reference" "H3"
-			(at 48.26 259.0799 0)
+			(at 60.96 251.4599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3496,7 +3548,7 @@
 			)
 		)
 		(property "Value" "MountingHole_M3"
-			(at 48.26 261.6199 0)
+			(at 60.96 253.9999 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3507,7 +3559,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 44.45 264.16 0)
+			(at 57.15 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3518,7 +3570,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 44.45 260.35 0)
+			(at 57.15 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3529,7 +3581,7 @@
 			)
 		)
 		(property "Description" "3.2mm Diameter Mounting Hole (M3)"
-			(at 44.45 260.35 0)
+			(at 57.15 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3722,7 +3774,7 @@
 	)
 	(symbol
 		(lib_id "Graphic:Logo_Open_Hardware_Small")
-		(at 76.2 265.43 0)
+		(at 135.89 245.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
@@ -3733,7 +3785,7 @@
 		(fields_autoplaced yes)
 		(uuid "e8d8fc22-e8fc-4479-84b6-fae992c60889")
 		(property "Reference" "#SYM1"
-			(at 76.2 258.445 0)
+			(at 135.89 238.125 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3744,7 +3796,7 @@
 			)
 		)
 		(property "Value" "Logo_Open_Hardware_Small"
-			(at 76.2 271.145 0)
+			(at 135.89 250.825 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3755,7 +3807,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 265.43 0)
+			(at 135.89 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3766,7 +3818,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 265.43 0)
+			(at 135.89 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3777,7 +3829,7 @@
 			)
 		)
 		(property "Description" "Open Hardware logo, small"
-			(at 76.2 265.43 0)
+			(at 135.89 245.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3878,7 +3930,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Mechanical:MountingHole_M3")
-		(at 44.45 269.24 0)
+		(at 57.15 261.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3889,7 +3941,7 @@
 		(fields_autoplaced yes)
 		(uuid "fb67455c-2c3e-4900-9527-c02faad75c0e")
 		(property "Reference" "H4"
-			(at 48.26 267.9699 0)
+			(at 60.96 260.3499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3900,7 +3952,7 @@
 			)
 		)
 		(property "Value" "MountingHole_M3"
-			(at 48.26 270.5099 0)
+			(at 60.96 262.8899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3911,7 +3963,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 44.45 273.05 0)
+			(at 57.15 265.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3922,7 +3974,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 44.45 269.24 0)
+			(at 57.15 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3933,7 +3985,7 @@
 			)
 		)
 		(property "Description" "3.2mm Diameter Mounting Hole (M3)"
-			(at 44.45 269.24 0)
+			(at 57.15 261.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

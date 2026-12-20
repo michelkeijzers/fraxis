@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "52760f10-6981-4fbc-b76b-804bbe32a53f")
-	(paper "A3")
+	(paper "A3" portrait)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x01"
 			(pin_names
@@ -1462,7 +1462,7 @@
 	)
 	(text "HC-SR04 EDGE PADS"
 		(exclude_from_sim no)
-		(at 274.828 19.05 0)
+		(at 155.448 144.78 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1476,7 +1476,7 @@
 	)
 	(text "HC-SR04 4 PLAYER 2 RIGHT"
 		(exclude_from_sim no)
-		(at 311.658 208.28 0)
+		(at 236.728 312.42 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1490,7 +1490,7 @@
 	)
 	(text "HC-SR04 PLAYER 1 RIGHT\n"
 		(exclude_from_sim no)
-		(at 137.668 204.47 0)
+		(at 100.838 309.88 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1504,7 +1504,7 @@
 	)
 	(text "HC-SR04 VOLTAGE DIVIDERS"
 		(exclude_from_sim no)
-		(at 95.25 18.288 0)
+		(at 158.496 41.91 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1518,7 +1518,7 @@
 	)
 	(text "HC-SR04 MODULES\n"
 		(exclude_from_sim no)
-		(at 195.58 147.32 0)
+		(at 153.416 253.746 0)
 		(effects
 			(font
 				(size 2.0066 2.0066)
@@ -1530,69 +1530,83 @@
 		)
 		(uuid "d559198d-5eae-4ceb-bb81-92373a2789a9")
 	)
+	(text "HC-SR04s"
+		(exclude_from_sim no)
+		(at 156.718 23.114 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.4013)
+				(bold yes)
+				(italic yes)
+			)
+			(justify bottom)
+		)
+		(uuid "f429b0bb-e437-4bfd-9970-697f111a4dfb")
+	)
 	(junction
-		(at 306.07 233.68)
+		(at 231.14 337.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "01fcd3ce-7c65-4e4a-ba13-28703581b534")
 	)
 	(junction
-		(at 252.73 226.06)
+		(at 177.8 330.2)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0823f6f2-8465-4b75-b50d-c864950ae268")
 	)
 	(junction
-		(at 125.73 30.48)
+		(at 195.58 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4e25be5e-51b5-4ae7-9092-ede90115e662")
 	)
 	(junction
-		(at 134.62 231.14)
+		(at 97.79 336.55)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "544d9011-65c4-4b33-8b71-feb5d7be642f")
 	)
 	(junction
-		(at 49.53 90.17)
+		(at 119.38 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b6e9ab8c-fd97-4920-b34f-4110be0373eb")
 	)
 	(junction
-		(at 85.09 223.52)
+		(at 48.26 328.93)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b91632ca-4263-4046-a67f-94a0913f1854")
 	)
 	(junction
-		(at 132.08 182.88)
+		(at 95.25 288.29)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d53f8e25-4329-4226-81e1-f658cf841ba0")
 	)
 	(junction
-		(at 48.26 29.21)
+		(at 118.11 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e5e37e8a-f49f-4ea2-b18f-710921402fb6")
 	)
 	(junction
-		(at 304.8 187.96)
+		(at 229.87 292.1)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f9e1450b-e1f2-4f86-ac17-380c7fbfd330")
 	)
 	(junction
-		(at 125.73 90.17)
+		(at 195.58 107.95)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fbb90991-3be7-4c9e-a760-0dddf9e0db49")
 	)
 	(wire
 		(pts
-			(xy 49.53 90.17) (xy 60.96 90.17)
+			(xy 119.38 107.95) (xy 130.81 107.95)
 		)
 		(stroke
 			(width 0)
@@ -1602,7 +1616,7 @@
 	)
 	(wire
 		(pts
-			(xy 251.46 226.06) (xy 252.73 226.06)
+			(xy 176.53 330.2) (xy 177.8 330.2)
 		)
 		(stroke
 			(width 0)
@@ -1610,9 +1624,19 @@
 		)
 		(uuid "1b4bfea8-37b8-487d-bc51-e6704ae77f4d")
 	)
+	(polyline
+		(pts
+			(xy 11.43 133.35) (xy 288.29 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "280872f4-ecd8-4c31-882b-776af4f853fe")
+	)
 	(wire
 		(pts
-			(xy 134.62 90.17) (xy 125.73 90.17)
+			(xy 204.47 107.95) (xy 195.58 107.95)
 		)
 		(stroke
 			(width 0)
@@ -1620,9 +1644,19 @@
 		)
 		(uuid "2c9e6761-99fa-4ca4-b1bf-a8d3d927a85b")
 	)
+	(polyline
+		(pts
+			(xy 11.43 29.21) (xy 288.29 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b0d02b5-edca-4892-b5b1-165e09032b85")
+	)
 	(wire
 		(pts
-			(xy 57.15 29.21) (xy 48.26 29.21)
+			(xy 127 67.31) (xy 118.11 67.31)
 		)
 		(stroke
 			(width 0)
@@ -1632,7 +1666,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 223.52) (xy 85.09 223.52)
+			(xy 45.72 328.93) (xy 48.26 328.93)
 		)
 		(stroke
 			(width 0)
@@ -1642,7 +1676,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 187.96) (xy 304.8 187.96)
+			(xy 175.26 292.1) (xy 229.87 292.1)
 		)
 		(stroke
 			(width 0)
@@ -1652,7 +1686,7 @@
 	)
 	(wire
 		(pts
-			(xy 252.73 233.68) (xy 306.07 233.68)
+			(xy 177.8 337.82) (xy 231.14 337.82)
 		)
 		(stroke
 			(width 0)
@@ -1662,7 +1696,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 223.52) (xy 134.62 223.52)
+			(xy 48.26 328.93) (xy 97.79 328.93)
 		)
 		(stroke
 			(width 0)
@@ -1672,7 +1706,7 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 30.48) (xy 125.73 30.48)
+			(xy 204.47 68.58) (xy 195.58 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1680,19 +1714,9 @@
 		)
 		(uuid "adbb8745-fa07-46d2-a8d1-c7615ad79629")
 	)
-	(polyline
-		(pts
-			(xy 172.72 11.43) (xy 172.72 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aeae9949-23f5-499f-b3ad-0a9c3de5b42e")
-	)
 	(wire
 		(pts
-			(xy 85.09 175.26) (xy 132.08 175.26)
+			(xy 48.26 280.67) (xy 95.25 280.67)
 		)
 		(stroke
 			(width 0)
@@ -1702,7 +1726,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 182.88) (xy 132.08 182.88)
+			(xy 48.26 288.29) (xy 95.25 288.29)
 		)
 		(stroke
 			(width 0)
@@ -1712,7 +1736,7 @@
 	)
 	(polyline
 		(pts
-			(xy 283.21 76.2) (xy 284.48 76.2)
+			(xy 163.83 201.93) (xy 165.1 201.93)
 		)
 		(stroke
 			(width 0)
@@ -1732,7 +1756,7 @@
 	)
 	(polyline
 		(pts
-			(xy 11.43 140.97) (xy 406.4 140.97)
+			(xy 7.62 243.84) (xy 284.48 243.84)
 		)
 		(stroke
 			(width 0)
@@ -1742,7 +1766,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 231.14) (xy 134.62 231.14)
+			(xy 48.26 336.55) (xy 97.79 336.55)
 		)
 		(stroke
 			(width 0)
@@ -1752,7 +1776,7 @@
 	)
 	(wire
 		(pts
-			(xy 252.73 226.06) (xy 306.07 226.06)
+			(xy 177.8 330.2) (xy 231.14 330.2)
 		)
 		(stroke
 			(width 0)
@@ -1762,7 +1786,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 180.34) (xy 304.8 180.34)
+			(xy 175.26 284.48) (xy 229.87 284.48)
 		)
 		(stroke
 			(width 0)
@@ -1771,7 +1795,7 @@
 		(uuid "ffaa0e31-672f-43f3-9950-055d81219537")
 	)
 	(label "HC_SR04_ECHO_P1_LEFT_5V"
-		(at 231.14 39.37 180)
+		(at 111.76 165.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1781,7 +1805,7 @@
 		(uuid "0b0cb799-e549-49ef-ad9e-ea8e201f3bfc")
 	)
 	(label "HC_SR04_ECHO_P2_LEFT_5V"
-		(at 120.65 30.48 180)
+		(at 190.5 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1791,7 +1815,7 @@
 		(uuid "332c0c67-fb12-4839-9d94-a4b89d878acb")
 	)
 	(label "HC_SR04_ECHO_P2_RIGHT_5V"
-		(at 323.85 81.28 180)
+		(at 204.47 207.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1801,7 +1825,7 @@
 		(uuid "36d0e50c-5e84-4a3a-86a6-3cf17a2cb3ab")
 	)
 	(label "HC_SR04_ECHO_P2_LEFT_5V"
-		(at 323.85 39.37 180)
+		(at 204.47 165.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1811,7 +1835,7 @@
 		(uuid "4d8b644c-c0d2-4aab-9bad-82fa90beb119")
 	)
 	(label "HC_SR04_ECHO_P1_RIGHT_5V"
-		(at 127 226.06 180)
+		(at 90.17 331.47 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1821,7 +1845,7 @@
 		(uuid "5a97d8e4-af9d-40d4-a669-fa176c56eb9f")
 	)
 	(label "HC_SR04_ECHO_P1_LEFT_5V"
-		(at 43.18 29.21 180)
+		(at 113.03 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1831,7 +1855,7 @@
 		(uuid "9bea5cd7-a865-4849-92bb-e20d3925b7d0")
 	)
 	(label "HC_SR04_ECHO_P2_RIGHT_5V"
-		(at 120.65 90.17 180)
+		(at 190.5 107.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1841,7 +1865,7 @@
 		(uuid "9db80e9f-e4e4-409d-9b12-460f010e09f6")
 	)
 	(label "HC_SR04_ECHO_P2_RIGHT_5V"
-		(at 298.45 228.6 180)
+		(at 223.52 332.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1851,7 +1875,7 @@
 		(uuid "ac3fcfa7-1c45-4439-ad78-7a7ba3d061d4")
 	)
 	(label "HC_SR04_ECHO_P1_RIGHT_5V"
-		(at 44.45 90.17 180)
+		(at 114.3 107.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1861,7 +1885,7 @@
 		(uuid "b17e5624-3e57-4b2a-9489-f51c8335e2a3")
 	)
 	(label "HC_SR04_ECHO_P2_LEFT_5V"
-		(at 297.18 182.88 180)
+		(at 222.25 287.02 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1871,7 +1895,7 @@
 		(uuid "db67303d-190b-4541-890f-66814163d59e")
 	)
 	(label "HC_SR04_ECHO_P1_LEFT_5V"
-		(at 124.46 177.8 180)
+		(at 87.63 283.21 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1881,7 +1905,7 @@
 		(uuid "f4712f94-90db-40af-a076-e0006f5f1c50")
 	)
 	(label "HC_SR04_ECHO_P1_RIGHT_5V"
-		(at 232.41 81.28 180)
+		(at 113.03 207.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1892,7 +1916,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 251.46 226.06 180)
+		(at 176.53 330.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1903,7 +1927,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_LEFT"
 		(shape output)
-		(at 323.85 48.26 180)
+		(at 204.47 173.99 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1914,7 +1938,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_LEFT"
 		(shape output)
-		(at 304.8 185.42 180)
+		(at 229.87 289.56 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1925,7 +1949,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_RIGHT"
 		(shape output)
-		(at 232.41 90.17 180)
+		(at 113.03 215.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1936,7 +1960,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 82.55 223.52 180)
+		(at 45.72 328.93 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1947,7 +1971,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 250.19 180.34 180)
+		(at 175.26 284.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1958,7 +1982,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_RIGHT"
 		(shape output)
-		(at 306.07 231.14 180)
+		(at 231.14 335.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1969,7 +1993,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P1_LEFT"
 		(shape output)
-		(at 57.15 29.21 0)
+		(at 127 67.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1980,7 +2004,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P1_RIGHT"
 		(shape output)
-		(at 60.96 90.17 0)
+		(at 130.81 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1991,7 +2015,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P2_LEFT"
 		(shape output)
-		(at 134.62 30.48 0)
+		(at 204.47 68.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2002,7 +2026,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_RIGHT"
 		(shape output)
-		(at 323.85 90.17 180)
+		(at 204.47 215.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2013,7 +2037,7 @@
 	)
 	(hierarchical_label "HC_SR04_ECHO_P2_RIGHT"
 		(shape output)
-		(at 134.62 90.17 0)
+		(at 204.47 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2024,7 +2048,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 85.09 175.26 180)
+		(at 48.26 280.67 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2035,7 +2059,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_LEFT"
 		(shape output)
-		(at 231.14 48.26 180)
+		(at 111.76 173.99 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2046,7 +2070,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_RIGHT"
 		(shape output)
-		(at 134.62 228.6 180)
+		(at 97.79 334.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2057,7 +2081,7 @@
 	)
 	(hierarchical_label "HC_SR04_TRIGGER_LEFT"
 		(shape output)
-		(at 132.08 180.34 180)
+		(at 95.25 285.75 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2068,7 +2092,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 237.49 90.17 0)
+		(at 118.11 215.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2078,7 +2102,7 @@
 		(dnp no)
 		(uuid "012a25b3-8d0e-4448-a823-368be353b2c2")
 		(property "Reference" "J73"
-			(at 235.966 84.074 0)
+			(at 116.586 209.804 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2089,7 +2113,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P1_RIGHT_TRIGGER"
-			(at 235.966 86.614 0)
+			(at 116.586 212.344 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2100,7 +2124,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 237.49 90.17 0)
+			(at 118.11 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2111,7 +2135,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 90.17 0)
+			(at 118.11 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2122,7 +2146,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 237.49 90.17 0)
+			(at 118.11 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2146,7 +2170,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 48.26 36.83 90)
+		(at 118.11 74.93 90)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2157,7 +2181,7 @@
 		(fields_autoplaced yes)
 		(uuid "0e2ec3b4-c986-48b4-8838-5a375bb19c70")
 		(property "Reference" "R19"
-			(at 50.8 35.5599 90)
+			(at 120.65 73.6599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2168,7 +2192,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 50.8 38.0999 90)
+			(at 120.65 76.1999 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2179,7 +2203,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 52.578 36.83 0)
+			(at 122.428 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2190,7 +2214,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 57.15 36.83 0)
+			(at 127 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2201,7 +2225,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 59.69 36.83 0)
+			(at 129.54 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2212,7 +2236,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 54.61 36.83 0)
+			(at 124.46 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2257,7 +2281,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 48.26 39.37 0)
+		(at 118.11 77.47 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2268,7 +2292,7 @@
 		(fields_autoplaced yes)
 		(uuid "0ed6ce0d-071a-4b88-ad62-38347a70de6d")
 		(property "Reference" "#PWR042"
-			(at 48.26 45.72 0)
+			(at 118.11 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2279,7 +2303,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 48.26 44.45 0)
+			(at 118.11 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2289,7 +2313,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 39.37 0)
+			(at 118.11 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2300,7 +2324,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 39.37 0)
+			(at 118.11 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2311,7 +2335,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 48.26 39.37 0)
+			(at 118.11 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2335,7 +2359,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 48.26 31.75 90)
+		(at 118.11 69.85 90)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2346,7 +2370,7 @@
 		(fields_autoplaced yes)
 		(uuid "11615875-02f8-4bf4-b09b-31c3a46e61cf")
 		(property "Reference" "R19"
-			(at 50.8 30.4799 90)
+			(at 120.65 68.5799 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2357,7 +2381,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 50.8 33.0199 90)
+			(at 120.65 71.1199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2368,7 +2392,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 52.578 31.75 0)
+			(at 122.428 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2379,7 +2403,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 57.15 31.75 0)
+			(at 127 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2390,7 +2414,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 59.69 31.75 0)
+			(at 129.54 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2401,7 +2425,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 54.61 31.75 0)
+			(at 124.46 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2446,7 +2470,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor")
-		(at 137.16 227.33 0)
+		(at 100.33 332.74 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -2457,7 +2481,7 @@
 		(dnp no)
 		(uuid "132b93b7-87f2-4551-a73f-5ef54264e10a")
 		(property "Reference" "U9"
-			(at 144.78 209.55 0)
+			(at 107.95 314.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2467,7 +2491,7 @@
 			)
 		)
 		(property "Value" "HC-SR04_Ultrasonic_Sensor"
-			(at 144.78 212.09 0)
+			(at 107.95 317.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2477,7 +2501,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
-			(at 134.62 227.33 0)
+			(at 97.79 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2488,7 +2512,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 227.33 0)
+			(at 97.79 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2499,7 +2523,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 137.16 227.33 0)
+			(at 100.33 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2532,7 +2556,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 328.93 57.15 0)
+		(at 209.55 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2542,7 +2566,7 @@
 		(dnp no)
 		(uuid "15dda9bd-64de-41bc-85e7-fa98a5a5ffe9")
 		(property "Reference" "J77"
-			(at 327.406 51.054 0)
+			(at 208.026 176.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2553,7 +2577,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P2_LEFT_GND"
-			(at 327.406 53.594 0)
+			(at 208.026 179.324 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2564,7 +2588,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 328.93 57.15 0)
+			(at 209.55 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2575,7 +2599,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 57.15 0)
+			(at 209.55 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2586,7 +2610,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 328.93 57.15 0)
+			(at 209.55 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2610,7 +2634,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 49.53 100.33 0)
+		(at 119.38 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2621,7 +2645,7 @@
 		(fields_autoplaced yes)
 		(uuid "160a03b3-19b0-4f4c-a61f-831c03767e98")
 		(property "Reference" "#PWR048"
-			(at 49.53 106.68 0)
+			(at 119.38 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2632,7 +2656,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 49.53 105.41 0)
+			(at 119.38 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2642,7 +2666,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 49.53 100.33 0)
+			(at 119.38 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2653,7 +2677,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 100.33 0)
+			(at 119.38 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2664,7 +2688,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 49.53 100.33 0)
+			(at 119.38 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2688,7 +2712,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 328.93 39.37 0)
+		(at 209.55 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2698,7 +2722,7 @@
 		(dnp no)
 		(uuid "436b278d-d97c-48fe-bf9c-11e5c6c67fcd")
 		(property "Reference" "J75"
-			(at 327.406 33.274 0)
+			(at 208.026 159.004 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2709,7 +2733,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P2_LEFT_ECHO"
-			(at 327.406 35.814 0)
+			(at 208.026 161.544 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2720,7 +2744,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 328.93 39.37 0)
+			(at 209.55 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2731,7 +2755,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 39.37 0)
+			(at 209.55 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2742,7 +2766,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 328.93 39.37 0)
+			(at 209.55 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2766,7 +2790,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 85.09 227.33 0)
+		(at 48.26 332.74 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -2777,7 +2801,7 @@
 		(dnp no)
 		(uuid "449826f2-9bdc-4116-947e-13dfb73e3148")
 		(property "Reference" "C21"
-			(at 88.9 228.6001 0)
+			(at 52.07 334.0101 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2788,7 +2812,7 @@
 			)
 		)
 		(property "Value" "100 nF"
-			(at 88.9 226.0601 0)
+			(at 52.07 331.4701 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2799,7 +2823,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
-			(at 86.0552 223.52 0)
+			(at 49.2252 328.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2810,7 +2834,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 85.09 227.33 0)
+			(at 48.26 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2821,7 +2845,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 85.09 227.33 0)
+			(at 48.26 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2848,7 +2872,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 128.27 177.8 90)
+		(at 91.44 283.21 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2859,7 +2883,7 @@
 		(fields_autoplaced yes)
 		(uuid "4934f2b2-44ba-4ab9-a4db-df7367a9276f")
 		(property "Reference" "R44"
-			(at 128.27 171.45 90)
+			(at 91.44 276.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2869,7 +2893,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 128.27 173.99 90)
+			(at 91.44 279.4 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2879,7 +2903,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 128.27 179.578 90)
+			(at 91.44 284.988 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2890,7 +2914,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 177.8 0)
+			(at 91.44 283.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2901,7 +2925,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 128.27 177.8 0)
+			(at 91.44 283.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2928,7 +2952,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 328.93 90.17 0)
+		(at 209.55 215.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2938,7 +2962,7 @@
 		(dnp no)
 		(uuid "4bd79fe7-8fe8-4f77-8251-d5a6d78e4110")
 		(property "Reference" "J79"
-			(at 327.406 84.074 0)
+			(at 208.026 209.804 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2949,7 +2973,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P2_RIGHT_TRIGGER"
-			(at 327.406 86.614 0)
+			(at 208.026 212.344 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2960,7 +2984,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 328.93 90.17 0)
+			(at 209.55 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2971,7 +2995,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 90.17 0)
+			(at 209.55 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2982,7 +3006,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 328.93 90.17 0)
+			(at 209.55 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3006,7 +3030,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 237.49 99.06 0)
+		(at 118.11 224.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3016,7 +3040,7 @@
 		(dnp no)
 		(uuid "5796d309-68aa-45c8-affc-d2ad4ade8e39")
 		(property "Reference" "J74"
-			(at 235.966 92.964 0)
+			(at 116.586 218.694 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3027,7 +3051,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P1_RIGHT_GND"
-			(at 235.966 95.504 0)
+			(at 116.586 221.234 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3038,7 +3062,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 237.49 99.06 0)
+			(at 118.11 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3049,7 +3073,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 99.06 0)
+			(at 118.11 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3060,7 +3084,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 237.49 99.06 0)
+			(at 118.11 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3084,7 +3108,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 125.73 33.02 90)
+		(at 195.58 71.12 90)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3095,7 +3119,7 @@
 		(fields_autoplaced yes)
 		(uuid "5d2a514c-3735-4643-9e61-4cf51513cd92")
 		(property "Reference" "R20"
-			(at 128.27 31.7499 90)
+			(at 198.12 69.8499 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3106,7 +3130,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 128.27 34.2899 90)
+			(at 198.12 72.3899 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3117,7 +3141,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 130.048 33.02 0)
+			(at 199.898 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3128,7 +3152,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 134.62 33.02 0)
+			(at 204.47 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3139,7 +3163,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 137.16 33.02 0)
+			(at 207.01 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3150,7 +3174,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 132.08 33.02 0)
+			(at 201.93 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3195,7 +3219,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 123.19 30.48 0)
+		(at 193.04 68.58 0)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3206,7 +3230,7 @@
 		(fields_autoplaced yes)
 		(uuid "5ffb0e3c-8ee0-4b0c-b233-19668657507d")
 		(property "Reference" "R20"
-			(at 123.19 24.13 0)
+			(at 193.04 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3216,7 +3240,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 123.19 26.67 0)
+			(at 193.04 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3226,7 +3250,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 123.19 34.798 0)
+			(at 193.04 72.898 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3237,7 +3261,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 123.19 39.37 0)
+			(at 193.04 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3248,7 +3272,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 123.19 41.91 0)
+			(at 193.04 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3259,7 +3283,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 123.19 36.83 0)
+			(at 193.04 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3304,7 +3328,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 132.08 182.88 0)
+		(at 95.25 288.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3315,7 +3339,7 @@
 		(fields_autoplaced yes)
 		(uuid "60c7a19c-5ea1-414b-aea5-6e40a6056ca1")
 		(property "Reference" "#PWR09"
-			(at 132.08 189.23 0)
+			(at 95.25 294.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3326,7 +3350,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 132.08 187.96 0)
+			(at 95.25 293.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3336,7 +3360,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 182.88 0)
+			(at 95.25 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3347,7 +3371,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 182.88 0)
+			(at 95.25 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3358,7 +3382,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 132.08 182.88 0)
+			(at 95.25 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3382,7 +3406,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 85.09 179.07 0)
+		(at 48.26 284.48 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -3393,7 +3417,7 @@
 		(dnp no)
 		(uuid "6d6edb67-a8bc-40eb-a194-0500cde55fd9")
 		(property "Reference" "C20"
-			(at 88.9 180.3401 0)
+			(at 52.07 285.7501 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3404,7 +3428,7 @@
 			)
 		)
 		(property "Value" "100 nF"
-			(at 88.9 177.8001 0)
+			(at 52.07 283.2101 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3415,7 +3439,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
-			(at 86.0552 175.26 0)
+			(at 49.2252 280.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3426,7 +3450,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 85.09 179.07 0)
+			(at 48.26 284.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3437,7 +3461,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 85.09 179.07 0)
+			(at 48.26 284.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3464,7 +3488,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 46.99 90.17 0)
+		(at 116.84 107.95 0)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3475,7 +3499,7 @@
 		(fields_autoplaced yes)
 		(uuid "76debf5b-e627-447a-b705-1b09b16150d1")
 		(property "Reference" "R19"
-			(at 46.99 83.82 0)
+			(at 116.84 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3485,7 +3509,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 46.99 86.36 0)
+			(at 116.84 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3495,7 +3519,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 46.99 94.488 0)
+			(at 116.84 112.268 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3506,7 +3530,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 46.99 99.06 0)
+			(at 116.84 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3517,7 +3541,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 46.99 101.6 0)
+			(at 116.84 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3528,7 +3552,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 46.99 96.52 0)
+			(at 116.84 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3573,7 +3597,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 49.53 97.79 90)
+		(at 119.38 115.57 90)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3584,7 +3608,7 @@
 		(fields_autoplaced yes)
 		(uuid "84d6e8e6-8414-4577-bc92-db66405b544e")
 		(property "Reference" "R20"
-			(at 52.07 96.5199 90)
+			(at 121.92 114.2999 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3595,7 +3619,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 52.07 99.0599 90)
+			(at 121.92 116.8399 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3606,7 +3630,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 53.848 97.79 0)
+			(at 123.698 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3617,7 +3641,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 58.42 97.79 0)
+			(at 128.27 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3628,7 +3652,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 60.96 97.79 0)
+			(at 130.81 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3639,7 +3663,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 55.88 97.79 0)
+			(at 125.73 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3684,7 +3708,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 328.93 48.26 0)
+		(at 209.55 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3694,7 +3718,7 @@
 		(dnp no)
 		(uuid "9262929e-1f40-444a-9840-0167d44ffb13")
 		(property "Reference" "J76"
-			(at 327.406 42.164 0)
+			(at 208.026 167.894 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3705,7 +3729,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P2_LEFT_TRIGGER"
-			(at 327.406 44.704 0)
+			(at 208.026 170.434 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3716,7 +3740,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 328.93 48.26 0)
+			(at 209.55 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3727,7 +3751,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 48.26 0)
+			(at 209.55 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3738,7 +3762,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 328.93 48.26 0)
+			(at 209.55 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3762,7 +3786,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 304.8 187.96 0)
+		(at 229.87 292.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3773,7 +3797,7 @@
 		(fields_autoplaced yes)
 		(uuid "968aacd1-fb7a-4181-9b8e-a802e6b5623c")
 		(property "Reference" "#PWR054"
-			(at 304.8 194.31 0)
+			(at 229.87 298.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3784,7 +3808,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 304.8 193.04 0)
+			(at 229.87 297.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3794,7 +3818,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 304.8 187.96 0)
+			(at 229.87 292.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3805,7 +3829,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 304.8 187.96 0)
+			(at 229.87 292.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3816,7 +3840,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 304.8 187.96 0)
+			(at 229.87 292.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3840,7 +3864,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 236.22 39.37 0)
+		(at 116.84 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3850,7 +3874,7 @@
 		(dnp no)
 		(uuid "984086c5-2681-4879-83e7-35bd01d83470")
 		(property "Reference" "J71"
-			(at 234.696 33.274 0)
+			(at 115.316 159.004 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3861,7 +3885,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P1_LEFT_ECHO"
-			(at 234.696 35.814 0)
+			(at 115.316 161.544 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3872,7 +3896,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 236.22 39.37 0)
+			(at 116.84 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3883,7 +3907,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 39.37 0)
+			(at 116.84 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3894,7 +3918,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 236.22 39.37 0)
+			(at 116.84 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3918,7 +3942,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 237.49 81.28 0)
+		(at 118.11 207.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3928,7 +3952,7 @@
 		(dnp no)
 		(uuid "9d6ac779-2aa8-4bd5-beed-7e199d175847")
 		(property "Reference" "J72"
-			(at 235.966 75.184 0)
+			(at 116.586 200.914 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3939,7 +3963,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P1_RIGHT_ECHO"
-			(at 235.966 77.724 0)
+			(at 116.586 203.454 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3950,7 +3974,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 237.49 81.28 0)
+			(at 118.11 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3961,7 +3985,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 81.28 0)
+			(at 118.11 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3972,7 +3996,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 237.49 81.28 0)
+			(at 118.11 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3996,7 +4020,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 306.07 233.68 0)
+		(at 231.14 337.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4007,7 +4031,7 @@
 		(fields_autoplaced yes)
 		(uuid "9d933ccc-dadc-48ca-8ef6-7dfcaaea70aa")
 		(property "Reference" "#PWR055"
-			(at 306.07 240.03 0)
+			(at 231.14 344.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4018,7 +4042,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 306.07 238.76 0)
+			(at 231.14 342.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4028,7 +4052,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 306.07 233.68 0)
+			(at 231.14 337.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4039,7 +4063,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 306.07 233.68 0)
+			(at 231.14 337.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4050,7 +4074,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 306.07 233.68 0)
+			(at 231.14 337.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4074,7 +4098,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 123.19 90.17 180)
+		(at 193.04 107.95 180)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4085,7 +4109,7 @@
 		(fields_autoplaced yes)
 		(uuid "a3a4b280-7ff7-4f62-bc40-7a7866c85dba")
 		(property "Reference" "R21"
-			(at 123.19 83.82 0)
+			(at 193.04 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4095,7 +4119,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 123.19 86.36 0)
+			(at 193.04 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4105,7 +4129,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 123.19 85.852 0)
+			(at 193.04 103.632 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4116,7 +4140,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 123.19 81.28 0)
+			(at 193.04 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4127,7 +4151,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 123.19 78.74 0)
+			(at 193.04 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4138,7 +4162,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 123.19 83.82 0)
+			(at 193.04 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4183,7 +4207,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 130.81 226.06 90)
+		(at 93.98 331.47 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4194,7 +4218,7 @@
 		(fields_autoplaced yes)
 		(uuid "a55af14e-519f-438b-a12f-335b1a18852c")
 		(property "Reference" "R45"
-			(at 130.81 219.71 90)
+			(at 93.98 325.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4204,7 +4228,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 130.81 222.25 90)
+			(at 93.98 327.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4214,7 +4238,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 130.81 227.838 90)
+			(at 93.98 333.248 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4225,7 +4249,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 130.81 226.06 0)
+			(at 93.98 331.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4236,7 +4260,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 130.81 226.06 0)
+			(at 93.98 331.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4263,7 +4287,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 125.73 97.79 270)
+		(at 195.58 115.57 270)
 		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4274,7 +4298,7 @@
 		(fields_autoplaced yes)
 		(uuid "a582692a-2880-4aa3-a9c4-548903f7703f")
 		(property "Reference" "R21"
-			(at 128.27 96.5199 90)
+			(at 198.12 114.2999 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4285,7 +4309,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 128.27 99.0599 90)
+			(at 198.12 116.8399 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4296,7 +4320,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 121.412 97.79 0)
+			(at 191.262 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4307,7 +4331,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 116.84 97.79 0)
+			(at 186.69 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4318,7 +4342,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 114.3 97.79 0)
+			(at 184.15 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4329,7 +4353,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 119.38 97.79 0)
+			(at 189.23 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4374,7 +4398,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 49.53 92.71 90)
+		(at 119.38 110.49 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4385,7 +4409,7 @@
 		(fields_autoplaced yes)
 		(uuid "a5abfc58-ce4e-4c43-bb61-aa7ad963c069")
 		(property "Reference" "R20"
-			(at 52.07 91.4399 90)
+			(at 121.92 109.2199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4396,7 +4420,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 52.07 93.9799 90)
+			(at 121.92 111.7599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4407,7 +4431,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 53.848 92.71 0)
+			(at 123.698 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4418,7 +4442,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 58.42 92.71 0)
+			(at 128.27 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4429,7 +4453,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 60.96 92.71 0)
+			(at 130.81 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4440,7 +4464,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 55.88 92.71 0)
+			(at 125.73 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4485,7 +4509,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 323.85 57.15 0)
+		(at 204.47 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4496,7 +4520,7 @@
 		(fields_autoplaced yes)
 		(uuid "a7a51fed-55d0-4059-b30b-09448e92cc9e")
 		(property "Reference" "#PWR061"
-			(at 323.85 63.5 0)
+			(at 204.47 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4507,7 +4531,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 323.85 62.23 0)
+			(at 204.47 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4517,7 +4541,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 323.85 57.15 0)
+			(at 204.47 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4528,7 +4552,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 323.85 57.15 0)
+			(at 204.47 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4539,7 +4563,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 323.85 57.15 0)
+			(at 204.47 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4563,7 +4587,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor")
-		(at 134.62 179.07 0)
+		(at 97.79 284.48 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -4574,7 +4598,7 @@
 		(dnp no)
 		(uuid "a953f9fd-5fc0-47c4-94f9-4f9622f8ed1e")
 		(property "Reference" "U8"
-			(at 142.24 161.29 0)
+			(at 105.41 266.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4584,7 +4608,7 @@
 			)
 		)
 		(property "Value" "HC-SR04_Ultrasonic_Sensor"
-			(at 142.24 163.83 0)
+			(at 105.41 269.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4594,7 +4618,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
-			(at 132.08 179.07 0)
+			(at 95.25 284.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4605,7 +4629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 179.07 0)
+			(at 95.25 284.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4616,7 +4640,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 134.62 179.07 0)
+			(at 97.79 284.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4649,7 +4673,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 328.93 81.28 0)
+		(at 209.55 207.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4659,7 +4683,7 @@
 		(dnp no)
 		(uuid "b1c9f00f-4db3-43ea-a8d1-a7cd82d7432e")
 		(property "Reference" "J78"
-			(at 327.406 75.184 0)
+			(at 208.026 200.914 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4670,7 +4694,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P2_RIGHT_ECHO"
-			(at 327.406 77.724 0)
+			(at 208.026 203.454 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4681,7 +4705,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 328.93 81.28 0)
+			(at 209.55 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4692,7 +4716,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 81.28 0)
+			(at 209.55 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4703,7 +4727,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 328.93 81.28 0)
+			(at 209.55 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4727,7 +4751,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 252.73 229.87 0)
+		(at 177.8 334.01 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -4738,7 +4762,7 @@
 		(dnp no)
 		(uuid "b1e919c9-d4d0-41e7-bfe4-a22f1cc240e8")
 		(property "Reference" "C23"
-			(at 256.54 231.1401 0)
+			(at 181.61 335.2801 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4749,7 +4773,7 @@
 			)
 		)
 		(property "Value" "100 nF"
-			(at 256.54 228.6001 0)
+			(at 181.61 332.7401 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4760,7 +4784,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
-			(at 253.6952 226.06 0)
+			(at 178.7652 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4771,7 +4795,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 252.73 229.87 0)
+			(at 177.8 334.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4782,7 +4806,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 252.73 229.87 0)
+			(at 177.8 334.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4809,7 +4833,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 323.85 99.06 0)
+		(at 204.47 224.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4820,7 +4844,7 @@
 		(fields_autoplaced yes)
 		(uuid "bc2a5531-9fc0-41b9-8d18-f402616c7192")
 		(property "Reference" "#PWR062"
-			(at 323.85 105.41 0)
+			(at 204.47 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4831,7 +4855,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 323.85 104.14 0)
+			(at 204.47 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4841,7 +4865,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 323.85 99.06 0)
+			(at 204.47 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4852,7 +4876,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 323.85 99.06 0)
+			(at 204.47 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4863,7 +4887,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 323.85 99.06 0)
+			(at 204.47 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4887,7 +4911,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 300.99 182.88 90)
+		(at 226.06 287.02 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4898,7 +4922,7 @@
 		(fields_autoplaced yes)
 		(uuid "c9563ac3-11be-40ff-830b-695d9e1ac92c")
 		(property "Reference" "R50"
-			(at 300.99 176.53 90)
+			(at 226.06 280.67 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4908,7 +4932,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 300.99 179.07 90)
+			(at 226.06 283.21 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4918,7 +4942,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 300.99 184.658 90)
+			(at 226.06 288.798 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4929,7 +4953,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 300.99 182.88 0)
+			(at 226.06 287.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4940,7 +4964,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 300.99 182.88 0)
+			(at 226.06 287.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4967,7 +4991,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 231.14 57.15 0)
+		(at 111.76 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4978,7 +5002,7 @@
 		(fields_autoplaced yes)
 		(uuid "cce2bfc3-9a3f-45b5-92bf-86b29061b542")
 		(property "Reference" "#PWR056"
-			(at 231.14 63.5 0)
+			(at 111.76 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4989,7 +5013,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.14 62.23 0)
+			(at 111.76 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4999,7 +5023,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 57.15 0)
+			(at 111.76 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5010,7 +5034,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 57.15 0)
+			(at 111.76 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5021,7 +5045,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 231.14 57.15 0)
+			(at 111.76 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5045,7 +5069,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor")
-		(at 308.61 229.87 0)
+		(at 233.68 334.01 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -5056,7 +5080,7 @@
 		(dnp no)
 		(uuid "d00c56e5-2b4d-450b-8ccb-433064cc9535")
 		(property "Reference" "U11"
-			(at 316.23 212.09 0)
+			(at 241.3 316.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5066,7 +5090,7 @@
 			)
 		)
 		(property "Value" "HC-SR04_Ultrasonic_Sensor"
-			(at 316.23 214.63 0)
+			(at 241.3 318.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5076,7 +5100,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
-			(at 306.07 229.87 0)
+			(at 231.14 334.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5087,7 +5111,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 306.07 229.87 0)
+			(at 231.14 334.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5098,7 +5122,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 308.61 229.87 0)
+			(at 233.68 334.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5131,7 +5155,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 125.73 100.33 0)
+		(at 195.58 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5142,7 +5166,7 @@
 		(fields_autoplaced yes)
 		(uuid "d16fa5c9-674c-4645-b497-5936c0fe82e4")
 		(property "Reference" "#PWR053"
-			(at 125.73 106.68 0)
+			(at 195.58 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5153,7 +5177,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 125.73 105.41 0)
+			(at 195.58 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5163,7 +5187,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 100.33 0)
+			(at 195.58 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5174,7 +5198,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 100.33 0)
+			(at 195.58 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5185,7 +5209,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 100.33 0)
+			(at 195.58 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5209,7 +5233,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 134.62 231.14 0)
+		(at 97.79 336.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5220,7 +5244,7 @@
 		(fields_autoplaced yes)
 		(uuid "d4890762-dbf6-4441-9c7a-ad6480e50dcc")
 		(property "Reference" "#PWR013"
-			(at 134.62 237.49 0)
+			(at 97.79 342.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5231,7 +5255,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 134.62 236.22 0)
+			(at 97.79 341.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5241,7 +5265,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 134.62 231.14 0)
+			(at 97.79 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5252,7 +5276,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 231.14 0)
+			(at 97.79 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5263,7 +5287,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 134.62 231.14 0)
+			(at 97.79 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5287,7 +5311,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 236.22 48.26 0)
+		(at 116.84 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5297,7 +5321,7 @@
 		(dnp no)
 		(uuid "d694c9a7-47c5-4b08-94e9-7964cde3c485")
 		(property "Reference" "J69"
-			(at 234.696 42.164 0)
+			(at 115.316 167.894 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5308,7 +5332,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P1_LEFT_TRIGGER"
-			(at 234.696 44.704 0)
+			(at 115.316 170.434 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5319,7 +5343,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 236.22 48.26 0)
+			(at 116.84 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5330,7 +5354,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 48.26 0)
+			(at 116.84 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5341,7 +5365,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 236.22 48.26 0)
+			(at 116.84 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5365,7 +5389,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 125.73 92.71 270)
+		(at 195.58 110.49 270)
 		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5376,7 +5400,7 @@
 		(fields_autoplaced yes)
 		(uuid "d812870a-220c-40bb-86e5-923e44ba58c2")
 		(property "Reference" "R21"
-			(at 128.27 91.4399 90)
+			(at 198.12 109.2199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5387,7 +5411,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 128.27 93.9799 90)
+			(at 198.12 111.7599 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5398,7 +5422,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 121.412 92.71 0)
+			(at 191.262 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5409,7 +5433,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 116.84 92.71 0)
+			(at 186.69 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5420,7 +5444,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 114.3 92.71 0)
+			(at 184.15 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5431,7 +5455,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 119.38 92.71 0)
+			(at 189.23 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5476,7 +5500,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 232.41 99.06 0)
+		(at 113.03 224.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5487,7 +5511,7 @@
 		(fields_autoplaced yes)
 		(uuid "d865f3e1-5b3b-46ce-945b-48f776d35ff1")
 		(property "Reference" "#PWR060"
-			(at 232.41 105.41 0)
+			(at 113.03 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5498,7 +5522,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 232.41 104.14 0)
+			(at 113.03 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5508,7 +5532,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 232.41 99.06 0)
+			(at 113.03 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5519,7 +5543,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 232.41 99.06 0)
+			(at 113.03 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5530,7 +5554,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 232.41 99.06 0)
+			(at 113.03 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5554,7 +5578,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 125.73 38.1 90)
+		(at 195.58 76.2 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5565,7 +5589,7 @@
 		(fields_autoplaced yes)
 		(uuid "ed8fcd32-b4fd-4195-be74-d5f00a4097e3")
 		(property "Reference" "R21"
-			(at 128.27 36.8299 90)
+			(at 198.12 74.9299 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5576,7 +5600,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 128.27 39.3699 90)
+			(at 198.12 77.4699 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5587,7 +5611,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 130.048 38.1 0)
+			(at 199.898 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5598,7 +5622,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 134.62 38.1 0)
+			(at 204.47 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5609,7 +5633,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 137.16 38.1 0)
+			(at 207.01 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5620,7 +5644,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 132.08 38.1 0)
+			(at 201.93 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5665,7 +5689,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 125.73 40.64 0)
+		(at 195.58 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5676,7 +5700,7 @@
 		(fields_autoplaced yes)
 		(uuid "f000d620-2b4b-46b2-8b9d-1d3b3be3cd5d")
 		(property "Reference" "#PWR052"
-			(at 125.73 46.99 0)
+			(at 195.58 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5687,7 +5711,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 125.73 45.72 0)
+			(at 195.58 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5697,7 +5721,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 125.73 40.64 0)
+			(at 195.58 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5708,7 +5732,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 40.64 0)
+			(at 195.58 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5719,7 +5743,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 40.64 0)
+			(at 195.58 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5743,7 +5767,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 302.26 228.6 90)
+		(at 227.33 332.74 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5754,7 +5778,7 @@
 		(fields_autoplaced yes)
 		(uuid "f12ea2cf-74cb-4b70-a119-55466a9b2388")
 		(property "Reference" "R51"
-			(at 302.26 222.25 90)
+			(at 227.33 326.39 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5764,7 +5788,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 302.26 224.79 90)
+			(at 227.33 328.93 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5774,7 +5798,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 302.26 230.378 90)
+			(at 227.33 334.518 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5785,7 +5809,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 302.26 228.6 0)
+			(at 227.33 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5796,7 +5820,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 302.26 228.6 0)
+			(at 227.33 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5823,7 +5847,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 236.22 57.15 0)
+		(at 116.84 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5833,7 +5857,7 @@
 		(dnp no)
 		(uuid "f1ad39c0-9c03-4f78-9b77-0469c8997b8c")
 		(property "Reference" "J70"
-			(at 234.696 51.054 0)
+			(at 115.316 176.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5844,7 +5868,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P1_LEFT_GND"
-			(at 234.696 53.594 0)
+			(at 115.316 179.324 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5855,7 +5879,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 236.22 57.15 0)
+			(at 116.84 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5866,7 +5890,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 57.15 0)
+			(at 116.84 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5877,7 +5901,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 236.22 57.15 0)
+			(at 116.84 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5901,7 +5925,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SparkFun-Resistor:10k_4x0603_Array")
-		(at 45.72 29.21 0)
+		(at 115.57 67.31 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5912,7 +5936,7 @@
 		(fields_autoplaced yes)
 		(uuid "f3a13721-21ff-493d-9bf3-c4021a1937cb")
 		(property "Reference" "R19"
-			(at 45.72 22.86 0)
+			(at 115.57 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5922,7 +5946,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 45.72 25.4 0)
+			(at 115.57 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5932,7 +5956,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SparkFun-Resistor:R_Array_Convex_4x0603"
-			(at 45.72 33.528 0)
+			(at 115.57 71.628 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5943,7 +5967,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf"
-			(at 45.72 38.1 0)
+			(at 115.57 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5954,7 +5978,7 @@
 			)
 		)
 		(property "Description" "Resistor Array"
-			(at 45.72 40.64 0)
+			(at 115.57 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5965,7 +5989,7 @@
 			)
 		)
 		(property "PROD_ID" "RES-22662"
-			(at 45.72 35.56 0)
+			(at 115.57 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6010,7 +6034,7 @@
 	)
 	(symbol
 		(lib_id "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor")
-		(at 307.34 184.15 0)
+		(at 232.41 288.29 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -6021,7 +6045,7 @@
 		(dnp no)
 		(uuid "f969b9c0-714c-444a-a773-6ae71d0cfda0")
 		(property "Reference" "U10"
-			(at 314.96 166.37 0)
+			(at 240.03 270.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6031,7 +6055,7 @@
 			)
 		)
 		(property "Value" "HC-SR04_Ultrasonic_Sensor"
-			(at 314.96 168.91 0)
+			(at 240.03 273.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6041,7 +6065,7 @@
 			)
 		)
 		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
-			(at 304.8 184.15 0)
+			(at 229.87 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6052,7 +6076,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 304.8 184.15 0)
+			(at 229.87 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6063,7 +6087,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 307.34 184.15 0)
+			(at 232.41 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6096,7 +6120,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
-		(at 328.93 99.06 0)
+		(at 209.55 224.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6106,7 +6130,7 @@
 		(dnp no)
 		(uuid "fa0ab26d-0f1c-4999-a4ca-e02206e20f43")
 		(property "Reference" "J80"
-			(at 327.406 92.964 0)
+			(at 208.026 218.694 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6117,7 +6141,7 @@
 			)
 		)
 		(property "Value" "EDGE_PAD_P2_RIGHT_GND"
-			(at 327.406 95.504 0)
+			(at 208.026 221.234 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6128,7 +6152,7 @@
 			)
 		)
 		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 328.93 99.06 0)
+			(at 209.55 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6139,7 +6163,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 328.93 99.06 0)
+			(at 209.55 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6150,7 +6174,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 328.93 99.06 0)
+			(at 209.55 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6174,7 +6198,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 250.19 184.15 0)
+		(at 175.26 288.29 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -6185,7 +6209,7 @@
 		(dnp no)
 		(uuid "fc90b8d3-f35c-4f30-bf5c-bee5953e4705")
 		(property "Reference" "C22"
-			(at 254 185.4201 0)
+			(at 179.07 289.5601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6196,7 +6220,7 @@
 			)
 		)
 		(property "Value" "100 nF"
-			(at 254 182.8801 0)
+			(at 179.07 287.0201 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6207,7 +6231,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm"
-			(at 251.1552 180.34 0)
+			(at 176.2252 284.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6218,7 +6242,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 250.19 184.15 0)
+			(at 175.26 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6229,7 +6253,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 250.19 184.15 0)
+			(at 175.26 288.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

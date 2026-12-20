@@ -728,13 +728,17 @@
         "uuid": "b1c649b1-f44d-46c7-9dea-818e75a1b87e"
       }
     ],
-    "used_designators": "#SYM2",
+    "used_designators": "D2-6,#PWR5,#PWR12,#PWR18-20,#PWR23,#PWR27-29,#PWR58-59,#PWR63-64,#PWR70-74,#PWR78-79,J7,J9-11,J14-16,J21,J23-35,J38-40,R3-7,R10-15,R28,R37,R41,R43,R46-47,R49,R53,R63,R65,C13,C24-27,C35-39,C43-44",
     "variants": []
   },
   "sheets": [
     [
       "b1c649b1-f44d-46c7-9dea-818e75a1b87e",
       "MainCoreBoard"
+    ],
+    [
+      "baa69087-af62-4829-89ca-50abd72c3450",
+      "ESP32 & SPI & UART"
     ],
     [
       "96d3161e-2488-4db6-8d2c-1d923d070d58",
@@ -753,8 +757,16 @@
       "I2C"
     ],
     [
-      "baa69087-af62-4829-89ca-50abd72c3450",
-      "ESP32 & SPI & UART"
+      "840e10f1-e7e0-4fb4-8a67-91802f8cdd6e",
+      "I2C MCP23017 INPUTS"
+    ],
+    [
+      "dab861db-e576-45a4-9e7f-823a961ba187",
+      "I2C MCP23017 LEDs"
+    ],
+    [
+      "da544e82-a748-489d-8d70-ffc69be6b9ed",
+      "I2C Modules"
     ],
     [
       "b0d8903e-4bef-4cef-993d-c6ee541ca4ff",
