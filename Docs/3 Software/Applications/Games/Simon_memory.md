@@ -1,6 +1,6 @@
 # SIMON MEMORY (MANUAL)
 
-## DESCRIPTION
+## Background
 
 Memorize and replicate sequences of illuminated pixels or colored zones across the matrix display. The game starts with a simple sequence that grows progressively longer and faster with each successful turn. The objective depends on the selected game mode and settings, typically to achieve the longest flawless sequence or highest score.
 

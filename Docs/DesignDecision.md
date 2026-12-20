@@ -1,19 +1,17 @@
-# SUB ENCLOSURE
+# <NAME>
 
 ## Goal
 
+## Background
 
-## Description
-
-
-## Alternatives
+## Options Considered
 
 1. 
 2. 
 
-## Pro/Cons
+## Pros and Cons
 
-| Property | Alternative 1 | Alternative 2 | Comment |
+| Property | Option 1 | Option 2 | Comment |
 | -- | -- | -- | -- |
 | Property | + | + |  *1
 

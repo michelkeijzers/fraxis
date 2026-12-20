@@ -1,6 +1,6 @@
 # FLOOD (MANUAL)
 
-## DESCRIPTION
+## Background
 
 Conquer territories by selecting colors and expanding your territory. The objective depends on the selected game mode and settings. In most games, the goal is to conquer the largest area of the map or to conquer the entire map.
 

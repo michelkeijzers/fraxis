@@ -1,6 +1,6 @@
 # COLOR PATTERNS (MANUAL)
 
-## DESCRIPTION
+## Background
 
 Color Patterns is a dynamic visual demo and hardware visualization utility designed for low-resolution matrix displays ($5 \times 72$ horizontal playfield or $16 \times 16$ square matrix). It generates animated algorithmic lighting effects, color shifts, and geometric patterns. Users can manipulate animation presets, color palettes, speeds, and rendering modes in real time using dual joystick controls, with active configuration status displayed on the secondary LCD2004 screen.
 

@@ -14,8 +14,7 @@ namespace M80::RmtService
     :
         RmtService(assert),
         _channel(nullptr),
-        _encoder(nullptr),
-        _enabled(false)
+        _encoder(nullptr)
     {
         // No functionality required.
     }
@@ -25,7 +24,6 @@ namespace M80::RmtService
 
     esp_err_t EspRmtService::DelEncoder()
     {
-        if 
         return rmt_del_encoder(_encoder);
     }
 

@@ -1,6 +1,6 @@
 # DRAW (MANUAL)
 
-## DESCRIPTION
+## Background
 
 Draw is a pixel-art creation utility designed for low-resolution matrix displays ($5 \times 72$ horizontal playfield or $16 \times 16$ square matrix). It allows creators to paint, edit, and store visual artwork using two joysticks for intuitive canvas navigation and color manipulation. A secondary LCD2004 display provides real-time tool information, canvas metrics, and storage management menus.
 

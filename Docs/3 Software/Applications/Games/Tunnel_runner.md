@@ -1,6 +1,6 @@
 # TUNNEL RUNNER (MANUAL)
 
-## DESCRIPTION
+## Background
 
 Navigate a player vehicle through a narrow horizontal passage on a constrained matrix display ($5 \times 72$ horizontal playfield). The objective is to survive as long as possible and achieve the highest score by avoiding the shifting upper and lower cave boundaries, as well as optional internal obstacles.
 

@@ -1,6 +1,6 @@
 # AUTORUN (MANUAL)
 
-## DESCRIPTION
+## Background
 
 AutoRun is an automated diagnostic and hardware test mode designed for quick system verification. It performs high-speed random operations to verify matrix pixel functionality, test dedicated 3mm status LEDs, and validate display outputs without requiring any manual user interaction.
 

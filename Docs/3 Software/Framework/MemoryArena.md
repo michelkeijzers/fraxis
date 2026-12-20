@@ -9,7 +9,7 @@ Preventing memory defragmentation when switch applications.
 * Only one application running simultaneously.
 * Menu is application 0.
 
-## Alternatives
+##  Options Considered
 
 ### Alternative 1: Fixed Application Arena
 

@@ -1,6 +1,6 @@
 # PONG (MANUAL)
 
-## DESCRIPTION
+## Background
 
 Defend your goal line while attempting to hit the ball past your opponent's paddle. The game takes place on a constrained matrix grid ($5 \times 72$ horizontal playfield or $16 \times 16$ square matrix). The objective depends on the selected game mode and settings, typically to reach a target score or survive as long as possible.
 

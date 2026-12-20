@@ -4,7 +4,7 @@
 
 Finding out if a Sub enclosure next to the Main enclosure would be useful.
 
-## Description
+## Background
 
 In case of a sub enclosure (Sub), it would contain:
 - 5x72 LED matrix
@@ -12,14 +12,14 @@ In case of a sub enclosure (Sub), it would contain:
 - optionally I2s speaker and microphone
 - some LEDs
 
-## Alternatives
+##  Options Considered
 
 1. Keeping a single enclosure
 2. Adding a sub enclosure.
 
-## Pro/Cons
+##  Pros and Cons
 
-| Property | Alternative 1 | Alternative 2 | Comment |
+| Property | Option 1 | Option 2 | Comment |
 | -- | -- | -- | -- |
 | Faster development of a full product | + | +++ | 
 | CPU Distribution | + | +++ |
@@ -34,9 +34,12 @@ In case of a sub enclosure (Sub), it would contain:
 
 ## Decision
 
-Alternative 1
-
-## Reasons
+Option 1
 
 Since all modules and functionality can be connected to a single ESP32 S3, 
 No sub enclosure will be designed as the cons are.
+
+## Consequences
+
+It is problematic to power the ESP32 both from the USB cable and via the 5V pin.
+See <TODO>
