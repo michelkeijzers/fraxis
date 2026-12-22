@@ -42,4 +42,4 @@ No sub enclosure will be designed as the cons are.
 ## Consequences
 
 It is problematic to power the ESP32 both from the USB cable and via the 5V pin.
-See <TODO>
+

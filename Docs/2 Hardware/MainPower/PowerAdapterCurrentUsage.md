@@ -8,9 +8,9 @@ A 5 V 10 A power adapter will be used (metal cased).
 
 | Item | Current (A) | Description |
 | -- | -- | -- |
-| Led strip central panel, 72x5 | 2500 | 360 leds, software limited
-| Led strip player 1, 16x16 | 1750 | 256 leds, software limited |
-| Led strip player 2, 16x16 | 1750 | 256 leds, software limited |
+| Led strip central panel, 72x5 | 2500 *2 | 360 leds, software limited
+| Led strip player 1, 16x16 | 1750 *2 | 256 leds, software limited |
+| Led strip player 2, 16x16 | 1750 *2 | 256 leds, software limited |
 | ESP32-S3 | 100 | No wifi, otherwise 350 mA peak *1 |
 | ICs | 10 | Negligible, e.g. MC23017, 74AHCT125
 | MicroSd | 150 | Peak
@@ -24,6 +24,9 @@ A 5 V 10 A power adapter will be used (metal cased).
 | TOTAL | 7634 | | 
 
 *1 ESP32 WIFI will not be active when led strips are enabled.
+
+*2 Note that this is slightly higher than calculated in (Power Adapter Selection)[PowerAdapterSelection.md].
+If 6 mA per LED will be used 0.7A can be deducted.
 
 Typically, a cheap 10A is advised not to use more than 7A, however, most of the values in the table are higher than average, so the average will be mostly well below 7 A.
 

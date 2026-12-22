@@ -27,9 +27,9 @@ Tests all three TM1637. All segments.
 Tests inputs of both joysticks.
 
 ### LED Matrix Tester
-Tests colors, brightness, speed/fps.
+Tests colors, brightness, speed/fps for all three matrices
 
-### LED Matrix Tester
+### LEDs Tester
 Tests all 3mm LEDs. On/Off/Blinking/fading in/out.
 
 ### System Button Tester
@@ -37,3 +37,8 @@ Tests short/long press of system button.
 
 ### MicroSD Card Info
 Shows free space, used space, ...
+
+### I2C Address Finder
+Shows all I2C devices
+
+### GY521 Tester

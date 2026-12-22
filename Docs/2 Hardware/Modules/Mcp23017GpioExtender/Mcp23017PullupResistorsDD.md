@@ -57,4 +57,4 @@ This totals to 19.8 + 3.3 + 50 = 73.1 mA
 
 The MCP2301 can handle 25 mA per pin and 125 mA total which is way within limits.
 
-See: <TODO> Mcp23017 LED resistors
+See: [MCP23017 LEDs Resistors DD](./Mcp23017LedsResistorsDD.md)

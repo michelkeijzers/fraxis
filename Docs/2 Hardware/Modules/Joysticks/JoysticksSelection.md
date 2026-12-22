@@ -1,0 +1,36 @@
+# JOYSTICKS SELECTION
+
+## Goal
+
+What joysticks to use?
+
+## Background
+
+For the arcade games, each player will use a joystick.
+
+## Options
+
+1. USB Joystick
+2. Retro Joystick
+
+## Pros and Cons
+
+| Property | Option 1 | Option 2 | Comment |
+| -- | -- | -- | -- |
+| Easy Connection | +++ | ++ | 
+| Possibilities | +++++ | + |
+| Cost | ++ | ++ |
+| Software Easiness | + | +++++ |
+
+## Decision
+
+Because USB joysticks cause issues like the need for multiple (at least two) USB ports and having one free for other purposes (such as flashing), the easiest is to use retro style joystick.
+
+The Atari 2600 (replacement) joysticks can be easily bought from AliExpress, has 5 micro switches and can handle rough handling. 
+
+This joystick uses a standard DB9 connector which can be easily attached using a panel mount for DB9.
+
+## Consequences
+
+- DB9 panel mounts needed
+- This joystick can cause (though light) debouncing thus software debouncing is necessary.

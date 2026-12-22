@@ -1368,6 +1368,16 @@
 		)
 		(uuid "3e5a06ff-7a85-418b-a8b1-08043a77e722")
 	)
+	(text "(Red, Fv: 1.8-2.0V)"
+		(exclude_from_sim no)
+		(at 118.11 73.152 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "8932cf0d-af98-41cf-ab5a-a2df16befb9f")
+	)
 	(text "Main Board Power"
 		(exclude_from_sim no)
 		(at 105.156 32.512 0)
@@ -1890,7 +1900,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "R_Generic"
+		(property "Value" "670R"
 			(at 102.87 73.6599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1972,7 +1982,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CP_Generic"
+		(property "Value" "22uF"
 			(at 127 61.5949 0)
 			(show_name no)
 			(do_not_autoplace no)

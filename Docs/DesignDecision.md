@@ -4,7 +4,7 @@
 
 ## Background
 
-## Options Considered
+## Options
 
 1. 
 2. 
@@ -19,8 +19,6 @@
 
 ## Decision
 
-Alternative 1 + Reason
+Option 1 + Reason
 
 ## Consequences
-
-

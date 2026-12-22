@@ -61,5 +61,5 @@ No additional pull-ups are needed for the 5V lines for SDA and SCL.
 
 ## Basic components selection design decisions:
 
-See <DD> for using resistor arrays/networks.
-See <DD> for the transistor selection.
+See  for using resistor arrays/networks.
+See [I2C Level Shifter Transistor DD](I2cLevelShifterTransistorDD.md) for the transistor selection.

@@ -22,7 +22,7 @@ The average current at 50% PWM duty cycle is around 60 mA.
 
 ## Transistor
 
-Typically a 2N2222 is used. However this is not a basic part at JLCPCB, therefore a S9013 is used. 
+Typically a 2N2222 is used. However this is not a basic part at JLCPCB, therefore a (S)9013 is used. 
 S9013 JLCPCB part number: C2146, SOT-23.
 
 Both transistors need (as does a 2N2222) a 1 kΩ base current limiter.

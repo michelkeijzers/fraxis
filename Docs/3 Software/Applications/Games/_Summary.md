@@ -4,7 +4,6 @@
 
 | Name | Description | Tags | 1P | 2P | Displays | Orientation |
 | -- | -- | -- | -- | -- | -- | -- |
-
 | Flood | Fill the entire screen with one color | Colors, Puzzle | Yes | Yes | Both | Both |
 | Pong | Tennis like game | Arcade, Bouncing | Yes | Yes | Both | Horizontal |
 | Simon Memory | Remember colors | Colors, Memory | Yes | Yes | Both | Both |

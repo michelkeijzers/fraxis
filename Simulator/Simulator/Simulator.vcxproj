@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -601,39 +601,10 @@
     <Image Include="small.ico" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\Docs\Calc.ods" />
-    <None Include="..\..\Docs\Design Decisions\ApplicationData.md" />
-    <None Include="..\..\Docs\Design Decisions\ApplicationIdeas.md" />
-    <None Include="..\..\Docs\Design Decisions\Diagnostics.md" />
-    <None Include="..\..\Docs\Design Decisions\Esp32S3PinMapping.md" />
-    <None Include="..\..\Docs\Design Decisions\FiveRowFonts.md" />
-    <None Include="..\..\Docs\Design Decisions\IrRemote.md" />
-    <None Include="..\..\Docs\Design Decisions\Menu.md" />
-    <None Include="..\..\Docs\Design Decisions\PermanentStorage.md" />
-    <None Include="..\..\Docs\Design Decisions\Rtos.md" />
-    <None Include="..\..\Docs\Design Decisions\SevenSegments.md" />
-    <None Include="..\..\Docs\Design Decisions\SramUsage.md" />
-    <None Include="..\..\Docs\Fraxis.odt" />
-    <None Include="..\..\Docs\ProjectAdmi\CountLines.powershell" />
-    <None Include="..\..\Docs\ProjectAdmi\ProjectHistory.md" />
-    <None Include="..\..\Docs\ProjectAdmi\TodoList.md" />
-    <None Include="..\..\Docs\Software Design\Layers\0_layers_overview.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L0_system_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L1_composition_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L2_applications_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L3_messages.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L4_domain_models_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L5_device_models_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L6_device_drivers_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L7_windows_gdi_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L7_windows_sequence.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L8_services_layer.puml" />
-    <None Include="..\..\Docs\Software Design\Layers\L9_utilities_layer.puml" />
     <None Include="..\..\main\.editorconfig" />
     <None Include="..\CMakePresets.json" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="..\..\Docs\Todo.txt" />
     <Text Include="..\CMakeLists.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
