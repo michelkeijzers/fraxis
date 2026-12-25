@@ -936,16 +936,6 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 165.1) (xy 78.74 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2b55e6cb-2b99-4f1e-8c8c-e7b1470f0631")
-	)
-	(wire
-		(pts
 			(xy 149.86 69.85) (xy 181.61 69.85)
 		)
 		(stroke
@@ -953,6 +943,26 @@
 			(type default)
 		)
 		(uuid "3dbc4627-64e9-4369-abc8-959cfa0febb8")
+	)
+	(wire
+		(pts
+			(xy 54.61 163.83) (xy 78.74 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f74d8eb-a371-487a-995e-12f09576d446")
+	)
+	(wire
+		(pts
+			(xy 50.8 106.68) (xy 74.93 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46230bb9-2bf6-48b3-bf03-01947d2bb20a")
 	)
 	(polyline
 		(pts
@@ -983,16 +993,6 @@
 			(type default)
 		)
 		(uuid "6fad4a9b-c070-423d-9cd9-2ca417416829")
-	)
-	(wire
-		(pts
-			(xy 50.8 109.22) (xy 74.93 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "729c8366-0876-4c0a-b579-87958630c2d7")
 	)
 	(wire
 		(pts
@@ -1043,16 +1043,6 @@
 			(type default)
 		)
 		(uuid "8cbe8a11-c250-4591-b361-704085967128")
-	)
-	(wire
-		(pts
-			(xy 49.53 55.88) (xy 73.66 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e063edd-1c94-4638-8274-606cfc8f6ec0")
 	)
 	(wire
 		(pts
@@ -1134,6 +1124,16 @@
 		)
 		(uuid "c36b3a17-f22f-4a58-99f9-42fa4da07f9a")
 	)
+	(wire
+		(pts
+			(xy 49.53 53.34) (xy 73.66 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf8e53a6-b4fb-48ad-a6fd-a374bb7e5dc5")
+	)
 	(polyline
 		(pts
 			(xy 7.62 34.29) (xy 196.85 34.29)
@@ -1174,6 +1174,16 @@
 		)
 		(uuid "00215e55-947c-4d4f-ae05-3847ae51ab03")
 	)
+	(label "CP_TM1637_CLK_OUT"
+		(at 181.61 64.77 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "00f30fa1-3a47-4150-89d7-a1dcc517dc3e")
+	)
 	(label "CP_TM1637_DIN_OUT"
 		(at 181.61 67.31 180)
 		(effects
@@ -1183,6 +1193,16 @@
 			(justify right bottom)
 		)
 		(uuid "1c68f4ff-6344-42bc-9b97-bb1786ea851a")
+	)
+	(label "P1_TM1637_CLK_OUT"
+		(at 50.8 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ab50e7d-37e4-439f-ad5e-06122d410022")
 	)
 	(label "P2_TM1637_DIN_OUT"
 		(at 54.61 175.26 0)
@@ -1194,6 +1214,26 @@
 		)
 		(uuid "3ccac9c7-1eb3-4e5c-9159-4ea18b3f6bac")
 	)
+	(label "P2_TM1637_CLK_OUT"
+		(at 175.26 170.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4a130d92-453d-4e86-8f1a-d67ed3e14bf9")
+	)
+	(label "P2_TM1637_CLK_OUT"
+		(at 54.61 163.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "549eadf7-f37c-4e82-aeff-6341d4e883ca")
+	)
 	(label "P2_TM1637_DIN_OUT"
 		(at 175.26 172.72 180)
 		(effects
@@ -1203,16 +1243,6 @@
 			(justify right bottom)
 		)
 		(uuid "56a2cebe-c866-4198-921a-cdcfbb0f04a9")
-	)
-	(label "TM1637_SHARED_CLK_OUT"
-		(at 181.61 64.77 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5c848cf6-041e-48c0-bad3-064443517b7e")
 	)
 	(label "P1_TM1637_DIN_OUT"
 		(at 50.8 119.38 0)
@@ -1224,7 +1254,7 @@
 		)
 		(uuid "771cd6f7-cd22-4f8e-8025-12071a8f5fbb")
 	)
-	(label "TM1637_SHARED_CLK_OUT"
+	(label "P1_TM1637_CLK_OUT"
 		(at 180.34 115.57 180)
 		(effects
 			(font
@@ -1232,7 +1262,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9948d5d4-d72b-4380-b8a5-a8eb60e01176")
+		(uuid "8014af6a-0330-427f-8c24-661ce3e0a3d5")
 	)
 	(label "CP_TM1637_DIN_OUT"
 		(at 49.53 66.04 0)
@@ -1245,44 +1275,25 @@
 		(uuid "9c2934cb-b5ae-4166-91be-ed384a9c46bb")
 	)
 	(label "CP_TM1637_CLK_OUT"
-		(at 49.53 55.88 0)
+		(at 49.53 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "aee7eb6d-1109-477d-9bf1-ee46b3809f49")
+		(uuid "e10bf3a2-59cc-4753-b780-98fb90f74f74")
 	)
-	(label "P2_TM1637_CLK_OUT"
-		(at 54.61 165.1 0)
+	(hierarchical_label "CP_TM1637_CLK"
+		(shape input)
+		(at 41.91 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
-		(uuid "c6cce7ae-a9a6-46a7-b823-61c4b46eede9")
-	)
-	(label "TM1637_SHARED_CLK_OUT"
-		(at 175.26 170.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dc288d82-9e09-495a-b76b-a5240fcca254")
-	)
-	(label "P1_TM1637_CLK_OUT"
-		(at 50.8 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ea9b925b-1363-49dd-a43c-24da4bc5cc64")
+		(uuid "0123d93b-d6f3-430a-97bc-32140a506de6")
 	)
 	(hierarchical_label "5V"
 		(shape input)
@@ -1339,16 +1350,16 @@
 		)
 		(uuid "4c635598-cb85-4bd9-a69b-7d24dc1e440d")
 	)
-	(hierarchical_label "TM1637_SHARED_CLK"
+	(hierarchical_label "P1_TM1637_CLK"
 		(shape input)
-		(at 43.18 109.22 180)
+		(at 43.18 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "5834bd58-a562-4b55-ba1d-c4d0e4f99cc1")
+		(uuid "65f90387-61ce-489d-b6ea-bf56eca3da3a")
 	)
 	(hierarchical_label "5V"
 		(shape input)
@@ -1361,27 +1372,336 @@
 		)
 		(uuid "91df35bc-8f2e-4efc-98f6-e989296ebd58")
 	)
-	(hierarchical_label "TM1637_SHARED_CLK"
+	(hierarchical_label "P2_TM1637_CLK"
 		(shape input)
-		(at 41.91 55.88 180)
+		(at 46.99 163.83 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "c6a17298-07e0-485a-ad0d-391ab28b10ba")
+		(uuid "a397ce9e-38c1-424e-b03e-78fa78313f76")
 	)
-	(hierarchical_label "TM1637_SHARED_CLK"
-		(shape input)
-		(at 46.99 165.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 80.01 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "146d50ad-35a5-4a85-9141-9e4143fc8e0f")
+		(property "Reference" "J4"
+			(at 82.55 105.4099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify right)
 		)
-		(uuid "db5a909f-9b12-4600-af35-661c481e24d0")
+		(property "Value" "EDGE_PAD_P1_TM1637_CLK_OUT"
+			(at 82.55 107.9499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
+			(at 80.01 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 80.01 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "458014f8-6d83-4308-aeb0-8c6c5d228e87")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 50.8 163.83 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "23657aac-bba0-4fb8-b4e3-54439c149db5")
+		(property "Reference" "R29"
+			(at 50.8 157.48 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "150R"
+			(at 50.8 160.02 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
+			(at 50.8 165.608 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 50.8 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "538f5815-4c43-4600-bbe1-22a6a579f373")
+		)
+		(pin "1"
+			(uuid "8f9341db-2b14-4d39-b327-c13c8e39ecd0")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
+					(reference "R29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 83.82 163.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "294d074c-bcda-4906-8d79-d0242ae87e8e")
+		(property "Reference" "J8"
+			(at 86.36 162.5599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "EDGE_PAD_P2_TM1637_CLK_OUT"
+			(at 86.36 165.0999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
+			(at 83.82 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 83.82 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "af0bd954-16ec-4ac5-b9e4-32c5a910650a")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 46.99 106.68 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3a978bc2-7d9c-44e3-a0e4-755d827629bd")
+		(property "Reference" "R27"
+			(at 46.99 100.33 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "150R"
+			(at 46.99 102.87 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
+			(at 46.99 108.458 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 46.99 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 46.99 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "54dcb4b5-277b-43a4-9f51-8ee8a0b9a097")
+		)
+		(pin "1"
+			(uuid "748b0e51-2297-4d56-8dcc-6bb59ac9a8c6")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
@@ -1550,6 +1870,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 78.74 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "56a3a484-760c-4ee7-9462-e605c0765793")
+		(property "Reference" "J45"
+			(at 81.28 52.0699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "EDGE_PAD_CP_TM1637_CLK_OUT"
+			(at 81.28 54.6099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
+			(at 78.74 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 78.74 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3f5edb90-143c-432a-b2c5-65f90fa8279a")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
+					(reference "J45")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
 		(at 185.42 118.11 0)
 		(unit 1)
@@ -1637,85 +2036,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
-		(at 83.82 165.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "703421ea-4c8a-499c-a397-8711886e6b11")
-		(property "Reference" "J8"
-			(at 86.36 163.8299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "EDGE_PAD_P2_TM1637_CLK_OUT"
-			(at 86.36 166.3699 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 83.82 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 83.82 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "938b89df-6b84-4420-ad5c-9bcefa2699a9")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
-					(reference "J8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 175.26 177.8 0)
 		(unit 1)
@@ -1788,87 +2108,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 46.99 109.22 270)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "743f9b2e-80ad-4f8a-9692-38ba75e2344f")
-		(property "Reference" "R27"
-			(at 46.99 102.87 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "150R"
-			(at 46.99 105.41 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 46.99 110.998 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 46.99 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 46.99 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "0aa675f3-d48b-4b02-8206-c0ffad239f05")
-		)
-		(pin "1"
-			(uuid "f465158f-08e6-4cc9-9fa4-1501b746a5de")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
-					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -2035,87 +2274,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 50.8 165.1 270)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "86b25b8f-047e-4022-ba4b-85dbba093dc2")
-		(property "Reference" "R29"
-			(at 50.8 158.75 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "150R"
-			(at 50.8 161.29 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 50.8 166.878 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 50.8 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "c62cbd56-d090-4955-8f95-f9352b58c61b")
-		)
-		(pin "1"
-			(uuid "a127c3f9-e19b-4160-8688-1751feac51db")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
-					(reference "R29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 78.74 185.42 0)
 		(unit 1)
@@ -2276,7 +2434,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 45.72 55.88 270)
+		(at 45.72 53.34 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -2286,9 +2444,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b2de0d40-12e0-4599-926c-5bd108e9aabd")
+		(uuid "bbfbec51-4544-408a-9c8d-16f85cd53282")
 		(property "Reference" "R31"
-			(at 45.72 49.53 90)
+			(at 45.72 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2298,7 +2456,7 @@
 			)
 		)
 		(property "Value" "150R"
-			(at 45.72 52.07 90)
+			(at 45.72 49.53 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2308,7 +2466,7 @@
 			)
 		)
 		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
-			(at 45.72 57.658 90)
+			(at 45.72 55.118 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2319,7 +2477,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 55.88 0)
+			(at 45.72 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2330,7 +2488,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 45.72 55.88 0)
+			(at 45.72 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2341,10 +2499,10 @@
 			)
 		)
 		(pin "2"
-			(uuid "11a002a4-3958-438d-88d5-3dea02a736d1")
+			(uuid "2f40d7f6-d923-4b4c-b6b9-9a2929066dbc")
 		)
 		(pin "1"
-			(uuid "798af756-4334-4e3d-9a5d-86d92b8b5017")
+			(uuid "bfa9552b-63e9-4b86-925d-870e4798933a")
 		)
 		(instances
 			(project "MainCoreBoard"
@@ -2589,85 +2747,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "R42")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
-		(at 80.01 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d49cff61-4d92-4eb0-9e10-4b702a54e6c5")
-		(property "Reference" "J4"
-			(at 82.55 107.9499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "EDGE_PAD_P1_TM1637_CLK_OUT"
-			(at 82.55 110.4899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 80.01 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 80.01 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 80.01 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2e204c81-c92e-4a88-a245-01a347a67ace")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
-					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -3385,85 +3464,6 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
 					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
-		(at 78.74 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f644b73f-4623-48f6-a2b5-c499f1c7f2da")
-		(property "Reference" "J45"
-			(at 81.28 54.6099 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "EDGE_PAD_CP_TM1637_CLK_OUT"
-			(at 81.28 57.1499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MyFootprintLibrary:EdgePad_5x2mm_4Via"
-			(at 78.74 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 78.74 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8a2c1b14-c23c-4a54-8902-c70cd7477fc6")
-		)
-		(instances
-			(project "MainCoreBoard"
-				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/a76a111e-4114-4556-ba1d-d2db03377fd7"
-					(reference "J45")
 					(unit 1)
 				)
 			)

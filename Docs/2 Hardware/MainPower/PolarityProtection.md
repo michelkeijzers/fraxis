@@ -28,6 +28,8 @@ Find suitable polarity protection for all/most components.
 MOSFETs will be used for the high current 5V lines, i.e. the LED matrices.
 For the MOSFETs, the IRLZ44N is suitable.
 
+Note: The IRLZ44N will not fit easily into a breadboard, use pin headers underneath.
+
 ## Consequences
 
 None

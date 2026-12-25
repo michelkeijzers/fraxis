@@ -7,7 +7,15 @@ Finding out what additional components to use with a passive buzzer.
 ## Background
 
 A passive buzzer is best driven by a 5V signal, for higher volume. 
+Also, otherwise it would be less visible compared to the I2S speaker. 
 Therefore, a transistor is needed. 
+
+| Source | Assumptions | dB @ 10 cm | Approx SPL @ 30 cm |
+| --- | --- | --- | --- |
+| **MAX98357A + 3 W / 4 Ω speaker** | ~86 dB @ 1 W / 1 m, driven near 3 W @ 5 V (+4.8 dB power gain → ~90.8 dB @ 1 m) | ~111 dB (theoretical) / ~100–106 dB (realistic) | ~101 dB (theoretical) / ~91–97 dB (realistic) |
+| **Passive buzzer @ 3.3 V** | Typical small piezo (often rated ~75 dB @ 10 cm) | 75 dB | ~65.5 dB |
+| **Passive buzzer @ 5 V** | +3.6 dB vs 3.3 V (20 × log10(5 / 3.3) ≈ 3.6 dB) | ~78.6 dB | ~69 dB |
+
 For protection, a flyback diode is needed.
 
 ## Passive Buzzer
@@ -22,7 +30,7 @@ The average current at 50% PWM duty cycle is around 60 mA.
 
 ## Transistor
 
-Typically a 2N2222 is used. However this is not a basic part at JLCPCB, therefore a (S)9013 is used. 
+Typically a 2N2222 is used. However this is not a basic part at JLCPCB, therefore a (S)S9013 is used. 
 S9013 JLCPCB part number: C2146, SOT-23.
 
 Both transistors need (as does a 2N2222) a 1 kΩ base current limiter.

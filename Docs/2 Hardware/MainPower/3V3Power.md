@@ -47,8 +47,9 @@ An LDO (low drop out) voltage regulator is needed to lower the voltage from 5V t
 
 Specs and calculations:
 - Current capacity: 800 mA continuous
-- Heat dissipation: dropping 5.0 to 3.3V gives 1.7V drop. At 200 mA current consumption this is 1.7V * 0.2A = 0.34W, meaning it will get slightly warm in SOT-223 format, let alone in DIP format.
-- Dropout voltage is 1.1 to 1.3V, while an input of 5V gives a headroom of around 1.7V. 
+- Heat dissipation: dropping 5.0 to 3.3V gives 1.7V drop. At 200 mA current consumption this is 1.7V * 0.2A = 0.34W, meaning it will get slightly warm in SOT-223 format, let alone in DIP format. No heat sink is needed.
+
+- Dropout voltage is 1.1 to 1.3V, while an input of 5V gives a headroom of around 1.7V.
 - Output capacitor ESR can be a problem, but to prevent this a 22 µF tantalum or electrolytic capacitor on the output (or a 10–47 µF electrolytic + a 100 nF ceramic), and a 10 µF capacitor on the input will be used.
 
 Since 22 uF tantalum capacitors are not present, the following capacitors will be used:
@@ -61,3 +62,4 @@ Since 22 uF tantalum capacitors are not present, the following capacitors will b
 | 0.1 uF | Output | Ceramic | PCBA
 
 The biggest capacitor should be placed on the output part.
+

@@ -21,23 +21,28 @@ Totalling to 16 signals.
 ## Options
 
 1. MCP23017
-2. 74HC595 + 74HC565 combination
+2. 74HC595 + 74HC165 combination
+3. MCP23017 + 74HC595 combination
 
 ## Pros and Cons
 
-| Property | Option 1 | Option 2 | Comment |
-| -- | -- | -- | -- |
+| Property | Option 1 | Option 2 | Option 3 | Comment |
+| -- | -- | -- | -- | -- | 
 | IO Pins | +++++ | +++ | 
-| Number of ICs/modules needed | 1 | 2 
-| Cost | ++++ | ++ 
-| PCB space | +++++ | ++ 
+| Number of ICs/modules needed | 1 | 2 | 2
+| Cost | ++++ | ++ | +++
+| PCB space | ++++ | ++++  | +++++
+| Interrupt support | Yes | No | Yes
+| Number of ESP32 Pins | +++++ | ++ 
 
 ## Decision
 
-Option 1 is selected, using an MCP23017 with I2C support.
+Option 1 is selected.
+Reasons: interrupt support is very nice to have (not possible on 74HC165 and two MCP23017 are too PCB space consuming).
 
-Usage of 74HC595 + 74HC565 would result in needing one of each and the unused pins would be wasted. Also, the number of IO pins needed is important.
+- MCP23017: All inputs (joysticks, system button)
+
+There is already an I2C bus and SPI bus available.
 
 ## Consequences
 
-MCP23017 I2c will be intalled.

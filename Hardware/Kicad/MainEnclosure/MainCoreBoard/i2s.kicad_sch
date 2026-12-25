@@ -1254,6 +1254,322 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "PCM_Capacitor_US_AKL:CP_Generic"
+			(body_styles demorgan)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 3.175 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "CP_Generic"
+				(at 3.175 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor, Generic US Symbol, Alternate KiCad Library"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor polarized us generic"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "CP_Generic_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286) (xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.778) (xy -1.27 2.794)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -2.032 -1.27)
+					(mid 0 -0.5572)
+					(end 2.032 -1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "CP_Generic_0_2"
+				(polyline
+					(pts
+						(xy -2.54 -2.54) (xy -0.6604 -0.6604)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -2.032 0.254)
+					(mid -0.4156 -0.4156)
+					(end 0.254 -2.032)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 -0.635) (xy -0.508 -0.508)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.032) (xy 1.016 2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 2.54) (xy 0.508 1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 0.508) (xy -0.635 1.651)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 0.508) (xy 1.651 -0.635)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.6604 0.6604) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "CP_Generic_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 3.302)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "CP_Generic_1_2"
+				(pin passive line
+					(at 2.54 2.54 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -2.54 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power global)
 			(pin_numbers
@@ -1382,7 +1698,7 @@
 	)
 	(text "BCLK"
 		(exclude_from_sim no)
-		(at 93.218 64.77 0)
+		(at 98.298 54.61 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1415,6 +1731,16 @@
 		)
 		(uuid "2d2ea430-26c4-4a14-8b40-1a4f8b391305")
 	)
+	(text "Close to Vin"
+		(exclude_from_sim no)
+		(at 76.2 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "31d45e74-e625-45c2-b705-a84736e05402")
+	)
 	(text "SCK\n"
 		(exclude_from_sim no)
 		(at 172.974 111.252 0)
@@ -1427,7 +1753,7 @@
 	)
 	(text "(L)RC"
 		(exclude_from_sim no)
-		(at 93.472 62.738 0)
+		(at 98.552 52.578 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1438,7 +1764,7 @@
 	)
 	(text "GND"
 		(exclude_from_sim no)
-		(at 92.71 75.184 0)
+		(at 97.79 65.024 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1463,7 +1789,7 @@
 	)
 	(text "Vin"
 		(exclude_from_sim no)
-		(at 92.202 78.74 0)
+		(at 97.282 68.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1474,7 +1800,7 @@
 	)
 	(text "GAIN"
 		(exclude_from_sim no)
-		(at 92.456 70.358 0)
+		(at 97.536 60.198 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1519,7 +1845,7 @@
 	)
 	(text "DIN"
 		(exclude_from_sim no)
-		(at 92.202 67.818 0)
+		(at 97.282 57.658 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1540,7 +1866,7 @@
 	)
 	(text "SU"
 		(exclude_from_sim no)
-		(at 92.202 72.644 0)
+		(at 97.282 62.484 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1562,6 +1888,12 @@
 			(justify bottom)
 		)
 		(uuid "f623dc44-64b9-4c73-bd8e-cf7128ec236f")
+	)
+	(junction
+		(at 67.31 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "896898d3-65b5-4dda-84bf-a0f9fd6c9b2f")
 	)
 	(junction
 		(at 116.84 151.13)
@@ -1594,8 +1926,18 @@
 		(uuid "e8a510b9-6e1f-4510-bbb5-feef6c4a08f0")
 	)
 	(no_connect
-		(at 83.82 71.12)
+		(at 88.9 60.96)
 		(uuid "3e7ff6dc-ee65-49aa-989e-943b5939a714")
+	)
+	(wire
+		(pts
+			(xy 88.9 73.66) (xy 88.9 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05c8920d-3b4a-4e72-911f-6dfade3c2aa7")
 	)
 	(wire
 		(pts
@@ -1629,16 +1971,6 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 76.2) (xy 83.82 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d8d492f-000d-4a5a-a60f-243fc69e892d")
-	)
-	(wire
-		(pts
 			(xy 107.95 140.97) (xy 101.6 140.97)
 		)
 		(stroke
@@ -1646,6 +1978,16 @@
 			(type default)
 		)
 		(uuid "2f59ac16-c9b7-4833-b60e-1e24c95058a6")
+	)
+	(wire
+		(pts
+			(xy 67.31 66.04) (xy 88.9 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30dac97f-1f4f-434d-8ed9-33c49128604c")
 	)
 	(polyline
 		(pts
@@ -1719,6 +2061,16 @@
 	)
 	(wire
 		(pts
+			(xy 58.42 66.04) (xy 67.31 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "935b41fa-e486-4e74-9cf0-7e61299c95dc")
+	)
+	(wire
+		(pts
 			(xy 90.17 116.84) (xy 95.25 116.84)
 		)
 		(stroke
@@ -1726,6 +2078,16 @@
 			(type default)
 		)
 		(uuid "97c63886-99b2-45d3-b218-6e0be2cce97b")
+	)
+	(wire
+		(pts
+			(xy 67.31 73.66) (xy 88.9 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a69fc73d-939e-485f-9630-cbcbb5e53620")
 	)
 	(wire
 		(pts
@@ -1849,7 +2211,7 @@
 	)
 	(hierarchical_label "5V"
 		(shape input)
-		(at 83.82 78.74 180)
+		(at 88.9 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1860,7 +2222,7 @@
 	)
 	(hierarchical_label "3V3"
 		(shape input)
-		(at 83.82 73.66 180)
+		(at 88.9 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1893,7 +2255,7 @@
 	)
 	(hierarchical_label "I2S_WS_LRCLK"
 		(shape input)
-		(at 83.82 63.5 180)
+		(at 88.9 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1904,7 +2266,7 @@
 	)
 	(hierarchical_label "I2S_MAX98357A"
 		(shape input)
-		(at 83.82 68.58 180)
+		(at 88.9 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1915,7 +2277,7 @@
 	)
 	(hierarchical_label "I2S_BCLK"
 		(shape input)
-		(at 83.82 66.04 180)
+		(at 88.9 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2507,7 +2869,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 76.2 76.2 0)
+		(at 58.42 66.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2518,7 +2880,7 @@
 		(fields_autoplaced yes)
 		(uuid "5778a599-837c-4bc7-8ddc-af4e65efe5ea")
 		(property "Reference" "#PWR033"
-			(at 76.2 82.55 0)
+			(at 58.42 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2529,7 +2891,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 76.2 81.28 0)
+			(at 58.42 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2539,7 +2901,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 76.2 76.2 0)
+			(at 58.42 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2550,7 +2912,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 76.2 76.2 0)
+			(at 58.42 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2561,7 +2923,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 76.2 76.2 0)
+			(at 58.42 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3024,7 +3386,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x07")
-		(at 88.9 71.12 0)
+		(at 93.98 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3034,7 +3396,7 @@
 		(dnp no)
 		(uuid "cd37c1df-578c-4c94-af72-1a894c0131ef")
 		(property "Reference" "J55"
-			(at 86.868 57.658 0)
+			(at 91.948 47.498 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3045,7 +3407,7 @@
 			)
 		)
 		(property "Value" "MAX98357_AMPLIFIER_MODULE"
-			(at 67.564 59.944 0)
+			(at 72.644 49.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3056,7 +3418,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical"
-			(at 88.9 71.12 0)
+			(at 93.98 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3067,7 +3429,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 71.12 0)
+			(at 93.98 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3078,7 +3440,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 88.9 71.12 0)
+			(at 93.98 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3508,6 +3870,89 @@
 			(project "MainCoreBoard"
 				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/b0d8903e-4bef-4cef-993d-c6ee541ca4ff"
 					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "PCM_Capacitor_US_AKL:CP_Generic")
+		(at 67.31 69.85 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f462f0ec-401f-4dee-86f8-fd0b611129de")
+		(property "Reference" "C5"
+			(at 71.12 69.2149 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "47 uF"
+			(at 71.12 71.7549 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 66.3448 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.31 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor, Generic US Symbol, Alternate KiCad Library"
+			(at 67.31 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1334d867-f5a7-45aa-83f5-72a75001f71f")
+		)
+		(pin "1"
+			(uuid "4f906e6a-a958-498d-a977-c14b930d8e86")
+		)
+		(instances
+			(project "MainCoreBoard"
+				(path "/b1c649b1-f44d-46c7-9dea-818e75a1b87e/b0d8903e-4bef-4cef-993d-c6ee541ca4ff"
+					(reference "C5")
 					(unit 1)
 				)
 			)

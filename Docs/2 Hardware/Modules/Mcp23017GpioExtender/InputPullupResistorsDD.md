@@ -1,4 +1,4 @@
-# MCP23017 Pullup Resistors
+# MCP23017 INPUT PULL-UP RESISTORS DD
 
 ## Goal
 
@@ -10,11 +10,13 @@ The following inputs are connected to the MCP23017:
 - 2 joysticks (Atari 2600) type:
   - Each having 5 inputs (up, right, down, left, button)
 - System button
+- 5 LEDs
 
 | Item | Trace length | Inside wire length | Cable length
 |-----------|-------------|----------| ------------- | 
 | Joystick input | 5 cm |  20 cm | 100 cm
 | System button | 5 cm | 30 cm | 0 cm |
+| Leds | 5 cm | 30 cm | 0 cm |
 
 The joystick cables are obviously connected to the joystick. 
 Between the inside wire length and joystick cables is a DB9 connector (default joystick input).
