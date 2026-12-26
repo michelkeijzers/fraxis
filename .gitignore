@@ -72,3 +72,4 @@ Hardware/**/*_pcb-bak
 Hardware/**/*.lck
 Hardware/**/*-backups/
 Hardware/Kicad/1DGames-backups/
+Hardware/Kicad/**/.history_trim
