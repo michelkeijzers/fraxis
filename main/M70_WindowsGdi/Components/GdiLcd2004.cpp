@@ -46,7 +46,7 @@ namespace M70::Components
     void GdiLcd2004::SetDeviceModel(
         M50::I2c::ILcd2004DeviceModel& deviceModel)
     {
-        _deviceModel =& deviceModel;
+        _deviceModel = &deviceModel;
     }
 
     uint16_t GdiLcd2004::D(

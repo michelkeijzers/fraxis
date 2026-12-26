@@ -209,11 +209,11 @@ namespace M70
         switch (id)
         {
         case  M30::Types::EJoystickId::Player1:
-            joystick =& _gdiAtariJoystickPlayer1;
+            joystick = &_gdiAtariJoystickPlayer1;
             break;
 
         case M30::Types::EJoystickId::Player2:
-            joystick =& _gdiAtariJoystickPlayer2;
+            joystick = &_gdiAtariJoystickPlayer2;
             break;
 
         default:

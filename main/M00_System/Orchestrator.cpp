@@ -71,7 +71,7 @@ namespace M00
     void Orchestrator::Initialize()
     {
         _builder.Build();
-        _context =& _builder.GetContext();
+        _context = &_builder.GetContext();
 
     #ifdef ASSERTS_ENABLED
         ValidateDeviceSettings(_context->GetUtilities().GetAssert());

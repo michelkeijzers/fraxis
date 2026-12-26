@@ -77,12 +77,12 @@ namespace M20
 
     void ApplicationsManager::SetQueueWriters(QueueWriters& queueWriters)
     {
-        _queueWriters =& queueWriters;
+        _queueWriters = &queueWriters;
     }
 
     void ApplicationsManager::SetNvsSettings(NvsSettings& nvsSettings)
     {
-        _nvsSettings =& nvsSettings;
+        _nvsSettings = &nvsSettings;
     }
 
     void ApplicationsManager::OnJoystickDirectionChanged(
@@ -150,7 +150,7 @@ namespace M20
 
     void ApplicationsManager::SetActiveApplication(Application& application)
     {
-        _activeApplication =& application;
+        _activeApplication = &application;
         _activeApplication->GetSend().SetQueueWriters(*_queueWriters);
     }
 
@@ -301,7 +301,7 @@ namespace M20
     void ApplicationsManager::SetNvsApplicationsInfo(
         NvsApplicationsInfo& nvsApplicationsInfo)
     {
-        _nvsApplicationsInfo =& nvsApplicationsInfo;
+        _nvsApplicationsInfo = &nvsApplicationsInfo;
     }
 
     M27::MenuApplication *ApplicationsManager::GetMenuApplication()
@@ -311,6 +311,6 @@ namespace M20
 
     bool ApplicationsManager::IsMenuApplicationActive() const
     {
-        return _activeApplication ==& _menuApplication;
+        return _activeApplication == &_menuApplication;
     }
 } // namespace M20

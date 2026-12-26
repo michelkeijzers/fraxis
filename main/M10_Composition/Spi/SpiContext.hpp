@@ -60,11 +60,15 @@ using M00::Tasks::SpiTask;
 
         ~SpiContext();
 
+        // Task
+
         void Initialize();
 
         SpiTask& GetTask();
 
         void SetTask(std::unique_ptr<SpiTask> task);
+
+        // Messages
 
         M30::Spi::SpiInputQueue& GetInputQueue();
 
@@ -89,18 +93,23 @@ using M00::Tasks::SpiTask;
             std::unique_ptr<M40::SpiService::SpiOutputQueueReader>
                 outputQueueReader);
 
+        // Domain model
+
         M40::SpiService::MicroSdCardDomainModel& GetModel();
 
         void SetModel(
             std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> model);
 
+        // Device model
+
         M50::IDeviceModel& GetDeviceModel();
 
         M50::SpiService::IMicroSdCardDeviceModel& GetMicroSdCardDeviceModel();
 
-        void
-        SetDeviceModel(std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel>
+        void SetDeviceModel(std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel>
                            deviceModel);
+
+        // Device driver
 
         M60::SpiService::ISpiDeviceDriver& GetSpiDeviceDriver();
 
@@ -113,15 +122,20 @@ using M00::Tasks::SpiTask;
             std::unique_ptr<M60::SpiService::MicroSdCardDeviceDriver>
                 deviceDriver);
 
-        M60::SpiService::SpiTaskDeviceDriversDelegate& 
-        GetTaskDeviceDriversDelegate();
+        // Device drivers delegate
+
+        M60::SpiService::SpiTaskDeviceDriversDelegate& GetTaskDeviceDriversDelegate();
 
         void SetTaskDeviceDriversDelegate(
             std::unique_ptr<M60::SpiService::SpiTaskDeviceDriversDelegate> 
                 taskDeviceDriversDelegate);
 
     private:
+        // Task
+
         std::unique_ptr<SpiTask> _task;
+
+        // Messages
 
         std::unique_ptr<M30::Spi::SpiInputQueue> _inputQueue;
 
@@ -135,13 +149,21 @@ using M00::Tasks::SpiTask;
 
         std::unique_ptr<M40::SpiService::SpiOutputQueueReader> _outputQueueReader;
 
+        // Domain model
+
         std::unique_ptr<M40::SpiService::MicroSdCardDomainModel> _model;
 
+        // Device model
+
         std::unique_ptr<M50::SpiService::MicroSdCardDeviceModel> _deviceModel;
+
+        // Device drivers
 
         std::unique_ptr<M60::SpiService::SpiDeviceDriver> _spiDeviceDriver;
 
         std::unique_ptr<M60::SpiService::MicroSdCardDeviceDriver> _deviceDriver;
+
+        // Device drivers delegate
 
         std::unique_ptr<M60::SpiService::SpiTaskDeviceDriversDelegate> _taskDeviceDriversDelegate;
     };

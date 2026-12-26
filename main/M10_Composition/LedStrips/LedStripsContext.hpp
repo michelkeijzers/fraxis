@@ -67,11 +67,15 @@ class LedStripsContext
 
         ~LedStripsContext();
 
+        // Tasks
+
         void Initialize();
 
         LedStripsTask& GetTask();
 
         void SetTask(std::unique_ptr<LedStripsTask> task);
+
+        // Messages
 
         M30::LedStrips::LedStripsQueue& GetQueue();
 
@@ -86,8 +90,11 @@ class LedStripsContext
 
         M40::LedStrips::LedStripsDomainModel& GetModel();
 
-        void
-        SetModel(std::unique_ptr<M40::LedStrips::LedStripsDomainModel> model);
+        // Domain model
+
+        void SetModel(std::unique_ptr<M40::LedStrips::LedStripsDomainModel> model);
+
+        // Device model
 
         M50::IDeviceModel& GetDeviceModel();
 
@@ -95,6 +102,8 @@ class LedStripsContext
 
         void SetDeviceModel(
             std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel);
+
+        // Device driver
 
         M60::Ws28xx::Ws2812Rmt& GetWs2812Rmt();
 
@@ -105,6 +114,8 @@ class LedStripsContext
         void SetDeviceDriver(
             std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver);
 
+        // Drivers delegate
+
         M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& 
         GetTaskDeviceDriversDelegate();
 
@@ -113,7 +124,11 @@ class LedStripsContext
                 taskDeviceDriversDelegate);
 
     private:
+        // Task
+
         std::unique_ptr<LedStripsTask> _task;
+
+        // Messages
 
         std::unique_ptr<M30::LedStrips::LedStripsQueue> _queue;
 
@@ -121,13 +136,21 @@ class LedStripsContext
 
         std::unique_ptr<M40::LedStrips::LedStripsQueueReader> _queueReader;
 
+        // Domain model
+
         std::unique_ptr<M40::LedStrips::LedStripsDomainModel> _model;
 
+        // Device model
+
         std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> _deviceModel;
+
+        // Device driver
 
         std::unique_ptr<M60::Ws28xx::Ws2812Rmt> _ws2812Rmt;
 
         std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _deviceDriver;
+
+        // Drivers delegate
 
         std::unique_ptr<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>
             _taskDeviceDriversDelegate;

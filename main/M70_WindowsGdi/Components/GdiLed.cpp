@@ -61,7 +61,7 @@ namespace M70::Components
     void GdiLed::SetDeviceModel(
         M50::I2c::IMcp23017DeviceModel& deviceModel)
     {
-        _deviceModel =& deviceModel;
+        _deviceModel = &deviceModel;
     }
 
     uint16_t GdiLed::D(

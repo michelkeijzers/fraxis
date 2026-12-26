@@ -22,7 +22,7 @@ namespace M40::PassiveBuzzer
 {
     class PassiveBuzzerQueueReader;
     class PassiveBuzzerDomainModel;
-} // namespace M40::PassiveBuzzer
+}
 
 namespace M50
 {
@@ -56,6 +56,8 @@ using M00::Tasks::PassiveBuzzerTask;
 
         ~PassiveBuzzerContext() = default;
 
+        // Task 
+
         void Initialize();
 
         PassiveBuzzerTask& GetTask();
@@ -64,8 +66,9 @@ using M00::Tasks::PassiveBuzzerTask;
 
         M30::PassiveBuzzer::PassiveBuzzerQueue& GetQueue();
 
-        void
-        SetQueue(std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> queue);
+        // Messages
+
+        void SetQueue(std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> queue);
 
         void SetRtosQueue(std::unique_ptr<M81::RtosQueue::RtosQueue> queue);
 
@@ -75,11 +78,13 @@ using M00::Tasks::PassiveBuzzerTask;
             std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader>
                 queueReader);
 
+        // Domain model
+
         M40::PassiveBuzzer::PassiveBuzzerDomainModel& GetModel();
 
-        void
-        SetModel(std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel>
-                     model);
+        void SetModel(std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel> model);
+
+        // Device model
 
         M50::IDeviceModel& GetDeviceModel();
 
@@ -90,11 +95,15 @@ using M00::Tasks::PassiveBuzzerTask;
             std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>
                 deviceModel);
 
+        // Device driver
+
         M60::PassiveBuzzer::PassiveBuzzerDeviceDriver& GetDeviceDriver();
 
         void SetDeviceDriver(
             std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>
                 deviceDriver);
+
+        // Device drivers delegate
 
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
             GetTaskDeviceDriversDelegate();
@@ -105,7 +114,11 @@ using M00::Tasks::PassiveBuzzerTask;
                 taskDeviceDriversDelegate);
 
     private:
+        // Task
+
         std::unique_ptr<PassiveBuzzerTask> _task;
+
+        // Messages
 
         std::unique_ptr<M30::PassiveBuzzer::PassiveBuzzerQueue> _queue;
 
@@ -114,13 +127,19 @@ using M00::Tasks::PassiveBuzzerTask;
         std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerQueueReader>
             _queueReader;
 
+        // Domain model
+
         std::unique_ptr<M40::PassiveBuzzer::PassiveBuzzerDomainModel> _model;
 
         std::unique_ptr<M50::PassiveBuzzer::PassiveBuzzerDeviceModel>
             _deviceModel;
 
+        // Device driver
+
         std::unique_ptr<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>
             _deviceDriver;
+
+        // Device drivers delegate
 
         std::unique_ptr<
             M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>

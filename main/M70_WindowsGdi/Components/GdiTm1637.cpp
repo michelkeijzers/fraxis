@@ -44,7 +44,7 @@ namespace M70::Components
     void GdiTm1637::SetDeviceModel(
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& deviceModel)
     {
-        _deviceModel =& deviceModel;
+        _deviceModel = &deviceModel;
     }
 
     uint16_t GdiTm1637::D(

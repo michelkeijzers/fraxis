@@ -53,13 +53,13 @@ namespace M20::Applications
 
     /* static */ void ApplicationsInfo::SetAssert(M90::Assert::IAssert& assert)
     {
-        _assert =& assert;
+        _assert = &assert;
     }
 
     /* static */ void ApplicationsInfo::SetNvsApplicationsInfo(
         M20::Nvs::NvsApplicationsInfo& applicationsInfo)
     {
-        _nvsApplicationsInfo =& applicationsInfo;
+        _nvsApplicationsInfo = &applicationsInfo;
     }
 
     /* static */ uint16_t ApplicationsInfo::GetNumberOfApplications()

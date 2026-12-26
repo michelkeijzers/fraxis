@@ -44,7 +44,7 @@ namespace M70::Components
     void GdiLedStrips::SetDeviceModel(
         M50::Ws28xx::IWs28xxDeviceModel& deviceModel)
     {
-        _deviceModel =& deviceModel;
+        _deviceModel = &deviceModel;
     }
 
     void GdiLedStrips::CreateBrushes()

@@ -25,7 +25,7 @@ namespace M20::Applications
 
     void Send::SetQueueWriters(QueueWriters& queueWriters)
     {
-        _queueWriters =& queueWriters;
+        _queueWriters = &queueWriters;
     }
 
     void Send::Led(M30::Types::ELedId ledId, bool state)

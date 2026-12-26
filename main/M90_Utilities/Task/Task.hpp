@@ -54,7 +54,7 @@ namespace M90::Task
         M90::Log::ILog& GetLog() const;
 
     private:
-        M81::RtosTask::IRtosTask* _rtosTask;
+        M81::RtosTask::IRtosTask* _rtosTask = nullptr;
 
         M90::Assert::IAssert& _assert;
 

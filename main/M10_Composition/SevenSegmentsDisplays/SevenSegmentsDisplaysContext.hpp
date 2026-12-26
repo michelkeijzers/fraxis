@@ -65,11 +65,15 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
 
         ~SevenSegmentsDisplaysContext();
 
+        // Task
+
         void Initialize();
 
         SevenSegmentsDisplaysTask& GetTask();
 
         void SetTask(std::unique_ptr<SevenSegmentsDisplaysTask> task);
+
+        // Messages
 
         M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& GetQueue();
 
@@ -84,6 +88,8 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
             std::unique_ptr<M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader>
                 queueReader);
 
+        // Domain models
+
         M40::SevenSegmentsDisplays::Tm1637DomainModel& GetModel(M30::Types::ETm1637Id tm1637Id);
 
         M40::SevenSegmentsDisplays::Tm1637DomainModelArray& GetModels();
@@ -92,21 +98,25 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
             M30::Types::ETm1637Id tm1637id,
             std::unique_ptr<M40::SevenSegmentsDisplays::Tm1637DomainModel> model);
 
+        // Device model
+
         M50::IDeviceModel& GetDeviceModel(M30::Types::ETm1637Id tm1637id);
 
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& 
-        GetTm1637DeviceModel(M30::Types::ETm1637Id tm1637id);
+            GetTm1637DeviceModel(M30::Types::ETm1637Id tm1637id);
 
         M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& 
-        GetTm1637DeviceModels();
+            GetTm1637DeviceModels();
 
         void SetDeviceModel(
             M30::Types::ETm1637Id tm1637id,
             std::unique_ptr<M50::SevenSegmentsDisplays::Tm1637DeviceModel>
                 deviceModel);
 
+        // Device driver
+
         M60::SevenSegmentsDisplays::ITm1637DeviceDriver& 
-        GetDeviceDriver(M30::Types::ETm1637Id tm1637id);
+            GetDeviceDriver(M30::Types::ETm1637Id tm1637id);
 
         M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray& GetDeviceDrivers();
 
@@ -114,6 +124,8 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
             M30::Types::ETm1637Id tm1637id,
             std::unique_ptr<M60::SevenSegmentsDisplays::Tm1637DeviceDriver>
                 deviceDriver);
+
+        // Devicei drivers delegate
 
         M60::SevenSegmentsDisplays::
             SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
@@ -124,7 +136,11 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
                 SevenSegmentsDisplaysTaskDeviceDriversDelegate> taskDeviceDriversDelegate);
 
     private:
+        // Task
+
         std::unique_ptr<SevenSegmentsDisplaysTask> _task;
+
+        // Messages
 
         std::unique_ptr<M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue>
             _queue;
@@ -134,11 +150,19 @@ using M00::Tasks::SevenSegmentsDisplaysTask;
         std::unique_ptr<
             M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader> _queueReader;
 
+        // Domain model
+
         M40::SevenSegmentsDisplays::Tm1637DomainModelArray _models;
+
+        // Device model
 
         M50::SevenSegmentsDisplays::Tm1637DeviceModelArray _deviceModels;
 
+        // Device driver
+
         M60::SevenSegmentsDisplays::Tm1637DeviceDriverArray _deviceDrivers;
+
+        // Device drivers delegate
 
         std::unique_ptr<M60::SevenSegmentsDisplays::
             SevenSegmentsDisplaysTaskDeviceDriversDelegate> _taskDeviceDriversDelegate;

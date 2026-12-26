@@ -68,7 +68,7 @@ namespace M60::I2c
     void Lcd2004DeviceDriver::SetRtosTask(
         M81::RtosTask::IRtosTask& rtosTask)
     {
-        _rtosTask =& rtosTask;
+        _rtosTask = &rtosTask;
     }
 
     I2c::II2cDeviceDriver& Lcd2004DeviceDriver::GetI2cDeviceDriver()

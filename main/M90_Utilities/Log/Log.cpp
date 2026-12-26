@@ -44,8 +44,8 @@ namespace M90::Log
         M30::Diagnostics::DiagnosticsQueue& diagnosticsQueue,
         M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter)
     {
-        _diagnosticsQueue =& diagnosticsQueue;
-        _diagnosticsQueueWriter =& diagnosticsQueueWriter;
+        _diagnosticsQueue = &diagnosticsQueue;
+        _diagnosticsQueueWriter = &diagnosticsQueueWriter;
     }
 
     void Log::Entry(

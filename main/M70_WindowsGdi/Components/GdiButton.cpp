@@ -76,7 +76,7 @@ namespace M70::Components
     void GdiButton::SetDeviceDriver(
         M60::I2c::IMcp23017DeviceDriver& deviceDriver)
     {
-        _deviceDriver =& deviceDriver;
+        _deviceDriver = &deviceDriver;
     }
 
     uint16_t GdiButton::D(

@@ -51,6 +51,8 @@ using M00::Tasks::DiagnosticsTask;
 
         void SetTask(std::unique_ptr<DiagnosticsTask> task);
 
+        // Messages
+
         M30::Diagnostics::DiagnosticsQueue& GetQueue();
 
         void
@@ -66,17 +68,23 @@ using M00::Tasks::DiagnosticsTask;
 
         void SetQueueWriter(std::unique_ptr<DiagnosticsQueueWriter> queueWriter);
 
+        // Diagnostics Specific
+
         DiagnosticsManager& GetDiagnosticsManager();
 
         void SetDiagnosticsManager(
             std::unique_ptr<DiagnosticsManager> diagnosticsManager);
-
+                
         WatchDog& GetWatchDog();
 
         void SetWatchDog(std::unique_ptr<WatchDog> watchDog);
 
     private:
+        // Task
+
         std::unique_ptr<DiagnosticsTask> _task;
+
+        // Messages
 
         std::unique_ptr<M30::Diagnostics::DiagnosticsQueue> _queue;
 
@@ -85,6 +93,8 @@ using M00::Tasks::DiagnosticsTask;
         std::unique_ptr<DiagnosticsQueueReader> _queueReader;
 
         std::unique_ptr<DiagnosticsQueueWriter> _queueWriter;
+
+        // Diagnostics Specific
 
         std::unique_ptr<DiagnosticsManager> _diagnosticsManager;
 

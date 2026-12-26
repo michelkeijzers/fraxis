@@ -33,7 +33,7 @@ namespace M60::I2c
     void Ds3231DeviceDriver::SetRtosTask(
         M81::RtosTask::IRtosTask& rtosTask)
     {
-        _rtosTask =& rtosTask;
+        _rtosTask = &rtosTask;
     }
 
     void Ds3231DeviceDriver::Initialize()
