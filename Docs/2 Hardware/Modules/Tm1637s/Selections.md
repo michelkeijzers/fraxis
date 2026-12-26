@@ -1,4 +1,4 @@
-# TM1637s SELECTION
+# TM1637s SELECTIONS
 
 ## Goal
 
@@ -30,4 +30,8 @@ Option 2.
 The 6 digits displays will typically be used for the score for each player, giving a value of `0` - `999,999`.
 The 4 digit central display will have a colon so a time between `00:00` and `23:59` can be displayed.
 
+Also, instead of the normal small digits, for players able to see the digits clearly, larger displays are used: 0.56" instead of 0.36".
+
 ## Consequences
+
+- Because of bigger displays, more enclosure top plate space is needed.
