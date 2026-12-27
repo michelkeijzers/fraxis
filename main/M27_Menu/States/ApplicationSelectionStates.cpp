@@ -6,7 +6,7 @@
 #include "ApplicationSelectionStates.hpp"
 #include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"
-#include "../../M20_Applications/Nvs/NvsSettings.hpp"
+#include "../../M20_Applications/Nvs/INvsQueries.hpp"
 #include "../../M80_Services/RandomService/RandomService.hpp"
 #include "../../M90_Utilities/Math/MathUtilities.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
@@ -18,16 +18,19 @@ namespace M27::States
     using M20::Applications::ApplicationsInfo;
 
     ApplicationSelectionStates::ApplicationSelectionStates(
-        M90::Assert::IAssert& assert,
-	    States& states,
-        ApplicationsManager& applicationsManager,
-        M80::RandomService::IRandomService& randomService)
+        States& states,
+        M20::Nvs::INvsQueries& nvsQueries,
+        M80::RandomService::IRandomService& randomService,
+        M90::Assert::IAssert& assert)
     :
-        _assert(assert),
-	    _states(states),
-        _applicationsManager(applicationsManager),
-        _randomService(randomService)
+        _nvsQueries(nvsQueries),
+        _states(states),
+        _selectableApplicationIndices({}),
+        _selectableTags({}),
+        _randomService(randomService),
+        _assert(assert)
     {
+        // No functionality required.
     }
 
     std::vector<Application::ETag> ApplicationSelectionStates::GetSelectableTags() const
@@ -42,26 +45,24 @@ namespace M27::States
 
     uint16_t ApplicationSelectionStates::GetSelectedApplicationIndex() const
     {
-        return _applicationsManager.GetNvsSettings().GetLastSelectedApplicationIndex();
+        return _nvsQueries.GetLastSelectedApplicationIndex();
     }
 
     void ApplicationSelectionStates::SetSelectedApplicationIndex(
         uint16_t index)
     {
-        _applicationsManager.GetNvsSettings().SetLastSelectedApplicationIndex(index);
+        _nvsQueries.SetLastSelectedApplicationIndex(index);
     }
 
     ApplicationSelectionStates::EViewMode ApplicationSelectionStates::GetSelectedViewMode() const
     {
-        return static_cast<EViewMode>(
-            _applicationsManager.GetNvsSettings().GetLastSelectedViewModeIndex());
+        return static_cast<EViewMode>(_nvsQueries.GetLastSelectedViewModeIndex());
     }
 
     void ApplicationSelectionStates::SetSelectedViewMode(
         EViewMode selectedViewMode)
     {
-        _applicationsManager.GetNvsSettings().SetLastSelectedViewModeIndex(
-            static_cast<uint8_t>(selectedViewMode));
+        _nvsQueries.SetLastSelectedViewModeIndex(static_cast<uint8_t>(selectedViewMode));
     }
 
     void ApplicationSelectionStates::ModifySelectedViewMode(
@@ -74,31 +75,29 @@ namespace M27::States
         const int wrapped = ((current + delta) % count + count) % count;
         const auto applicationViewModeIndex = static_cast<uint8_t>(wrapped);
 
-        _applicationsManager.GetNvsSettings().SetLastSelectedViewModeIndex(applicationViewModeIndex);
+        _nvsQueries.SetLastSelectedViewModeIndex(applicationViewModeIndex);
     }
 
     uint8_t ApplicationSelectionStates::GetSelectedTagIndex() const
     {
-        return _applicationsManager.GetNvsSettings().GetLastSelectedTagIndex();
+        return _nvsQueries.GetLastSelectedTagIndex();
     }
 
     void ApplicationSelectionStates::SetSelectedTagIndex(
         uint8_t selectedTagIndex)
     {
-        _applicationsManager.GetNvsSettings().SetLastSelectedTagIndex(selectedTagIndex);
+        _nvsQueries.SetLastSelectedTagIndex(selectedTagIndex);
     }
 
     Application::EType ApplicationSelectionStates::GetSelectedApplicationType() const
     {
-        return static_cast<Application::EType>(
-            _applicationsManager.GetNvsSettings().GetLastSelectedApplicationTypeIndex());
+        return static_cast<Application::EType>(_nvsQueries.GetLastSelectedApplicationTypeIndex());
     }
 
     void ApplicationSelectionStates::SetSelectedApplicationType(
         Application::EType applicationType)
     {
-        _applicationsManager.GetNvsSettings().SetLastSelectedApplicationTypeIndex(
-            static_cast<uint8_t>(applicationType));
+        _nvsQueries.SetLastSelectedApplicationTypeIndex(static_cast<uint8_t>(applicationType));
     }
 
     void ApplicationSelectionStates::ModifySelectedApplicationType(
@@ -111,7 +110,7 @@ namespace M27::States
         const int wrapped = ((current + delta) % count + count) % count;
         const auto applicationTypeIndex = static_cast<uint8_t>(wrapped);
 
-        _applicationsManager.GetNvsSettings().SetLastSelectedApplicationTypeIndex(applicationTypeIndex);
+        _nvsQueries.SetLastSelectedApplicationTypeIndex(applicationTypeIndex);
     }
 
     void ApplicationSelectionStates::FilterSelectableTags()

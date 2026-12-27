@@ -8,17 +8,15 @@
 #include "../../M30_Messages/Types.hpp"
 #include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
-#include "../ApplicationsManager.hpp"
 
 namespace M20::Queues
 {
     SpiOutputQueueWriter::SpiOutputQueueWriter(
         M90::Assert::IAssert& assert, M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        M30::Spi::SpiOutputQueue& spiOutputQueue,
-        ApplicationsManager& applicationsManager)
-        : M30::QueueProcessor(assert, log, stringUtilities),
-          _applicationsManager(applicationsManager)
+        M30::Spi::SpiOutputQueue& spiOutputQueue)
+    :
+        M30::QueueProcessor(assert, log, stringUtilities)
     {
         SetQueue(spiOutputQueue);
     }

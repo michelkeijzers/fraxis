@@ -4,13 +4,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "MenuApplication.hpp"
-#include "../M20_Applications/ApplicationsManager.hpp"
+#include "Renderer/Renderer.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
 
 namespace M27
 {
+    namespace Renderer
+    {
+        class IStatesRenderer;
+    }
+
     using M20::Applications::Send;
 
     // Name "MENU"
@@ -18,19 +23,23 @@ namespace M27
         {'M', 'E', 'N', 'U', '\0'}; 
 
     MenuApplication::MenuApplication(
+        M20::Applications::IsMenuActiveQuery isMenuActiveQuery,
+        M20::Applications::Send& send,
+        M27::Renderer::IRenderer& renderer,
+        M27::States::States& states,
         M80::RandomService::IRandomService& randomService,
-        M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::Math::IMathUtilities& mathUtilities,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities,
-        M20::ApplicationsManager& applicationsManager)
+        M90::String::IStringUtilities& stringUtilities)
     :   
-        Application(M20::Applications::EApplicationId::Menu, randomService, stringUtilities, applicationsManager),
-        _applicationsManager(applicationsManager),
-        _states(randomService, assert, mathUtilities, timeUtilities, applicationsManager),
-        _renderer(assert, containerUtilities, stringUtilities, applicationsManager, _states)
+        Application(
+            M20::Applications::EApplicationId::Menu,
+            send,
+            randomService, 
+            stringUtilities),
+        _isMenuActiveQuery(isMenuActiveQuery),
+        _states(states),
+        _renderer(renderer)
     {
+        // No functionality required.
     }
 
     States::States& MenuApplication::GetStates()
@@ -116,12 +125,13 @@ namespace M27
 
         if (_renderer.IsDirty() || alwaysRender)
         {
-            if (_applicationsManager.IsMenuApplicationActive())
+            if (_isMenuActiveQuery())
             {
                 return;
             }
 
-            std::array<std::string, Renderer::Renderer::NUMBER_OF_LINES> result = _renderer.GetCurrentResult();
+            std::array<std::string, Renderer::Renderer::NUMBER_OF_LINES> result = 
+                _renderer.GetCurrentResult();
             Send& send = GetSend();
             for (uint8_t index = 0; index < Renderer::Renderer::NUMBER_OF_LINES; index++)
             {

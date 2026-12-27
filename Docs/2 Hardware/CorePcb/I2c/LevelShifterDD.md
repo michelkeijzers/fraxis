@@ -59,7 +59,4 @@ The sink current is just below the 3mA for standard I2c limits, but margin is lo
 
 No additional pull-ups are needed for the 5V lines for SDA and SCL.
 
-## Basic components selection design decisions:
-
-See  for using resistor arrays/networks.
 See [I2C Level Shifter Transistor DD](I2cLevelShifterTransistorDD.md) for the transistor selection.

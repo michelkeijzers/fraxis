@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "IRenderer.hpp"
 #include "../States/States.hpp"
 #include "StatesRenderer.hpp"
 #include <cstdint>
@@ -18,11 +19,6 @@ namespace M20
     class ApplicationsManager;
 }
 
-namespace M27::Renderer
-{
-    using M20::ApplicationsManager;
-}
-
 namespace M90::String
 {
     class IStringUtilities;
@@ -30,39 +26,29 @@ namespace M90::String
 
 namespace M27::Renderer
 {
-    class StatesRenderer;
+    class IStatesRenderer;
 
-    class Renderer
+    class Renderer : public IRenderer
     {
     public:
         static constexpr uint8_t NUMBER_OF_LINES = 4;
 
         Renderer(
+            IStatesRenderer& statesRenderer,
             M90::Assert::IAssert& assert,
-            M90::Container::IContainerUtilities& containerUtilities,
             M90::String::IStringUtilities& stringUtilities,
-            const ApplicationsManager& applicationsManager,
+            const M20::ApplicationsManager& applicationsManager,
             M27::States::States& states);
 
-        std::array<std::string, NUMBER_OF_LINES> Render();
+        std::array<std::string, NUMBER_OF_LINES> Render() override;
 
-        [[nodiscard]] bool IsDirty() const;
+        [[nodiscard]] bool IsDirty() const override;
 
-        [[nodiscard]] std::string_view GetCurrentApplicationName() const;
-
-        [[nodiscard]] std::array<std::string, NUMBER_OF_LINES> GetCurrentResult() const;
-
-        void SetCurrentResultLine(
-            uint8_t lineIndex,
-            std::string_view lineText);
-
-        void AppendToCurrentResultLine(
-            uint8_t lineIndex,
-            std::string_view lineText);
+        [[nodiscard]] std::array<std::string, NUMBER_OF_LINES> GetCurrentResult() const override;
 
         void RenderItems(
             std::span<const std::string_view> stringsToShow,
-            uint16_t selectedIndex);
+            uint16_t selectedIndex) override;
 
     private:
         M90::Assert::IAssert& _assert;
@@ -91,12 +77,13 @@ namespace M27::Renderer
         [[nodiscard]] uint32_t GetHighscoreValue(
             uint8_t index) const;
 
-        StatesRenderer _statesRenderer;
+        IStatesRenderer& _statesRenderer;
 
         std::array<std::string, NUMBER_OF_LINES> _lines;
 
         // NOLINTBEGIN(cppcoreguidelines-avoid-const-or-ref-data-members)
-        const ApplicationsManager& _applicationsManager;
+        const M20::ApplicationsManager& _applicationsManager;
+
         M27::States::States& _states;
         // NOLINTEND(cppcoreguidelines-avoid-const-or-ref-data-members)
 

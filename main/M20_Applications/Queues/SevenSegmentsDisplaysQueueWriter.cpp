@@ -10,18 +10,15 @@
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
-#include "../ApplicationsManager.hpp"
 
 namespace M20::Queues
 {
     SevenSegmentsDisplaysQueueWriter::SevenSegmentsDisplaysQueueWriter(
         M90::Assert::IAssert& assert, M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-           & sevenSegmentsDisplaysQueue,
-        ApplicationsManager& applicationsManager)
-        : M30::QueueProcessor(assert, log, stringUtilities),
-          _applicationsManager(applicationsManager)
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue)
+    :
+        M30::QueueProcessor(assert, log, stringUtilities)
     {
         SetQueue(sevenSegmentsDisplaysQueue);
     }

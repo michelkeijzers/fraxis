@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "../../M20_Applications/ApplicationCommandsResolver.hpp"
 #include <chrono>
 #include <cstdint>
 
@@ -28,7 +29,7 @@ namespace M27::States
     {
     public:
         explicit SettingsStates(
-            ApplicationsManager& applicationsManager,
+            M20::ApplicationCommandsResolver applicationCommandsResolver,
             M90::Time::ITimeUtilities& timeUtilities);
 
         SettingsStates(
@@ -50,7 +51,9 @@ namespace M27::States
     private:
         const std::chrono::microseconds NVS_SYNC_TIME = std::chrono::microseconds(10'000'000);
 
-        ApplicationsManager& _applicationsManager;
+        bool _initialized;
+
+        M20::ApplicationCommandsResolver _applicationCommandsResolver;
 
         std::chrono::microseconds _timeSinceNvsSync;
 

@@ -3,7 +3,9 @@
 // @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
 
+#include "Applications/ApplicationsInfo.hpp"
 #include "ApplicationsTask.hpp"
+#include "ApplicationsManager.hpp"
 #include "../M80_Services/RandomService/IRandomService.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp"
@@ -25,6 +27,7 @@ namespace M20
     using M20::Queues::SpiOutputQueueWriter;
 
     ApplicationsTask::ApplicationsTask(
+        M20::ApplicationsManager& applicationsManager,
         M30::I2c::I2cInputQueue& i2cInputQueue,
         M30::I2c::I2cOutputQueue& i2cOutputQueue,
         M30::LedStrips::LedStripsQueue& ledStripsQueue,
@@ -34,56 +37,108 @@ namespace M20
         M30::Spi::SpiInputQueue& spiInputQueue,
         M30::Spi::SpiOutputQueue& spiOutputQueue,
         M80::NvsService::INvsService& nvsService,
-        M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::Log::ILog& log, M90::Math::IMathUtilities& mathUtilities,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities)
-        : Task(assert, log), _assert(assert),
-          _applicationsManager(randomService, assert, containerUtilities,
-                               mathUtilities, stringUtilities, timeUtilities),
-          _i2cInputQueue(i2cInputQueue),
-          _i2cInputQueueReader(assert, log, stringUtilities, i2cInputQueue,
-                               _applicationsManager),
-          _i2cOutputQueue(i2cOutputQueue),
-          _i2cOutputQueueWriter(assert, log, stringUtilities, i2cOutputQueue,
-                                _applicationsManager),
-          _passiveBuzzerQueue(passiveBuzzerQueue),
-          _passiveBuzzerQueueWriter(assert, log, stringUtilities,
-                                    passiveBuzzerQueue, _applicationsManager),
-          _sevenSegmentsDisplaysQueue(sevenSegmentsDisplaysQueue),
-          _sevenSegmentsDisplaysQueueWriter(assert, log, stringUtilities,
-                                            sevenSegmentsDisplaysQueue,
-                                            _applicationsManager),
-          _spiInputQueue(spiInputQueue),
-          _spiInputQueueReader(assert, log, stringUtilities, spiInputQueue,
-                               _applicationsManager),
-          _spiOutputQueue(spiOutputQueue),
-          _spiOutputQueueWriter(assert, log, stringUtilities, spiOutputQueue,
-                                _applicationsManager),
-          _ledStripsQueue(ledStripsQueue),
-          _ledStripsQueueWriter(assert, log, stringUtilities, ledStripsQueue,
-                                _applicationsManager),
-          _queueWriters(_i2cOutputQueueWriter, _ledStripsQueueWriter,
-                        _passiveBuzzerQueueWriter,
-                        _sevenSegmentsDisplaysQueueWriter,
-                        _spiOutputQueueWriter),
-          _nvsSettings(nvsService, assert, log, _applicationsManager,
-                       _i2cOutputQueueWriter, _ledStripsQueueWriter,
-                       _sevenSegmentsDisplaysQueueWriter),
-          _nvsApplicationsInfo(nvsService, assert)
+        M90::Log::ILog& log,
+        M90::String::IStringUtilities& stringUtilities)
+    : 
+        Task(
+            assert, 
+            log), 
+        _assert(assert),
+        _applicationsManager(applicationsManager),
+        _i2cInputQueue(i2cInputQueue),
+        _i2cInputQueueReader(
+            assert, 
+            log, 
+            stringUtilities, 
+            i2cInputQueue,
+            _applicationsManager),
+        _i2cOutputQueue(i2cOutputQueue),
+        _i2cOutputQueueWriter(
+            assert, 
+            log, 
+            stringUtilities, 
+            i2cOutputQueue),
+        _passiveBuzzerQueue(
+            passiveBuzzerQueue),
+        _passiveBuzzerQueueWriter(
+            assert, 
+            log, 
+            stringUtilities,
+            passiveBuzzerQueue, 
+            _applicationsManager),
+        _sevenSegmentsDisplaysQueue(
+            sevenSegmentsDisplaysQueue),
+        _sevenSegmentsDisplaysQueueWriter(
+            assert, 
+            log, 
+            stringUtilities,
+            sevenSegmentsDisplaysQueue),
+        _spiInputQueue(
+            spiInputQueue),
+        _spiInputQueueReader(
+            assert, 
+            log, 
+            stringUtilities, 
+            spiInputQueue),
+        _spiOutputQueue(spiOutputQueue),
+        _spiOutputQueueWriter(
+            assert, 
+            log, 
+            stringUtilities, 
+            spiOutputQueue),
+        _ledStripsQueue(
+            ledStripsQueue),
+        _ledStripsQueueWriter(
+            assert, 
+            log, 
+            stringUtilities,
+            ledStripsQueue),
+        _queueWriters(
+            _i2cOutputQueueWriter, 
+            _ledStripsQueueWriter,
+            _passiveBuzzerQueueWriter,
+            _sevenSegmentsDisplaysQueueWriter,
+            _spiOutputQueueWriter),
+        _nvsSettings(
+            nvsService,
+            assert,
+            log,
+            _i2cOutputQueueWriter, 
+            _ledStripsQueueWriter,
+            _sevenSegmentsDisplaysQueueWriter),
+        _nvsApplicationsInfo(
+            nvsService, 
+            assert)
     {
-        _applicationsManager.SetQueueWriters(_queueWriters);
-        _applicationsManager.SetNvsSettings(_nvsSettings);
-        _applicationsManager.SetNvsApplicationsInfo(_nvsApplicationsInfo);
+        _applicationsManager.SetQueueWriters(_queueWriters); // TODO: HANDLE BETTER
+        _applicationsManager.SetNvsApplicationsInfo(_nvsApplicationsInfo); // TODO: HANDLE BETTER
+        M20::Applications::ApplicationsInfo::SetAssert(assert);
+        M20::Applications::ApplicationsInfo::SetNvsApplicationsInfo(_nvsApplicationsInfo);
     }
 
-    void ApplicationsTask::Initialize() { _applicationsManager.Initialize(); }
+    void ApplicationsTask::Initialize() 
+    {
+        _applicationsManager.Initialize();
+    }
 
     void ApplicationsTask::Run()
     {
         _nvsSettings.Read();
+
+        M27::MenuApplication& menuApplication = _applicationsManager.GetMenuApplication();
+        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedApplicationIndex(
+            _nvsSettings.GetLastSelectedApplicationIndex());
+        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedViewMode(
+                static_cast<
+                M27::States::ApplicationSelectionStates::EViewMode>(
+                    _nvsSettings.GetLastSelectedViewModeIndex()));
+        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedApplicationType(
+                static_cast<M20::Applications::Application::EType>(
+                    _nvsSettings.GetLastSelectedApplicationTypeIndex()));
+        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedTagIndex(
+            _nvsSettings.GetLastSelectedTagIndex());
+
         _nvsApplicationsInfo.Read();
 
         while (true)

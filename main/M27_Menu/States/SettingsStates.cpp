@@ -12,10 +12,11 @@
 namespace M27::States
 {
     SettingsStates::SettingsStates(
-        ApplicationsManager& applicationsManager,
+        M20::ApplicationCommandsResolver applicationCommandsResolver,
         M90::Time::ITimeUtilities& timeUtilities)
     :
-        _applicationsManager(applicationsManager),
+        _initialized(false),
+        _applicationCommandsResolver(applicationCommandsResolver),
         _timeSinceNvsSync(timeUtilities.GetCurrentTimeInUs()),
         _timeUtilities(timeUtilities)
     {
@@ -26,10 +27,17 @@ namespace M27::States
     {
         if (std::chrono::microseconds elapsedMsSinceNvsSync =
             _timeUtilities.GetUsSince(_timeSinceNvsSync);
-            elapsedMsSinceNvsSync >= NVS_SYNC_TIME)
+           ((elapsedMsSinceNvsSync >= NVS_SYNC_TIME) || !_initialized))
         {
-            _applicationsManager.SyncNvsSettings();
-            _applicationsManager.SyncNvsApplicationsInfo();
+            if (!_applicationCommandsResolver)
+            {
+                // resolver is leeg — oorzaak 2
+                return;   // of assert
+            }
+
+            _initialized = true;
+            _applicationCommandsResolver().SyncNvsSettings();
+            _applicationCommandsResolver().SyncNvsApplicationsInfo();
         }
     }
 }

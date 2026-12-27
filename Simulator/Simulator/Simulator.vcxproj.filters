@@ -1297,6 +1297,21 @@
     <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp">
       <Filter>main\M21_Games\Pong</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IRenderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IStatesRenderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsQueries.hpp">
+      <Filter>main\M20_Applications\Nvs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp">
+      <Filter>main\M20_Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\ApplicationCommandsResolver.hpp">
+      <Filter>main\M20_Applications</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1306,90 +1321,6 @@
     <Image Include="small.ico" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\Docs\Calc.ods">
-      <Filter>Docs</Filter>
-    </None>
-    <None Include="..\..\Docs\ProjectAdmi\CountLines.powershell">
-      <Filter>Docs\ProjectAdmi</Filter>
-    </None>
-    <None Include="..\..\Docs\Fraxis.odt">
-      <Filter>Docs</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\Esp32S3PinMapping.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\FiveRowFonts.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\IrRemote.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\Menu.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\Rtos.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\SevenSegments.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\0_layers_overview.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L0_system_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L1_composition_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L2_applications_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L3_messages.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L4_domain_models_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L5_device_models_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L6_device_drivers_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L7_windows_gdi_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L7_windows_sequence.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L8_services_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\Software Design\Layers\L9_utilities_layer.puml">
-      <Filter>Docs\Software Design\Layers</Filter>
-    </None>
-    <None Include="..\..\Docs\ProjectAdmi\ProjectHistory.md">
-      <Filter>Docs\ProjectAdmi</Filter>
-    </None>
-    <None Include="..\..\Docs\ProjectAdmi\TodoList.md">
-      <Filter>Docs\ProjectAdmi</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\ApplicationData.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\ApplicationIdeas.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\Diagnostics.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\PermanentStorage.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
-    <None Include="..\..\Docs\Design Decisions\SramUsage.md">
-      <Filter>Docs\Design Decisions</Filter>
-    </None>
     <None Include="..\CMakePresets.json" />
     <None Include="..\..\main\.editorconfig">
       <Filter>main</Filter>
@@ -1746,9 +1677,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="..\..\Docs\Todo.txt">
-      <Filter>Docs</Filter>
-    </Text>
     <Text Include="..\CMakeLists.txt" />
   </ItemGroup>
 </Project>

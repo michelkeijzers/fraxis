@@ -16,11 +16,12 @@ namespace M20
     using M20::Applications::EApplicationId;
 
     ApplicationsFactory::Result ApplicationsFactory::Create(
-        EApplicationId id, ApplicationArena& arena,
+        EApplicationId id, 
+        M20::Applications::Send& send,
+        ApplicationArena& arena,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities,
-        ApplicationsManager& applicationsManager)
+        M90::String::IStringUtilities& stringUtilities)
     {
         switch (id)
         {
@@ -30,19 +31,18 @@ namespace M20
 
         case EApplicationId::Pong:
             return {new (arena.GetMemory().data()) M21::Pong::Pong(
-                        randomService, stringUtilities, applicationsManager),
+                        send, randomService, stringUtilities),
 
                    & DestroyApplication<M21::Pong::Pong>};
 
         case EApplicationId::AutoRun:
             return {new (arena.GetMemory().data()) M24::AutoRun::AutoRun(
-                        randomService, stringUtilities, applicationsManager),
+                        send, randomService, stringUtilities),
 
                    & DestroyApplication<M24::AutoRun::AutoRun>};
 
         default:
-            assert.Fail(M30::Types::ETaskId::ApplicationsTask,
-                        "Illegal EApplicationId");
+            assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Illegal EApplicationId");
         }
 
         return {nullptr, nullptr};

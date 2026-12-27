@@ -4,21 +4,26 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Application.hpp"
+#include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M90_Utilities/String/IStringUtilities.hpp"
-#include "../ApplicationsManager.hpp"
 
 namespace M20::Applications
 {
-    Application::Application(EApplicationId applicationId,
-                             M80::RandomService::IRandomService& randomService,
-                             M90::String::IStringUtilities& stringUtilities,
-                             ApplicationsManager& applicationsManager)
-        : _applicationId(applicationId), _randomService(randomService),
-          _stringUtilities(stringUtilities),
-          _applicationsManager(applicationsManager),
-          _state(IApplication::EState::Idle), _isFavorite(false),
-          _numberOfStarts(0), _lastStartTime(0)
+    Application::Application(
+        EApplicationId applicationId,
+        Send& send,
+        M80::RandomService::IRandomService& randomService,
+        M90::String::IStringUtilities& stringUtilities)
+    :
+        _applicationId(applicationId), 
+        _send(send),
+        _randomService(randomService),
+        _stringUtilities(stringUtilities),
+        _state(IApplication::EState::Idle), 
+        _isFavorite(false),
+        _numberOfStarts(0), 
+        _lastStartTime(0)
     {
         // No functionality required.
     }
@@ -28,12 +33,10 @@ namespace M20::Applications
         return _randomService;
     }
 
-    ApplicationsManager& Application::GetApplicationsManager()
+    Send& Application::GetSend()
     {
-        return _applicationsManager;
+        return _send;
     }
-
-    Send& Application::GetSend() { return _applicationsManager.GetSend(); }
 
     bool Application::IsFavorite() const { return _isFavorite; }
 

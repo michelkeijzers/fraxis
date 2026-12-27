@@ -12,11 +12,6 @@ namespace M30::Spi
     class SpiInputQueue;
 }
 
-namespace M20
-{
-    class ApplicationsManager;
-}
-
 namespace M90::Log
 {
     class ILog;
@@ -27,18 +22,23 @@ namespace M20::Queues
     class SpiInputQueueReader : public M30::QueueProcessor
     {
     public:
-        SpiInputQueueReader(M90::Assert::IAssert& assert, M90::Log::ILog& log,
-                            M90::String::IStringUtilities& stringUtilities,
-                            M30::Spi::SpiInputQueue& spiInputQueue,
-                            M20::ApplicationsManager& applicationsManager);
+        SpiInputQueueReader(
+            M90::Assert::IAssert& assert, 
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            M30::Spi::SpiInputQueue& spiInputQueue);
 
-        SpiInputQueueReader(const SpiInputQueueReader& ) = delete;
+        SpiInputQueueReader(
+            const SpiInputQueueReader& ) = delete;
 
-        SpiInputQueueReader& operator=(const SpiInputQueueReader& ) = delete;
+        SpiInputQueueReader& operator=(
+            const SpiInputQueueReader& ) = delete;
 
-        SpiInputQueueReader(SpiInputQueueReader &&) = delete;
+        SpiInputQueueReader(
+            SpiInputQueueReader &&) = delete;
 
-        SpiInputQueueReader& operator=(SpiInputQueueReader &&) = delete;
+        SpiInputQueueReader& operator=(
+            SpiInputQueueReader &&) = delete;
 
         ~SpiInputQueueReader() override = default;
 
@@ -46,7 +46,5 @@ namespace M20::Queues
 
     private:
         M30::Spi::SpiInputQueue& GetSpiInputQueue();
-
-        M20::ApplicationsManager& _applicationsManager;
     };
 } // namespace M20::Queues

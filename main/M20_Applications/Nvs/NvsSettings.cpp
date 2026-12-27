@@ -12,7 +12,6 @@ using M00::DeviceSettings;
 #include "../../M80_Services/NvsService/INvsService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
-#include "../ApplicationsManager.hpp"
 #include "../Queues/I2cOutputQueueWriter.hpp"
 #include "../Queues/LedStripsQueueWriter.hpp"
 #include "../Queues/SevenSegmentsDisplaysQueueWriter.hpp"
@@ -36,25 +35,28 @@ namespace M20::Nvs
         "last_tag_index";
 
     NvsSettings::NvsSettings(
-        M80::NvsService::INvsService& nvsService, M90::Assert::IAssert& assert,
-        M90::Log::ILog& log, M20::ApplicationsManager& applicationsManager,
+        M80::NvsService::INvsService& nvsService, 
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog& log, 
         M20::Queues::I2cOutputQueueWriter& i2cOutputQueueWriter,
         M20::Queues::LedStripsQueueWriter& ledStripsQueueWriter,
-        M20::Queues::SevenSegmentsDisplaysQueueWriter
-           & sevenSegmentsDisplaysQueueWriter)
-        : _nvsService(nvsService), _assert(assert), _log(log),
-          _applicationsManager(applicationsManager),
-          _i2cOutputQueueWriter(i2cOutputQueueWriter),
-          _ledStripsQueueWriter(ledStripsQueueWriter),
-          _sevenSegmentsDisplaysQueueWriter(sevenSegmentsDisplaysQueueWriter),
-          _nvsVersion(DeviceSettings::NVS_VERSION), _logLevels(0),
-          _sevenSegmentsBrightness(
-              DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT),
-          _ledStripsBrightness(
-              DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT),
-          _lastSelectedApplicationIndex(0), _lastSelectedViewModeIndex(0),
-          _lastSelectedApplicationTypeIndex(0), _lastSelectedTagIndex(0)
+        M20::Queues::SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter)
+    :
+        _nvsService(nvsService), 
+        _assert(assert), 
+        _log(log),
+        _i2cOutputQueueWriter(i2cOutputQueueWriter),
+        _ledStripsQueueWriter(ledStripsQueueWriter),
+        _sevenSegmentsDisplaysQueueWriter(sevenSegmentsDisplaysQueueWriter),
+        _nvsVersion(DeviceSettings::NVS_VERSION), 
+        _logLevels(0),
+        _sevenSegmentsBrightness(DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT),
+        _ledStripsBrightness(DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT),
+        _lastSelectedApplicationIndex(0), _lastSelectedViewModeIndex(0),
+        _lastSelectedApplicationTypeIndex(0), 
+        _lastSelectedTagIndex(0)
     {
+        // No functionality required
     }
 
     void NvsSettings::Read()
@@ -148,39 +150,23 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedApplicationIndex()
     {
-        if (_nvsService.ReadUint16(LAST_SELECTED_APPLICATION_INDEX_KEY,
-                                   _lastSelectedApplicationIndex))
-        {
-            GetMenuApplication()
-                ->GetStates()
-                .GetApplicationSelectionStates()
-                .SetSelectedApplicationIndex(_lastSelectedApplicationIndex);
-        }
-        else
+        if (!_nvsService.ReadUint16(
+            LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex))
         {
             _lastSelectedApplicationIndex = 0;
             _assert.Equals(
                 M30::Types::ETaskId::System,
-                _nvsService.WriteUint16(LAST_SELECTED_APPLICATION_INDEX_KEY,
-                                        _lastSelectedApplicationIndex),
+                _nvsService.WriteUint16(
+                    LAST_SELECTED_APPLICATION_INDEX_KEY,
+                    _lastSelectedApplicationIndex),
                 ESP_OK, "Failed to write last selected application index.");
         }
     }
 
     void NvsSettings::ReadLastSelectedViewModeIndex()
     {
-        if (_nvsService.ReadUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY,
-                                  _lastSelectedViewModeIndex))
-        {
-            GetMenuApplication()
-                ->GetStates()
-                .GetApplicationSelectionStates()
-                .SetSelectedViewMode(
-                    static_cast<
-                        M27::States::ApplicationSelectionStates::EViewMode>(
-                        _lastSelectedViewModeIndex));
-        }
-        else
+        if (!_nvsService.ReadUint8(
+            LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex))
         {
             _lastSelectedViewModeIndex = 0;
             _assert.Equals(
@@ -193,17 +179,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedApplicationTypeIndex()
     {
-        if (_nvsService.ReadUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
-                                  _lastSelectedApplicationTypeIndex))
-        {
-            GetMenuApplication()
-                ->GetStates()
-                .GetApplicationSelectionStates()
-                .SetSelectedApplicationType(
-                    static_cast<M20::Applications::Application::EType>(
-                        _lastSelectedApplicationTypeIndex));
-        }
-        else
+        if (!_nvsService.ReadUint8(
+            LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex))
         {
             _lastSelectedApplicationTypeIndex = 0;
             _assert.Equals(
@@ -217,15 +194,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedTagIndex()
     {
-        if (_nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY,
+        if (!_nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY,
                                   _lastSelectedTagIndex))
-        {
-            GetMenuApplication()
-                ->GetStates()
-                .GetApplicationSelectionStates()
-                .SetSelectedTagIndex(_lastSelectedTagIndex);
-        }
-        else
         {
             _lastSelectedTagIndex = 0;
             _assert.Equals(M30::Types::ETaskId::System,
@@ -280,8 +250,7 @@ namespace M20::Nvs
         return _lastSelectedViewModeIndex;
     }
 
-    void
-    NvsSettings::SetLastSelectedViewModeIndex(uint8_t lastSelectedViewModeIndex)
+    void NvsSettings::SetLastSelectedViewModeIndex(uint8_t lastSelectedViewModeIndex)
     {
         _lastSelectedViewModeIndex = lastSelectedViewModeIndex;
     }
@@ -433,10 +402,5 @@ namespace M20::Nvs
                                                   _lastSelectedTagIndex),
                            ESP_OK, "Failed to sync last selected tag index.");
         }
-    }
-
-    M27::MenuApplication *NvsSettings::GetMenuApplication()
-    {
-        return _applicationsManager.GetMenuApplication();
     }
 } // namespace M20::Nvs

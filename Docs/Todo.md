@@ -6,10 +6,8 @@
 
 # HIGH PRIORITY
 
-- Put comment groups in builder
 - M2x interfaces
 - M10 cleanup: sort params / group < 7 using structs 
-- M10 tasks creation like queues
 
 # STORY ORDER
 

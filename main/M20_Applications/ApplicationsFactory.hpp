@@ -23,7 +23,6 @@ namespace M90::Assert
 namespace M20
 {
     class ApplicationArena;
-    class ApplicationsManager;
 
     class ApplicationsFactory
     {
@@ -34,12 +33,13 @@ namespace M20
             void (*destroyFunction)(M20::Applications::Application *) = nullptr;
         };
 
-        static Result Create(M20::Applications::EApplicationId applicationId,
-                             ApplicationArena& arena,
-                             M80::RandomService::IRandomService& randomService,
-                             M90::Assert::IAssert& assert,
-                             M90::String::IStringUtilities& stringUtilities,
-                             ApplicationsManager& applicationsManager);
+        static Result Create(
+            M20::Applications::EApplicationId applicationId,
+            M20::Applications::Send& send,
+            ApplicationArena& arena,
+            M80::RandomService::IRandomService& randomService,
+            M90::Assert::IAssert& assert,
+            M90::String::IStringUtilities& stringUtilities);
 
         template <typename T>
         static void

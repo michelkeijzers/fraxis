@@ -6,17 +6,16 @@
 #include "SpiInputQueueReader.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
-#include "../ApplicationsManager.hpp" // Keep before SPiInputQueueReader.hpp include
 
 namespace M20::Queues
 {
     SpiInputQueueReader::SpiInputQueueReader(
-        M90::Assert::IAssert& assert, M90::Log::ILog& log,
+        M90::Assert::IAssert& assert, 
+        M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        M30::Spi::SpiInputQueue& spiInputQueue,
-        ApplicationsManager& applicationsManager)
-        : M30::QueueProcessor(assert, log, stringUtilities),
-          _applicationsManager(applicationsManager)
+        M30::Spi::SpiInputQueue& spiInputQueue)
+    :
+        M30::QueueProcessor(assert, log, stringUtilities)
     {
         SetQueue(spiInputQueue);
     }

@@ -25,11 +25,11 @@ static constexpr std::array<IApplication::ETag, 3> TAGS =
 namespace M21::Pong
 {
     Pong::Pong(
+        M20::Applications::Send& send,
         M80::RandomService::IRandomService& randomService,
-        M90::String::IStringUtilities& stringUtilities,
-        ApplicationsManager& applicationsManager)
-        :
-        Game(EApplicationId::Pong, randomService, stringUtilities, applicationsManager),
+        M90::String::IStringUtilities& stringUtilities)
+    :
+        Game(EApplicationId::Pong, send, randomService, stringUtilities),
         _step(0),
         _cpTime(0),
         _player1(0),
@@ -43,7 +43,7 @@ namespace M21::Pong
             return;
         }
 
-        GetApplicationsManager().GetQueueWriters();
+        //TODO GetApplicationsManager().GetQueueWriters();
 
         Send& send = GetSend();
         using enum M30::Types::ETm1637Id;

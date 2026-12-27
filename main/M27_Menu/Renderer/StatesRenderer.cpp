@@ -4,12 +4,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "StatesRenderer.hpp"
-#include "Renderer.hpp"
 #include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
+#include "../../M27_Menu/States/States.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Container/ContainerUtilities.hpp"
 #include <cstdint>
-#include <vector>
 
 namespace M27::Renderer
 {
@@ -17,32 +16,36 @@ namespace M27::Renderer
     using M20::Applications::ApplicationsInfo;
 
     StatesRenderer::StatesRenderer(
-        Renderer& renderer,
         M27::States::States& states,
         M90::Assert::IAssert& assert,
         M90::Container::IContainerUtilities& containerUtilities)
     :
-        _renderer(renderer),
         _states(states),
+        _renderedLines({}),
+        _itemsToRender({}),
+        _renderedSelectedIndex(0),
+        _renderItems(false),
+        _substituteLine0WithApplicationName(false),
         _assert(assert),
         _containerUtilities(containerUtilities)
     {
+        // No functionality required.
     }
 
     void StatesRenderer::RenderS000()
     {
-        _renderer.SetCurrentResultLine(0, "--------------------");
-        _renderer.SetCurrentResultLine(1, "Welcome to");
-        _renderer.SetCurrentResultLine(2, "FRAXIS v0.1");
-        _renderer.SetCurrentResultLine(3, "--------------------");
+        _renderedLines[0] = "--------------------";
+        _renderedLines[1] = "Welcome to";
+        _renderedLines[2] = "FRAXIS v0.1";
+        _renderedLines[3] = "--------------------";
     }
 
     void StatesRenderer::RenderS010()
     {
-        _renderer.SetCurrentResultLine(0, "Select Type");
-        auto applicationTypeIndex = static_cast<uint8_t>(
+        _renderedLines[0] = "Select Type";
+        _renderedSelectedIndex = static_cast<uint8_t>(
             _states.GetApplicationSelectionStates().GetSelectedApplicationType());
-        const std::array<std::string_view, Application::NUMBER_OF_TYPES> applicationTypesToStrings =
+        _itemsToRender =
         { 
             "Game", 
             "Demo", 
@@ -51,18 +54,18 @@ namespace M27::Renderer
         };
         _assert.Equals(
             M30::Types::ETaskId::ApplicationsTask,
-            static_cast<uint16_t>(applicationTypesToStrings.size()), 
+            static_cast<uint16_t>(_itemsToRender.size()),
             static_cast<uint16_t>(Application::EType::Last), "S020 applicationTypesToStrings");
-        _renderer.RenderItems(applicationTypesToStrings, applicationTypeIndex);
+       
+        _renderItems = true;
     }
 
     void StatesRenderer::RenderS020()
     {
-        _renderer.SetCurrentResultLine(0, "Select View Mode");
-        auto viewModeIndex = static_cast<uint8_t>(
+        _renderedLines[0] = "Select View Mode";
+        _renderedSelectedIndex = static_cast<uint8_t>(
             _states.GetApplicationSelectionStates().GetSelectedViewMode());
-        const std::array<std::string_view, M27::States::ApplicationSelectionStates::NUMBER_OF_VIEW_MODES>
-            viewModesToStrings = 
+        _itemsToRender =
         {
             "All",
             "Recent", 
@@ -73,15 +76,16 @@ namespace M27::Renderer
             "New", 
             "Random"
         };
-        _renderer.RenderItems(viewModesToStrings, viewModeIndex);
+
+        _renderItems = true;
     }
 
     void StatesRenderer::RenderS021()
     {
-        _renderer.SetCurrentResultLine(0, "Select Tag");
-        auto selectedTagIndex = _states.GetApplicationSelectionStates().GetSelectedTagIndex();
-
-        const std::array<std::string_view, Application::NUMBER_OF_TAGS> tagToStrings =
+        _renderedLines[0] = "Select Tag";
+        
+        _renderedSelectedIndex = _states.GetApplicationSelectionStates().GetSelectedTagIndex();
+        static constexpr std::array<std::string_view, Application::NUMBER_OF_TAGS> tagToStrings =
         {
             "Arcade", 
             "Audio", 
@@ -110,18 +114,18 @@ namespace M27::Renderer
             "Vertical"
         };
 
-        std::vector<std::string_view> stringFilteredTags;
+        _itemsToRender.clear();
         for (auto tag : _states.GetApplicationSelectionStates().GetSelectableTags())
         {
-            stringFilteredTags.push_back(tagToStrings[static_cast<uint16_t>(tag)]);
+            _itemsToRender.push_back(tagToStrings[static_cast<uint16_t>(tag)]);
         }
 
-        _renderer.RenderItems(stringFilteredTags, selectedTagIndex);
+        _renderItems = true;
     }
 
     void StatesRenderer::RenderS030()
     {
-        _renderer.SetCurrentResultLine(0, "Select ");
+        _renderedLines[0] = "Select ";
 
         std::string applicationType = "";
 
@@ -150,30 +154,35 @@ namespace M27::Renderer
             break;
         }
 
-        _renderer.AppendToCurrentResultLine(0, applicationType);
+        _renderedLines[0] += " " + applicationType;
 
-        std::vector<std::string_view> applicationNames;
+        _itemsToRender.clear();
         for (uint16_t selectableApplicationIndex :
             _states.GetApplicationSelectionStates().GetSelectableApplicationIndices())
         {
-            applicationNames.push_back(ApplicationsInfo::GetNameByIndex(selectableApplicationIndex));
+            _itemsToRender.push_back(
+                ApplicationsInfo::GetNameByIndex(selectableApplicationIndex));
         }
         _states.GetApplicationSelectionStates().SortSelectableApplications();
         _assert.Equals(M30::Types::ETaskId::ApplicationsTask,
-            static_cast<uint16_t>(applicationNames.size()), 
+            static_cast<uint16_t>(_itemsToRender.size()),
             static_cast<uint16_t>(
                 _states.GetApplicationSelectionStates().GetSelectableApplicationIndices().size()),
             "S030 application names");
-        _renderer.RenderItems(
-            applicationNames, _states.GetApplicationSelectionStates().GetSelectedApplicationIndex());
+
+        _renderedSelectedIndex = 
+            _states.GetApplicationSelectionStates().GetSelectedApplicationIndex();
+
+        _renderItems = true;
     }
 
     void StatesRenderer::RenderS040()
     {
-        _renderer.SetCurrentResultLine(0, _renderer.GetCurrentApplicationName());
+        _substituteLine0WithApplicationName = true;
 
-        std::array<std::string_view, M27::States::ApplicationModesStates::NUMBER_OF_APPLICATION_MODES>
-            applicationModesToStrings =
+        std::array<
+            std::string_view, M27::States::ApplicationModesStates::NUMBER_OF_APPLICATION_MODES>
+                applicationModesToStrings =
         {
             "Start",
             "Running", 
@@ -188,12 +197,12 @@ namespace M27::Renderer
             "Reset Start Time"
         };
 
-        std::vector<std::string_view> stringFilteredApplicationModes;
+        _itemsToRender.clear();
         auto selectableApplicationModes =
             _states.GetApplicationModesStates().GetSelectableApplicationModes();
         for (auto applicationMode : selectableApplicationModes)
         {
-            stringFilteredApplicationModes.push_back(
+            _itemsToRender.push_back(
                 applicationModesToStrings[static_cast<uint16_t>(applicationMode)]);
         }
 
@@ -206,12 +215,13 @@ namespace M27::Renderer
         }
 
         // Find index.
-        auto selectedApplicationModeIndex = static_cast<uint8_t>(
+        _renderedSelectedIndex = static_cast<uint8_t>(
             _containerUtilities.FindFirstIndexOf(
                 selectableApplicationModesAsInts,
-                static_cast<int>(_states.GetApplicationModesStates().GetSelectedApplicationMode())));
+                static_cast<int>(
+                    _states.GetApplicationModesStates().GetSelectedApplicationMode())));
 
-        _renderer.RenderItems(stringFilteredApplicationModes, selectedApplicationModeIndex);
+        _renderItems = true;
     }
 
     /// @brief Format: 01234567890123456789
@@ -219,7 +229,7 @@ namespace M27::Renderer
     ///                v Next    :  9834576
     void StatesRenderer::RenderS050()
     {
-        _renderer.SetCurrentResultLine(0, "Highscores");
+        _renderedLines[0] = "Highscores";
         // NOSONAR TODO highscores
         //std::vector<std::string> lookupTable; // NOSONAR S125 Commented code
         //lookupTable.reserve(Highscores::MAX_NUMBER_OF_ENTRIES);
@@ -241,11 +251,45 @@ namespace M27::Renderer
             //lookupTable.push_back(std::move(line));
          //};
         //RenderItems(lookupTable, _states.GetSelectedHighscoreIndex());
+
+        _renderItems = true;
     }
 
     void StatesRenderer::RenderDefault()
     {
-        _renderer.SetCurrentResultLine(0, "NOT IMPLEMENTED");
-        _renderer.SetCurrentResultLine(1, "YET");
+        _renderedLines[0] = "NOT IMPLEMENTED";
+        _renderedLines[1] = "YET";
+    }
+
+    void StatesRenderer::Clear()
+    {
+        _renderItems = false;
+        _substituteLine0WithApplicationName = false;
+    }
+
+    bool StatesRenderer::GetRenderItems() const
+    {
+        return _renderItems;
+    }
+
+    std::vector<std::string_view> StatesRenderer::GetItemsToRender() const
+    {
+        return _itemsToRender;
+    }
+
+    std::string_view StatesRenderer::GetRenderedLine(
+        uint8_t lineNumber) const
+    {
+        return _renderedLines[lineNumber];
+    }
+
+    uint16_t StatesRenderer::GetRenderedSelectedIndex() const
+    {
+        return _renderedSelectedIndex;
+    }
+
+    bool StatesRenderer::GetSubstituteLine0WithApplicationName() const
+    {
+        return _substituteLine0WithApplicationName;
     }
 }

@@ -11,11 +11,6 @@
 #include "Send.hpp"
 #include <string>
 
-namespace M20
-{
-    class ApplicationsManager;
-}
-
 namespace M80::RandomService
 {
     class IRandomService;
@@ -31,10 +26,11 @@ namespace M20::Applications
     class Application : public IApplication, public M20::IEventListener
     {
     public:
-        Application(EApplicationId applicationId,
-                    M80::RandomService::IRandomService& randomService,
-                    M90::String::IStringUtilities& stringUtilities,
-                    M20::ApplicationsManager& applicationsManager);
+        Application(
+            EApplicationId applicationId,
+            Send& send,
+            M80::RandomService::IRandomService& randomService,
+            M90::String::IStringUtilities& stringUtilities);
 
         Application(const Application& ) = delete;
 
@@ -47,8 +43,6 @@ namespace M20::Applications
         ~Application() override = default;
 
         M80::RandomService::IRandomService& GetRandom();
-
-        M20::ApplicationsManager& GetApplicationsManager();
 
         [[nodiscard]] bool IsFavorite() const;
 
@@ -77,15 +71,13 @@ namespace M20::Applications
     private:
         EApplicationId _applicationId;
 
+        Send& _send;
+
         M80::RandomService::IRandomService& _randomService;
 
         M90::String::IStringUtilities& _stringUtilities;
 
-        M20::ApplicationsManager& _applicationsManager;
-
         EState _state;
-
-        // To be defined after _applicationsManager because of -w ordering
 
         bool _isFavorite;
 

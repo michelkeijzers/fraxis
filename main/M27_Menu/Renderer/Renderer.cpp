@@ -22,15 +22,15 @@ namespace M27::Renderer
     using M20::Applications::ApplicationsInfo;
 
     Renderer::Renderer(
+        IStatesRenderer& statesRenderer,
         M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
         M90::String::IStringUtilities& stringUtilities,
-        const ApplicationsManager& applicationsManager,
+        const M20::ApplicationsManager& applicationsManager,
         M27::States::States& states)
     :
         _assert(assert),
         _stringUtilities(stringUtilities),
-        _statesRenderer(*this, states, assert, containerUtilities),
+        _statesRenderer(statesRenderer),
         _applicationsManager(applicationsManager),
         _states(states),
         _previousResult({}),
@@ -44,11 +44,6 @@ namespace M27::Renderer
     {
         _previousResult = _currentResult; // Copy by value
     
-        for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
-        {
-            _currentResult[index] = "";
-        }
-
         using enum M27::States::States::EState;
         switch (_states.GetCurrentState())
         {
@@ -87,8 +82,35 @@ namespace M27::Renderer
 
         for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
         {
-            _currentResult[index] = 
-                _stringUtilities.LeftAlign(_currentResult[index], M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
+            _currentResult[index] = _statesRenderer.GetRenderedLine(index);
+        }
+
+        if (_statesRenderer.GetRenderItems())
+        {
+            for (uint8_t index = 1; index < NUMBER_OF_LINES; index++)
+            {
+                _currentResult[index] = "";
+            }
+
+            RenderItems(
+                _statesRenderer.GetItemsToRender(), _statesRenderer.GetRenderedSelectedIndex());
+        }
+
+        for (uint8_t index = 0; index < NUMBER_OF_LINES; index++)
+        {
+            if ((index == 0) && (_statesRenderer.GetSubstituteLine0WithApplicationName()))
+            {
+                _currentResult[index] = 
+                    _stringUtilities.Center(ApplicationsInfo::GetNameByIndex(
+                        _states.GetApplicationSelectionStates().GetSelectedApplicationIndex()),
+                        M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
+            }
+            else
+            {
+                _currentResult[index] = _stringUtilities.LeftAlign(
+                    _currentResult[index], M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
+            }
+
             _assert.Equals(
                 M30::Types::ETaskId::ApplicationsTask,
                 static_cast<uint8_t>(_currentResult[index].size()),
@@ -181,13 +203,6 @@ namespace M27::Renderer
         return _currentResult;
     }
 
-    std::string_view Renderer::GetCurrentApplicationName() const
-    {
-        return ApplicationsInfo::GetNameByIndex(
-            _states.GetApplicationSelectionStates().GetSelectedApplicationIndex());
-    }
-
-
     void Renderer::RenderItems(
         std::span<const std::string_view> stringsToShow,
         uint16_t selectedIndex)
@@ -259,19 +274,5 @@ namespace M27::Renderer
                     std::string(stringsToShow[static_cast<size_t>(itemIndex)]);
             }
         }
-    }
-
-    void Renderer::SetCurrentResultLine(
-        uint8_t lineIndex,
-        std::string_view lineText)
-    {
-        _currentResult[lineIndex] = lineText;
-    }
-
-    void Renderer::AppendToCurrentResultLine(
-        uint8_t lineIndex,
-        std::string_view lineText)
-    {
-        _currentResult[lineIndex] += lineText;
     }
 }

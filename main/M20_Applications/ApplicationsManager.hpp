@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "IApplicationCommands.hpp"
 #include "../M27_Menu/MenuApplication.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M40_DomainModels/I2c/IoPins/IJoystick.hpp"
@@ -17,6 +18,16 @@
 #include <cstdint>
 #include <memory>
 #include <vector>
+
+namespace M27
+{
+    class MenuApplication;
+}
+
+namespace M27::Renderer
+{
+    class IStatesRenderer;
+}
 
 namespace M80::RandomService
 {
@@ -58,7 +69,7 @@ namespace M20
 {
     class ApplicationsTask;
 
-    class ApplicationsManager : public IEventListener
+    class ApplicationsManager : public IEventListener, public IApplicationCommands
     {
     public:
         struct ApplicationInfo
@@ -68,20 +79,24 @@ namespace M20
         };
 
         ApplicationsManager(
+            M20::Applications::Send& send,
+            M20::Nvs::NvsSettings& nvsSettings,
+            M27::MenuApplication& menuApplication,
             M80::RandomService::IRandomService& randomService,
             M90::Assert::IAssert& assert,
-            M90::Container::IContainerUtilities& containerUtilities,
-            M90::Math::IMathUtilities& mathUtilities,
-            M90::String::IStringUtilities& stringUtilities,
-            M90::Time::ITimeUtilities& timeUtilities);
+            M90::String::IStringUtilities& stringUtilities);
 
-        ApplicationsManager(const ApplicationsManager& ) = delete;
+        ApplicationsManager(
+            const ApplicationsManager&) = default;
 
-        ApplicationsManager& operator=(const ApplicationsManager& ) = delete;
+        ApplicationsManager& operator=(
+            const ApplicationsManager&) = default;
 
-        ApplicationsManager(ApplicationsManager &&) = delete;
+        ApplicationsManager(
+            ApplicationsManager &&) = default;
 
-        ApplicationsManager& operator=(ApplicationsManager &&) = delete;
+        ApplicationsManager& operator=(
+            ApplicationsManager &&) = default;
 
         ~ApplicationsManager() override = default;
 
@@ -94,8 +109,6 @@ namespace M20
 
         M20::Queues::QueueWriters& GetQueueWriters();
         void SetQueueWriters(M20::Queues::QueueWriters& queueWriters);
-
-        void SetNvsSettings(M20::Nvs::NvsSettings& nvsSettings);
 
         void SetNvsApplicationsInfo(
             M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo);
@@ -113,53 +126,54 @@ namespace M20
 
         M20::IoStates::IoStates& GetIoStates();
 
-        M20::Applications::Application *GetActiveApplication();
+        M20::Applications::Application *GetActiveApplication() override;
+
         void SetActiveApplication(M20::Applications::Application& application);
 
-        [[nodiscard]] bool IsPaused() const;
+        [[nodiscard]] bool IsPaused() const override;
 
-        void StartApplication(M20::Applications::EApplicationId applicationId);
+        void StartApplication(M20::Applications::EApplicationId applicationId) override;
 
-        void PauseApplication();
+        void PauseApplication() override;
 
-        void ResumeApplication();
+        void ResumeApplication() override;
 
-        void StopApplication(M20::Applications::EApplicationId applicationId);
+        void StopApplication(M20::Applications::EApplicationId applicationId) override;
 
         M20::Nvs::NvsSettings& GetNvsSettings();
 
-        void SyncNvsSettings();
+        void SyncNvsSettings() override;
 
         M20::Nvs::NvsApplicationsInfo& GetNvsApplicationsInfo();
 
-        void SyncNvsApplicationsInfo();
+        void SyncNvsApplicationsInfo() override;
 
-        M27::MenuApplication *GetMenuApplication();
+        M27::MenuApplication& GetMenuApplication();
 
         [[nodiscard]] bool IsMenuApplicationActive() const;
 
     private:
-        M80::RandomService::IRandomService& _randomService;
+        ApplicationArena _applicationArena;
 
-        M90::Assert::IAssert& _assert;
-
-        M90::String::IStringUtilities& _stringUtilities;
-
-        M20::Applications::Send _send;
+        M20::Applications::Send& _send;
 
         M20::Queues::QueueWriters *_queueWriters = nullptr;
 
-        M20::Nvs::NvsSettings *_nvsSettings = nullptr;
+        M20::Nvs::NvsSettings& _nvsSettings;
 
         M20::Nvs::NvsApplicationsInfo *_nvsApplicationsInfo = nullptr;
 
         M20::IoStates::IoStates _ioStates;
 
-        M27::MenuApplication _menuApplication;
-
-        ApplicationArena _applicationArena;
-
         M20::Applications::Application *_activeApplication = nullptr;
+
+        M27::MenuApplication& _menuApplication;
+
+        M80::RandomService::IRandomService& _randomService;
+
+        M90::Assert::IAssert& _assert;
+
+        M90::String::IStringUtilities& _stringUtilities;
 
         bool _isPaused;
 

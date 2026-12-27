@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "INvsQueries.hpp"
 #include <string>
 
 namespace M80::NvsService
@@ -22,11 +23,6 @@ namespace M90::Log
     class ILog;
 }
 
-namespace M20
-{
-    class ApplicationsManager;
-}
-
 namespace M20::Queues
 {
     class I2cOutputQueueWriter;
@@ -41,7 +37,7 @@ namespace M27
 
 namespace M20::Nvs
 {
-    class NvsSettings
+    class NvsSettings : public INvsQueries
     {
     public:
         static const std::string NAMESPACE;
@@ -62,21 +58,25 @@ namespace M20::Nvs
 
         static const std::string LAST_SELECTED_TAG_INDEX_KEY;
 
-        NvsSettings(M80::NvsService::INvsService& nvsService,
-                    M90::Assert::IAssert& assert, M90::Log::ILog& log,
-                    M20::ApplicationsManager& applicationsManager,
-                    M20::Queues::I2cOutputQueueWriter& i2cOutputQueueWriter,
-                    M20::Queues::LedStripsQueueWriter& ledStripsQueueWriter,
-                    M20::Queues::SevenSegmentsDisplaysQueueWriter
-                       & sevenSegmentsDisplaysQueueWriter);
+        NvsSettings(
+            M80::NvsService::INvsService& nvsService,
+            M90::Assert::IAssert& assert, M90::Log::ILog& log,
+            M20::Queues::I2cOutputQueueWriter& i2cOutputQueueWriter,
+            M20::Queues::LedStripsQueueWriter& ledStripsQueueWriter,
+            M20::Queues::SevenSegmentsDisplaysQueueWriter
+                & sevenSegmentsDisplaysQueueWriter);
 
-        NvsSettings(const NvsSettings& ) = delete;
+        NvsSettings(
+            const NvsSettings& ) = delete;
 
-        NvsSettings& operator=(const NvsSettings& ) = delete;
+        NvsSettings& operator=(
+            const NvsSettings& ) = delete;
 
-        NvsSettings(NvsSettings &&) = delete;
+        NvsSettings(
+            NvsSettings &&) = delete;
 
-        NvsSettings& operator=(NvsSettings &&) = delete;
+        NvsSettings& operator=(
+            NvsSettings &&) = delete;
 
         ~NvsSettings() = default;
 
@@ -86,33 +86,38 @@ namespace M20::Nvs
 
         [[nodiscard]] uint32_t GetLogLevels() const;
 
-        void SetLogLevels(uint32_t logLevels);
+        void SetLogLevels(
+            uint32_t logLevels);
 
         [[nodiscard]] uint8_t Get7SegmentsBrightness() const;
 
-        void Set7SegmentsBrightness(uint8_t brightness);
+        void Set7SegmentsBrightness(
+            uint8_t brightness);
 
         [[nodiscard]] uint8_t GetLedStripsBrightness() const;
 
-        void SetLedStripsBrightness(uint8_t brightness);
+        void SetLedStripsBrightness(
+            uint8_t brightness);
 
-        [[nodiscard]] uint16_t GetLastSelectedApplicationIndex() const;
+        [[nodiscard]] uint16_t GetLastSelectedApplicationIndex() const override;
 
-        void
-        SetLastSelectedApplicationIndex(uint16_t lastSelectedApplicationIndex);
+        void SetLastSelectedApplicationIndex(
+            uint16_t lastSelectedApplicationIndex);
 
-        [[nodiscard]] uint8_t GetLastSelectedViewModeIndex() const;
+        [[nodiscard]] uint8_t GetLastSelectedViewModeIndex() const override;
 
-        void SetLastSelectedViewModeIndex(uint8_t lastSelectedViewModeIndex);
+        void SetLastSelectedViewModeIndex(
+            uint8_t lastSelectedViewModeIndex);
 
-        [[nodiscard]] uint8_t GetLastSelectedApplicationTypeIndex() const;
+        [[nodiscard]] uint8_t GetLastSelectedApplicationTypeIndex() const override;
 
         void SetLastSelectedApplicationTypeIndex(
             uint8_t lastSelectedApplicationTypeIndex);
 
-        [[nodiscard]] uint8_t GetLastSelectedTagIndex() const;
+        [[nodiscard]] uint8_t GetLastSelectedTagIndex() const override;
 
-        void SetLastSelectedTagIndex(uint8_t lastSelectedTagIndex);
+        void SetLastSelectedTagIndex(
+            uint8_t lastSelectedTagIndex);
 
         /// @brief Sync settings.
         void Sync();
@@ -158,14 +163,11 @@ namespace M20::Nvs
 
         M90::Log::ILog& _log;
 
-        M20::ApplicationsManager& _applicationsManager;
-
         M20::Queues::I2cOutputQueueWriter& _i2cOutputQueueWriter;
 
         M20::Queues::LedStripsQueueWriter& _ledStripsQueueWriter;
 
-        M20::Queues::SevenSegmentsDisplaysQueueWriter
-           & _sevenSegmentsDisplaysQueueWriter;
+        M20::Queues::SevenSegmentsDisplaysQueueWriter& _sevenSegmentsDisplaysQueueWriter;
 
         M27::MenuApplication *GetMenuApplication();
 

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Which resistors to use for the LEDs connected to the MCP23017 ?
+Which resistors to use for the LEDs connected to the MCP23017.
 
 ## Background
 
@@ -16,7 +16,7 @@ The following 3 mm LEDs are used:
 | Play/Pause 1 | Yellow | 
 | Setup | Blue | 
 
-In [MCP23017 Pullup Resistors DD](Mcp23017PullupResistorsDD.md) it has been decided that 50 mA will be used for LEDs connected to the MCP23017. To make it easier, 10 mA per LED will be used.
+In [MCP23017 Pull-up Resistors DD](Mcp23017PullupResistorsDD.md) it has been decided that 50 mA will be used for LEDs connected to the MCP23017. To make it easier, 10 mA per LED will be used.
 
 ## Decision
 

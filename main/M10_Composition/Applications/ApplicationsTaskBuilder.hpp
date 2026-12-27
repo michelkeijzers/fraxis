@@ -11,33 +11,55 @@ namespace M10::Applications
 }
 namespace M00
 {
-class WatchDog;
+    class WatchDog;
+}
+
+namespace M27
+{
+    class MenuApplication;
+}
+
+namespace M27::States
+{
+    class States;
+}
+
+namespace M27::Renderer
+{
+    class Renderer;
+    class StatesRenderer;
 }
 
 namespace M30::I2c
 {
     class I2cInputQueue;
 }
+
 namespace M30::I2c
 {
     class I2cOutputQueue;
 }
+
 namespace M30::LedStrips
 {
     class LedStripsQueue;
 }
+
 namespace M30::PassiveBuzzer
 {
     class PassiveBuzzerQueue;
 }
+
 namespace M30::SevenSegmentsDisplays
 {
     class SevenSegmentsDisplaysQueue;
 }
+
 namespace M30::Spi
 {
     class SpiInputQueue;
 }
+
 namespace M30::Spi
 {
     class SpiOutputQueue;

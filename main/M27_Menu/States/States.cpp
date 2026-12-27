@@ -6,7 +6,9 @@
 #include "States.hpp"
 #include "../MenuApplication.hpp"
 #include "../../M20_Applications/Games/Highscores.hpp"
-#include "../../M20_Applications/ApplicationsManager.hpp"
+#include "../../M20_Applications/ApplicationCommandsResolver.hpp"
+#include "../../M20_Applications/IApplicationCommands.hpp"
+#include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../M20_Applications/Nvs/NvsSettings.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M80_Services/RandomService/IRandomService.hpp"
@@ -18,22 +20,19 @@
 
 namespace M27::States
 {
-    using M20::Applications::ApplicationsInfo;
-    using M20::Applications::EApplicationId;
-    using namespace std;
-
     States::States(
+        M20::ApplicationCommandsResolver applicationCommandsResolver,
+        M20::Nvs::INvsQueries& nvsQueries,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::Math::IMathUtilities& mathUtilities,
-        M90::Time::ITimeUtilities& timeUtilities,
-        ApplicationsManager& applicationsManager)
+        M90::Time::ITimeUtilities& timeUtilities)
     :
-        _applicationsManager(applicationsManager),
-        _applicationModesStates(*this, applicationsManager),
-        _applicationSelectionStates(assert, *this, applicationsManager, randomService),
-        _highscoresStates(*this, applicationsManager),
-        _settingsStates(applicationsManager, timeUtilities),
+        _applicationCommandsResolver(applicationCommandsResolver),
+        _applicationModesStates(*this, applicationCommandsResolver),
+        _applicationSelectionStates(*this, nvsQueries, randomService, assert),
+        _highscoresStates(*this),
+        _settingsStates(applicationCommandsResolver, timeUtilities),
         _currentState(EState::S000_Welcome),
         _previousState(EState::S900_SettingInteger),
         _timeInCurrentState(timeUtilities.GetCurrentTimeInUs()),
@@ -116,7 +115,8 @@ namespace M27::States
     
         if (std::chrono::microseconds elapsedMsInCurrentState = 
             _timeUtilities.GetUsSince(_timeInCurrentState);
-            (_currentState == EState::S000_Welcome) && (elapsedMsInCurrentState >= WELCOME_STATE_TIME))
+            (_currentState == EState::S000_Welcome) && 
+            (elapsedMsInCurrentState >= WELCOME_STATE_TIME))
         {
             SetState(EState::S010_SelectApplicationType);
             changed = true;
@@ -135,7 +135,7 @@ namespace M27::States
             if (_applicationModesStates.GetSelectedApplicationMode() == 
                 ApplicationModesStates::EApplicationMode::Running)
             {
-                _applicationsManager.PauseApplication();
+                _applicationCommandsResolver().PauseApplication();
                 _applicationModesStates.SetSelectedApplicationMode(
                     ApplicationModesStates::EApplicationMode::Resume);
             }
@@ -352,22 +352,23 @@ namespace M27::States
 
     void States::StartApplication()
     {
-        EApplicationId applicationIdToStart = ApplicationsInfo::GetIdByIndex(
+        M20::Applications::EApplicationId applicationIdToStart = 
+            M20::Applications::ApplicationsInfo::GetIdByIndex(
             _applicationSelectionStates.GetSelectableApplicationIndices()
             [GetApplicationSelectionStates().GetSelectedApplicationIndex()]);
-        _applicationsManager.StartApplication(applicationIdToStart);
+        _applicationCommandsResolver().StartApplication(applicationIdToStart);
     }
 
     void States::ResumeApplication()
     {
-        _applicationsManager.ResumeApplication();
+        _applicationCommandsResolver().ResumeApplication();
     }
 
     void States::StopApplication()
     {
-        EApplicationId applicationIdToQuit = ApplicationsInfo::GetIdByIndex(
-            _applicationSelectionStates.GetSelectableApplicationIndices()
-            [_applicationSelectionStates.GetSelectedApplicationIndex()]);
-        _applicationsManager.StopApplication(applicationIdToQuit);
+        //EApplicationId applicationIdToQuit = ApplicationsInfo::GetIdByIndex(
+        //    _applicationSelectionStates.GetSelectableApplicationIndices()
+        //    [_applicationSelectionStates.GetSelectedApplicationIndex()]);
+        //TODO _applicationCommandsResolver().StopApplication(applicationIdToQuit);
     }
 }

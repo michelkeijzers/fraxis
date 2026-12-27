@@ -5,33 +5,38 @@
 
 #pragma once
 
+#include "../../M20_Applications/ApplicationCommandsResolver.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
 #include <stdint.h>
 #include <vector>
 
 namespace M20
 {
-    class ApplicationsManager;
+    class IApplicationCommands;
 }
 
 namespace M27::States
 {
-    using M20::ApplicationsManager;
-    using M20::Applications::Application;
-
     class States;
 
     class ApplicationModesStates
     {
     public:
         ApplicationModesStates(
-            States& states,
-            ApplicationsManager& applicationsManager);
+            States& states, 
+            M20::ApplicationCommandsResolver applicationCommandResolver);
 
-        ApplicationModesStates(const ApplicationModesStates&) = delete;
-        ApplicationModesStates& operator=(const ApplicationModesStates&) = delete;
-        ApplicationModesStates(ApplicationModesStates&&) = delete;
-        ApplicationModesStates& operator=(ApplicationModesStates&&) = delete;
+        ApplicationModesStates(
+            const ApplicationModesStates&) = delete;
+
+        ApplicationModesStates& operator=(
+            const ApplicationModesStates&) = delete;
+
+        ApplicationModesStates(
+            ApplicationModesStates&&) = delete;
+
+        ApplicationModesStates& operator=(
+            ApplicationModesStates&&) = delete;
 
         ~ApplicationModesStates() = default;
 
@@ -71,7 +76,8 @@ namespace M27::States
         void FilterSelectableApplicationModes();
 
         States& _states;
-        ApplicationsManager& _applicationsManager;
+
+        M20::ApplicationCommandsResolver _applicationCommandsResolver;
 
         std::vector<EApplicationMode> _selectableApplicationModes;
         EApplicationMode _selectedApplicationMode;

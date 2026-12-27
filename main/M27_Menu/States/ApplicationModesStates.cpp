@@ -3,9 +3,10 @@
 // @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
 
+#include "States.hpp"
 #include "ApplicationModesStates.hpp"
+#include "../../M20_Applications/IApplicationCommands.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
-#include "../../M20_Applications/ApplicationsManager.hpp"
 #include "../../M90_Utilities/Math/MathUtilities.hpp"
 #include <cstdint>
 
@@ -13,16 +14,17 @@ namespace M27::States
 {
     ApplicationModesStates::ApplicationModesStates(
         States& states,
-        ApplicationsManager& applicationsManager)
+        M20::ApplicationCommandsResolver applicationCommandsResolver)
     :
         _states(states),
-        _applicationsManager(applicationsManager),
+        _applicationCommandsResolver(applicationCommandsResolver),
         _selectedApplicationMode(EApplicationMode::Start)
     {
         // No functionality required.
     }
 
-    ApplicationModesStates::EApplicationMode ApplicationModesStates::GetSelectedApplicationMode() const
+    ApplicationModesStates::EApplicationMode ApplicationModesStates::GetSelectedApplicationMode() 
+        const
     {
         return _selectedApplicationMode;
     }
@@ -48,7 +50,8 @@ namespace M27::States
             applicationModeIndex < static_cast<uint16_t>(EApplicationMode::Last);
             applicationModeIndex++)
         {
-            const Application* activeApplication = _applicationsManager.GetActiveApplication();
+            const M20::Applications::Application* activeApplication = 
+                _applicationCommandsResolver().GetActiveApplication();
             auto applicationMode = 
                 static_cast<EApplicationMode>(applicationModeIndex);
             bool add = true;
@@ -69,7 +72,7 @@ namespace M27::States
             case Resume: // fall through
             case Quit:
                 // Only add running/resume when application is paused.
-                add = ((activeApplication != nullptr) && _applicationsManager.IsPaused());
+                add = ((activeApplication != nullptr) && _applicationCommandsResolver().IsPaused());
                 break;
 
             case Highscores: // Fall through 
@@ -231,7 +234,7 @@ namespace M27::States
 
             // Sync NVS settings when starting an application as the timer of the menu is not called 
             // anymore.
-            _applicationsManager.SyncNvsSettings(); 
+            _applicationCommandsResolver().SyncNvsSettings();
         }
         break;
 

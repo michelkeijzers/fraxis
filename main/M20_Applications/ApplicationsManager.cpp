@@ -5,6 +5,7 @@
 
 
 #include "ApplicationsManager.hpp"
+#include "Nvs/INvsQueries.hpp"
 #include "../M21_Games/Pong/Pong.hpp"
 #include "../M24_Utilities/AutoRun/AutoRun.hpp"
 #include "../M27_Menu/MenuApplication.hpp"
@@ -27,29 +28,27 @@
 
 namespace M20
 {
-    using M20::Applications::Application;
-    using M20::Applications::EApplicationId;
-    using M20::Applications::Send;
-    using M20::Nvs::NvsApplicationsInfo;
-    using M20::Nvs::NvsSettings;
-    using M20::Queues::QueueWriters;
-
     ApplicationsManager::ApplicationsManager(
+        M20::Applications::Send& send,
+        M20::Nvs::NvsSettings& nvsSettings,
+        M27::MenuApplication& menuApplication,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
-        M90::Container::IContainerUtilities& containerUtilities,
-        M90::Math::IMathUtilities& mathUtilities,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities)
-        : _randomService(randomService), _assert(assert),
-          _stringUtilities(stringUtilities), _send(assert),
-          _queueWriters(nullptr), _nvsSettings(nullptr),
-          _nvsApplicationsInfo(nullptr), _ioStates(),
-          _menuApplication(randomService, assert, containerUtilities,
-                           mathUtilities, stringUtilities, timeUtilities,
-                           *this),
-          _applicationArena(), _activeApplication(nullptr), _isPaused(false),
-          _destroyFunction(nullptr)
+        M90::String::IStringUtilities& stringUtilities)
+    :
+        _applicationArena(),
+        _send(send),
+        _queueWriters(nullptr), 
+        _nvsSettings(nvsSettings),
+        _nvsApplicationsInfo(nullptr), 
+        _ioStates(),
+        _activeApplication(nullptr), 
+        _menuApplication(menuApplication),
+        _randomService(randomService), 
+        _assert(assert),
+        _stringUtilities(stringUtilities), 
+        _isPaused(false),
+        _destroyFunction(nullptr)
     {
         //  No actions required.
     }
@@ -60,33 +59,32 @@ namespace M20
         _menuApplication.Start();
     }
 
-    Send& ApplicationsManager::GetSend() { return _send; }
+    M20::Applications::Send& ApplicationsManager::GetSend() 
+    {
+        return _send; 
+    }
 
-    QueueWriters& ApplicationsManager::GetQueueWriters()
+    M20::Queues::QueueWriters& ApplicationsManager::GetQueueWriters()
     {
         return *_queueWriters;
     }
 
     ApplicationsFactory::Result
-    ApplicationsManager::CreateApplication(EApplicationId applicationId)
+    ApplicationsManager::CreateApplication(
+        M20::Applications::EApplicationId applicationId)
     {
-        return ApplicationsFactory::Create(applicationId, _applicationArena,
-                                           _randomService, _assert,
-                                           _stringUtilities, *this);
+        return ApplicationsFactory::Create(
+            applicationId, _send, _applicationArena, _randomService, _assert, _stringUtilities);
     }
 
-    void ApplicationsManager::SetQueueWriters(QueueWriters& queueWriters)
+    void ApplicationsManager::SetQueueWriters(M20::Queues::QueueWriters& queueWriters)
     {
         _queueWriters = &queueWriters;
     }
 
-    void ApplicationsManager::SetNvsSettings(NvsSettings& nvsSettings)
-    {
-        _nvsSettings = &nvsSettings;
-    }
-
     void ApplicationsManager::OnJoystickDirectionChanged(
-        M30::Types::EJoystickId id, M30::Types::EJoystickDirection direction)
+        M30::Types::EJoystickId id, 
+        M30::Types::EJoystickDirection direction)
     {
         _ioStates.GetJoystickState(id).SetDirection(direction);
         if ((_activeApplication == nullptr) || _isPaused)
@@ -102,8 +100,9 @@ namespace M20
     }
 
     void
-    ApplicationsManager::OnJoystickButtonChanged(M30::Types::EJoystickId id,
-                                                 bool state)
+    ApplicationsManager::OnJoystickButtonChanged(
+        M30::Types::EJoystickId id,
+        bool state)
     {
         _ioStates.GetJoystickState(id).SetButtonState(state);
         if ((_activeApplication == nullptr) || _isPaused)
@@ -120,7 +119,8 @@ namespace M20
 
     /// @brief  System button always goes to menu application.
     /// @param state
-    void ApplicationsManager::OnSystemButtonChanged(bool state)
+    void ApplicationsManager::OnSystemButtonChanged(
+        bool state)
     {
         _ioStates.GetSystemButtonState().SetState(state);
         _menuApplication.OnSystemButtonChanged(state);
@@ -143,18 +143,22 @@ namespace M20
         return _ioStates;
     }
 
-    Application *ApplicationsManager::GetActiveApplication()
+    M20::Applications::Application *ApplicationsManager::GetActiveApplication()
     {
         return _activeApplication;
     }
 
-    void ApplicationsManager::SetActiveApplication(Application& application)
+    void ApplicationsManager::SetActiveApplication(
+        M20::Applications::Application& application)
     {
         _activeApplication = &application;
         _activeApplication->GetSend().SetQueueWriters(*_queueWriters);
     }
 
-    bool ApplicationsManager::IsPaused() const { return _isPaused; }
+    bool ApplicationsManager::IsPaused() const
+    {
+        return _isPaused; 
+    }
 
     void ApplicationsManager::PauseApplication()
     {
@@ -171,9 +175,10 @@ namespace M20
         _activeApplication->Resume();
     }
 
-    void ApplicationsManager::StartApplication(EApplicationId applicationId)
+    void ApplicationsManager::StartApplication(
+        M20::Applications::EApplicationId applicationId)
     {
-        if (applicationId != EApplicationId::Menu)
+        if (applicationId != M20::Applications::EApplicationId::Menu)
         {
             if (_activeApplication && _destroyFunction)
             {
@@ -197,9 +202,10 @@ namespace M20
         _isPaused = false;
     }
 
-    void ApplicationsManager::StopApplication(EApplicationId applicationId)
+    void ApplicationsManager::StopApplication(
+        M20::Applications::EApplicationId applicationId)
     {
-        if ((applicationId != EApplicationId::Menu) && _activeApplication)
+        if ((applicationId != M20::Applications::EApplicationId::Menu) && _activeApplication)
         {
             _activeApplication->Stop();
 
@@ -218,7 +224,7 @@ namespace M20
         ResetLeds();
         ClearLedStrips();
 
-        StartApplication(EApplicationId::Menu);
+        StartApplication(M20::Applications::EApplicationId::Menu);
 
         DisableTm1637Displays();
         ResetLeds();
@@ -228,7 +234,7 @@ namespace M20
     /// @brief Disabled TM1637 displays. Always called by menu application.
     void ApplicationsManager::DisableTm1637Displays()
     {
-        Send& send = _menuApplication.GetSend();
+        M20::Applications::Send& send = _menuApplication.GetSend();
         using enum M30::Types::ETm1637Id;
         send.Tm1637Enable(CentralPanel, false);
         send.Tm1637Enable(Player1, false);
@@ -243,7 +249,7 @@ namespace M20
     /// application.
     void ApplicationsManager::ResetLeds()
     {
-        Send& send = _menuApplication.GetSend();
+        M20::Applications::Send& send = _menuApplication.GetSend();
         using enum M30::Types::ELedId;
         send.Led(Player1, false);
         send.Led(Player2, false);
@@ -255,7 +261,7 @@ namespace M20
     /// @brief Clears LED strips. Always called by menu application.
     void ApplicationsManager::ClearLedStrips()
     {
-        Send& send = _menuApplication.GetSend();
+        M20::Applications::Send& send = _menuApplication.GetSend();
         for (uint8_t x = 0;
              x <
              M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP;
@@ -270,43 +276,34 @@ namespace M20
         }
     }
 
-    NvsSettings& ApplicationsManager::GetNvsSettings()
-    {
-        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
-                             _nvsSettings, "_nvsSettings");
-        return *_nvsSettings;
-    }
-
     void ApplicationsManager::SyncNvsSettings()
     {
-        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
-                             _nvsSettings, "_nvsSettings");
-        _nvsSettings->Sync();
+        _nvsSettings.Sync();
     }
 
-    NvsApplicationsInfo& ApplicationsManager::GetNvsApplicationsInfo()
+    M20::Nvs::NvsApplicationsInfo& ApplicationsManager::GetNvsApplicationsInfo()
     {
-        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
-                             _nvsApplicationsInfo, "_nvsApplicationsInfo");
+        _assert.IsNotNullptr(
+            M30::Types::ETaskId::ApplicationsTask, _nvsApplicationsInfo, "_nvsApplicationsInfo");
         return *_nvsApplicationsInfo;
     }
 
     void ApplicationsManager::SyncNvsApplicationsInfo()
     {
-        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
-                             _nvsApplicationsInfo, "_nvsApplicationsInfo");
+        _assert.IsNotNullptr(
+            M30::Types::ETaskId::ApplicationsTask, _nvsApplicationsInfo, "_nvsApplicationsInfo");
         _nvsApplicationsInfo->Sync();
     }
 
     void ApplicationsManager::SetNvsApplicationsInfo(
-        NvsApplicationsInfo& nvsApplicationsInfo)
+        M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo)
     {
         _nvsApplicationsInfo = &nvsApplicationsInfo;
     }
 
-    M27::MenuApplication *ApplicationsManager::GetMenuApplication()
+    M27::MenuApplication& ApplicationsManager::GetMenuApplication()
     {
-        return& _menuApplication;
+        return _menuApplication;
     }
 
     bool ApplicationsManager::IsMenuApplicationActive() const

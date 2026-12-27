@@ -15,28 +15,28 @@ namespace M30::Spi
     class SpiOutputQueue;
 }
 
-namespace M20
-{
-    class ApplicationsManager;
-}
-
 namespace M20::Queues
 {
     class SpiOutputQueueWriter : public M30::QueueProcessor
     {
     public:
-        SpiOutputQueueWriter(M90::Assert::IAssert& assert, M90::Log::ILog& log,
-                             M90::String::IStringUtilities& stringUtilities,
-                             M30::Spi::SpiOutputQueue& spiOutputQueue,
-                             M20::ApplicationsManager& applicationsManager);
+        SpiOutputQueueWriter(
+            M90::Assert::IAssert& assert, 
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities,
+            M30::Spi::SpiOutputQueue& spiOutputQueue);
 
-        SpiOutputQueueWriter(const SpiOutputQueueWriter& ) = delete;
+        SpiOutputQueueWriter(
+            const SpiOutputQueueWriter& ) = delete;
 
-        SpiOutputQueueWriter& operator=(const SpiOutputQueueWriter& ) = delete;
+        SpiOutputQueueWriter& operator=(
+            const SpiOutputQueueWriter& ) = delete;
 
-        SpiOutputQueueWriter(SpiOutputQueueWriter &&) = delete;
+        SpiOutputQueueWriter(
+            SpiOutputQueueWriter &&) = delete;
 
-        SpiOutputQueueWriter& operator=(SpiOutputQueueWriter &&) = delete;
+        SpiOutputQueueWriter& operator=(
+            SpiOutputQueueWriter &&) = delete;
 
         ~SpiOutputQueueWriter() override = default;
 
@@ -48,7 +48,5 @@ namespace M20::Queues
 
     private:
         M30::Spi::SpiOutputQueue& GetSpiOutputQueue();
-
-        M20::ApplicationsManager& _applicationsManager;
     };
 } // namespace M20::Queues

@@ -24,11 +24,11 @@ static constexpr std::array<IApplication::ETag, 3> TAGS =
 namespace M24::AutoRun
 {
     AutoRun::AutoRun(
+        M20::Applications::Send& send,
         M80::RandomService::IRandomService& randomService,
-        M90::String::IStringUtilities& stringUtilities,
-        M20::ApplicationsManager& applicationsManager)
-        :
-        Application(EApplicationId::AutoRun, randomService, stringUtilities, applicationsManager),
+        M90::String::IStringUtilities& stringUtilities)
+    :
+        Application(EApplicationId::AutoRun, send, randomService, stringUtilities),
         _step(0),
         _cpTime(0),
         _player1(0),
@@ -44,7 +44,7 @@ namespace M24::AutoRun
             return;
         }
 
-        GetApplicationsManager().GetQueueWriters();
+        // TODO GetApplicationsManager().GetQueueWriters();
 
         Send& send = GetSend();
         send.Tm1637Enable(M30::Types::ETm1637Id::CentralPanel, true);

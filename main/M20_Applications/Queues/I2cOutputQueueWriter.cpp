@@ -9,17 +9,15 @@
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/String/StringUtilities.hpp"
-#include "../ApplicationsManager.hpp"
 
 namespace M20::Queues
 {
     I2cOutputQueueWriter::I2cOutputQueueWriter(
         M90::Assert::IAssert& assert, M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        M30::I2c::I2cOutputQueue& i2cOutputQueue,
-        ApplicationsManager& applicationsManager)
-        : M30::QueueProcessor(assert, log, stringUtilities),
-          _applicationsManager(applicationsManager)
+        M30::I2c::I2cOutputQueue& i2cOutputQueue)
+    : 
+        M30::QueueProcessor(assert, log, stringUtilities)
     {
         SetQueue(i2cOutputQueue);
     }

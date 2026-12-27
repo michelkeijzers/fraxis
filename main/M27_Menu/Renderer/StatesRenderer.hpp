@@ -5,6 +5,12 @@
 
 #pragma once
 
+#include "IStatesRenderer.hpp"
+#include <array>
+#include <vector>
+#include <string>
+#include <string_view>
+
 namespace M90::Assert
 {
     class IAssert;
@@ -24,71 +30,94 @@ namespace M27::Renderer
 {
     class Renderer;
 
-    class StatesRenderer
+    class StatesRenderer : public IStatesRenderer
     {
     public:
+        // TODO: Remove duplicate (keep Renderer::NUMBER_OF_LINES)
+        static constexpr uint8_t NUMBER_OF_LINES = 4;
+
         StatesRenderer(
-            Renderer& renderer,
             M27::States::States& states,
             M90::Assert::IAssert& assert,
             M90::Container::IContainerUtilities& containerUtilities);
 
         StatesRenderer(
-            const StatesRenderer&) = delete;
+            const StatesRenderer&) = default;
     
         StatesRenderer& operator=(
-            const StatesRenderer&) = delete;
+            const StatesRenderer&) = default;
     
         StatesRenderer(
-            StatesRenderer&&) = delete;
+            StatesRenderer&&) = default;
     
         StatesRenderer& operator=(
-            StatesRenderer&&) = delete;
+            StatesRenderer&&) = default;
 
         virtual ~StatesRenderer() = default;
 
-        void RenderS000();
+        void RenderS000() override;
     
-        void RenderS010();
+        void RenderS010() override;
     
-        void RenderS020();
+        void RenderS020() override;
     
-        void RenderS021();
+        void RenderS021() override;
     
-        void RenderS030();
+        void RenderS030() override;
     
-        void RenderS040();
+        void RenderS040() override;
     
-        //void RenderS041(); // NOSONAR VCR001 TODO Menu
+        //void RenderS041() override; // NOSONAR VCR001 TODO Menu
     
-        //void RenderS043();
+        //void RenderS043() override;
     
-        //void RenderS044();
+        //void RenderS044() override;
     
-        //void RenderS045();
+        //void RenderS045() override;
     
-        void RenderS050();
+        void RenderS050() override;
     
-        //void RenderS060(); // NOSONAR VCR001 TODO menu
+        //void RenderS060() override; // NOSONAR VCR001 TODO menu
     
-        //void RenderS061();
+        //void RenderS061() override;
     
-        //void RenderS070();
+        //void RenderS070() override;
     
-        //void RenderS071();
+        //void RenderS071() override;
     
-        //void RenderS072();
+        //void RenderS072() override;
     
-        //void RenderS080();
+        //void RenderS080() override;
     
-        //void RenderS090();
+        //void RenderS090() override;
     
-        void RenderDefault();
+        void RenderDefault() override;
+
+        void Clear() override;
+
+        std::string_view GetRenderedLine(
+            uint8_t lineNumber) const override;
+
+        bool GetRenderItems() const override;
+
+        std::vector<std::string_view> GetItemsToRender() const override; 
+
+        uint16_t GetRenderedSelectedIndex() const override;
+
+        bool GetSubstituteLine0WithApplicationName() const override;
 
     private:
-        Renderer& _renderer;
-
         M27::States::States& _states;
+
+        std::array<std::string, NUMBER_OF_LINES> _renderedLines; // TODO: retrieve in Renderer
+
+        std::vector<std::string_view> _itemsToRender;
+
+        uint16_t _renderedSelectedIndex;
+
+        bool _renderItems;
+
+        bool _substituteLine0WithApplicationName;
 
         M90::Assert::IAssert& _assert;
 

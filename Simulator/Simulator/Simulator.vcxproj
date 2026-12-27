@@ -192,6 +192,7 @@
     <ClInclude Include="..\..\main\M10_Composition\Spi\SpiContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationArena.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\ApplicationCommandsResolver.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsFactory.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsManager.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsTask.hpp" />
@@ -203,10 +204,12 @@
     <ClInclude Include="..\..\main\M20_Applications\Games\Game.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\IoStates.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\JoystickState.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsQueries.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsSettings.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.hpp" />
@@ -221,6 +224,8 @@
     <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp" />
     <ClInclude Include="..\..\main\M24_Utilities\AutoRun\AutoRun.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\MenuApplication.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IRenderer.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IStatesRenderer.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\Renderer\Renderer.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\Renderer\StatesRenderer.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\States\ApplicationModesStates.hpp" />

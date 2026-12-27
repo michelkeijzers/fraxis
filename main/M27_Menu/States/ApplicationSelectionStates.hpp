@@ -9,19 +9,24 @@
 #include <cstdint>
 #include <vector>
 
-namespace M90::Assert
-{
-    class IAssert;
-}
-
 namespace M20
 {
     class ApplicationsManager;
 }
 
+namespace M20::Nvs
+{
+    class INvsQueries;
+}
+
 namespace M80::RandomService
 {
     class IRandomService;
+}
+
+namespace M90::Assert
+{
+    class IAssert;
 }
 
 namespace M27::States
@@ -36,10 +41,10 @@ namespace M27::States
     {
     public:
         ApplicationSelectionStates(
-            M90::Assert::IAssert& assert,
             States& states,
-            ApplicationsManager& applicationsManager,
-            M80::RandomService::IRandomService& randomService);
+            M20::Nvs::INvsQueries& nvsQueries,
+            M80::RandomService::IRandomService& randomService,
+            M90::Assert::IAssert& assert);
 
         ApplicationSelectionStates(
             const ApplicationSelectionStates&) = delete;
@@ -101,8 +106,6 @@ namespace M27::States
         void SortSelectableApplications();
 
     private:
-        M90::Assert::IAssert& _assert;
-
         void FilterSelectableTagFromApplicationIndex(
             uint16_t applicationIndex);
 
@@ -110,12 +113,15 @@ namespace M27::States
             uint16_t applicationIndex,
             bool& append);
         
+        M20::Nvs::INvsQueries& _nvsQueries;
+
         States& _states;
-        ApplicationsManager& _applicationsManager;
 
         std::vector<uint16_t> _selectableApplicationIndices;
         std::vector<Application::ETag> _selectableTags;
 
         M80::RandomService::IRandomService& _randomService;
+
+        M90::Assert::IAssert& _assert;
     };
 }

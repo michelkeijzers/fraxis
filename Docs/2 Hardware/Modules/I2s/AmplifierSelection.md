@@ -30,6 +30,10 @@ Specifications:
 
 To get the most power, the MAX53987A will be powered with 5V.
 
+## I2S Signals
+
+It is not needed to level shift the I2S signals, even when the MAX53987A is powered at 5V, as the signals are already recognized as high from 1.3V.
+
 ## Mono/Stereo 
 
 Default the module is set to 0.45 V via an on-board 105 resistor /voltage divider.

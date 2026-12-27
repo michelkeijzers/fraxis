@@ -37,8 +37,7 @@ namespace M20::Applications
 
         static void SetAssert(M90::Assert::IAssert& assert);
 
-        static void
-        SetNvsApplicationsInfo(M20::Nvs::NvsApplicationsInfo& applicationsInfo);
+        static void SetNvsApplicationsInfo(M20::Nvs::NvsApplicationsInfo& applicationsInfo);
 
         static uint16_t GetNumberOfApplications();
 

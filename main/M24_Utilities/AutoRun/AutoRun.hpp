@@ -23,9 +23,9 @@ namespace M24::AutoRun
     {
     public:
         AutoRun(
+            M20::Applications::Send& send,
             M80::RandomService::IRandomService& randomService,
-            M90::String::IStringUtilities& stringUtilities,
-            M20::ApplicationsManager& applicationsManager);
+            M90::String::IStringUtilities& stringUtilities);
 
         void Tick() override;
 

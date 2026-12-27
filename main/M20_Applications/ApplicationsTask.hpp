@@ -20,6 +20,16 @@
 #include "Queues/SpiInputQueueReader.hpp"
 #include "Queues/SpiOutputQueueWriter.hpp"
 
+namespace M20
+{
+    class ApplicationsManager;
+}
+
+namespace M27::Renderer
+{
+    class IStatesRenderer;
+}
+
 namespace M30::I2c
 {
     class I2cOutputQueue;
@@ -71,29 +81,31 @@ namespace M20
     {
     public:
         ApplicationsTask(
+            M20::ApplicationsManager& applicationsManager,
             M30::I2c::I2cInputQueue& i2cInputQueue,
             M30::I2c::I2cOutputQueue& i2cOutputQueue,
             M30::LedStrips::LedStripsQueue& ledStripsQueue,
             M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
             M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-               & sevenSegmentsDisplaysQueue,
+                & sevenSegmentsDisplaysQueue,
             M30::Spi::SpiInputQueue& spiInputQueue,
             M30::Spi::SpiOutputQueue& spiOutputQueue,
             M80::NvsService::INvsService& nvsService,
-            M80::RandomService::IRandomService& randomService,
             M90::Assert::IAssert& assert,
-            M90::Container::IContainerUtilities& containerUtilities,
-            M90::Log::ILog& log, M90::Math::IMathUtilities& mathUtilities,
-            M90::String::IStringUtilities& stringUtilities,
-            M90::Time::ITimeUtilities& timeUtilities);
+            M90::Log::ILog& log,
+            M90::String::IStringUtilities& stringUtilities);
 
-        ApplicationsTask(const ApplicationsTask& ) = delete;
+        ApplicationsTask(
+            const ApplicationsTask& ) = delete;
 
-        ApplicationsTask& operator=(const ApplicationsTask& ) = delete;
+        ApplicationsTask& operator=(
+            const ApplicationsTask& ) = delete;
 
-        ApplicationsTask(ApplicationsTask &&) = delete;
+        ApplicationsTask(
+            ApplicationsTask &&) = delete;
 
-        ApplicationsTask& operator=(ApplicationsTask &&) = delete;
+        ApplicationsTask& operator=(
+            ApplicationsTask &&) = delete;
 
         ~ApplicationsTask() override = default;
 
@@ -106,7 +118,7 @@ namespace M20
     private:
         M90::Assert::IAssert& _assert;
 
-        M20::ApplicationsManager _applicationsManager;
+        M20::ApplicationsManager& _applicationsManager;
 
         M30::I2c::I2cInputQueue& _i2cInputQueue;
 

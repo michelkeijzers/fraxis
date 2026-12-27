@@ -25,6 +25,7 @@
 #include "../M90_Utilities/Assert/Assert.hpp"
 #include "../M90_Utilities/Container/ContainerUtilities.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
+#include "../M90_Utilities/Math/MathUtilities.hpp"
 #include "../M90_Utilities/String/StringUtilities.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
 #include "Applications/ApplicationsTaskBuilder.hpp"
@@ -81,7 +82,10 @@ namespace M10
 
     Builder::Builder() : _context(nullptr) {}
 
-    Context& Builder::GetContext() { return *_context; }
+    Context& Builder::GetContext()
+    {
+        return *_context;
+    }
 
     /// @brief Builds all (most) instances used.
     /// @remarks The build order is not the same as the module numbers. The
@@ -208,6 +212,8 @@ namespace M10
         auto& utilities = GetContext().GetUtilities();
         utilities.SetAlgorithm(std::make_unique<M90::Algorithm::Algorithm>());
 
+        utilities.SetMathUtilities(std::make_unique<M90::Math::MathUtilities>());
+        
         // TimeUtilities needs to be made before Log as it is an input parameter
         // for Assert.
         utilities.SetTimeUtilities(

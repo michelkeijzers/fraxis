@@ -10,6 +10,7 @@
 #include "HighscoresStates.hpp"
 #include "SettingsStates.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
+#include "../../M20_Applications/ApplicationCommandsResolver.hpp"
 #include "../../M20_Applications/IoStates/JoystickState.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include <cstdint>
@@ -18,12 +19,16 @@
 
 namespace M20
 {
-    class ApplicationsManager;
+    class IApplicationCommands;
+}
+
+namespace M20::Nvs
+{
+    class INvsQueueries;
 }
 
 namespace M27::States
 {
-    using M20::ApplicationsManager;
     using M20::Applications::Application;
 }
 
@@ -66,23 +71,24 @@ namespace M27::States
         };
 
         States(
+            M20::ApplicationCommandsResolver applicationCommands,
+            M20::Nvs::INvsQueries& nvsQueries,
             M80::RandomService::IRandomService& randomService,
             M90::Assert::IAssert& assert,
             M90::Math::IMathUtilities& mathUtilities,
-            M90::Time::ITimeUtilities& timeUtilities,
-            ApplicationsManager& applicationsManager);
+            M90::Time::ITimeUtilities& timeUtilities);
 
         States(
-            const States&) = delete;
+            const States&) = default;
     
         States& operator=(
-            const States&) = delete;
+            const States&) = default;
     
         States(
-            States&&) = delete;
+            States&&) = default;
     
         States& operator=(
-            States&&) = delete;
+            States&&) = default;
 
         ~States() = default;
 
@@ -124,7 +130,7 @@ namespace M27::States
     private:
         static constexpr uint8_t MAX_HIGH_SCORES_ENTRIES = 10;
 
-        ApplicationsManager& _applicationsManager;
+        M20::ApplicationCommandsResolver _applicationCommandsResolver;
 
         ApplicationModesStates _applicationModesStates;
     

@@ -46,3 +46,4 @@ There is already an I2C bus and SPI bus available.
 
 ## Consequences
 
+None.

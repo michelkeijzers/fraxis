@@ -6,15 +6,25 @@
 #pragma once
 
 #include "States/States.hpp"
-#include "Renderer/Renderer.hpp"
 #include "../M20_Applications/Applications/Application.hpp"
 #include "../M30_Messages/Types.hpp"
 #include <vector>
 #include <array>
+#include <functional>
 
 namespace M20
 {
     class ApplicationsManager;
+}
+
+namespace M20::Applications
+{
+    using IsMenuActiveQuery = std::function<bool()>;
+}
+
+namespace M27::Renderer
+{
+    class IRenderer;
 }
 
 namespace M90::Container
@@ -48,13 +58,26 @@ namespace M27
         static const std::array<char, 5> NAME;
 
         MenuApplication(
+            M20::Applications::IsMenuActiveQuery isMenuActiveQuery,
+            M20::Applications::Send& send,
+            M27::Renderer::IRenderer& renderer,
+            M27::States::States& states,
             M80::RandomService::IRandomService& randomService,
-            M90::Assert::IAssert& assert,
-            M90::Container::IContainerUtilities& containerUtilities,
-            M90::Math::IMathUtilities& mathUtilities,
-            M90::String::IStringUtilities& stringUtilities,
-            M90::Time::ITimeUtilities& timeUtilities,
-            M20::ApplicationsManager& applicationsManager);
+            M90::String::IStringUtilities& stringUtilities);
+
+        MenuApplication(
+            const MenuApplication&) = delete;
+
+        MenuApplication& operator=(
+            const MenuApplication&) = delete;
+
+        MenuApplication(
+            MenuApplication&&) = delete;
+
+        MenuApplication& operator=(
+            MenuApplication&&) = delete;
+
+        ~MenuApplication() = default;
 
         void Start() override;
 
@@ -80,12 +103,11 @@ namespace M27
         M27::States::States& GetStates();
 
     private:
-        // NOLINTNEXTLINE(cppcoreguidelines-avoid-const-or-ref-data-members)
-        M20::ApplicationsManager& _applicationsManager;
+        M20::Applications::IsMenuActiveQuery _isMenuActiveQuery;
 
-        M27::States::States _states;
+        M27::States::States& _states;
 
-        M27::Renderer::Renderer _renderer;
+        M27::Renderer::IRenderer& _renderer;
 
         void Render(
             bool alwaysRender = false);

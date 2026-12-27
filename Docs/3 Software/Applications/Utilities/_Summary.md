@@ -42,3 +42,13 @@ Shows free space, used space, ...
 Shows all I2C devices
 
 ### GY521 Tester
+-
+
+### DS3231 Tester
+Shows date/time
+
+### DS3231 Set Date/Time
+Sets date/time and resets boolean
+
+
+
