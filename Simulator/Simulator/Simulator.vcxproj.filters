@@ -1303,14 +1303,17 @@
     <ClInclude Include="..\..\main\M27_Menu\Renderer\IStatesRenderer.hpp">
       <Filter>main\M27_Menu\Renderer</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsQueries.hpp">
-      <Filter>main\M20_Applications\Nvs</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp">
       <Filter>main\M20_Applications</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\ApplicationCommandsResolver.hpp">
       <Filter>main\M20_Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsMenu.hpp">
+      <Filter>main\M20_Applications\Nvs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelConstants.hpp">
+      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

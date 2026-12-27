@@ -14,7 +14,7 @@ namespace M27::States
     class HighscoresStates
     {
     public:
-        HighscoresStates(
+        explicit HighscoresStates(
             States& states);
 
         HighscoresStates(

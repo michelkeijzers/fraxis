@@ -4,6 +4,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Lcd2004DomainModel.hpp"
+#include "Lcd2004DomainModelConstants.hpp"
+#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include "../../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 
@@ -31,7 +33,7 @@ namespace M40::I2c
 
     void Lcd2004DomainModel::SetCustomCharacter(
         uint8_t slotIndex,
-        std::array<uint8_t, CUSTOM_CHARACTER_DATA_LENGTH> data)
+        std::array<uint8_t, Lcd2004DomainModelConstants::CUSTOM_CHARACTER_DATA_LENGTH> data)
     {
         GetLcd2004DeviceModel().SetCustomCharacterData(slotIndex, data);
     }
@@ -43,7 +45,7 @@ namespace M40::I2c
         _assert.Equals(
             M30::Types::ETaskId::I2cTask, 
             static_cast<uint8_t>(line.length()), 
-            LINE_WIDTH, 
+            Lcd2004DomainModelConstants::LINE_WIDTH, 
             "Line length must be 20 characters");
 
         _lines[lineNumber] = std::string(line);

@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "Lcd2004DomainModelConstants.hpp"
 #include "../../DomainModel.hpp"
 #include <cstdint>
 #include <string>
@@ -25,14 +26,6 @@ namespace M40::I2c
     class Lcd2004DomainModel : public DomainModel
     {
     public:
-        static constexpr uint8_t NUMBER_OF_LINES = 4;
-
-        static constexpr uint8_t LINE_WIDTH = 20;
-
-        static constexpr uint8_t NUMBER_OF_CUSTOM_CHARACTERS = 8;
-
-        static constexpr uint8_t CUSTOM_CHARACTER_DATA_LENGTH = 8; // bytes for data
-
         explicit Lcd2004DomainModel(
             M50::IDeviceModel& deviceModel,
             M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
@@ -59,7 +52,7 @@ namespace M40::I2c
 
         void SetCustomCharacter(
             uint8_t slotIndex,
-            std::array<uint8_t, CUSTOM_CHARACTER_DATA_LENGTH> data);
+            std::array<uint8_t, Lcd2004DomainModelConstants::CUSTOM_CHARACTER_DATA_LENGTH> data);
 
         void SetLine(
             uint8_t lineNumber,
@@ -70,7 +63,7 @@ namespace M40::I2c
     private:
         M90::Assert::IAssert& _assert;
 
-        std::array<std::string, NUMBER_OF_LINES> _lines;
+        std::array<std::string, M40::I2c::Lcd2004DomainModelConstants::NUMBER_OF_LINES> _lines;
         /// TO DO FUTURE: Add cursor/screen enabled
         /// bool _screenEnabled;
         /// uint8_t _cursorX;

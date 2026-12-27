@@ -209,7 +209,7 @@
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\IoStates.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\JoystickState.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsQueries.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsMenu.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsSettings.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.hpp" />
@@ -263,6 +263,7 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004DomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelConstants.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\IDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.hpp" />

@@ -5,7 +5,7 @@
 
 
 #include "ApplicationsManager.hpp"
-#include "Nvs/INvsQueries.hpp"
+#include "Nvs/INvsMenu.hpp"
 #include "../M21_Games/Pong/Pong.hpp"
 #include "../M24_Utilities/AutoRun/AutoRun.hpp"
 #include "../M27_Menu/MenuApplication.hpp"

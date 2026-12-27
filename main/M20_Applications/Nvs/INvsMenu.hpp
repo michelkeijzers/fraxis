@@ -1,4 +1,4 @@
-// @file INvsQueries.hpp
+// @file INvsMenu.hpp
 // @author Michel Keijzers
 // @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
@@ -9,12 +9,11 @@
 
 namespace M20::Nvs
 {
-    // Used by ApplicationSelectionStates.
-    // TODO: Rename (not just queries)
-    class INvsQueries
+    /// @brief Used by ApplicationSelectionStates.
+    class INvsMenu
     {
     public:
-        ~INvsQueries() = default;
+        ~INvsMenu() = default;
 
         [[nodiscard]] virtual uint16_t GetLastSelectedApplicationIndex() const = 0;
 

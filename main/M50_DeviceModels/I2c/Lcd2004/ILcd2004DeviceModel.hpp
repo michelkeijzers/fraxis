@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
+#include "../../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include <cstdint>
 #include <string>
 #include <array>
@@ -66,7 +66,7 @@ namespace M50::I2c
         void virtual SetCustomCharacterData(
             uint8_t slotIndex,
             std::array<uint8_t,
-            M40::I2c::Lcd2004DomainModel::CUSTOM_CHARACTER_DATA_LENGTH> data) = 0;
+            M40::I2c::Lcd2004DomainModelConstants::CUSTOM_CHARACTER_DATA_LENGTH> data) = 0;
 
         [[nodiscard]] virtual std::string_view GetPreviousLine(
             uint8_t lineNumber) const = 0;

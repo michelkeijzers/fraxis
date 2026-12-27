@@ -31,8 +31,6 @@ namespace M27::Renderer
     class Renderer : public IRenderer
     {
     public:
-        static constexpr uint8_t NUMBER_OF_LINES = 4;
-
         Renderer(
             IStatesRenderer& statesRenderer,
             M90::Assert::IAssert& assert,

@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "INvsQueries.hpp"
+#include "INvsMenu.hpp"
 #include <string>
 
 namespace M80::NvsService
@@ -37,7 +37,7 @@ namespace M27
 
 namespace M20::Nvs
 {
-    class NvsSettings : public INvsQueries
+    class NvsSettings : public INvsMenu
     {
     public:
         static const std::string NAMESPACE;

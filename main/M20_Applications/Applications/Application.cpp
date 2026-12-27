@@ -5,6 +5,7 @@
 
 #include "Application.hpp"
 #include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
+#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M90_Utilities/String/IStringUtilities.hpp"
 
@@ -79,14 +80,16 @@ namespace M20::Applications
         using namespace M90::String;
 
         Send& send = GetSend();
-        send.Line(0, _stringUtilities.LeftAlign(
-                         ApplicationsInfo::GetNameById(_applicationId),
-                         M40::I2c::Lcd2004DomainModel::LINE_WIDTH));
-        send.Line(1, _stringUtilities.LeftAlign(
-                         "", M40::I2c::Lcd2004DomainModel::LINE_WIDTH));
-        send.Line(2, _stringUtilities.LeftAlign(
-                         "", M40::I2c::Lcd2004DomainModel::LINE_WIDTH));
-        send.Line(3, _stringUtilities.LeftAlign(
-                         "", M40::I2c::Lcd2004DomainModel::LINE_WIDTH));
+        send.Line(
+            0, 
+            _stringUtilities.LeftAlign(
+                ApplicationsInfo::GetNameById(_applicationId),
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH));
+        send.Line(1, 
+            _stringUtilities.LeftAlign("", M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH));
+        send.Line(
+            2, _stringUtilities.LeftAlign("", M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH));
+        send.Line(
+            3, _stringUtilities.LeftAlign("", M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH));
     }
 } // namespace M20::Applications

@@ -24,7 +24,7 @@ namespace M20
 
 namespace M20::Nvs
 {
-    class INvsQueueries;
+    class INvsMenu;
 }
 
 namespace M27::States
@@ -71,8 +71,8 @@ namespace M27::States
         };
 
         States(
-            M20::ApplicationCommandsResolver applicationCommands,
-            M20::Nvs::INvsQueries& nvsQueries,
+            M20::ApplicationCommandsResolver applicationCommandsResolver,
+            M20::Nvs::INvsMenu& nvsMenu,
             M80::RandomService::IRandomService& randomService,
             M90::Assert::IAssert& assert,
             M90::Math::IMathUtilities& mathUtilities,

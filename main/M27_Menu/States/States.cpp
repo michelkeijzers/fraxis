@@ -22,7 +22,7 @@ namespace M27::States
 {
     States::States(
         M20::ApplicationCommandsResolver applicationCommandsResolver,
-        M20::Nvs::INvsQueries& nvsQueries,
+        M20::Nvs::INvsMenu& nvsMenu,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
         M90::Math::IMathUtilities& mathUtilities,
@@ -30,7 +30,7 @@ namespace M27::States
     :
         _applicationCommandsResolver(applicationCommandsResolver),
         _applicationModesStates(*this, applicationCommandsResolver),
-        _applicationSelectionStates(*this, nvsQueries, randomService, assert),
+        _applicationSelectionStates(*this, nvsMenu, randomService, assert),
         _highscoresStates(*this),
         _settingsStates(applicationCommandsResolver, timeUtilities),
         _currentState(EState::S000_Welcome),

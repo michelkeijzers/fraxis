@@ -6,6 +6,7 @@
 #pragma once
 
 #include "IStatesRenderer.hpp"
+#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include <array>
 #include <vector>
 #include <string>
@@ -33,9 +34,6 @@ namespace M27::Renderer
     class StatesRenderer : public IStatesRenderer
     {
     public:
-        // TODO: Remove duplicate (keep Renderer::NUMBER_OF_LINES)
-        static constexpr uint8_t NUMBER_OF_LINES = 4;
-
         StatesRenderer(
             M27::States::States& states,
             M90::Assert::IAssert& assert,
@@ -109,7 +107,8 @@ namespace M27::Renderer
     private:
         M27::States::States& _states;
 
-        std::array<std::string, NUMBER_OF_LINES> _renderedLines; // TODO: retrieve in Renderer
+        std::array<std::string, M40::I2c::Lcd2004DomainModelConstants::NUMBER_OF_LINES> 
+            _renderedLines;
 
         std::vector<std::string_view> _itemsToRender;
 

@@ -10,6 +10,7 @@
 #include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../M20_Applications/ApplicationsManager.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.hpp"
+#include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include "../../M90_Utilities/String/IStringUtilities.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Math/MathUtilities.hpp"
@@ -103,18 +104,18 @@ namespace M27::Renderer
                 _currentResult[index] = 
                     _stringUtilities.Center(ApplicationsInfo::GetNameByIndex(
                         _states.GetApplicationSelectionStates().GetSelectedApplicationIndex()),
-                        M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
+                        M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH);
             }
             else
             {
                 _currentResult[index] = _stringUtilities.LeftAlign(
-                    _currentResult[index], M40::I2c::Lcd2004DomainModel::LINE_WIDTH);
+                    _currentResult[index], M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH);
             }
 
             _assert.Equals(
                 M30::Types::ETaskId::ApplicationsTask,
                 static_cast<uint8_t>(_currentResult[index].size()),
-                M40::I2c::Lcd2004DomainModel::LINE_WIDTH,
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH,
                 "_currentResult.line" + std::to_string(index + 1)); // NOSONAR: No std::format
         }
 
@@ -189,7 +190,8 @@ namespace M27::Renderer
     uint32_t Renderer::GetHighscoreValue(
         uint8_t index) const
     {
-        // NOSONAR TODO: highscore. Implement your logic to get the highscore value based on the index
+        // NOSONAR TODO: highscore. Implement your logic to get the highscore value based on the
+        // index.
         return 100'000U - 1000U * static_cast<uint32_t>(index + 1U);
     }
 

@@ -16,7 +16,7 @@ namespace M20
 
 namespace M20::Nvs
 {
-    class INvsQueries;
+    class INvsMenu;
 }
 
 namespace M80::RandomService
@@ -42,7 +42,7 @@ namespace M27::States
     public:
         ApplicationSelectionStates(
             States& states,
-            M20::Nvs::INvsQueries& nvsQueries,
+            M20::Nvs::INvsMenu& nvsMenu,
             M80::RandomService::IRandomService& randomService,
             M90::Assert::IAssert& assert);
 
@@ -113,7 +113,7 @@ namespace M27::States
             uint16_t applicationIndex,
             bool& append);
         
-        M20::Nvs::INvsQueries& _nvsQueries;
+        M20::Nvs::INvsMenu& _nvsMenu;
 
         States& _states;
 
