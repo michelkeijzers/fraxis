@@ -1,0 +1,112 @@
+// @file GrbBufferFillerTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include "TestFramework.hpp"
+#include "M50_DeviceModels/Ws28xx/GrbBufferFiller.hpp"
+#include "M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
+
+#include <vector>
+
+namespace
+{
+    using RgbStruct = M50::Ws28xx::IWs28xxDeviceModel::RgbStruct;
+
+    TEST(M50GrbBufferFiller, BlackPixelsRemainBlack)
+    {
+        std::vector<RgbStruct> source(4, RgbStruct{0, 0, 0});
+        std::vector<RgbStruct> destination(4, RgbStruct{0, 0, 0});
+
+        M50::Ws28xx::GrbBufferFiller filler(
+            source.data(), static_cast<uint16_t>(source.size()),
+            destination.data(), 60000);
+        filler.Run();
+
+        for (const auto& pixel : destination)
+        {
+            CHECK_EQ(pixel.green, 0);
+            CHECK_EQ(pixel.red, 0);
+            CHECK_EQ(pixel.blue, 0);
+        }
+    }
+
+    TEST(M50GrbBufferFiller, WhitePixelIsGammaCorrectedWithoutLimiting)
+    {
+        std::vector<RgbStruct> source(1, RgbStruct{255, 255, 255});
+        std::vector<RgbStruct> destination(1, RgbStruct{0, 0, 0});
+
+        M50::Ws28xx::GrbBufferFiller filler(
+            source.data(), static_cast<uint16_t>(source.size()),
+            destination.data(), 60000);
+        filler.Run();
+
+        // Gamma lookup of 255 is 255; the final scale step is (255 * 255) >> 8 = 254.
+        CHECK_EQ(destination[0].green, 254);
+        CHECK_EQ(destination[0].red, 254);
+        CHECK_EQ(destination[0].blue, 254);
+    }
+
+    TEST(M50GrbBufferFiller, ZeroCurrentLimitTurnsAllPixelsOff)
+    {
+        std::vector<RgbStruct> source(1, RgbStruct{255, 255, 255});
+        std::vector<RgbStruct> destination(1, RgbStruct{0, 0, 0});
+
+        M50::Ws28xx::GrbBufferFiller filler(
+            source.data(), static_cast<uint16_t>(source.size()),
+            destination.data(), 0);
+        filler.Run();
+
+        CHECK_EQ(destination[0].green, 0);
+        CHECK_EQ(destination[0].red, 0);
+        CHECK_EQ(destination[0].blue, 0);
+    }
+
+    TEST(M50GrbBufferFiller, CurrentLimitScalesSingleWhitePixelDown)
+    {
+        // One white pixel after gamma correction uses a total brightness of 765.
+        // With a 1 mA budget the allowed brightness is 12, giving a factor of
+        // (12 * 255) / 765 = 4. Each channel becomes (255 * 4) >> 8 = 3.
+        std::vector<RgbStruct> source(1, RgbStruct{255, 255, 255});
+        std::vector<RgbStruct> destination(1, RgbStruct{0, 0, 0});
+
+        M50::Ws28xx::GrbBufferFiller filler(
+            source.data(), static_cast<uint16_t>(source.size()),
+            destination.data(), 1);
+        filler.Run();
+
+        CHECK_EQ(destination[0].green, 3);
+        CHECK_EQ(destination[0].red, 3);
+        CHECK_EQ(destination[0].blue, 3);
+    }
+
+    TEST(M50GrbBufferFiller, CurrentLimitScalesWithNumberOfPixels)
+    {
+        // Two white pixels use a total brightness of 1530; the factor becomes
+        // (12 * 255) / 1530 = 2 and each channel becomes (255 * 2) >> 8 = 1.
+        std::vector<RgbStruct> source(2, RgbStruct{255, 255, 255});
+        std::vector<RgbStruct> destination(2, RgbStruct{0, 0, 0});
+
+        M50::Ws28xx::GrbBufferFiller filler(
+            source.data(), static_cast<uint16_t>(source.size()),
+            destination.data(), 1);
+        filler.Run();
+
+        CHECK_EQ(destination[0].green, 1);
+        CHECK_EQ(destination[1].green, 1);
+    }
+
+    TEST(M50GrbBufferFiller, GammaCorrectionMakesLowValuesVisible)
+    {
+        // Gamma lookup of 1 is 1 (minimum visible value), so a dim pixel is not
+        // mapped to zero.
+        std::vector<RgbStruct> source(1, RgbStruct{1, 0, 0});
+        std::vector<RgbStruct> destination(1, RgbStruct{0, 0, 0});
+
+        M50::Ws28xx::GrbBufferFiller filler(
+            source.data(), static_cast<uint16_t>(source.size()),
+            destination.data(), 60000);
+        filler.Run();
+
+        CHECK_EQ(destination[0].green, 1);
+    }
+}
