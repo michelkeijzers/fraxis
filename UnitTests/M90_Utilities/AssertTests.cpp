@@ -6,8 +6,13 @@
 #include "Mocks.hpp"
 #include "M90_Utilities/Assert/Assert.hpp"
 
+#include <source_location>
+
 namespace
 {
+    // The concrete Assert class does not repeat the default arguments of the
+    // IAssert interface, so the source location is passed explicitly.
+
     TEST(M90Assert, ToStringConvertsValue)
     {
         ut::MockLog logMock;
@@ -20,8 +25,10 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.Equals(M30::Types::ETaskId::System, 5u, 5u, "value");
-        assertHelper.Equals(M30::Types::ETaskId::System, 5, 5, "value");
+        assertHelper.Equals(M30::Types::ETaskId::System, 5u, 5u, "value",
+            std::source_location::current());
+        assertHelper.Equals(M30::Types::ETaskId::System, 5, 5, "value",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -29,7 +36,8 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.IsTrue(M30::Types::ETaskId::System, true, "condition");
+        assertHelper.IsTrue(M30::Types::ETaskId::System, true, "condition",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -37,7 +45,8 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.IsFalse(M30::Types::ETaskId::System, false, "condition");
+        assertHelper.IsFalse(M30::Types::ETaskId::System, false, "condition",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -45,7 +54,8 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.NotEquals(M30::Types::ETaskId::System, 3u, 4u, "value");
+        assertHelper.NotEquals(M30::Types::ETaskId::System, 3u, 4u, "value",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -53,7 +63,8 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.IsNot0(M30::Types::ETaskId::System, 7u, "value");
+        assertHelper.IsNot0(M30::Types::ETaskId::System, 7u, "value",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -61,9 +72,12 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.IsBetween(M30::Types::ETaskId::System, 5u, 0u, 10u, "range");
-        assertHelper.IsBetween(M30::Types::ETaskId::System, 0u, 0u, 10u, "range");
-        assertHelper.IsBetween(M30::Types::ETaskId::System, 9u, 0u, 10u, "range");
+        assertHelper.IsBetween(M30::Types::ETaskId::System, 5u, 0u, 10u, "range",
+            std::source_location::current());
+        assertHelper.IsBetween(M30::Types::ETaskId::System, 0u, 0u, 10u, "range",
+            std::source_location::current());
+        assertHelper.IsBetween(M30::Types::ETaskId::System, 9u, 0u, 10u, "range",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -72,7 +86,8 @@ namespace
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
         uint8_t values[] = { 1, 2, 3, 200 };
-        assertHelper.AreUnique(M30::Types::ETaskId::System, values, "unique");
+        assertHelper.AreUnique(M30::Types::ETaskId::System, values, "unique",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -80,7 +95,8 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.AreUnique(M30::Types::ETaskId::System, std::span<uint8_t>(), "unique");
+        assertHelper.AreUnique(M30::Types::ETaskId::System, std::span<uint8_t>(), "unique",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -88,9 +104,12 @@ namespace
     {
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
-        assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 41, "pin");
-        assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 47, "pin");
-        assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 5, "pin");
+        assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 41, "pin",
+            std::source_location::current());
+        assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 47, "pin",
+            std::source_location::current());
+        assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 5, "pin",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 
@@ -99,9 +118,11 @@ namespace
         ut::MockLog logMock;
         M90::Assert::Assert assertHelper(logMock);
         int value = 0;
-        assertHelper.IsNotNullptr(M30::Types::ETaskId::System, &value, "pointer");
+        assertHelper.IsNotNullptr(M30::Types::ETaskId::System, &value, "pointer",
+            std::source_location::current());
         assertHelper.IsNotNullptr(M30::Types::ETaskId::System,
-            static_cast<const void*>(&value), "pointer");
+            static_cast<const void*>(&value), "pointer",
+            std::source_location::current());
         CHECK_EQ(logMock.textCalls, 0);
     }
 }

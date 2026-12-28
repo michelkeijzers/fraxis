@@ -12,8 +12,21 @@
 #include "M30_Messages/Spi/SpiInputQueue.hpp"
 #include "M30_Messages/Spi/SpiOutputQueue.hpp"
 
+#include <vector>
+
 namespace
 {
+    // Several Message types cannot be default constructed: their unions
+    // contain members with default initializers, which deletes the default
+    // constructor (host GCC; this mirrors how the firmware treats these
+    // messages as plain buffers). For those types zeroed storage is used.
+    template <typename Message>
+    Message& MakeMessage(std::vector<uint8_t>& storage)
+    {
+        storage.assign(sizeof(Message), 0);
+        return *reinterpret_cast<Message*>(storage.data());
+    }
+
     TEST(M30QueueMessages, LedStripsQueuePixelMessageRoundTrip)
     {
         using Message = M30::LedStrips::LedStripsQueue::Message;
@@ -57,19 +70,23 @@ namespace
     TEST(M30QueueMessages, SevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip)
     {
         using Message = M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;
-        Message message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
         message.type = Message::EType::Tm1637Value;
         message.tm1637Value.id = M30::Types::ETm1637Id::Player2;
         message.tm1637Value.value = 123456;
 
         CHECK(message.tm1637Value.id == M30::Types::ETm1637Id::Player2);
-        CHECK_EQ(message.tm1637Value.value, 123456);
+        CHECK_EQ(message.tm1637Value.value, 123456u);
     }
 
     TEST(M30QueueMessages, SevenSegmentsDisplaysQueueTm1637TimeMessageRoundTrip)
     {
         using Message = M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;
-        Message message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
         message.type = Message::EType::Tm1637Time;
         message.tm1637Time.id = M30::Types::ETm1637Id::CentralPanel;
         message.tm1637Time.first = 12;
@@ -105,7 +122,9 @@ namespace
     TEST(M30QueueMessages, I2cOutputQueueLedMessageRoundTrip)
     {
         using Message = M30::I2c::I2cOutputQueue::Message;
-        Message message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
         message.type = Message::EType::Led;
         message.led.id = M30::Types::ELedId::PlayPause;
         message.led.state = true;
@@ -117,11 +136,11 @@ namespace
     TEST(M30QueueMessages, I2cOutputQueueLcd2004LineMessageRoundTrip)
     {
         using Message = M30::I2c::I2cOutputQueue::Message;
-        Message message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
         message.type = Message::EType::Lcd2004Line;
         message.lcd2004Line.number = 1;
-        message.lcd2004Line.content = {};
-
         message.lcd2004Line.content[0] = 'H';
         message.lcd2004Line.content[1] = 'i';
 
@@ -135,7 +154,9 @@ namespace
         using Message = M30::Spi::SpiInputQueue::Message;
         CHECK_EQ(M30::Spi::SpiInputQueue::SPI_BUFFER_SIZE, 512);
 
-        Message message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
         message.type = Message::EType::MicroSdCardRead;
         message.microSdCardRead.length = 512;
         message.microSdCardRead.data[0] = 0xAB;
@@ -149,7 +170,9 @@ namespace
     TEST(M30QueueMessages, SpiOutputQueueMicroSdCardWriteMessageRoundTrip)
     {
         using Message = M30::Spi::SpiOutputQueue::Message;
-        Message message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
         message.type = Message::EType::MicroSdCardWrite;
         message.microSdCardWrite.length = 10;
         message.microSdCardWrite.data[9] = 0x42;
@@ -161,7 +184,9 @@ namespace
     TEST(M30QueueMessages, DiagnosticsQueueTaskDataMessageRoundTrip)
     {
         using Message = M30::Diagnostics::DiagnosticsQueue::Message;
-        Message message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
         message.type = Message::EType::TaskData;
         message.taskData.header.taskId = M30::Types::ETaskId::LedStripsTask;
         message.taskData.stackSize = 4096;
@@ -184,6 +209,8 @@ namespace
             static_cast<uint32_t>(sizeof(M30::I2c::I2cInputQueue::Message)));
         CHECK_EQ(M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_ITEM_SIZE,
             static_cast<uint32_t>(sizeof(M30::I2c::I2cOutputQueue::Message)));
+        CHECK_EQ(M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::LedStrips::LedStripsQueue::Message)));
         CHECK_EQ(M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE,
             static_cast<uint32_t>(sizeof(M30::PassiveBuzzer::PassiveBuzzerQueue::Message)));
         CHECK_EQ(M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE,
@@ -200,6 +227,7 @@ namespace
         CHECK(M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH > 0);
+        CHECK(M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH > 0);
