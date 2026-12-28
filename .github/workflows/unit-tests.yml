@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: unit-tests-${{ github.ref }}
@@ -20,10 +20,30 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure unit tests
-        run: cmake -S UnitTests -B UnitTests/build -DCMAKE_BUILD_TYPE=Release
+        run: |
+          set -o pipefail
+          cmake -S UnitTests -B UnitTests/build -DCMAKE_BUILD_TYPE=Release 2>&1 | tee configure.log
 
       - name: Build unit tests
-        run: cmake --build UnitTests/build --parallel
+        run: |
+          set -o pipefail
+          cmake --build UnitTests/build --parallel 2>&1 | tee build.log
 
       - name: Run unit tests
-        run: ctest --test-dir UnitTests/build --output-on-failure
+        run: |
+          set -o pipefail
+          ctest --test-dir UnitTests/build --output-on-failure 2>&1 | tee test.log
+
+      # Temporary debug aid: on failure, store the last part of the logs in the
+      # branch as UnitTests/ci-debug.log so it can be inspected. Remove once the
+      # tests are green.
+      - name: Publish failure log to branch (temporary debug aid)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LOG=$(cat configure.log build.log test.log 2>/dev/null | tail -c 60000 | base64 -w0)
+          gh api --method PUT "repos/${{ github.repository }}/contents/UnitTests/ci-debug.log" \
+            -f message="CI: upload unit test failure log [skip ci]" \
+            -f branch=${{ github.ref_name }} \
+            -f content="$LOG" || true
