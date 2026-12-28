@@ -42,8 +42,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          REPO="${{ github.repository }}"
+          BRANCH="${{ github.ref_name }}"
           LOG=$(cat configure.log build.log test.log 2>/dev/null | tail -c 60000 | base64 -w0)
-          gh api --method PUT "repos/${{ github.repository }}/contents/UnitTests/ci-debug.log" \
-            -f message="CI: upload unit test failure log [skip ci]" \
-            -f branch=${{ github.ref_name }} \
-            -f content="$LOG" || true
+          SHA=$(gh api "repos/$REPO/contents/UnitTests/ci-debug.log?ref=$BRANCH" --jq .sha 2>/dev/null || true)
+          if [ -n "$SHA" ]; then
+            gh api --method PUT "repos/$REPO/contents/UnitTests/ci-debug.log" \
+              -f message="CI: upload unit test failure log [skip ci]" \
+              -f branch="$BRANCH" \
+              -f sha="$SHA" \
+              -f content="$LOG" || true
+          else
+            gh api --method PUT "repos/$REPO/contents/UnitTests/ci-debug.log" \
+              -f message="CI: upload unit test failure log [skip ci]" \
+              -f branch="$BRANCH" \
+              -f content="$LOG" || true
+          fi
