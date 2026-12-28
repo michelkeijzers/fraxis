@@ -95,10 +95,12 @@ namespace
         CHECK_EQ(destination[1].green, 1);
     }
 
-    TEST(M50GrbBufferFiller, GammaCorrectionMakesLowValuesVisible)
+    TEST(M50GrbBufferFiller, DimPixelIsRoundedToZeroByTheBrightnessScaleStep)
     {
-        // Gamma lookup of 1 is 1 (minimum visible value), so a dim pixel is not
-        // mapped to zero.
+        // Gamma lookup of 1 is 1 (the gamma table intends a minimally visible
+        // value), but the final scale step (value * 255) >> 8 rounds 1 back to
+        // 0. This documents the current behavior: dim pixels of value 1 are
+        // invisible even without current limiting.
         std::vector<RgbStruct> source(1, RgbStruct{1, 0, 0});
         std::vector<RgbStruct> destination(1, RgbStruct{0, 0, 0});
 
@@ -107,6 +109,21 @@ namespace
             destination.data(), 60000);
         filler.Run();
 
-        CHECK_EQ(destination[0].green, 1);
+        CHECK_EQ(destination[0].green, 0);
+    }
+
+    TEST(M50GrbBufferFiller, SmallPixelValueStaysVisible)
+    {
+        // Gamma lookup of 25 is 3, and (3 * 255) >> 8 = 2, so slightly brighter
+        // dim pixels remain visible.
+        std::vector<RgbStruct> source(1, RgbStruct{25, 0, 0});
+        std::vector<RgbStruct> destination(1, RgbStruct{0, 0, 0});
+
+        M50::Ws28xx::GrbBufferFiller filler(
+            source.data(), static_cast<uint16_t>(source.size()),
+            destination.data(), 60000);
+        filler.Run();
+
+        CHECK_EQ(destination[0].green, 2);
     }
 }

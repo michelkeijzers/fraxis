@@ -16,6 +16,7 @@ namespace
         void Initialize() override
         {
             ++initializeCalls;
+            MarkInitialized();
         }
 
         int initializeCalls = 0;

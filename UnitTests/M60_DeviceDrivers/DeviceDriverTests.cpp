@@ -17,6 +17,7 @@ namespace
         void Initialize() override
         {
             ++initializeCalls;
+            MarkInitialized();
         }
 
         M90::Assert::IAssert& ExposeAssert() const
