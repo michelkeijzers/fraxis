@@ -18,18 +18,28 @@ namespace M20::IoStates
     public:
         IoStates() = default;
 
-        IoStates(const IoStates& ) = delete;
-        IoStates& operator=(const IoStates& ) = delete;
-        IoStates(IoStates &&) = delete;
-        IoStates& operator=(IoStates &&) = delete;
+        IoStates(
+            const IoStates& ) = delete;
+
+        IoStates& operator=(
+            const IoStates& ) = delete;
+
+        IoStates(
+            IoStates &&) = delete;
+
+        IoStates& operator=(
+            IoStates &&) = delete;
 
         ~IoStates() = default;
 
-        JoystickState& GetJoystickState(M30::Types::EJoystickId joystickId);
+        JoystickState& GetJoystickState(
+            M30::Types::EJoystickId joystickId);
+
         ButtonState& GetSystemButtonState();
 
     private:
         ButtonState _systemButtonState;
+        
         std::array<JoystickState, M00::DeviceSettings::MCP23017_NUMBER_OF_JOYSTICKS>
             _joystickStates;
     };

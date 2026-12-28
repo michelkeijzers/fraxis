@@ -63,8 +63,7 @@ namespace M20::Nvs
             M90::Assert::IAssert& assert, M90::Log::ILog& log,
             M20::Queues::I2cOutputQueueWriter& i2cOutputQueueWriter,
             M20::Queues::LedStripsQueueWriter& ledStripsQueueWriter,
-            M20::Queues::SevenSegmentsDisplaysQueueWriter
-                & sevenSegmentsDisplaysQueueWriter);
+            M20::Queues::SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter);
 
         NvsSettings(
             const NvsSettings& ) = delete;

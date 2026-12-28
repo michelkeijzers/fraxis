@@ -6,14 +6,15 @@
 
 # HIGH PRIORITY
 
-- M2x interfaces
+- M2x interfaces (continue) + builder (only to level 2)
 - M10 cleanup: sort params / group < 7 using structs 
 
 # STORY ORDER
 
 ## Menu
-- Bugs in navigation
-- Bug: when selecting random, nothing is selected
+- Bugs in navigation:
+    - system button does not show anything
+    - Bug: when selecting random, nothing is selected
 - Add ALL option to games, demos etc next to of a tag/category/recent
 - Dirty , 10 min  / starten application
 

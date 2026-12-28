@@ -15,13 +15,18 @@ namespace M20::IoStates
         JoystickState();
 
         [[nodiscard]] M30::Types::EJoystickDirection GetDirection() const;
-        void SetDirection(M30::Types::EJoystickDirection direction);
+
+        void SetDirection(
+            M30::Types::EJoystickDirection direction);
 
         [[nodiscard]] bool GetButtonState() const;
-        void SetButtonState(bool state);
+
+        void SetButtonState(
+            bool state);
 
     private:
         M30::Types::EJoystickDirection _direction;
+
         bool _buttonState;
     };
 } // namespace M20::IoStates

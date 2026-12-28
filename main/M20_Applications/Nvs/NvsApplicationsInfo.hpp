@@ -37,25 +37,33 @@ namespace M20::Nvs
         static const std::string NUMBER_OF_TIMES_STARTED_KEY;
         static const std::string LAST_START_TIMES_KEY;
 
-        explicit NvsApplicationsInfo(M80::NvsService::INvsService& nvsService,
-                                     M90::Assert::IAssert& assert);
+        explicit NvsApplicationsInfo(
+            M80::NvsService::INvsService& nvsService,
+            M90::Assert::IAssert& assert);
 
         ~NvsApplicationsInfo() = default;
 
         void Read();
 
-        bool GetFavorite(uint16_t applicationIndex) const;
+        bool GetFavorite(
+            uint16_t applicationIndex) const;
 
-        void SetFavorite(uint16_t applicationIndex, bool isFavorite);
+        void SetFavorite(
+            uint16_t applicationIndex, 
+            bool isFavorite);
 
-        uint16_t GetNumberOfTimesStarted(uint16_t applicationIndex) const;
+        uint16_t GetNumberOfTimesStarted(
+            uint16_t applicationIndex) const;
 
-        void IncreaseNumberOfTimesStarted(uint16_t applicationIndex);
+        void IncreaseNumberOfTimesStarted(
+            uint16_t applicationIndex);
 
-        uint32_t GetLastStartTime(uint16_t applicationIndex) const;
+        uint32_t GetLastStartTime(
+            uint16_t applicationIndex) const;
 
-        void SetLastStartTime(uint16_t applicationIndex,
-                              uint32_t lastStartTime);
+        void SetLastStartTime(
+            uint16_t applicationIndex,
+            uint32_t lastStartTime);
 
         void Sync();
 
@@ -76,16 +84,12 @@ namespace M20::Nvs
 
         void SyncLastStartTimes();
 
-        std::array<bool,
-                   M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
-            _favorites;
+        std::array<bool, M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS> _favorites;
 
-        std::array<uint16_t,
-                   M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
+        std::array<uint16_t, M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
             _numberOfTimesStarted;
 
-        std::array<uint32_t,
-                   M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
+        std::array<uint32_t, M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS>
             _lastStartTimes;
 
         bool _favoritesDirty;

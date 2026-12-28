@@ -16,16 +16,20 @@ namespace M20::Nvs
     const std::string NvsApplicationsInfo::NAMESPACE = "apps_info";
 
     const std::string NvsApplicationsInfo::FAVORITES_KEY = "favorites";
-    const std::string NvsApplicationsInfo::NUMBER_OF_TIMES_STARTED_KEY =
-        "nr_of_times_sta";
-    const std::string NvsApplicationsInfo::LAST_START_TIMES_KEY =
-        "last_start_tims";
+    const std::string NvsApplicationsInfo::NUMBER_OF_TIMES_STARTED_KEY = "nr_of_times_sta";
+    const std::string NvsApplicationsInfo::LAST_START_TIMES_KEY = "last_start_tims";
 
     NvsApplicationsInfo::NvsApplicationsInfo(
         M80::NvsService::INvsService& nvsService, M90::Assert::IAssert& assert)
-        : _nvsService(nvsService), _assert(assert), _favorites(),
-          _numberOfTimesStarted(), _lastStartTimes(), _favoritesDirty(false),
-          _numberOfTimesStartedDirty(false), _lastStartTimesDirty(false)
+    :
+        _nvsService(nvsService), 
+        _assert(assert), 
+        _favorites(),
+        _numberOfTimesStarted(), 
+        _lastStartTimes(), 
+        _favoritesDirty(false),
+        _numberOfTimesStartedDirty(false), 
+        _lastStartTimesDirty(false)
     {
         // No functioality required.
     }
@@ -44,22 +48,21 @@ namespace M20::Nvs
     void NvsApplicationsInfo::ReadFavorites()
     {
         if (size_t size = sizeof(_favorites);
-            _nvsService.ReadBlob(FAVORITES_KEY,
-                                 reinterpret_cast<uint8_t *>(
-                                     _favorites.data()), // NOSONAR: std::byte
-                                 size))
+            _nvsService.ReadBlob(
+                FAVORITES_KEY,
+                reinterpret_cast<uint8_t *>(_favorites.data()), size)) // NOSONAR: std::byte
         {
             // No action needed.
         }
         else
         {
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteBlob(
-                               FAVORITES_KEY,
-                               reinterpret_cast<uint8_t *>(
-                                   _favorites.data()), // NOSONAR: std::byte
-                               size),
-                           ESP_OK, "Failed to write favorites.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteBlob(
+                    FAVORITES_KEY,
+                    reinterpret_cast<uint8_t *>(_favorites.data()), size), // NOSONAR: std::byte
+                ESP_OK, 
+                "Failed to write favorites.");
         }
 
         _favoritesDirty = false;
@@ -86,7 +89,8 @@ namespace M20::Nvs
                     reinterpret_cast<uint8_t *>(
                         _numberOfTimesStarted.data()), // NOSONAR: std::byte
                     size),
-                ESP_OK, "Failed to write NumberOfTimesStarted.");
+                ESP_OK, 
+                "Failed to write NumberOfTimesStarted.");
         }
 
         _numberOfTimesStartedDirty = false;
@@ -97,10 +101,8 @@ namespace M20::Nvs
     void NvsApplicationsInfo::ReadLastStartTimes()
     {
         if (size_t size = sizeof(_lastStartTimes); _nvsService.ReadBlob(
-                LAST_START_TIMES_KEY,
-                reinterpret_cast<uint8_t *>(
-                    _lastStartTimes.data()), // NOSONAR S9545: std::byte
-                size))
+            LAST_START_TIMES_KEY,
+            reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size)) // NOSONAR S9545: std::byte
         {
             // No action needed.
         }
@@ -111,35 +113,36 @@ namespace M20::Nvs
                 _nvsService.WriteBlob(
                     LAST_START_TIMES_KEY,
                     reinterpret_cast<uint8_t *>(
-                        _lastStartTimes.data()), // NOSONAR S9545: std::byte
-                    size),
-                ESP_OK, "Failed to write LastStartTimes.");
+                        _lastStartTimes.data()), size), // NOSONAR S9545: std::byte
+                ESP_OK, 
+                "Failed to write LastStartTimes.");
         }
 
         _lastStartTimesDirty = false;
     }
 
-    bool NvsApplicationsInfo::GetFavorite(uint16_t applicationIndex) const
+    bool NvsApplicationsInfo::GetFavorite(
+        uint16_t applicationIndex) const
     {
         _assert.IsTrue(M30::Types::ETaskId::System,
-                       applicationIndex <
-                           ApplicationsInfo::NUMBER_OF_APPLICATIONS,
-                       "applicationIndex not in range");
+            applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
+            "applicationIndex not in range");
+        
         return _favorites[applicationIndex]; // NOSONAR S6385: overflowing indes
     }
 
-    void NvsApplicationsInfo::SetFavorite(uint16_t applicationIndex,
-                                          bool favorite)
+    void NvsApplicationsInfo::SetFavorite(
+        uint16_t applicationIndex,
+        bool favorite)
     {
         _assert.IsTrue(M30::Types::ETaskId::System,
-                       applicationIndex <
-                           ApplicationsInfo::NUMBER_OF_APPLICATIONS,
-                       "applicationIndex not in range");
+            applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
+            "applicationIndex not in range");
+        
         if (_favorites[applicationIndex] !=
             favorite) // NOSONAR S6385 index vs length
         {
-            _favorites[applicationIndex] =
-                favorite; // NOSONAR S686 array overrun
+            _favorites[applicationIndex] = favorite; // NOSONAR S686 array overrun
             _favoritesDirty = true;
         }
     }
@@ -151,17 +154,19 @@ namespace M20::Nvs
             M30::Types::ETaskId::System,
             applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
             "applicationIndex not in range"); // NOSONAR C28020 expr not true
-        return _numberOfTimesStarted[applicationIndex]; // NOSONAR S6385 index
-                                                        // vs length
+        
+        return _numberOfTimesStarted[applicationIndex]; // NOSONAR S6385 index vs length
     }
 
     void
-    NvsApplicationsInfo::IncreaseNumberOfTimesStarted(uint16_t applicationIndex)
+    NvsApplicationsInfo::IncreaseNumberOfTimesStarted(
+        uint16_t applicationIndex)
     {
         _assert.IsTrue(
             M30::Types::ETaskId::System,
             applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
             "applicationIndex not in range"); // NOSONAR C28020 expr not true
+        
         if (_numberOfTimesStarted[applicationIndex] <
             UINT16_MAX) // NOSONAR S6385 index vs length
         {
@@ -171,7 +176,8 @@ namespace M20::Nvs
     }
 
     uint32_t
-    NvsApplicationsInfo::GetLastStartTime(uint16_t applicationIndex) const
+    NvsApplicationsInfo::GetLastStartTime(
+        uint16_t applicationIndex) const
     {
         _assert.IsTrue(
             M30::Types::ETaskId::System,
@@ -182,19 +188,17 @@ namespace M20::Nvs
                                                   // length
     }
 
-    void NvsApplicationsInfo::SetLastStartTime(uint16_t applicationIndex,
-                                               uint32_t lastStartTime)
+    void NvsApplicationsInfo::SetLastStartTime(
+        uint16_t applicationIndex,
+        uint32_t lastStartTime)
     {
         _assert.IsTrue(M30::Types::ETaskId::System,
-                       applicationIndex <
-                           ApplicationsInfo::NUMBER_OF_APPLICATIONS,
-                       "applicationIndex not in range");
+            applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
+            "applicationIndex not in range");
 
-        if (_lastStartTimes[applicationIndex] !=
-            lastStartTime) // NOSONAR S6385: index vs length
+        if (_lastStartTimes[applicationIndex] != lastStartTime) // NOSONAR S6385: index vs length
         {
-            _lastStartTimes[applicationIndex] =
-                lastStartTime; // NOSONAR S6386: array size
+            _lastStartTimes[applicationIndex] = lastStartTime; // NOSONAR S6386: array size
             _lastStartTimesDirty = true;
         }
     }
@@ -207,9 +211,11 @@ namespace M20::Nvs
         SyncNumberOfTimesStarted();
         SyncLastStartTimes();
 
-        _assert.Equals(M30::Types::ETaskId::System,
-                       _nvsService.CommitAndClose(), ESP_OK,
-                       "Failed to commit ApplicationsInfo.");
+        _assert.Equals(
+            M30::Types::ETaskId::System,
+            _nvsService.CommitAndClose(), 
+            ESP_OK,
+            "Failed to commit ApplicationsInfo.");
     }
 
     void NvsApplicationsInfo::SyncFavorites()
@@ -220,8 +226,7 @@ namespace M20::Nvs
                 M30::Types::ETaskId::System,
                 _nvsService.WriteBlob(
                     FAVORITES_KEY,
-                    reinterpret_cast<uint8_t *>(
-                        _favorites.data()), // NOSONAR S6022: std::byte
+                    reinterpret_cast<uint8_t *>(_favorites.data()), // NOSONAR S6022: std::byte
                     sizeof(_favorites.data())),
                 ESP_OK, "Failed to sync favorites.");
             _favoritesDirty = false;
@@ -239,7 +244,8 @@ namespace M20::Nvs
                     reinterpret_cast<uint8_t *>( // NOSONAR S6022: std::byte
                         _numberOfTimesStarted.data()),
                     sizeof(_numberOfTimesStarted.data())),
-                ESP_OK, "Failed to sync NumberOfTimesStarted.");
+                ESP_OK,
+                "Failed to sync NumberOfTimesStarted.");
             _numberOfTimesStartedDirty = false;
         }
     }
@@ -252,10 +258,10 @@ namespace M20::Nvs
                 M30::Types::ETaskId::System,
                 _nvsService.WriteBlob(
                     LAST_START_TIMES_KEY,
-                    reinterpret_cast<uint8_t *>(
-                        _lastStartTimes.data()), // NOSONAR: std::byte
+                    reinterpret_cast<uint8_t *>(_lastStartTimes.data()), // NOSONAR: std::byte
                     sizeof(_lastStartTimes.data())),
-                ESP_OK, "Failed to sync LastStartTimes.");
+                ESP_OK, 
+                "Failed to sync LastStartTimes.");
             _lastStartTimesDirty = false;
         }
     }

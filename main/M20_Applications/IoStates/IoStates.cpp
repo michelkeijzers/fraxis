@@ -10,11 +10,13 @@
 
 namespace M20::IoStates
 {
-    JoystickState& 
-    IoStates::GetJoystickState(M30::Types::EJoystickId joystickId)
+    JoystickState& IoStates::GetJoystickState(M30::Types::EJoystickId joystickId)
     {
         return _joystickStates[static_cast<uint8_t>(joystickId)];
     }
 
-    ButtonState& IoStates::GetSystemButtonState() { return _systemButtonState; }
+    ButtonState& IoStates::GetSystemButtonState() 
+    {
+        return _systemButtonState; 
+    }
 } // namespace M20::IoStates

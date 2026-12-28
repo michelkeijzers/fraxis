@@ -76,6 +76,7 @@ namespace M27::States
         static constexpr uint8_t NUMBER_OF_VIEW_MODES = static_cast<uint8_t>(EViewMode::Last);
 
         [[nodiscard]] uint16_t GetSelectedApplicationIndex() const;
+
         void SetSelectedApplicationIndex(
             uint16_t selectedApplicationIndex);
 
@@ -83,18 +84,22 @@ namespace M27::States
 
         void SetSelectedViewMode(
             EViewMode selectedViewMode);
+
         void ModifySelectedViewMode(
             bool increase);
 
         [[nodiscard]] uint8_t GetSelectedTagIndex() const;
+
         void SetSelectedTagIndex(
             uint8_t selectedTagIndex);
 
         [[nodiscard]] std::vector<Application::ETag> GetSelectableTags() const;
 
         [[nodiscard]] Application::EType GetSelectedApplicationType() const;
+
         void SetSelectedApplicationType(
             Application::EType applicationType);
+
         void ModifySelectedApplicationType(
             bool increase);
 
@@ -103,6 +108,7 @@ namespace M27::States
         void FilterSelectableApplications();
 
         [[nodiscard]] std::vector<uint16_t> GetSelectableApplicationIndices() const;
+
         void SortSelectableApplications();
 
     private:
@@ -118,6 +124,7 @@ namespace M27::States
         States& _states;
 
         std::vector<uint16_t> _selectableApplicationIndices;
+
         std::vector<Application::ETag> _selectableTags;
 
         M80::RandomService::IRandomService& _randomService;

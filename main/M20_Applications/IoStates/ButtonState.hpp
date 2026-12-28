@@ -13,7 +13,9 @@ namespace M20::IoStates
         ButtonState();
 
         [[nodiscard]] bool GetState() const;
-        void SetState(bool state);
+
+        void SetState(
+            bool state);
 
     private:
         bool _state;

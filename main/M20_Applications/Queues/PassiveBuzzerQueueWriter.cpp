@@ -18,16 +18,15 @@ namespace M20::Queues
         M90::String::IStringUtilities& stringUtilities,
         M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
         ApplicationsManager& applicationsManager)
-        : M30::QueueProcessor(assert, log, stringUtilities),
-          _applicationsManager(applicationsManager)
+    :
+        M30::QueueProcessor(assert, log, stringUtilities),
+        _applicationsManager(applicationsManager)
     {
         SetQueue(passiveBuzzerQueue);
     }
 
-    M30::PassiveBuzzer::PassiveBuzzerQueue& 
-    PassiveBuzzerQueueWriter::GetPassiveBuzzerQueue()
+    M30::PassiveBuzzer::PassiveBuzzerQueue& PassiveBuzzerQueueWriter::GetPassiveBuzzerQueue()
     {
-        return static_cast<M30::PassiveBuzzer::PassiveBuzzerQueue& >(
-            GetQueue());
+        return static_cast<M30::PassiveBuzzer::PassiveBuzzerQueue& >(GetQueue());
     }
 } // namespace M20::Queues

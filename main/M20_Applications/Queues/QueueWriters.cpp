@@ -18,11 +18,12 @@ namespace M20::Queues
         PassiveBuzzerQueueWriter& passiveBuzzerQueueWriter,
         SevenSegmentsDisplaysQueueWriter& sevenSegmentsDisplaysQueueWriter,
         SpiOutputQueueWriter& spiOutputQueueWriter)
-        : _i2cOutputQueueWriter(i2cOutputQueueWriter),
-          _ledStripsQueueWriter(ledStripsQueueWriter),
-          _passiveBuzzerQueueWriter(passiveBuzzerQueueWriter),
-          _sevenSegmentsDisplaysQueueWriter(sevenSegmentsDisplaysQueueWriter),
-          _spiOutputQueueWriter(spiOutputQueueWriter)
+    :
+        _i2cOutputQueueWriter(i2cOutputQueueWriter),
+        _ledStripsQueueWriter(ledStripsQueueWriter),
+        _passiveBuzzerQueueWriter(passiveBuzzerQueueWriter),
+        _sevenSegmentsDisplaysQueueWriter(sevenSegmentsDisplaysQueueWriter),
+        _spiOutputQueueWriter(spiOutputQueueWriter)
     {
         // No functionality required.
     }

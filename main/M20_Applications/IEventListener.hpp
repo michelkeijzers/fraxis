@@ -34,8 +34,9 @@ namespace M20
             M30::Types::EJoystickId joystickId,
             M30::Types::EJoystickDirection direction) = 0;
 
-        virtual void OnJoystickButtonChanged(M30::Types::EJoystickId joystickId,
-                                             bool state) = 0;
+        virtual void OnJoystickButtonChanged(
+            M30::Types::EJoystickId joystickId,
+            bool state) = 0;
 
         virtual void OnSystemButtonChanged(bool state) = 0;
 

@@ -82,9 +82,11 @@ namespace M20::Nvs
         else
         {
             _nvsVersion = DeviceSettings::NVS_VERSION;
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint8(NVS_VERSION_KEY, _nvsVersion),
-                           ESP_OK, "Failed to write NVS version.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(NVS_VERSION_KEY, _nvsVersion),
+                ESP_OK, 
+                "Failed to write NVS version.");
         }
     }
 
@@ -97,46 +99,46 @@ namespace M20::Nvs
         else
         {
             _logLevels = DeviceSettings::LOG_LEVELS_DEFAULT;
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint32(LOG_LEVELS_KEY, _logLevels),
-                           ESP_OK, "Failed to write log levels.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint32(LOG_LEVELS_KEY, _logLevels),
+                ESP_OK, 
+                "Failed to write log levels.");
         }
     }
 
     void NvsSettings::Read7SegmentsBrightness()
     {
-        if (_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY,
-                                  _sevenSegmentsBrightness))
+        if (_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness))
         {
             _sevenSegmentsDisplaysQueueWriter.SendTm1637Brightness(
                 M30::Types::ETm1637Id::CentralPanel, _sevenSegmentsBrightness);
         }
         else
         {
-            _sevenSegmentsBrightness =
-                DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT;
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY,
-                                                  _sevenSegmentsBrightness),
-                           ESP_OK, "Failed to write 7 segments brightness.");
+            _sevenSegmentsBrightness = DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT;
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness),
+                ESP_OK,
+                "Failed to write 7 segments brightness.");
         }
     }
 
     void NvsSettings::ReadLedStripsBrightness()
     {
-        if (_nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY,
-                                  _ledStripsBrightness))
+        if (_nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness))
         {
             _ledStripsQueueWriter.SendLedStripsBrightness(_ledStripsBrightness);
         }
         else
         {
-            _ledStripsBrightness =
-                DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT;
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY,
-                                                  _ledStripsBrightness),
-                           ESP_OK, "Failed to write led strips brightness.");
+            _ledStripsBrightness = DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT;
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness),
+                ESP_OK, 
+                "Failed to write led strips brightness.");
         }
     }
 
@@ -157,9 +159,9 @@ namespace M20::Nvs
             _assert.Equals(
                 M30::Types::ETaskId::System,
                 _nvsService.WriteUint16(
-                    LAST_SELECTED_APPLICATION_INDEX_KEY,
-                    _lastSelectedApplicationIndex),
-                ESP_OK, "Failed to write last selected application index.");
+                    LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex),
+                ESP_OK, 
+                "Failed to write last selected application index.");
         }
     }
 
@@ -171,9 +173,10 @@ namespace M20::Nvs
             _lastSelectedViewModeIndex = 0;
             _assert.Equals(
                 M30::Types::ETaskId::System,
-                _nvsService.WriteUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY,
-                                       _lastSelectedViewModeIndex),
-                ESP_OK, "Failed to write last selected view mode index.");
+                _nvsService.WriteUint8(
+                    LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex),
+                ESP_OK, 
+                "Failed to write last selected view mode index.");
         }
     }
 
@@ -185,8 +188,8 @@ namespace M20::Nvs
             _lastSelectedApplicationTypeIndex = 0;
             _assert.Equals(
                 M30::Types::ETaskId::System,
-                _nvsService.WriteUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
-                                       _lastSelectedApplicationTypeIndex),
+                _nvsService.WriteUint8(
+                    LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex),
                 ESP_OK,
                 "Failed to write last selected application type index.");
         }
@@ -194,20 +197,26 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedTagIndex()
     {
-        if (!_nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY,
-                                  _lastSelectedTagIndex))
+        if (!_nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex))
         {
             _lastSelectedTagIndex = 0;
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY,
-                                                  _lastSelectedTagIndex),
-                           ESP_OK, "Failed to write last selected tag index.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex),
+                ESP_OK, 
+                "Failed to write last selected tag index.");
         }
     }
 
-    uint8_t NvsSettings::GetNvsVersion() const { return _nvsVersion; }
+    uint8_t NvsSettings::GetNvsVersion() const 
+    {
+        return _nvsVersion; 
+    }
 
-    uint32_t NvsSettings::GetLogLevels() const { return _logLevels; }
+    uint32_t NvsSettings::GetLogLevels() const 
+    {
+        return _logLevels; 
+    }
 
     void NvsSettings::SetLogLevels(uint32_t logLevels)
     {
@@ -219,7 +228,8 @@ namespace M20::Nvs
         return _sevenSegmentsBrightness;
     }
 
-    void NvsSettings::Set7SegmentsBrightness(uint8_t brightness)
+    void NvsSettings::Set7SegmentsBrightness(
+        uint8_t brightness)
     {
         _sevenSegmentsBrightness = brightness;
     }
@@ -229,7 +239,8 @@ namespace M20::Nvs
         return _ledStripsBrightness;
     }
 
-    void NvsSettings::SetLedStripsBrightness(uint8_t brightness)
+    void NvsSettings::SetLedStripsBrightness(
+        uint8_t brightness)
     {
         _ledStripsBrightness = brightness;
     }
@@ -250,7 +261,8 @@ namespace M20::Nvs
         return _lastSelectedViewModeIndex;
     }
 
-    void NvsSettings::SetLastSelectedViewModeIndex(uint8_t lastSelectedViewModeIndex)
+    void NvsSettings::SetLastSelectedViewModeIndex(
+        uint8_t lastSelectedViewModeIndex)
     {
         _lastSelectedViewModeIndex = lastSelectedViewModeIndex;
     }
@@ -271,7 +283,8 @@ namespace M20::Nvs
         return _lastSelectedTagIndex;
     }
 
-    void NvsSettings::SetLastSelectedTagIndex(uint8_t lastSelectedTagIndex)
+    void NvsSettings::SetLastSelectedTagIndex(
+        uint8_t lastSelectedTagIndex)
     {
         _lastSelectedTagIndex = lastSelectedTagIndex;
     }
@@ -285,22 +298,28 @@ namespace M20::Nvs
         SyncLedStripsBrightnessToNvs();
         SyncApplicationSettingsToNvs();
 
-        _assert.Equals(M30::Types::ETaskId::System,
-                       _nvsService.CommitAndClose(), ESP_OK,
-                       "Failed to commit NVS settings.");
+        _assert.Equals(
+            M30::Types::ETaskId::System,
+            _nvsService.CommitAndClose(), 
+            ESP_OK,
+            "Failed to commit NVS settings.");
     }
 
     void NvsSettings::SyncLogLevelsToNvs()
     {
         uint32_t nvsLogLevels;
+        
         // Do not check read, the key can not exist (during first boot).
         _nvsService.ReadUint32(LOG_LEVELS_KEY, nvsLogLevels);
         uint32_t logLevels = _log.GetLogLevels();
+        
         if (nvsLogLevels != logLevels)
         {
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint32(LOG_LEVELS_KEY, logLevels),
-                           ESP_OK, "Failed to sync log levels.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint32(LOG_LEVELS_KEY, logLevels),
+                ESP_OK, 
+                "Failed to sync log levels.");
         }
     }
 
@@ -309,26 +328,31 @@ namespace M20::Nvs
         // Do not check read, the key can not exist (during first boot).
         uint8_t nvsBrightness;
         _nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, nvsBrightness);
+
         if (nvsBrightness != _sevenSegmentsBrightness)
         {
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY,
-                                                  _sevenSegmentsBrightness),
-                           ESP_OK, "Failed to sync 7 segments brightness.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness),
+                ESP_OK, 
+                "Failed to sync 7 segments brightness.");
         }
     }
 
     void NvsSettings::SyncLedStripsBrightnessToNvs()
     {
         uint8_t nvsBrightness;
+        
         // Do not check read, the key can not exist (during first boot).
         _nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, nvsBrightness);
+        
         if (nvsBrightness != _ledStripsBrightness)
         {
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY,
-                                                  _ledStripsBrightness),
-                           ESP_OK, "Failed to sync led strips brightness.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness),
+                ESP_OK, 
+                "Failed to sync led strips brightness.");
         }
     }
 
@@ -344,31 +368,35 @@ namespace M20::Nvs
     {
         // Do not check read, the key can not exist (during first boot).
         uint16_t nvsLastSelectedApplicationIndex;
-        _nvsService.ReadUint16(LAST_SELECTED_APPLICATION_INDEX_KEY,
-                               nvsLastSelectedApplicationIndex);
+        _nvsService.ReadUint16(
+            LAST_SELECTED_APPLICATION_INDEX_KEY, nvsLastSelectedApplicationIndex);
+
         if (nvsLastSelectedApplicationIndex != _lastSelectedApplicationIndex)
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
-                _nvsService.WriteUint16(LAST_SELECTED_APPLICATION_INDEX_KEY,
-                                        _lastSelectedApplicationIndex),
-                ESP_OK, "Failed to sync last selected application index.");
+                _nvsService.WriteUint16(
+                    LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex),
+                ESP_OK, 
+                "Failed to sync last selected application index.");
         }
     }
 
     void NvsSettings::SyncLastSelectedViewModeIndexToNvs()
     {
         uint8_t nvsLastSelectedViewModeIndex;
+
         // Do not check read, the key can not exist (during first boot).
-        _nvsService.ReadUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY,
-                              nvsLastSelectedViewModeIndex);
+        _nvsService.ReadUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY, nvsLastSelectedViewModeIndex);
+
         if (nvsLastSelectedViewModeIndex != _lastSelectedViewModeIndex)
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
-                _nvsService.WriteUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY,
-                                       _lastSelectedViewModeIndex),
-                ESP_OK, "Failed to sync last selected view mode index.");
+                _nvsService.WriteUint8(
+                    LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex),
+                ESP_OK, 
+                "Failed to sync last selected view mode index.");
         }
     }
 
@@ -384,9 +412,10 @@ namespace M20::Nvs
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
-                _nvsService.WriteUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
-                                       _lastSelectedApplicationTypeIndex),
-                ESP_OK, "Failed to sync last selected application type index.");
+                _nvsService.WriteUint8(
+                    LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex),
+                ESP_OK, 
+                "Failed to sync last selected application type index.");
         }
     }
 
@@ -397,10 +426,11 @@ namespace M20::Nvs
         _nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY, nvsLastSelectedTag);
         if (nvsLastSelectedTag != _lastSelectedTagIndex)
         {
-            _assert.Equals(M30::Types::ETaskId::System,
-                           _nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY,
-                                                  _lastSelectedTagIndex),
-                           ESP_OK, "Failed to sync last selected tag index.");
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex),
+                ESP_OK, 
+                "Failed to sync last selected tag index.");
         }
     }
 } // namespace M20::Nvs

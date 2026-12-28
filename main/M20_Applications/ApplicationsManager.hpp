@@ -102,13 +102,15 @@ namespace M20
 
         void Initialize();
 
-        ApplicationsFactory::Result
-        CreateApplication(M20::Applications::EApplicationId applicationId);
+        ApplicationsFactory::Result CreateApplication(
+            M20::Applications::EApplicationId applicationId);
 
         [[nodiscard]] M20::Applications::Send& GetSend();
 
         M20::Queues::QueueWriters& GetQueueWriters();
-        void SetQueueWriters(M20::Queues::QueueWriters& queueWriters);
+
+        void SetQueueWriters(
+            M20::Queues::QueueWriters& queueWriters);
 
         void SetNvsApplicationsInfo(
             M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo);
@@ -117,10 +119,12 @@ namespace M20
             M30::Types::EJoystickId joystickId,
             M30::Types::EJoystickDirection direction) override;
 
-        void OnJoystickButtonChanged(M30::Types::EJoystickId joystickId,
-                                     bool state) override;
+        void OnJoystickButtonChanged(
+            M30::Types::EJoystickId joystickId,
+            bool state) override;
 
-        void OnSystemButtonChanged(bool state) override;
+        void OnSystemButtonChanged(
+            bool state) override;
 
         void Run();
 
@@ -128,17 +132,20 @@ namespace M20
 
         M20::Applications::Application *GetActiveApplication() override;
 
-        void SetActiveApplication(M20::Applications::Application& application);
+        void SetActiveApplication(
+            M20::Applications::Application& application);
 
         [[nodiscard]] bool IsPaused() const override;
 
-        void StartApplication(M20::Applications::EApplicationId applicationId) override;
+        void StartApplication(
+            M20::Applications::EApplicationId applicationId) override;
 
         void PauseApplication() override;
 
         void ResumeApplication() override;
 
-        void StopApplication(M20::Applications::EApplicationId applicationId) override;
+        void StopApplication(
+            M20::Applications::EApplicationId applicationId) override;
 
         M20::Nvs::NvsSettings& GetNvsSettings();
 

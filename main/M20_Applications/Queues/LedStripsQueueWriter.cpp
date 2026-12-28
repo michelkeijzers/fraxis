@@ -25,18 +25,21 @@ namespace M20::Queues
         return static_cast<M30::LedStrips::LedStripsQueue& >(GetQueue());
     }
 
-    void LedStripsQueueWriter::SendLedStripsBrightness(uint8_t brightness)
+    void LedStripsQueueWriter::SendLedStripsBrightness(
+        uint8_t brightness)
     {
         M30::LedStrips::LedStripsQueue::Message message{};
-        message.type =
-            M30::LedStrips::LedStripsQueue::Message::EType::Brightness;
+        message.type = M30::LedStrips::LedStripsQueue::Message::EType::Brightness;
         message.brightness.percentage = brightness;
         GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
     }
 
-    void LedStripsQueueWriter::SendPixel(uint8_t xPosition, uint8_t yPosition,
-                                         uint8_t red, uint8_t green,
-                                         uint8_t blue)
+    void LedStripsQueueWriter::SendPixel(
+        uint8_t xPosition, 
+        uint8_t yPosition,
+        uint8_t red, 
+        uint8_t green,
+        uint8_t blue)
     {
         M30::LedStrips::LedStripsQueue::Message message{};
         message.type = M30::LedStrips::LedStripsQueue::Message::EType::Pixel;
@@ -51,8 +54,7 @@ namespace M20::Queues
     void LedStripsQueueWriter::SendFrameReady()
     {
         M30::LedStrips::LedStripsQueue::Message message{};
-        message.type =
-            M30::LedStrips::LedStripsQueue::Message::EType::FrameReady;
+        message.type = M30::LedStrips::LedStripsQueue::Message::EType::FrameReady;
         GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
     }
 } // namespace M20::Queues

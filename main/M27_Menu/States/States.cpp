@@ -243,7 +243,8 @@ namespace M27::States
                     _applicationSelectionStates.GetSelectedApplicationIndex() - 1, 
                     0, 
                     static_cast<int>(
-                        _applicationSelectionStates.GetSelectableApplicationIndices().size()) - 1)));
+                        _applicationSelectionStates.GetSelectableApplicationIndices().size()) -
+                            1)));
             break;
 
         case S040_ApplicationMode: 
@@ -289,7 +290,8 @@ namespace M27::States
                     _applicationSelectionStates.GetSelectedApplicationIndex() + 1, 
                     0, 
                     static_cast<int>(
-                        _applicationSelectionStates.GetSelectableApplicationIndices().size()) - 1)));
+                        _applicationSelectionStates.GetSelectableApplicationIndices().size()) -
+                            1)));
             break;
 
         case S040_ApplicationMode:

@@ -86,8 +86,7 @@ namespace M20
             M30::I2c::I2cOutputQueue& i2cOutputQueue,
             M30::LedStrips::LedStripsQueue& ledStripsQueue,
             M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
-            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
-                & sevenSegmentsDisplaysQueue,
+            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
             M30::Spi::SpiInputQueue& spiInputQueue,
             M30::Spi::SpiOutputQueue& spiOutputQueue,
             M80::NvsService::INvsService& nvsService,

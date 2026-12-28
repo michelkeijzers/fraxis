@@ -42,8 +42,7 @@ namespace M20
             M90::String::IStringUtilities& stringUtilities);
 
         template <typename T>
-        static void
-        DestroyApplication(M20::Applications::Application *application)
+        static void DestroyApplication(M20::Applications::Application *application)
         {
             static_cast<T *>(application)->~T();
         }

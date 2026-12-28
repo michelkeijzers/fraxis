@@ -9,9 +9,11 @@
 namespace M20::IoStates
 {
     JoystickState::JoystickState()
-        : _direction(M30::Types::EJoystickDirection::Centered),
-          _buttonState(false)
+    :
+        _direction(M30::Types::EJoystickDirection::Centered),
+        _buttonState(false)
     {
+        // No functionality required.
     }
 
     M30::Types::EJoystickDirection JoystickState::GetDirection() const
@@ -24,7 +26,13 @@ namespace M20::IoStates
         _direction = direction;
     }
 
-    bool JoystickState::GetButtonState() const { return _buttonState; }
+    bool JoystickState::GetButtonState() const 
+    {
+        return _buttonState; 
+    }
 
-    void JoystickState::SetButtonState(bool state) { _buttonState = state; }
+    void JoystickState::SetButtonState(bool state) 
+    {
+        _buttonState = state; 
+    }
 } // namespace M20::IoStates

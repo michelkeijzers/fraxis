@@ -68,10 +68,8 @@ namespace M20::Queues
 
         void SendLcd2004CustomCharacter(
             uint8_t slotIndex,
-            std::array<
-                uint8_t,
-                M40::I2c::Lcd2004DomainModelConstants::CUSTOM_CHARACTER_DATA_LENGTH>
-                    data);
+            std::array<uint8_t, M40::I2c::Lcd2004DomainModelConstants::CUSTOM_CHARACTER_DATA_LENGTH>
+                data);
 
         void SendLcd2004Line(
             uint8_t lineNumber, 

@@ -7,9 +7,20 @@
 
 namespace M20::IoStates
 {
-    ButtonState::ButtonState() : _state(false) {}
+    ButtonState::ButtonState() 
+    :
+        _state(false) 
+    {
+        // No functionality required.
+    }
 
-    bool ButtonState::GetState() const { return _state; }
+    bool ButtonState::GetState() const 
+    {
+        return _state; 
+    }
 
-    void ButtonState::SetState(bool state) { _state = state; }
+    void ButtonState::SetState(bool state) 
+    {
+        _state = state; 
+    }
 } // namespace M20::IoStates

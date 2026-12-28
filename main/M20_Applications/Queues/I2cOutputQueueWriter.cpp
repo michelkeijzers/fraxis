@@ -28,7 +28,9 @@ namespace M20::Queues
         return static_cast<M30::I2c::I2cOutputQueue& >(GetQueue());
     }
 
-    void I2cOutputQueueWriter::SendLed(M30::Types::ELedId ledId, bool state)
+    void I2cOutputQueueWriter::SendLed(
+        M30::Types::ELedId ledId, 
+        bool state)
     {
         M30::I2c::I2cOutputQueue::Message message{};
         message.type = M30::I2c::I2cOutputQueue::Message::EType::Led;
@@ -38,14 +40,13 @@ namespace M20::Queues
     }
 
     void I2cOutputQueueWriter::SendLcd2004PredefinedCharacter(
-        uint8_t slotIndex, uint8_t predefinedCharacterIndex)
+        uint8_t slotIndex,
+        uint8_t predefinedCharacterIndex)
     {
         M30::I2c::I2cOutputQueue::Message message{};
-        message.type = M30::I2c::I2cOutputQueue::Message::EType::
-            Lcd2004PredefinedCharacter;
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004PredefinedCharacter;
         message.lcd2004PredefinedCharacter.slotIndex = slotIndex;
-        message.lcd2004PredefinedCharacter.predefinedCharacterIndex =
-            predefinedCharacterIndex;
+        message.lcd2004PredefinedCharacter.predefinedCharacterIndex = predefinedCharacterIndex;
         GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
     }
 
@@ -55,18 +56,20 @@ namespace M20::Queues
             data)
     {
         M30::I2c::I2cOutputQueue::Message message{};
-        message.type =
-            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CustomCharacter;
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CustomCharacter;
         message.lcd2004CustomCharacter.slotIndex = slotIndex;
+        
         for (uint8_t index = 0; index < 8; index++)
         {
             message.lcd2004CustomCharacter.data[index] = data[index];
         }
+        
         GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
     }
 
-    void I2cOutputQueueWriter::SendLcd2004Line(uint8_t lineNumber,
-                                               std::string_view line)
+    void I2cOutputQueueWriter::SendLcd2004Line(
+        uint8_t lineNumber,
+        std::string_view line)
     {
         M30::I2c::I2cOutputQueue::Message message = {};
         message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line;

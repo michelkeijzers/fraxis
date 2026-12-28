@@ -146,7 +146,8 @@ namespace M27::States
     
         std::chrono::microseconds _timeInCurrentState;
 
-        /// @details although std::set is a better type functionally, it can cause heap fragmentation.
+        /// @details although std::set is a better type functionally, it can cause heap 
+        /// fragmentation.
         uint8_t _selectedHighscoreIndex;
 
         bool _swapFavoriteStatus;

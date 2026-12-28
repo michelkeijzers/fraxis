@@ -293,7 +293,8 @@ namespace M27::States
 
         case Random:
         {
-            /// @details S2245: not for security reasons, but for randomizing the order of applications
+            /// @details S2245: not for security reasons, but for randomizing the order of 
+            /// applications.
             std::mt19937 rng{ _randomService.GetNext() }; // NOSONAR S2245
 
             std::shuffle( // NOSONAR S2245

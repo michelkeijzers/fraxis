@@ -15,8 +15,9 @@ namespace M20::Queues
         M90::String::IStringUtilities& stringUtilities,
         M30::I2c::I2cInputQueue& i2cInputQueue,
         ApplicationsManager& applicationsManager)
-        : M30::QueueProcessor(assert, log, stringUtilities),
-          _applicationsManager(applicationsManager)
+    :
+        M30::QueueProcessor(assert, log, stringUtilities),
+        _applicationsManager(applicationsManager)
     {
         SetQueue(i2cInputQueue);
     }
@@ -47,13 +48,11 @@ namespace M20::Queues
                 break;
 
             case M30::I2c::I2cInputQueue::Message::EType::SystemButton:
-                _applicationsManager.OnSystemButtonChanged(
-                    message.systemButton.pressed);
+                _applicationsManager.OnSystemButtonChanged(message.systemButton.pressed);
                 break;
 
             default:
-                GetAssert().Fail(M30::Types::ETaskId::ApplicationsTask,
-                                 "Unknown message type");
+                GetAssert().Fail(M30::Types::ETaskId::ApplicationsTask, "Unknown message type");
                 break;
             }
             handled = true;
