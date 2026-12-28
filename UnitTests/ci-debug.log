@@ -1,0 +1,414 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/fraxis/fraxis/UnitTests/build
+[  1%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/QueueProcessor.cpp.o
+[  3%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/Diagnostics/DiagnosticsQueue.cpp.o
+[  5%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/Queue.cpp.o
+[  7%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/LedStrips/Color.cpp.o
+[ 11%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/I2c/I2cOutputQueue.cpp.o
+[ 11%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/I2c/I2cInputQueue.cpp.o
+[ 13%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/LedStrips/Position.cpp.o
+[ 15%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/LedStrips/LedStripsQueue.cpp.o
+[ 17%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.cpp.o
+[ 19%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/Spi/SpiInputQueue.cpp.o
+[ 21%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.cpp.o
+[ 23%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M30_Messages/Spi/SpiOutputQueue.cpp.o
+[ 25%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M40_DomainModels/DomainModel.cpp.o
+[ 26%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M40_DomainModels/LedStrips/LedStripsDomainModel.cpp.o
+[ 28%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.cpp.o
+[ 30%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M50_DeviceModels/Ws28xx/GrbBufferFiller.cpp.o
+[ 32%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M50_DeviceModels/DeviceModel.cpp.o
+[ 34%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M60_DeviceDrivers/TaskDeviceDriversDelegate.cpp.o
+[ 36%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M60_DeviceDrivers/DeviceDriver.cpp.o
+[ 38%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M81_RtosServices/RtosService/RtosService.cpp.o
+[ 40%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M81_RtosServices/RtosQueue/RtosQueue.cpp.o
+[ 42%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M81_RtosServices/RtosTask/RtosTask.cpp.o
+[ 44%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/Algorithm/Algorithm.cpp.o
+[ 46%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M80_Services/Service.cpp.o
+[ 48%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/Initializable/Initializable.cpp.o
+[ 50%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/Assert/Assert.cpp.o
+[ 51%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/Container/ContainerUtilities.cpp.o
+[ 53%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/Dirty/Dirty.cpp.o
+[ 55%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/Math/MathUtilities.cpp.o
+[ 57%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/String/StringUtilities.cpp.o
+[ 59%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/home/runner/work/fraxis/fraxis/main/M90_Utilities/Time/TimeUtilities.cpp.o
+[ 61%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/Main.cpp.o
+[ 63%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M30_Messages/ColorTests.cpp.o
+[ 65%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M30_Messages/PositionTests.cpp.o
+[ 67%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M30_Messages/QueueMessageTests.cpp.o
+[ 69%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M50_DeviceModels/GrbBufferFillerTests.cpp.o
+[ 73%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M30_Messages/QueueTests.cpp.o
+[ 75%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M40_DomainModels/LedStripsDomainModelTests.cpp.o
+[ 76%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M60_DeviceDrivers/DeviceDriverTests.cpp.o
+[ 80%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M40_DomainModels/Tm1637DomainModelTests.cpp.o
+[ 82%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M40_DomainModels/DomainModelTests.cpp.o
+[ 84%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M50_DeviceModels/DeviceModelTests.cpp.o
+[ 86%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/AssertTests.cpp.o
+[ 88%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M80_Services/ServiceTests.cpp.o
+[ 84%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/AlgorithmTests.cpp.o
+[ 78%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M81_RtosServices/RtosServicesTests.cpp.o
+[ 90%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/DirtyAndInitializableTests.cpp.o
+[ 92%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/ContainerUtilitiesTests.cpp.o
+[ 94%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/MathUtilitiesTests.cpp.o
+[ 96%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/StringUtilitiesTests.cpp.o
+[ 98%] Building CXX object CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/TimeUtilitiesTests.cpp.o
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertEqualsWithEqualValuesDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:23:28: error: no matching function for call to ‘M90::Assert::Assert::Equals(M30::Types::ETaskId, unsigned int, unsigned int, const char [6])’
+   23 |         assertHelper.Equals(M30::Types::ETaskId::System, 5u, 5u, "value");
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:23:28: note: there are 2 candidates
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:7:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:66:14: note: candidate 1: ‘virtual void M90::Assert::Assert::Equals(M30::Types::ETaskId, uint32_t, uint32_t, std::string_view, std::source_location)’
+   66 |         void Equals(
+      |              ^~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:66:14: note: candidate expects 5 arguments, 4 provided
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:73:14: note: candidate 2: ‘virtual void M90::Assert::Assert::Equals(M30::Types::ETaskId, int, int, std::string_view, std::source_location)’
+   73 |         void Equals(
+      |              ^~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:73:14: note: candidate expects 5 arguments, 4 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:24:28: error: no matching function for call to ‘M90::Assert::Assert::Equals(M30::Types::ETaskId, int, int, const char [6])’
+   24 |         assertHelper.Equals(M30::Types::ETaskId::System, 5, 5, "value");
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:24:28: note: there are 2 candidates
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:66:14: note: candidate 1: ‘virtual void M90::Assert::Assert::Equals(M30::Types::ETaskId, uint32_t, uint32_t, std::string_view, std::source_location)’
+   66 |         void Equals(
+      |              ^~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:66:14: note: candidate expects 5 arguments, 4 provided
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:73:14: note: candidate 2: ‘virtual void M90::Assert::Assert::Equals(M30::Types::ETaskId, int, int, std::string_view, std::source_location)’
+   73 |         void Equals(
+      |              ^~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:73:14: note: candidate expects 5 arguments, 4 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertIsTrueWithTrueConditionDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:32:28: error: no matching function for call to ‘M90::Assert::Assert::IsTrue(M30::Types::ETaskId, bool, const char [10])’
+   32 |         assertHelper.IsTrue(M30::Types::ETaskId::System, true, "condition");
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:32:28: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:27:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsTrue(M30::Types::ETaskId, bool, std::string_view, std::source_location)’
+   27 |         void IsTrue(
+      |              ^~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:27:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertIsFalseWithFalseConditionDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:40:29: error: no matching function for call to ‘M90::Assert::Assert::IsFalse(M30::Types::ETaskId, bool, const char [10])’
+   40 |         assertHelper.IsFalse(M30::Types::ETaskId::System, false, "condition");
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:40:29: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:33:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsFalse(M30::Types::ETaskId, bool, std::string_view, std::source_location)’
+   33 |         void IsFalse(
+      |              ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:33:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertNotEqualsWithDifferentValuesDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:48:31: error: no matching function for call to ‘M90::Assert::Assert::NotEquals(M30::Types::ETaskId, unsigned int, unsigned int, const char [6])’
+   48 |         assertHelper.NotEquals(M30::Types::ETaskId::System, 3u, 4u, "value");
+      |         ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:48:31: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:80:14: note: candidate 1: ‘virtual void M90::Assert::Assert::NotEquals(M30::Types::ETaskId, uint32_t, uint32_t, std::string_view, std::source_location)’
+   80 |         void NotEquals(
+      |              ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:80:14: note: candidate expects 5 arguments, 4 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertIsNot0WithNonZeroValueDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:56:28: error: no matching function for call to ‘M90::Assert::Assert::IsNot0(M30::Types::ETaskId, unsigned int, const char [6])’
+   56 |         assertHelper.IsNot0(M30::Types::ETaskId::System, 7u, "value");
+      |         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:56:28: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:57:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsNot0(M30::Types::ETaskId, uint32_t, std::string_view, std::source_location)’
+   57 |         void IsNot0(
+      |              ^~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:57:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertIsBetweenWithValueInsideRangeDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:64:31: error: no matching function for call to ‘M90::Assert::Assert::IsBetween(M30::Types::ETaskId, unsigned int, unsigned int, unsigned int, const char [6])’
+   64 |         assertHelper.IsBetween(M30::Types::ETaskId::System, 5u, 0u, 10u, "range");
+      |         ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:64:31: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:87:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsBetween(M30::Types::ETaskId, uint32_t, uint32_t, uint32_t, std::string_view, std::source_location)’
+   87 |         void IsBetween(
+      |              ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:87:14: note: candidate expects 6 arguments, 5 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:65:31: error: no matching function for call to ‘M90::Assert::Assert::IsBetween(M30::Types::ETaskId, unsigned int, unsigned int, unsigned int, const char [6])’
+   65 |         assertHelper.IsBetween(M30::Types::ETaskId::System, 0u, 0u, 10u, "range");
+      |         ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:65:31: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:87:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsBetween(M30::Types::ETaskId, uint32_t, uint32_t, uint32_t, std::string_view, std::source_location)’
+   87 |         void IsBetween(
+      |              ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:87:14: note: candidate expects 6 arguments, 5 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:66:31: error: no matching function for call to ‘M90::Assert::Assert::IsBetween(M30::Types::ETaskId, unsigned int, unsigned int, unsigned int, const char [6])’
+   66 |         assertHelper.IsBetween(M30::Types::ETaskId::System, 9u, 0u, 10u, "range");
+      |         ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:66:31: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:87:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsBetween(M30::Types::ETaskId, uint32_t, uint32_t, uint32_t, std::string_view, std::source_location)’
+   87 |         void IsBetween(
+      |              ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:87:14: note: candidate expects 6 arguments, 5 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertAreUniqueWithUniqueValuesDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:75:31: error: no matching function for call to ‘M90::Assert::Assert::AreUnique(M30::Types::ETaskId, uint8_t [4], const char [7])’
+   75 |         assertHelper.AreUnique(M30::Types::ETaskId::System, values, "unique");
+      |         ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:75:31: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:95:14: note: candidate 1: ‘virtual void M90::Assert::Assert::AreUnique(M30::Types::ETaskId, std::span<unsigned char>, std::string_view, std::source_location)’
+   95 |         void AreUnique(
+      |              ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:95:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertAreUniqueWithEmptySpanDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:83:31: error: no matching function for call to ‘M90::Assert::Assert::AreUnique(M30::Types::ETaskId, std::span<unsigned char>, const char [7])’
+   83 |         assertHelper.AreUnique(M30::Types::ETaskId::System, std::span<uint8_t>(), "unique");
+      |         ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:83:31: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:95:14: note: candidate 1: ‘virtual void M90::Assert::Assert::AreUnique(M30::Types::ETaskId, std::span<unsigned char>, std::string_view, std::source_location)’
+   95 |         void AreUnique(
+      |              ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:95:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertIsEsp32PinWithValidPinDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:91:32: error: no matching function for call to ‘M90::Assert::Assert::IsEsp32Pin(M30::Types::ETaskId, int, const char [4])’
+   91 |         assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 41, "pin");
+      |         ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:91:32: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:51:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsEsp32Pin(M30::Types::ETaskId, uint8_t, std::string_view, std::source_location)’
+   51 |         void IsEsp32Pin(
+      |              ^~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:51:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:92:32: error: no matching function for call to ‘M90::Assert::Assert::IsEsp32Pin(M30::Types::ETaskId, int, const char [4])’
+   92 |         assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 47, "pin");
+      |         ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:92:32: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:51:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsEsp32Pin(M30::Types::ETaskId, uint8_t, std::string_view, std::source_location)’
+   51 |         void IsEsp32Pin(
+      |              ^~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:51:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:93:32: error: no matching function for call to ‘M90::Assert::Assert::IsEsp32Pin(M30::Types::ETaskId, int, const char [4])’
+   93 |         assertHelper.IsEsp32Pin(M30::Types::ETaskId::System, 5, "pin");
+      |         ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:93:32: note: there is 1 candidate
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:51:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsEsp32Pin(M30::Types::ETaskId, uint8_t, std::string_view, std::source_location)’
+   51 |         void IsEsp32Pin(
+      |              ^~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:51:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp: In function ‘void {anonymous}::ut_fn_M90AssertIsNotNullptrWithValidPointerDoesNotLog()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:102:34: error: no matching function for call to ‘M90::Assert::Assert::IsNotNullptr(M30::Types::ETaskId, int*, const char [8])’
+  102 |         assertHelper.IsNotNullptr(M30::Types::ETaskId::System, &value, "pointer");
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:102:34: note: there are 2 candidates
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:39:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsNotNullptr(M30::Types::ETaskId, void*, std::string_view, std::source_location)’
+   39 |         void IsNotNullptr(
+      |              ^~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:39:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:45:14: note: candidate 2: ‘virtual void M90::Assert::Assert::IsNotNullptr(M30::Types::ETaskId, const void*, std::string_view, std::source_location)’
+   45 |         void IsNotNullptr(
+      |              ^~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:45:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:103:34: error: no matching function for call to ‘M90::Assert::Assert::IsNotNullptr(M30::Types::ETaskId, const void*, const char [8])’
+  103 |         assertHelper.IsNotNullptr(M30::Types::ETaskId::System,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  104 |             static_cast<const void*>(&value), "pointer");
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M90_Utilities/AssertTests.cpp:103:34: note: there are 2 candidates
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:39:14: note: candidate 1: ‘virtual void M90::Assert::Assert::IsNotNullptr(M30::Types::ETaskId, void*, std::string_view, std::source_location)’
+   39 |         void IsNotNullptr(
+      |              ^~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:39:14: note: candidate expects 4 arguments, 3 provided
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:45:14: note: candidate 2: ‘virtual void M90::Assert::Assert::IsNotNullptr(M30::Types::ETaskId, const void*, std::string_view, std::source_location)’
+   45 |         void IsNotNullptr(
+      |              ^~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M90_Utilities/Assert/Assert.hpp:45:14: note: candidate expects 4 arguments, 3 provided
+gmake[2]: *** [CMakeFiles/fraxis_unit_tests.dir/build.make:709: CMakeFiles/fraxis_unit_tests.dir/M90_Utilities/AssertTests.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp: In function ‘void {anonymous}::ut_fn_M81RtosQueueGetAssertReturnsConstructorArgument()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:16:35: error: cannot declare variable ‘rtosQueue’ to be of abstract type ‘M81::RtosQueue::RtosQueue’
+   16 |         M81::RtosQueue::RtosQueue rtosQueue(assertMock);
+      |                                   ^~~~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:7:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosQueue/RtosQueue.hpp:18:11: note:   because the following virtual functions are pure within ‘M81::RtosQueue::RtosQueue’:
+   18 |     class RtosQueue : public M80::Service, public IRtosQueue
+      |           ^~~~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/Mocks.hpp:11,
+                 from /home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:6:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp:17:22: note:     ‘virtual bool M81::RtosQueue::IRtosQueue::Send(const void*, uint32_t)’
+   17 |         virtual bool Send(
+      |                      ^~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp:21:22: note:     ‘virtual bool M81::RtosQueue::IRtosQueue::Receive(void*, uint32_t)’
+   21 |         virtual bool Receive(
+      |                      ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp:26:22: note:     ‘virtual bool M81::RtosQueue::IRtosQueue::Peek(void*, uint32_t)’
+   26 |         virtual bool Peek(
+      |                      ^~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp:30:40: note:     ‘virtual uint32_t M81::RtosQueue::IRtosQueue::MessagesWaiting() const’
+   30 |         [[nodiscard]] virtual uint32_t MessagesWaiting() const = 0;
+      |                                        ^~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp:32:40: note:     ‘virtual uint32_t M81::RtosQueue::IRtosQueue::SpacesAvailable() const’
+   32 |         [[nodiscard]] virtual uint32_t SpacesAvailable() const = 0;
+      |                                        ^~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp: In function ‘void {anonymous}::ut_fn_M81RtosQueueImplementsRtosQueueInterface()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:23:35: error: cannot declare variable ‘rtosQueue’ to be of abstract type ‘M81::RtosQueue::RtosQueue’
+   23 |         M81::RtosQueue::RtosQueue rtosQueue(assertMock);
+      |                                   ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp: In function ‘void {anonymous}::ut_fn_M81RtosQueueIsAM80Service()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:31:35: error: cannot declare variable ‘rtosQueue’ to be of abstract type ‘M81::RtosQueue::RtosQueue’
+   31 |         M81::RtosQueue::RtosQueue rtosQueue(assertMock);
+      |                                   ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp: In function ‘void {anonymous}::ut_fn_M81RtosServiceGetAssertReturnsConstructorArgument()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:39:39: error: cannot declare variable ‘rtosService’ to be of abstract type ‘M81::RtosService::RtosService’
+   39 |         M81::RtosService::RtosService rtosService(assertMock);
+      |                                       ^~~~~~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:8:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosService/RtosService.hpp:36:11: note:   because the following virtual functions are pure within ‘M81::RtosService::RtosService’:
+   36 |     class RtosService : public M80::Service, public IRtosService
+      |           ^~~~~~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosService/RtosService.hpp:8:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosService/IRtosService.hpp:38:43: note:     ‘virtual M81::RtosTask::IRtosTask* M81::RtosService::IRtosService::CreateTask(TaskFunction_t, const char*, uint32_t, uint8_t, uint8_t, void*)’
+   38 |         virtual M81::RtosTask::IRtosTask* CreateTask(
+      |                                           ^~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosService/IRtosService.hpp:46:60: note:     ‘virtual std::unique_ptr<M81::RtosQueue::RtosQueue> M81::RtosService::IRtosService::CreateQueue(uint32_t, uint32_t)’
+   46 |         virtual std::unique_ptr<M81::RtosQueue::RtosQueue> CreateQueue(
+      |                                                            ^~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp: In function ‘void {anonymous}::ut_fn_M81RtosServiceIsAM80Service()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:46:39: error: cannot declare variable ‘rtosService’ to be of abstract type ‘M81::RtosService::RtosService’
+   46 |         M81::RtosService::RtosService rtosService(assertMock);
+      |                                       ^~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp: In function ‘void {anonymous}::ut_fn_M81RtosTaskGetAssertReturnsConstructorArgument()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:54:33: error: cannot declare variable ‘rtosTask’ to be of abstract type ‘M81::RtosTask::RtosTask’
+   54 |         M81::RtosTask::RtosTask rtosTask(assertMock);
+      |                                 ^~~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:9:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosTask/RtosTask.hpp:18:11: note:   because the following virtual functions are pure within ‘M81::RtosTask::RtosTask’:
+   18 |     class RtosTask : public M80::Service, public IRtosTask
+      |           ^~~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosTask/RtosTask.hpp:8:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosTask/IRtosTask.hpp:20:22: note:     ‘virtual void M81::RtosTask::IRtosTask::Start()’
+   20 |         virtual void Start() = 0;
+      |                      ^~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosTask/IRtosTask.hpp:22:22: note:     ‘virtual bool M81::RtosTask::IRtosTask::DelayTask(uint32_t)’
+   22 |         virtual bool DelayTask(
+      |                      ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M81_RtosServices/RtosTask/IRtosTask.hpp:25:26: note:     ‘virtual uint32_t M81::RtosTask::IRtosTask::GetTaskTickCount()’
+   25 |         virtual uint32_t GetTaskTickCount() = 0;
+      |                          ^~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp: In function ‘void {anonymous}::ut_fn_M81RtosTaskIsAM80Service()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M81_RtosServices/RtosServicesTests.cpp:61:33: error: cannot declare variable ‘rtosTask’ to be of abstract type ‘M81::RtosTask::RtosTask’
+   61 |         M81::RtosTask::RtosTask rtosTask(assertMock);
+      |                                 ^~~~~~~~
+gmake[2]: *** [CMakeFiles/fraxis_unit_tests.dir/build.make:681: CMakeFiles/fraxis_unit_tests.dir/M81_RtosServices/RtosServicesTests.cpp.o] Error 1
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesSevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:60:17: error: use of deleted function ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::Message()’
+   60 |         Message message;
+      |                 ^~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:11:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp:40:16: note: ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::Message()’ is implicitly deleted because the default definition would be ill-formed:
+   40 |         struct Message
+      |                ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp: At global scope:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp:58:19: error: union member ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::led’ with non-trivial ‘constexpr M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   58 |                 } led;
+      |                   ^~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp:64:19: error: union member ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::tm1637Enable’ with non-trivial ‘constexpr M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   64 |                 } tm1637Enable;
+      |                   ^~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp:70:19: error: union member ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::tm1637Brightness’ with non-trivial ‘constexpr M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   70 |                 } tm1637Brightness;
+      |                   ^~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp:75:19: error: union member ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::tm1637Value’ with non-trivial ‘constexpr M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   75 |                 } tm1637Value;
+      |                   ^~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp:82:19: error: union member ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::tm1637Time’ with non-trivial ‘constexpr M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   82 |                 } tm1637Time;
+      |                   ^~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesSevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:60:17: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+   60 |         Message message;
+      |                 ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesSevenSegmentsDisplaysQueueTm1637TimeMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:72:17: error: use of deleted function ‘M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::Message()’
+   72 |         Message message;
+      |                 ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:72:17: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesI2cOutputQueueLedMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:108:17: error: use of deleted function ‘M30::I2c::I2cOutputQueue::Message::Message()’
+  108 |         Message message;
+      |                 ^~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:8:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/I2c/I2cOutputQueue.hpp:42:16: note: ‘M30::I2c::I2cOutputQueue::Message::Message()’ is implicitly deleted because the default definition would be ill-formed:
+   42 |         struct Message
+      |                ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/I2c/I2cOutputQueue.hpp: At global scope:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/I2c/I2cOutputQueue.hpp:60:19: error: union member ‘M30::I2c::I2cOutputQueue::Message::<unnamed union>::led’ with non-trivial ‘constexpr M30::I2c::I2cOutputQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   60 |                 } led;
+      |                   ^~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/I2c/I2cOutputQueue.hpp:65:19: error: union member ‘M30::I2c::I2cOutputQueue::Message::<unnamed union>::lcd2004PredefinedCharacter’ with non-trivial ‘constexpr M30::I2c::I2cOutputQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   65 |                 } lcd2004PredefinedCharacter;
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/I2c/I2cOutputQueue.hpp:74:19: error: union member ‘M30::I2c::I2cOutputQueue::Message::<unnamed union>::lcd2004CustomCharacter’ with non-trivial ‘constexpr M30::I2c::I2cOutputQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   74 |                 } lcd2004CustomCharacter;
+      |                   ^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/I2c/I2cOutputQueue.hpp:82:19: error: union member ‘M30::I2c::I2cOutputQueue::Message::<unnamed union>::lcd2004Line’ with non-trivial ‘constexpr M30::I2c::I2cOutputQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   82 |                 } lcd2004Line;
+      |                   ^~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesI2cOutputQueueLedMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:108:17: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+  108 |         Message message;
+      |                 ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesI2cOutputQueueLcd2004LineMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:120:17: error: use of deleted function ‘M30::I2c::I2cOutputQueue::Message::Message()’
+  120 |         Message message;
+      |                 ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:120:17: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesSpiInputQueueMicroSdCardReadMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:138:17: error: use of deleted function ‘M30::Spi::SpiInputQueue::Message::Message()’
+  138 |         Message message;
+      |                 ^~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:12:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Spi/SpiInputQueue.hpp:42:16: note: ‘M30::Spi::SpiInputQueue::Message::Message()’ is implicitly deleted because the default definition would be ill-formed:
+   42 |         struct Message
+      |                ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Spi/SpiInputQueue.hpp: At global scope:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Spi/SpiInputQueue.hpp:58:19: error: union member ‘M30::Spi::SpiInputQueue::Message::<unnamed union>::microSdCardRead’ with non-trivial ‘constexpr M30::Spi::SpiInputQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   58 |                 } microSdCardRead;
+      |                   ^~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesSpiInputQueueMicroSdCardReadMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:138:17: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+  138 |         Message message;
+      |                 ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesSpiOutputQueueMicroSdCardWriteMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:152:17: error: use of deleted function ‘M30::Spi::SpiOutputQueue::Message::Message()’
+  152 |         Message message;
+      |                 ^~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:13:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Spi/SpiOutputQueue.hpp:40:12: note: ‘M30::Spi::SpiOutputQueue::Message::Message()’ is implicitly deleted because the default definition would be ill-formed:
+   40 |     struct Message
+      |            ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Spi/SpiOutputQueue.hpp: At global scope:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Spi/SpiOutputQueue.hpp:55:15: error: union member ‘M30::Spi::SpiOutputQueue::Message::<unnamed union>::microSdCardWrite’ with non-trivial ‘constexpr M30::Spi::SpiOutputQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   55 |             } microSdCardWrite;
+      |               ^~~~~~~~~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesSpiOutputQueueMicroSdCardWriteMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:152:17: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+  152 |         Message message;
+      |                 ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesDiagnosticsQueueTaskDataMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:164:17: error: use of deleted function ‘M30::Diagnostics::DiagnosticsQueue::Message::Message()’
+  164 |         Message message;
+      |                 ^~~~~~~
+In file included from /home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:6:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp:45:16: note: ‘M30::Diagnostics::DiagnosticsQueue::Message::Message()’ is implicitly deleted because the default definition would be ill-formed:
+   45 |         struct Message
+      |                ^~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp: At global scope:
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp:67:19: error: union member ‘M30::Diagnostics::DiagnosticsQueue::Message::<unnamed union>::heartBeat’ with non-trivial ‘constexpr M30::Diagnostics::DiagnosticsQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   67 |                 } heartBeat;
+      |                   ^~~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp:73:19: error: union member ‘M30::Diagnostics::DiagnosticsQueue::Message::<unnamed union>::taskData’ with non-trivial ‘constexpr M30::Diagnostics::DiagnosticsQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   73 |                 } taskData;
+      |                   ^~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp:80:19: error: union member ‘M30::Diagnostics::DiagnosticsQueue::Message::<unnamed union>::logEntry’ with non-trivial ‘constexpr M30::Diagnostics::DiagnosticsQueue::Message::<unnamed union>::<unnamed struct>::<constructor>()’
+   80 |                 } logEntry;
+      |                   ^~~~~~~~
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp: In function ‘void {anonymous}::ut_fn_M30QueueMessagesDiagnosticsQueueTaskDataMessageRoundTrip()’:
+/home/runner/work/fraxis/fraxis/UnitTests/M30_Messages/QueueMessageTests.cpp:164:17: note: use ‘-fdiagnostics-all-candidates’ to display considered candidates
+  164 |         Message message;
+      |                 ^~~~~~~
+gmake[2]: *** [CMakeFiles/fraxis_unit_tests.dir/build.make:555: CMakeFiles/fraxis_unit_tests.dir/M30_Messages/QueueMessageTests.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/fraxis_unit_tests.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2
