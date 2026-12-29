@@ -83,7 +83,7 @@ namespace M10::Spi
 
         context.SetTaskDeviceDriversDelegate(
             std::make_unique<M60::SpiService::SpiTaskDeviceDriversDelegate>(
-                assert, log));
+                context.GetInputQueueWriter(), assert, log));
 
         CreateTask(context, watchDog, rtosService, assert, log);
     }

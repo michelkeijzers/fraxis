@@ -37,7 +37,10 @@ namespace M10::Spi
 
     void SpiContext::Initialize()
     {
-        // TODO (if needed).
+        GetSpiDeviceDriver().Initialize();
+        GetDeviceModel().Initialize();
+        GetDeviceDriver().Initialize();
+        GetTaskDeviceDriversDelegate().Initialize();
     }
 
     SpiTask& SpiContext::GetTask() { return *_task; }

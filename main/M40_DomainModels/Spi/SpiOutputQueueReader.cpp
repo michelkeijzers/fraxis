@@ -9,6 +9,7 @@
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../M90_Utilities/Log/ILog.hpp"
 
 namespace M40::SpiService
 {
@@ -41,8 +42,21 @@ namespace M40::SpiService
             switch (message.type) // NOSONAR S1301: only one case (yet)
             {
             case M30::Spi::SpiOutputQueue::Message::EType::MicroSdCardWrite:
-                //_microSdCard.Write(); // NOSONAR TODO SPI
+            {
+                size_t bytesWritten = 0;
+                const bool written = _microSdCard.WriteFile(
+                    message.microSdCardWrite.data.data(),
+                    message.microSdCardWrite.length,
+                    &bytesWritten);
+                if (!written)
+                {
+                    GetLog().Text(
+                        M30::Types::ETaskId::SpiTask,
+                        "Failed to write to microSD card",
+                        M30::Types::ELogLevel::Error);
+                }
                 break;
+            }
 
             default:
                 GetAssert().Fail(M30::Types::ETaskId::SpiTask, "Unknown message type");

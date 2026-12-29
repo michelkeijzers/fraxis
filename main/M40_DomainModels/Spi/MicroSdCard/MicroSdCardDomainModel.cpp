@@ -61,7 +61,13 @@ namespace M40::SpiService
         size_t length,
         size_t* bytesWritten)
     {
-        return GetMicroSdCardDeviceModel().WriteFile(buffer, length, bytesWritten);
+        const bool result =
+            GetMicroSdCardDeviceModel().WriteFile(buffer, length, bytesWritten);
+        if (result)
+        {
+            _dirty.MarkDirty();
+        }
+        return result;
     }
 
     bool MicroSdCardDomainModel::SeekFile(
