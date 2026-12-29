@@ -47,3 +47,12 @@ There is already an I2C bus and SPI bus available.
 ## Consequences
 
 None.
+
+## See also
+
+- [MCP23017 INPUT PULL-UP RESISTORS DD](../2%20Hardware/Modules/Mcp23017GpioExtender/InputPullupResistorsDD.md)
+- [MCP23017 LEDs Resistors](../2%20Hardware/Modules/Mcp23017GpioExtender/LedsResistorsDD.md)
+- [MCP23017 INTERRUPTS DD](../2%20Hardware/Modules/Mcp23017GpioExtender/InterruptsDD.md)
+- [JOYSTICKS SELECTION](../2%20Hardware/Modules/Joysticks/Selection.md)
+- [I2C Channel Collision](../2%20Hardware/CorePcb/I2c/Channels.md)
+- [ESP32 S3 PIN SELECTIONS](../2%20Hardware/CorePcb/MicroController/PinSelection.md)

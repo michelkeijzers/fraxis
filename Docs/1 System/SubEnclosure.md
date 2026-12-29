@@ -37,9 +37,14 @@ In case of a sub enclosure (Sub), it would contain:
 Option 1
 
 Since all modules and functionality can be connected to a single ESP32 S3, 
-No sub enclosure will be designed as the cons are.
+No sub enclosure will be designed, because the cons are larger than the pros.
 
 ## Consequences
 
 It is problematic to power the ESP32 both from the USB cable and via the 5V pin.
 
+## See also
+
+- [ENCLOSURE TOP VIEW](../2%20Hardware/Enclosure/TopView.md)
+- [ENCLOSURE CONSTRUCTION MATERIALS DD](../2%20Hardware/Enclosure/ConstructionMaterialsDD.md)
+- [Main Power Board PCB](../2%20Hardware/MainPower/BoardPcb.md)

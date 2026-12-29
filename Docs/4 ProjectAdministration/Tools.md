@@ -26,7 +26,7 @@ All extensions are explained in more detailed later.
 
 GitHub is used.
 
-Link to repository: http://www.github.com/michelkeijzers/fraixis
+Link to repository: https://github.com/michelkeijzers/fraxis
 
 Install Gitlens.
 
@@ -138,4 +138,9 @@ Shared mocks
 dedicated mocks
 OpenCppCoverage
 
-This message contains information that may be privileged or confidential and is the property of the Capgemini Group. It is intended only for the person to whom it is addressed. If you are not the intended recipient, you are not authorized to read, print, retain, copy, disseminate, distribute, or use this message or any part thereof. If you receive this message in error, please notify the sender immediately and delete all copies of this message.
+
+## See also
+
+- [Project Sizes](ProjectHistory.md)
+- [SHORT TERM](TodoList.md)
+- [Modules](../3%20Software/Framework/Modules.md)

@@ -33,3 +33,9 @@ Note: The IRLZ44N will not fit easily into a breadboard, use pin headers underne
 ## Consequences
 
 None
+
+## See also
+
+- [Main Power Board PCB](BoardPcb.md)
+- [FUSES SELECTION](FusesSelectionDD.md)
+- [POWER ADAPTER](PowerAdapterCurrentUsage.md)

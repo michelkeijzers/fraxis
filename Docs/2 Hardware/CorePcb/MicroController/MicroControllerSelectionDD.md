@@ -54,3 +54,9 @@ Reasons:
 The alternative STM32 has less library support, and no PSRAM and Wifi.
 
 ## Consequences
+
+## See also
+
+- [ESP32 S3 PIN SELECTIONS](PinSelection.md)
+- [ESP32 Pin Management](../../../3%20Software/Framework/Esp32S3PinMapping.md)
+- [CORE PCB CONNECTORS](../Connectors.md)

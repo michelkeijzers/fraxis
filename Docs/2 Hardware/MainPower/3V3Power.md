@@ -12,7 +12,7 @@ The following items need to be powered with 3.3V:
 | -- | -- | -- | -- | 
 | Micro SD Card | Core PCB | 110 | During writing *1
 | INMP441 | Enclosure | 2.5 | |
-| LEDs connected to MCP23017 | Enclosure | 50 | See [MCP 23017 LEDs Resistors DD](../Modules/Mcp23017GpioExtender/Mcp23017LedsResistorsDD.md)
+| LEDs connected to MCP23017 | Enclosure | 50 | See [MCP 23017 LEDs Resistors DD](../Modules/Mcp23017GpioExtender/LedsResistorsDD.md)
 | GY-521/MPU-6050 Gyroscope | PCB | 6 | 
 | DS3231 RTC | PCB | 0.3
 | I2C External pull-up resistors *2 | PCB | 0 | Negligible
@@ -37,7 +37,7 @@ Power from the Power PCB is typically cleaner than from the ESP32 board.
 
 ## Decision
 
-Alternative 1 + Reason
+Option 3 is selected. Power from the Power PCB is typically cleaner than from the ESP32 board.
 
 ## Consequences
 
@@ -63,3 +63,8 @@ Since 22 uF tantalum capacitors are not present, the following capacitors will b
 
 The biggest capacitor should be placed on the output part.
 
+## See also
+
+- [POWER ADAPTER](PowerAdapterCurrentUsage.md)
+- [POWER ADAPTER SELECTION](PowerAdapterSelection.md)
+- [EDGE PADS OR TERMINAL BLOCKS](EdgePadsOrTerminalBlocksDD.md)

@@ -2,7 +2,7 @@
 
 Application menu (after selection)
 
-| **[StateName](ca://s?q=Explain_state_machine_text_labels)** | **[State](ca://s?q=Explain_state_machine_state_codes)** | **[Visible In <br/> Application State](ca://s?q=UI_state_visibility)** | **[Trigger](ca://s?q=Input_event_triggering_state_change)** | **[New Application State](ca://s?q=State_transition_logic)** | **[Comments](ca://s?q=Explain_state_machine_comments)** |
+| **StateName** | **State** | **Visible In <br/> Application State** | **Trigger** | **New Application State** | **Comments** |
 | ----------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------- |
 | Start                                                       | S040                                                    | Idle (initial)                                                 | Right                                                       | Running                                              | —                                                       |
 | Running                                                     | S040                                                    | Running                                                        | System                                                      | Resume                                               | System‑initiated pause                                  |
@@ -20,3 +20,10 @@ High Scores
 | List S061
 
 Player Setup S080
+
+## See also
+
+- [RTOS](Rtos.md)
+- [Modules](Modules.md)
+- [Permanent Storage](PermanentStorage.md)
+- [See also](Diagnostics.md)

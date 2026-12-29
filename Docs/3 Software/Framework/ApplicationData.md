@@ -59,3 +59,10 @@ Only for games, high scores are kept, containing of a name of the player and the
 ## Storage
 
 See PermanentStorage.md for a detailed description how the above data is stored.
+
+## See also
+
+- [Permanent Storage](PermanentStorage.md)
+- [Modules](Modules.md)
+- [Application Ideas](ApplicationIdeas.md)
+- [STORAGE](../../1%20System/StorageDD.md)

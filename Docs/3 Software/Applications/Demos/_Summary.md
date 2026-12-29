@@ -37,3 +37,10 @@ Concept: A 2D metaball or fluid simulation scaled down to the matrix resolution.
 
 Visualization: Soft, glowing blobs of blended colors that slowly drift, merge, and bounce off the edges of the screen, creating a relaxing ambient lava lamp effect.
 
+## See also
+
+- [COLOR PATTERNS (MANUAL)](Color_patterns.md)
+- [GAMES](../Games/_Summary.md)
+- [TOOLS](../Tools/_Summary.md)
+- [UTILITIES](../Utilities/_Summary.md)
+- [Application Ideas](../../Framework/ApplicationIdeas.md)

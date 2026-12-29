@@ -92,4 +92,10 @@ The following pins need to be allocated:
 | 43 | GPIO43/U0TXD | UART | Do not use
 | 44 | GND | GND | -
 
+## See also
 
+- [ESP32 Pin Management](../../../3%20Software/Framework/Esp32S3PinMapping.md)
+- [CORE PCB CONNECTORS](../Connectors.md)
+- [I2C Channel Collision](../I2c/Channels.md)
+- [GY-521 PIN OUIT](../../Modules/Gy521Gyroscope/Pinout.md)
+- [TM1637 CLOCK PINS](../../Modules/Tm1637s/ClockPinsDD.md)
