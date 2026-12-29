@@ -9,9 +9,12 @@
 
 namespace M80::RmtService
 {
-    static bool IsValidChannel(uint8_t channel)
+    namespace
     {
-        return channel < IRmtService::NUMBER_OF_CHANNELS;
+        bool IsValidChannel(uint8_t channel)
+        {
+            return channel < IRmtService::NUMBER_OF_CHANNELS;
+        }
     }
 
     EspRmtService::EspRmtService(
@@ -33,7 +36,15 @@ namespace M80::RmtService
         {
             return ESP_ERR_INVALID_ARG;
         }
-        return rmt_del_encoder(_encoders[channel]);
+
+        if (_encoders[channel] == nullptr)
+        {
+            return ESP_OK;
+        }
+
+        rmt_encoder_handle_t encoder = _encoders[channel];
+        _encoders[channel] = nullptr;
+        return rmt_del_encoder(encoder);
     }
 
     esp_err_t EspRmtService::DelChannel(uint8_t channel)
@@ -42,7 +53,15 @@ namespace M80::RmtService
         {
             return ESP_ERR_INVALID_ARG;
         }
-        return rmt_del_channel(_channels[channel]);
+
+        if (_channels[channel] == nullptr)
+        {
+            return ESP_OK;
+        }
+
+        rmt_channel_handle_t rmtChannel = _channels[channel];
+        _channels[channel] = nullptr;
+        return rmt_del_channel(rmtChannel);
     }
 
     esp_err_t EspRmtService::NewTxChannel(
@@ -53,6 +72,7 @@ namespace M80::RmtService
         {
             return ESP_ERR_INVALID_ARG;
         }
+
         rmt_tx_channel_config_t tx_config = {};
         tx_config.gpio_num = static_cast<gpio_num_t>(pin);
         tx_config.clk_src = RMT_CLK_SRC_DEFAULT;
@@ -65,7 +85,7 @@ namespace M80::RmtService
 
     esp_err_t EspRmtService::Enable(uint8_t channel)
     {
-        if (!IsValidChannel(channel))
+        if (!IsValidChannel(channel) || _channels[channel] == nullptr)
         {
             return ESP_ERR_INVALID_ARG;
         }
@@ -74,7 +94,7 @@ namespace M80::RmtService
 
     esp_err_t EspRmtService::NewSimpleEncoder(uint8_t channel)
     {
-        if (!IsValidChannel(channel))
+        if (!IsValidChannel(channel) || _channels[channel] == nullptr)
         {
             return ESP_ERR_INVALID_ARG;
         }
@@ -87,7 +107,8 @@ namespace M80::RmtService
         const void* payload,
         size_t payload_bytes)
     {
-        if (!IsValidChannel(channel))
+        if (!IsValidChannel(channel) || _channels[channel] == nullptr ||
+            _encoders[channel] == nullptr)
         {
             return ESP_ERR_INVALID_ARG;
         }
@@ -101,7 +122,7 @@ namespace M80::RmtService
 
     esp_err_t EspRmtService::TxWaitAllDone(uint8_t channel)
     {
-        if (!IsValidChannel(channel))
+        if (!IsValidChannel(channel) || _channels[channel] == nullptr)
         {
             return ESP_ERR_INVALID_ARG;
         }

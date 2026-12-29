@@ -6,11 +6,11 @@
 #include "Ds3231DeviceModel.hpp"
 #include "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"
 #include "../../../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
+#include "../../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M50::I2c
 {
     Ds3231DeviceModel::Ds3231DeviceModel(
-        M60::I2c::IDs3231DeviceDriver& ds3231DeviceDriver,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
@@ -19,12 +19,18 @@ namespace M50::I2c
         _i2cAddress(0),
         _dateTimeStamp(),
         _temperature(0.0f),
-        _ds3231DeviceDriver(ds3231DeviceDriver)
+        _ds3231DeviceDriver(nullptr)
     {
         // No functionality required.
     }
 
     Ds3231DeviceModel::~Ds3231DeviceModel() = default;
+
+    void Ds3231DeviceModel::SetDeviceDriver(
+        M60::I2c::IDs3231DeviceDriver& ds3231DeviceDriver)
+    {
+        _ds3231DeviceDriver = &ds3231DeviceDriver;
+    }
 
     uint8_t Ds3231DeviceModel::GetI2cAddress() const
     {
@@ -38,7 +44,16 @@ namespace M50::I2c
 
     M30::Types::DateTimeStamp Ds3231DeviceModel::GetDateTime()
     {
-        _dateTimeStamp = _ds3231DeviceDriver.GetDateTime();
+        GetAssert().IsNotNullptr(
+            M30::Types::ETaskId::I2cTask,
+            _ds3231DeviceDriver,
+            "_ds3231DeviceDriver");
+
+        if (_ds3231DeviceDriver != nullptr)
+        {
+            _dateTimeStamp = _ds3231DeviceDriver->GetDateTime();
+        }
+
         return _dateTimeStamp;
     }
 
@@ -53,20 +68,29 @@ namespace M50::I2c
         _dateTimeStamp.second = dateTime.second;
         _dateTimeStamp.dayOfWeek = dateTime.dayOfWeek;
 
-        M30::Types::DateTimeStamp dt;
-        dt.year = dateTime.year;
-        dt.month = dateTime.month;
-        dt.day = dateTime.day;
-        dt.hour = dateTime.hour;
-        dt.minute = dateTime.minute;
-        dt.second = dateTime.second;
-        dt.dayOfWeek = dateTime.dayOfWeek;
-        _ds3231DeviceDriver.SetDateTime(dt);
+        GetAssert().IsNotNullptr(
+            M30::Types::ETaskId::I2cTask,
+            _ds3231DeviceDriver,
+            "_ds3231DeviceDriver");
+
+        if (_ds3231DeviceDriver != nullptr)
+        {
+            _ds3231DeviceDriver->SetDateTime(dateTime);
+        }
     }
 
     float Ds3231DeviceModel::GetTemperature()
     {
-        _temperature = _ds3231DeviceDriver.GetTemperature();
+        GetAssert().IsNotNullptr(
+            M30::Types::ETaskId::I2cTask,
+            _ds3231DeviceDriver,
+            "_ds3231DeviceDriver");
+
+        if (_ds3231DeviceDriver != nullptr)
+        {
+            _temperature = _ds3231DeviceDriver->GetTemperature();
+        }
+
         return _temperature;
     }
 }

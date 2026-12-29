@@ -73,18 +73,18 @@ namespace M00::Queues
         message.logEntry.header.timeStamp = timeStamp;
         message.logEntry.logLevel = logLevel;
 
-        GetAssert().IsTrue(
-            M30::Types::ETaskId::System,
-            text.length() < M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH, 
-            "Log text too long");
+        constexpr size_t MAX_TEXT_LENGTH =
+            static_cast<size_t>(
+                M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH) - 1;
+
+        const std::string_view textToCopy = text.substr(0, MAX_TEXT_LENGTH);
 
         _stringUtilities.CopyToBuffer(
-            std::string_view { text },
+            textToCopy,
             message.logEntry.text.data(),
-            static_cast<size_t>(M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH));
+            MAX_TEXT_LENGTH);
 
-        message.logEntry.text[M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH - 1] = 
-            '\0';
+        message.logEntry.text[MAX_TEXT_LENGTH] = '\0';
 
         // NOLINTEND(cppcoreguidelines-pro-type-union-access)
         GetDiagnosticsQueue().GetRtosQueue().Send(&message, 0);

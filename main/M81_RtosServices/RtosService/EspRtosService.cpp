@@ -24,7 +24,7 @@ namespace M81::RtosService
         // No actions required
     }
 
-    RtosTask::IRtosTask* EspRtosService::CreateTask(
+    std::unique_ptr<M81::RtosTask::IRtosTask> EspRtosService::CreateTask(
         TaskFunction_t taskFunction,
         const char* name,
         uint32_t stackSize,
@@ -32,22 +32,10 @@ namespace M81::RtosService
         uint8_t core,
         void* param /* = nullptr */)
     {
-        TaskHandle_t taskHandle;
-
-        //#ifndef __INTELLISENSE__
-        BaseType_t result = TASK_CREATE(
-            taskFunction,        // Task entry function
-            name,                // Task name
-            stackSize / 4,       // Stack size in words (not bytes!)
-            param,               // Parameter
-            priority,            // Priority
-           & taskHandle,         // Task handle (optional)
-            core                 // Core ID (0 or 1)
-        );
-        GetAssert().Equals(M30::Types::ETaskId::System, result, pdPASS, "Failed to create task");
-        //#endif
-
-        return new RtosTask::EspRtosTask(GetAssert(), taskHandle);
+        // The task is started only when Start() is called, after all wiring and
+        // initialization are complete.
+        return std::make_unique<RtosTask::EspRtosTask>(
+            GetAssert(), taskFunction, name, stackSize, priority, core, param);
     }
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> EspRtosService::CreateQueue(

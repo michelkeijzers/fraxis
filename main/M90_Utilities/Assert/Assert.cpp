@@ -134,24 +134,9 @@ namespace M90::Assert
         std::source_location sourceLocation)
     {
 #if ASSERTS_ENABLED
-        bool isPinValid =
-            (
-                (pin >= 1 && pin <= 2) || // OK for general IO, ADC, RTC
-                (pin == 3) || // Strapping pin, boot JTAG source, avoid strong pulls at reset
-                (pin >= 4 && pin <= 8) || // OK for general IO, ADC, touch, RTC
-                // 9-13 often used for SPI flash
-                // 14 often used for SPI flash/PSRAM
-                (pin >= 15 && pin <= 18) || // OK for general IO, ADC, RTC
-                // 19-20 used for USB/JTAG
-                // 21 used for OTG 
-                // 22-25 do not exist
-                // 26-32 used for internal flash 
-                // 33 - 37: often used for spi flash/PSRAM 
-                (pin >= 38 && pin <= 42) || // OK for general IO (38: check board if tied to flash 
-                // 43-44 Used for USB-UART
-                (pin >= 45 && pin <= 46) || // OK but strapping pin, avoid strong pulls
-                (pin >= 47) || // OFten ree, good for LEDs/buttons
-                (pin == 48)); // Drives on board RRG bLED on DevKit C-1
+        // ESP32-S3 GPIO numbers are 0-21 and 26-48. Pins 22-25 do not exist.
+        // Pin 0 is valid and is used for I2S WS (with a pull-up).
+        bool isPinValid = ((pin <= 21) || (pin >= 26 && pin <= 48));
 
         if (!isPinValid)
         {
@@ -238,11 +223,13 @@ namespace M90::Assert
             _log.Text(
                 taskId,
                 std::string(sourceLocation.file_name()) + // NOSONAR S6185 format
-                ":" + std::to_string(sourceLocation.line()));
+                ":" + std::to_string(sourceLocation.line()),
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId, std::string(ASSERT) + std::string(variableName) +
                 " is expected to be " + ToString(expected) +
-                " but is " + ToString(real) + "!");
+                " but is " + ToString(real) + "!",
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
@@ -263,11 +250,13 @@ namespace M90::Assert
             _log.Text(
                 taskId,
                 std::string(sourceLocation.file_name()) + // NOSONAR S6185 format
-                ":" + std::to_string(sourceLocation.line()));
+                ":" + std::to_string(sourceLocation.line()),
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId, std::string(ASSERT) + std::string(variableName) +
                 " is expected to be " + ToString(static_cast<uint32_t>(expected)) +
-                " but is " + ToString(static_cast<uint32_t>(real)) + "!");
+                " but is " + ToString(static_cast<uint32_t>(real)) + "!",
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
@@ -288,13 +277,15 @@ namespace M90::Assert
                 std::string(  // NOSONAR ESP32 has unreliable std::format
                     sourceLocation.file_name()) +
                 ":" + // NOSONAR S6185 format
-                std::to_string(sourceLocation.line()));
+                std::to_string(sourceLocation.line()),
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId,
                 std::string(ASSERT) + // NOSONAR ESP32 has unreliable std::format
                 std::string(variableName) +
                 " is not expected to be " +
-                std::to_string(expected) + "!");
+                std::to_string(expected) + "!",
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED

@@ -86,7 +86,7 @@ using M00::WatchDog;
 
     private:
         void CreateTask(
-            I2cContext& context,
+            I2cContext& context, WatchDog& watchDog,
             M81::RtosService::IRtosService& rtosService,
             M90::Assert::IAssert& assert, M90::Log::ILog& log);
     };

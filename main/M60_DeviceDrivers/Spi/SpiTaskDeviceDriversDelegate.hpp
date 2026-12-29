@@ -6,9 +6,11 @@
 #pragma once
 
 #include "../TaskDeviceDriversDelegate.hpp"
-#include "../../M40_DomainModels/Spi/SpiInputQueueWriter.hpp"
 
-class SpiInputQueueWriter;
+namespace M40::SpiService
+{
+    class SpiInputQueueWriter;
+}
 
 namespace M60::SpiService
 {
@@ -31,6 +33,7 @@ namespace M60::SpiService
     {
     public:
         explicit SpiTaskDeviceDriversDelegate(
+            M40::SpiService::SpiInputQueueWriter& spiInputQueueWriter,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -53,6 +56,6 @@ namespace M60::SpiService
         void Run();
 
     private:
-        // TODO  SpiInputQueueWriter& _spiInputQueueWriter;
+        M40::SpiService::SpiInputQueueWriter& _spiInputQueueWriter;
     };
 }

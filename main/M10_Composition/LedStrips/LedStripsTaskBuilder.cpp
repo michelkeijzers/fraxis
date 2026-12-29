@@ -35,8 +35,6 @@ namespace M10::LedStrips
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     {
-        (void)watchDog; // TODO
-
         std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
             rtosService.CreateQueue(
                 M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH,
@@ -108,11 +106,12 @@ namespace M10::LedStrips
             std::make_unique<M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate>(
                 std::move(deviceDrivers), assert, log));
 
-        CreateTask(context, rtosService, assert, log);
+        CreateTask(context, watchDog, rtosService, assert, log);
     }
 
     void LedStripsTaskBuilder::CreateTask(
-        LedStripsContext& context, M81::RtosService::IRtosService& rtosService,
+        LedStripsContext& context, WatchDog& watchDog,
+        M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert, M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Led Strips Task";
@@ -122,12 +121,13 @@ namespace M10::LedStrips
 
         context.SetTask(std::make_unique<LedStripsTask>(
             context.GetQueueReader(), context.GetTaskDeviceDriversDelegate(),
-            assert, log));
+            watchDog, assert, log));
 
-        M81::RtosTask::IRtosTask *ledStripsRtosTask = rtosService.CreateTask(
-            LedStripsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
-            TASK_CORE, & (context.GetTask()));
+        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
+            rtosService.CreateTask(
+                LedStripsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
+                TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
 
-        context.GetTask().SetRtosTask(*ledStripsRtosTask);
+        context.GetTask().SetRtosTask(std::move(rtosTask));
     }
 } // namespace M10::LedStrips

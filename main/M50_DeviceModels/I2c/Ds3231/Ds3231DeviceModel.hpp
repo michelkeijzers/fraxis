@@ -20,7 +20,6 @@ namespace M50::I2c
     {
     public:
         Ds3231DeviceModel(
-            M60::I2c::IDs3231DeviceDriver& ds3231DeviceDriver,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -38,6 +37,9 @@ namespace M50::I2c
             Ds3231DeviceModel&&) = delete;
 
         ~Ds3231DeviceModel() override;
+
+        void SetDeviceDriver(
+            M60::I2c::IDs3231DeviceDriver& ds3231DeviceDriver);
 
         [[nodiscard]] uint8_t GetI2cAddress() const override;
       
@@ -57,6 +59,6 @@ namespace M50::I2c
 
         float _temperature;
 
-        M60::I2c::IDs3231DeviceDriver& _ds3231DeviceDriver;
+        M60::I2c::IDs3231DeviceDriver* _ds3231DeviceDriver;
     };
 }

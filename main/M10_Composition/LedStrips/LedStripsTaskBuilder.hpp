@@ -81,7 +81,7 @@ using M00::DiagnosticsManager;
 
     private:
         void CreateTask(
-            LedStripsContext& context,
+            LedStripsContext& context, WatchDog& watchDog,
             M81::RtosService::IRtosService& rtosService,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);

@@ -45,7 +45,7 @@ namespace M81::RtosService
 
         virtual ~WindowsRtosService() = default;
 
-        RtosTask::IRtosTask* CreateTask(
+        std::unique_ptr<M81::RtosTask::IRtosTask> CreateTask(
             TaskFunction_t taskFunction,
             const char* const name,
             uint32_t stackSize,

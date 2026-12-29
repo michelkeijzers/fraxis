@@ -199,6 +199,16 @@ namespace M90::Log
                 _timeUtilities.GetCurrentTimeInUs());
             _diagnosticsQueueWriter->SendLogEntry(taskId, timeStamp, logLevel, _buffer.data());
 
+#ifdef ESP_PLATFORM
+            // Critical messages must be visible even before the diagnostics task
+            // starts to drain the queue (for example, a boot-time assert).
+            if (logLevel == M30::Types::ELogLevel::Critical)
+            {
+                std::fputs(_buffer.data(), stdout);
+                std::fflush(stdout);
+            }
+#endif
+
 #ifdef _MSC_VER
             OutputDebugStringA(_buffer.data());
 #endif

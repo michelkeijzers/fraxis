@@ -46,8 +46,6 @@ namespace M10::I2c
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities)
     {
-        (void)watchDog; // TODO
-
         context.SetI2cDeviceDriver(std::make_unique<M60::I2c::I2cDeviceDriver>(
             DeviceSettings::I2C_PORT, DeviceSettings::PIN_I2C_SDA,
             DeviceSettings::PIN_I2C_SCL, DeviceSettings::I2C_FREQUENCY,
@@ -71,7 +69,7 @@ namespace M10::I2c
 
         context.SetDs3231DeviceModel(
             std::make_unique<M50::I2c::Ds3231DeviceModel>(
-                context.GetDs3231DeviceDriver(), assert, log, stringUtilities));
+                assert, log, stringUtilities));
 
         context.SetLcd2004DeviceModel(
             std::make_unique<M50::I2c::Lcd2004DeviceModel>(
@@ -102,6 +100,11 @@ namespace M10::I2c
                 context.GetDs3231BaseDeviceModel(),
                 context.GetDs3231DeviceModel(), context.GetI2cDeviceDriver(),
                 assert, log, stringUtilities));
+
+        // The model refers back to the driver, so link it after the driver
+        // exists.
+        context.GetDs3231DeviceModel().SetDeviceDriver(
+            context.GetDs3231DeviceDriver());
 
         context.SetLcd2004DeviceDriver(
             std::make_unique<M60::I2c::Lcd2004DeviceDriver>(
@@ -187,11 +190,11 @@ namespace M10::I2c
                 context.GetLcd2004DeviceDriver(),
                 context.GetMcp23017DeviceDriver(), assert, log, timeUtilities));
 
-        CreateTask(context, rtosService, assert, log);
+        CreateTask(context, watchDog, rtosService, assert, log);
     }
 
     void I2cTaskBuilder::CreateTask(
-        I2cContext& context,
+        I2cContext& context, WatchDog& watchDog,
         M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
@@ -203,13 +206,15 @@ namespace M10::I2c
 
         context.SetTask(std::make_unique<I2cTask>(
             context.GetOutputQueueReader(),
-            context.GetTaskDeviceDriversDelegate(), assert, log));
+            context.GetTaskDeviceDriversDelegate(), watchDog, assert, log));
 
-        M81::RtosTask::IRtosTask *i2cRtosTask = rtosService.CreateTask(
-            I2cTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
-            TASK_CORE,& (context.GetTask()));
+        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
+            rtosService.CreateTask(
+                I2cTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
+                TASK_CORE, &(context.GetTask()));
 
-        context.GetTask().SetRtosTask(*i2cRtosTask);
-        context.GetLcd2004DeviceDriver().SetRtosTask(*i2cRtosTask);
+        context.GetTask().SetRtosTask(std::move(rtosTask));
+        context.GetLcd2004DeviceDriver().SetRtosTask(
+            context.GetTask().GetRtosTask());
     }
 } // namespace M10::I2c

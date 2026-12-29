@@ -33,6 +33,11 @@ class RtosTask;
 class LedStrips;
 namespace M30::LedStrips { class LedStripsQueue; }
 
+namespace M00
+{
+    class WatchDog;
+}
+
 namespace M00::Tasks
 {
     class LedStripsTask : public M90::Task::Task
@@ -41,6 +46,7 @@ namespace M00::Tasks
         explicit LedStripsTask(
             M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
             M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
+            M00::WatchDog& watchDog,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -69,5 +75,7 @@ namespace M00::Tasks
         M40::LedStrips::LedStripsQueueReader& _ledStripsQueueReader;
 
         M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& _ws28xxTaskDeviceDriversDelegate;
+
+        M00::WatchDog& _watchDog;
     };
 }

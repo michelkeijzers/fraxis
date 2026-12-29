@@ -83,12 +83,16 @@ using M00::DiagnosticsManager;
 
     private:
         void CreateTask(
-            SevenSegmentsDisplaysContext& context,
+            SevenSegmentsDisplaysContext& context, WatchDog& watchDog,
             M81::RtosService::IRtosService& rtosService,
             M90::Assert::IAssert& assert, 
             M90::Log::ILog& log);
 
         uint8_t GetDataPin(
+            M90::Assert::IAssert& assert,
+            M30::Types::ETm1637Id) const;
+
+        uint8_t GetClockPin(
             M90::Assert::IAssert& assert,
             M30::Types::ETm1637Id) const;
     };

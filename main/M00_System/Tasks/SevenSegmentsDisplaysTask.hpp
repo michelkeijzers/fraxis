@@ -19,6 +19,11 @@ namespace M90::Log
     class ILog;
 }
 
+namespace M00
+{
+    class WatchDog;
+}
+
 namespace M00::Tasks
 {
     class SevenSegmentsDisplaysTask : public M90::Task::Task
@@ -29,6 +34,7 @@ namespace M00::Tasks
                 sevenSegmentsDisplaysQueueReader,
             M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
                 sevenSegmentsDisplaysTaskDeviceDriversDelegate,
+            M00::WatchDog& watchDog,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -59,5 +65,7 @@ namespace M00::Tasks
 
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate&
             _sevenSegmentsDisplaysTaskDeviceDriversDelegate;
+
+        M00::WatchDog& _watchDog;
     };
 }

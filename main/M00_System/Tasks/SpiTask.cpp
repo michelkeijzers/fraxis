@@ -6,18 +6,21 @@
 #include "SpiTask.hpp"
 
 #include "../../M90_Utilities/Log/ILog.hpp"
+#include "../WatchDog.hpp"
 
 namespace M00::Tasks
 {
     SpiTask::SpiTask(
         M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
         M60::SpiService::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
+        M00::WatchDog& watchDog,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :   
         Task(assert, log),
         _spiOutputQueueReader(spiOutputQueueReader),
-        _spiTaskDeviceDriversDelegate(spiTaskDeviceDriversDelegate)
+        _spiTaskDeviceDriversDelegate(spiTaskDeviceDriversDelegate),
+        _watchDog(watchDog)
     {
         // No functionality required.
     }
@@ -38,6 +41,7 @@ namespace M00::Tasks
             }
 
             _spiTaskDeviceDriversDelegate.Run();
+            _watchDog.SendHeartBeat(M30::Types::ETaskId::SpiTask);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::SpiTask, "SpiTask::Run()");

@@ -43,15 +43,17 @@ namespace M00
 
         static constexpr uint8_t  PIN_I2C_SDA                    =   8;
         static constexpr uint8_t  PIN_I2C_SCL                    =   3;
-        static constexpr uint8_t  PIN_MCP23017_INTERRUPT         =  40;
-        static constexpr uint8_t  PIN_TM1637_CLOCK               =  41;
+        static constexpr uint8_t  PIN_MCP23017_INTERRUPT         =  42;
+        static constexpr uint8_t  PIN_TM1637_CENTRAL_PANEL_CLOCK =   9;
+        static constexpr uint8_t  PIN_TM1637_PLAYER_1_CLOCK      =  17;
+        static constexpr uint8_t  PIN_TM1637_PLAYER_2_CLOCK      =  46;
         static constexpr uint8_t  PIN_TM1637_CENTRAL_PANEL_DATA  =  15;
-        static constexpr uint8_t  PIN_TM1637_PLAYER_1_DATA       =  16;
-        static constexpr uint8_t  PIN_TM1637_PLAYER_2_DATA       =  17;
+        static constexpr uint8_t  PIN_TM1637_PLAYER_1_DATA       =   6;
+        static constexpr uint8_t  PIN_TM1637_PLAYER_2_DATA       =   7;
         static constexpr uint8_t  PIN_LED_STRIP_DATA_CP          =  38; // 5x72 strips, LED_STRIP_DATA_CP_3V3
         static constexpr uint8_t  PIN_LED_STRIP_DATA_P1          =  21; // 16x16 matrix player 1, LED_STRIP_DATA_P1_3V3
         static constexpr uint8_t  PIN_LED_STRIP_DATA_P2          =  14; // 16x16 matrix player 2, LED_STRIP_DATA_P2_3V3
-        static constexpr uint8_t  PIN_PASSIVE_BUZZER             =  23;
+        static constexpr uint8_t  PIN_PASSIVE_BUZZER             =   4;
 
         // I2C
 
@@ -146,14 +148,15 @@ namespace M00
         static constexpr uint8_t SPI_MOSI_PIN = 11;
         static constexpr uint8_t SPI_MISO_PIN = 13;
         static constexpr uint8_t SPI_SCLK_PIN = 12;
+        static constexpr uint8_t SPI_CS_PIN = 10;
         static constexpr uint32_t SPI_FREQUENCY = DeviceConstants::SPI_DEFAULT_FREQUENCY;
 
         // I2S
         
-        static constexpr uint8_t  PIN_I2S_BCLK                   =  19;
-        static constexpr uint8_t  PIN_I2S_WS                     =  20;
-        static constexpr uint8_t  PIN_I2S_DIN                    =  21;
-        static constexpr uint8_t  PIN_I2S_DOUT                   =  22;
+        static constexpr uint8_t  PIN_I2S_BCLK                   =  16;
+        static constexpr uint8_t  PIN_I2S_WS                     =   0;
+        static constexpr uint8_t  PIN_I2S_DIN                    =  39;
+        static constexpr uint8_t  PIN_I2S_DOUT                   =  18;
 
         #ifdef ESP_PLATFORM
             static constexpr uint8_t  I2S_PORT              = 0; // I2S_NUM_0;

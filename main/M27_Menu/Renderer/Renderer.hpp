@@ -14,11 +14,6 @@
 #include <string_view>
 #include <vector>
 
-namespace M20
-{
-    class ApplicationsManager;
-}
-
 namespace M90::String
 {
     class IStringUtilities;
@@ -35,7 +30,6 @@ namespace M27::Renderer
             IStatesRenderer& statesRenderer,
             M90::Assert::IAssert& assert,
             M90::String::IStringUtilities& stringUtilities,
-            const M20::ApplicationsManager& applicationsManager,
             M27::States::States& states);
 
         std::array<std::string, NUMBER_OF_LINES> Render() override;
@@ -80,8 +74,6 @@ namespace M27::Renderer
         std::array<std::string, NUMBER_OF_LINES> _lines;
 
         // NOLINTBEGIN(cppcoreguidelines-avoid-const-or-ref-data-members)
-        const M20::ApplicationsManager& _applicationsManager;
-
         M27::States::States& _states;
         // NOLINTEND(cppcoreguidelines-avoid-const-or-ref-data-members)
 

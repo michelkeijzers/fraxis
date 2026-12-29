@@ -129,6 +129,7 @@ using M00::WatchDog;
                 sevenSegmentsDisplaysQueue,
             M30::Spi::SpiInputQueue& spiInputQueue,
             M30::Spi::SpiOutputQueue& spiOutputQueue,
+            M00::WatchDog& watchDog,
             M81::RtosService::IRtosService& rtosService,
             M80::NvsService::INvsService& nvsService,
             M80::RandomService::IRandomService& randomService,

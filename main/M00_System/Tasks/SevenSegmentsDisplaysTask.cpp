@@ -6,6 +6,7 @@
 #include "SevenSegmentsDisplaysTask.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
+#include "../WatchDog.hpp"
 
 namespace M00::Tasks
 {
@@ -14,13 +15,15 @@ namespace M00::Tasks
             sevenSegmentsDisplaysQueueReader,
         M60::SevenSegmentsDisplays::SevenSegmentsDisplaysTaskDeviceDriversDelegate& 
             sevenSegmentsDisplaysTaskDeviceDriversDelegate,
+        M00::WatchDog& watchDog,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :
         Task(assert, log),
         _sevenSegmentsDisplaysQueueReader(sevenSegmentsDisplaysQueueReader),
         _sevenSegmentsDisplaysTaskDeviceDriversDelegate(
-            sevenSegmentsDisplaysTaskDeviceDriversDelegate)
+            sevenSegmentsDisplaysTaskDeviceDriversDelegate),
+        _watchDog(watchDog)
     {
         // No actions required.
     }
@@ -43,6 +46,7 @@ namespace M00::Tasks
             }
 
             _sevenSegmentsDisplaysTaskDeviceDriversDelegate.Run();
+            _watchDog.SendHeartBeat(M30::Types::ETaskId::SevenSegmentsDisplaysTask);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(

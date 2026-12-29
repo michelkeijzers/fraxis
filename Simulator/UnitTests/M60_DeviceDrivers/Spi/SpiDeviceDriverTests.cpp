@@ -22,13 +22,14 @@ namespace M60::SpiTests
             return true;
         }
 
-        bool ParamConfig(uint8_t port, uint8_t mosi, uint8_t miso, uint8_t sclk, uint32_t frequency) override
+        bool ParamConfig(uint8_t port, uint8_t mosi, uint8_t miso, uint8_t sclk, uint8_t cs, uint32_t frequency) override
         {
             ++paramConfigCalls;
             configuredPort = port;
             mosiPin = mosi;
             misoPin = miso;
             sclkPin = sclk;
+            csPin = cs;
             configuredFrequency = frequency;
             return true;
         }
@@ -58,6 +59,7 @@ namespace M60::SpiTests
         uint8_t mosiPin = 0;
         uint8_t misoPin = 0;
         uint8_t sclkPin = 0;
+        uint8_t csPin = 0;
         uint32_t configuredFrequency = 0;
     };
 
@@ -67,7 +69,7 @@ namespace M60::SpiTests
         M90::String::StringUtilities stringUtilities{ assertion };
         TestSpi spi;
         M60::Spi::SpiDeviceDriver implementation{
-             1, 23, 19, 18, 4'000'000, spi, assertion  };
+             1, 23, 19, 18, 10, 4'000'000, spi, assertion  };
 
         EXPECT_EQ(spi.isValidPortCalls, 1U);
         EXPECT_EQ(spi.lastPort, 1U);
@@ -77,6 +79,7 @@ namespace M60::SpiTests
         EXPECT_EQ(spi.mosiPin, 23U);
         EXPECT_EQ(spi.misoPin, 19U);
         EXPECT_EQ(spi.sclkPin, 18U);
+        EXPECT_EQ(spi.csPin, 10U);
         EXPECT_EQ(spi.configuredFrequency, 4'000'000U);
         EXPECT_EQ(spi.driverInstallCalls, 1U);
         EXPECT_EQ(spi.installedPort, 1U);

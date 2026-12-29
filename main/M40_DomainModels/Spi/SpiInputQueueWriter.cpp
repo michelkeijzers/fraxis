@@ -49,9 +49,12 @@ namespace M40::SpiService
             // NOSONAR TODO SPI
             M30::Spi::SpiInputQueue::Message message {};
             message.type = M30::Spi::SpiInputQueue::Message::EType::MicroSdCardRead; // NOSONAR TODO
-            GetSpiInputQueue().GetRtosQueue().Send(&message, 0);
-            _log.Text(M30::Types::ETaskId::SpiTask, "SPI messages sent");
-            _microSdCard.GetDirty().ClearDirty();
+            const bool sent = GetSpiInputQueue().GetRtosQueue().Send(&message, 0);
+            if (sent)
+            {
+                _log.Text(M30::Types::ETaskId::SpiTask, "SPI messages sent");
+                _microSdCard.GetDirty().ClearDirty();
+            }
         }
     }
 }

@@ -32,6 +32,11 @@ namespace M90::String
     class IStringUtilities;
 }
 
+namespace M00
+{
+    class WatchDog;
+}
+
 namespace M00::Tasks
 {
     class PassiveBuzzerTask : public M90::Task::Task
@@ -41,6 +46,7 @@ namespace M00::Tasks
             M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader, 
             M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
                 passiveBuzzerTaskDeviceDriversDelegate,
+            M00::WatchDog& watchDog,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -70,5 +76,7 @@ namespace M00::Tasks
 
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate&
             _passiveBuzzerTaskDeviceDriversDelegate;
+
+        M00::WatchDog& _watchDog;
     };
 }
