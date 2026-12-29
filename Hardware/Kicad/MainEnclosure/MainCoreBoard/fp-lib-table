@@ -1,4 +1,8 @@
 (fp_lib_table
 	(version 7)
 	(lib (name "MyFootprintLibrary") (type "KiCad") (uri "${KIPRJMOD}/MyFootprintLibrary.pretty") (options "") (descr ""))
+	(lib (name "PCM_Resistor_SMD_AKL") (type "KiCad") (uri "${KIPRJMOD}/PCM_Resistor_SMD_AKL.pretty") (options "") (descr ""))
+	(lib (name "PCM_SparkFun-Resistor") (type "KiCad") (uri "${KIPRJMOD}/PCM_SparkFun-Resistor.pretty") (options "") (descr ""))
+	(lib (name "PCM_Package_TO_SOT_SMD_AKL") (type "KiCad") (uri "${KIPRJMOD}/PCM_Package_TO_SOT_SMD_AKL.pretty") (options "") (descr ""))
+	(lib (name "PCM_Espressif") (type "KiCad") (uri "${KIPRJMOD}/PCM_Espressif.pretty") (options "") (descr ""))
 )

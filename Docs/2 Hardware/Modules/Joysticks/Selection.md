@@ -34,3 +34,10 @@ This joystick uses a standard DB9 connector which can be easily attached using a
 
 - DB9 panel mounts needed
 - This joystick can cause (though light) debouncing thus software debouncing is necessary.
+
+## See also
+
+- [MCP23017 INPUT PULL-UP RESISTORS DD](../Mcp23017GpioExtender/InputPullupResistorsDD.md)
+- [GPIO EXPANDER SELECTION](../../../1%20System/GpioExpanderSelectionDD.md)
+- [MCP23017 SOFTWARE DEBOUNCING](../../../3%20Software/HardwareModules/Mcp23017/SoftwareDebouncing.md)
+- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)

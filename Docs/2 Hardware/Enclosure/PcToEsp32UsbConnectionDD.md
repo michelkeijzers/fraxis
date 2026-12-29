@@ -38,3 +38,9 @@ Despite removing the bottom plate has more cons, the time to connect outweighs r
 
 - A USB C panel mount connector need to be installed into the enclosure.
 - A short USB C cable will connect the ESP32 USB C connector to the inside USB C panel mount connector.
+
+## See also
+
+- [ESP32 S3 PIN SELECTIONS](../CorePcb/MicroController/PinSelection.md)
+- [CORE PCB CONNECTORS](../CorePcb/Connectors.md)
+- [UART PROTOCOL](../../3%20Software/Framework/UartProtocol.md)

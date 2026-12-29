@@ -36,3 +36,10 @@ The modules will be placed as far as possible apart.
 ## Consequences
 
 - Along the edges, make modules visible on the top plate not too close to the edge to prevent collision with the HC-SR04 modules.
+
+## See also
+
+- [HC-SR04 VOLTAGE DIVIDER](VoltageDivider.md)
+- [ENCLOSURE TOP VIEW](../../Enclosure/TopView.md)
+- [HC-SR04 MODULES](../../../3%20Software/HardwareModules/HC-SR04/Modules.md)
+- [HC-SR04 TRIGGER ORDER DD](../../../3%20Software/HardwareModules/HC-SR04/TriggerOrderDD.md)

@@ -165,3 +165,10 @@ Values:
 * 5 - 60 seconds interval
 
 When enabled, the demo periodically cycles to the next pattern type while maintaining user-defined brightness and speed limits.
+
+## See also
+
+- [DEMOS](_Summary.md)
+- [GAMES](../Games/_Summary.md)
+- [Application Ideas](../../Framework/ApplicationIdeas.md)
+- [Application Data](../../Framework/ApplicationData.md)

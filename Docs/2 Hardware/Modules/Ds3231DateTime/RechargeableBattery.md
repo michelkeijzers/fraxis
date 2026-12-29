@@ -26,3 +26,8 @@ Since the model is not a ZS-042 the existing battery is safe to use and no need 
 ## Consequences
 
 No battery replacement needed.
+
+## See also
+
+- [DS3231 Battery Age](BatteryAge.md)
+- [I2C Channel Collision](../../CorePcb/I2c/Channels.md)

@@ -4,11 +4,11 @@
 
 | Name | Description | Tags | 1P | 2P | Displays | Orientation |
 | -- | -- | -- | -- | -- | -- | -- |
-| Flood | Fill the entire screen with one color | Colors, Puzzle | Yes | Yes | Both | Both |
-| Pong | Tennis like game | Arcade, Bouncing | Yes | Yes | Both | Horizontal |
-| Simon Memory | Remember colors | Colors, Memory | Yes | Yes | Both | Both |
+| Flood | Fill the entire screen with one color | 1 Player, 2 Players, Puzzle, Strategy, Timed, Versus | Yes | Yes | Both | Both |
+| Pong | Tennis like game | 1 Player, 2 Players, Action, Arcade, Bouncing, Reflex, Timed, Versus | Yes | Yes | Both | Horizontal |
+| Simon Memory | Remember colors | 1 Player, 2 Players, Puzzle, Memory, Reflex, Timed, Versus | Yes | Yes | Both | Both |
 | Reaction Speed | - | Arcade, Speed | Yes | Yes | Both | Both |
-| Tunnel Runner | - | 1 Player, Arcade, Action, Endless, Reflex, Timed, Collision-Preventing | Yes | No | Both | Horizontal |
+| Tunnel Runner | - | 1 Player, Arcade, Action, Endless, Reflex, Timed, Highscore | Yes | No | Both | Horizontal |
 
 ## Application Names Mapping
 
@@ -438,7 +438,7 @@
 * **Concept:** Place chip bets on red/black, odd/even, or specific numbers as a ball pixel spins around an LED roulette wheel ring.
 
 ### 88. Math Speed Challenge
-* **Concept:** Solve arithmetic problems displayed on the 1602 LCD by selecting correct pixel answer nodes on the main LED matrix.
+* **Concept:** Solve arithmetic problems displayed on the LCD2004 by selecting correct pixel answer nodes on the main LED matrix.
 
 ### 89. Speed Typing Challenge
 * **Concept:** Type displayed character strings as fast as possible using connected inputs to move your racer forward.
@@ -484,3 +484,14 @@
 
 ### 103. Cyber Helix Runner
 * **Concept:** Navigate a spiraling DNA helix tunnel where gaps rotate continuously around a central axis core.
+
+## See also
+
+- [PONG (MANUAL)](Pong.md)
+- [SIMON MEMORY (MANUAL)](Simon_memory.md)
+- [FLOOD (MANUAL)](Flood_manual.md)
+- [TUNNEL RUNNER (MANUAL)](Tunnel_runner.md)
+- [Application Ideas](../../Framework/ApplicationIdeas.md)
+- [DEMOS](../Demos/_Summary.md)
+- [TOOLS](../Tools/_Summary.md)
+- [UTILITIES](../Utilities/_Summary.md)

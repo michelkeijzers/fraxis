@@ -37,3 +37,10 @@ For these signals, safety is of more importance than plain signals.
 ## Consequences
 
 Edge pads and one terminal black need to be installed.
+
+## See also
+
+- [ESP32 S3 PIN SELECTIONS](MicroController/PinSelection.md)
+- [EDGE PADS OR TERMINAL BLOCKS](../MainPower/EdgePadsOrTerminalBlocksDD.md)
+- [I2C Channel Collision](I2c/Channels.md)
+- [SPI](../SPI/Spi.md)
