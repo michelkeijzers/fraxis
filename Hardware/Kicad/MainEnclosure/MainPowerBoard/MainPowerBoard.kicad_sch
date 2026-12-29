@@ -7878,13 +7878,7 @@
 			)
 		)
 	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
-	)
-	(embedded_fonts no)
-(symbol
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
 		(at 58.42 170.18 180)
 		(unit 1)
@@ -8049,7 +8043,7 @@
 			)
 		)
 	)
-		(wire
+	(wire
 		(pts
 			(xy 63.5 165.1) (xy 63.5 177.8)
 		)
@@ -8077,4 +8071,10 @@
 		(color 0 0 0 0)
 		(uuid "186dc09a-2a12-4310-ae3c-cc978cb2140f")
 	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )
