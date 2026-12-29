@@ -262,18 +262,32 @@ namespace M20
     void ApplicationsManager::ClearLedStrips()
     {
         M20::Applications::Send& send = _menuApplication.GetSend();
-        for (uint8_t x = 0;
-             x <
-             M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP;
-             x++)
-        {
-            for (uint8_t y = 0;
-                 y < M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LED_STRIPS;
-                 y++)
+        const auto clearPanel =
+            [&send](M30::Types::ELedPanelId panelId,
+                    uint8_t width,
+                    uint8_t height)
             {
-                send.Pixel(x, y, 0, 0, 0);
-            }
-        }
+                for (uint8_t x = 0; x < width; x++)
+                {
+                    for (uint8_t y = 0; y < height; y++)
+                    {
+                        send.Pixel(panelId, x, y, 0, 0, 0);
+                    }
+                }
+            };
+        using PanelId = M30::Types::ELedPanelId;
+        clearPanel(
+            PanelId::Strips5x72,
+            M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP,
+            M40::LedStrips::LedStripsDomainModel::NUMBER_OF_LED_STRIPS);
+        clearPanel(
+            PanelId::MatrixPlayer1,
+            M40::LedStrips::LedStripsDomainModel::LED_MATRIX_SIZE,
+            M40::LedStrips::LedStripsDomainModel::LED_MATRIX_SIZE);
+        clearPanel(
+            PanelId::MatrixPlayer2,
+            M40::LedStrips::LedStripsDomainModel::LED_MATRIX_SIZE,
+            M40::LedStrips::LedStripsDomainModel::LED_MATRIX_SIZE);
     }
 
     void ApplicationsManager::SyncNvsSettings()

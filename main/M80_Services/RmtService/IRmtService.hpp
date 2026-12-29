@@ -20,23 +20,28 @@ namespace M80::RmtService
     class IRmtService : public IService
     {
     public:
+        /// @brief Maximum number of RMT TX channels (ESP32-S3 has 4 TX channels).
+        static constexpr uint8_t NUMBER_OF_CHANNELS = 4;
+
         virtual ~IRmtService() = default;
 
-        virtual esp_err_t DelEncoder() = 0;
+        virtual esp_err_t DelEncoder(uint8_t channel) = 0;
 
-        virtual esp_err_t DelChannel() = 0;
+        virtual esp_err_t DelChannel(uint8_t channel) = 0;
 
         virtual esp_err_t NewTxChannel(
+            uint8_t channel,
             uint8_t pin) = 0;
 
-        virtual esp_err_t Enable() = 0;
+        virtual esp_err_t Enable(uint8_t channel) = 0;
 
-        virtual esp_err_t NewSimpleEncoder() = 0;
+        virtual esp_err_t NewSimpleEncoder(uint8_t channel) = 0;
 
         virtual esp_err_t Transmit(
+            uint8_t channel,
             const void* payload, // NOSONAR S5008: TODO: void* to more useful
             size_t payload_bytes) = 0;
 
-        virtual esp_err_t TxWaitAllDone() = 0;
+        virtual esp_err_t TxWaitAllDone(uint8_t channel) = 0;
     };
 }

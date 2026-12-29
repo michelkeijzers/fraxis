@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Assert.hpp"
+#include <cstdlib>
 
 #include "../Log/Log.hpp"
 #include <string>

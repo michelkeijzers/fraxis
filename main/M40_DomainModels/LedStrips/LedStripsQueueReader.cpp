@@ -40,6 +40,7 @@ namespace M40::LedStrips
             M30::LedStrips::Color color;
 
             using enum M30::LedStrips::LedStripsQueue::Message::EType;
+            using PanelId = M30::Types::ELedPanelId;
         
             switch (ledStripsMessage.type)
             {
@@ -48,21 +49,51 @@ namespace M40::LedStrips
                     break;
 
                 case Pixel:
-                    if (_ledStrips.GetOrientation() == 
-                        M30::Types::ELedStripsOrientation::Horizontal)
+                {
+                    const PanelId panelId =
+                        ledStripsMessage.pixel.panelId;
+                    if (static_cast<uint8_t>(panelId) >=
+                        LedStripsDomainModel::NUMBER_OF_LED_PANELS)
                     {
-                        GetAssert().IsBetween(
-                            M30::Types::ETaskId::LedStripsTask, 
-                            ledStripsMessage.pixel.xPosition,
-                            0, 
-                            LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
-                            "Hor x");
-                        GetAssert().IsBetween(
-                            M30::Types::ETaskId::LedStripsTask, 
-                            ledStripsMessage.pixel.yPosition,
-                            0, 
-                            LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
-                            "Hor y");
+                        GetAssert().Fail(
+                            M30::Types::ETaskId::LedStripsTask,
+                            "Unknown LED panel");
+                        break;
+                    }
+                    if (panelId == PanelId::Strips5x72)
+                    {
+                        if (_ledStrips.GetOrientation() == 
+                            M30::Types::ELedStripsOrientation::Horizontal)
+                        {
+                            GetAssert().IsBetween(
+                                M30::Types::ETaskId::LedStripsTask, 
+                                ledStripsMessage.pixel.xPosition,
+                                0, 
+                                LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
+                                "Hor x");
+                            GetAssert().IsBetween(
+                                M30::Types::ETaskId::LedStripsTask, 
+                                ledStripsMessage.pixel.yPosition,
+                                0, 
+                                LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
+                                "Hor y");
+                        }
+                        else
+                        {
+                            GetAssert().IsBetween(
+                                M30::Types::ETaskId::LedStripsTask, 
+                                ledStripsMessage.pixel.xPosition,
+                                0, 
+                                LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
+                                "Ver x");
+                            GetAssert().IsBetween(
+                                M30::Types::ETaskId::LedStripsTask, 
+                                ledStripsMessage.pixel.yPosition,
+                                0, 
+                                LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
+                                "Ver y");
+
+                        }
                     }
                     else
                     {
@@ -70,15 +101,14 @@ namespace M40::LedStrips
                             M30::Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.xPosition,
                             0, 
-                            LedStripsDomainModel::NUMBER_OF_LED_STRIPS, 
-                            "Ver x");
+                            LedStripsDomainModel::LED_MATRIX_SIZE, 
+                            "Matrix x");
                         GetAssert().IsBetween(
                             M30::Types::ETaskId::LedStripsTask, 
                             ledStripsMessage.pixel.yPosition,
                             0, 
-                            LedStripsDomainModel::NUMBER_OF_LEDS_PER_LED_STRIP, 
-                            "Ver y");
-
+                            LedStripsDomainModel::LED_MATRIX_SIZE, 
+                            "Matrix y");
                     }
                     position.Set(
                         ledStripsMessage.pixel.xPosition, ledStripsMessage.pixel.yPosition);
@@ -87,12 +117,25 @@ namespace M40::LedStrips
                         ledStripsMessage.pixel.red, 
                         ledStripsMessage.pixel.green, 
                         ledStripsMessage.pixel.blue);
-                    _ledStrips.SetPixel(position, color);
+                    _ledStrips.SetPixel(panelId, position, color);
                     break;
+                }
 
                 case FrameReady:
-                    _ledStrips.SetFrameReady();
+                {
+                    const PanelId panelId =
+                        ledStripsMessage.frameReady.panelId;
+                    if (static_cast<uint8_t>(panelId) >=
+                        LedStripsDomainModel::NUMBER_OF_LED_PANELS)
+                    {
+                        GetAssert().Fail(
+                            M30::Types::ETaskId::LedStripsTask,
+                            "Unknown LED panel");
+                        break;
+                    }
+                    _ledStrips.SetFrameReady(panelId);
                     break;
+                }
 
                 default:
                     GetAssert().Fail(M30::Types::ETaskId::LedStripsTask, "Unknown message type");

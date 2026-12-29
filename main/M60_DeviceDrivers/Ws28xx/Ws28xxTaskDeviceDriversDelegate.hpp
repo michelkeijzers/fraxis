@@ -6,6 +6,7 @@
 #pragma once
 
 #include "../TaskDeviceDriversDelegate.hpp"
+#include <vector>
 
 namespace M60::Ws28xx
 {
@@ -28,7 +29,7 @@ namespace M60::Ws28xx
     {
     public:
         explicit Ws28xxTaskDeviceDriversDelegate(
-            M60::Ws28xx::IWs28xxDeviceDriver& ws28xxDeviceDriver,
+            std::vector<M60::Ws28xx::IWs28xxDeviceDriver*> ws28xxDeviceDrivers,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -51,6 +52,6 @@ namespace M60::Ws28xx
         void Run();
 
     private:
-        M60::Ws28xx::IWs28xxDeviceDriver& _ws28xxDeviceDriver;
+        std::vector<M60::Ws28xx::IWs28xxDeviceDriver*> _ws28xxDeviceDrivers;
     };
 }

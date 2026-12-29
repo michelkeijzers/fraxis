@@ -90,6 +90,17 @@ namespace M30
             Vertical = 1
         };
 
+        /// @brief Led panel identifier.
+        /// @details The values match the panel indexes in
+        /// DeviceSettings::LED_PANELS.
+        enum class ELedPanelId : uint8_t
+        {
+            Strips5x72 = 0,
+            MatrixPlayer1 = 1,
+            MatrixPlayer2 = 2,
+            Last
+        };
+
         enum class EPassiveBuzzerId : uint8_t
         {
             SystemPassiveBuzzer = 0

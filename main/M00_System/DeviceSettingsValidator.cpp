@@ -45,7 +45,9 @@ namespace M00
             DeviceSettings::PIN_TM1637_CENTRAL_PANEL_DATA,
             DeviceSettings::PIN_TM1637_PLAYER_1_DATA,
             DeviceSettings::PIN_TM1637_PLAYER_2_DATA,
-            DeviceSettings::PIN_WS2812_DATA
+            DeviceSettings::PIN_LED_STRIP_DATA_CP,
+            DeviceSettings::PIN_LED_STRIP_DATA_P1,
+            DeviceSettings::PIN_LED_STRIP_DATA_P2
             // NOSONAR TODO SPI
         };
 

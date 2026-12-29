@@ -35,6 +35,7 @@ namespace M20::Queues
     }
 
     void LedStripsQueueWriter::SendPixel(
+        M30::Types::ELedPanelId panelId,
         uint8_t xPosition, 
         uint8_t yPosition,
         uint8_t red, 
@@ -43,6 +44,7 @@ namespace M20::Queues
     {
         M30::LedStrips::LedStripsQueue::Message message{};
         message.type = M30::LedStrips::LedStripsQueue::Message::EType::Pixel;
+        message.pixel.panelId = panelId;
         message.pixel.xPosition = xPosition;
         message.pixel.yPosition = yPosition;
         message.pixel.red = red;
@@ -51,10 +53,12 @@ namespace M20::Queues
         GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
     }
 
-    void LedStripsQueueWriter::SendFrameReady()
+    void LedStripsQueueWriter::SendFrameReady(
+        M30::Types::ELedPanelId panelId)
     {
         M30::LedStrips::LedStripsQueue::Message message{};
         message.type = M30::LedStrips::LedStripsQueue::Message::EType::FrameReady;
+        message.frameReady.panelId = panelId;
         GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
     }
 } // namespace M20::Queues

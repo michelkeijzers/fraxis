@@ -5,16 +5,17 @@
 
 #include "Ws28xxTaskDeviceDriversDelegate.hpp"
 #include "Ws28xxDeviceDriver.hpp"
+#include <utility>
 
 namespace M60::Ws28xx
 {
     Ws28xxTaskDeviceDriversDelegate::Ws28xxTaskDeviceDriversDelegate(
-        M60::Ws28xx::IWs28xxDeviceDriver& ws28xxDeviceDriver,
+        std::vector<M60::Ws28xx::IWs28xxDeviceDriver*> ws28xxDeviceDrivers,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :
         TaskDeviceDriversDelegate(assert, log),
-        _ws28xxDeviceDriver(ws28xxDeviceDriver)
+        _ws28xxDeviceDrivers(std::move(ws28xxDeviceDrivers))
     {
         // No actions required
     }
@@ -30,8 +31,13 @@ namespace M60::Ws28xx
     ///FrameReady will be used to decide to update to the led strips.
     void Ws28xxTaskDeviceDriversDelegate::Run()
     {
+        for (M60::Ws28xx::IWs28xxDeviceDriver* ws28xxDeviceDriver :
+            _ws28xxDeviceDrivers)
         {
-            _ws28xxDeviceDriver.WriteToLedStrip();
+            if (ws28xxDeviceDriver != nullptr)
+            {
+                ws28xxDeviceDriver->WriteToLedStrip();
+            }
         }
     }
 }
