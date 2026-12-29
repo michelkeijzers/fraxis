@@ -26,15 +26,11 @@ See [Fuses Selection DD](FusesSelectionDD.md).
 
 See [Polarity Protection DD](PolarityProtection.md).
 
-## Notification LED
-
-The internal notification LED is placed on the 3V3 side and is a red 3 mm LED, a resistor of 330 Ω will be used.
-
 ## Soldering
 
 This PCB will be fully hand soldered.
 
-# LED
+## Notification LED
 
 A power LED will show that the power board is active and working. It will be connected to the 3V3 line, so the conversion from 5V to 3V3 will be checked. 
 

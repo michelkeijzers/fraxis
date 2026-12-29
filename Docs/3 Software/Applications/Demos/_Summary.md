@@ -4,7 +4,7 @@
 
 | Name | Description | Tags | Orientation |
 | -- | -- | -- | -- |
-| Color Patterns | Shows various color patterns | Colors | Both |
+| Color Patterns | Shows various color patterns | 1 Player, 2 Players, Utility, Creative, Visuals, Demo, Matrix Effect | Both |
 
 ## Application Names Mapping
 

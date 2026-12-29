@@ -65,7 +65,7 @@ The following pins need to be allocated:
 | 10 | GPIO17 | P1_TM1637_CLK | -
 | 11 | GPIO18 | I2S_MAX98357A | -
 | 12 | GPIO8 | I2C_SDA_3V3  | -
-| 13 | GPIO3 | I2C_SCL_3V3 | JTAG/Boot Strapping pin | TODO: CHECK!!!
+| 13 | GPIO3 | I2C_SCL_3V3 | JTAG strapping pin | I2C pull-up keeps SCL at 3V3 during boot. No I2C device may pull SCL low at reset. |
 | 14 | GPIO46 | P2_TM1637_CLK | Strapping pin, pull-up resistor from TM1637 module needs to be removed
 | 15 | GPIO9 | CP_TM1637_CLK  | -
 | 16 | GPIO10 | SPI_CS_MICRO_SD_CARD | -
@@ -80,8 +80,8 @@ The following pins need to be allocated:
 | 27 | GPIO21 | LED_STRIP_DATA_P1_3V3 | -
 | 28 | GPIO47 | UART_TX | - 
 | 29 | GPIO48 | UART_RX | -
-| 30 | GPIO45 | HC_SR04_ECHO_P2_LEFT | VDD_SPI strapping pin | TODO: CHECK!!!
-| 31 | GPIO0 | I2S_WS_LRCLK | Strapping pin | 10k Pull-up needed to 3V3, CHECK !!!
+| 30 | GPIO45 | HC_SR04_ECHO_P2_LEFT | VDD_SPI strapping pin | HC-SR04 echo is low during boot, which selects 3.3 V flash. |
+| 31 | GPIO0 | I2S_WS_LRCLK | Boot strapping pin | 10 kΩ pull-up to 3V3 is needed so the pin is high during boot. |
 | 32, 33, 34 | GPIO35, GPIO36, GPIO37 | Octal PSRAM | Octal PSRAM | Do not use
 | 35 | GPIO38 | LED_STRIP_DATA_CP_3V3 | -
 | 36 | GPIO39/MTCK | I2S_INMP441_DIN | JTAG strapping pin | 

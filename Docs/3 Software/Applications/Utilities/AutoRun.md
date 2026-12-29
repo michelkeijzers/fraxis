@@ -10,7 +10,7 @@ AutoRun is an automated diagnostic and hardware test mode designed for quick sys
 
 ## TAGS
 
-Automated, Diagnostics, Hardware Verification, Performance Test, System Check, 
+Automated, Diagnostics, Hardware Verification, Performance Test, System Check
 
 ## ORIENTATION
 

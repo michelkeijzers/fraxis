@@ -4,7 +4,7 @@
 
 | Name | Description | Tags | Displays | Orientation |
 | -- | -- | -- | -- | -- |
-| AutoRun | Moves all displays/leds/buttons | Performance | 16x16, 5x72 | Both |
+| AutoRun | Moves all displays/leds/buttons | Automated, Diagnostics, Hardware Verification, Performance Test, System Check | 16x16, 5x72 | Both |
 
 ## Application Names Mapping
 
