@@ -266,28 +266,7 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [
-      [
-        "lib_symbol_issues|1092200|1841500|8df7518b-c9b5-4fc9-a7fc-0f24a6182502|00000000-0000-0000-0000-000000000000|||",
-        "Symbol"
-      ],
-      [
-        "lib_symbol_issues|1549400|711200|70f6e34b-ebf5-48ee-b5a1-5a0b51f36ce3|00000000-0000-0000-0000-000000000000|||",
-        ""
-      ],
-      [
-        "lib_symbol_mismatch|1003300|1270000|7b052934-6858-4efe-87ed-5442257f1eb8|00000000-0000-0000-0000-000000000000|||",
-        "Symbol"
-      ],
-      [
-        "lib_symbol_mismatch|1016000|698500|7b052934-6858-4efe-87ed-5442257f1eb8|00000000-0000-0000-0000-000000000000|||",
-        "symbol"
-      ],
-      [
-        "lib_symbol_mismatch|1016000|800100|7b052934-6858-4efe-87ed-5442257f1eb8|00000000-0000-0000-0000-000000000000|||",
-        ""
-      ]
-    ],
+    "erc_exclusions": [],
     "meta": {
       "version": 0
     },
@@ -474,7 +453,7 @@
       "endpoint_off_grid": "warning",
       "extra_units": "error",
       "field_name_whitespace": "warning",
-      "footprint_filter": "warning",
+      "footprint_filter": "ignore",
       "footprint_link_issues": "ignore",
       "four_way_junction": "warning",
       "global_label_dangling": "warning",
