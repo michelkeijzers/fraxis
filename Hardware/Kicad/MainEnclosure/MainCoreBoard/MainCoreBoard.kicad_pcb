@@ -1391,7 +1391,8 @@
 		(property "Value" "EDGE_PAD_P2_TM1637_GND"
 			(at -3.87 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "6311b4fb-f75e-411b-9e76-da5da344f000")
 			(effects
 				(font
@@ -2441,7 +2442,8 @@
 		(property "Value" "EDGE_PAD_P2_RIGHT_GND"
 			(at 4.048 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "bda53c90-e687-498a-a8cb-bc94899cefa0")
 			(effects
 				(font
@@ -2830,7 +2832,8 @@
 		(property "Value" "EDGE_PAD_P2_RIGHT_ECHO"
 			(at -4.048 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "7b45e9c6-8ff8-4772-976f-b451ddfbc7d2")
 			(effects
 				(font
@@ -3839,7 +3842,8 @@
 		(property "Value" "EDGE_PAD_P1_RIGHT_ECHO"
 			(at -4.822 -2.547 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "14c2adb3-3588-4129-84bb-d46020c454e2")
 			(effects
 				(font
@@ -4228,7 +4232,8 @@
 		(property "Value" "EDGE_PAD_SETTINGS_LED"
 			(at 3.2 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "065e900b-d0ec-439c-9ed8-dc3a4d7a66f4")
 			(effects
 				(font
@@ -4856,7 +4861,8 @@
 		(property "Value" "EDGE_PAD_P1_JOYSTICK_LEFT"
 			(at 3.262 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "721401a7-7b88-4c3f-8688-abef51a5a3ca")
 			(effects
 				(font
@@ -5019,7 +5025,8 @@
 		(property "Value" "EDGE_PAD_P1_RIGHT_TRIGGER"
 			(at -3.262 -3.585 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "a21aa325-e925-4bbc-9e5e-fd366d3538a2")
 			(effects
 				(font
@@ -5182,7 +5189,8 @@
 		(property "Value" "EDGE_PAD_P2_P2_LED"
 			(at 3.95 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "b8834892-02e2-4a85-9004-79c348f8c5be")
 			(effects
 				(font
@@ -5345,7 +5353,8 @@
 		(property "Value" "EDGE_PAD_P1_TM1637_GND"
 			(at 6.11 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "50115077-a8a4-405b-8add-e963e12d12aa")
 			(effects
 				(font
@@ -5685,7 +5694,8 @@
 		(property "Value" "EDGE_PAD_CP_TM1637_GND"
 			(at -4.67 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "ea907e2c-bc2d-455a-96c2-1d0859802fab")
 			(effects
 				(font
@@ -5848,7 +5858,8 @@
 		(property "Value" "EDGE_PAD_UART_RX"
 			(at 6.51 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "d6781a60-383a-49e7-b877-c05f302800c1")
 			(effects
 				(font
@@ -6237,7 +6248,8 @@
 		(property "Value" "EDGE_PAD_P1_LEFT_ECHO"
 			(at 4.042 0.015 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "5b507b0f-433c-44bc-b4ee-3d82ef5a794d")
 			(effects
 				(font
@@ -6400,7 +6412,8 @@
 		(property "Value" "EDGE_PAD_P2_JOYSTICK_DOWN"
 			(at 3.262 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "4999b1b7-0c5c-485d-b74e-b30e2871a07b")
 			(effects
 				(font
@@ -7188,7 +7201,8 @@
 		(property "Value" "EDGE_PAD_P1_JOYSTICK_BUTTON"
 			(at 4.822 0.3516 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "e6c6f9f1-c832-43fc-9cd9-07552eb0c8b6")
 			(effects
 				(font
@@ -7351,7 +7365,8 @@
 		(property "Value" "EDGE_PAD_LED_STRIP_DATA_P2_5V"
 			(at -4.794 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "52142cba-7b31-43ef-9fbe-b89cf1564c96")
 			(effects
 				(font
@@ -8587,7 +8602,8 @@
 		(property "Value" "EDGE_PAD_CP_TM1637_DIN_OUT"
 			(at -3.87 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "74513224-7229-4afb-b868-b2d583529522")
 			(effects
 				(font
@@ -9821,7 +9837,8 @@
 		(property "Value" "EDGE_PAD_P2_TM1637_DIN_OUT"
 			(at -3.07 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "aa4dc0eb-54c3-4fe4-8222-f7a4526cbaf0")
 			(effects
 				(font
@@ -9984,7 +10001,8 @@
 		(property "Value" "EDGE_PAD_LED_STRIP_CP_GND"
 			(at 3.994 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "b8f5c74c-d714-43d1-aabb-d429d48f22d6")
 			(effects
 				(font
@@ -10634,7 +10652,8 @@
 		(property "Value" "EDGE_PAD_P1_RIGHT_GND"
 			(at -4.042 -0.084 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "67b1927e-267e-465c-89ce-cc7b6d72fd53")
 			(effects
 				(font
@@ -11023,7 +11042,8 @@
 		(property "Value" "EDGE_PAD_P1_JOYSTICK_RIGHT"
 			(at 4.822 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "688e2731-d7b5-4ebd-9bf0-7c9c21f517b2")
 			(effects
 				(font
@@ -11721,7 +11741,8 @@
 		(property "Value" "EDGE_PAD_LED_STRIP_P1_GND"
 			(at -5.594 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "f7af52fb-142f-41ce-b142-538e6f136ed1")
 			(effects
 				(font
@@ -11884,7 +11905,8 @@
 		(property "Value" "EDGE_PAD_I2S_BCLK"
 			(at 3.795 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "44d94cb1-7966-4ad2-b757-8249570760d9")
 			(effects
 				(font
@@ -12273,7 +12295,8 @@
 		(property "Value" "EDGE_PAD_P1_LEFT_TRIGGER"
 			(at 3.262 1.806 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "aa7a52c7-5458-4ed4-998f-008db70593b0")
 			(effects
 				(font
@@ -12981,7 +13004,8 @@
 		(property "Value" "EDGE_PAD_P1_TM1637_DIN_OUT"
 			(at -5.3282 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "01e8ee54-65c4-4672-b92d-cf651f9122b2")
 			(effects
 				(font
@@ -13370,7 +13394,8 @@
 		(property "Value" "EDGE_PAD_UART_GND"
 			(at 3.96 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "48cf39de-0226-4f45-a9f1-95675f295027")
 			(effects
 				(font
@@ -13533,7 +13558,8 @@
 		(property "Value" "EDGE_PAD_P1_LED"
 			(at 3.2 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "031deb69-d147-496e-aff5-480e8ccff502")
 			(effects
 				(font
@@ -13696,7 +13722,8 @@
 		(property "Value" "EDGE_PAD_P2_JOYSTICK_LEFT"
 			(at 4.822 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "5cd65b68-c94a-4382-8333-a71a531e40ca")
 			(effects
 				(font
@@ -13859,7 +13886,8 @@
 		(property "Value" "EDGE_PAD_SYSTEM_BUTTON"
 			(at -4.575 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "413e9324-1372-4f3e-b8a1-261c9b8f64df")
 			(effects
 				(font
@@ -14352,7 +14380,8 @@
 		(property "Value" "EDGE_PAD_LCD2004_GND"
 			(at -4.042 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "8e672188-4b1e-4788-99b7-c630f385c9b6")
 			(effects
 				(font
@@ -14515,7 +14544,8 @@
 		(property "Value" "EDGE_PAD_LED_STRIP_DATA_P1_5V"
 			(at -4.794 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "2feb8e13-5f47-476b-a0ac-a0edeea8e381")
 			(effects
 				(font
@@ -14678,7 +14708,8 @@
 		(property "Value" "EDGE_PAD_SELECT_LED"
 			(at 3.95 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "fd00647d-29bf-46c8-bd78-5b67e919a4ae")
 			(effects
 				(font
@@ -14841,7 +14872,8 @@
 		(property "Value" "EDGE_PAD_P2_LEFT_GND"
 			(at -4.898 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "30b5d4ed-e0c7-4dd8-8183-7053fff20a1a")
 			(effects
 				(font
@@ -15004,7 +15036,8 @@
 		(property "Value" "EDGE_PAD_CP_TM1637_CLK_OUT"
 			(at -3.07 2.4 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "4d4cf0e8-f88d-4516-86fe-705e3cf07d4e")
 			(effects
 				(font
@@ -15167,7 +15200,8 @@
 		(property "Value" "EDGE_PAD_WS_LRCLK"
 			(at 2.995 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "a49d97cb-535f-4e23-8526-0177c3a2f6be")
 			(effects
 				(font
@@ -15556,7 +15590,8 @@
 		(property "Value" "EDGE_PAD_P2_TM1637_CLK_OUT"
 			(at -5.47 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "05e91ed7-f1ff-45e7-a1cf-f1c9c9ef1f2b")
 			(effects
 				(font
@@ -16966,7 +17001,8 @@
 		(property "Value" "EDGE_PAD_P2_JOYSTICK_BUTTON"
 			(at 4.042 0.565 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "f05d03e1-7df8-4a00-8695-157c2a2f10bb")
 			(effects
 				(font
@@ -17129,7 +17165,8 @@
 		(property "Value" "EDGE_PAD_LED_STRIP_P2_GND"
 			(at -5.594 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "bf17a5a4-b601-4407-80df-3dfd32416289")
 			(effects
 				(font
@@ -18328,7 +18365,8 @@
 		(property "Value" "EDGE_PAD_UART_TX"
 			(at 5.66 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "98e65482-9e23-4176-a146-b0cc3b6dfbea")
 			(effects
 				(font
@@ -18491,7 +18529,8 @@
 		(property "Value" "EDGE_PAD_P1_JOYSTICK_UP"
 			(at 3.262 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "a5ce44bc-2d76-47cc-9408-ab35c3dc9f2b")
 			(effects
 				(font
@@ -18880,7 +18919,8 @@
 		(property "Value" "EDGE_PAD_P2_LEFT_TRIGGER"
 			(at 3.198 1.1134 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "d3cd1e35-f13f-4446-8c96-f6088a46b252")
 			(effects
 				(font
@@ -19043,7 +19083,8 @@
 		(property "Value" "EDGE_PAD_I2S_GND"
 			(at 4.595 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "bf0c4190-e6fd-4234-a30a-9942e874ac97")
 			(effects
 				(font
@@ -19505,7 +19546,8 @@
 		(property "Value" "EDGE_PAD_P2_JOYSTICK_RIGHT"
 			(at 4.042 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "7ce85303-a58b-487b-8e3c-e7dbf9d0ebef")
 			(effects
 				(font
@@ -20726,7 +20768,8 @@
 		(property "Value" "EDGE_PAD_P1_LEFT_GND"
 			(at 4.822 2.478 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "f49d7e23-c735-4c80-8dd5-324f8504cedc")
 			(effects
 				(font
@@ -20889,7 +20932,8 @@
 		(property "Value" "EDGE_PAD_P2_JOYSTICK_UP"
 			(at 4.822 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "9500ddef-01dd-4a47-874a-1d0038a1b528")
 			(effects
 				(font
@@ -21664,7 +21708,8 @@
 		(property "Value" "EDGE_PAD_NMP441_DIN"
 			(at 5.395 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "b8d76a81-92da-4deb-9b4a-473093ff624d")
 			(effects
 				(font
@@ -21827,7 +21872,8 @@
 		(property "Value" "EDGE_PAD_LED_STRIP_DATA_CP_5V"
 			(at 3.194 0 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "9b802b26-3b3c-4cce-b181-b7b8aa976086")
 			(effects
 				(font
@@ -22517,7 +22563,8 @@
 		(property "Value" "EDGE_PAD_P2_RIGHT_TRIGGER"
 			(at -3.198 -2.1 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "9e312820-7301-4ece-be4f-e020e699ad0e")
 			(effects
 				(font
@@ -23524,7 +23571,8 @@
 		(property "Value" "EDGE_PAD_PLAY_PAUSE_LED"
 			(at 4.675 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "967002fe-78c2-41fa-a9e7-8681b58ec85b")
 			(effects
 				(font
@@ -23926,7 +23974,8 @@
 		(property "Value" "EDGE_PAD_P1_JOYSTICK_DOWN"
 			(at 4.042 0.908 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "3e1ad68b-c2b8-4ac3-b3d2-57d00dfc2d24")
 			(effects
 				(font
@@ -24701,7 +24750,8 @@
 		(property "Value" "EDGE_PAD_P1_TM1637_CLK_OUT"
 			(at -4.63 -1.35 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "cbd91177-3ded-48cf-b73f-7e530c3ca028")
 			(effects
 				(font
@@ -24864,7 +24914,8 @@
 		(property "Value" "EDGE_PAD_P2_LEFT_ECHO"
 			(at 5.748 0 90)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "26ec061c-5a2d-4590-80c7-0c0213ead406")
 			(effects
 				(font
@@ -27067,7 +27118,8 @@
 		(property "Value" "EDGE_PAD_LCD2004_SDA_5V"
 			(at 4.822 1.911 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "12f529e9-8e28-44c2-a8b1-5f04f387905f")
 			(effects
 				(font
@@ -28148,7 +28200,8 @@
 		(property "Value" "EDGE_PAD_LCD2004_SCL_5V"
 			(at 3.262 0.246 0)
 			(unlocked yes)
-			(layer "F.SilkS")
+			(layer "F.Fab")
+			(hide yes)
 			(uuid "3257bfd0-1e29-4d66-8b4e-94272015386d")
 			(effects
 				(font
@@ -44995,6 +45048,589 @@
 				(xy 62.508067 50.019706) (xy 62.386777 50.229785) (xy 62.386773 50.229794) (xy 62.293947 50.453895)
 				(xy 62.231161 50.688214) (xy 62.1995 50.928711) (xy 60.0755 50.928711) (xy 60.0755 47.2495) (xy 60.095185 47.182461)
 				(xy 60.147989 47.136706) (xy 60.1995 47.1255) (xy 159.9005 47.1255)
+			)
+		)
+	)
+	(gr_text "J2 UP"
+		(at 73.01 48.2 0)
+		(layer "F.SilkS")
+		(uuid "7d32588e-a5c9-4c1b-b83a-79411acd521b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J2 RT"
+		(at 77.67 48.2 0)
+		(layer "F.SilkS")
+		(uuid "b87e46df-1b30-4898-96cf-7885ff748cc3")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J2 DN"
+		(at 82.32 48.2 0)
+		(layer "F.SilkS")
+		(uuid "e3957a2d-b720-403f-abdb-ac0c4b5492c0")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J2 LT"
+		(at 86.98 48.2 0)
+		(layer "F.SilkS")
+		(uuid "c2ab746d-c961-45c0-8946-85a8b87de45b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J2 BTN"
+		(at 91.64 48.2 0)
+		(layer "F.SilkS")
+		(uuid "364c66d3-5df7-4564-92d4-0f59d6b79a27")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J1 UP"
+		(at 96.29 48.2 0)
+		(layer "F.SilkS")
+		(uuid "32ffb997-4228-4c65-8b71-2ce0da922533")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J1 RT"
+		(at 100.95 48.2 0)
+		(layer "F.SilkS")
+		(uuid "b4ccfeca-1bf9-4b44-81a7-4dc76af8872a")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J1 DN"
+		(at 105.61 48.2 0)
+		(layer "F.SilkS")
+		(uuid "12ba5475-da2d-4dc2-8d9d-8f1fa9274477")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J1 LT"
+		(at 110.34 48.2 0)
+		(layer "F.SilkS")
+		(uuid "cfbad376-64ee-4d4b-8aef-fb4569b7b4d7")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J1 BTN"
+		(at 114.91 48.2 0)
+		(layer "F.SilkS")
+		(uuid "ca57fa02-c8a5-4696-8b8d-516e6c5bf7fa")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "LGND"
+		(at 119.55 48.2 0)
+		(layer "F.SilkS")
+		(uuid "c4ba3725-aa69-4aa4-9959-7533557f1d4e")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "LSCL"
+		(at 123.36 48.2 0)
+		(layer "F.SilkS")
+		(uuid "5315f037-97f0-46c6-ae25-2555e37f8b6f")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "LSDA"
+		(at 127.17 48.2 0)
+		(layer "F.SilkS")
+		(uuid "b5330e2e-5fc1-4ab1-98c0-eee6d4b83ffe")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1LE"
+		(at 130.98 48.2 0)
+		(layer "F.SilkS")
+		(uuid "5642aadb-f845-4a42-a0c0-48440269b3bc")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1LT"
+		(at 134.79 48.2 0)
+		(layer "F.SilkS")
+		(uuid "e5881dfa-9fcf-422e-8a04-44c09f7dd784")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1LG"
+		(at 138.60 48.2 0)
+		(layer "F.SilkS")
+		(uuid "0270ee26-fe99-434a-bb9f-c5a9df21f6ee")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1RG"
+		(at 142.41 48.2 0)
+		(layer "F.SilkS")
+		(uuid "da59c6c6-dfa2-4cf8-8c87-361a22fa64b7")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1RT"
+		(at 146.22 48.2 0)
+		(layer "F.SilkS")
+		(uuid "3a30a0f6-cac7-4764-9c87-f3771741f342")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1RE"
+		(at 150.03 48.2 0)
+		(layer "F.SilkS")
+		(uuid "6ddeb93f-607e-404d-b06c-a04e17d4d27f")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CP CLK"
+		(at 71.00 145 0)
+		(layer "F.SilkS")
+		(uuid "bd9f06a7-dd47-45a4-a1f5-4cf21a881843")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CP DIN"
+		(at 75.83 145 0)
+		(layer "F.SilkS")
+		(uuid "25353e5b-e58a-47ae-a359-73ef48599764")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CP GND"
+		(at 81.11 145 0)
+		(layer "F.SilkS")
+		(uuid "fa03c43e-9e84-4a9e-9b20-fec605465402")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2 CLK"
+		(at 86.39 145 0)
+		(layer "F.SilkS")
+		(uuid "32c38b0f-41d5-4e3e-8c7d-498764a3880c")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2 DIN"
+		(at 91.67 145 0)
+		(layer "F.SilkS")
+		(uuid "b3b66859-773d-4d7a-b269-754f640e473d")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2 GND"
+		(at 96.95 145 0)
+		(layer "F.SilkS")
+		(uuid "82d2ceab-fed1-440a-a593-b3606898f457")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "I2S GND"
+		(at 102.96 145 0)
+		(layer "F.SilkS")
+		(uuid "f0c6894b-1f04-4217-b412-f27fb5ed3587")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "I2S DIN"
+		(at 108.39 145 0)
+		(layer "F.SilkS")
+		(uuid "d5fc465f-0f77-4fa4-a8f6-c6685f0e8353")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "I2S WS"
+		(at 113.83 145 0)
+		(layer "F.SilkS")
+		(uuid "3cb05240-c9b2-4a47-9320-79c5c363465a")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "I2S BCK"
+		(at 119.26 145 0)
+		(layer "F.SilkS")
+		(uuid "074e3bb1-897b-4a97-a1c0-5a296c154d6b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1 DAT"
+		(at 126.42 145 0)
+		(layer "F.SilkS")
+		(uuid "6f3b6273-71eb-48f7-aeab-295e27f15f9b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1 GND"
+		(at 131.24 145 0)
+		(layer "F.SilkS")
+		(uuid "592dcd53-929b-4d6e-b047-1e354c5e38b5")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CP DAT"
+		(at 136.55 145 0)
+		(layer "F.SilkS")
+		(uuid "40d00db1-4904-4c0d-9014-e89dc7523603")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "CP GND"
+		(at 140.96 145 0)
+		(layer "F.SilkS")
+		(uuid "a0cef03b-58df-4edf-8e8b-a4ef7ab2c1c2")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2 DAT"
+		(at 145.89 145 0)
+		(layer "F.SilkS")
+		(uuid "15085e0b-3321-4d5e-ab95-0d5b4134de36")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2 GND"
+		(at 150.71 145 0)
+		(layer "F.SilkS")
+		(uuid "5b7f4c9d-46a2-43f9-a70f-604dca5de537")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SYS B"
+		(at 61.25 69.58 90)
+		(layer "F.SilkS")
+		(uuid "e8684e01-d7f3-4c6c-bf6b-03ba27473dc6")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2 LED"
+		(at 61.25 73.72 90)
+		(layer "F.SilkS")
+		(uuid "a9fb2a14-c341-43d0-9d77-34b71f7c060e")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SET"
+		(at 61.25 78.28 90)
+		(layer "F.SilkS")
+		(uuid "fc8686f7-89eb-44d5-83b4-1644e49f85e0")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "PLAY"
+		(at 61.25 82.55 90)
+		(layer "F.SilkS")
+		(uuid "286ad5b6-1286-41ca-bf34-732f831afd3d")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SELECT"
+		(at 61.25 86.83 90)
+		(layer "F.SilkS")
+		(uuid "f43a704e-fec4-4147-9ce4-8be1d9a14686")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P1 LED"
+		(at 61.25 91.38 90)
+		(layer "F.SilkS")
+		(uuid "ac8491f7-053d-4efd-8b26-6b38d3339fb7")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "T1 GND"
+		(at 61.25 126.09 90)
+		(layer "F.SilkS")
+		(uuid "330604b2-55fd-4e78-86ad-4cfcf0a057b6")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "T1 DIN"
+		(at 61.25 131.00 90)
+		(layer "F.SilkS")
+		(uuid "7835ed71-9373-4987-8306-0d31508f87fe")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "T1 CLK"
+		(at 61.25 135.62 90)
+		(layer "F.SilkS")
+		(uuid "8bc8ad70-35f0-45ac-9b26-fad5be12bc44")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2RT"
+		(at 158 57.47 90)
+		(layer "F.SilkS")
+		(uuid "644ebf13-eaab-4e5f-a055-ed6f5dec1942")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2RE"
+		(at 158 61.07 90)
+		(layer "F.SilkS")
+		(uuid "05e29c5f-a2e9-4d7a-9d4c-7a0e9c3f38ea")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2LG"
+		(at 158 64.67 90)
+		(layer "F.SilkS")
+		(uuid "9dd3f636-b4d3-4cd6-a144-db7742014c2a")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2LE"
+		(at 158 68.28 90)
+		(layer "F.SilkS")
+		(uuid "29c5ec9b-1497-4473-91d5-bf5d623dba92")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2LT"
+		(at 158 71.88 90)
+		(layer "F.SilkS")
+		(uuid "a55805ef-25d2-4cbb-999d-333a7958650a")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "P2RG"
+		(at 158 75.49 90)
+		(layer "F.SilkS")
+		(uuid "c1794794-80e3-4ea1-8468-be240ba07003")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "UART TX"
+		(at 158 99.16 90)
+		(layer "F.SilkS")
+		(uuid "6fc9449d-db45-4f46-90ed-3fb4af8600f7")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "UART RX"
+		(at 158 104.24 90)
+		(layer "F.SilkS")
+		(uuid "f7204eb2-6f22-4372-818e-6b6274b323d7")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "U GND"
+		(at 158 108.95 90)
+		(layer "F.SilkS")
+		(uuid "3713f3f1-06fb-4444-912f-75bfeb9ae136")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
 			)
 		)
 	)
