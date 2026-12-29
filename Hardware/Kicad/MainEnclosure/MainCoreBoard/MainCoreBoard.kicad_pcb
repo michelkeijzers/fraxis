@@ -1427,7 +1427,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -2467,7 +2467,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -2624,7 +2624,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -3623,7 +3623,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -4005,7 +4005,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -4626,7 +4626,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -4783,7 +4783,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -4940,7 +4940,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -5097,7 +5097,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -5429,7 +5429,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -5586,7 +5586,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -5968,7 +5968,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -6125,7 +6125,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -6905,7 +6905,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -7062,7 +7062,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -8283,7 +8283,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -10153,7 +10153,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -10310,7 +10310,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -10951,7 +10951,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -11334,7 +11334,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -12022,7 +12022,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -12179,7 +12179,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -12561,7 +12561,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -13261,7 +13261,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -13643,7 +13643,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -13800,7 +13800,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -13957,7 +13957,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -14115,7 +14115,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -14599,7 +14599,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -14756,7 +14756,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -14913,7 +14913,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -15070,7 +15070,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -15227,7 +15227,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -15384,7 +15384,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -15766,7 +15766,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -15926,7 +15926,7 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 20.44332 -7.01312)
+			(start 20.44332 -3.81)
 			(end 20.44332 -1.12032)
 			(stroke
 				(width 0.12)
@@ -15947,7 +15947,7 @@
 		)
 		(fp_line
 			(start 2.46012 -1.12032)
-			(end 2.46012 -7.01312)
+			(end 2.46012 -3.81)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -17168,7 +17168,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -17325,7 +17325,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -18510,7 +18510,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -18668,7 +18668,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -19050,7 +19050,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -19207,7 +19207,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -19828,7 +19828,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -21036,7 +21036,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -21193,7 +21193,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -21958,7 +21958,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -22115,7 +22115,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -22794,7 +22794,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -23791,7 +23791,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -24187,7 +24187,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -24952,7 +24952,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -25109,7 +25109,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -27302,7 +27302,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
@@ -28373,7 +28373,7 @@
 				(pins "1")
 			)
 		)
-		(attr smd)
+		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
 			(start -2.75 -1.25)
