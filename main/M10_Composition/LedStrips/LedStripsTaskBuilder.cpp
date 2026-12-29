@@ -18,6 +18,7 @@ using M00::DeviceSettings;
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "LedStripsContext.hpp"
+#include <array>
 #include <memory>
 #include <utility>
 
@@ -52,13 +53,39 @@ namespace M10::LedStrips
             context.GetWs28xxDeviceModel(), context.GetDeviceModel(), assert,
             log, algorithm));
 
-        context.SetWs2812Rmt(std::make_unique<M60::Ws28xx::Ws2812Rmt>(
-            assert, DeviceSettings::PIN_WS2812_DATA, numberOfLeds, rmtService));
+        constexpr uint8_t NUMBER_OF_LED_CHANNELS =
+            LedStripsContext::NUMBER_OF_LED_STRIP_CHANNELS;
+        const std::array<uint8_t, NUMBER_OF_LED_CHANNELS> ledDataPins = {
+            DeviceSettings::PIN_WS2812_DATA_CENTRAL_PANEL,
+            DeviceSettings::PIN_WS2812_DATA_PLAYER_1,
+            DeviceSettings::PIN_WS2812_DATA_PLAYER_2
+        };
+        const std::array<uint16_t, NUMBER_OF_LED_CHANNELS> ledsPerChannel = {
+            numberOfLeds,
+            DeviceSettings::NUMBER_OF_LEDS_PER_LED_MATRIX,
+            DeviceSettings::NUMBER_OF_LEDS_PER_LED_MATRIX
+        };
+
+        for (uint8_t channel = 0; channel < NUMBER_OF_LED_CHANNELS; channel++)
+        {
+            context.SetWs2812Rmt(
+                channel,
+                std::make_unique<M60::Ws28xx::Ws2812Rmt>(
+                    assert, ledDataPins[channel], ledsPerChannel[channel],
+                    rmtService, channel));
+        }
+
+        const std::array<M60::Ws28xx::IWs2812Rmt*, NUMBER_OF_LED_CHANNELS>
+            ws2812Rmts = {
+                &context.GetWs2812Rmt(0),
+                &context.GetWs2812Rmt(1),
+                &context.GetWs2812Rmt(2)
+            };
 
         context.SetDeviceDriver(
             std::make_unique<M60::Ws28xx::Ws28xxDeviceDriver>(
                 context.GetDeviceModel(), context.GetWs28xxDeviceModel(),
-                numberOfLeds, context.GetWs2812Rmt(), assert, stringUtilities));
+                ledsPerChannel, ws2812Rmts, assert, stringUtilities));
 
         context.SetQueueReader(
             std::make_unique<M40::LedStrips::LedStripsQueueReader>(

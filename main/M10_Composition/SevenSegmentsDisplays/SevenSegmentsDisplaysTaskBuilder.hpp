@@ -91,5 +91,9 @@ using M00::DiagnosticsManager;
         uint8_t GetDataPin(
             M90::Assert::IAssert& assert,
             M30::Types::ETm1637Id) const;
+
+        uint8_t GetClockPin(
+            M90::Assert::IAssert& assert,
+            M30::Types::ETm1637Id) const;
     };
 } // namespace M10::SevenSegmentsDisplays

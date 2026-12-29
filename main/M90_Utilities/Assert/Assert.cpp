@@ -134,8 +134,8 @@ namespace M90::Assert
     {
 #if ASSERTS_ENABLED
         // ESP32-S3 GPIO numbers are 0-21 and 26-48. Pins 22-25 do not exist.
-        // Pin 0 is skipped because it is a boot strapping pin.
-        bool isPinValid = ((pin >= 1 && pin <= 21) || (pin >= 26 && pin <= 48));
+        // Pin 0 is valid and is used for I2S WS (with a pull-up).
+        bool isPinValid = ((pin <= 21) || (pin >= 26 && pin <= 48));
 
         if (!isPinValid)
         {

@@ -27,7 +27,8 @@ namespace M60::Ws28xx
             M90::Assert::IAssert& assert,
             uint8_t pin,
             uint16_t led_count,
-            M80::RmtService::IRmtService& rmtService);
+            M80::RmtService::IRmtService& rmtService,
+            uint8_t channel = 0);
 
         Ws2812Rmt(
             const Ws2812Rmt&) = default;
@@ -59,6 +60,8 @@ namespace M60::Ws28xx
         M90::Assert::IAssert& _assert;
 
         uint8_t _pin;
+
+        uint8_t _channel;
         
         uint16_t _led_count;
         

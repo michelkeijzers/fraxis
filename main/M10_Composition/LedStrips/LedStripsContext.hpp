@@ -6,6 +6,7 @@
 #pragma once
 
 #include "../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
+#include <array>
 #include <memory>
 
 namespace M81::RtosQueue
@@ -63,6 +64,8 @@ using M00::Tasks::LedStripsTask;
 class LedStripsContext
     {
     public:
+        static constexpr uint8_t NUMBER_OF_LED_STRIP_CHANNELS = 3;
+
         LedStripsContext();
 
         ~LedStripsContext();
@@ -105,9 +108,11 @@ class LedStripsContext
 
         // Device driver
 
-        M60::Ws28xx::Ws2812Rmt& GetWs2812Rmt();
+        M60::Ws28xx::Ws2812Rmt& GetWs2812Rmt(uint8_t channel);
 
-        void SetWs2812Rmt(std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt);
+        void SetWs2812Rmt(
+            uint8_t channel,
+            std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt);
 
         M60::Ws28xx::IWs28xxDeviceDriver& GetDeviceDriver();
 
@@ -146,7 +151,8 @@ class LedStripsContext
 
         // Device driver
 
-        std::unique_ptr<M60::Ws28xx::Ws2812Rmt> _ws2812Rmt;
+        std::array<std::unique_ptr<M60::Ws28xx::Ws2812Rmt>,
+            NUMBER_OF_LED_STRIP_CHANNELS> _ws2812Rmt;
 
         std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _deviceDriver;
 

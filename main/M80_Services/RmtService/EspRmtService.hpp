@@ -8,6 +8,7 @@
 
 #include "RmtService.hpp"
 #include "driver/rmt_tx.h"
+#include <array>
 
 namespace M90::Assert
 {
@@ -54,8 +55,27 @@ namespace M80::RmtService
 
         esp_err_t TxWaitAllDone() override;
 
-        rmt_channel_handle_t _channel;
-        rmt_encoder_handle_t _encoder;
+        esp_err_t DelEncoder(uint8_t channel) override;
+
+        esp_err_t DelChannel(uint8_t channel) override;
+
+        esp_err_t NewTxChannel(
+            uint8_t pin,
+            uint8_t channel) override;
+
+        esp_err_t Enable(uint8_t channel) override;
+
+        esp_err_t NewSimpleEncoder(uint8_t channel) override;
+
+        esp_err_t Transmit(
+            uint8_t channel,
+            const void* payload,
+            size_t payload_bytes) override;
+
+        esp_err_t TxWaitAllDone(uint8_t channel) override;
+
+        std::array<rmt_channel_handle_t, IRmtService::MAX_CHANNELS> _channels;
+        std::array<rmt_encoder_handle_t, IRmtService::MAX_CHANNELS> _encoders;
     };
 }
 

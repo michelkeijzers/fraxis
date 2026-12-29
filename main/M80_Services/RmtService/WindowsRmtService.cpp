@@ -55,4 +55,44 @@ namespace M80::RmtService
     {
         return ESP_OK;
     }
+
+    esp_err_t WindowsRmtService::DelEncoder(uint8_t /* channel */)
+    {
+        return ESP_OK;
+    }
+
+    esp_err_t WindowsRmtService::DelChannel(uint8_t /* channel */)
+    {
+        return ESP_OK;
+    }
+
+    esp_err_t WindowsRmtService::NewTxChannel(
+        uint8_t /* pin */,
+        uint8_t /* channel */)
+    {
+        return ESP_OK;
+    }
+
+    esp_err_t WindowsRmtService::Enable(uint8_t /* channel */)
+    {
+        return ESP_OK;
+    }
+
+    esp_err_t WindowsRmtService::NewSimpleEncoder(uint8_t /* channel */)
+    {
+        return ESP_OK;
+    }
+
+    esp_err_t WindowsRmtService::Transmit(
+        uint8_t /* channel */,
+        const void* /* payload */,  // NOSONAR: S5008: void * TODO: Change type
+        size_t /* payload_bytes */)
+    {
+        return ESP_OK;
+    }
+
+    esp_err_t WindowsRmtService::TxWaitAllDone(uint8_t /* channel */)
+    {
+        return ESP_OK;
+    }
 }

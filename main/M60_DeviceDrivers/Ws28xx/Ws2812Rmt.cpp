@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Ws2812Rmt.hpp"
-#include "../../M80_Services/RmtService/RmtService.hpp"
+#include "../../M80_Services/RmtService/IRmtService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M60::Ws28xx
@@ -13,10 +13,12 @@ namespace M60::Ws28xx
         M90::Assert::IAssert& assert,
         uint8_t pin,
         uint16_t led_count,
-        M80::RmtService::IRmtService& rmtService)
+        M80::RmtService::IRmtService& rmtService,
+        uint8_t channel)
     :
         _assert(assert),
         _pin(pin),
+        _channel(channel),
         _led_count(led_count),
         _rmtService(rmtService)
     {
@@ -27,13 +29,13 @@ namespace M60::Ws28xx
     {
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask, 
-            _rmtService.DelEncoder(),
+            _rmtService.DelEncoder(_channel),
             ESP_OK, 
             "Failed to delete RMT encoder");
 
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask, 
-            _rmtService.DelChannel(),
+            _rmtService.DelChannel(_channel),
             ESP_OK,
             "Failed to delete RMT channel");
     }
@@ -43,23 +45,26 @@ namespace M60::Ws28xx
         using enum M30::Types::ETaskId;
 
         _assert.Equals(
-            LedStripsTask, _rmtService.NewTxChannel(_pin), ESP_OK, "Failed to create RMT channel");
+            LedStripsTask, _rmtService.NewTxChannel(_pin, _channel), ESP_OK,
+            "Failed to create RMT channel");
         _assert.Equals(
-            LedStripsTask, _rmtService.Enable(), ESP_OK, "Failed to enable RMT");
+            LedStripsTask, _rmtService.Enable(_channel), ESP_OK,
+            "Failed to enable RMT");
         _assert.Equals(
-            LedStripsTask, _rmtService.NewSimpleEncoder(), ESP_OK, "Failed to create RMT encoder");
+            LedStripsTask, _rmtService.NewSimpleEncoder(_channel), ESP_OK,
+            "Failed to create RMT encoder");
     }
 
     void Ws2812Rmt::Send(
         const uint8_t* grb_data)
     {
         // WS2812 timing (in 10 MHz ticks)
-        constexpr uint32_t T0H = 4;   // 0.4 µs
-        constexpr uint32_t T0L = 9;   // 0.85 µs
-        constexpr uint32_t T1H = 8;   // 0.8 µs
-        constexpr uint32_t T1L = 5;   // 0.45 µs
+        constexpr uint16_t T0H = 4;   // 0.4 µs
+        constexpr uint16_t T0L = 9;   // 0.85 µs
+        constexpr uint16_t T1H = 8;   // 0.8 µs
+        constexpr uint16_t T1L = 5;   // 0.45 µs
 
-        constexpr uint32_t resetTicks = 300; // > 280 µs
+        constexpr uint16_t resetTicks = 300; // > 280 µs
 
         const size_t symbolCount = _symbol_buffer.size();
         rmt_symbol_word_t* symbols = _symbol_buffer.data();
@@ -78,9 +83,9 @@ namespace M60::Ws28xx
             {
                 bool one = bits&  (1 << bit);
 
-                symbols[idx].duration0 = one ? T1H : T0H;
+                symbols[idx].duration0 = static_cast<uint16_t>(one ? T1H : T0H);
                 symbols[idx].level0 = 1;
-                symbols[idx].duration1 = one ? T1L : T0L;
+                symbols[idx].duration1 = static_cast<uint16_t>(one ? T1L : T0L);
                 symbols[idx].level1 = 0;
                 idx++;
             }
@@ -104,13 +109,14 @@ namespace M60::Ws28xx
 
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask,
-            _rmtService.Transmit(symbols, symbolCount * sizeof(rmt_symbol_word_t)),
+            _rmtService.Transmit(
+                _channel, symbols, symbolCount * sizeof(rmt_symbol_word_t)),
             ESP_OK,
             "Failed to transmit symbols");
 
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask,
-            _rmtService.TxWaitAllDone(),
+            _rmtService.TxWaitAllDone(_channel),
             ESP_OK,
             "Failed to wait for transmission to complete");
     }

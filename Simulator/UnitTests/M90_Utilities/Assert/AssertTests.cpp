@@ -42,11 +42,11 @@ namespace M90::AssertTests
         EXPECT_DEATH(assertion.IsNotNullptr(taskId, static_cast<void*>(nullptr)), ".*");
         EXPECT_DEATH(assertion.IsNotNullptr(taskId, static_cast<const void*>(nullptr)), ".*");
 
-        for (uint8_t pin : { 1, 4, 8, 10, 11, 15, 20, 21, 26, 42, 46, 47, 48 })
+        for (uint8_t pin : { 0, 1, 4, 8, 10, 11, 15, 20, 21, 26, 42, 46, 47, 48 })
         {
             EXPECT_NO_FATAL_FAILURE(assertion.IsEsp32Pin(taskId, pin));
         }
-        for (uint8_t pin : { 0, 22, 23, 24, 25, 49, 255 })
+        for (uint8_t pin : { 22, 23, 24, 25, 49, 255 })
         {
             EXPECT_DEATH(assertion.IsEsp32Pin(taskId, pin), ".*");
         }

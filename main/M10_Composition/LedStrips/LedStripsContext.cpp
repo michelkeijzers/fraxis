@@ -23,7 +23,7 @@ namespace M10::LedStrips
         _queueReader(nullptr), 
         _model(nullptr),
         _deviceModel(nullptr),
-        _ws2812Rmt(nullptr), 
+        _ws2812Rmt{ nullptr, nullptr, nullptr }, 
         _deviceDriver(nullptr),
         _taskDeviceDriversDelegate(nullptr)
     {
@@ -35,7 +35,6 @@ namespace M10::LedStrips
     void LedStripsContext::Initialize()
     {
         GetDeviceModel().Initialize();
-        GetWs2812Rmt().Initialize();
         _deviceDriver.get()->Initialize();
         GetTaskDeviceDriversDelegate().Initialize();
     }
@@ -105,15 +104,16 @@ namespace M10::LedStrips
         _deviceModel = std::move(deviceModel);
     }
 
-    M60::Ws28xx::Ws2812Rmt& LedStripsContext::GetWs2812Rmt()
+    M60::Ws28xx::Ws2812Rmt& LedStripsContext::GetWs2812Rmt(uint8_t channel)
     {
-        return *_ws2812Rmt;
+        return *_ws2812Rmt[channel];
     }
 
     void LedStripsContext::SetWs2812Rmt(
+        uint8_t channel,
         std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt)
     {
-        _ws2812Rmt = std::move(ws2812Rmt);
+        _ws2812Rmt[channel] = std::move(ws2812Rmt);
     }
 
     M60::Ws28xx::IWs28xxDeviceDriver& LedStripsContext::GetDeviceDriver()

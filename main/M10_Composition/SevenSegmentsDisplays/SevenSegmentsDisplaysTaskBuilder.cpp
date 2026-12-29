@@ -71,7 +71,7 @@ namespace M10::SevenSegmentsDisplays
                               context.GetDeviceModel(tm1637Id),
                               context.GetTm1637DeviceModel(tm1637Id),
                               GetDataPin(assert, tm1637Id),
-                              DeviceSettings::PIN_TM1637_CLOCK, gpioService,
+                              GetClockPin(assert, tm1637Id), gpioService,
                               assert, stringUtilities));
         }
 
@@ -137,5 +137,31 @@ namespace M10::SevenSegmentsDisplays
         }
 
         return dataPin;
+    }
+
+    uint8_t SevenSegmentsDisplaysTaskBuilder::GetClockPin(
+        M90::Assert::IAssert& assert, M30::Types::ETm1637Id tm1637Id) const
+    {
+        uint8_t clockPin = 0;
+
+        switch (tm1637Id)
+        {
+        case M30::Types::ETm1637Id::CentralPanel:
+            clockPin = DeviceSettings::PIN_TM1637_CENTRAL_PANEL_CLOCK;
+            break;
+
+        case M30::Types::ETm1637Id::Player1:
+            clockPin = DeviceSettings::PIN_TM1637_PLAYER_1_CLOCK;
+            break;
+
+        case M30::Types::ETm1637Id::Player2:
+            clockPin = DeviceSettings::PIN_TM1637_PLAYER_2_CLOCK;
+            break;
+
+        default:
+            assert.Fail(M30::Types::ETaskId::System, "Unknown Tm1637 ID");
+        }
+
+        return clockPin;
     }
 } // namespace M10::SevenSegmentsDisplays
