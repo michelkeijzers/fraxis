@@ -1,0 +1,36 @@
+# Unit tests
+
+Host unit tests for the platform independent modules (M30 up to M99) of the
+fraxis firmware. The tests use a small dependency-free test framework
+(see `TestFramework.hpp`) and run on any machine with CMake and a C++20
+compiler.
+
+## Run
+
+```bash
+cmake -S UnitTests -B UnitTests/build -DCMAKE_BUILD_TYPE=Release
+cmake --build UnitTests/build --parallel
+ctest --test-dir UnitTests/build --output-on-failure
+```
+
+## Scope
+
+- M30_Messages: messages, queues and queue processor (pure logic).
+- M40_DomainModels: domain model base, led strips domain model (serpentine
+  pixel indexing), TM1637 domain model (value/time formatting).
+- M50_DeviceModels: device model base and WS28xx GRB buffer filler
+  (gamma correction and current limiting).
+- M60_DeviceDrivers: device driver and task device drivers delegate base
+  classes.
+- M80_Services: service base class.
+- M81_RtosServices: RTOS service/queue/task base classes.
+- M90_Utilities: algorithm, assert, container, dirty, initializable, math,
+  string and time utilities.
+
+Hardware or OS bound code is not unit tested on the host:
+
+- Esp* service/driver implementations (ESP-IDF peripherals, FreeRTOS).
+- `M90_Utilities/Log` and `M90_Utilities/Task` (Windows.h / FreeRTOS bound).
+- `M70_WindowsGdi` (Windows GDI simulator only).
+- Modules below M30 (M00 system bring-up, M10 composition, M20-M27
+  applications) are excluded on purpose; their code is still in flux.
