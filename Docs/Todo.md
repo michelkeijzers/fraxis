@@ -36,7 +36,6 @@
 
 ## Kicad
 - Recheck 
-- Add labels on silkscreen
 
 # TECHNICAL DEBT
 
