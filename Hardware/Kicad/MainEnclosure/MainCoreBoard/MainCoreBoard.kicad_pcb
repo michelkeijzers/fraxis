@@ -15730,7 +15730,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
+		(property "Datasheet" "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15741,7 +15741,7 @@
 				)
 			)
 		)
-		(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna"
+		(property "Description" "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use."
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15752,7 +15752,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "ESP32?S*MINI?1")
+		(property ki_fp_filters "ESP32?S*DevKitC*")
 		(path "/baa69087-af62-4829-89ca-50abd72c3450/7b052934-6858-4efe-87ed-5442257f1eb8")
 		(sheetname "/ESP32 & SPI & UART/")
 		(sheetfile "esp32.kicad_sch")
@@ -22012,7 +22012,7 @@
 				)
 			)
 		)
-		(property "Description" "Common 5mm diameter LED"
+		(property "Description" "Light emitting diode"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22023,7 +22023,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "LED_D5.0mm_Clear LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm LED_D5.0mm_Horizontal_O3.81mm_Z3.0mm LED_D5.0mm_Horizontal_O6.35mm_Z3.0mm")
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/96d3161e-2488-4db6-8d2c-1d923d070d58/97a40cb6-1aa2-4133-ac2d-39d294ee12d9")
 		(sheetname "/MainBoardPower/")
 		(sheetfile "MainBoardPower.kicad_sch")
@@ -22151,7 +22151,7 @@
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(D1-Pad2)")
+			(net "Net-(D1-A)")
 			(pintype "passive")
 			(uuid "77b7c1bb-c913-4673-9bd8-050ded0e9a5d")
 		)
@@ -24111,7 +24111,7 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor, Generic US Symbol, Alternate KiCad Library"
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24134,7 +24134,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "CP_*")
+		(property ki_fp_filters "C_*")
 		(path "/b0d8903e-4bef-4cef-993d-c6ee541ca4ff/f462f0ec-401f-4dee-86f8-fd0b611129de")
 		(sheetname "/I2S/")
 		(sheetfile "i2s.kicad_sch")
@@ -26805,7 +26805,7 @@
 			(size 0.8 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(D1-Pad2)")
+			(net "Net-(D1-A)")
 			(pintype "passive")
 			(uuid "69e53eeb-0815-4b40-861d-a8d667584f54")
 		)
@@ -38636,7 +38636,7 @@
 		(end 149.538 114.8435)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "Net-(D1-Pad2)")
+		(net "Net-(D1-A)")
 		(uuid "49057101-a8c5-438d-aea5-c058a58c5a50")
 	)
 	(segment
@@ -38644,7 +38644,7 @@
 		(end 147.963 113.2685)
 		(width 0.25)
 		(layer "F.Cu")
-		(net "Net-(D1-Pad2)")
+		(net "Net-(D1-A)")
 		(uuid "e5dd4b0b-cdd8-4088-9fa9-48f4b8aa68a0")
 	)
 	(segment

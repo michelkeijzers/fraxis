@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/workspace/chats/62acff13752452882ce304f0/Hardware/Kicad/MainEnclosure/MainCoreBoard/MainCoreBoard.kicad_sch")
-		(date "2026-12-29T05:52:40")
+		(date "2026-12-29T09:16:34")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -850,7 +850,7 @@
 			(ref "D1")
 			(value "LED")
 			(footprint "LED_SMD:LED_0603_1608Metric")
-			(description "Common 5mm diameter LED")
+			(description "Light emitting diode")
 			(fields
 				(field
 					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
@@ -858,12 +858,12 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Common 5mm diameter LED")
+					(name "Description") "Light emitting diode")
 			)
 			(libsource
-				(lib "PCM_SL_Devices")
+				(lib "Device")
 				(part "LED")
-				(description "Common 5mm diameter LED")
+				(description "Light emitting diode")
 			)
 			(property
 				(name "Sheetname")
@@ -875,11 +875,11 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "LED 5mm")
+				(value "LED diode")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "LED_D5.0mm_Clear LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm LED_D5.0mm_Horizontal_O3.81mm_Z3.0mm LED_D5.0mm_Horizontal_O6.35mm_Z3.0mm")
+				(value "LED* LED_SMD:* LED_THT:*")
 			)
 			(sheetpath
 				(names "/MainBoardPower/")
@@ -891,10 +891,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -1791,13 +1791,13 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
 							(num "3")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -3584,7 +3584,7 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -3595,7 +3595,7 @@
 							(num "3")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -3606,7 +3606,7 @@
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -3617,7 +3617,7 @@
 							(num "7")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -3679,7 +3679,7 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -3690,7 +3690,7 @@
 							(num "3")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -3701,7 +3701,7 @@
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -3712,7 +3712,7 @@
 							(num "7")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -3990,7 +3990,7 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -4001,7 +4001,7 @@
 							(num "3")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -4012,7 +4012,7 @@
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -4023,7 +4023,7 @@
 							(num "7")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -4748,20 +4748,20 @@
 			(ref "U12")
 			(value "ESP32-S3-DEVKIT-C1")
 			(footprint "PCM_Espressif:ESP32-S3-DevKitC")
-			(datasheet "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
-			(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+			(datasheet "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
+			(description "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
 			(fields
 				(field
 					(name "Footprint") "PCM_Espressif:ESP32-S3-DevKitC")
 				(field
-					(name "Datasheet") "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
+					(name "Datasheet") "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
 				(field
-					(name "Description") "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+					(name "Description") "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
 			)
 			(libsource
 				(lib "ESP32_S3_DevKit_New")
-				(part "ESP32-S3-MINI-1-NEW")
-				(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+				(part "ESP32-S3-DevKitC")
+				(description "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
 			)
 			(property
 				(name "Sheetname")
@@ -4777,7 +4777,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "ESP32?S*MINI?1")
+				(value "ESP32?S*DevKitC*")
 			)
 			(sheetpath
 				(names "/ESP32 & SPI & UART/")
@@ -5321,7 +5321,7 @@
 			(ref "C5")
 			(value "47 uF")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(description "Polarized capacitor, Generic US Symbol, Alternate KiCad Library")
+			(description "Unpolarized capacitor")
 			(fields
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
@@ -5329,12 +5329,12 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Polarized capacitor, Generic US Symbol, Alternate KiCad Library")
+					(name "Description") "Unpolarized capacitor")
 			)
 			(libsource
-				(lib "PCM_Capacitor_US_AKL")
-				(part "CP_Generic")
-				(description "Polarized capacitor, Generic US Symbol, Alternate KiCad Library")
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
 			)
 			(property
 				(name "Sheetname")
@@ -5346,11 +5346,11 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "cap capacitor polarized us generic")
+				(value "cap capacitor")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "CP_*")
+				(value "C_*")
 			)
 			(sheetpath
 				(names "/I2S/")
@@ -5362,10 +5362,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -7311,7 +7311,7 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -7322,7 +7322,7 @@
 							(num "3")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -7333,7 +7333,7 @@
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -7344,7 +7344,7 @@
 							(num "7")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -7406,7 +7406,7 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -7417,7 +7417,7 @@
 							(num "3")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -7428,7 +7428,7 @@
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -7439,7 +7439,7 @@
 							(num "7")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -7501,7 +7501,7 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -7512,7 +7512,7 @@
 							(num "3")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -7523,7 +7523,7 @@
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -7534,7 +7534,7 @@
 							(num "7")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -8744,6 +8744,44 @@
 		)
 		(libpart
 			(lib "Device")
+			(part "LED")
+			(description "Light emitting diode")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Light emitting diode")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
 			(part "R")
 			(description "Resistor")
 			(footprints
@@ -8809,23 +8847,23 @@
 		)
 		(libpart
 			(lib "ESP32_S3_DevKit_New")
-			(part "ESP32-S3-MINI-1-NEW")
-			(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
-			(docs "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
+			(part "ESP32-S3-DevKitC")
+			(description "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
+			(docs "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
 			(footprints
-				(fp "ESP32?S*MINI?1")
+				(fp "ESP32?S*DevKitC*")
 			)
 			(fields
 				(field
 					(name "Reference") "U12")
 				(field
-					(name "Value") "ESP32-S3-MINI-1-NEW")
+					(name "Value") "ESP32-S3-DevKitC")
 				(field
 					(name "Footprint") "PCM_Espressif:ESP32-S3-DevKitC")
 				(field
-					(name "Datasheet") "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
+					(name "Datasheet") "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
 				(field
-					(name "Description") "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+					(name "Description") "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
 			)
 			(pins
 				(pin
@@ -9304,42 +9342,6 @@
 			)
 		)
 		(libpart
-			(lib "PCM_SL_Devices")
-			(part "LED")
-			(description "Common 5mm diameter LED")
-			(footprints
-				(fp "LED_D5.0mm_Clear")
-				(fp "LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm")
-				(fp "LED_D5.0mm_Horizontal_O3.81mm_Z3.0mm")
-				(fp "LED_D5.0mm_Horizontal_O6.35mm_Z3.0mm")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "LED")
-				(field
-					(name "Footprint") "LED_THT:LED_D5.0mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Common 5mm diameter LED")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
 			(lib "PCM_SL_Mechanical")
 			(part "MountingHole_M3")
 			(description "3.2mm Diameter Mounting Hole (M3)")
@@ -9442,12 +9444,12 @@
 			(pins
 				(pin
 					(num "1")
-					(name "E")
+					(name "B")
 					(type "passive")
 				)
 				(pin
 					(num "2")
-					(name "B")
+					(name "E")
 					(type "passive")
 				)
 				(pin
@@ -9493,7 +9495,72 @@
 			)
 		)
 	)
-	(libraries)
+	(libraries
+		(library
+			(logical "74xx")
+			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_symdir")
+		)
+		(library
+			(logical "Connector")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_symdir")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_symdir")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_symdir")
+		)
+		(library
+			(logical "ESP32_S3_DevKit_New")
+			(uri "${KIPRJMOD}/../PCM_Symbols/ESP32_S3_DevKit_New.kicad_sym")
+		)
+		(library
+			(logical "PCM_4ms_Connector")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_4ms_Connector.kicad_sym")
+		)
+		(library
+			(logical "PCM_Capacitor_US_AKL")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Capacitor_US_AKL.kicad_sym")
+		)
+		(library
+			(logical "PCM_Diode_AKL")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Diode_AKL.kicad_sym")
+		)
+		(library
+			(logical "PCM_Elektuur")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Elektuur.kicad_sym")
+		)
+		(library
+			(logical "PCM_Resistor_AKL")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Resistor_AKL.kicad_sym")
+		)
+		(library
+			(logical "PCM_SL_Breakout_Boards")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SL_Breakout_Boards.kicad_sym")
+		)
+		(library
+			(logical "PCM_SL_Devices")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SL_Devices.kicad_sym")
+		)
+		(library
+			(logical "PCM_SL_Mechanical")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SL_Mechanical.kicad_sym")
+		)
+		(library
+			(logical "PCM_SparkFun-Resistor")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SparkFun-Resistor.kicad_sym")
+		)
+		(library
+			(logical "PCM_Transistor_BJT_AKL")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Transistor_BJT_AKL.kicad_sym")
+		)
+		(library
+			(logical "PCM_Transistor_MOSFET_AKL")
+			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Transistor_MOSFET_AKL.kicad_sym")
+		)
+	)
 	(nets
 		(net
 			(code "1")
@@ -9782,17 +9849,17 @@
 			)
 			(node
 				(ref "R49")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R49")
 				(pin "4")
 				(pintype "passive")
 			)
 			(node
 				(ref "R49")
 				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R49")
+				(pin "8")
 				(pintype "passive")
 			)
 		)
@@ -9834,12 +9901,12 @@
 			(class "Default")
 			(node
 				(ref "R19")
-				(pin "2")
+				(pin "6")
 				(pintype "passive")
 			)
 			(node
 				(ref "R19")
-				(pin "4")
+				(pin "8")
 				(pintype "passive")
 			)
 			(node
@@ -9855,12 +9922,12 @@
 			(class "Default")
 			(node
 				(ref "R19")
-				(pin "8")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R20")
-				(pin "2")
+				(pin "8")
 				(pintype "passive")
 			)
 			(node
@@ -9876,12 +9943,12 @@
 			(class "Default")
 			(node
 				(ref "R20")
-				(pin "6")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R20")
-				(pin "8")
+				(pin "4")
 				(pintype "passive")
 			)
 			(node
@@ -10421,7 +10488,7 @@
 			)
 			(node
 				(ref "R21")
-				(pin "4")
+				(pin "6")
 				(pintype "passive")
 			)
 		)
@@ -11270,6 +11337,7 @@
 			(node
 				(ref "D1")
 				(pin "1")
+				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node
@@ -11412,8 +11480,8 @@
 			)
 			(node
 				(ref "Q4")
-				(pin "1")
-				(pinfunction "E_1")
+				(pin "2")
+				(pinfunction "E_2")
 				(pintype "passive")
 			)
 			(node
@@ -11433,7 +11501,7 @@
 			)
 			(node
 				(ref "R21")
-				(pin "8")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -11489,11 +11557,12 @@
 		)
 		(net
 			(code "84")
-			(name "Net-(D1-Pad2)")
+			(name "Net-(D1-A)")
 			(class "Default")
 			(node
 				(ref "D1")
 				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -11642,8 +11711,8 @@
 			(class "Default")
 			(node
 				(ref "Q4")
-				(pin "2")
-				(pinfunction "B_2")
+				(pin "1")
+				(pinfunction "B_1")
 				(pintype "passive")
 			)
 			(node
@@ -11664,7 +11733,7 @@
 			)
 			(node
 				(ref "R19")
-				(pin "6")
+				(pin "4")
 				(pintype "passive")
 			)
 		)
@@ -11679,7 +11748,7 @@
 			)
 			(node
 				(ref "R20")
-				(pin "4")
+				(pin "6")
 				(pintype "passive")
 			)
 		)
@@ -11694,17 +11763,17 @@
 			)
 			(node
 				(ref "R21")
-				(pin "2")
+				(pin "8")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "99")
-			(name "Net-(R21-Pad6)")
+			(name "Net-(R21-Pad4)")
 			(class "Default")
 			(node
 				(ref "R21")
-				(pin "6")
+				(pin "4")
 				(pintype "passive")
 			)
 			(node
@@ -11792,21 +11861,21 @@
 		)
 		(net
 			(code "120")
-			(name "unconnected-(R49-Pad7)")
+			(name "unconnected-(R49-Pad2)")
 			(class "Default")
 			(node
 				(ref "R49")
-				(pin "7")
+				(pin "2")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "121")
-			(name "unconnected-(R49-Pad8)")
+			(name "unconnected-(R49-Pad7)")
 			(class "Default")
 			(node
 				(ref "R49")
-				(pin "8")
+				(pin "7")
 				(pintype "passive+no_connect")
 			)
 		)

@@ -274,7 +274,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "ESP32_S3_DevKit_New:ESP32-S3-MINI-1-NEW"
+		(symbol "ESP32_S3_DevKit_New:ESP32-S3-DevKitC"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -290,7 +290,7 @@
 					)
 				)
 			)
-			(property "Value" "ESP32-S3-MINI-1-NEW"
+			(property "Value" "ESP32-S3-DevKitC"
 				(at 0.254 31.75 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -311,7 +311,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
+			(property "Datasheet" "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html"
 				(at 0 40.64 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -322,7 +322,7 @@
 					)
 				)
 			)
-			(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna"
+			(property "Description" "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use."
 				(at 0 43.18 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -344,7 +344,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "ESP32?S*MINI?1"
+			(property "ki_fp_filters" "ESP32?S*DevKitC*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -355,7 +355,7 @@
 					)
 				)
 			)
-			(symbol "ESP32-S3-MINI-1-NEW_0_1"
+			(symbol "ESP32-S3-DevKitC_0_1"
 				(rectangle
 					(start -12.7 30.48)
 					(end 12.7 -26.67)
@@ -380,7 +380,7 @@
 					)
 				)
 			)
-			(symbol "ESP32-S3-MINI-1-NEW_1_1"
+			(symbol "ESP32-S3-DevKitC_1_1"
 				(pin power_in line
 					(at -15.24 27.94 0)
 					(length 2.54)
@@ -2903,7 +2903,7 @@
 		)
 	)
 	(symbol
-		(lib_id "ESP32_S3_DevKit_New:ESP32-S3-MINI-1-NEW")
+		(lib_id "ESP32_S3_DevKit_New:ESP32-S3-DevKitC")
 		(at 101.6 80.01 0)
 		(unit 1)
 		(body_style 1)
@@ -2944,7 +2944,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
+		(property "Datasheet" "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html"
 			(at 101.6 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -2955,7 +2955,7 @@
 				)
 			)
 		)
-		(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna"
+		(property "Description" "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use."
 			(at 101.6 36.83 0)
 			(hide yes)
 			(show_name no)

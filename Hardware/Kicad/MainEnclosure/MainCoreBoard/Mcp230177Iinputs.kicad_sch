@@ -5439,7 +5439,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_SparkFun-Connector:DE9_Header_Horizontal_PTH"
+		(property "Footprint" ""
 			(at 165.1 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -6656,7 +6656,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_SparkFun-Connector:DE9_Header_Horizontal_PTH"
+		(property "Footprint" ""
 			(at 71.12 182.88 0)
 			(hide yes)
 			(show_name no)
