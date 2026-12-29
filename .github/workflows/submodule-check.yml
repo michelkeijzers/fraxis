@@ -1,0 +1,53 @@
+name: Submodule check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submodule-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  submodule-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check submodule entries in .gitmodules
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+
+          while IFS=$'\t' read -r meta path; do
+            mode="${meta%% *}"
+            if [ "$mode" != "160000" ]; then
+              continue
+            fi
+
+            url=""
+            if [ -f .gitmodules ]; then
+              name="$(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' \
+                | awk -v p="$path" '{ key=$1; sub(/^submodule\./, "", key); sub(/\.path$/, "", key); $1=""; sub(/^ /, ""); if ($0 == p) { print key; exit } }')"
+              if [ -n "$name" ]; then
+                url="$(git config -f .gitmodules --get "submodule.$name.url" || true)"
+              fi
+            fi
+
+            if [ -z "$url" ]; then
+              echo "::error::Submodule entry '$path' has no matching URL in .gitmodules. Add a [submodule] section with path = $path and url = ..., or remove the entry."
+              failed=1
+            fi
+          done < <(git ls-files --stage)
+
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+
+          echo "All submodule entries have a matching URL in .gitmodules."
