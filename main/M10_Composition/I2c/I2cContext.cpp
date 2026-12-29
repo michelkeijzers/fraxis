@@ -187,7 +187,7 @@ namespace M10::I2c
         return *_ds3231DeviceModel;
     }
 
-    M50::I2c::IDs3231DeviceModel& I2cContext::GetDs3231DeviceModel()
+    M50::I2c::Ds3231DeviceModel& I2cContext::GetDs3231DeviceModel()
     {
         return *_ds3231DeviceModel;
     }

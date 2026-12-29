@@ -31,6 +31,7 @@
 #include "../M80_Services/I2cService/I2cService.hpp"
 #include "../M80_Services/SpiService/SpiService.hpp"
 #include "../M81_RtosServices/RtosTask/IRtosTask.hpp"
+#include "../M90_Utilities/Assert/IAssert.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
 #include <list>
 #include <cstdint>
@@ -96,7 +97,13 @@ namespace M00
         M10::Context& contextRef = *_context;
 
         auto& nvs = contextRef.GetServices().GetNvs();
-        nvs.Initialize();
+        const esp_err_t result = nvs.Initialize();
+        if (result != ESP_OK)
+        {
+            contextRef.GetUtilities().GetAssert().Fail(
+                M30::Types::ETaskId::System,
+                "NVS initialization failed");
+        }
     }
 
     void Orchestrator::InitializeTasks()
@@ -118,6 +125,10 @@ namespace M00
             M30::Types::ETaskId::System, "Orchestrator::StartTasks()");
 
         M10::Context& contextRef = *_context;
+
+        // Reset the watchdog after initialization, just before tasks start.
+        // Initialization can take longer than a task heartbeat timeout.
+        contextRef.GetDiagnosticsContext().GetWatchDog().Reset();
 
         contextRef.GetApplicationsContext().GetTask().GetRtosTask().Start();
         contextRef.GetDiagnosticsContext().GetTask().GetRtosTask().Start();

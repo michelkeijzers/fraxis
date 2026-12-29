@@ -8,6 +8,7 @@
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
 #include "../../M90_Utilities/Log/Log.hpp"
+#include "../WatchDog.hpp"
 
 namespace M00::Tasks
 {
@@ -15,12 +16,14 @@ namespace M00::Tasks
         M40::PassiveBuzzer::PassiveBuzzerQueueReader& passiveBuzzerQueueReader,
         M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate& 
             passiveBuzzerTaskDeviceDriversDelegate,
+        M00::WatchDog& watchDog,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :   
         Task(assert, log),
         _passiveBuzzerQueueReader(passiveBuzzerQueueReader),
-        _passiveBuzzerTaskDeviceDriversDelegate(passiveBuzzerTaskDeviceDriversDelegate)
+        _passiveBuzzerTaskDeviceDriversDelegate(passiveBuzzerTaskDeviceDriversDelegate),
+        _watchDog(watchDog)
     {
         // No functionality required.
     }
@@ -41,6 +44,7 @@ namespace M00::Tasks
             }
 
             _passiveBuzzerTaskDeviceDriversDelegate.Run();
+            _watchDog.SendHeartBeat(M30::Types::ETaskId::PassiveBuzzerTask);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");

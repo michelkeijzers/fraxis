@@ -13,8 +13,10 @@
 extern "C" void app_main(
     void)
 {
-    M10::EspBuilder espBuilder;
-    M00::Orchestrator orchestrator(espBuilder);
+    // Keep the composition root alive for the process lifetime: app_main
+    // returns while the tasks keep running and they reference this context.
+    static M10::EspBuilder espBuilder;
+    static M00::Orchestrator orchestrator(espBuilder);
     orchestrator.Initialize();
     orchestrator.StartTasks();
 }

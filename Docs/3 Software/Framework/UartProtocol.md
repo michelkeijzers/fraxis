@@ -122,3 +122,10 @@ The Main will start with the command ID SyncStart to  let the Sub know that from
 If the Sub does not receive it within a certain time, it will reask a Resync.
 
 To prevent a temporary noisy line, Main will not resend before a timeout.
+
+## See also
+
+- [RTOS](Rtos.md)
+- [See also](Diagnostics.md)
+- [Permanent Storage](PermanentStorage.md)
+- [PC TO ESP32 USB CONNECTION](../../2%20Hardware/Enclosure/PcToEsp32UsbConnectionDD.md)

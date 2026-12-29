@@ -26,13 +26,11 @@ namespace M27::Renderer
         IStatesRenderer& statesRenderer,
         M90::Assert::IAssert& assert,
         M90::String::IStringUtilities& stringUtilities,
-        const M20::ApplicationsManager& applicationsManager,
         M27::States::States& states)
     :
         _assert(assert),
         _stringUtilities(stringUtilities),
         _statesRenderer(statesRenderer),
-        _applicationsManager(applicationsManager),
         _states(states),
         _previousResult({}),
         _currentResult({}),
@@ -240,7 +238,8 @@ namespace M27::Renderer
 
         for (uint8_t index = 0; index < 3; index++)
         {
-            if (lineItemIndices[index] >= stringsToShow.size())
+            if ((lineItemIndices[index] < 0) ||
+                (static_cast<size_t>(lineItemIndices[index]) >= stringsToShow.size()))
             {
                 lineItemIndices[index] = -1;
             }

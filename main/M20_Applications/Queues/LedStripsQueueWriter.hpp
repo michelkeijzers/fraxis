@@ -6,6 +6,7 @@
 #pragma once
 
 #include "../../M30_Messages/QueueProcessor.hpp"
+#include "../../M30_Messages/Types.hpp"
 #include <cstdint>
 
 namespace M30::LedStrips
@@ -38,17 +39,20 @@ namespace M20::Queues
 
         ~LedStripsQueueWriter() override = default;
 
+        /// @brief Sets the brightness for all LED panels.
         void SendLedStripsBrightness(
             uint8_t brightness);
 
         void SendPixel(
+            M30::Types::ELedPanelId panelId,
             uint8_t xPosition, 
             uint8_t yPosition, 
             uint8_t red,
             uint8_t green, 
             uint8_t blue);
 
-        void SendFrameReady();
+        void SendFrameReady(
+            M30::Types::ELedPanelId panelId);
 
     private:
         M30::LedStrips::LedStripsQueue& GetLedStripsQueue();

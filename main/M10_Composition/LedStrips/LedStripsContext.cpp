@@ -22,9 +22,9 @@ namespace M10::LedStrips
         _rtosQueue(nullptr),
         _queueReader(nullptr), 
         _model(nullptr),
-        _deviceModel(nullptr),
-        _ws2812Rmt(nullptr), 
-        _deviceDriver(nullptr),
+        _deviceModels{},
+        _ws2812Rmts{}, 
+        _deviceDrivers{},
         _taskDeviceDriversDelegate(nullptr)
     {
         // No functionality required.
@@ -34,9 +34,14 @@ namespace M10::LedStrips
 
     void LedStripsContext::Initialize()
     {
-        GetDeviceModel().Initialize();
-        GetWs2812Rmt().Initialize();
-        _deviceDriver.get()->Initialize();
+        for (uint8_t panelIndex = 0;
+            panelIndex < M00::DeviceSettings::NUMBER_OF_LED_PANELS;
+            panelIndex++)
+        {
+            _deviceModels[panelIndex]->Initialize();
+            // The device driver initializes its own WS2812 RMT channel.
+            _deviceDrivers[panelIndex]->Initialize();
+        }
         GetTaskDeviceDriversDelegate().Initialize();
     }
 
@@ -89,42 +94,47 @@ namespace M10::LedStrips
         _model = std::move(model);
     }
 
-    M50::IDeviceModel& LedStripsContext::GetDeviceModel()
+    M50::IDeviceModel& LedStripsContext::GetDeviceModel(uint8_t panelIndex)
     {
-        return *_deviceModel;
+        return *_deviceModels[panelIndex];
     }
 
-    M50::Ws28xx::IWs28xxDeviceModel& LedStripsContext::GetWs28xxDeviceModel()
+    M50::Ws28xx::IWs28xxDeviceModel& LedStripsContext::GetWs28xxDeviceModel(
+        uint8_t panelIndex)
     {
-        return *_deviceModel;
+        return *_deviceModels[panelIndex];
     }
 
     void LedStripsContext::SetDeviceModel(
+        uint8_t panelIndex,
         std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel)
     {
-        _deviceModel = std::move(deviceModel);
+        _deviceModels[panelIndex] = std::move(deviceModel);
     }
 
-    M60::Ws28xx::Ws2812Rmt& LedStripsContext::GetWs2812Rmt()
+    M60::Ws28xx::Ws2812Rmt& LedStripsContext::GetWs2812Rmt(uint8_t panelIndex)
     {
-        return *_ws2812Rmt;
+        return *_ws2812Rmts[panelIndex];
     }
 
     void LedStripsContext::SetWs2812Rmt(
+        uint8_t panelIndex,
         std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt)
     {
-        _ws2812Rmt = std::move(ws2812Rmt);
+        _ws2812Rmts[panelIndex] = std::move(ws2812Rmt);
     }
 
-    M60::Ws28xx::IWs28xxDeviceDriver& LedStripsContext::GetDeviceDriver()
+    M60::Ws28xx::IWs28xxDeviceDriver& LedStripsContext::GetDeviceDriver(
+        uint8_t panelIndex)
     {
-        return *_deviceDriver;
+        return *_deviceDrivers[panelIndex];
     }
 
     void LedStripsContext::SetDeviceDriver(
+        uint8_t panelIndex,
         std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver)
     {
-        _deviceDriver = std::move(deviceDriver);
+        _deviceDrivers[panelIndex] = std::move(deviceDriver);
     }
 
     M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& 

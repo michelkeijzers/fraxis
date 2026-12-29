@@ -65,3 +65,7 @@ This is most important for MDF plates.
 All amounts are more than sufficient.
 For two systems, the blue high gloss paint is maybe not sufficient.
 
+## See also
+
+- [ENCLOSURE CONSTRUCTION MATERIALS DD](ConstructionMaterialsDD.md)
+- [ENCLOSURE WOOD SELECTION DD](WoodSelectionDD.md)

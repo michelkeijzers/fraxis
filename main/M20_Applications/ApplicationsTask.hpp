@@ -25,6 +25,11 @@ namespace M20
     class ApplicationsManager;
 }
 
+namespace M00
+{
+    class WatchDog;
+}
+
 namespace M27::Renderer
 {
     class IStatesRenderer;
@@ -90,6 +95,7 @@ namespace M20
             M30::Spi::SpiInputQueue& spiInputQueue,
             M30::Spi::SpiOutputQueue& spiOutputQueue,
             M80::NvsService::INvsService& nvsService,
+            M00::WatchDog& watchDog,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -116,6 +122,8 @@ namespace M20
 
     private:
         M90::Assert::IAssert& _assert;
+
+        M00::WatchDog& _watchDog;
 
         M20::ApplicationsManager& _applicationsManager;
 

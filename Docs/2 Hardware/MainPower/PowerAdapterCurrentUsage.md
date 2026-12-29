@@ -16,22 +16,31 @@ A 5 V 10 A power adapter will be used (metal cased).
 | PCB (excl. ESP32-S3) | 10 | 10 | Passive / minor overhead |
 | 3x TM1637 | 90 | 150 | Aligned with 60–105 mA avg; full-brightness peak |
 | LCD2004 (5V) | 50 | 80 | Backlight on; brief peak |
-| Passive buzzer | 0 | 20 | Intermittent via S9013 driver |
+| Passive buzzer | 0 | 121 | Intermittent via S9013 driver (5 V / 41.3 Ω peak) |
 | 4x HC-SR04 | 30 | 64 | Max 2 active concurrently; trigger burst |
 | 3W 4R speaker (MAX98357A) | 250 | 1,000 | Typical audio/SFX; short bass transient peak |
 | 5x 3mm LEDs | 25 | 50 | 10 mA max each; ~50% duty avg |
-| **Total** | **6,495** | **7,864** | |
+| **Total** | **6,495** | **7,865** | |
 *1 ESP32 WIFI will not be active when led strips are enabled. Otherwise the peak would be 350  mA.
 
-Typically, a cheap 10A is advised not to use more than 7A. The peak can reach slightly higher, so 10A is on the edge.
+Typically, a cheap 10A supply is advised not to be used above 7A. The peak is about 7.9A, so it is above that limit. A 10A supply works, but the margin is small.
 
 ## V-ADJ
 
-The V-Adjust can be set to 5.0V, as the voltage drop is negligible within the enclosure. 
+The V-Adjust must be set to 5.2 V. The high current 5 V lines (LED matrices) use MOSFETs with a negligible voltage drop. The low current 5 V lines use 1N5819 diodes with a drop of 0.2-0.4 V, see [Polarity Protection](PolarityProtection.md) and [Main Power Board PCB](BoardPcb.md). 
 
-The led strips power wires are max. 40 cm and when using AWG 18 wires, the voltage drop is less than 0.1 V.
-Three different wires will be used for 5 V, one for each of the led strips.
+The led strips power wires are around 30 cm and max. 40 cm. When using AWG 18 wires, the voltage drop is less than 0.1 V.
+Each of the five LED strips gets its own 5 V and GND wire pair (18 AWG).
 
 ## CONSEQUENCES
 
 Never turn on WiFi on the ESP with LED matrices/led strips on.
+
+## See also
+
+- [POWER ADAPTER SELECTION](PowerAdapterSelection.md)
+- [Main Power Board PCB](BoardPcb.md)
+- [FUSES SELECTION](FusesSelectionDD.md)
+- [LED MATRICES CURRENT CONSUMPTION](../Modules/LED%20Matrices/CurrentConsumptionDD.md)
+- [5x72 LED Strips Power DD](../Modules/LED%20Matrices/5x72LedStrips/Power%20DD.md)
+- [Passive Buzzer (hardware selection)](../Modules/PassiveBuzzer/PassiveBuzzer.md)

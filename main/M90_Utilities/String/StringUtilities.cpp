@@ -54,19 +54,22 @@ namespace M90::String
         char* buffer,
         size_t bufferSize)
     {
+        const bool fits = source.size() < bufferSize;
         _assert.IsTrue(
             M30::Types::ETaskId::System,
-            source.size() <= bufferSize,
+            fits,
             "String too long for buffer");
+
+        if (!fits)
+        {
+            return;
+        }
 
         for (size_t index = 0; index < source.size(); index++)
         {
             buffer[index] = source[index];
         }
-        if (source.size() < bufferSize)
-        {
-            buffer[source.size()] = '\0';
-        }
+        buffer[source.size()] = '\0';
     }
 
     int StringUtilities::CountDifferentCharacters(

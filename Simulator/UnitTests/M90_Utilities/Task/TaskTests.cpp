@@ -5,6 +5,8 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M90_Utilities/Task/Task.hpp"
 #include "../TestDoubles.hpp"
+#include <memory>
+#include <utility>
 
 namespace M90::TaskTests
 {
@@ -35,11 +37,12 @@ namespace M90::TaskTests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         TestTask task(assertion, log);
-        MockRtosTask rtosTask;
+        std::unique_ptr<MockRtosTask> rtosTask = std::make_unique<MockRtosTask>();
+        MockRtosTask* rtosTaskPtr = rtosTask.get();
 
         EXPECT_EQ(&task.Assertion(), &assertion);
         EXPECT_EQ(&task.Logger(), &log);
-        task.SetRtosTask(rtosTask);
-        EXPECT_EQ(&task.GetRtosTask(), &rtosTask);
+        task.SetRtosTask(std::move(rtosTask));
+        EXPECT_EQ(&task.GetRtosTask(), rtosTaskPtr);
     }
 }

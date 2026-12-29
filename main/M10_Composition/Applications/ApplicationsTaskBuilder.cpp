@@ -27,6 +27,7 @@ namespace M10::Applications
         sevenSegmentsDisplaysQueue,
         M30::Spi::SpiInputQueue& spiInputQueue,
         M30::Spi::SpiOutputQueue& spiOutputQueue,
+        M00::WatchDog& watchDog,
         M81::RtosService::IRtosService& rtosService,
         M80::NvsService::INvsService& nvsService,
         M80::RandomService::IRandomService& randomService,
@@ -100,7 +101,6 @@ namespace M10::Applications
                 applicationsContext.GetStatesRenderer(),
                 assert,
                 stringUtilities,
-                applicationsContext.GetApplicationsManager(),
                 applicationsContext.GetStates()));
 
         applicationsContext.SetMenuApplication(
@@ -134,14 +134,16 @@ namespace M10::Applications
             spiInputQueue,
             spiOutputQueue, 
             nvsService,
+            watchDog,
             assert,
             log,
             stringUtilities));
 
-        M81::RtosTask::IRtosTask* applicationsRtosTask = rtosService.CreateTask(
-            M20::ApplicationsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
-            TASK_PRIORITY, TASK_CORE, &(applicationsContext.GetTask()));
+        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
+            rtosService.CreateTask(
+                M20::ApplicationsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
+                TASK_PRIORITY, TASK_CORE, &(applicationsContext.GetTask()));
 
-        applicationsContext.GetTask().SetRtosTask(*applicationsRtosTask);
+        applicationsContext.GetTask().SetRtosTask(std::move(rtosTask));
     }
 } // namespace M10::Applications

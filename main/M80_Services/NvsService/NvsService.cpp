@@ -25,6 +25,10 @@ namespace M80::NvsService
         if (needsFlashErase)
         {
             err = FlashErase();
+            if (err == ESP_OK)
+            {
+                err = FlashInit(needsFlashErase);
+            }
         }
         return err;
     }

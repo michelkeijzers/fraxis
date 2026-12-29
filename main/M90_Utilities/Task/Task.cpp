@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Task.hpp"
+#include <utility>
 
 namespace M90::Task
 {
@@ -13,13 +14,13 @@ namespace M90::Task
         _assert(assert),
         _log(log)
     {
-        _rtosTask = nullptr;
+        // No functionality required.
     }
 
     void Task::SetRtosTask(
-        M81::RtosTask::IRtosTask& rtosTask)
+        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask)
     {
-        _rtosTask = &rtosTask;
+        _rtosTask = std::move(rtosTask);
     }
 
     M81::RtosTask::IRtosTask& Task::GetRtosTask()

@@ -19,7 +19,7 @@ namespace M80::SpiTests
         EXPECT_TRUE(spi.IsValidPort(0));
         EXPECT_TRUE(spi.IsValidPort(1));
         EXPECT_FALSE(spi.IsValidPort(2));
-        EXPECT_TRUE(spi.ParamConfig(0, 23, 19, 18, 4'000'000));
+        EXPECT_TRUE(spi.ParamConfig(0, 23, 19, 18, 10, 4'000'000));
         EXPECT_TRUE(spi.DriverInstall(0));
 
         const std::array<uint8_t, 3> output{ 0x11, 0x22, 0x33 };

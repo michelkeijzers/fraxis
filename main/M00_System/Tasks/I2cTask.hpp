@@ -52,6 +52,11 @@ namespace M50::I2c
 class RtosTask;
 class Lcd2004;
 
+namespace M00
+{
+    class WatchDog;
+}
+
 namespace M00::Tasks
 {
     class I2cTask : public M90::Task::Task
@@ -60,6 +65,7 @@ namespace M00::Tasks
         explicit I2cTask(
             M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
             M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
+            M00::WatchDog& watchDog,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -88,5 +94,7 @@ namespace M00::Tasks
         M40::I2c::I2cOutputQueueReader& _i2cOutputQueueReader;
 
         M60::I2c::I2cTaskDeviceDriversDelegate& _i2cTaskDeviceDriversDelegate;
+
+        M00::WatchDog& _watchDog;
     };
 }

@@ -27,7 +27,7 @@ namespace M60::SpiService
 
     void MicroSdCardDeviceDriver::Initialize()
     {
-        // No functionality required.
+        MarkInitialized();
     }
 
     bool MicroSdCardDeviceDriver::OpenFile( // NOSONAR S5817: const

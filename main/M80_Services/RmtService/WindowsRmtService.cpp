@@ -16,33 +16,35 @@ namespace M80::RmtService
         // No functionality required.
     }
 
-    esp_err_t WindowsRmtService::DelEncoder()
+    esp_err_t WindowsRmtService::DelEncoder(uint8_t /* channel */)
     {
         return ESP_OK;
     }
 
-    esp_err_t WindowsRmtService::DelChannel()
+    esp_err_t WindowsRmtService::DelChannel(uint8_t /* channel */)
     {
         return ESP_OK;
     }
 
     esp_err_t WindowsRmtService::NewTxChannel(
+        uint8_t /* channel */,
         uint8_t /* pin */)
     {
         return ESP_OK;
     }
 
-    esp_err_t WindowsRmtService::Enable()
+    esp_err_t WindowsRmtService::Enable(uint8_t /* channel */)
     {
         return ESP_OK;
     }
 
-    esp_err_t WindowsRmtService::NewSimpleEncoder()
+    esp_err_t WindowsRmtService::NewSimpleEncoder(uint8_t /* channel */)
     {
         return ESP_OK;
     }
 
     esp_err_t WindowsRmtService::Transmit(
+        uint8_t /* channel */,
         const void* /* payload */,  // NOSONAR: S5008: void * TODO: Change type
         size_t /* payload_bytes */)
     {
@@ -51,7 +53,7 @@ namespace M80::RmtService
         return ESP_OK;
     }
 
-    esp_err_t WindowsRmtService::TxWaitAllDone()
+    esp_err_t WindowsRmtService::TxWaitAllDone(uint8_t /* channel */)
     {
         return ESP_OK;
     }

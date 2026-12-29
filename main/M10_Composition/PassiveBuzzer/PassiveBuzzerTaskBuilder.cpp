@@ -28,8 +28,6 @@ namespace M10::PassiveBuzzer
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
     {
-        (void)watchDog; // TODO
-
         std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
             rtosService.CreateQueue(
                 M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH,
@@ -65,11 +63,11 @@ namespace M10::PassiveBuzzer
                 M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>(
                 assert, log));
 
-        CreateTask(context, rtosService, assert, log);
+        CreateTask(context, watchDog, rtosService, assert, log);
     }
 
     void PassiveBuzzerTaskBuilder::CreateTask(
-        PassiveBuzzerContext& context,
+        PassiveBuzzerContext& context, WatchDog& watchDog,
         M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert, 
         M90::Log::ILog& log)
@@ -81,13 +79,13 @@ namespace M10::PassiveBuzzer
 
         context.SetTask(std::make_unique<PassiveBuzzerTask>(
             context.GetQueueReader(), context.GetTaskDeviceDriversDelegate(),
-            assert, log));
+            watchDog, assert, log));
 
-        M81::RtosTask::IRtosTask *passiveBuzzerRtosTask =
+        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
             rtosService.CreateTask(PassiveBuzzerTask::TaskEntry, TASK_NAME,
                                    TASK_STACK_SIZE, TASK_PRIORITY, TASK_CORE,
-                                  & (context.GetTask()));
+                                   &(context.GetTask()));
 
-        context.GetTask().SetRtosTask(*passiveBuzzerRtosTask);
+        context.GetTask().SetRtosTask(std::move(rtosTask));
     }
 } // namespace M10::PassiveBuzzer

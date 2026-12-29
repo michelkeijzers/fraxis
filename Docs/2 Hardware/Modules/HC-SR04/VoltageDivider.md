@@ -29,3 +29,9 @@ V = 5V * 2 kΩ /(2 kΩ + 1.33 kΩ)
 ```
 3.0 V is fine for the ESP32 as the logic high value is around 2.5V.
 Also 3.0V < 3.3V thus it is 3.3V tolerant.
+
+## See also
+
+- [HC-SR04 ENCLOSURE LOCATION](EnclosureLocation.md)
+- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)
+- [HC-SR04 MODULES](../../../3%20Software/HardwareModules/HC-SR04/Modules.md)

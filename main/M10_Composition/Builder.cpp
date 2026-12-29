@@ -130,7 +130,6 @@ namespace M10
         diagnosticsTaskBuilder.Build(
             GetContext().GetServices().GetRtos(),
             GetContext().GetDiagnosticsContext(),
-            GetContext().GetDiagnosticsContext().GetWatchDog(),
             assert, 
             log,
             stringUtilities, 
@@ -196,6 +195,7 @@ namespace M10
             GetContext().GetSevenSegmentsDisplaysContext().GetQueue(),
             GetContext().GetSpiContext().GetInputQueue(),
             GetContext().GetSpiContext().GetOutputQueue(),
+            GetContext().GetDiagnosticsContext().GetWatchDog(),
             GetContext().GetServices().GetRtos(),
             GetContext().GetServices().GetNvs(),
             GetContext().GetServices().GetRandom(), 

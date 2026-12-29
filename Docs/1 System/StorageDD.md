@@ -29,3 +29,9 @@ Samples is impossible in NVS.
 ## Consequences
 
 A microSD Card needs to be installed.
+
+## See also
+
+- [Permanent Storage](../3%20Software/Framework/PermanentStorage.md)
+- [Application Data](../3%20Software/Framework/ApplicationData.md)
+- [ESP32 S3 PIN SELECTIONS](../2%20Hardware/CorePcb/MicroController/PinSelection.md)

@@ -30,14 +30,11 @@ namespace M10::Diagnostics
     void DiagnosticsTaskBuilder::Build(
         M81::RtosService::IRtosService& rtosService,
         DiagnosticsContext& context, 
-        WatchDog& watchDog,
         M90::Assert::IAssert& assert, 
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities)
     {
-        (void)watchDog; // TODO
-
         std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
             rtosService.CreateQueue(
                 M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
@@ -49,15 +46,17 @@ namespace M10::Diagnostics
         context.SetDiagnosticsManager(
             std::make_unique<DiagnosticsManager>(assert, stringUtilities));
 
-        context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
-            context.GetQueue(), context.GetWatchDog(),
-            context.GetDiagnosticsManager(), assert, log, stringUtilities));
-
         context.SetQueueWriter(std::make_unique<DiagnosticsQueueWriter>(
             context.GetQueue(), assert, log, stringUtilities));
 
+        // Create the watchdog before the queue reader that references it.
         context.SetWatchDog(std::make_unique<WatchDog>(
-            context.GetDiagnosticsManager(), timeUtilities));
+            context.GetDiagnosticsManager(), context.GetQueueWriter(),
+            timeUtilities));
+
+        context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
+            context.GetQueue(), context.GetWatchDog(),
+            context.GetDiagnosticsManager(), assert, log, stringUtilities));
 
         log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
 
@@ -77,10 +76,11 @@ namespace M10::Diagnostics
         context.SetTask(std::make_unique<DiagnosticsTask>(
             context.GetWatchDog(), context.GetQueueReader(), assert, log));
 
-        M81::RtosTask::IRtosTask *ledStripsRtosTask = rtosService.CreateTask(
-            DiagnosticsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
-            TASK_PRIORITY, TASK_CORE,& (context.GetTask()));
+        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
+            rtosService.CreateTask(
+                DiagnosticsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
+                TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
 
-        context.GetTask().SetRtosTask(*ledStripsRtosTask);
+        context.GetTask().SetRtosTask(std::move(rtosTask));
     }
 } // namespace M10::Diagnostics

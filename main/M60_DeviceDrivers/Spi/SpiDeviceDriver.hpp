@@ -28,6 +28,7 @@ namespace M60::SpiService
             uint8_t mosiPin,
             uint8_t misoPin,
             uint8_t sclkPin,
+            uint8_t csPin,
             uint32_t frequency,
             M80::SpiService::ISpiService& spiService,
             M90::Assert::IAssert& assert);
@@ -62,6 +63,8 @@ namespace M60::SpiService
         uint8_t _misoPin;
         
         uint8_t _sclkPin;
+        
+        uint8_t _csPin;
         
         uint32_t _frequency;
 

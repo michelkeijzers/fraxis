@@ -5,6 +5,7 @@
 #pragma once
 
 #include "../../M81_RtosServices/RtosTask/IRtosTask.hpp"
+#include <memory>
 
 namespace M90::Assert
 {
@@ -40,7 +41,7 @@ namespace M90::Task
         virtual ~Task() = default;
 
         void SetRtosTask(
-            M81::RtosTask::IRtosTask& rtosTask);
+            std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask);
 
         M81::RtosTask::IRtosTask& GetRtosTask();
 
@@ -54,7 +55,7 @@ namespace M90::Task
         M90::Log::ILog& GetLog() const;
 
     private:
-        M81::RtosTask::IRtosTask* _rtosTask = nullptr;
+        std::unique_ptr<M81::RtosTask::IRtosTask> _rtosTask;
 
         M90::Assert::IAssert& _assert;
 
