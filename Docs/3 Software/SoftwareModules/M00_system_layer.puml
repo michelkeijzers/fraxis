@@ -144,8 +144,8 @@ AudioTask o-- Context
 
 class Inmp1441 <<M40 Domain Models>> {}
 AudioTask o-- Inmp1441
-class MAX98357A <<M40 Domain Models>> {}
-AudioTask o-- MAX98357A
+class Max53987a <<M40 Domain Models>> {}
+AudioTask o-- Max53987a
 class Buzzer <<M40 Domain Models>> {}
 AudioTask o-- Buzzer
 class AudioTaskDeviceDriversDelegate <<M60 Device Drivers>> {}

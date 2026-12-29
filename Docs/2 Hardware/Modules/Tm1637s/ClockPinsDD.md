@@ -46,9 +46,3 @@ GPIO00 is assigned to I2S WS LRCLK to make place for a TM1637 clock.
  - GPIO46 is a strapping pin
  
  REQUIRED: Remove the pull up resistor from CLK from the TM1637.
-
-## See also
-
-- [TM1637s SELECTIONS](Selections.md)
-- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)
-- [ENCLOSURE TOP VIEW](../../Enclosure/TopView.md)

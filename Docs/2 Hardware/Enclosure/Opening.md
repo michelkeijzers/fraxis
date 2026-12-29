@@ -23,7 +23,6 @@ When the device needs to be connected to a PC or opened up for maintenance/debug
 
 ## Decision
 
-Option 3 is selected.
 Option 1 is hard to create.
 Option 2 needs metallic rotating parts.
 Option 3 needs just screws or other ways like magnets.
@@ -34,14 +33,8 @@ However, magnets are a bit flimsy, so screws are used. Because of MDF, washers w
 
 Because the bottom plate is fully removable, installing components on the bottom plate would cause issues:
 
-- The bottom plate would carry more weight (power adapter).
-- All wiring from the ESP32 and/or power adapter would need to span from the fixed top plate to the removable bottom plate.
-- Creating longer wires means more wear, more noise and other electric issues.
+- Bottom plate carries more weight (power adapter) 
+- All wiring from the ESP32 and/or power adapter need to be able to handle rotation.
+- Creating longer wires, means more wear, more noise and other electric issues.
 
 Therefore, all components will be placed upside down on the bottom side of the top plate of the enclosure. This means all wires will be solid and can be as short as possible, without the need for moving space.
-
-## See also
-
-- [ENCLOSURE TOP VIEW](TopView.md)
-- [Main Power Board PCB](../MainPower/BoardPcb.md)
-- [ENCLOSURE CONSTRUCTION MATERIALS DD](ConstructionMaterialsDD.md)

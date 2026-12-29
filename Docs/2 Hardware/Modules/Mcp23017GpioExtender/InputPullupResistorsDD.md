@@ -59,12 +59,4 @@ This totals to 19.8 + 3.3 + 50 = 73.1 mA
 
 The MCP2301 can handle 25 mA per pin and 125 mA total which is way within limits.
 
-See: [MCP23017 LEDs Resistors DD](./LedsResistorsDD.md)
-
-## See also
-
-- [MCP23017 LEDs Resistors](LedsResistorsDD.md)
-- [MCP23017 INTERRUPTS DD](InterruptsDD.md)
-- [GPIO EXPANDER SELECTION](../../../1%20System/GpioExpanderSelectionDD.md)
-- [JOYSTICKS SELECTION](../Joysticks/Selection.md)
-- [MCP23017 SOFTWARE DEBOUNCING](../../../3%20Software/HardwareModules/Mcp23017/SoftwareDebouncing.md)
+See: [MCP23017 LEDs Resistors DD](./Mcp23017LedsResistorsDD.md)

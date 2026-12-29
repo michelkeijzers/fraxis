@@ -28,9 +28,3 @@ Option 2, also it has a light switch and all is contained in one power mountable
 ## Consequences
 
 None.
-
-## See also
-
-- [Main Power Board PCB](BoardPcb.md)
-- [POWER ADAPTER SELECTION](PowerAdapterSelection.md)
-- [FUSES SELECTION](FusesSelectionDD.md)

@@ -23,9 +23,3 @@ This shows the Fraxis Matrix logo, which is used in the Fraxis Matrix project. T
 16 |  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -   |   -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  |
    |---------------------------------------------------|---------------------------------------------------|
 ```
-
-## See also
-
-- [PRODUCT NAME](../../1%20System/ProductName.md)
-- [LED MATRICES SELECTION DD](../../1%20System/LedMatricesSelectionDD.md)
-- [Application Data](../Framework/ApplicationData.md)

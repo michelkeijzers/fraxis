@@ -29,10 +29,3 @@ Note that a 2,200 uF is not needed because it would increase the inrush current.
 ## Consequences
 
 Capacitors need to be installed not on the PCB but near the LED matrices.
-
-## See also
-
-- [16x16 LED Matrix Connections](Connections.md)
-- [5x72 LED Strips Capacitors DD](../5x72LedStrips/CapacitorsDD.md)
-- [LED MATRICES CURRENT CONSUMPTION](../CurrentConsumptionDD.md)
-- [POWER ADAPTER](../../../MainPower/PowerAdapterCurrentUsage.md)

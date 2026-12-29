@@ -63,8 +63,3 @@ From AliExpress, 3 pack remote control.
 | Colors | Green | |
 | Colors | Yellow  | |
 | Colors | Blue | |
-
-## See also
-
-- [ESP32 S3 PIN SELECTIONS](../../2%20Hardware/CorePcb/MicroController/PinSelection.md)
-- [RTOS](Rtos.md)

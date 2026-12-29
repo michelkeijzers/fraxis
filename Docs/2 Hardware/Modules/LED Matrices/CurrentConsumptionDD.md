@@ -26,8 +26,8 @@ For the intended led strips the total current usage would become:
 | -- | -- | --
 | 16x16 | 256 | 1.536 A
 | 16x16 | 256 | 1.536 A
-| 5x72 | 360 | 2.160 A
-| Total | 872 | 5.232 A
+| 5x72 | 380 | 2.160 A
+| Total | 892 | 5.232 A
 
 ## Single Matrix/LED strips ON
 
@@ -41,13 +41,4 @@ The calculation is:
 
 Current consumption = (sum of all LED RGB values) / (256 * 3 (RGB) * #LEDs) * 60 mA.
 
-Note that because of a 'rest' current for WS2812 LEDs, which is around 0.5-1 mA per LED, thus 0.44-0.87 A for 872 LEDs, resulting in 5.7-6.1 A.
-
-## See also
-
-- [POWER ADAPTER](../../MainPower/PowerAdapterCurrentUsage.md)
-- [POWER ADAPTER SELECTION](../../MainPower/PowerAdapterSelection.md)
-- [5x72 LED Strips Power DD](5x72LedStrips/Power%20DD.md)
-- [16x16 LED Matrix Capacitors DD](16x16LedMatrix/CapacitorsDD.md)
-- [5x72 LED Strips Capacitors DD](5x72LedStrips/CapacitorsDD.md)
-- [LED MATRICES SELECTION DD](../../../1%20System/LedMatricesSelectionDD.md)
+Note that because of a 'rest' current for WS2812 LEDs, which is around 0.5-1 mA per LED, thus 0.26A for 256 LEDs, resulting to 5.1-5.2A.

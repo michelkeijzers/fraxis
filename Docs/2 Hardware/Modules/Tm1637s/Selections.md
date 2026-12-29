@@ -35,9 +35,3 @@ Also, instead of the normal small digits, for players able to see the digits cle
 ## Consequences
 
 - Because of bigger displays, more enclosure top plate space is needed.
-
-## See also
-
-- [TM1637 CLOCK PINS](ClockPinsDD.md)
-- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)
-- [ENCLOSURE TOP VIEW](../../Enclosure/TopView.md)

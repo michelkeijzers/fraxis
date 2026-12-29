@@ -32,7 +32,3 @@ Also, it can be pronounced as 'Free Axis', due to the three different LED matric
 ## Consequences
 
 -
-
-## See also
-
-- [Fraxis Matrix Logo](../3%20Software/Applications/Fraxis_matrix_logo.md)

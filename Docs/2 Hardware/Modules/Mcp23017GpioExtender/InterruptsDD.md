@@ -28,11 +28,3 @@ Option 2 is selected. There is not much advantage of using two interrupts and it
 ## Consequences
 
 Interrupt handler in software needed.
-
-## See also
-
-- [MCP23017 INPUT PULL-UP RESISTORS DD](InputPullupResistorsDD.md)
-- [MCP23017 LEDs Resistors](LedsResistorsDD.md)
-- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)
-- [GPIO EXPANDER SELECTION](../../../1%20System/GpioExpanderSelectionDD.md)
-- [MCP23017 SOFTWARE DEBOUNCING](../../../3%20Software/HardwareModules/Mcp23017/SoftwareDebouncing.md)

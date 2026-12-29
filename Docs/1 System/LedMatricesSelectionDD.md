@@ -41,14 +41,4 @@ For variety and best of both worlds, two types will be used:
 ## Consequences
 
 - The three LED matrices will be installed and will up quite some space in the enclosure.
-- The length of the enclosure will be around 61 cm as the width of the 5x72 LED matrix will be already 50 cm excluding connection points at the begin/end.
-
-## See also
-
-- [LED MATRICES CURRENT CONSUMPTION](../2%20Hardware/Modules/LED%20Matrices/CurrentConsumptionDD.md)
-- [5x72 LED Strips Power DD](../2%20Hardware/Modules/LED%20Matrices/5x72LedStrips/Power%20DD.md)
-- [5x72 LED Strips Layout Order DD](../2%20Hardware/Modules/LED%20Matrices/5x72LedStrips/LayoutOrderDD.md)
-- [5x72 LED Strips Capacitors DD](../2%20Hardware/Modules/LED%20Matrices/5x72LedStrips/CapacitorsDD.md)
-- [16x16 LED Matrix Connections](../2%20Hardware/Modules/LED%20Matrices/16x16LedMatrix/Connections.md)
-- [16x16 LED Matrix Capacitors DD](../2%20Hardware/Modules/LED%20Matrices/16x16LedMatrix/CapacitorsDD.md)
-- [ENCLOSURE TOP VIEW](../2%20Hardware/Enclosure/TopView.md)
+- The length of the enclosure will be around 55 cm as the width of the 5x72 LED matrix will be already 50 cm excluding connection points at the begin/end.

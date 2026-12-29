@@ -73,10 +73,3 @@ Application
 * State
 * calculated
   -time in state
-
-## See also
-
-- [RTOS](Rtos.md)
-- [UART PROTOCOL](UartProtocol.md)
-- [PC TO ESP32 USB CONNECTION](../../2%20Hardware/Enclosure/PcToEsp32UsbConnectionDD.md)
-- [AUTORUN (MANUAL)](../Applications/Utilities/AutoRun.md)

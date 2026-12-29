@@ -36,11 +36,3 @@ Core 1: Logic, UI, I/O, System
 |               | Applications         | System       | ChangeSettings   | Settings                   |                                    |
 |               |              |              | UpdateHighscores | Highscores                 |                                    |
 | Logging       | Any          | System       | Log              | Source, type, logging text | Type = Error, warning, info, debug |
-
-## See also
-
-- [Modules](Modules.md)
-- [MENU](Menu.md)
-- [See also](Diagnostics.md)
-- [UART PROTOCOL](UartProtocol.md)
-- [SRAM usage](SramUsage.md)

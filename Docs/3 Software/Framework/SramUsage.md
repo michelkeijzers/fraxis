@@ -13,7 +13,7 @@ Below is a list for SRAM usage
 * 1 KB, I2C support, with mcp23017 and 2004 LCD display
 * 0.5 KB, tm1637
 * 4-8 KB, micro SD support
-* 4-8 KB, I2S buffers, 16 bit, 16 kHz, mono for INMP441 microphone and MAX98357A amp
+* 4-8 KB, I2S buffers, 16 bit, 16 kHz, mono for inmp1441 microphone and MAX53987 amp
   50-80 KB, WiFi support
 * 40-50 KB, Bluetooth support for keyboard
 
@@ -21,10 +21,3 @@ Below is a list for SRAM usage
 
 * Around 250 KB SRAM needed
 * No PSRAM needed
-
-## See also
-
-- [RTOS](Rtos.md)
-- [MEMORY ARENA](MemoryArena.md)
-- [Modules](Modules.md)
-- [TOOLS (CODE ANALYZERS & METRICS)](../../4%20ProjectAdministration/Tools.md)

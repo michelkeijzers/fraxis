@@ -38,13 +38,3 @@ Comments:
 
 - Shared code for games are placed in M109, similar for Demos, Tools and Utilities
 - Shared code between games, demos, tools and utilities are placed in M190 if only used for Main, in M195 when only used for Sub, and M199 when used for both.
-
-## See also
-
-- [RTOS](Rtos.md)
-- [MENU](Menu.md)
-- [MEMORY ARENA](MemoryArena.md)
-- [Application Data](ApplicationData.md)
-- [Permanent Storage](PermanentStorage.md)
-- [UART PROTOCOL](UartProtocol.md)
-- [Project Sizes](../../4%20ProjectAdministration/ProjectHistory.md)

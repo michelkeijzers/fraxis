@@ -345,9 +345,3 @@ Custom Score
 #### End of Game
 
 - All lives depleted or maximum distance reached.
-
-## See also
-
-- [GAMES](_Summary.md)
-- [Application Ideas](../../Framework/ApplicationIdeas.md)
-- [Application Data](../../Framework/ApplicationData.md)

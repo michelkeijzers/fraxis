@@ -168,8 +168,3 @@ Below are the items which are very useful for this project:
 
 - Think about buying a Router
 - Think about buying a Circular saw
-
-## See also
-
-- [ENCLOSURE WOOD SELECTION DD](WoodSelectionDD.md)
-- [ENCLOSURE CONSTRUCTION MATERIALS DD](ConstructionMaterialsDD.md)

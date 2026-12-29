@@ -56,8 +56,3 @@ Order is top/bottom, left to right for a landscape placed ESP32 footprint.
 | GPIO44/UORXD            | 42     | GPIO37                 |          |
 | GPIO43/UOTXD            | 43     | GPIO38                 |          |
 | GND                     | 44     | GND                    |          |
-
-## See also
-
-- [ESP32 S3 PIN SELECTIONS](../../2%20Hardware/CorePcb/MicroController/PinSelection.md)
-- [CORE PCB CONNECTORS](../../2%20Hardware/CorePcb/Connectors.md)

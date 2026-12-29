@@ -35,9 +35,3 @@ According to the official tables of GUTTA, the light transparancy is between 30-
 ## Consequences
 
 To be verified above.
-
-## See also
-
-- [ENCLOSURE TOP VIEW](TopView.md)
-- [LED MATRICES SELECTION DD](../../1%20System/LedMatricesSelectionDD.md)
-- [ENCLOSURE CONSTRUCTION MATERIALS DD](ConstructionMaterialsDD.md)

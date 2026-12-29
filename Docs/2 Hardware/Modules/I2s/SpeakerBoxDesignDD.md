@@ -46,9 +46,3 @@ This is not big, but prevent acoustics shortcuts and gives a strong boxy arcade 
 To add dampening to get better acoustic, close the speaker box air tight.
 
 Also add a bit of white cotton wool/balls (or better: synthetic polyfill/fiberfill), place it loosely. This speaker box then sounds 15-20% bigger, also it prevents less hollow sound and less distortion at short peaks. 
-
-## See also
-
-- [I2S AMPLIFIER SELECTIONS](AmplifierSelection.md)
-- [MONO OR STEREO DD](MonoOrStereoDD.md)
-- [ENCLOSURE TOP VIEW](../../Enclosure/TopView.md)

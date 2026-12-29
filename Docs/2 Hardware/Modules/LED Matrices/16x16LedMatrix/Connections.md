@@ -28,10 +28,3 @@ You can see five groups from bottom left to top right. These groups are virtuall
 | E | DO | Data out | (do not connect)
 
 *1 Unused on WS2812, used by manufacturer to keep WS2513/15 boards equal.
-
-## See also
-
-- [16x16 LED Matrix Capacitors DD](CapacitorsDD.md)
-- [5x72 LED Strips Layout Order DD](../5x72LedStrips/LayoutOrderDD.md)
-- [LED MATRICES CURRENT CONSUMPTION](../CurrentConsumptionDD.md)
-- [ESP32 S3 PIN SELECTIONS](../../../CorePcb/MicroController/PinSelection.md)

@@ -131,8 +131,3 @@ Memory needed:
 chars: 250 different chars (cap/small/symbols) * 10 variations * 5 bytes/char = 12.5KB Flash
 
 ```
-
-## See also
-
-- [SEVEN SEGMENTS](SevenSegments.md)
-- [RTOS](Rtos.md)

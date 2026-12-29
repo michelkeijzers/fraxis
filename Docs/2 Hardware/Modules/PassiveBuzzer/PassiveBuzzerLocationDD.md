@@ -33,10 +33,3 @@ Audio quality/volume is not that important as the I2S takes care of the music/au
 The buzzer is mainly used for simple UI notifications.
 
 ## Consequences
-
-## See also
-
-- [Passive Buzzer (hardware selection)](PassiveBuzzer.md)
-- [ENCLOSURE TOP VIEW](../../Enclosure/TopView.md)
-- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)
-- [Passive Buzzer (software)](../../../3%20Software/HardwareModules/PassiveBuzzer/PassiveBuzzer.md)

@@ -16,7 +16,7 @@ See [Construction Materials DD](ConstructionMaterialsDD.md).
 
 ## Pros and Cons
 
-| Property | Option 1 | Option 2 | Option 3 | Comment |
+| Property | Option 1 | Option 2 | Options 3 | Comment |
 | -- | -- | -- | -- | --
 | Strength | +++++ | ++ | +++++ 
 | Cost | + | +++++ | ++++
@@ -37,13 +37,13 @@ Availability
 | -- | -- | -- | -- | -- | -- | -- | --
 | Praxis | 122 | 61 | 9 | Brown | Untreated | 6.49
 | Karwei | 122 | 61 | 9 | Brown | Untreated | 7.29
-| Hornbach | 122 | 61 | 9 | White | Primed | 9.50 | [Link](https://www.hornbach.nl/p/silva-mdf-prime-plaat-2-zijdig-wit-gegrond-122x61-cm-9-mm/12538834/)
-| Praxis | 122 | 61 | 8 | White | Primed | 18.39
+| Hornbach | 122 | 61 | 9 | White | Grounded | 9.50 | [Link](https://www.hornbach.nl/p/silva-mdf-prime-plaat-2-zijdig-wit-gegrond-122x61-cm-9-mm/12538834/)
+| Praxis | 122 | 61 | 8 | White | Grounded | 18.39
 | Praxis | 244 | 122 | 9 | Brown | PEFC 70% mix, not primed | 19.79
 | Karwei | 122 | 61 | 10 | White | Treated | 19.99
 | Gamma | 122 | 61 | 10 | White | foiled, smooth, both sides | 19.99
 | Gamma | 122 | 61 | 9 | White | foiled, smooth, both sides, primed | 20.50
-| Karwei | 122 | 61 | 9 | White | Primed | 20.50
+| Karwei | 122 | 61 | 9 | White | Grounded | 20.50
 
 The third item from Hornbach seems best suitable.
 
@@ -53,18 +53,18 @@ Is 61 x 122 cm enough? Total area: 7,442 cm²
 
 | Location | Amount | Length (cm) | Width (cm) | Area (cm²) | Comments
 | -- | -- | -- | -- | -- | --
-| Top, Led Strips | 1 | 61 | 15 | 915 | Overlapping with next
-| Top, Panel | 1 | 61 | 15 | 915 | 
-| Long sides | 2 | 61 | 10 | 1,220 
+| Top, Led Strips | 1 | 55 | 15 | 825 | Overlapping with next
+| Top, Panel | 1 | 55 | 15 | 825 | 
+| Long sides | 2 | 55 | 10 | 1,100 
 | Short sides | 2 | 25 | 10 | 500
-| Bottom | 1 | 61 | 25 | 1,525
-| **Total** | | | | 5,075
+| Bottom | 1 | 55 | 25 | 1,375
+| **Total** | | | | 4,625
 
 So it should fit in 7,442 cm², but let's check the cuts:
 
 ```
-│             61 cm              │
-┌────────────────────────────────┤
+│            55 cm        │ 6 cm │
+┌─────────────────────────┴──────┤
 │ Top, Led strips                │ 15 cm
 ├────────────────────────────────┤
 │ Top Panel                      │ 15 cm
@@ -83,7 +83,7 @@ Total:                             85 cm
 Total height: 85 cm out of 122 cm.
 Conclusion: around 70% used.
 
-Note that the length of the system is 61 cm, meaning no additional saw cuts are needed. The total height is still 85 cm.
+Note that instead of removing 6 cm, the length of the system could become 61 cm, meaning no additional saw cuts are needed. The total height needs still is 85 cm.
 
 ## Ribs
 
@@ -104,12 +104,5 @@ Especially the height of 69 mm can be beneficial to be used as (internal) height
 - The enclosure will be bigger as the MDF alone is already around 10 mm wide.
 - Using glue is preferred above screws.
 - When using screws (for the bottom plate), so called (flat/fender/penny) washers (Dutch: Sluitringen or carrosserieringen).
-- When primed MDF is used, it is preferred to be sanded before ribs are glued on, otherwise the glue sticks to the primer instead of the wood.
+- When grounded MDF is used, it is preferred to be shaved before ribs are glued on, otherwise the glue sticks to the ground paint instead of the wood.
 - Length of the system becomes 61 cm (excluding side plates), thus 63 cm.
-
-## See also
-
-- [ENCLOSURE WOODWORKING MACHINES DD](WoodworkingMachinesDD.md)
-- [ENCLOSURE PAINTING](PaintingDD.md)
-- [ENCLOSURE TOP VIEW](TopView.md)
-- [ENCLOSURE OPENING](Opening.md)

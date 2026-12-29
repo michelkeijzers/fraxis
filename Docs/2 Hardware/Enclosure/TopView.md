@@ -6,7 +6,7 @@ Below is a top view of the system.
 
 The scale is centimeters.
 
-The length (horizontal layout below) of the system will be around 63 cm. Actually it is 61 + 2 * 0.9 = 62.8 cm, as the thickness of the MDF plates is 9 mm.
+As in <TODO> the length (horizontal layout below) of the system will be around 63 cm. Actually it is 61 + 2 * 0.9 = 62.8 mm, as the thickness of the MDF plates is 9 mm.
 
 The width (vertical layout below) will be around 27 cm: 25 + 2 * 0.9 = 26.8 cm.
 
@@ -45,7 +45,7 @@ Speaker: Speaker box with 50 mm speaker with small grill
 
 The following list shows which components are roughly positioned (upside down) at the bottom of the top plate of the enclosure:
 
-All bigger parts can be placed underneath the FRAXIS name part and 5x72 LED strips are. This will then be filled like below. The space available will be 61 x 14 cm (4 cm for the FRAXIS logo and 10 cm for the LED strips).
+All bigger parts can be placed underneath the FIRAXIS name part and 5x72 LED strips are. This will then be filled like below. The space available will be 61 x 14 cm (4 cm for the FIRAXIS logo and 10 cm for the LED strips).
 
 ```
    <-------------------------------- 61 cm -------------------------------->
@@ -71,11 +71,3 @@ This shows that all fixed components will fit.
 - Because of installing the power adapter upside down, it's best to use standoffs to keep space between the power adapter and the top plate for air circulation.
 - The power proto board and core PCB also will get a small standoff.
 - Holes will be drilled near the power adapter, power proto board and core PCB.
-
-## See also
-
-- [ENCLOSURE WOOD SELECTION DD](WoodSelectionDD.md)
-- [Main Power Board PCB](../MainPower/BoardPcb.md)
-- [LED MATRICES SELECTION DD](../../1%20System/LedMatricesSelectionDD.md)
-- [ENCLOSURE VENTILATION HOLES DD](VentilationHoles.md)
-- [Fraxis Matrix Logo](../../3%20Software/Applications/Fraxis_matrix_logo.md)

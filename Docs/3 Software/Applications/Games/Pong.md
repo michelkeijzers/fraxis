@@ -402,9 +402,3 @@ Rally Score + Power-Up Bonuses
 #### End of Game
 
 * All lives lost.
-
-## See also
-
-- [GAMES](_Summary.md)
-- [Application Ideas](../../Framework/ApplicationIdeas.md)
-- [Application Data](../../Framework/ApplicationData.md)

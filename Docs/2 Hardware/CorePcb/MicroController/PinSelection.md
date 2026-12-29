@@ -9,32 +9,30 @@ Select the pin selections for the ESP32 S3.
 The following pins need to be allocated:
 
 - Led matrices/strips:
-    - LED_STRIP_DATA_CP_3V3
-    - LED_STRIP_DATA_P1_3V3
-    - LED_STRIP_DATA_P2_3V3
+    - LED_STRIPS_DATA_CP_3V3
+    - LED_MATRIX_DATA_P1_3V3
+    - LED_MATRIX_DATA_P2_3V3
 
 - SPI
-    - SPI_CS_MICRO_SD_CARD
+    - SPI_CS
     - SPI_MOSI
     - SPI_SCK
     - SPI_MISO
 
 - I2C
     - I2C_SDA_3V3
-    - I2C_SCL_3V3
 
-- TM1637s (three separate clock lines, see [TM1637 Clock Pins](../../Modules/Tm1637s/ClockPinsDD.md)):
-    - P1_TM1637_CLK
-    - P1_TM1637_DIN
-    - P2_TM1637_CLK
-    - P2_TM1637_DIN
-    - CP_TM1637_CLK
-    - CP_TM1637_DIN
+- TM1637s:
+    - TM1637_SHARED_CLK
+    - TM1637_CP_DIN
+    - TM1637_P1_DIN
+    - TM1637_P2_ DIN
 
 - Audio:
     - PASSIVE_BUZZER
     - I2S_MAX98357A
-    - I2S_INMP441_DIN
+    - I2S_INMP441
+    - I2S_SCL 
     - I2S_BCLK
     - I2S_WS_LRCLK
 
@@ -65,39 +63,33 @@ The following pins need to be allocated:
 | 10 | GPIO17 | P1_TM1637_CLK | -
 | 11 | GPIO18 | I2S_MAX98357A | -
 | 12 | GPIO8 | I2C_SDA_3V3  | -
-| 13 | GPIO3 | I2C_SCL_3V3 | JTAG strapping pin (floating by default) | Only sampled if EFUSE_STRAP_JTAG_SEL is burned. No on-board pull-up; module pull-ups hold SCL at 3V3 during boot. No I2C module may hold SCL low at reset. |
-| 14 | GPIO46 | P2_TM1637_CLK | Strapping pin (weak pull-down; boot mode and ROM messages) | Remove the pull-up resistor from the TM1637 module CLK line so GPIO46 stays low at reset. GPIO46 must be low for Joint Download Boot (GPIO0 = 0). |
+| 13 | GPIO3 | I2C_SCL_3V3 | JTAG/Boot Strapping pin | TODO: CHECK!!!
+| 14 | GPIO46 | P2_TM1637_CLK | Strapping pin, pull-up resistor from TM1637 module needs to be removed
 | 15 | GPIO9 | CP_TM1637_CLK  | -
 | 16 | GPIO10 | SPI_CS_MICRO_SD_CARD | -
 | 17 | GPIO11 | SPI_MOSI | -
 | 18 | GPIO12 | SPI_SCK  | -
 | 19 | GPIO13 | SPI_MISO | -
 | 20 | GPIO14 | LED_STRIP_DATA_P2_3V3 | -
-| 21 | 5V | 5V | USB power | Do not connect a USB cable to the USB port at the same time. |
+| 21 | 5V | 5V | USB power | Do not connect with a normal USB cable to USB simultaneously
 | 22, 23, 24 | GND | GND | -
 | 25 | GPIO19 | USB D- | Used for USB-JTAG/Serial debugging and downloading
 | 26 | GPIO20 | USB D+ | Used for USB-JTAG/Serial debugging and downloading
 | 27 | GPIO21 | LED_STRIP_DATA_P1_3V3 | -
 | 28 | GPIO47 | UART_TX | - 
 | 29 | GPIO48 | UART_RX | -
-| 30 | GPIO45 | HC_SR04_ECHO_P2_LEFT | VDD_SPI strapping pin | The divider and idle-low HC-SR04 echo hold the pin low during boot, which selects 3.3 V flash (EFUSE_VDD_SPI_FORCE = 0). |
-| 31 | GPIO0 | I2S_WS_LRCLK | Boot strapping pin | R17 (10 kΩ) pulls the pin to 3V3 so it is high during boot (SPI boot). The chip also has a weak internal pull-up. |
+| 30 | GPIO45 | HC_SR04_ECHO_P2_LEFT | VDD_SPI strapping pin | TODO: CHECK!!!
+| 31 | GPIO0 | I2S_WS_LRCLK | Strapping pin | 10k Pull-up needed to 3V3, CHECK !!!
 | 32, 33, 34 | GPIO35, GPIO36, GPIO37 | Octal PSRAM | Octal PSRAM | Do not use
 | 35 | GPIO38 | LED_STRIP_DATA_CP_3V3 | -
-| 36 | GPIO39/MTCK | I2S_INMP441_DIN | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
-| 37 | GPIO40/MTDO | HC_SR04_ECHO_P1_LEFT | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
-| 38 | GPIO41/MTDI | HC_SR04_ECHO_P1_RIGHT | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
-| 39 | GPIO42/MTMS | MCP23017_INT_AB | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
+| 36 | GPIO39/MTCK | I2S_INMP441_DIN | JTAG strapping pin | 
+| 37 | GPIO40/MTD0 | HC_SR04_ECHO_P1_LEFT | JTAG strapping pin | 
+| 38 | GPIO41/MTD1 | HC_SR04_ECHO_P1_RIGHT | JTAG strapping pin | 
+| 39 | GPIO42/MTMS | MCP23017_INT_AB | JTAG strapping pin | 
 | 40 | GPIO2 | HC_SR04_TRIGGER_RIGHT | -
 | 41 | GPIO1 | HC_SR04_TRIGGER_LEFT | -
-| 42 | GPIO44/U0RXD | UART0 | Dev board USB-UART | Do not use; connected to the dev board USB-UART bridge. |
-| 43 | GPIO43/U0TXD | UART0 | Dev board USB-UART | Do not use; connected to the dev board USB-UART bridge. |
+| 42 | GPIO44/U0RXD | UART | Do not use
+| 43 | GPIO43/U0TXD | UART | Do not use
 | 44 | GND | GND | -
 
-## See also
 
-- [ESP32 Pin Management](../../../3%20Software/Framework/Esp32S3PinMapping.md)
-- [CORE PCB CONNECTORS](../Connectors.md)
-- [I2C Channel Collision](../I2c/Channels.md)
-- [GY-521 PIN OUIT](../../Modules/Gy521Gyroscope/Pinout.md)
-- [TM1637 CLOCK PINS](../../Modules/Tm1637s/ClockPinsDD.md)

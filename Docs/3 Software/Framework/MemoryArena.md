@@ -303,9 +303,3 @@ constexpr size_t MAX_APPLICATION_SIZE =
 alignas(std::max_align_t)
 std::byte applicationsArena[MAX_APPLICATION_SIZE];
 ```
-
-## See also
-
-- [Modules](Modules.md)
-- [Application Data](ApplicationData.md)
-- [RTOS](Rtos.md)

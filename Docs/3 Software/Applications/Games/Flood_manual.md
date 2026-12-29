@@ -475,9 +475,3 @@ Area Score + Special Territory Bonuses
 #### End of Game
 
 * Entire map conquered.
-
-## See also
-
-- [GAMES](_Summary.md)
-- [Application Ideas](../../Framework/ApplicationIdeas.md)
-- [Application Data](../../Framework/ApplicationData.md)

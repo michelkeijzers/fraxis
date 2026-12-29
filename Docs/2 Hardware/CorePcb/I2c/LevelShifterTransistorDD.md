@@ -6,7 +6,7 @@ Finding out which transistor to use for I2C level shifting.
 
 ## Background
 
-See [I2c Level Shifter DD](LevelShifterDD.md).
+See [I2c Level Shifter DD](I2cLevelShifterDD.md).
 
 ##  Options Considered
 
@@ -26,7 +26,3 @@ Option 2
 ## Consequences
 
 None.
-
-## See also
-
-- [I2C Channel Collision](Channels.md)

@@ -12,8 +12,8 @@ The GY-521/MPU6050 module has the following pins:
 | 4 | SDA | I2C SDA 3.3V |
 | 5 | XDA | Floating | Auxiliary I2c data (optional external sensor; floating as it is unused)
 | 6 | XSL | Floating | Auxiliary I2c data (optional external sensor; floating as it is unused)
-| 7 | AD0 | 3.3V | 0 = I2C Address 0x68, 1 = I2C Address 0x69, see [I2C Channels](../../CorePcb/I2c/Channels.md)
+| 7 | AD0 | 3.3V | 0 = I2C Address 0x68, 1 = I2C Address 0x69, see [I2C Channels](../../I2c/I2cChannels.md)
 
-## See also
 
-- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)
+
+

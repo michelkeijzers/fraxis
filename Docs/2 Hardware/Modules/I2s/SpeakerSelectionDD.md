@@ -2,7 +2,7 @@
 
 ## Goal
 
-Select I2S speaker used for MAX98357A amplifier.
+Select I2S speaker used for MAX53987A amplifier.
 
 ## Background
 
@@ -29,11 +29,6 @@ Option 1 is selected, as there is enough enclosure space and acoustic quality is
 
 ## Consequences
 
-A speaker box need to be installed in the enclosure, see [Speaker Box Selection](SpeakerBoxDesignDD.md).
+A speaker box need to be installed in the enclosure, see [Speaker Box Selection](SpeakerBoxSelectionDD.md).
 
 Also, it is needed to use a grill to cover the vulnerable speaker membrane as it is pointing upwards.
-
-## See also
-
-- [MONO OR STEREO DD](MonoOrStereoDD.md)
-- [ENCLOSURE TOP VIEW](../../Enclosure/TopView.md)

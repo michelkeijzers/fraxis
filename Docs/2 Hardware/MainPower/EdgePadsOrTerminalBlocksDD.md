@@ -36,9 +36,3 @@ For all signals, including 5V/10A edge pads will be good, as long there is a str
 ## Consequences
 
 Copper wires need to be soldered over the edge pads, at least for the 5V/GND from the power adapter and LED matrices.
-
-## See also
-
-- [Main Power Board PCB](BoardPcb.md)
-- [CORE PCB CONNECTORS](../CorePcb/Connectors.md)
-- [ESP32 S3 PIN SELECTIONS](../CorePcb/MicroController/PinSelection.md)

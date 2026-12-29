@@ -1,9 +1,9 @@
 (export
 	(version "E")
 	(design
-		(source "/workspace/chats/62acff13752452882ce304f0/Hardware/Kicad/MainEnclosure/MainCoreBoard/MainCoreBoard.kicad_sch")
-		(date "2026-12-29T09:16:34")
-		(tool "Eeschema 10.0.9")
+		(source "C:\\Users\\i4studio\\source\\repos\\Fraxis\\FraxisEsp\\Hardware\\Kicad\\MainEnclosure\\MainCoreBoard\\MainCoreBoard.kicad_sch")
+		(date "2026-12-20T18:57:52")
+		(tool "Eeschema 10.0.1")
 		(sheet
 			(number "1")
 			(name "/")
@@ -54,6 +54,54 @@
 		)
 		(sheet
 			(number "2")
+			(name "/ESP32 & SPI & UART/")
+			(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "esp32.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
 			(name "/MainBoardPower/")
 			(tstamps "/96d3161e-2488-4db6-8d2c-1d923d070d58/")
 			(title_block
@@ -101,7 +149,7 @@
 			)
 		)
 		(sheet
-			(number "3")
+			(number "4")
 			(name "/Led Strips/")
 			(tstamps "/2498d504-15a5-43cb-bf06-a7b653fa7d24/")
 			(title_block
@@ -149,7 +197,7 @@
 			)
 		)
 		(sheet
-			(number "4")
+			(number "5")
 			(name "/PassiveBuzzer/")
 			(tstamps "/8a35b23b-dbe4-4106-93b6-736fbf084971/")
 			(title_block
@@ -197,7 +245,7 @@
 			)
 		)
 		(sheet
-			(number "5")
+			(number "6")
 			(name "/I2C/")
 			(tstamps "/353760ae-7fc0-48a5-ab51-74b3f063c87e/")
 			(title_block
@@ -245,7 +293,7 @@
 			)
 		)
 		(sheet
-			(number "6")
+			(number "7")
 			(name "/I2C MCP23017 INPUTS/")
 			(tstamps "/840e10f1-e7e0-4fb4-8a67-91802f8cdd6e/")
 			(title_block
@@ -293,63 +341,15 @@
 			)
 		)
 		(sheet
-			(number "7")
-			(name "/SPI/")
-			(tstamps "/72d50fbd-e41a-4756-a197-4145e9c2fc1e/")
-			(title_block
-				(title)
-				(company)
-				(rev)
-				(date)
-				(source "Spi.kicad_sch")
-				(comment
-					(number "1")
-					(value "")
-				)
-				(comment
-					(number "2")
-					(value "")
-				)
-				(comment
-					(number "3")
-					(value "")
-				)
-				(comment
-					(number "4")
-					(value "")
-				)
-				(comment
-					(number "5")
-					(value "")
-				)
-				(comment
-					(number "6")
-					(value "")
-				)
-				(comment
-					(number "7")
-					(value "")
-				)
-				(comment
-					(number "8")
-					(value "")
-				)
-				(comment
-					(number "9")
-					(value "")
-				)
-			)
-		)
-		(sheet
 			(number "8")
-			(name "/ESP32 & SPI & UART/")
-			(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			(name "/I2C MCP23017 LEDs/")
+			(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			(title_block
 				(title)
 				(company)
 				(rev)
 				(date)
-				(source "esp32.kicad_sch")
+				(source "I2cMcp23017Leds.kicad_sch")
 				(comment
 					(number "1")
 					(value "")
@@ -580,56 +580,687 @@
 				)
 			)
 		)
-		(sheet
-			(number "13")
-			(name "/3mm LEDs (pagina 13)/")
-			(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			(title_block
-				(title)
-				(company)
-				(rev)
-				(date)
-				(source "Leds.kicad_sch")
-				(comment
-					(number "1")
-					(value "")
+	)
+	(components
+		(comp
+			(ref "H1")
+			(value "MountingHole_M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "3.2mm Diameter Mounting Hole (M3)")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
 				)
-				(comment
-					(number "2")
-					(value "")
-				)
-				(comment
-					(number "3")
-					(value "")
-				)
-				(comment
-					(number "4")
-					(value "")
-				)
-				(comment
-					(number "5")
-					(value "")
-				)
-				(comment
-					(number "6")
-					(value "")
-				)
-				(comment
-					(number "7")
-					(value "")
-				)
-				(comment
-					(number "8")
-					(value "")
-				)
-				(comment
-					(number "9")
-					(value "")
+				(field
+					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(libsource
+				(lib "PCM_SL_Mechanical")
+				(part "MountingHole_M3")
+				(description "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Mounting Hole")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "2194e66b-1c12-491d-91de-60de43ed8b9a")
+			(units
+				(unit
+					(name "A")
+					(pins)
 				)
 			)
 		)
-	)
-	(components
+		(comp
+			(ref "H2")
+			(value "MountingHole_M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "3.2mm Diameter Mounting Hole (M3)")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(libsource
+				(lib "PCM_SL_Mechanical")
+				(part "MountingHole_M3")
+				(description "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Mounting Hole")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "3cac7ecb-1b2c-47d9-b4a0-1c9fef27d7e7")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "MountingHole_M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "3.2mm Diameter Mounting Hole (M3)")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(libsource
+				(lib "PCM_SL_Mechanical")
+				(part "MountingHole_M3")
+				(description "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Mounting Hole")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "bc9317ed-d371-4114-bffd-eb7968193982")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "MountingHole_M3")
+			(footprint "MountingHole:MountingHole_3.2mm_M3")
+			(description "3.2mm Diameter Mounting Hole (M3)")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(libsource
+				(lib "PCM_SL_Mechanical")
+				(part "MountingHole_M3")
+				(description "3.2mm Diameter Mounting Hole (M3)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Mounting Hole")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "fb67455c-2c3e-4900-9527-c02faad75c0e")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "Micro SD Card Reader")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x06")
+				(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "dcadeac4-98ff-433b-a185-33e56cd78b61")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J48")
+			(value "EDGE_PAD_UART_RX")
+			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "1785c6d8-8a08-4643-944b-a74da3466fd1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J49")
+			(value "EDGE_PAD_UART_TX")
+			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "da28bd28-c558-4cf8-bd43-e59439af950a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J50")
+			(value "EDGE_PAD_UART_GND")
+			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "1bddf092-3629-4cf0-8bdc-173f6de7690d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R32")
+			(value "150")
+			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "ed361d84-2bf0-4c67-b368-c0e4d4af243a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R33")
+			(value "150")
+			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "5fb1ed2b-2e06-4a65-a4a5-0af5928b0822")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U12")
+			(value "ESP32-S3-DEVKIT-C1")
+			(footprint "PCM_Espressif:ESP32-S3-DevKitC")
+			(datasheet "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
+			(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+			(fields
+				(field
+					(name "Footprint") "PCM_Espressif:ESP32-S3-DevKitC")
+				(field
+					(name "Datasheet") "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
+				(field
+					(name "Description") "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+			)
+			(libsource
+				(lib "ESP32_S3_DevKit_New")
+				(part "ESP32-S3-MINI-1-NEW")
+				(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+			)
+			(property
+				(name "Sheetname")
+				(value "ESP32 & SPI & UART")
+			)
+			(property
+				(name "Sheetfile")
+				(value "esp32.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "RF Radio BT ESP ESP32-S3 Espressif")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "ESP32?S*MINI?1")
+			)
+			(sheetpath
+				(names "/ESP32 & SPI & UART/")
+				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+			)
+			(tstamps "7b052934-6858-4efe-87ed-5442257f1eb8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "23")
+						)
+					)
+				)
+			)
+		)
 		(comp
 			(ref "C1")
 			(value "22uF")
@@ -740,7 +1371,7 @@
 		)
 		(comp
 			(ref "C3")
-			(value "22uF")
+			(value "CP_Generic")
 			(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm")
 			(description "Polarized capacitor, Generic US Symbol, Alternate KiCad Library")
 			(fields
@@ -850,7 +1481,7 @@
 			(ref "D1")
 			(value "LED")
 			(footprint "LED_SMD:LED_0603_1608Metric")
-			(description "Light emitting diode")
+			(description "Common 5mm diameter LED")
 			(fields
 				(field
 					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
@@ -858,12 +1489,12 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Light emitting diode")
+					(name "Description") "Common 5mm diameter LED")
 			)
 			(libsource
-				(lib "Device")
+				(lib "PCM_SL_Devices")
 				(part "LED")
-				(description "Light emitting diode")
+				(description "Common 5mm diameter LED")
 			)
 			(property
 				(name "Sheetname")
@@ -875,11 +1506,11 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "LED diode")
+				(value "LED 5mm")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "LED* LED_SMD:* LED_THT:*")
+				(value "LED_D5.0mm_Clear LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm LED_D5.0mm_Horizontal_O3.81mm_Z3.0mm LED_D5.0mm_Horizontal_O6.35mm_Z3.0mm")
 			)
 			(sheetpath
 				(names "/MainBoardPower/")
@@ -891,10 +1522,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -959,7 +1590,7 @@
 		)
 		(comp
 			(ref "R2")
-			(value "670R")
+			(value "R_Generic")
 			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
 			(description "Resistor, Generic European Symbol, Alternate KiCad Library")
 			(fields
@@ -1791,13 +2422,13 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
 							(num "3")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -2160,11 +2791,11 @@
 		(comp
 			(ref "C24")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2214,11 +2845,11 @@
 		(comp
 			(ref "C25")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2268,11 +2899,11 @@
 		(comp
 			(ref "C26")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2322,11 +2953,11 @@
 		(comp
 			(ref "C27")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2376,11 +3007,11 @@
 		(comp
 			(ref "C35")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2430,11 +3061,11 @@
 		(comp
 			(ref "C36")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2484,11 +3115,11 @@
 		(comp
 			(ref "C37")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2538,11 +3169,11 @@
 		(comp
 			(ref "C38")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2592,11 +3223,11 @@
 		(comp
 			(ref "C39")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2646,11 +3277,11 @@
 		(comp
 			(ref "C43")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -2700,11 +3331,11 @@
 		(comp
 			(ref "C44")
 			(value "0.1uF")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
 					(name "Datasheet")
 				)
@@ -3584,7 +4215,7 @@
 							(num "1")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -3595,7 +4226,7 @@
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -3606,7 +4237,7 @@
 							(num "5")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -3617,7 +4248,7 @@
 							(num "7")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -3679,7 +4310,7 @@
 							(num "1")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -3690,7 +4321,7 @@
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -3701,7 +4332,7 @@
 							(num "5")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -3712,7 +4343,7 @@
 							(num "7")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -3990,7 +4621,7 @@
 							(num "1")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -4001,7 +4632,7 @@
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -4012,7 +4643,7 @@
 							(num "5")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -4023,7 +4654,7 @@
 							(num "7")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -4192,246 +4823,8 @@
 			)
 		)
 		(comp
-			(ref "J5")
-			(value "Micro SD Card Reader")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
-			(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x06")
-				(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "SPI")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Spi.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/SPI/")
-				(tstamps "/72d50fbd-e41a-4756-a197-4145e9c2fc1e/")
-			)
-			(tstamps "560d710a-8fbd-4b94-bf80-83d45501be4a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "H1")
-			(value "MountingHole_M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "3.2mm Diameter Mounting Hole (M3)")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(libsource
-				(lib "PCM_SL_Mechanical")
-				(part "MountingHole_M3")
-				(description "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(property
-				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
-			)
-			(property
-				(name "Sheetfile")
-				(value "esp32.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Mounting Hole")
-			)
-			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
-			)
-			(tstamps "2194e66b-1c12-491d-91de-60de43ed8b9a")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "H2")
-			(value "MountingHole_M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "3.2mm Diameter Mounting Hole (M3)")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(libsource
-				(lib "PCM_SL_Mechanical")
-				(part "MountingHole_M3")
-				(description "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(property
-				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
-			)
-			(property
-				(name "Sheetfile")
-				(value "esp32.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Mounting Hole")
-			)
-			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
-			)
-			(tstamps "3cac7ecb-1b2c-47d9-b4a0-1c9fef27d7e7")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "H3")
-			(value "MountingHole_M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "3.2mm Diameter Mounting Hole (M3)")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(libsource
-				(lib "PCM_SL_Mechanical")
-				(part "MountingHole_M3")
-				(description "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(property
-				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
-			)
-			(property
-				(name "Sheetfile")
-				(value "esp32.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Mounting Hole")
-			)
-			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
-			)
-			(tstamps "bc9317ed-d371-4114-bffd-eb7968193982")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "H4")
-			(value "MountingHole_M3")
-			(footprint "MountingHole:MountingHole_3.2mm_M3")
-			(description "3.2mm Diameter Mounting Hole (M3)")
-			(fields
-				(field
-					(name "Footprint") "MountingHole:MountingHole_3.2mm_M3")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(libsource
-				(lib "PCM_SL_Mechanical")
-				(part "MountingHole_M3")
-				(description "3.2mm Diameter Mounting Hole (M3)")
-			)
-			(property
-				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
-			)
-			(property
-				(name "Sheetfile")
-				(value "esp32.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Mounting Hole")
-			)
-			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
-			)
-			(tstamps "fb67455c-2c3e-4900-9527-c02faad75c0e")
-			(units
-				(unit
-					(name "A")
-					(pins)
-				)
-			)
-		)
-		(comp
-			(ref "J48")
-			(value "EDGE_PAD_UART_RX")
+			(ref "J34")
+			(value "EDGE_PAD_PLAY_PAUSE_LED")
 			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
 			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
@@ -4450,11 +4843,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
+				(value "I2C MCP23017 LEDs")
 			)
 			(property
 				(name "Sheetfile")
-				(value "esp32.kicad_sch")
+				(value "I2cMcp23017Leds.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4465,10 +4858,10 @@
 				(value "Connector*:*_1x??_*")
 			)
 			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			)
-			(tstamps "1785c6d8-8a08-4643-944b-a74da3466fd1")
+			(tstamps "de372b6c-da8e-4735-a45a-121508df8f99")
 			(units
 				(unit
 					(name "A")
@@ -4481,8 +4874,8 @@
 			)
 		)
 		(comp
-			(ref "J49")
-			(value "EDGE_PAD_UART_TX")
+			(ref "J35")
+			(value "EDGE_PAD_SETTINGS_LED")
 			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
 			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
@@ -4501,11 +4894,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
+				(value "I2C MCP23017 LEDs")
 			)
 			(property
 				(name "Sheetfile")
-				(value "esp32.kicad_sch")
+				(value "I2cMcp23017Leds.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4516,10 +4909,10 @@
 				(value "Connector*:*_1x??_*")
 			)
 			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			)
-			(tstamps "da28bd28-c558-4cf8-bd43-e59439af950a")
+			(tstamps "f8a6911d-0740-4e7f-960b-0e22c253fdd2")
 			(units
 				(unit
 					(name "A")
@@ -4532,8 +4925,8 @@
 			)
 		)
 		(comp
-			(ref "J50")
-			(value "EDGE_PAD_UART_GND")
+			(ref "J38")
+			(value "EDGE_PAD_SELECT_LED")
 			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
 			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(fields
@@ -4552,11 +4945,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
+				(value "I2C MCP23017 LEDs")
 			)
 			(property
 				(name "Sheetfile")
-				(value "esp32.kicad_sch")
+				(value "I2cMcp23017Leds.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4567,10 +4960,10 @@
 				(value "Connector*:*_1x??_*")
 			)
 			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			)
-			(tstamps "1bddf092-3629-4cf0-8bdc-173f6de7690d")
+			(tstamps "d7c64b92-dec4-4fc4-b48f-49ca0c70e760")
 			(units
 				(unit
 					(name "A")
@@ -4583,8 +4976,110 @@
 			)
 		)
 		(comp
-			(ref "R17")
-			(value "10k")
+			(ref "J39")
+			(value "EDGE_PAD_P1_LED")
+			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "I2C MCP23017 LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "I2cMcp23017Leds.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
+			)
+			(tstamps "a121d5f4-0c63-4ea4-8901-ab44808ed967")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J40")
+			(value "EDGE_PAD_P2_P2_LED")
+			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(fields
+				(field
+					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "I2C MCP23017 LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "I2cMcp23017Leds.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
+			)
+			(tstamps "d6eacd90-f00b-4fd4-a815-9dffacf38e47")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "270")
 			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
 			(description "Resistor")
 			(fields
@@ -4603,11 +5098,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
+				(value "I2C MCP23017 LEDs")
 			)
 			(property
 				(name "Sheetfile")
-				(value "esp32.kicad_sch")
+				(value "I2cMcp23017Leds.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4618,10 +5113,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			)
-			(tstamps "0dee8ded-ed4e-47c2-8bc5-d6aed1a78773")
+			(tstamps "9465be6e-28cf-4760-88ff-e6dd77b7955c")
 			(units
 				(unit
 					(name "A")
@@ -4637,8 +5132,8 @@
 			)
 		)
 		(comp
-			(ref "R32")
-			(value "150")
+			(ref "R4")
+			(value "270")
 			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
 			(description "Resistor")
 			(fields
@@ -4657,11 +5152,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
+				(value "I2C MCP23017 LEDs")
 			)
 			(property
 				(name "Sheetfile")
-				(value "esp32.kicad_sch")
+				(value "I2cMcp23017Leds.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4672,10 +5167,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			)
-			(tstamps "ed361d84-2bf0-4c67-b368-c0e4d4af243a")
+			(tstamps "536fed35-fbf9-4791-8dfa-5e93f89e58f0")
 			(units
 				(unit
 					(name "A")
@@ -4691,8 +5186,8 @@
 			)
 		)
 		(comp
-			(ref "R33")
-			(value "150")
+			(ref "R5")
+			(value "270")
 			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
 			(description "Resistor")
 			(fields
@@ -4711,11 +5206,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
+				(value "I2C MCP23017 LEDs")
 			)
 			(property
 				(name "Sheetfile")
-				(value "esp32.kicad_sch")
+				(value "I2cMcp23017Leds.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -4726,10 +5221,10 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			)
-			(tstamps "5fb1ed2b-2e06-4a65-a4a5-0af5928b0822")
+			(tstamps "0dedf5b2-41bb-4e39-b895-83f2e6952229")
 			(units
 				(unit
 					(name "A")
@@ -4745,45 +5240,45 @@
 			)
 		)
 		(comp
-			(ref "U12")
-			(value "ESP32-S3-DEVKIT-C1")
-			(footprint "PCM_Espressif:ESP32-S3-DevKitC")
-			(datasheet "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
-			(description "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
+			(ref "R6")
+			(value "270")
+			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
+			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "PCM_Espressif:ESP32-S3-DevKitC")
+					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
 				(field
-					(name "Datasheet") "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
+					(name "Description") "Resistor")
 			)
 			(libsource
-				(lib "ESP32_S3_DevKit_New")
-				(part "ESP32-S3-DevKitC")
-				(description "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
 			)
 			(property
 				(name "Sheetname")
-				(value "ESP32 & SPI & UART")
+				(value "I2C MCP23017 LEDs")
 			)
 			(property
 				(name "Sheetfile")
-				(value "esp32.kicad_sch")
+				(value "I2cMcp23017Leds.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
-				(value "RF Radio BT ESP ESP32-S3 Espressif")
+				(value "R res resistor")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "ESP32?S*DevKitC*")
+				(value "R_*")
 			)
 			(sheetpath
-				(names "/ESP32 & SPI & UART/")
-				(tstamps "/baa69087-af62-4829-89ca-50abd72c3450/")
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
 			)
-			(tstamps "7b052934-6858-4efe-87ed-5442257f1eb8")
+			(tstamps "2e56774c-bf8c-445b-af3b-19932d2229ce")
 			(units
 				(unit
 					(name "A")
@@ -4794,131 +5289,59 @@
 						(pin
 							(num "2")
 						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "270")
+			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "I2C MCP23017 LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "I2cMcp23017Leds.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/I2C MCP23017 LEDs/")
+				(tstamps "/dab861db-e576-45a4-9e7f-823a961ba187/")
+			)
+			(tstamps "c9a002fc-8837-4361-83ec-018cb29454f2")
+			(units
+				(unit
+					(name "A")
+					(pins
 						(pin
-							(num "3")
+							(num "1")
 						)
 						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "17")
-						)
-						(pin
-							(num "18")
-						)
-						(pin
-							(num "19")
-						)
-						(pin
-							(num "20")
-						)
-						(pin
-							(num "21")
-						)
-						(pin
-							(num "22")
-						)
-						(pin
-							(num "44")
-						)
-						(pin
-							(num "43")
-						)
-						(pin
-							(num "42")
-						)
-						(pin
-							(num "41")
-						)
-						(pin
-							(num "40")
-						)
-						(pin
-							(num "39")
-						)
-						(pin
-							(num "38")
-						)
-						(pin
-							(num "37")
-						)
-						(pin
-							(num "36")
-						)
-						(pin
-							(num "35")
-						)
-						(pin
-							(num "34")
-						)
-						(pin
-							(num "33")
-						)
-						(pin
-							(num "32")
-						)
-						(pin
-							(num "31")
-						)
-						(pin
-							(num "30")
-						)
-						(pin
-							(num "29")
-						)
-						(pin
-							(num "28")
-						)
-						(pin
-							(num "27")
-						)
-						(pin
-							(num "26")
-						)
-						(pin
-							(num "25")
-						)
-						(pin
-							(num "24")
-						)
-						(pin
-							(num "23")
+							(num "2")
 						)
 					)
 				)
@@ -5303,60 +5726,6 @@
 				(tstamps "/da544e82-a748-489d-8d70-ffc69be6b9ed/")
 			)
 			(tstamps "109f9ed5-03f7-4f8e-821a-dc06fc3187fb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C5")
-			(value "47 uF")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(description "Unpolarized capacitor")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "I2S")
-			)
-			(property
-				(name "Sheetfile")
-				(value "i2s.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/I2S/")
-				(tstamps "/b0d8903e-4bef-4cef-993d-c6ee541ca4ff/")
-			)
-			(tstamps "f462f0ec-401f-4dee-86f8-fd0b611129de")
 			(units
 				(unit
 					(name "A")
@@ -5950,7 +6319,7 @@
 				(names "/TM1637/")
 				(tstamps "/a76a111e-4114-4556-ba1d-d2db03377fd7/")
 			)
-			(tstamps "146d50ad-35a5-4a85-9141-9e4143fc8e0f")
+			(tstamps "d49cff61-4d92-4eb0-9e10-4b702a54e6c5")
 			(units
 				(unit
 					(name "A")
@@ -6052,7 +6421,7 @@
 				(names "/TM1637/")
 				(tstamps "/a76a111e-4114-4556-ba1d-d2db03377fd7/")
 			)
-			(tstamps "294d074c-bcda-4906-8d79-d0242ae87e8e")
+			(tstamps "703421ea-4c8a-499c-a397-8711886e6b11")
 			(units
 				(unit
 					(name "A")
@@ -6205,7 +6574,7 @@
 				(names "/TM1637/")
 				(tstamps "/a76a111e-4114-4556-ba1d-d2db03377fd7/")
 			)
-			(tstamps "56a3a484-760c-4ee7-9462-e605c0765793")
+			(tstamps "f644b73f-4623-48f6-a2b5-c499f1c7f2da")
 			(units
 				(unit
 					(name "A")
@@ -6412,7 +6781,7 @@
 				(names "/TM1637/")
 				(tstamps "/a76a111e-4114-4556-ba1d-d2db03377fd7/")
 			)
-			(tstamps "3a978bc2-7d9c-44e3-a0e4-755d827629bd")
+			(tstamps "743f9b2e-80ad-4f8a-9692-38ba75e2344f")
 			(units
 				(unit
 					(name "A")
@@ -6466,7 +6835,7 @@
 				(names "/TM1637/")
 				(tstamps "/a76a111e-4114-4556-ba1d-d2db03377fd7/")
 			)
-			(tstamps "23657aac-bba0-4fb8-b4e3-54439c149db5")
+			(tstamps "86b25b8f-047e-4022-ba4b-85dbba093dc2")
 			(units
 				(unit
 					(name "A")
@@ -6574,7 +6943,7 @@
 				(names "/TM1637/")
 				(tstamps "/a76a111e-4114-4556-ba1d-d2db03377fd7/")
 			)
-			(tstamps "bbfbec51-4544-408a-9c8d-16f85cd53282")
+			(tstamps "b2de0d40-12e0-4599-926c-5bd108e9aabd")
 			(units
 				(unit
 					(name "A")
@@ -7300,8 +7669,8 @@
 				(names "/HCSR-04/")
 				(tstamps "/7ab847a4-04af-4a7a-ba63-741c25a98164/")
 			)
-			(tstamps "f3a13721-21ff-493d-9bf3-c4021a1937cb" "11615875-02f8-4bf4-b09b-31c3a46e61cf"
-				"76debf5b-e627-447a-b705-1b09b16150d1" "0e2ec3b4-c986-48b4-8838-5a375bb19c70"
+			(tstamps "f3a13721-21ff-493d-9bf3-c4021a1937cb" "76debf5b-e627-447a-b705-1b09b16150d1"
+				"11615875-02f8-4bf4-b09b-31c3a46e61cf" "0e2ec3b4-c986-48b4-8838-5a375bb19c70"
 			)
 			(units
 				(unit
@@ -7311,7 +7680,7 @@
 							(num "1")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -7322,7 +7691,7 @@
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -7333,7 +7702,7 @@
 							(num "5")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -7344,7 +7713,7 @@
 							(num "7")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -7406,7 +7775,7 @@
 							(num "1")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -7417,7 +7786,7 @@
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -7428,7 +7797,7 @@
 							(num "5")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -7439,7 +7808,7 @@
 							(num "7")
 						)
 						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -7447,7 +7816,7 @@
 		)
 		(comp
 			(ref "R21")
-			(value "1k")
+			(value "10k")
 			(footprint "PCM_SparkFun-Resistor:R_Array_Convex_4x0603")
 			(datasheet "https://www.bourns.com/docs/Product-Datasheets/CATCAY.pdf")
 			(description "Resistor Array")
@@ -7490,8 +7859,8 @@
 				(names "/HCSR-04/")
 				(tstamps "/7ab847a4-04af-4a7a-ba63-741c25a98164/")
 			)
-			(tstamps "a582692a-2880-4aa3-a9c4-548903f7703f" "d812870a-220c-40bb-86e5-923e44ba58c2"
-				"ed8fcd32-b4fd-4195-be74-d5f00a4097e3" "a3a4b280-7ff7-4f62-bc40-7a7866c85dba"
+			(tstamps "d812870a-220c-40bb-86e5-923e44ba58c2" "ed8fcd32-b4fd-4195-be74-d5f00a4097e3"
+				"a582692a-2880-4aa3-a9c4-548903f7703f" "a3a4b280-7ff7-4f62-bc40-7a7866c85dba"
 			)
 			(units
 				(unit
@@ -7501,7 +7870,7 @@
 							(num "1")
 						)
 						(pin
-							(num "8")
+							(num "2")
 						)
 					)
 				)
@@ -7512,7 +7881,7 @@
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "4")
 						)
 					)
 				)
@@ -7523,7 +7892,7 @@
 							(num "5")
 						)
 						(pin
-							(num "4")
+							(num "6")
 						)
 					)
 				)
@@ -7534,532 +7903,7 @@
 							(num "7")
 						)
 						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J34")
-			(value "EDGE_PAD_PLAY_PAUSE_LED")
-			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x01")
-				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "88f9c4ce-b1bd-40cc-a672-b6900584cbac")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J35")
-			(value "EDGE_PAD_SETTINGS_LED")
-			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x01")
-				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "8bf33c77-2cd5-4672-93ab-ffefd134054b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J38")
-			(value "EDGE_PAD_SELECT_LED")
-			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x01")
-				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "dabd21a4-967e-43d3-b2dc-fc4faa15456b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J39")
-			(value "EDGE_PAD_P1_LED")
-			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x01")
-				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "efcdd02d-294c-4c8e-9103-947e9e375b18")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J40")
-			(value "EDGE_PAD_P2_P2_LED")
-			(footprint "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(fields
-				(field
-					(name "Footprint") "MyFootprintLibrary:EdgePad_5x2mm_4Via")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x01")
-				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "9d5f1f3e-1b23-4219-868e-40f3b2fcdf0b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R3")
-			(value "270")
-			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "d8a71154-956c-46d2-b7e0-f892a6c2965c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R4")
-			(value "270")
-			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "9bead353-2be2-43ed-ad40-e8ed826f56cc")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R5")
-			(value "270")
-			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "d2603bdc-0e23-4bba-92c2-78f1bc335927")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R6")
-			(value "270")
-			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "ba58a581-087c-4dc1-bd65-e18c7e70e973")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R7")
-			(value "270")
-			(footprint "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "PCM_Resistor_SMD_AKL:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "3mm LEDs (pagina 13)")
-			)
-			(property
-				(name "Sheetfile")
-				(value "Leds.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/3mm LEDs (pagina 13)/")
-				(tstamps "/16d8c7d6-e893-4dfa-b45c-a94acfbf7795/")
-			)
-			(tstamps "701304e0-fae6-41d0-a696-d1722a5b9513")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
+							(num "8")
 						)
 					)
 				)
@@ -8744,44 +8588,6 @@
 		)
 		(libpart
 			(lib "Device")
-			(part "LED")
-			(description "Light emitting diode")
-			(footprints
-				(fp "LED*")
-				(fp "LED_SMD:*")
-				(fp "LED_THT:*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "LED")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Light emitting diode")
-				(field
-					(name "Sim.Pins") "1=K 2=A")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
 			(part "R")
 			(description "Resistor")
 			(footprints
@@ -8847,23 +8653,23 @@
 		)
 		(libpart
 			(lib "ESP32_S3_DevKit_New")
-			(part "ESP32-S3-DevKitC")
-			(description "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
-			(docs "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
+			(part "ESP32-S3-MINI-1-NEW")
+			(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
+			(docs "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
 			(footprints
-				(fp "ESP32?S*DevKitC*")
+				(fp "ESP32?S*MINI?1")
 			)
 			(fields
 				(field
 					(name "Reference") "U12")
 				(field
-					(name "Value") "ESP32-S3-DevKitC")
+					(name "Value") "ESP32-S3-MINI-1-NEW")
 				(field
 					(name "Footprint") "PCM_Espressif:ESP32-S3-DevKitC")
 				(field
-					(name "Datasheet") "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html")
+					(name "Datasheet") "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
 				(field
-					(name "Description") "ESP32-S3 general-purpose development board, based on ESP32-S3-WROOM-1 or ESP32-S3-WROOM-1U,It has all the ESP32-S3 pins exposed and is easy to connect and use.")
+					(name "Description") "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, SMD, onboard antenna")
 			)
 			(pins
 				(pin
@@ -9342,6 +9148,42 @@
 			)
 		)
 		(libpart
+			(lib "PCM_SL_Devices")
+			(part "LED")
+			(description "Common 5mm diameter LED")
+			(footprints
+				(fp "LED_D5.0mm_Clear")
+				(fp "LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm")
+				(fp "LED_D5.0mm_Horizontal_O3.81mm_Z3.0mm")
+				(fp "LED_D5.0mm_Horizontal_O6.35mm_Z3.0mm")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint") "LED_THT:LED_D5.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Common 5mm diameter LED")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
 			(lib "PCM_SL_Mechanical")
 			(part "MountingHole_M3")
 			(description "3.2mm Diameter Mounting Hole (M3)")
@@ -9444,12 +9286,12 @@
 			(pins
 				(pin
 					(num "1")
-					(name "B")
+					(name "E")
 					(type "passive")
 				)
 				(pin
 					(num "2")
-					(name "E")
+					(name "B")
 					(type "passive")
 				)
 				(pin
@@ -9498,89 +9340,1259 @@
 	(libraries
 		(library
 			(logical "74xx")
-			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_sym")
 		)
 		(library
 			(logical "Connector")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
 		)
 		(library
 			(logical "Connector_Generic")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
 		)
 		(library
 			(logical "Device")
-			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
 		)
 		(library
 			(logical "ESP32_S3_DevKit_New")
-			(uri "${KIPRJMOD}/../PCM_Symbols/ESP32_S3_DevKit_New.kicad_sym")
-		)
-		(library
-			(logical "PCM_4ms_Connector")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_4ms_Connector.kicad_sym")
+			(uri "C:/Users/i4studio/source/repos/Fraxis/FraxisEsp/Hardware/Grabcad/ESP32_S3_DevKit_New.kicad_sym")
 		)
 		(library
 			(logical "PCM_Capacitor_US_AKL")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Capacitor_US_AKL.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_dawidcislo_alternate-kicad-library/Capacitor_US_AKL.kicad_sym")
 		)
 		(library
 			(logical "PCM_Diode_AKL")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Diode_AKL.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_dawidcislo_alternate-kicad-library/Diode_AKL.kicad_sym")
 		)
 		(library
 			(logical "PCM_Elektuur")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Elektuur.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_gitlab_franzee_kicad-addons_elektuur/Elektuur.kicad_sym")
 		)
 		(library
 			(logical "PCM_Resistor_AKL")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Resistor_AKL.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_dawidcislo_alternate-kicad-library/Resistor_AKL.kicad_sym")
 		)
 		(library
 			(logical "PCM_SL_Breakout_Boards")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SL_Breakout_Boards.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_Sajitha-Aldeniya_KiCad-Simple-Libraries/SL_Breakout_Boards.kicad_sym")
 		)
 		(library
 			(logical "PCM_SL_Devices")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SL_Devices.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_Sajitha-Aldeniya_KiCad-Simple-Libraries/SL_Devices.kicad_sym")
 		)
 		(library
 			(logical "PCM_SL_Mechanical")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SL_Mechanical.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_Sajitha-Aldeniya_KiCad-Simple-Libraries/SL_Mechanical.kicad_sym")
 		)
 		(library
 			(logical "PCM_SparkFun-Resistor")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_SparkFun-Resistor.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_sparkfun_SparkFun-KiCad-Libraries/SparkFun-Resistor.kicad_sym")
 		)
 		(library
 			(logical "PCM_Transistor_BJT_AKL")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Transistor_BJT_AKL.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_dawidcislo_alternate-kicad-library/Transistor_BJT_AKL.kicad_sym")
 		)
 		(library
 			(logical "PCM_Transistor_MOSFET_AKL")
-			(uri "${KIPRJMOD}/../PCM_Symbols/PCM_Transistor_MOSFET_AKL.kicad_sym")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_dawidcislo_alternate-kicad-library/Transistor_MOSFET_AKL.kicad_sym")
 		)
 	)
 	(nets
 		(net
 			(code "1")
-			(name "/3mm LEDs (pagina 13)/P1_LED")
+			(name "/ESP32 & SPI & UART/5V")
 			(class "Default")
 			(node
-				(ref "J22")
-				(pin "19")
-				(pinfunction "Pin_19_19")
+				(ref "BZ2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R3")
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J55")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "R49")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R49")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R49")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "21")
+				(pinfunction "5V_21")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "14")
+				(pinfunction "VCC_14")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "/ESP32 & SPI & UART/CP_TM1637_DIN")
+			(class "Default")
+			(node
+				(ref "R42")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "8")
+				(pinfunction "GPIO15_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "3")
+			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P1_LEFT")
+			(class "Default")
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "37")
+				(pinfunction "GPIO40/MTD0_37")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "4")
+			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P1_RIGHT")
+			(class "Default")
+			(node
+				(ref "R19")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "38")
+				(pinfunction "GPIO41/MTD1_38")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "5")
+			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P2_LEFT")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "30")
+				(pinfunction "GPIO45_30")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "6")
+			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P2_RIGHT")
+			(class "Default")
+			(node
+				(ref "R21")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "14")
+				(pinfunction "GPIO46_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "7")
+			(name "/ESP32 & SPI & UART/HC_SR04_TRIGGER_LEFT")
+			(class "Default")
+			(node
+				(ref "J69")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J76")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "41")
+				(pinfunction "GPIO1_41")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "/ESP32 & SPI & UART/HC_SR04_TRIGGER_RIGHT")
+			(class "Default")
+			(node
+				(ref "J73")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J79")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "40")
+				(pinfunction "GPIO2_40")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "9")
+			(name "/ESP32 & SPI & UART/I2C_SCL_3V3")
+			(class "Default")
+			(node
+				(ref "J10")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J17")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q3")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "15")
+				(pinfunction "GPIO9_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "10")
+			(name "/ESP32 & SPI & UART/I2C_SDA_3V3")
+			(class "Default")
+			(node
+				(ref "J10")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J17")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J9")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "12")
+				(pinfunction "GPIO8_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "11")
+			(name "/ESP32 & SPI & UART/I2S_BCLK")
+			(class "Default")
+			(node
+				(ref "J55")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "9")
+				(pinfunction "GPIO16_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "12")
+			(name "/ESP32 & SPI & UART/I2S_INMP441_DIN")
+			(class "Default")
+			(node
+				(ref "R34")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "36")
+				(pinfunction "GPIO39/MTCK_36")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "/ESP32 & SPI & UART/I2S_MAX98357A")
+			(class "Default")
+			(node
+				(ref "J55")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "11")
+				(pinfunction "GPIO18_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "14")
+			(name "/ESP32 & SPI & UART/I2S_WS_LRCLK")
+			(class "Default")
+			(node
+				(ref "J55")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "10")
+				(pinfunction "GPIO17_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "15")
+			(name "/ESP32 & SPI & UART/LED_STRIP_DATA_CP_3V3")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "35")
+				(pinfunction "GPIO38_35")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "16")
+			(name "/ESP32 & SPI & UART/LED_STRIP_DATA_P1_3V3")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "27")
+				(pinfunction "GPIO21_27")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "17")
+			(name "/ESP32 & SPI & UART/LED_STRIP_DATA_P2_3V3")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "20")
+				(pinfunction "GPIO14_20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "18")
+			(name "/ESP32 & SPI & UART/MCP23017_INT_AB")
+			(class "Default")
+			(node
+				(ref "J22")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "39")
+				(pinfunction "GPIO42/MTMS_39")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "19")
+			(name "/ESP32 & SPI & UART/P1_TM1637_DIN")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "6")
+				(pinfunction "GPIO6_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "20")
+			(name "/ESP32 & SPI & UART/P2_TM1637_DIN")
+			(class "Default")
+			(node
+				(ref "R30")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "7")
+				(pinfunction "GPIO7_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "21")
+			(name "/ESP32 & SPI & UART/PASSIVE_BUZZER")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "4")
+				(pinfunction "GPIO4_4")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "22")
+			(name "/ESP32 & SPI & UART/SPI_CS")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "16")
+				(pinfunction "GPIO10_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "23")
+			(name "/ESP32 & SPI & UART/SPI_MISO")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "19")
+				(pinfunction "GPIO13_19")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "24")
+			(name "/ESP32 & SPI & UART/SPI_MOSI")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "17")
+				(pinfunction "GPIO11_17")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "25")
+			(name "/ESP32 & SPI & UART/SPI_SCK")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "18")
+				(pinfunction "GPIO12_18")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "26")
+			(name "/ESP32 & SPI & UART/TM1637_SHARED_CLK")
+			(class "Default")
+			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R29")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R31")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "5")
+				(pinfunction "GPIO5_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "27")
+			(name "/ESP32 & SPI & UART/UART_RX")
+			(class "Default")
+			(node
+				(ref "R32")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "29")
+				(pinfunction "GPIO48_29")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "28")
+			(name "/ESP32 & SPI & UART/UART_TX")
+			(class "Default")
+			(node
+				(ref "R33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "28")
+				(pinfunction "GPIO47_28")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "29")
+			(name "/HCSR-04/HC_SR04_ECHO_P1_LEFT_5V")
+			(class "Default")
+			(node
+				(ref "J71")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/HCSR-04/HC_SR04_ECHO_P1_RIGHT_5V")
+			(class "Default")
+			(node
+				(ref "J72")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/HCSR-04/HC_SR04_ECHO_P2_LEFT_5V")
+			(class "Default")
+			(node
+				(ref "J75")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R20")
+				(pin "5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/HCSR-04/HC_SR04_ECHO_P2_RIGHT_5V")
+			(class "Default")
+			(node
+				(ref "J78")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_BUTTON")
+			(class "Default")
+			(node
+				(ref "J26")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_BUTTON_MCP")
+			(class "Default")
+			(node
+				(ref "C27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "20")
+				(pinfunction "Pin_20_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_DOWN")
+			(class "Default")
+			(node
+				(ref "J24")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R47")
 				(pin "2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "2")
-			(name "/3mm LEDs (pagina 13)/P1_LED_OUT")
+			(code "36")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_DOWN_MCP")
+			(class "Default")
+			(node
+				(ref "C39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "16")
+				(pinfunction "Pin_16_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "R47")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_LEFT")
+			(class "Default")
+			(node
+				(ref "J25")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_LEFT_MCP")
+			(class "Default")
+			(node
+				(ref "C26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_RIGHT")
+			(class "Default")
+			(node
+				(ref "J23")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R43")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_RIGHT_MCP")
+			(class "Default")
+			(node
+				(ref "C37")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "14")
+				(pinfunction "Pin_14_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "R43")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_UP")
+			(class "Default")
+			(node
+				(ref "J21")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_UP_MCP")
+			(class "Default")
+			(node
+				(ref "C25")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "12")
+				(pinfunction "Pin_12_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_BUTTON")
+			(class "Default")
+			(node
+				(ref "J31")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_BUTTON_MCP")
+			(class "Default")
+			(node
+				(ref "C24")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "10")
+				(pinfunction "Pin_10_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_DOWN")
+			(class "Default")
+			(node
+				(ref "J29")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R41")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_DOWN_MCP")
+			(class "Default")
+			(node
+				(ref "C35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R41")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_LEFT")
+			(class "Default")
+			(node
+				(ref "J30")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R46")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_LEFT_MCP")
+			(class "Default")
+			(node
+				(ref "C36")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "18")
+				(pinfunction "Pin_18_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "R46")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_RIGHT")
+			(class "Default")
+			(node
+				(ref "J28")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R49")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R53")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_RIGHT_MCP")
+			(class "Default")
+			(node
+				(ref "C38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R53")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_UP")
+			(class "Default")
+			(node
+				(ref "J27")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R49")
+				(pin "3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R63")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_UP_MCP")
+			(class "Default")
+			(node
+				(ref "C43")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "R63")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/I2C MCP23017 INPUTS/SYSTEM_BUTTON")
+			(class "Default")
+			(node
+				(ref "J33")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R49")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R65")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "/I2C MCP23017 INPUTS/SYSTEM_BUTTON_MCP")
+			(class "Default")
+			(node
+				(ref "C44")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J22")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "R65")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "/I2C MCP23017 LEDs/P1_LED")
 			(class "Default")
 			(node
 				(ref "J39")
@@ -9595,8 +10607,8 @@
 			)
 		)
 		(net
-			(code "3")
-			(name "/3mm LEDs (pagina 13)/P2_LED")
+			(code "56")
+			(name "/I2C MCP23017 LEDs/P1_LED_MCP")
 			(class "Default")
 			(node
 				(ref "J22")
@@ -9605,14 +10617,14 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R4")
+				(ref "R3")
 				(pin "2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "4")
-			(name "/3mm LEDs (pagina 13)/P2_LED_OUT")
+			(code "57")
+			(name "/I2C MCP23017 LEDs/P2_LED")
 			(class "Default")
 			(node
 				(ref "J40")
@@ -9627,24 +10639,24 @@
 			)
 		)
 		(net
-			(code "5")
-			(name "/3mm LEDs (pagina 13)/PLAY_PAUSE_LED")
+			(code "58")
+			(name "/I2C MCP23017 LEDs/P2_LED_MCP")
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "15")
-				(pinfunction "Pin_15_15")
+				(pin "19")
+				(pinfunction "Pin_19_19")
 				(pintype "passive")
 			)
 			(node
-				(ref "R5")
+				(ref "R4")
 				(pin "2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "6")
-			(name "/3mm LEDs (pagina 13)/PLAY_PAUSE_LED_OUT")
+			(code "59")
+			(name "/I2C MCP23017 LEDs/PLAY_PAUSE_LED")
 			(class "Default")
 			(node
 				(ref "J34")
@@ -9659,24 +10671,24 @@
 			)
 		)
 		(net
-			(code "7")
-			(name "/3mm LEDs (pagina 13)/SELECT_LED")
+			(code "60")
+			(name "/I2C MCP23017 LEDs/PLAY_PAUSE_LED_MCP")
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "17")
-				(pinfunction "Pin_17_17")
+				(pin "15")
+				(pinfunction "Pin_15_15")
 				(pintype "passive")
 			)
 			(node
-				(ref "R6")
-				(pin "1")
+				(ref "R5")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "8")
-			(name "/3mm LEDs (pagina 13)/SELECT_LED_OUT")
+			(code "61")
+			(name "/I2C MCP23017 LEDs/SELECT_LED")
 			(class "Default")
 			(node
 				(ref "J38")
@@ -9691,8 +10703,8 @@
 			)
 		)
 		(net
-			(code "9")
-			(name "/3mm LEDs (pagina 13)/SETTINGS_LED")
+			(code "62")
+			(name "/I2C MCP23017 LEDs/SELECT_LED_MCP")
 			(class "Default")
 			(node
 				(ref "J22")
@@ -9701,14 +10713,14 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R7")
+				(ref "R6")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "10")
-			(name "/3mm LEDs (pagina 13)/SETTINGS_LED_OUT")
+			(code "63")
+			(name "/I2C MCP23017 LEDs/SETTINGS_LED")
 			(class "Default")
 			(node
 				(ref "J35")
@@ -9723,8 +10735,24 @@
 			)
 		)
 		(net
-			(code "11")
-			(name "/ESP32 & SPI & UART/3V3")
+			(code "64")
+			(name "/I2C MCP23017 LEDs/SETTINGS_LED_MCP")
+			(class "Default")
+			(node
+				(ref "J22")
+				(pin "17")
+				(pinfunction "Pin_17_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
+			(name "/I2C Modules/3V3")
 			(class "Default")
 			(node
 				(ref "C2")
@@ -9767,12 +10795,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J5")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
 				(ref "J55")
 				(pin "5")
 				(pinfunction "Pin_5_5")
@@ -9802,1160 +10824,9 @@
 				(pinfunction "G_1")
 				(pintype "input")
 			)
-			(node
-				(ref "R17")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "6")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "8")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "6")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "8")
-				(pintype "passive")
-			)
-			(node
-				(ref "R49")
-				(pin "4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R49")
-				(pin "6")
-				(pintype "passive")
-			)
-			(node
-				(ref "R49")
-				(pin "8")
-				(pintype "passive")
-			)
 		)
 		(net
-			(code "12")
-			(name "/ESP32 & SPI & UART/CP_TM1637_CLK")
-			(class "Default")
-			(node
-				(ref "R31")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "15")
-				(pinfunction "GPIO9_15")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "13")
-			(name "/ESP32 & SPI & UART/CP_TM1637_DIN")
-			(class "Default")
-			(node
-				(ref "R42")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "8")
-				(pinfunction "GPIO15_8")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "14")
-			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P1_LEFT")
-			(class "Default")
-			(node
-				(ref "R19")
-				(pin "6")
-				(pintype "passive")
-			)
-			(node
-				(ref "R19")
-				(pin "8")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "37")
-				(pinfunction "GPIO40/MTD0_37")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "15")
-			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P1_RIGHT")
-			(class "Default")
-			(node
-				(ref "R19")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R20")
-				(pin "8")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "38")
-				(pinfunction "GPIO41/MTD1_38")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "16")
-			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P2_LEFT")
-			(class "Default")
-			(node
-				(ref "R20")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R20")
-				(pin "4")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "30")
-				(pinfunction "GPIO45_30")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "17")
-			(name "/ESP32 & SPI & UART/HC_SR04_ECHO_P2_RIGHT")
-			(class "Default")
-			(node
-				(ref "R21")
-				(pin "3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R21")
-				(pin "5")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "5")
-				(pinfunction "GPIO5_5")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "18")
-			(name "/ESP32 & SPI & UART/HC_SR04_TRIGGER_LEFT")
-			(class "Default")
-			(node
-				(ref "J69")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J76")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "41")
-				(pinfunction "GPIO1_41")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "19")
-			(name "/ESP32 & SPI & UART/HC_SR04_TRIGGER_RIGHT")
-			(class "Default")
-			(node
-				(ref "J73")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J79")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "40")
-				(pinfunction "GPIO2_40")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "20")
-			(name "/ESP32 & SPI & UART/I2C_SCL_3V3")
-			(class "Default")
-			(node
-				(ref "J10")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J17")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J9")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q3")
-				(pin "2")
-				(pinfunction "S_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "13")
-				(pinfunction "GPIO3_13")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "21")
-			(name "/ESP32 & SPI & UART/I2C_SDA_3V3")
-			(class "Default")
-			(node
-				(ref "J10")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "J17")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "J9")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "Q1")
-				(pin "2")
-				(pinfunction "S_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "12")
-				(pinfunction "GPIO8_12")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "22")
-			(name "/ESP32 & SPI & UART/I2S_BCLK")
-			(class "Default")
-			(node
-				(ref "J55")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R39")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "9")
-				(pinfunction "GPIO16_9")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "23")
-			(name "/ESP32 & SPI & UART/I2S_INMP441_DIN")
-			(class "Default")
-			(node
-				(ref "R34")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R35")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "36")
-				(pinfunction "GPIO39/MTCK_36")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "24")
-			(name "/ESP32 & SPI & UART/I2S_MAX98357A")
-			(class "Default")
-			(node
-				(ref "J55")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "11")
-				(pinfunction "GPIO18_11")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "25")
-			(name "/ESP32 & SPI & UART/I2S_WS_LRCLK")
-			(class "Default")
-			(node
-				(ref "J55")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R17")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R38")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "31")
-				(pinfunction "GPIO00_31")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "26")
-			(name "/ESP32 & SPI & UART/LED_STRIP_DATA_CP_3V3")
-			(class "Default")
-			(node
-				(ref "U12")
-				(pin "35")
-				(pinfunction "GPIO38_35")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "27")
-			(name "/ESP32 & SPI & UART/LED_STRIP_DATA_P1_3V3")
-			(class "Default")
-			(node
-				(ref "U12")
-				(pin "27")
-				(pinfunction "GPIO21_27")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "2")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "28")
-			(name "/ESP32 & SPI & UART/LED_STRIP_DATA_P2_3V3")
-			(class "Default")
-			(node
-				(ref "U12")
-				(pin "20")
-				(pinfunction "GPIO14_20")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
-				(pin "9")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "29")
-			(name "/ESP32 & SPI & UART/MCP23017_INT_AB")
-			(class "Default")
-			(node
-				(ref "J22")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "39")
-				(pinfunction "GPIO42/MTMS_39")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "30")
-			(name "/ESP32 & SPI & UART/P1_TM1637_CLK")
-			(class "Default")
-			(node
-				(ref "R27")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "10")
-				(pinfunction "GPIO17_10")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "31")
-			(name "/ESP32 & SPI & UART/P1_TM1637_DIN")
-			(class "Default")
-			(node
-				(ref "R16")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "6")
-				(pinfunction "GPIO6_6")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "32")
-			(name "/ESP32 & SPI & UART/P2_TM1637_CLK")
-			(class "Default")
-			(node
-				(ref "R29")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "14")
-				(pinfunction "GPIO46_14")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "33")
-			(name "/ESP32 & SPI & UART/P2_TM1637_DIN")
-			(class "Default")
-			(node
-				(ref "R30")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "7")
-				(pinfunction "GPIO7_7")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "34")
-			(name "/ESP32 & SPI & UART/PASSIVE_BUZZER")
-			(class "Default")
-			(node
-				(ref "R1")
-				(pin "1")
-				(pinfunction "+_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "4")
-				(pinfunction "GPIO4_4")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "35")
-			(name "/ESP32 & SPI & UART/SPI_CS_MICRO_SD_CARD")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "16")
-				(pinfunction "GPIO10_16")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "36")
-			(name "/ESP32 & SPI & UART/SPI_MISO")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "5")
-				(pinfunction "Pin_5_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "19")
-				(pinfunction "GPIO13_19")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "37")
-			(name "/ESP32 & SPI & UART/SPI_MOSI")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "17")
-				(pinfunction "GPIO11_17")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "38")
-			(name "/ESP32 & SPI & UART/SPI_SCK")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "18")
-				(pinfunction "GPIO12_18")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "39")
-			(name "/ESP32 & SPI & UART/UART_RX")
-			(class "Default")
-			(node
-				(ref "R32")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "29")
-				(pinfunction "GPIO48_29")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "40")
-			(name "/ESP32 & SPI & UART/UART_TX")
-			(class "Default")
-			(node
-				(ref "R33")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "28")
-				(pinfunction "GPIO47_28")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "41")
-			(name "/HCSR-04/HC_SR04_ECHO_P1_LEFT_5V")
-			(class "Default")
-			(node
-				(ref "J71")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R19")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "42")
-			(name "/HCSR-04/HC_SR04_ECHO_P1_RIGHT_5V")
-			(class "Default")
-			(node
-				(ref "J72")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R19")
-				(pin "7")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "43")
-			(name "/HCSR-04/HC_SR04_ECHO_P2_LEFT_5V")
-			(class "Default")
-			(node
-				(ref "J75")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R20")
-				(pin "5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "44")
-			(name "/HCSR-04/HC_SR04_ECHO_P2_RIGHT_5V")
-			(class "Default")
-			(node
-				(ref "J78")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R21")
-				(pin "6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "45")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_BUTTON")
-			(class "Default")
-			(node
-				(ref "J26")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R13")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "7")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "46")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_BUTTON_MCP")
-			(class "Default")
-			(node
-				(ref "C27")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "20")
-				(pinfunction "Pin_20_20")
-				(pintype "passive")
-			)
-			(node
-				(ref "R13")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "47")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_DOWN")
-			(class "Default")
-			(node
-				(ref "J24")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R47")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "48")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_DOWN_MCP")
-			(class "Default")
-			(node
-				(ref "C39")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "16")
-				(pinfunction "Pin_16_16")
-				(pintype "passive")
-			)
-			(node
-				(ref "R47")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "49")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_LEFT")
-			(class "Default")
-			(node
-				(ref "J25")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R12")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "50")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_LEFT_MCP")
-			(class "Default")
-			(node
-				(ref "C26")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "18")
-				(pinfunction "Pin_18_18")
-				(pintype "passive")
-			)
-			(node
-				(ref "R12")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "51")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_RIGHT")
-			(class "Default")
-			(node
-				(ref "J23")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R37")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R43")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "52")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_RIGHT_MCP")
-			(class "Default")
-			(node
-				(ref "C37")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "14")
-				(pinfunction "Pin_14_14")
-				(pintype "passive")
-			)
-			(node
-				(ref "R43")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "53")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_UP")
-			(class "Default")
-			(node
-				(ref "J21")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R11")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "7")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "54")
-			(name "/I2C MCP23017 INPUTS/P1_JOYSTICK_UP_MCP")
-			(class "Default")
-			(node
-				(ref "C25")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "12")
-				(pinfunction "Pin_12_12")
-				(pintype "passive")
-			)
-			(node
-				(ref "R11")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "55")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_BUTTON")
-			(class "Default")
-			(node
-				(ref "J31")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R10")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "56")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_BUTTON_MCP")
-			(class "Default")
-			(node
-				(ref "C24")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "10")
-				(pinfunction "Pin_10_10")
-				(pintype "passive")
-			)
-			(node
-				(ref "R10")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "57")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_DOWN")
-			(class "Default")
-			(node
-				(ref "J29")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R41")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "58")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_DOWN_MCP")
-			(class "Default")
-			(node
-				(ref "C35")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "6")
-				(pinfunction "Pin_6_6")
-				(pintype "passive")
-			)
-			(node
-				(ref "R41")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "59")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_LEFT")
-			(class "Default")
-			(node
-				(ref "J30")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R28")
-				(pin "3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R46")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "60")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_LEFT_MCP")
-			(class "Default")
-			(node
-				(ref "C36")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "8")
-				(pinfunction "Pin_8_8")
-				(pintype "passive")
-			)
-			(node
-				(ref "R46")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "61")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_RIGHT")
-			(class "Default")
-			(node
-				(ref "J28")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R49")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R53")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "62")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_RIGHT_MCP")
-			(class "Default")
-			(node
-				(ref "C38")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "5")
-				(pinfunction "Pin_5_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "R53")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "63")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_UP")
-			(class "Default")
-			(node
-				(ref "J27")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R49")
-				(pin "3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R63")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "64")
-			(name "/I2C MCP23017 INPUTS/P2_JOYSTICK_UP_MCP")
-			(class "Default")
-			(node
-				(ref "C43")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "7")
-				(pinfunction "Pin_7_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "R63")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "65")
-			(name "/I2C MCP23017 INPUTS/SYSTEM_BUTTON")
-			(class "Default")
-			(node
-				(ref "J33")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R49")
-				(pin "5")
-				(pintype "passive")
-			)
-			(node
-				(ref "R65")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "66")
-			(name "/I2C MCP23017 INPUTS/SYSTEM_BUTTON_MCP")
-			(class "Default")
-			(node
-				(ref "C44")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J22")
-				(pin "9")
-				(pinfunction "Pin_9_9")
-				(pintype "passive")
-			)
-			(node
-				(ref "R65")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "68")
+			(code "67")
 			(name "/I2C Modules/I2C_SCL_5V_OUT")
 			(class "Default")
 			(node
@@ -10971,7 +10842,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "68")
 			(name "/I2C Modules/I2C_SDA_5V_OUT")
 			(class "Default")
 			(node
@@ -10987,7 +10858,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "69")
 			(name "/I2S/I2S_BCLK_OUT")
 			(class "Default")
 			(node
@@ -11003,7 +10874,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "70")
 			(name "/I2S/I2S_INMP441_DIN_OUT")
 			(class "Default")
 			(node
@@ -11019,7 +10890,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "71")
 			(name "/I2S/I2S_WS_LRCLK_OUT")
 			(class "Default")
 			(node
@@ -11035,77 +10906,7 @@
 			)
 		)
 		(net
-			(code "73")
-			(name "/Led Strips/5V")
-			(class "Default")
-			(node
-				(ref "BZ2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C17")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C4")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D7")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J2")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J55")
-				(pin "7")
-				(pinfunction "Pin_7_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U12")
-				(pin "21")
-				(pinfunction "5V_21")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U5")
-				(pin "13")
-				(pintype "input")
-			)
-			(node
-				(ref "U5")
-				(pin "14")
-				(pinfunction "VCC_14")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "74")
+			(code "72")
 			(name "/Led Strips/LED_STRIP_DATA_CP_5V")
 			(class "Default")
 			(node
@@ -11120,7 +10921,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "73")
 			(name "/Led Strips/LED_STRIP_DATA_P1_5V")
 			(class "Default")
 			(node
@@ -11135,7 +10936,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "74")
 			(name "/Led Strips/LED_STRIP_DATA_P2_5V")
 			(class "Default")
 			(node
@@ -11150,7 +10951,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "75")
 			(name "/TM1637/CP_TM1637_CLK_OUT")
 			(class "Default")
 			(node
@@ -11166,7 +10967,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "76")
 			(name "/TM1637/CP_TM1637_DIN_OUT")
 			(class "Default")
 			(node
@@ -11182,7 +10983,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "77")
 			(name "/TM1637/P1_TM1637_CLK_OUT")
 			(class "Default")
 			(node
@@ -11198,7 +10999,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "78")
 			(name "/TM1637/P1_TM1637_DIN_OUT")
 			(class "Default")
 			(node
@@ -11214,7 +11015,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "79")
 			(name "/TM1637/P2_TM1637_CLK_OUT")
 			(class "Default")
 			(node
@@ -11230,7 +11031,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "80")
 			(name "/TM1637/P2_TM1637_DIN_OUT")
 			(class "Default")
 			(node
@@ -11246,7 +11047,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "82")
 			(name "GND")
 			(class "Default")
 			(node
@@ -11330,14 +11131,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C5")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "D1")
 				(pin "1")
-				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node
@@ -11480,8 +11275,8 @@
 			)
 			(node
 				(ref "Q4")
-				(pin "2")
-				(pinfunction "E_2")
+				(pin "1")
+				(pinfunction "E_1")
 				(pintype "passive")
 			)
 			(node
@@ -11501,7 +11296,7 @@
 			)
 			(node
 				(ref "R21")
-				(pin "2")
+				(pin "8")
 				(pintype "passive")
 			)
 			(node
@@ -11556,13 +11351,12 @@
 			)
 		)
 		(net
-			(code "84")
-			(name "Net-(D1-A)")
+			(code "83")
+			(name "Net-(D1-Pad2)")
 			(class "Default")
 			(node
 				(ref "D1")
 				(pin "2")
-				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -11572,7 +11366,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "84")
 			(name "Net-(D7-A)")
 			(class "Default")
 			(node
@@ -11594,7 +11388,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "87")
 			(name "Net-(J15-Pin_1)")
 			(class "Default")
 			(node
@@ -11610,7 +11404,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "88")
 			(name "Net-(J16-Pin_1)")
 			(class "Default")
 			(node
@@ -11626,7 +11420,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "89")
 			(name "Net-(J48-Pin_1)")
 			(class "Default")
 			(node
@@ -11642,7 +11436,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "90")
 			(name "Net-(J49-Pin_1)")
 			(class "Default")
 			(node
@@ -11658,7 +11452,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "91")
 			(name "Net-(J51-Pin_1)")
 			(class "Default")
 			(node
@@ -11674,7 +11468,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "92")
 			(name "Net-(J52-Pin_1)")
 			(class "Default")
 			(node
@@ -11690,7 +11484,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "93")
 			(name "Net-(J63-Pin_1)")
 			(class "Default")
 			(node
@@ -11706,13 +11500,13 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "94")
 			(name "Net-(Q4-B)")
 			(class "Default")
 			(node
 				(ref "Q4")
-				(pin "1")
-				(pinfunction "B_1")
+				(pin "2")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -11723,7 +11517,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "95")
 			(name "Net-(R19-Pad3)")
 			(class "Default")
 			(node
@@ -11733,12 +11527,12 @@
 			)
 			(node
 				(ref "R19")
-				(pin "4")
+				(pin "6")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "97")
+			(code "96")
 			(name "Net-(R20-Pad1)")
 			(class "Default")
 			(node
@@ -11748,12 +11542,12 @@
 			)
 			(node
 				(ref "R20")
-				(pin "6")
+				(pin "4")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "98")
+			(code "97")
 			(name "Net-(R20-Pad7)")
 			(class "Default")
 			(node
@@ -11763,17 +11557,17 @@
 			)
 			(node
 				(ref "R21")
-				(pin "8")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "99")
-			(name "Net-(R21-Pad4)")
+			(code "98")
+			(name "Net-(R21-Pad6)")
 			(class "Default")
 			(node
 				(ref "R21")
-				(pin "4")
+				(pin "6")
 				(pintype "passive")
 			)
 			(node
@@ -11783,7 +11577,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "106")
 			(name "unconnected-(J9-Pin_5-Pad5)")
 			(class "Default")
 			(node
@@ -11794,7 +11588,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "107")
 			(name "unconnected-(J9-Pin_6-Pad6)")
 			(class "Default")
 			(node
@@ -11805,7 +11599,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "108")
 			(name "unconnected-(J10-Pin_2-Pad2)")
 			(class "Default")
 			(node
@@ -11816,7 +11610,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "112")
 			(name "unconnected-(J17-Pin_5-Pad5)")
 			(class "Default")
 			(node
@@ -11827,7 +11621,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "113")
 			(name "unconnected-(J17-Pin_6-Pad6)")
 			(class "Default")
 			(node
@@ -11838,7 +11632,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "114")
 			(name "unconnected-(J22-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -11849,7 +11643,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "116")
 			(name "unconnected-(J55-Pin_4-Pad4)")
 			(class "Default")
 			(node
@@ -11860,17 +11654,7 @@
 			)
 		)
 		(net
-			(code "120")
-			(name "unconnected-(R49-Pad2)")
-			(class "Default")
-			(node
-				(ref "R49")
-				(pin "2")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "121")
+			(code "119")
 			(name "unconnected-(R49-Pad7)")
 			(class "Default")
 			(node
@@ -11880,7 +11664,17 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "120")
+			(name "unconnected-(R49-Pad8)")
+			(class "Default")
+			(node
+				(ref "R49")
+				(pin "8")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "121")
 			(name "unconnected-(U5-Pad11)")
 			(class "Default")
 			(node
@@ -11890,7 +11684,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "122")
 			(name "unconnected-(U5-Pad12)")
 			(class "Default")
 			(node
@@ -11900,7 +11694,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "123")
 			(name "unconnected-(U12-3V3-Pad1)")
 			(class "Default")
 			(node
@@ -11911,7 +11705,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "124")
 			(name "unconnected-(U12-3V3-Pad2)")
 			(class "Default")
 			(node
@@ -11922,7 +11716,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "125")
 			(name "unconnected-(U12-EN{slash}RESET-Pad3)")
 			(class "Default")
 			(node
@@ -11933,7 +11727,29 @@
 			)
 		)
 		(net
+			(code "126")
+			(name "unconnected-(U12-GPIO00-Pad31)")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "31")
+				(pinfunction "GPIO00_31")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
 			(code "127")
+			(name "unconnected-(U12-GPIO3-Pad13)")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "13")
+				(pinfunction "GPIO3_13")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "128")
 			(name "unconnected-(U12-GPIO19-Pad25)")
 			(class "Default")
 			(node
@@ -11944,7 +11760,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "129")
 			(name "unconnected-(U12-GPIO20-Pad26)")
 			(class "Default")
 			(node
@@ -11955,7 +11771,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "130")
 			(name "unconnected-(U12-GPIO35-Pad32)")
 			(class "Default")
 			(node
@@ -11966,7 +11782,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "131")
 			(name "unconnected-(U12-GPIO36-Pad33)")
 			(class "Default")
 			(node
@@ -11977,7 +11793,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "132")
 			(name "unconnected-(U12-GPIO37-Pad34)")
 			(class "Default")
 			(node
@@ -11988,7 +11804,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "133")
 			(name "unconnected-(U12-GPIO43{slash}U0TXD-Pad43)")
 			(class "Default")
 			(node
@@ -11999,7 +11815,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "134")
 			(name "unconnected-(U12-GPIO44{slash}U0RXD-Pad42)")
 			(class "Default")
 			(node

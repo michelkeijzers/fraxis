@@ -38,9 +38,3 @@ Main reason:
 ## Consequences
 
 None.
-
-## See also
-
-- [HC-SR04 MODULES](Modules.md)
-- [HC-SR04 ENCLOSURE LOCATION](../../../2%20Hardware/Modules/HC-SR04/EnclosureLocation.md)
-- [ESP32 S3 PIN SELECTIONS](../../../2%20Hardware/CorePcb/MicroController/PinSelection.md)

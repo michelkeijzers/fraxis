@@ -136,10 +136,3 @@
 |         |          |                |                              |                                 |
 |         |          |                |                              |                                 |
 |         |          |                |                              |                                 |
-
-## See also
-
-- [CURRENT STORY](../Todo.md)
-- [Project Sizes](ProjectHistory.md)
-- [Modules](../3%20Software/Framework/Modules.md)
-- [TOOLS (CODE ANALYZERS & METRICS)](Tools.md)

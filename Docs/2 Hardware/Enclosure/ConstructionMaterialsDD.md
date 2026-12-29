@@ -41,9 +41,3 @@ Option 3.
 ## Consequences
 
 See [Wood Selection DD](WoodSelectionDD.md).
-
-## See also
-
-- [ENCLOSURE PAINTING](PaintingDD.md)
-- [ENCLOSURE - DIFFUSER DD](DiffuserDD.md)
-- [ENCLOSURE OPENING](Opening.md)

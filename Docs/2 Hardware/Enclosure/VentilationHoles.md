@@ -6,7 +6,7 @@ Finding out places/sizes of ventilation holes.
 
 ## Background
 
-Mostly the power adapter, but also the MAX98357A amplifier and ESP32 can generate some heat.
+Mostly the power adapter, but also the MAX53987A amplifier and ESP32 can generate some heat.
 
 ## Options
 
@@ -34,9 +34,3 @@ Therefore holes will be drilled in:
 
 - The system will be about 1 cm higher due to the rubber feet.
 - A fan is not needed.
-
-## See also
-
-- [ENCLOSURE TOP VIEW](TopView.md)
-- [Main Power Board PCB](../MainPower/BoardPcb.md)
-- [POWER ADAPTER](../MainPower/PowerAdapterCurrentUsage.md)

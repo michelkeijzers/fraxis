@@ -27,10 +27,3 @@ Line Counts including comments and blanks (at end of month).
 | Unit Tests |       | 4406 | 4454 | 
 | ---        |       |----- | ---  | --- | --- | -- |
 | **TOTAL**  |       |42505 |40648 |23430|17483|12811 | 10798 |
-
-## See also
-
-- [Modules](../3%20Software/Framework/Modules.md)
-- [TOOLS (CODE ANALYZERS & METRICS)](Tools.md)
-- [SHORT TERM](TodoList.md)
-- [CURRENT STORY](../Todo.md)
