@@ -16,7 +16,7 @@ namespace M50::Ws28xx
 
 namespace M70::Components
 {
-    /// @brief: GDI Led strips class
+    /// @brief: GDI Led strips class, also draws the two 16x16 LED matrices.
     /// @details: To prevent during an update (at 60 FPS typically) to create a SolidBrush for every 
     /// LED (360 time 60 = 21,600), a fixed set of brushes will be created.
     /// These brushes will have RGB values with one of the following values:
@@ -31,19 +31,36 @@ namespace M70::Components
     public:
         GdiLedStrips(
             uint16_t x,
-            uint16_t y);
+            uint16_t y,
+            uint16_t matrixPlayer1X,
+            uint16_t matrixPlayer1Y,
+            uint16_t matrixPlayer2X,
+            uint16_t matrixPlayer2Y);
 
         ~GdiLedStrips();
 
         M50::Ws28xx::IWs28xxDeviceModel& GetDeviceModel();
 
-        void SetDeviceModel(
-            M50::Ws28xx::IWs28xxDeviceModel& deviceModel);
+        void SetDeviceModels(
+            M50::Ws28xx::IWs28xxDeviceModel& deviceModel,
+            M50::Ws28xx::IWs28xxDeviceModel& matrixPlayer1DeviceModel,
+            M50::Ws28xx::IWs28xxDeviceModel& matrixPlayer2DeviceModel);
 
         void Update(
             HDC* hdc);
 
     private:
+        struct Matrix
+        {
+            uint16_t x;
+            uint16_t y;
+            M50::Ws28xx::IWs28xxDeviceModel* deviceModel;
+        };
+
+        static constexpr uint8_t MATRIX_SIZE = 16; // leds per row/column
+
+        static constexpr uint16_t MATRIX_CELL_SIZE = 12; // pixels per led
+
         static constexpr uint8_t LEVELS[15] = { // NOSONAR: No strings (?)
             0, 4, 8, 16, 32, 48, 64, 80, 96, 112, 128, 160, 192, 224, 255
         };
@@ -52,6 +69,10 @@ namespace M70::Components
             uint16_t value) const;
 
         void CreateBrushes();
+
+        void DrawMatrix(
+            HDC* hdc,
+            const Matrix& matrix);
 
         HBRUSH& FindBrush(
             uint8_t red,
@@ -74,5 +95,7 @@ namespace M70::Components
         HBRUSH _ledBackgroundBrush;
 
         M50::Ws28xx::IWs28xxDeviceModel* _deviceModel;
+
+        std::array<Matrix, 2> _matrices;
     };
 }

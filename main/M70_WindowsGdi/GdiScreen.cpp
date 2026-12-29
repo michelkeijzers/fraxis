@@ -57,6 +57,11 @@ namespace M70
     const int LED_STRIPS_X = DEVICE_X + 20;
     const int LED_STRIPS_Y = DEVICE_Y + 70;
 
+    const int LED_MATRIX_PLAYER_1_X = DEVICE_X + 110;
+    const int LED_MATRIX_PLAYER_1_Y = DEVICE_Y + 180;
+    const int LED_MATRIX_PLAYER_2_X = DEVICE_X + 300;
+    const int LED_MATRIX_PLAYER_2_Y = DEVICE_Y + 180;
+
     GdiScreen::GdiScreen(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M90::Assert::IAssert& assert)
@@ -112,8 +117,12 @@ namespace M70
             _gdiTm1637Player2(false, D(SEVEN_DIGITS_DISPLAY_PLAYER2_X),
                 D(SEVEN_DIGITS_DISPLAY_PLAYER2_Y)),
             _gdiLedStrips(
-                D(LED_STRIPS_X), 
-                D(LED_STRIPS_Y)),
+                D(LED_STRIPS_X),
+                D(LED_STRIPS_Y),
+                D(LED_MATRIX_PLAYER_1_X),
+                D(LED_MATRIX_PLAYER_1_Y),
+                D(LED_MATRIX_PLAYER_2_X),
+                D(LED_MATRIX_PLAYER_2_Y)),
             _gdiPauseLed(
                 assert,
                 "Pause", 
@@ -168,10 +177,15 @@ namespace M70
         M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
+        M50::Ws28xx::IWs28xxDeviceModel& matrixPlayer1DeviceModel,
+        M50::Ws28xx::IWs28xxDeviceModel& matrixPlayer2DeviceModel,
         M50::SevenSegmentsDisplays::Tm1637DeviceModelArray& tm1637DeviceModelArray)
     {
         _gdiLcd2004.SetDeviceModel(lcd2004DeviceModel);
-        _gdiLedStrips.SetDeviceModel(ws28xxDeviceModel);
+        _gdiLedStrips.SetDeviceModels(
+            ws28xxDeviceModel,
+            matrixPlayer1DeviceModel,
+            matrixPlayer2DeviceModel);
         _gdiPauseLed.SetDeviceModel(mcp23017DeviceModel);
         _gdiSelectLed.SetDeviceModel(mcp23017DeviceModel);
         _gdiSetupLed.SetDeviceModel(mcp23017DeviceModel);

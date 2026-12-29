@@ -112,19 +112,20 @@ namespace M20::Applications
             brightness);
     }
 
-    void Send::Pixel(uint8_t x, uint8_t y, uint8_t red, uint8_t green,
+    void Send::Pixel(M30::Types::ELedPanelId panelId,
+                     uint8_t x, uint8_t y, uint8_t red, uint8_t green,
                      uint8_t blue)
     {
         _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
                              _queueWriters, "_queueWriters");
-        _queueWriters->GetLedStripsQueueWriter().SendPixel(x, y, red, green,
-                                                           blue);
+        _queueWriters->GetLedStripsQueueWriter().SendPixel(
+            panelId, x, y, red, green, blue);
     }
 
-    void Send::FrameReady()
+    void Send::FrameReady(M30::Types::ELedPanelId panelId)
     {
         _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
                              _queueWriters, "_queueWriters");
-        _queueWriters->GetLedStripsQueueWriter().SendFrameReady();
+        _queueWriters->GetLedStripsQueueWriter().SendFrameReady(panelId);
     }
 } // namespace M20::Applications

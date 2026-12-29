@@ -8,6 +8,7 @@
 #include "Color.hpp"
 #include "Position.hpp"
 #include "../Queue.hpp"
+#include "../Types.hpp"
 
 namespace M81::RtosQueue
 {
@@ -59,6 +60,7 @@ namespace M30::LedStrips
                 } brightness;
                 struct
                 {
+                    M30::Types::ELedPanelId panelId;
                     uint8_t xPosition;
                     uint8_t yPosition;
                     uint8_t red;
@@ -68,11 +70,12 @@ namespace M30::LedStrips
 
                 struct
                 {
-                    // No parameters
+                    M30::Types::ELedPanelId panelId;
                 } frameReady;
             };
         };
 
+        /// @brief One frame has 872 pixel messages and 3 FrameReady messages.
         constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 1000;
         constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);    
     };

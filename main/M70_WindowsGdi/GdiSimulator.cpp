@@ -74,7 +74,12 @@ int APIENTRY wWinMain(
     _gdiScreen->SetDeviceModels(
         context.GetI2cContext().GetLcd2004DeviceModel(),
         context.GetI2cContext().GetMcp23017DeviceModel(),
-        context.GetLedStripsContext().GetWs28xxDeviceModel(),
+        context.GetLedStripsContext().GetWs28xxDeviceModel(
+            M00::DeviceSettings::LED_PANEL_STRIPS_5X72),
+        context.GetLedStripsContext().GetWs28xxDeviceModel(
+            M00::DeviceSettings::LED_PANEL_MATRIX_PLAYER_1),
+        context.GetLedStripsContext().GetWs28xxDeviceModel(
+            M00::DeviceSettings::LED_PANEL_MATRIX_PLAYER_2),
         context.GetSevenSegmentsDisplaysContext().GetTm1637DeviceModels());
     _gdiScreen->SetDeviceDrivers(context.GetI2cContext().GetMcp23017DeviceDriver());
 

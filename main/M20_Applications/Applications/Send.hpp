@@ -6,6 +6,7 @@
 #pragma once
 
 #include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
+#include "../../M30_Messages/Types.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include <cstdint>
 #include <string>
@@ -79,12 +80,14 @@ namespace M20::Applications
 
         /// @defgroup LedStrips @{
 
+        /// @brief Sets the brightness for all LED panels.
         void LedStripsBrightness(uint8_t brightness);
 
-        void Pixel(uint8_t x_position, uint8_t y_position, uint8_t red,
+        void Pixel(M30::Types::ELedPanelId panelId,
+                   uint8_t x_position, uint8_t y_position, uint8_t red,
                    uint8_t green, uint8_t blue);
 
-        void FrameReady();
+        void FrameReady(M30::Types::ELedPanelId panelId);
 
         /// @} LedStrips
 

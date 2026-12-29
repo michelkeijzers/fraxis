@@ -61,19 +61,30 @@ namespace M24::AutoRun
 
         if (_step % 16 == 0)
         {
-            for (uint8_t x = 0; x < 72; x++)
-            {
-                for (uint8_t y = 0; y < 5; y++)
+            const auto fillPanel =
+                [this, &send](M30::Types::ELedPanelId panelId,
+                              uint8_t width,
+                              uint8_t height)
                 {
-                    send.Pixel(
-                        x,
-                        y,
-                        static_cast<uint8_t>(GetRandom().GetNext() % 255),
-                        static_cast<uint8_t>(GetRandom().GetNext() % 255),
-                        static_cast<uint8_t>(GetRandom().GetNext() % 255));
-                }
-            }
-            send.FrameReady();
+                    for (uint8_t x = 0; x < width; x++)
+                    {
+                        for (uint8_t y = 0; y < height; y++)
+                        {
+                            send.Pixel(
+                                panelId,
+                                x,
+                                y,
+                                static_cast<uint8_t>(GetRandom().GetNext() % 255),
+                                static_cast<uint8_t>(GetRandom().GetNext() % 255),
+                                static_cast<uint8_t>(GetRandom().GetNext() % 255));
+                        }
+                    }
+                    send.FrameReady(panelId);
+                };
+            using PanelId = M30::Types::ELedPanelId;
+            fillPanel(PanelId::Strips5x72, 72, 5);
+            fillPanel(PanelId::MatrixPlayer1, 16, 16);
+            fillPanel(PanelId::MatrixPlayer2, 16, 16);
         }
 
         _player1++;

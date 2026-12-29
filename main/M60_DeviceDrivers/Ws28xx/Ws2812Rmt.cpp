@@ -12,11 +12,13 @@ namespace M60::Ws28xx
     Ws2812Rmt::Ws2812Rmt(
         M90::Assert::IAssert& assert,
         uint8_t pin,
+        uint8_t rmtChannel,
         uint16_t led_count,
         M80::RmtService::IRmtService& rmtService)
     :
         _assert(assert),
         _pin(pin),
+        _rmtChannel(rmtChannel),
         _led_count(led_count),
         _rmtService(rmtService)
     {
@@ -27,13 +29,13 @@ namespace M60::Ws28xx
     {
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask, 
-            _rmtService.DelEncoder(),
+            _rmtService.DelEncoder(_rmtChannel),
             ESP_OK, 
             "Failed to delete RMT encoder");
 
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask, 
-            _rmtService.DelChannel(),
+            _rmtService.DelChannel(_rmtChannel),
             ESP_OK,
             "Failed to delete RMT channel");
     }
@@ -43,11 +45,14 @@ namespace M60::Ws28xx
         using enum M30::Types::ETaskId;
 
         _assert.Equals(
-            LedStripsTask, _rmtService.NewTxChannel(_pin), ESP_OK, "Failed to create RMT channel");
+            LedStripsTask, _rmtService.NewTxChannel(_rmtChannel, _pin), ESP_OK,
+            "Failed to create RMT channel");
         _assert.Equals(
-            LedStripsTask, _rmtService.Enable(), ESP_OK, "Failed to enable RMT");
+            LedStripsTask, _rmtService.Enable(_rmtChannel), ESP_OK,
+            "Failed to enable RMT");
         _assert.Equals(
-            LedStripsTask, _rmtService.NewSimpleEncoder(), ESP_OK, "Failed to create RMT encoder");
+            LedStripsTask, _rmtService.NewSimpleEncoder(_rmtChannel), ESP_OK,
+            "Failed to create RMT encoder");
     }
 
     void Ws2812Rmt::Send(
@@ -104,13 +109,15 @@ namespace M60::Ws28xx
 
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask,
-            _rmtService.Transmit(symbols, symbolCount * sizeof(rmt_symbol_word_t)),
+            _rmtService.Transmit(
+                _rmtChannel, symbols,
+                symbolCount * sizeof(rmt_symbol_word_t)),
             ESP_OK,
             "Failed to transmit symbols");
 
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask,
-            _rmtService.TxWaitAllDone(),
+            _rmtService.TxWaitAllDone(_rmtChannel),
             ESP_OK,
             "Failed to wait for transmission to complete");
     }

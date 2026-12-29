@@ -10,6 +10,7 @@
 #include "../../M30_Messages/LedStrips/Color.hpp"
 #include "../../M30_Messages/LedStrips/Position.hpp"
 #include "../../M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
+#include <array>
 #include <cstdint>
 
 namespace M50::Ws28xx
@@ -27,14 +28,24 @@ namespace M40::LedStrips
     class LedStripsDomainModel : public DomainModel
     {
     public:
+        static constexpr uint8_t NUMBER_OF_LED_PANELS =
+            static_cast<uint8_t>(M30::Types::ELedPanelId::Last);
+
         static constexpr uint8_t NUMBER_OF_LED_STRIPS = 5;
  
         static constexpr uint8_t NUMBER_OF_LEDS_PER_LED_STRIP = 72;
         
         static constexpr uint16_t NUMBER_OF_LEDS = NUMBER_OF_LED_STRIPS * NUMBER_OF_LEDS_PER_LED_STRIP;
 
+        static constexpr uint8_t LED_MATRIX_SIZE = 16;
+
+        static constexpr uint16_t LED_MATRIX_NUMBER_OF_LEDS =
+            LED_MATRIX_SIZE * LED_MATRIX_SIZE;
+
         explicit LedStripsDomainModel(
-            M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
+            std::array<
+                M50::Ws28xx::IWs28xxDeviceModel*,
+                NUMBER_OF_LED_PANELS> ws28xxDeviceModels,
             M50::IDeviceModel& deviceModel,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
@@ -54,16 +65,21 @@ namespace M40::LedStrips
 
         ~LedStripsDomainModel() override = default;
 
-        M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel();
+        M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel(
+            M30::Types::ELedPanelId panelId =
+                M30::Types::ELedPanelId::Strips5x72);
     
+        /// @brief Sets the brightness for all LED panels.
         void SetBrightness(
             uint8_t brightness);
         
         void SetPixel(
+            M30::Types::ELedPanelId panelId,
             M30::LedStrips::Position position,
             M30::LedStrips::Color color);
         
-        void SetFrameReady();
+        void SetFrameReady(
+            M30::Types::ELedPanelId panelId);
 
         [[nodiscard]] M30::Types::ELedStripsOrientation GetOrientation() const;
 
@@ -72,7 +88,8 @@ namespace M40::LedStrips
             M30::LedStrips::Position& position) const;
 
         uint16_t GetDeviceModelLedIndex(
-            M30::LedStrips::Position& position) const;
+            M30::Types::ELedPanelId panelId,
+            const M30::LedStrips::Position& position) const;
 
         // NOLINTNEXTLINE cppcoreguidelines-avoid-c-arrays
         M30::LedStrips::Color 
@@ -80,7 +97,9 @@ namespace M40::LedStrips
     
         M30::Types::ELedStripsOrientation _orientation;
 
-        M50::Ws28xx::IWs28xxDeviceModel& _ws28xxDeviceModel;
+        std::array<
+            M50::Ws28xx::IWs28xxDeviceModel*,
+            NUMBER_OF_LED_PANELS> _ws28xxDeviceModels;
 
         M90::Algorithm::IAlgorithm& _algorithm;
     };

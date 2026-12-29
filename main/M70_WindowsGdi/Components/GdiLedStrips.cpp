@@ -18,9 +18,21 @@ namespace M70::Components
 
     GdiLedStrips::GdiLedStrips(
         uint16_t x,
-        uint16_t y)
+        uint16_t y,
+        uint16_t matrixPlayer1X,
+        uint16_t matrixPlayer1Y,
+        uint16_t matrixPlayer2X,
+        uint16_t matrixPlayer2Y)
         : _x(x),
-        _y(y)
+        _y(y),
+        _ledBrushes{},
+        _ledBackgroundBrush(nullptr),
+        _deviceModel(nullptr),
+        _matrices
+        {{
+            Matrix{ matrixPlayer1X, matrixPlayer1Y, nullptr },
+            Matrix{ matrixPlayer2X, matrixPlayer2Y, nullptr }
+        }}
     {
         _ledBackgroundBrush = CreateSolidBrush(RGB(64, 64, 64));
         CreateBrushes();
@@ -41,10 +53,14 @@ namespace M70::Components
         return *_deviceModel;
     }
 
-    void GdiLedStrips::SetDeviceModel(
-        M50::Ws28xx::IWs28xxDeviceModel& deviceModel)
+    void GdiLedStrips::SetDeviceModels(
+        M50::Ws28xx::IWs28xxDeviceModel& deviceModel,
+        M50::Ws28xx::IWs28xxDeviceModel& matrixPlayer1DeviceModel,
+        M50::Ws28xx::IWs28xxDeviceModel& matrixPlayer2DeviceModel)
     {
         _deviceModel = &deviceModel;
+        _matrices[0].deviceModel = &matrixPlayer1DeviceModel;
+        _matrices[1].deviceModel = &matrixPlayer2DeviceModel;
     }
 
     void GdiLedStrips::CreateBrushes()
@@ -130,6 +146,69 @@ namespace M70::Components
             Ellipse(*hdc, cx - radius, cy - radius, cx + radius, cy + radius);
 
             // cleanup
+            SelectObject(*hdc, oldBrush);
+        }
+
+        for (const Matrix& matrix : _matrices)
+        {
+            DrawMatrix(hdc, matrix);
+        }
+    }
+
+    /// @brief Draws one 16x16 LED matrix.
+    /// @details Row y = 0 is at the bottom. Each row is serpentine (zigzag).
+    void GdiLedStrips::DrawMatrix(
+        HDC* hdc,
+        const Matrix& matrix)
+    {
+        if (matrix.deviceModel == nullptr)
+        {
+            return;
+        }
+
+        const LONG size = static_cast<LONG>(MATRIX_SIZE) *
+            static_cast<LONG>(MATRIX_CELL_SIZE);
+        RECT background{
+            static_cast<LONG>(matrix.x) - 4,
+            static_cast<LONG>(matrix.y) - 4,
+            static_cast<LONG>(matrix.x) + size + 4,
+            static_cast<LONG>(matrix.y) + size + 4 };
+        FillRect(*hdc, &background, _ledBackgroundBrush);
+
+        const auto* leds = matrix.deviceModel->GetLeds();
+        if (leds == nullptr)
+        {
+            return;
+        }
+
+        const uint16_t numberOfLeds = std::min<uint16_t>(
+            matrix.deviceModel->GetNumberOfLeds(),
+            static_cast<uint16_t>(MATRIX_SIZE) * MATRIX_SIZE);
+        for (uint16_t ledIndex = 0; ledIndex < numberOfLeds; ledIndex++)
+        {
+            const uint8_t row = static_cast<uint8_t>(ledIndex / MATRIX_SIZE);
+            const uint8_t positionInRow =
+                static_cast<uint8_t>(ledIndex % MATRIX_SIZE);
+            const uint8_t x = (row % 2 == 0)
+                ? positionInRow
+                : static_cast<uint8_t>(MATRIX_SIZE - 1 - positionInRow);
+            const uint8_t y = static_cast<uint8_t>(MATRIX_SIZE - 1 - row);
+            const auto& led = leds[ledIndex];
+
+            HBRUSH& brushLed = FindBrush(led.red, led.green, led.blue);
+            const auto oldBrush = (HBRUSH)SelectObject(*hdc, brushLed);
+
+            const int left = static_cast<int>(matrix.x) +
+                static_cast<int>(x) * static_cast<int>(MATRIX_CELL_SIZE);
+            const int top = static_cast<int>(matrix.y) +
+                static_cast<int>(y) * static_cast<int>(MATRIX_CELL_SIZE);
+            Ellipse(
+                *hdc,
+                left + 1,
+                top + 1,
+                left + static_cast<int>(MATRIX_CELL_SIZE) - 1,
+                top + static_cast<int>(MATRIX_CELL_SIZE) - 1);
+
             SelectObject(*hdc, oldBrush);
         }
     }

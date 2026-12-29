@@ -5,7 +5,9 @@
 
 #pragma once
 
+#include "../../M00_System/DeviceSettings.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
+#include <array>
 #include <memory>
 
 namespace M81::RtosQueue
@@ -54,8 +56,7 @@ namespace M80::RmtService
     class Rmt;
 } // namespace M80::RmtService
 
-/// @brief Led strips context.
-/// @rema
+/// @brief Led strips context, holding the strips and both 16x16 matrices.
 namespace M10::LedStrips
 {
 using M00::Tasks::LedStripsTask;
@@ -94,24 +95,32 @@ class LedStripsContext
 
         void SetModel(std::unique_ptr<M40::LedStrips::LedStripsDomainModel> model);
 
-        // Device model
+        // Device models, one per LED panel (strips 5x72, matrix player 1, matrix player 2)
 
-        M50::IDeviceModel& GetDeviceModel();
+        M50::IDeviceModel& GetDeviceModel(
+            uint8_t panelIndex = M00::DeviceSettings::LED_PANEL_STRIPS_5X72);
 
-        M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel();
+        M50::Ws28xx::IWs28xxDeviceModel& GetWs28xxDeviceModel(
+            uint8_t panelIndex = M00::DeviceSettings::LED_PANEL_STRIPS_5X72);
 
         void SetDeviceModel(
+            uint8_t panelIndex,
             std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> deviceModel);
 
-        // Device driver
+        // Device drivers, one per LED panel
 
-        M60::Ws28xx::Ws2812Rmt& GetWs2812Rmt();
+        M60::Ws28xx::Ws2812Rmt& GetWs2812Rmt(
+            uint8_t panelIndex = M00::DeviceSettings::LED_PANEL_STRIPS_5X72);
 
-        void SetWs2812Rmt(std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt);
+        void SetWs2812Rmt(
+            uint8_t panelIndex,
+            std::unique_ptr<M60::Ws28xx::Ws2812Rmt> ws2812Rmt);
 
-        M60::Ws28xx::IWs28xxDeviceDriver& GetDeviceDriver();
+        M60::Ws28xx::IWs28xxDeviceDriver& GetDeviceDriver(
+            uint8_t panelIndex = M00::DeviceSettings::LED_PANEL_STRIPS_5X72);
 
         void SetDeviceDriver(
+            uint8_t panelIndex,
             std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> deviceDriver);
 
         // Drivers delegate
@@ -140,15 +149,18 @@ class LedStripsContext
 
         std::unique_ptr<M40::LedStrips::LedStripsDomainModel> _model;
 
-        // Device model
+        // Device models
 
-        std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel> _deviceModel;
+        std::array<std::unique_ptr<M50::Ws28xx::Ws28xxDeviceModel>,
+            M00::DeviceSettings::NUMBER_OF_LED_PANELS> _deviceModels;
 
-        // Device driver
+        // Device drivers
 
-        std::unique_ptr<M60::Ws28xx::Ws2812Rmt> _ws2812Rmt;
+        std::array<std::unique_ptr<M60::Ws28xx::Ws2812Rmt>,
+            M00::DeviceSettings::NUMBER_OF_LED_PANELS> _ws2812Rmts;
 
-        std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver> _deviceDriver;
+        std::array<std::unique_ptr<M60::Ws28xx::Ws28xxDeviceDriver>,
+            M00::DeviceSettings::NUMBER_OF_LED_PANELS> _deviceDrivers;
 
         // Drivers delegate
 
