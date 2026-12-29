@@ -36,3 +36,9 @@ An PCF8574 LCD I2C module will be used to prevent using too many ESP32 pins.
 ## Consequences
 
 Slightly bigger enclosure size.
+
+## See also
+
+- [I2C Channel Collision](../../CorePcb/I2c/Channels.md)
+- [ESP32 S3 PIN SELECTIONS](../../CorePcb/MicroController/PinSelection.md)
+- [Main Power Board PCB](../../MainPower/BoardPcb.md)

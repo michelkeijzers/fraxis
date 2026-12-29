@@ -51,7 +51,7 @@ package "Context" as ContextPackage
     class DomainModelsContext
     {
         + DomainsModelsContext()
-        + Set(\n Displays displays, \n IoPins ioPins, \n LedStrips ledStrips, \n MicroSdCard microSdCard, \n Inmp1441 microphone, Max53987a dac, Buzzer buzzer)
+        + Set(\n Displays displays, \n IoPins ioPins, \n LedStrips ledStrips, \n MicroSdCard microSdCard, \n Inmp1441 microphone, MAX98357A dac, Buzzer buzzer)
         + GetLcd2004 : Lcd2004&
         + GetTm1637CentralPanel : Tm1637& 
         + GetTm1637Player1 : Tm1637&
@@ -60,7 +60,7 @@ package "Context" as ContextPackage
         + GetLedStrips() : LedStrips& 
         + GetMicroSdCard() : MicroSdCard&
         + GetMicrophone() : Inmp1441&
-        + GetDac() : Max53987a&
+        + GetDac() : MAX98357A&
         + GetBuzzer() : Buzzer&
 
         - Lcd2004 _lcd2004
@@ -71,7 +71,7 @@ package "Context" as ContextPackage
         - LedStrips _ledStrips
         - MicroSdCard _microSdCard
         - Inmp1441 _microphone
-        - Max53987a _dac
+        - MAX98357A _dac
         - Buzzer _buzzer
     }
 
@@ -107,7 +107,7 @@ package "Context" as ContextPackage
     {
         + DeviceDriversContext()
         + Set(\nI2cDeviceDriver i2cDeviceDriver, \nSpiDeviceDriver spiDeviceDriver, \nLcd2004Driver lcd2004Driver, \nMcp23017Driver mcpDriver,\nTm1637Driver tm1637DriverCentralPanel,\nTm1637Driver tm1637DriverPlayer1,\nTm1637Driver tm1637DriverPlayer2,
-            Ws28xxDriver> ws28xxDriver, \nMicroSdCardDeviceDriver microDeviceDriver, \nAudioDeviceDriver audioDeviceDriver, \nInmp1441DeviceDriver microphoneDeviceDriver, \nMax53987aDeviceDriver dacDeviceDriver, \nBuzzerDeviceDriver buzzerDeviceDriver)
+            Ws28xxDriver> ws28xxDriver, \nMicroSdCardDeviceDriver microDeviceDriver, \nAudioDeviceDriver audioDeviceDriver, \nInmp1441DeviceDriver microphoneDeviceDriver, \nMAX98357ADeviceDriver dacDeviceDriver, \nBuzzerDeviceDriver buzzerDeviceDriver)
         + GetI2cDeviceDriver() : I2cDeviceDriver& 
         + GetSpiDeviceDriver() : SpiDeviceDriver& 
         + GetLcd2004DeviceDriver() : Lcd2004DeviceDriver& 
@@ -121,7 +121,7 @@ package "Context" as ContextPackage
         + GetMicroSdCardDeviceDriver() : MicroSdCardDeviceDriver&
         + GetAudioDeviceDeviceDriver() : AudioDeviceDriver&
         + GetMicrophoneDeviceDriver() : Inmp1441DeviceDriver&
-        + GetDacDeviceDriver() : Max53987aDeviceDriver& 
+        + GetDacDeviceDriver() : MAX98357ADeviceDriver& 
         + GetBuzzerDeviceDriver() : BuzzerDeviceDriver&
         - I2cDeviceDriver _i2cDeviceDriver
         - SpiDeviceDriver _spiDeviceDriver
@@ -134,7 +134,7 @@ package "Context" as ContextPackage
         - MicroSdCardDeviceDriver _microSdCardDeviceDriver
         - AudioDeviceDriver _audioDeviceDriver&
         - Inmp1441DeviceDriver _microphoneDeviceDriver&
-        - Max53987aDeviceDriver _dacDeviceDriver&
+        - MAX98357ADeviceDriver _dacDeviceDriver&
         - BuzzerDeviceDriver _buzzerDeviceDriver&
     }
 

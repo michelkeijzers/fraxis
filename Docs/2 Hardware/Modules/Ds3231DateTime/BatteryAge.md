@@ -24,3 +24,8 @@ The voltage is sufficient.
 ## Consequences
 
 No battery replacement needed.
+
+## See also
+
+- [DS3231 Rechargeable Battery](RechargeableBattery.md)
+- [I2C Channel Collision](../../CorePcb/I2c/Channels.md)

@@ -36,7 +36,6 @@
 
 ## Kicad
 - Recheck 
-- Add labels on silkscreen
 
 # TECHNICAL DEBT
 
@@ -44,3 +43,9 @@
 - LCD cursor commmands
 - Remove Sub from documentation
 - Remove sub from Kicad
+
+## See also
+
+- [SHORT TERM](4%20ProjectAdministration/TodoList.md)
+- [Project Sizes](4%20ProjectAdministration/ProjectHistory.md)
+- [Modules](3%20Software/Framework/Modules.md)

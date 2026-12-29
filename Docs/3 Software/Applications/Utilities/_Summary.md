@@ -4,7 +4,7 @@
 
 | Name | Description | Tags | Displays | Orientation |
 | -- | -- | -- | -- | -- |
-| AutoRun | Moves all displays/leds/buttons | Performance | 16x16, 5x72 | Both |
+| AutoRun | Moves all displays/leds/buttons | Automated, Diagnostics, Hardware Verification, Performance Test, System Check | 16x16, 5x72 | Both |
 
 ## Application Names Mapping
 
@@ -50,5 +50,10 @@ Shows date/time
 ### DS3231 Set Date/Time
 Sets date/time and resets boolean
 
+## See also
 
-
+- [AUTORUN (MANUAL)](AutoRun.md)
+- [GAMES](../Games/_Summary.md)
+- [DEMOS](../Demos/_Summary.md)
+- [TOOLS](../Tools/_Summary.md)
+- [Application Ideas](../../Framework/ApplicationIdeas.md)

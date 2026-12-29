@@ -59,4 +59,9 @@ The sink current is just below the 3mA for standard I2c limits, but margin is lo
 
 No additional pull-ups are needed for the 5V lines for SDA and SCL.
 
-See [I2C Level Shifter Transistor DD](I2cLevelShifterTransistorDD.md) for the transistor selection.
+See [I2C Level Shifter Transistor DD](LevelShifterTransistorDD.md) for the transistor selection.
+
+## See also
+
+- [I2C Channel Collision](Channels.md)
+- [ESP32 S3 PIN SELECTIONS](../MicroController/PinSelection.md)

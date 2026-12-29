@@ -109,3 +109,9 @@ The LCD2004 display provides a file management system for persistent artwork sto
 
 * **Quick Save:** Holding Joystick 2 Button for 2 seconds saves directly to the last active file slot.
 * **Preview Mode:** Browsing files on the LCD2004 instantly renders a low-latency preview on the matrix display.
+
+## See also
+
+- [TOOLS](_Summary.md)
+- [Application Ideas](../../Framework/ApplicationIdeas.md)
+- [Application Data](../../Framework/ApplicationData.md)

@@ -10,7 +10,7 @@ AutoRun is an automated diagnostic and hardware test mode designed for quick sys
 
 ## TAGS
 
-Automated, Diagnostics, Hardware Verification, Performance Test, System Check, 
+Automated, Diagnostics, Hardware Verification, Performance Test, System Check
 
 ## ORIENTATION
 
@@ -86,3 +86,10 @@ During the diagnostic execution, inspect the hardware for the following:
 
 * **Pass:** All matrix pixels respond, numerical displays rapidly show changing numbers, and all 3mm discrete LEDs flash.
 * **Fail:** Dead pixels/columns on the matrix, unresponsive score/time displays, or non-functional 3mm LEDs indicate a hardware or wiring fault on that specific output line.
+
+## See also
+
+- [UTILITIES](_Summary.md)
+- [GAMES](../Games/_Summary.md)
+- [Diagnostics](../../Framework/Diagnostics.md)
+- [Application Data](../../Framework/ApplicationData.md)
