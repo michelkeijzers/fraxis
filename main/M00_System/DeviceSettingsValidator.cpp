@@ -50,6 +50,7 @@ namespace M00
             DeviceSettings::SPI_MOSI_PIN,
             DeviceSettings::SPI_MISO_PIN,
             DeviceSettings::SPI_SCLK_PIN,
+            DeviceSettings::SPI_CS_PIN,
             DeviceSettings::PIN_I2S_BCLK,
             DeviceSettings::PIN_I2S_WS,
             DeviceSettings::PIN_I2S_DIN,

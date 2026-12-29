@@ -14,6 +14,7 @@ namespace M60::SpiService
         uint8_t mosiPin,
         uint8_t misoPin,
         uint8_t sclkPin,
+        uint8_t csPin,
         uint32_t frequency,
         M80::SpiService::ISpiService& spiService,
         M90::Assert::IAssert& assert)
@@ -22,6 +23,7 @@ namespace M60::SpiService
         _mosiPin(mosiPin),
         _misoPin(misoPin),
         _sclkPin(sclkPin),
+        _csPin(csPin),
         _frequency(frequency),
         _spiService(spiService),
         _assert(assert)
@@ -47,10 +49,10 @@ namespace M60::SpiService
 
     void SpiDeviceDriver::Initialize()
     {
-        //_csPin = -1; // NOSONAR TODO SPI
         _assert.IsTrue(
             M30::Types::ETaskId::SpiTask,
-            GetSpi().ParamConfig(_port, _mosiPin, _misoPin, _sclkPin, _frequency),
+            GetSpi().ParamConfig(
+                _port, _mosiPin, _misoPin, _sclkPin, _csPin, _frequency),
             "Failed to param config");
         _assert.IsTrue(
             M30::Types::ETaskId::SpiTask,

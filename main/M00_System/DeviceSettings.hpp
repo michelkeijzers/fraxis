@@ -110,6 +110,7 @@ namespace M00
         static constexpr uint8_t SPI_MOSI_PIN = 11;
         static constexpr uint8_t SPI_MISO_PIN = 13;
         static constexpr uint8_t SPI_SCLK_PIN = 12;
+        static constexpr uint8_t SPI_CS_PIN = 10;
         static constexpr uint32_t SPI_FREQUENCY = DeviceConstants::SPI_DEFAULT_FREQUENCY;
 
         // I2S
@@ -117,7 +118,7 @@ namespace M00
         static constexpr uint8_t  PIN_I2S_BCLK                   =  19;
         static constexpr uint8_t  PIN_I2S_WS                     =  20;
         static constexpr uint8_t  PIN_I2S_DIN                    =  21;
-        static constexpr uint8_t  PIN_I2S_DOUT                   =  10;
+        static constexpr uint8_t  PIN_I2S_DOUT                   =  14;
 
         #ifdef ESP_PLATFORM
             static constexpr uint8_t  I2S_PORT              = 0; // I2S_NUM_0;

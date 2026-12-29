@@ -55,11 +55,17 @@ namespace M10::Spi
             std::make_unique<M60::SpiService::SpiDeviceDriver>(
                 DeviceSettings::SPI_PORT, DeviceSettings::SPI_MOSI_PIN,
                 DeviceSettings::SPI_MISO_PIN, DeviceSettings::SPI_SCLK_PIN,
-                DeviceSettings::SPI_FREQUENCY, spiService, assert));
+                DeviceSettings::SPI_CS_PIN, DeviceSettings::SPI_FREQUENCY,
+                spiService, assert));
 
         context.SetDeviceModel(
             std::make_unique<M50::SpiService::MicroSdCardDeviceModel>(
                 assert, log, stringUtilities));
+
+        context.GetMicroSdCardDeviceModel().SetSpiPort(
+            DeviceSettings::SPI_PORT);
+        context.GetMicroSdCardDeviceModel().SetCsPin(
+            DeviceSettings::SPI_CS_PIN);
 
         context.SetDeviceDriver(
             std::make_unique<M60::SpiService::MicroSdCardDeviceDriver>(

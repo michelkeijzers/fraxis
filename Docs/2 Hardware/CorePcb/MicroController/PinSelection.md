@@ -13,10 +13,11 @@ These pins match the firmware settings in `main/M00_System/DeviceSettings.hpp`.
 | GPIO Pin | Function | Notes |
 | -- | -- | -- |
 | GPIO4 | PASSIVE_BUZZER | Passive buzzer output |
-| GPIO10 | I2S_DOUT | I2S data out |
+| GPIO10 | SPI_CS | microSD chip select |
 | GPIO11 | SPI_MOSI | SPI MOSI |
 | GPIO12 | SPI_SCLK | SPI clock |
 | GPIO13 | SPI_MISO | SPI MISO |
+| GPIO14 | I2S_DOUT | I2S data out |
 | GPIO15 | TM1637_CENTRAL_PANEL_DATA | Central panel TM1637 data |
 | GPIO16 | TM1637_PLAYER_1_DATA | Player 1 TM1637 data |
 | GPIO17 | TM1637_PLAYER_2_DATA | Player 2 TM1637 data |

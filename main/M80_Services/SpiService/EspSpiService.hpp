@@ -7,6 +7,7 @@
 #pragma once
 
 #include "SpiService.hpp"
+#include "driver/spi_master.h"
 
 namespace M90::Assert
 {
@@ -44,6 +45,7 @@ namespace M80::SpiService
             uint8_t mosiPin,
             uint8_t misoPin,
             uint8_t sclkPin,
+            uint8_t csPin,
             uint32_t frequency) override;
 
         bool DriverInstall(uint8_t port) override;
@@ -88,6 +90,14 @@ namespace M80::SpiService
         bool TransactionExecute(
             void* transaction,
             uint32_t timeoutInMs) override;
+
+    private:
+        static constexpr size_t SPI_PORT_COUNT = 3;
+
+        spi_device_handle_t GetDeviceHandle(
+            uint8_t port);
+
+        spi_device_handle_t _deviceHandles[SPI_PORT_COUNT] = {};
     };
 }
 
