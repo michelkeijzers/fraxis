@@ -66,14 +66,14 @@ The following pins need to be allocated:
 | 11 | GPIO18 | I2S_MAX98357A | -
 | 12 | GPIO8 | I2C_SDA_3V3  | -
 | 13 | GPIO3 | I2C_SCL_3V3 | JTAG strapping pin (floating by default) | Only sampled if EFUSE_STRAP_JTAG_SEL is burned. No on-board pull-up; module pull-ups hold SCL at 3V3 during boot. No I2C module may hold SCL low at reset. |
-| 14 | GPIO46 | P2_TM1637_CLK | Strapping pin, pull-up resistor from TM1637 module needs to be removed
+| 14 | GPIO46 | P2_TM1637_CLK | Strapping pin (weak pull-down; boot mode and ROM messages) | Remove the pull-up resistor from the TM1637 module CLK line so GPIO46 stays low at reset. GPIO46 must be low for Joint Download Boot (GPIO0 = 0). |
 | 15 | GPIO9 | CP_TM1637_CLK  | -
 | 16 | GPIO10 | SPI_CS_MICRO_SD_CARD | -
 | 17 | GPIO11 | SPI_MOSI | -
 | 18 | GPIO12 | SPI_SCK  | -
 | 19 | GPIO13 | SPI_MISO | -
 | 20 | GPIO14 | LED_STRIP_DATA_P2_3V3 | -
-| 21 | 5V | 5V | USB power | Do not connect with a normal USB cable to USB simultaneously
+| 21 | 5V | 5V | USB power | Do not connect a USB cable to the USB port at the same time. |
 | 22, 23, 24 | GND | GND | -
 | 25 | GPIO19 | USB D- | Used for USB-JTAG/Serial debugging and downloading
 | 26 | GPIO20 | USB D+ | Used for USB-JTAG/Serial debugging and downloading
@@ -84,14 +84,14 @@ The following pins need to be allocated:
 | 31 | GPIO0 | I2S_WS_LRCLK | Boot strapping pin | R17 (10 kΩ) pulls the pin to 3V3 so it is high during boot (SPI boot). The chip also has a weak internal pull-up. |
 | 32, 33, 34 | GPIO35, GPIO36, GPIO37 | Octal PSRAM | Octal PSRAM | Do not use
 | 35 | GPIO38 | LED_STRIP_DATA_CP_3V3 | -
-| 36 | GPIO39/MTCK | I2S_INMP441_DIN | JTAG strapping pin | 
-| 37 | GPIO40/MTD0 | HC_SR04_ECHO_P1_LEFT | JTAG strapping pin | 
-| 38 | GPIO41/MTD1 | HC_SR04_ECHO_P1_RIGHT | JTAG strapping pin | 
-| 39 | GPIO42/MTMS | MCP23017_INT_AB | JTAG strapping pin | 
+| 36 | GPIO39/MTCK | I2S_INMP441_DIN | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
+| 37 | GPIO40/MTDO | HC_SR04_ECHO_P1_LEFT | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
+| 38 | GPIO41/MTDI | HC_SR04_ECHO_P1_RIGHT | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
+| 39 | GPIO42/MTMS | MCP23017_INT_AB | JTAG pin | Not a strapping pin. Pad JTAG is not used; USB-Serial/JTAG is used for debugging. |
 | 40 | GPIO2 | HC_SR04_TRIGGER_RIGHT | -
 | 41 | GPIO1 | HC_SR04_TRIGGER_LEFT | -
-| 42 | GPIO44/U0RXD | UART | Do not use
-| 43 | GPIO43/U0TXD | UART | Do not use
+| 42 | GPIO44/U0RXD | UART0 | Dev board USB-UART | Do not use; connected to the dev board USB-UART bridge. |
+| 43 | GPIO43/U0TXD | UART0 | Dev board USB-UART | Do not use; connected to the dev board USB-UART bridge. |
 | 44 | GND | GND | -
 
 ## See also
