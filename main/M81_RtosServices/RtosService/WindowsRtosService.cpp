@@ -19,7 +19,7 @@ namespace M81::RtosService
         // No actions required
     }
 
-    RtosTask::IRtosTask* WindowsRtosService::CreateTask(
+    std::unique_ptr<M81::RtosTask::IRtosTask> WindowsRtosService::CreateTask(
         TaskFunction_t taskFunction, // NOSONAR Task Function
         const char* const /* name */,
         uint32_t /* stackSize */,
@@ -27,8 +27,8 @@ namespace M81::RtosService
         uint8_t /* core */,
         void* param) // NOSONAR: S5008: void *) 
     {
-        auto task = std::make_unique<RtosTask::WindowsRtosTask>(GetAssert(), taskFunction, param);
-        return task.release(); // NOSONAR S5025
+        return std::make_unique<RtosTask::WindowsRtosTask>(
+            GetAssert(), taskFunction, param);
     }
 
     std::unique_ptr<M81::RtosQueue::RtosQueue> WindowsRtosService::CreateQueue(

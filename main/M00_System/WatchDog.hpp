@@ -14,6 +14,11 @@ namespace M00
 class DiagnosticsManager;
 }
 
+namespace M00::Queues
+{
+    class DiagnosticsQueueWriter;
+}
+
 namespace M90::Time
 {
     class ITimeUtilities;
@@ -40,6 +45,7 @@ namespace M00
 
         WatchDog(
             DiagnosticsManager& diagnosticsManager,
+            M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
             M90::Time::ITimeUtilities& timeUtilities);
 
         WatchDog(
@@ -56,6 +62,11 @@ namespace M00
 
         virtual ~WatchDog() = default;
 
+        void Reset();
+
+        void SendHeartBeat(
+            M30::Types::ETaskId taskId);
+
         void OnHeartBeat(
             M30::Types::ETaskId taskId, 
             std::chrono::microseconds timeStamp);
@@ -64,6 +75,10 @@ namespace M00
 
     private:
         DiagnosticsManager& _diagnosticsManager;   
+
+        M00::Queues::DiagnosticsQueueWriter& _diagnosticsQueueWriter;
+
+        M90::Time::ITimeUtilities& _timeUtilities;
 
         std::chrono::microseconds _lastApplicationsTaskHeartBeatTimeStamp;
     
@@ -79,6 +94,18 @@ namespace M00
 
         std::chrono::microseconds _lastSpiTaskHeartBeatTimeStamp;
 
-        M90::Time::ITimeUtilities& _timeUtilities;
+        bool _applicationsTaskTimeoutReported;
+
+        bool _diagnosticsTaskTimeoutReported;
+
+        bool _i2cTaskTimeoutReported;
+
+        bool _ledStripsTaskTimeoutReported;
+
+        bool _passiveBuzzerTaskTimeoutReported;
+
+        bool _sevenSegmentsDisplaysTaskTimeoutReported;
+
+        bool _spiTaskTimeoutReported;
     };
 }

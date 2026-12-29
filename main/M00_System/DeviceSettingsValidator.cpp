@@ -45,8 +45,15 @@ namespace M00
             DeviceSettings::PIN_TM1637_CENTRAL_PANEL_DATA,
             DeviceSettings::PIN_TM1637_PLAYER_1_DATA,
             DeviceSettings::PIN_TM1637_PLAYER_2_DATA,
-            DeviceSettings::PIN_WS2812_DATA
-            // NOSONAR TODO SPI
+            DeviceSettings::PIN_WS2812_DATA,
+            DeviceSettings::PIN_PASSIVE_BUZZER,
+            DeviceSettings::SPI_MOSI_PIN,
+            DeviceSettings::SPI_MISO_PIN,
+            DeviceSettings::SPI_SCLK_PIN,
+            DeviceSettings::PIN_I2S_BCLK,
+            DeviceSettings::PIN_I2S_WS,
+            DeviceSettings::PIN_I2S_DIN,
+            DeviceSettings::PIN_I2S_DOUT
         };
 
         std::vector<uint8_t> pinsAsVector(pins.begin(), pins.end());
@@ -90,6 +97,11 @@ namespace M00
             (DeviceSettings::I2C_ADDRESS_LCD2004 > 0x00) && 
             (DeviceSettings::I2C_ADDRESS_LCD2004 <= 0x7F),
             "LCD2004 I2C address is not between 0x00 and 0x7F");
+
+        static_assert(
+            (DeviceSettings::I2C_ADDRESS_DS3231 > 0x00) && 
+            (DeviceSettings::I2C_ADDRESS_DS3231 <= 0x7F),
+            "DS3231 I2C address is not between 0x00 and 0x7F");
     }
 
     void DeviceSettingsValidator::ValidateMcp23017()

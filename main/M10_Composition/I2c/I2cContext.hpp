@@ -151,7 +151,7 @@ using M00::Tasks::I2cTask;
 
         M50::IDeviceModel& GetDs3231BaseDeviceModel();
 
-        M50::I2c::IDs3231DeviceModel& GetDs3231DeviceModel();
+        M50::I2c::Ds3231DeviceModel& GetDs3231DeviceModel();
 
         void SetDs3231DeviceModel(
             std::unique_ptr<M50::I2c::Ds3231DeviceModel> deviceModel);

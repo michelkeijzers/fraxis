@@ -17,11 +17,16 @@ namespace M81::RtosTask
     public:
         EspRtosTask(
             M90::Assert::IAssert& assert,
-            TaskHandle_t taskHandle);
+            TaskFunction_t taskFunction,
+            const char* name,
+            uint32_t stackSize,
+            uint8_t priority,
+            uint8_t core,
+            void* param);
 
         ~EspRtosTask();
 
-        void Start() override {};
+        void Start() override;
 
         bool DelayTask(
             uint32_t ms) override;
@@ -29,6 +34,18 @@ namespace M81::RtosTask
         uint32_t GetTaskTickCount() override;
 
     private:
+        TaskFunction_t _taskFunction;
+
+        const char* _name;
+
+        uint32_t _stackSize;
+
+        uint8_t _priority;
+
+        uint8_t _core;
+
+        void* _param;
+
         TaskHandle_t _taskHandle;
     };
 }

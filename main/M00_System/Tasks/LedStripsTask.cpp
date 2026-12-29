@@ -6,18 +6,21 @@
 #include "LedStripsTask.hpp"
 
 #include "../../M90_Utilities/Log/ILog.hpp"
+#include "../WatchDog.hpp"
 
 namespace M00::Tasks
 {
     LedStripsTask::LedStripsTask(
         M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
         M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,
+        M00::WatchDog& watchDog,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :
         Task(assert, log),
         _ledStripsQueueReader(ledStripsQueueReader),
-        _ws28xxTaskDeviceDriversDelegate(ws28xxTaskDeviceDriversDelegate)
+        _ws28xxTaskDeviceDriversDelegate(ws28xxTaskDeviceDriversDelegate),
+        _watchDog(watchDog)
     {
         // No functionality required.
     }
@@ -38,6 +41,7 @@ namespace M00::Tasks
             }
 
             _ws28xxTaskDeviceDriversDelegate.Run();
+            _watchDog.SendHeartBeat(M30::Types::ETaskId::LedStripsTask);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::LedStripsTask, "LedStripsTask::Run()");

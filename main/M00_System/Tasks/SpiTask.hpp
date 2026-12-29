@@ -24,6 +24,11 @@ class MicroSdCard;
 namespace M30::Spi { class SpiOutputQueue; }
 class SpiInputQueueWriter;
 
+namespace M00
+{
+    class WatchDog;
+}
+
 namespace M00::Tasks
 {
     class SpiTask : public M90::Task::Task
@@ -32,6 +37,7 @@ namespace M00::Tasks
         explicit SpiTask(
             M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
             M60::SpiService::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,
+            M00::WatchDog& watchDog,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -60,5 +66,7 @@ namespace M00::Tasks
         M40::SpiService::SpiOutputQueueReader& _spiOutputQueueReader;
 
         M60::SpiService::SpiTaskDeviceDriversDelegate& _spiTaskDeviceDriversDelegate;
+
+        M00::WatchDog& _watchDog;
     };
 }

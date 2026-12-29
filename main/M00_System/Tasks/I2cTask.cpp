@@ -7,6 +7,7 @@
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
+#include "../WatchDog.hpp"
 
 namespace M60
 {
@@ -18,12 +19,14 @@ namespace M00::Tasks
     I2cTask::I2cTask(
         M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
         M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,
+        M00::WatchDog& watchDog,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :
         Task(assert, log),
         _i2cOutputQueueReader(i2cOutputQueueReader),
-        _i2cTaskDeviceDriversDelegate(i2cTaskDeviceDriversDelegate)
+        _i2cTaskDeviceDriversDelegate(i2cTaskDeviceDriversDelegate),
+        _watchDog(watchDog)
     {
         // No actions required.
     }
@@ -44,6 +47,7 @@ namespace M00::Tasks
             }
 
             _i2cTaskDeviceDriversDelegate.Run();
+            _watchDog.SendHeartBeat(M30::Types::ETaskId::I2cTask);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::I2cTask, "I2cTask::Run()");

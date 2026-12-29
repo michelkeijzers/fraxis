@@ -5,6 +5,7 @@
 
 #include "Applications/ApplicationsInfo.hpp"
 #include "ApplicationsTask.hpp"
+#include "../M00_System/WatchDog.hpp"
 #include "ApplicationsManager.hpp"
 #include "../M80_Services/RandomService/IRandomService.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"
@@ -36,6 +37,7 @@ namespace M20
         M30::Spi::SpiInputQueue& spiInputQueue,
         M30::Spi::SpiOutputQueue& spiOutputQueue,
         M80::NvsService::INvsService& nvsService,
+        M00::WatchDog& watchDog,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities)
@@ -44,6 +46,7 @@ namespace M20
             assert, 
             log), 
         _assert(assert),
+        _watchDog(watchDog),
         _applicationsManager(applicationsManager),
         _i2cInputQueue(i2cInputQueue),
         _i2cInputQueueReader(
@@ -153,6 +156,7 @@ namespace M20
             }
 
             _applicationsManager.Run();
+            _watchDog.SendHeartBeat(M30::Types::ETaskId::ApplicationsTask);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::ApplicationsTask,

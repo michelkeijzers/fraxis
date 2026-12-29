@@ -9,22 +9,68 @@
 #include "freertos/task.h"
 #include "freertos/queue.h"
 #include "../RtosQueue/EspRtosQueue.hpp"
+#include "../../M80_Services/Intellisense/EspBypass.hpp"
+#include "../../M90_Utilities/Assert/Assert.hpp"
 
 namespace M81::RtosTask
 {
     EspRtosTask::EspRtosTask(
         M90::Assert::IAssert& assert,
-        TaskHandle_t taskHandle)
+        TaskFunction_t taskFunction,
+        const char* name,
+        uint32_t stackSize,
+        uint8_t priority,
+        uint8_t core,
+        void* param)
     :
-    RtosTask(assert),
-        _taskHandle(taskHandle)
+        RtosTask(assert),
+        _taskFunction(taskFunction),
+        _name(name),
+        _stackSize(stackSize),
+        _priority(priority),
+        _core(core),
+        _param(param),
+        _taskHandle(nullptr)
     {
         // No functionality required.
     }
 
     EspRtosTask::~EspRtosTask()
     {
-        vTaskDelete(_taskHandle);
+        if (_taskHandle != nullptr)
+        {
+            vTaskDelete(_taskHandle);
+        }
+    }
+
+    void EspRtosTask::Start()
+    {
+        if (_taskHandle != nullptr)
+        {
+            return;
+        }
+
+        // ESP-IDF xTaskCreatePinnedToCore expects the stack size in bytes.
+        BaseType_t result = TASK_CREATE(
+            _taskFunction,   // Task entry function
+            _name,           // Task name
+            _stackSize,      // Stack size in bytes
+            _param,          // Parameter
+            _priority,       // Priority
+            &_taskHandle,    // Task handle
+            _core            // Core ID (0 or 1)
+        );
+
+        GetAssert().Equals(
+            M30::Types::ETaskId::System,
+            result,
+            pdPASS,
+            "Failed to create task");
+
+        if (result != pdPASS)
+        {
+            _taskHandle = nullptr;
+        }
     }
 
     bool EspRtosTask::DelayTask(

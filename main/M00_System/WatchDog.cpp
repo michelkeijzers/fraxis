@@ -5,6 +5,7 @@
 
 #include "WatchDog.hpp"
 #include "DiagnosticsManager.hpp"
+#include "Queues/DiagnosticsQueueWriter.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
 
 namespace M00
@@ -26,29 +27,64 @@ namespace M00
 
     WatchDog::WatchDog(
         DiagnosticsManager& diagnosticsManager,
+        M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
         M90::Time::ITimeUtilities& timeUtilities)
     : 
         _diagnosticsManager(diagnosticsManager),
+        _diagnosticsQueueWriter(diagnosticsQueueWriter),
+        _timeUtilities(timeUtilities),
         _lastApplicationsTaskHeartBeatTimeStamp(
-            APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US),
+            timeUtilities.GetCurrentTimeInUs()),
         _lastDiagnosticsTaskHeartBeatTimeStamp(
-            DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US),
+            timeUtilities.GetCurrentTimeInUs()),
         _lastI2cTaskHeartBeatTimeStamp(
-            I2C_TASK_HEARTBEAT_TIMEOUT_US),
+            timeUtilities.GetCurrentTimeInUs()),
         _lastLedStripsTaskHeartBeatTimeStamp(
-            LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US),
+            timeUtilities.GetCurrentTimeInUs()),
         _lastPassiveBuzzerTaskHeartBeatTimeStamp(
-            PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US),
+            timeUtilities.GetCurrentTimeInUs()),
         _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp(
-            SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US),
+            timeUtilities.GetCurrentTimeInUs()),
         _lastSpiTaskHeartBeatTimeStamp(
-            SPI_TASK_HEARTBEAT_TIMEOUT_US),
-        _timeUtilities(timeUtilities)
+            timeUtilities.GetCurrentTimeInUs()),
+        _applicationsTaskTimeoutReported(false),
+        _diagnosticsTaskTimeoutReported(false),
+        _i2cTaskTimeoutReported(false),
+        _ledStripsTaskTimeoutReported(false),
+        _passiveBuzzerTaskTimeoutReported(false),
+        _sevenSegmentsDisplaysTaskTimeoutReported(false),
+        _spiTaskTimeoutReported(false)
     {
         // No functionality required.
     }
 
-    // MAKE AN INIT hERE THAT CALLS INIT OF DIAGNOSTICSMANAGER TO INIT UART
+    void WatchDog::Reset()
+    {
+        const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+
+        _lastApplicationsTaskHeartBeatTimeStamp = now;
+        _lastDiagnosticsTaskHeartBeatTimeStamp = now;
+        _lastI2cTaskHeartBeatTimeStamp = now;
+        _lastLedStripsTaskHeartBeatTimeStamp = now;
+        _lastPassiveBuzzerTaskHeartBeatTimeStamp = now;
+        _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp = now;
+        _lastSpiTaskHeartBeatTimeStamp = now;
+
+        _applicationsTaskTimeoutReported = false;
+        _diagnosticsTaskTimeoutReported = false;
+        _i2cTaskTimeoutReported = false;
+        _ledStripsTaskTimeoutReported = false;
+        _passiveBuzzerTaskTimeoutReported = false;
+        _sevenSegmentsDisplaysTaskTimeoutReported = false;
+        _spiTaskTimeoutReported = false;
+    }
+
+    void WatchDog::SendHeartBeat(
+        M30::Types::ETaskId taskId)
+    {
+        _diagnosticsQueueWriter.SendHeartBeat(
+            taskId, _timeUtilities.GetCurrentTimeInUs());
+    }
 
     void WatchDog::OnHeartBeat(
         M30::Types::ETaskId taskId, 
@@ -59,30 +95,37 @@ namespace M00
         {
             case ApplicationsTask:
                 _lastApplicationsTaskHeartBeatTimeStamp = timeStamp;
+                _applicationsTaskTimeoutReported = false;
                 break;
 
             case DiagnosticsTask:
                 _lastDiagnosticsTaskHeartBeatTimeStamp = timeStamp;
+                _diagnosticsTaskTimeoutReported = false;
                 break;
 
             case I2cTask:
                 _lastI2cTaskHeartBeatTimeStamp = timeStamp;
+                _i2cTaskTimeoutReported = false;
                 break;
 
             case LedStripsTask:
                 _lastLedStripsTaskHeartBeatTimeStamp = timeStamp;
+                _ledStripsTaskTimeoutReported = false;
                 break;
 
             case PassiveBuzzerTask:
                 _lastPassiveBuzzerTaskHeartBeatTimeStamp = timeStamp;
+                _passiveBuzzerTaskTimeoutReported = false;
                 break;
 
             case SevenSegmentsDisplaysTask:
                 _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp = timeStamp;
+                _sevenSegmentsDisplaysTaskTimeoutReported = false;
                 break;
 
             case SpiTask:
                 _lastSpiTaskHeartBeatTimeStamp = timeStamp;
+                _spiTaskTimeoutReported = false;
                 break;
 
             default:
@@ -93,9 +136,11 @@ namespace M00
     void WatchDog::CheckTimeouts()
     {
         std::chrono::microseconds currentTickCount = _timeUtilities.GetCurrentTimeInUs();
-        if (_lastApplicationsTaskHeartBeatTimeStamp + APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US < 
+        if (!_applicationsTaskTimeoutReported &&
+            _lastApplicationsTaskHeartBeatTimeStamp + APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US < 
             currentTickCount)
         {
+            _applicationsTaskTimeoutReported = true;
             _diagnosticsManager.OnLogEntry(
                 M30::Types::ETaskId::DiagnosticsTask, 
                 currentTickCount,
@@ -103,9 +148,11 @@ namespace M00
                 "ApplicationsTask heartbeat timeout");
         }
 
-        if (_lastDiagnosticsTaskHeartBeatTimeStamp + DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US < 
+        if (!_diagnosticsTaskTimeoutReported &&
+            _lastDiagnosticsTaskHeartBeatTimeStamp + DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US < 
             currentTickCount)
         {
+            _diagnosticsTaskTimeoutReported = true;
             _diagnosticsManager.OnLogEntry(
                 M30::Types::ETaskId::DiagnosticsTask,
                 currentTickCount,
@@ -113,8 +160,10 @@ namespace M00
                 "DiagnosticsTask heartbeat timeout");
         }
 
-        if (_lastI2cTaskHeartBeatTimeStamp + I2C_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
+        if (!_i2cTaskTimeoutReported &&
+            _lastI2cTaskHeartBeatTimeStamp + I2C_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
         {
+            _i2cTaskTimeoutReported = true;
             _diagnosticsManager.OnLogEntry(
                 M30::Types::ETaskId::DiagnosticsTask, 
                 currentTickCount, 
@@ -122,9 +171,11 @@ namespace M00
                 "I2cTask heartbeat timeout");
         }
 
-        if (_lastLedStripsTaskHeartBeatTimeStamp + LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US < 
+        if (!_ledStripsTaskTimeoutReported &&
+            _lastLedStripsTaskHeartBeatTimeStamp + LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US < 
             currentTickCount)
         {
+            _ledStripsTaskTimeoutReported = true;
             _diagnosticsManager.OnLogEntry(
                 M30::Types::ETaskId::DiagnosticsTask, 
                 currentTickCount, 
@@ -132,9 +183,11 @@ namespace M00
                 "LedStripsTask heartbeat timeout");
         }
 
-        if (_lastPassiveBuzzerTaskHeartBeatTimeStamp + PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US < 
+        if (!_passiveBuzzerTaskTimeoutReported &&
+            _lastPassiveBuzzerTaskHeartBeatTimeStamp + PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US < 
             currentTickCount)
         {
+            _passiveBuzzerTaskTimeoutReported = true;
             _diagnosticsManager.OnLogEntry(
                 M30::Types::ETaskId::DiagnosticsTask,
                 currentTickCount,
@@ -142,9 +195,11 @@ namespace M00
                 "PassiveBuzzerTask heartbeat timeout");
         }
 
-        if (_lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp + 
+        if (!_sevenSegmentsDisplaysTaskTimeoutReported &&
+            _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp + 
             SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
         {
+            _sevenSegmentsDisplaysTaskTimeoutReported = true;
             _diagnosticsManager.OnLogEntry(
                 M30::Types::ETaskId::DiagnosticsTask,
                 currentTickCount,
@@ -152,8 +207,10 @@ namespace M00
                 "SevenSegmentsDisplaysTask heartbeat timeout");
         }
 
-        if (_lastSpiTaskHeartBeatTimeStamp + SPI_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
+        if (!_spiTaskTimeoutReported &&
+            _lastSpiTaskHeartBeatTimeStamp + SPI_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
         {
+            _spiTaskTimeoutReported = true;
             _diagnosticsManager.OnLogEntry(
                 M30::Types::ETaskId::DiagnosticsTask,
                 currentTickCount,

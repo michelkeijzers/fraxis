@@ -32,6 +32,8 @@ namespace M00::Tasks
         GetLog().Entry(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
         while (true)
         {
+            _watchDog.SendHeartBeat(M30::Types::ETaskId::DiagnosticsTask);
+
             while (_diagnosticsQueueReader.HandleMessage())
             {
                 // Handle all messages until the queue is empty.

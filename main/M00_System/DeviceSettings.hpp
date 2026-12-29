@@ -47,7 +47,7 @@ namespace M00
         static constexpr uint8_t  PIN_TM1637_PLAYER_1_DATA       =  16;
         static constexpr uint8_t  PIN_TM1637_PLAYER_2_DATA       =  17;
         static constexpr uint8_t  PIN_WS2812_DATA                =  18;
-        static constexpr uint8_t  PIN_PASSIVE_BUZZER             =  23;
+        static constexpr uint8_t  PIN_PASSIVE_BUZZER             =   4;
 
         // I2C
 
@@ -117,7 +117,7 @@ namespace M00
         static constexpr uint8_t  PIN_I2S_BCLK                   =  19;
         static constexpr uint8_t  PIN_I2S_WS                     =  20;
         static constexpr uint8_t  PIN_I2S_DIN                    =  21;
-        static constexpr uint8_t  PIN_I2S_DOUT                   =  22;
+        static constexpr uint8_t  PIN_I2S_DOUT                   =  10;
 
         #ifdef ESP_PLATFORM
             static constexpr uint8_t  I2S_PORT              = 0; // I2S_NUM_0;

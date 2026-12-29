@@ -83,7 +83,7 @@ using M00::DiagnosticsManager;
 
     private:
         void CreateTask(
-            SevenSegmentsDisplaysContext& context,
+            SevenSegmentsDisplaysContext& context, WatchDog& watchDog,
             M81::RtosService::IRtosService& rtosService,
             M90::Assert::IAssert& assert, 
             M90::Log::ILog& log);

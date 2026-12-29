@@ -32,8 +32,6 @@ namespace M10::SevenSegmentsDisplays
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities)
     {
-        (void)watchDog; // TODO
-
         std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
             rtosService.CreateQueue(
                 M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::
@@ -89,11 +87,11 @@ namespace M10::SevenSegmentsDisplays
                     SevenSegmentsDisplaysTaskDeviceDriversDelegate>(
                 context.GetDeviceDrivers(), assert, log, timeUtilities));
 
-        CreateTask(context, rtosService, assert, log);
+        CreateTask(context, watchDog, rtosService, assert, log);
     }
 
     void SevenSegmentsDisplaysTaskBuilder::CreateTask(
-        SevenSegmentsDisplaysContext& context,
+        SevenSegmentsDisplaysContext& context, WatchDog& watchDog,
         M81::RtosService::IRtosService& rtosService,
         M90::Assert::IAssert& assert, 
         M90::Log::ILog& log)
@@ -105,14 +103,14 @@ namespace M10::SevenSegmentsDisplays
 
         context.SetTask(std::make_unique<SevenSegmentsDisplaysTask>(
             context.GetQueueReader(), context.GetTaskDeviceDriversDelegate(),
-            assert, log));
+            watchDog, assert, log));
 
-        M81::RtosTask::IRtosTask *SevenSegmentsDisplaysRtosTask =
+        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
             rtosService.CreateTask(SevenSegmentsDisplaysTask::TaskEntry,
                                    TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
-                                   TASK_CORE,& (context.GetTask()));
+                                   TASK_CORE, &(context.GetTask()));
 
-        context.GetTask().SetRtosTask(*SevenSegmentsDisplaysRtosTask);
+        context.GetTask().SetRtosTask(std::move(rtosTask));
     }
 
     uint8_t SevenSegmentsDisplaysTaskBuilder::GetDataPin(
