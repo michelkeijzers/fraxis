@@ -2386,7 +2386,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "PCM_Resistor_SMD_AKL:R_0603_1608Metric"
 			(at 156.21 84.328 90)
 			(hide yes)
 			(show_name no)
