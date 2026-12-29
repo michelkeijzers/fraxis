@@ -222,11 +222,13 @@ namespace M90::Assert
             _log.Text(
                 taskId,
                 std::string(sourceLocation.file_name()) + // NOSONAR S6185 format
-                ":" + std::to_string(sourceLocation.line()));
+                ":" + std::to_string(sourceLocation.line()),
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId, std::string(ASSERT) + std::string(variableName) +
                 " is expected to be " + ToString(expected) +
-                " but is " + ToString(real) + "!");
+                " but is " + ToString(real) + "!",
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
@@ -247,11 +249,13 @@ namespace M90::Assert
             _log.Text(
                 taskId,
                 std::string(sourceLocation.file_name()) + // NOSONAR S6185 format
-                ":" + std::to_string(sourceLocation.line()));
+                ":" + std::to_string(sourceLocation.line()),
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId, std::string(ASSERT) + std::string(variableName) +
                 " is expected to be " + ToString(static_cast<uint32_t>(expected)) +
-                " but is " + ToString(static_cast<uint32_t>(real)) + "!");
+                " but is " + ToString(static_cast<uint32_t>(real)) + "!",
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED
@@ -272,13 +276,15 @@ namespace M90::Assert
                 std::string(  // NOSONAR ESP32 has unreliable std::format
                     sourceLocation.file_name()) +
                 ":" + // NOSONAR S6185 format
-                std::to_string(sourceLocation.line()));
+                std::to_string(sourceLocation.line()),
+                M30::Types::ELogLevel::Critical);
             _log.Text(
                 taskId,
                 std::string(ASSERT) + // NOSONAR ESP32 has unreliable std::format
                 std::string(variableName) +
                 " is not expected to be " +
-                std::to_string(expected) + "!");
+                std::to_string(expected) + "!",
+                M30::Types::ELogLevel::Critical);
             Halt();
         }
 #endif // ASSERTS_ENABLED

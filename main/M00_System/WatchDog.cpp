@@ -17,7 +17,7 @@ namespace M00
     const std::chrono::microseconds WatchDog::I2C_TASK_HEARTBEAT_TIMEOUT_US =
         std::chrono::microseconds(1'000'000); // 1 second
     const std::chrono::microseconds WatchDog::LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US =
-        std::chrono::microseconds(20'000); // 20 milliseconds
+        std::chrono::microseconds(200'000); // 200 milliseconds
     const std::chrono::microseconds WatchDog::PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US =
         std::chrono::microseconds(1'000'000); // 1 second
     const std::chrono::microseconds WatchDog::SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US =
