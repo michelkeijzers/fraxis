@@ -14,7 +14,12 @@ namespace
     public:
         Fixture()
         :
-            _domainModel(_ws28xxDeviceModel, _deviceModel, _assertMock, _logMock, _algorithm)
+            _ws28xxDeviceModels{
+                &_ws28xxDeviceModel,
+                &_matrixPlayer1DeviceModel,
+                &_matrixPlayer2DeviceModel },
+            _domainModel(_ws28xxDeviceModels, _deviceModel, _assertMock,
+                _logMock, _algorithm)
         {
         }
 
@@ -22,7 +27,10 @@ namespace
         ut::MockAssert _assertMock;
         ut::MockLog _logMock;
         ut::MockWs28xxDeviceModel _ws28xxDeviceModel;
+        ut::MockWs28xxDeviceModel _matrixPlayer1DeviceModel;
+        ut::MockWs28xxDeviceModel _matrixPlayer2DeviceModel;
         M90::Algorithm::Algorithm _algorithm;
+        std::array<M50::Ws28xx::IWs28xxDeviceModel*, 3> _ws28xxDeviceModels;
         M40::LedStrips::LedStripsDomainModel _domainModel;
     };
 
@@ -44,6 +52,7 @@ namespace
     {
         Fixture fixture;
         fixture._domainModel.SetPixel(
+            M30::Types::ELedPanelId::Strips5x72,
             M30::LedStrips::Position(0, 0), M30::LedStrips::Color(10, 20, 30));
 
         CHECK_EQ(fixture._ws28xxDeviceModel._pixels.size(), 1);
@@ -57,6 +66,7 @@ namespace
     {
         Fixture fixture;
         fixture._domainModel.SetPixel(
+            M30::Types::ELedPanelId::Strips5x72,
             M30::LedStrips::Position(71, 0), M30::LedStrips::Color(1, 2, 3));
 
         CHECK_EQ(fixture._ws28xxDeviceModel._pixels.size(), 1);
@@ -67,14 +77,17 @@ namespace
     {
         Fixture fixture;
         fixture._domainModel.SetPixel(
+            M30::Types::ELedPanelId::Strips5x72,
             M30::LedStrips::Position(0, 1), M30::LedStrips::Color(1, 2, 3));
         CHECK_EQ(fixture._ws28xxDeviceModel._pixels[0].index, 143);
 
         fixture._domainModel.SetPixel(
+            M30::Types::ELedPanelId::Strips5x72,
             M30::LedStrips::Position(35, 1), M30::LedStrips::Color(1, 2, 3));
         CHECK_EQ(fixture._ws28xxDeviceModel._pixels[1].index, 108);
 
         fixture._domainModel.SetPixel(
+            M30::Types::ELedPanelId::Strips5x72,
             M30::LedStrips::Position(71, 1), M30::LedStrips::Color(1, 2, 3));
         CHECK_EQ(fixture._ws28xxDeviceModel._pixels[2].index, 72);
     }
@@ -83,6 +96,7 @@ namespace
     {
         Fixture fixture;
         fixture._domainModel.SetPixel(
+            M30::Types::ELedPanelId::Strips5x72,
             M30::LedStrips::Position(5, 4), M30::LedStrips::Color(1, 2, 3));
 
         CHECK_EQ(fixture._ws28xxDeviceModel._pixels[0].index, 293);
@@ -99,7 +113,8 @@ namespace
     {
         Fixture fixture;
         CHECK(!fixture._ws28xxDeviceModel._frameReady);
-        fixture._domainModel.SetFrameReady();
+        fixture._domainModel.SetFrameReady(
+            M30::Types::ELedPanelId::Strips5x72);
         CHECK(fixture._ws28xxDeviceModel._frameReady);
     }
 

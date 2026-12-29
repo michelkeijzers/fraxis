@@ -51,7 +51,7 @@ namespace
     public:
         using M81::RtosService::RtosService::RtosService;
 
-        M81::RtosTask::IRtosTask* CreateTask(
+        std::unique_ptr<M81::RtosTask::IRtosTask> CreateTask(
             TaskFunction_t /*function*/,
             const char* /*name*/,
             uint32_t /*stackSize*/,
