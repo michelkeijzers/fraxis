@@ -23,7 +23,7 @@ A 5 V 10 A power adapter will be used (metal cased).
 | **Total** | **6,495** | **7,865** | |
 *1 ESP32 WIFI will not be active when led strips are enabled. Otherwise the peak would be 350  mA.
 
-Typically, a cheap 10A is advised not to use more than 7A. The peak can reach slightly higher, so 10A is on the edge.
+Typically, a cheap 10A supply is advised not to be used above 7A. The peak is about 7.9A, so it is above that limit. A 10A supply works, but the margin is small.
 
 ## V-ADJ
 

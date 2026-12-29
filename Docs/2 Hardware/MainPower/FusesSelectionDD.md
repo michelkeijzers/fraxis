@@ -38,7 +38,7 @@ Since there will be several parts inside, there will be three fuses used:
 
 ### Core fuse rail
 
-The third fuse feeds the ESP32 and the components on the core PCB:
+The power PCB design uses fuse F3 between the 5 V supply and the 5V_LOW_CURRENT rail (edge pads J4 and J7). This rail feeds all low-current 5 V loads and the AMS1117 3.3 V regulator (J8), which feeds the 3.3 V loads:
 
 | Component | Avg (mA) | Peak (mA) | Source |
 | -- | --: | --: | -- |
@@ -46,15 +46,20 @@ The third fuse feeds the ESP32 and the components on the core PCB:
 | MicroSD card | 30 | 150 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
 | ICs (MCP23017, 74AHCT125) | 10 | 20 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
 | PCB | 10 | 10 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
+| 3x TM1637 | 90 | 150 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
+| LCD2004 | 50 | 80 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
+| Passive buzzer | 0 | 121 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
+| 4x HC-SR04 | 30 | 64 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
+| 3W 4R speaker (MAX98357A) | 250 | 1,000 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
+| 5x 3 mm LEDs | 25 | 50 | [Power Adapter Current Usage](PowerAdapterCurrentUsage.md) |
 | GY-521 gyroscope | 6 | 6 | [3V3 Power](3V3Power.md) |
 | DS3231 RTC | 0.3 | 0.3 | [3V3 Power](3V3Power.md) |
-| **Total** | **156.3** | **336.3** | |
+| INMP441 microphone | 2.2 | 2.5 | [3V3 Power](3V3Power.md) |
+| **Total** | **603.5** | **1,803.8** | |
 
-The total peak is about 0.34 A. A 1 A fast blow fuse gives enough margin. If the 3.3 V LDO is fed from this rail, add the 3.3 V loads from [3V3 Power](3V3Power.md) (less than 170 mA average); the total is still below 1 A.
+The average load is about 0.60 A. The peak is about 1.80 A, mostly from the 1 A peak of the 3W speaker amplifier. The hardware design uses a **2 A** fast blow fuse (F3). A 1 A fuse is too small because the peak is above 1 A.
 
-The I2S amplifier, displays, buzzer, HC-SR04 sensors and 5x 3 mm LEDs are not on this fuse. If they are moved to this rail, the peak becomes about 1.8 A and a 2 A fuse is needed.
-
-For the first two fuses 5A will suffice, for the third one a 1A fuse.
+For the first two fuses 5A will suffice, for the third one a 2A fuse.
 
 Since only fast blow fuses are present, those will be used. Slow blow fuses would be better, but a 5A fast blow should be ok.
 
@@ -68,7 +73,7 @@ The fuses are placed in fuse holders for easy replacement.
 
 The following fuses will be installed on the power PCB:
 - Two 5A fast blow fuses including fuse holders
-- One 1A fast blow fuse including fuse holder
+- One 2A fast blow fuse including fuse holder
 
 ## See also
 

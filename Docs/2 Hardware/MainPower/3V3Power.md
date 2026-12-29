@@ -11,7 +11,7 @@ The following items need to be powered with 3.3V:
 | Item | Location | Current Average (mA) | Comments
 | -- | -- | -- | -- | 
 | Micro SD Card | Core PCB | 110 | During writing *1
-| INMP441 | Enclosure | 2.5 | |
+| INMP441 | Enclosure | 2.2 | Typical at 3.3 V; 2.5 mA maximum |
 | LEDs connected to MCP23017 | Enclosure | 50 | See [MCP 23017 LEDs Resistors DD](../Modules/Mcp23017GpioExtender/LedsResistorsDD.md)
 | GY-521/MPU-6050 Gyroscope | PCB | 6 | 
 | DS3231 RTC | PCB | 0.3

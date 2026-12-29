@@ -25,7 +25,7 @@ The microphone is placed in the centre panel of the enclosure, behind a small gr
 | Component count | +++++ | ++ | Option 2 needs an extra ADC or amplifier |
 | Noise sensitivity | +++++ | +++ | A digital I2S signal is less sensitive to noise on the PCB |
 | Availability | +++++ | +++ | The INMP441 is a common module |
-| PCB space | +++++ | +++ | The INMP441 module is about 2 x 2 cm |
+| PCB space | +++++ | +++ | The layout space for the module is about 2 x 2 cm |
 
 ## Decision
 
@@ -38,12 +38,17 @@ Reasons:
 
 ## Specifications
 
-The INMP441 is an omnidirectional MEMS microphone with an I2S digital output.
-- Supply voltage: 3.3 V
-- Average current: about 2.5 mA, see [3V3 Power](../../MainPower/3V3Power.md)
-- Audio: 16 bit, 16 kHz, mono, see [RTOS](../../../3%20Software/Framework/Rtos.md) and [SRAM usage](../../../3%20Software/Framework/SramUsage.md)
-- Module size: about 2 x 2 cm, see [Top View](../../Enclosure/TopView.md)
+The INMP441 is an omnidirectional MEMS microphone with an I2S digital output. These facts come from the INMP441 datasheet (InvenSense/TDK DS-INMP441-00).
+- Supply voltage: 1.62 to 3.63 V (3.3 V is used in this design), see [3V3 Power](../../MainPower/3V3Power.md)
+- Supply current at 3.3 V: 2.2 mA typical, 2.5 mA maximum
+- Output data: 24-bit two's complement I2S, 64 SCK cycles per stereo frame
+- Sample rate (WS): 7.8 to 50 kHz (the system uses 16 kHz)
+- Sensitivity: -26 dBFS typical at 94 dB SPL, 1 kHz
+- Signal-to-noise ratio: 61 dBA typical
+- Frequency response: 60 Hz to 15 kHz (-3 dB points)
+- System audio format: 16 bit, 16 kHz, mono (the microphone gives 24-bit data), see [RTOS](../../../3%20Software/Framework/Rtos.md) and [SRAM usage](../../../3%20Software/Framework/SramUsage.md)
 - Mono use: the L/R channel select pin is tied to GND to select the left channel. Only one channel is used.
+- Enclosure footprint: about 2 x 2 cm, see [Top View](../../Enclosure/TopView.md)
 
 ## Connections
 
@@ -52,6 +57,7 @@ The INMP441 is an omnidirectional MEMS microphone with an I2S digital output.
 | I2S_WS / LRCLK | GPIO0 |
 | I2S_BCLK | GPIO16 |
 | I2S_INMP441_DIN | GPIO39 |
+| L/R channel select | GND (left channel) |
 | VDD | 3.3 V |
 | GND | GND |
 
@@ -60,7 +66,7 @@ The microphone shares the I2S clock and word-select lines with the MAX98357A amp
 ## Consequences
 
 - A 2 x 2 cm opening with a small grille is needed in the centre panel of the enclosure, see [Top View](../../Enclosure/TopView.md).
-- The microphone needs a 3.3 V supply, see [3V3 Power](../../MainPower/3V3Power.md).
+- The microphone uses a 3.3 V supply (within its 1.62 to 3.63 V range), see [3V3 Power](../../MainPower/3V3Power.md).
 - Audio input uses the I2S bus together with the amplifier.
 - A microphone volume setting is stored in permanent storage, see [Permanent Storage](../../../3%20Software/Framework/PermanentStorage.md).
 

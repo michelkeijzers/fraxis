@@ -9,30 +9,32 @@ Select the pin selections for the ESP32 S3.
 The following pins need to be allocated:
 
 - Led matrices/strips:
-    - LED_STRIPS_DATA_CP_3V3
-    - LED_MATRIX_DATA_P1_3V3
-    - LED_MATRIX_DATA_P2_3V3
+    - LED_STRIP_DATA_CP_3V3
+    - LED_STRIP_DATA_P1_3V3
+    - LED_STRIP_DATA_P2_3V3
 
 - SPI
-    - SPI_CS
+    - SPI_CS_MICRO_SD_CARD
     - SPI_MOSI
     - SPI_SCK
     - SPI_MISO
 
 - I2C
     - I2C_SDA_3V3
+    - I2C_SCL_3V3
 
-- TM1637s:
-    - TM1637_SHARED_CLK
-    - TM1637_CP_DIN
-    - TM1637_P1_DIN
-    - TM1637_P2_ DIN
+- TM1637s (three separate clock lines, see [TM1637 Clock Pins](../../Modules/Tm1637s/ClockPinsDD.md)):
+    - P1_TM1637_CLK
+    - P1_TM1637_DIN
+    - P2_TM1637_CLK
+    - P2_TM1637_DIN
+    - CP_TM1637_CLK
+    - CP_TM1637_DIN
 
 - Audio:
     - PASSIVE_BUZZER
     - I2S_MAX98357A
-    - I2S_INMP441
-    - I2S_SCL 
+    - I2S_INMP441_DIN
     - I2S_BCLK
     - I2S_WS_LRCLK
 
