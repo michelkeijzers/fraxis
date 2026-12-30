@@ -28,7 +28,7 @@ jobs:
       - name: Run unit tests
         run: ctest --test-dir UnitTests/build --output-on-failure
 
-  m20-m27-sanitizers:
+  host-sanitizers:
     runs-on: ubuntu-latest
     env:
       ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
@@ -42,21 +42,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends libgtest-dev
 
-      - name: Configure M20 and M27 sanitizer tests
+      - name: Configure host sanitizer tests
         run: >-
-          cmake -S UnitTests -B UnitTests/build-m20-m27-sanitizers
+          cmake -S UnitTests -B UnitTests/build-sanitizers
           -DCMAKE_BUILD_TYPE=Debug
           -DFRAXIS_BUILD_M20_M27_TESTS=ON
           -DFRAXIS_ENABLE_SANITIZERS=ON
 
-      - name: Build M20 and M27 sanitizer tests
+      - name: Build host sanitizer tests
         run: >-
-          cmake --build UnitTests/build-m20-m27-sanitizers
-          --target fraxis_m20_m27_tests
+          cmake --build UnitTests/build-sanitizers
           --parallel 2
 
-      - name: Run M20 and M27 sanitizer tests
+      - name: Run host sanitizer tests
         run: >-
-          ctest --test-dir UnitTests/build-m20-m27-sanitizers
+          ctest --test-dir UnitTests/build-sanitizers
           --output-on-failure
-          -L m20_m27
+          -j 2
