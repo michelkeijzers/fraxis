@@ -376,6 +376,7 @@
     <ClCompile Include="M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2s\I2sDeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModelTests.cpp" />
+    <ClCompile Include="M10_Composition\PassiveBuzzer\PassiveBuzzerContextTests.cpp" />
     <ClCompile Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\Ws28xx\GrbBufferFillerTests.cpp" />

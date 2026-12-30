@@ -6,6 +6,7 @@
 #include "../../../../../main/M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../../../../main/M50_DeviceModels/I2c/Lcd2004/ILcd2004DeviceModel.hpp"
 #include "../../../M90_Utilities/TestDoubles.hpp"
+#include "../../../../../main/M90_Utilities/Assert/Assert.hpp"
 #include "../../../../../main/M90_Utilities/Container/ContainerUtilities.hpp"
 #include "../../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include <array>
@@ -77,6 +78,7 @@ namespace M50::Lcd2004Tests
         M50::I2c::Lcd2004DeviceModel implementation{
             0x27, assertion, log, containers, strings };
         M50::I2c::ILcd2004DeviceModel& model = implementation;
+        implementation.Initialize();
 
         for (uint8_t slot = 0; slot < 8; ++slot)
         {
@@ -126,6 +128,23 @@ namespace M50::Lcd2004Tests
         seventeenDifferences[16] = 'A';
         model.SetLine(0, seventeenDifferences);
         EXPECT_FALSE(model.PerCharacterStrategy(0));
+    }
+
+    TEST(Lcd2004DeviceModelTest, RejectsStateChangesBeforeInitialization)
+    {
+        M90::UnitTests::TestLog log;
+        M90::Assert::Assert assertion{ log };
+        M90::Container::ContainerUtilities containers;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2c::Lcd2004DeviceModel implementation{
+            0x27, assertion, log, containers, strings };
+        M50::I2c::ILcd2004DeviceModel& model = implementation;
+        const std::array<uint8_t, 8> glyph{ 1, 2, 3, 4, 5, 6, 7, 8 };
+
+        EXPECT_DEATH(model.SetPredefinedCharacterIndex(0, 1), ".*");
+        EXPECT_DEATH(model.SetCustomCharacterData(0, glyph), ".*");
+        EXPECT_DEATH(model.ClearCharacterDirty(0), ".*");
+        EXPECT_DEATH(model.ClearCursorDirty(), ".*");
     }
 
     TEST(Lcd2004DeviceModelTest, TracksMultipleDirtyLinesUntilEachIsUpdated)

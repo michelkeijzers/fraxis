@@ -294,6 +294,9 @@
     <ClCompile Include="M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModelTests.cpp">
       <Filter>M50_DeviceModels\PassiveBuzzer</Filter>
     </ClCompile>
+    <ClCompile Include="M10_Composition\PassiveBuzzer\PassiveBuzzerContextTests.cpp">
+      <Filter>M10_Composition\PassiveBuzzer</Filter>
+    </ClCompile>
     <ClCompile Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelTests.cpp">
       <Filter>M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
     </ClCompile>
@@ -709,6 +712,12 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <Filter Include="M10_Composition">
+      <UniqueIdentifier>{7c1ce5b2-e4a7-4865-9175-0d65075347ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M10_Composition\PassiveBuzzer">
+      <UniqueIdentifier>{6f18a613-cec2-4ed0-801e-e0ee43a39a8f}</UniqueIdentifier>
+    </Filter>
     <Filter Include="M30_Messages">
       <UniqueIdentifier>{5f4c0f8e-3b1a-4a95-8f65-2c0f7e9a1b21}</UniqueIdentifier>
     </Filter>

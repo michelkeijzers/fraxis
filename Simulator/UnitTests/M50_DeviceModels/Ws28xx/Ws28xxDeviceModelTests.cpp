@@ -128,6 +128,7 @@ namespace M50::Ws28xxTests
 
         EXPECT_EQ(model.GetLeds(), nullptr);
         EXPECT_DEATH(model.SetBrightness(10), ".*");
+        EXPECT_DEATH(model.SetFrameReady(), ".*");
         EXPECT_DEATH(model.SetPixel(0, 1, 2, 3), ".*");
         std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> output(1);
         EXPECT_DEATH(model.FillGrbBufferToSend(output), ".*");
