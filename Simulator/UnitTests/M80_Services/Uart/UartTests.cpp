@@ -16,9 +16,17 @@ namespace M80::UartTests
         M80::UartService::WindowsUartService implementation{ assertion };
         M80::UartService::IUartService& uart = implementation;
 
+        EXPECT_EQ(&implementation.GetAssert(), &assertion);
         uart.Initialize(115'200, 128, 128);
+        EXPECT_EQ(assertion.isNotNullptrCalls, 0);
+
         const std::array data{ std::byte{ 0x41 }, std::byte{ 0x42 }, std::byte{ 0x43 } };
         uart.Send(data);
+        EXPECT_EQ(assertion.isNotNullptrCalls, 1);
+        EXPECT_EQ(assertion.lastPointer, data.data());
+
         uart.Send(std::span<const std::byte>{});
+        EXPECT_EQ(assertion.isNotNullptrCalls, 2);
+        EXPECT_EQ(assertion.lastPointer, nullptr);
     }
 }
