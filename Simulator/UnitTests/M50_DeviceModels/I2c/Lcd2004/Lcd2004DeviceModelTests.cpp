@@ -102,4 +102,60 @@ namespace M50::Lcd2004Tests
         model.ClearCursorDirty();
         EXPECT_FALSE(model.IsCursorDirty());
     }
+
+    TEST(Lcd2004DeviceModelTest, SelectsStrategyAtTheSeventeenCharacterBoundary)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::Container::ContainerUtilities containers;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2c::Lcd2004DeviceModel implementation{
+            0x27, assertion, log, containers, strings };
+        M50::I2c::ILcd2004DeviceModel& model = implementation;
+        implementation.Initialize();
+
+        std::string sixteenDifferences(20, ' ');
+        for (size_t index = 0; index < 16; ++index)
+        {
+            sixteenDifferences[index] = 'A';
+        }
+        model.SetLine(0, sixteenDifferences);
+        EXPECT_TRUE(model.PerCharacterStrategy(0));
+
+        std::string seventeenDifferences = sixteenDifferences;
+        seventeenDifferences[16] = 'A';
+        model.SetLine(0, seventeenDifferences);
+        EXPECT_FALSE(model.PerCharacterStrategy(0));
+    }
+
+    TEST(Lcd2004DeviceModelTest, TracksMultipleDirtyLinesUntilEachIsUpdated)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::Container::ContainerUtilities containers;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2c::Lcd2004DeviceModel implementation{
+            0x27, assertion, log, containers, strings };
+        M50::I2c::ILcd2004DeviceModel& model = implementation;
+        implementation.Initialize();
+
+        std::string lineOne = std::string(20, ' ');
+        lineOne[0] = '1';
+        std::string lineThree = std::string(20, ' ');
+        lineThree[0] = '3';
+
+        model.SetLine(1, lineOne);
+        EXPECT_EQ(model.GetDirtyLineNumber(), 1);
+        EXPECT_TRUE(implementation.IsDirty());
+
+        model.SetLine(3, lineThree);
+        EXPECT_EQ(model.GetDirtyLineNumber(), 1);
+        model.UpdateLine(1);
+        EXPECT_EQ(model.GetDirtyLineNumber(), 3);
+        EXPECT_TRUE(implementation.IsDirty());
+
+        model.UpdateLine(3);
+        EXPECT_EQ(model.GetDirtyLineNumber(), -1);
+        EXPECT_FALSE(implementation.IsDirty());
+    }
 }
