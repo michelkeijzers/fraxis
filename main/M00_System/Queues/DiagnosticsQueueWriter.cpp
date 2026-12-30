@@ -82,7 +82,7 @@ namespace M00::Queues
         _stringUtilities.CopyToBuffer(
             textToCopy,
             message.logEntry.text.data(),
-            MAX_TEXT_LENGTH);
+            M30::Diagnostics::DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH);
 
         message.logEntry.text[MAX_TEXT_LENGTH] = '\0';
 

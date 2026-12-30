@@ -216,6 +216,21 @@
     <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
     <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
     <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
+    <ClCompile Include="M00_System\DeviceSettingsValidatorTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\DiagnosticsManagerTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\DiagnosticsQueueTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\OrchestratorTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\WatchDogTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
     <ClCompile Include="M30_Messages\ColorTests.cpp">
       <Filter>M30_Messages</Filter>
     </ClCompile>
@@ -466,6 +481,7 @@
     <ClInclude Include="M20_Applications\TestSupport.hpp" />
     <ClInclude Include="M10_Composition\M10TestDoubles.hpp" />
     <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
+    <ClInclude Include="M00_System\M00TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -751,6 +767,9 @@
     </Filter>
     <Filter Include="M10_Composition\PassiveBuzzer">
       <UniqueIdentifier>{6f18a613-cec2-4ed0-801e-e0ee43a39a8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M00_System">
+      <UniqueIdentifier>{6f6b1a2c-3d4e-4f50-9a61-7b8c9d0e1f22}</UniqueIdentifier>
     </Filter>
     <Filter Include="M30_Messages">
       <UniqueIdentifier>{5f4c0f8e-3b1a-4a95-8f65-2c0f7e9a1b21}</UniqueIdentifier>

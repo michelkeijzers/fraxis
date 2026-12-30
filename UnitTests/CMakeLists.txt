@@ -16,6 +16,11 @@ set(MAIN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../main)
 # ESP-IDF bound sources (Esp* implementations, FreeRTOS based tasks, Log which
 # includes Windows.h and M70_WindowsGdi) are intentionally not part of this list.
 set(PRODUCTION_SOURCES
+    "${MAIN_DIR}/M00_System/DeviceSettingsValidator.cpp"
+    "${MAIN_DIR}/M00_System/DiagnosticsManager.cpp"
+    "${MAIN_DIR}/M00_System/Queues/DiagnosticsQueueReader.cpp"
+    "${MAIN_DIR}/M00_System/Queues/DiagnosticsQueueWriter.cpp"
+    "${MAIN_DIR}/M00_System/WatchDog.cpp"
     "${MAIN_DIR}/M30_Messages/Queue.cpp"
     "${MAIN_DIR}/M30_Messages/QueueProcessor.cpp"
     "${MAIN_DIR}/M30_Messages/Diagnostics/DiagnosticsQueue.cpp"
@@ -56,6 +61,10 @@ set(PRODUCTION_SOURCES
 add_executable(fraxis_unit_tests
     ${PRODUCTION_SOURCES}
     Main.cpp
+    M00_System/DeviceSettingsValidatorTests.cpp
+    M00_System/DiagnosticsManagerTests.cpp
+    M00_System/DiagnosticsQueueTests.cpp
+    M00_System/WatchDogTests.cpp
     M10_Composition/ServicesContextTests.cpp
     M10_Composition/UtilitiesContextTests.cpp
     M30_Messages/ColorTests.cpp
