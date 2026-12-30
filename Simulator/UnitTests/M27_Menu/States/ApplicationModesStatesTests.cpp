@@ -124,6 +124,11 @@ namespace M27::ApplicationModesStatesTests
         EXPECT_TRUE(Contains(selectableModes, EApplicationMode::Quit));
         EXPECT_FALSE(Contains(selectableModes, EApplicationMode::Start));
         EXPECT_FALSE(Contains(selectableModes, EApplicationMode::Settings));
+        EXPECT_EQ(
+            selectableModes,
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Resume,
+                EApplicationMode::Quit }));
     }
 
     TEST(ApplicationModesStatesTest, PausedApplicationSelectsResumeAndQuit)
@@ -145,6 +150,11 @@ namespace M27::ApplicationModesStatesTests
         EXPECT_FALSE(Contains(selectableModes, EApplicationMode::Start));
         EXPECT_FALSE(Contains(selectableModes, EApplicationMode::Settings));
         EXPECT_FALSE(Contains(selectableModes, EApplicationMode::ResetSettings));
+        EXPECT_EQ(
+            selectableModes,
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Resume,
+                EApplicationMode::Quit }));
     }
 
     TEST(ApplicationModesStatesTest, DownNavigationFollowsGameModeOrder)

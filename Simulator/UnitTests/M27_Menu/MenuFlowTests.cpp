@@ -182,12 +182,17 @@ namespace M27::MenuFlowTests
 
         fixture.manager.OnSystemButtonChanged(true);
         EXPECT_TRUE(fixture.manager.IsPaused());
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Resume,
+                EApplicationMode::Quit }));
 
         screen = fixture.CurrentScreen();
         EXPECT_EQ(screen[0], "        Pong        ");
         EXPECT_EQ(screen[1], Padded("> Resume"));
-        EXPECT_EQ(screen[2], Padded("  Quit"));
-        EXPECT_EQ(screen[3], Padded("v Highscores"));
+        EXPECT_EQ(screen[2], Padded("_ Quit"));
+        EXPECT_EQ(screen[3], Padded(""));
 
         fixture.manager.OnJoystickButtonChanged(
             Types::EJoystickId::Player1, true);
@@ -226,6 +231,11 @@ namespace M27::MenuFlowTests
 
         fixture.manager.OnSystemButtonChanged(true);
         ASSERT_TRUE(fixture.manager.IsPaused());
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Resume,
+                EApplicationMode::Quit }));
 
         fixture.manager.OnJoystickDirectionChanged(
             Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
@@ -233,7 +243,7 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(screen[0], "        Pong        ");
         EXPECT_EQ(screen[1], Padded("- Resume"));
         EXPECT_EQ(screen[2], Padded("> Quit"));
-        EXPECT_EQ(screen[3], Padded("v Highscores"));
+        EXPECT_EQ(screen[3], Padded(""));
 
         fixture.manager.OnJoystickButtonChanged(
             Types::EJoystickId::Player1, true);
@@ -305,12 +315,17 @@ namespace M27::MenuFlowTests
 
         fixture.manager.OnSystemButtonChanged(true);
         EXPECT_TRUE(fixture.manager.IsPaused());
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Resume,
+                EApplicationMode::Quit }));
 
         screen = fixture.CurrentScreen();
         EXPECT_EQ(screen[0], autoRunHeader);
         EXPECT_EQ(screen[1], Padded("> Resume"));
-        EXPECT_EQ(screen[2], Padded("  Quit"));
-        EXPECT_EQ(screen[3], Padded("v Make Favorite"));
+        EXPECT_EQ(screen[2], Padded("_ Quit"));
+        EXPECT_EQ(screen[3], Padded(""));
 
         fixture.manager.OnJoystickButtonChanged(
             Types::EJoystickId::Player1, true);
@@ -337,7 +352,7 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(screen[0], autoRunHeader);
         EXPECT_EQ(screen[1], Padded("- Resume"));
         EXPECT_EQ(screen[2], Padded("> Quit"));
-        EXPECT_EQ(screen[3], Padded("v Make Favorite"));
+        EXPECT_EQ(screen[3], Padded(""));
 
         fixture.manager.OnJoystickButtonChanged(
             Types::EJoystickId::Player1, true);
@@ -395,8 +410,8 @@ namespace M27::MenuFlowTests
         const auto screen = fixture.CurrentScreen();
         EXPECT_EQ(screen[0], "        Pong        ");
         EXPECT_EQ(screen[1], Padded("> Resume"));
-        EXPECT_EQ(screen[2], Padded("  Quit"));
-        EXPECT_EQ(screen[3], Padded("v Highscores"));
+        EXPECT_EQ(screen[2], Padded("_ Quit"));
+        EXPECT_EQ(screen[3], Padded(""));
     }
 
     TEST(MenuFlowTest, PausedMenuStaysBoundToPausedApplication)
@@ -482,6 +497,6 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(screen[0], "        Pong        ");
         EXPECT_EQ(screen[1], Padded("- Resume"));
         EXPECT_EQ(screen[2], Padded("> Quit"));
-        EXPECT_EQ(screen[3], Padded("v Highscores"));
+        EXPECT_EQ(screen[3], Padded(""));
     }
 }

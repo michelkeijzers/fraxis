@@ -47,13 +47,20 @@ namespace M27::States
     {
         _selectableApplicationModes.clear();
 
+        const M20::Applications::Application* activeApplication =
+            _applicationCommandsResolver().GetActiveApplication();
+        if ((activeApplication != nullptr) && _applicationCommandsResolver().IsPaused())
+        {
+            _selectableApplicationModes.push_back(EApplicationMode::Resume);
+            _selectableApplicationModes.push_back(EApplicationMode::Quit);
+            return;
+        }
+
         for (
             uint8_t applicationModeIndex = 0;
             applicationModeIndex < static_cast<uint16_t>(EApplicationMode::Last);
             applicationModeIndex++)
         {
-            const M20::Applications::Application* activeApplication = 
-                _applicationCommandsResolver().GetActiveApplication();
             auto applicationMode = 
                 static_cast<EApplicationMode>(applicationModeIndex);
             bool add = true;
