@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Application.hpp"
-#include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
+#include "ApplicationsInfo.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../M90_Utilities/String/IStringUtilities.hpp"
