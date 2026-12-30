@@ -108,6 +108,7 @@ namespace M10::CompositionTests
         M00::Tasks::PassiveBuzzerTask* taskPtr = task.get();
 
         context.SetQueue(std::move(queue));
+        context.SetDeviceModel(std::move(deviceModel));
         context.SetModel(std::move(model));
         context.SetQueueReader(std::move(queueReader));
         context.SetTaskDeviceDriversDelegate(std::move(delegate));

@@ -130,8 +130,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
-    <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
+    <ClInclude Include="M20_Applications\TestSupport.hpp" />
     <ClInclude Include="M10_Composition\M10TestDoubles.hpp" />
+    <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -341,17 +342,26 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M20_Applications\ApplicationArenaTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\ApplicationTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\ApplicationsInfoTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\SendTests.cpp" />
+    <ClCompile Include="M20_Applications\Games\HighscoreTests.cpp" />
+    <ClCompile Include="M20_Applications\IoStates\IoStatesTests.cpp" />
+    <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
+    <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
+    <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
+    <ClCompile Include="M10_Composition\ApplicationsContextTests.cpp" />
     <ClCompile Include="M10_Composition\BuilderTests.cpp" />
     <ClCompile Include="M10_Composition\ContextTests.cpp" />
     <ClCompile Include="M10_Composition\DiagnosticsContextTests.cpp" />
-    <ClCompile Include="M10_Composition\ServicesContextTests.cpp" />
-    <ClCompile Include="M10_Composition\UtilitiesContextTests.cpp" />
-    <ClCompile Include="M10_Composition\ApplicationsContextTests.cpp" />
     <ClCompile Include="M10_Composition\I2cContextTests.cpp" />
     <ClCompile Include="M10_Composition\LedStripsContextTests.cpp" />
     <ClCompile Include="M10_Composition\PassiveBuzzerContextTests.cpp" />
+    <ClCompile Include="M10_Composition\ServicesContextTests.cpp" />
     <ClCompile Include="M10_Composition\SevenSegmentsDisplaysContextTests.cpp" />
     <ClCompile Include="M10_Composition\SpiContextTests.cpp" />
+    <ClCompile Include="M10_Composition\UtilitiesContextTests.cpp" />
     <ClCompile Include="M30_Messages\ColorTests.cpp" />
     <ClCompile Include="M30_Messages\PositionTests.cpp" />
     <ClCompile Include="M30_Messages\QueueMessageTests.cpp" />
@@ -378,6 +388,7 @@
     <ClCompile Include="M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2s\I2sDeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModelTests.cpp" />
+    <ClCompile Include="M10_Composition\PassiveBuzzer\PassiveBuzzerContextTests.cpp" />
     <ClCompile Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\Ws28xx\GrbBufferFillerTests.cpp" />

@@ -1,51 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClInclude Include="M10_Composition\M10TestDoubles.hpp">
-      <Filter>M10_Composition</Filter>
-    </ClInclude>
-    <ClCompile Include="M10_Composition\ApplicationsContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\I2cContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\LedStripsContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\PassiveBuzzerContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\SevenSegmentsDisplaysContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\SpiContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\BuilderTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\ContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\DiagnosticsContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\ServicesContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M10_Composition\UtilitiesContextTests.cpp">
-      <Filter>M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Algorithm\AlgorithmTests.cpp">
-      <Filter>M90_Utilities\Algorithm</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Assert\AssertTests.cpp">
-      <Filter>M90_Utilities\Assert</Filter>
-    </ClCompile>
-    <ClCompile Include="sonar-projects.properties" />
-    <ClCompile Include="UnitTests.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Assert\Assert.cpp" />
+    <ClCompile Include="..\..\main\M00_System\DeviceSettingsValidator.cpp" />
     <ClCompile Include="..\..\main\M00_System\DiagnosticsManager.cpp" />
     <ClCompile Include="..\..\main\M00_System\main.cpp" />
     <ClCompile Include="..\..\main\M00_System\Orchestrator.cpp" />
@@ -53,7 +9,6 @@
     <ClCompile Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\DiagnosticsTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\I2cTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\I2sTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\LedStripsTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.cpp" />
@@ -98,8 +53,6 @@
     <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsSettings.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Queues\I2cOutputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2sInputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2sOutputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Queues\LedStripsQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Queues\QueueWriters.cpp" />
@@ -107,23 +60,19 @@
     <ClCompile Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Utilities\Utility.cpp" />
-    <ClCompile Include="..\..\main\M21_Games\Pong.cpp" />
-    <ClCompile Include="..\..\main\M24_Utilities\AutoRun.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\MenuApplication.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\Renderer\Renderer.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\Renderer\StatesRenderer.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\ApplicationModesStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\ApplicationSelectionStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\HighscoresStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\SettingsStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\States.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.cpp" />
+    <ClCompile Include="..\..\main\M21_Games\Pong\Pong.cpp" />
+    <ClCompile Include="..\..\main\M24_Utilities\AutoRun\AutoRun.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\MenuApplication.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\Renderer\Renderer.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\Renderer\StatesRenderer.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationModesStates.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\States\States.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\I2c\I2cInputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\LedStrips\Color.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\LedStrips\Position.cpp" />
@@ -134,45 +83,33 @@
     <ClCompile Include="..\..\main\M30_Messages\Spi\SpiInputQueue.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\DomainModel.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Led.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2s.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\WavFile.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStrips.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStripsDomainModel.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzer.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCard.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\DateTime\Ds3231DeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.cpp" />
@@ -180,12 +117,7 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\EspInterruptHandler.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IInterruptHandler.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017EspInterruptHandler.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\WindowsInterruptHandler.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerTaskDeviceDriversDelegate.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.cpp" />
@@ -198,7 +130,6 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiButton.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLed.cpp" />
@@ -206,34 +137,34 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiScreen.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\EspGpioService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\GpioService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\WindowsGpio.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\EspI2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\I2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\WindowsI2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2s\EspI2sService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2s\I2sService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2s\WindowsI2sService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Nvs\EspNvs.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Nvs\Nvs.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Nvs\WindowsNvs.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Pwm\EspPwm.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Pwm\Pwm.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Pwm\WindowsPwm.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Random\EspRandom.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Random\Random.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Random\WindowsRandom.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Rmt\EspRmt.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Rmt\Rmt.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Rmt\WindowsRmt.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\GpioService\EspGpioService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\GpioService\GpioService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2cService\EspI2cService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2cService\I2cService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2cService\WindowsI2cService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2sService\EspI2sService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2sService\I2sService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\I2sService\WindowsI2sService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\NvsService\EspNvsService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\NvsService\NvsService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\NvsService\WindowsNvsService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\PwmService\EspPwmService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\PwmService\PwmService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\PwmService\WindowsPwmService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\RandomService\EspRandomService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\RandomService\RandomService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\RandomService\WindowsRandomService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\RmtService\EspRmtService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\RmtService\RmtService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\RmtService\WindowsRmtService.cpp" />
     <ClCompile Include="..\..\main\M80_Services\Service.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Spi\EspSpi.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Spi\Spi.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Spi\WindowsSpi.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Uart\EspUart.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Uart\Uart.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Uart\WindowsUart.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\SpiService\EspSpiService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\SpiService\SpiService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\SpiService\WindowsSpiService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\UartService\EspUartService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\UartService\UartService.cpp" />
+    <ClCompile Include="..\..\main\M80_Services\UartService\WindowsUartService.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.cpp" />
@@ -251,594 +182,40 @@
     <ClCompile Include="..\..\main\M90_Utilities\Initializable\IInitializable.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Initializable\Initializable.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Log\Log.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\MathUtilities.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\String\StringUtilities.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Task\Task.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Time\TimeUtilities.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="M90_Utilities\Math\MathUtilitiesTests.cpp">
-      <Filter>M90_Utilities\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Math\BitUtilitiesTests.cpp">
-      <Filter>M90_Utilities\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Container\ContainerUtilitiesTests.cpp">
-      <Filter>M90_Utilities\ContainerUtilities</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Dirty\DirtyTests.cpp">
-      <Filter>M90_Utilities\Dirty</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Initializable\InitializableTests.cpp">
-      <Filter>M90_Utilities\Initializable</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Log\LogTests.cpp">
-      <Filter>M90_Utilities\Log</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Time\TimeUtilitiesTests.cpp">
-      <Filter>M90_Utilities\Time</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\String\StringUtilitiesTests.cpp">
-      <Filter>M90_Utilities\String</Filter>
-    </ClCompile>
-    <ClCompile Include="M90_Utilities\Task\TaskTests.cpp">
-      <Filter>M90_Utilities\Task</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="M80_Services\Gpio\GpioTests.cpp">
-      <Filter>M80_Services\Gpio</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\I2c\I2cTests.cpp">
-      <Filter>M80_Services\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\I2s\I2sTests.cpp">
-      <Filter>M80_Services\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\Rmt\RmtTests.cpp">
-      <Filter>M80_Services\Rmt</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\Service\ServiceTests.cpp">
-      <Filter>M80_Services\Service</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\Spi\SpiTests.cpp">
-      <Filter>M80_Services\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\Uart\UartTests.cpp">
-      <Filter>M80_Services\Uart</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\Nvs\NvsTests.cpp">
-      <Filter>M80_Services\Nvs</Filter>
-    </ClCompile>
-    <ClCompile Include="M81_RtosServices\RtosService\RtosServiceTests.cpp">
-      <Filter>M81_RtosServices\RtosService</Filter>
-    </ClCompile>
-    <ClCompile Include="M81_RtosServices\RtosQueue\RtosQueueTests.cpp">
-      <Filter>M81_RtosServices\RtosQueue</Filter>
-    </ClCompile>
-    <ClCompile Include="M81_RtosServices\RtosTask\RtosTaskTests.cpp">
-      <Filter>M81_RtosServices\RtosTask</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\Pwm\PwmTests.cpp">
-      <Filter>M80_Services\Pwm</Filter>
-    </ClCompile>
-    <ClCompile Include="M80_Services\Random\RandomTests.cpp">
-      <Filter>M80_Services\Random</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sInputQueue.cpp" />
+    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2s.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\WavFile.cpp" />
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.cpp" />
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.cpp" />
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017EspInterruptHandler.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
+    <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M20_Applications\ApplicationArenaTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\ApplicationTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\ApplicationsInfoTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\SendTests.cpp" />
+    <ClCompile Include="M20_Applications\Games\HighscoreTests.cpp" />
+    <ClCompile Include="M20_Applications\IoStates\IoStatesTests.cpp" />
+    <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
+    <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
+    <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
     <ClCompile Include="M30_Messages\ColorTests.cpp">
       <Filter>M30_Messages</Filter>
     </ClCompile>
@@ -851,280 +228,11 @@
     <ClCompile Include="M30_Messages\QueueTests.cpp">
       <Filter>M30_Messages</Filter>
     </ClCompile>
-    <ClCompile Include="M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModelTests.cpp">
-      <Filter>M50_DeviceModels\I2c\Lcd2004</Filter>
-    </ClCompile>
-    <ClCompile Include="M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModelTests.cpp">
-      <Filter>M50_DeviceModels\I2c\Mcp23017</Filter>
-    </ClCompile>
-    <ClCompile Include="M50_DeviceModels\I2s\I2sDeviceModelTests.cpp">
-      <Filter>M50_DeviceModels\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModelTests.cpp">
-      <Filter>M50_DeviceModels\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelTests.cpp">
-      <Filter>M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
-    </ClCompile>
-    <ClCompile Include="M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModelTests.cpp">
-      <Filter>M50_DeviceModels\Spi\MicroSdCard</Filter>
-    </ClCompile>
-    <ClCompile Include="M50_DeviceModels\Ws28xx\Ws28xxDeviceModelTests.cpp">
-      <Filter>M50_DeviceModels\Ws28xx</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\DeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\I2c\I2cDeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegateTests.cpp">
-      <Filter>M60_DeviceDrivers\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\I2s\I2sDeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\I2s</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\I2c\Lcd2004</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\I2c\Mcp23017</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\I2c\Tm1637\Tm1637DeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\I2c\Tm1637</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\Ws28xx</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegateTests.cpp">
-      <Filter>M60_DeviceDrivers\Ws28xx</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\Ws28xx\Ws2812RmtTests.cpp">
-      <Filter>M60_DeviceDrivers\Ws28xx</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\Spi\SpiDeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegateTests.cpp">
-      <Filter>M60_DeviceDrivers\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriverTests.cpp">
-      <Filter>M60_DeviceDrivers\Spi\MicroSdCard</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="M40_DomainModels\DomainModelTests.cpp">
-      <Filter>M40_DomainModels</Filter>
-    </ClCompile>
     <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp">
       <Filter>M40_DomainModels\I2c\DateTime</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\DomainModelTests.cpp">
+      <Filter>M40_DomainModels</Filter>
     </ClCompile>
     <ClCompile Include="M40_DomainModels\I2c\I2cQueueTests.cpp">
       <Filter>M40_DomainModels\I2c</Filter>
@@ -1168,1323 +276,200 @@
     <ClCompile Include="M40_DomainModels\Spi\SpiQueueTests.cpp">
       <Filter>M40_DomainModels\Spi</Filter>
     </ClCompile>
-    <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />
-    <ClCompile Include="M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriverTests.cpp" />
-    <ClCompile Include="..\..\main\M00_System\DeviceSettingsValidator.cpp" />
-    <ClCompile Include="..\..\main\M00_System\DiagnosticsManager.cpp" />
-    <ClCompile Include="..\..\main\M00_System\main.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Orchestrator.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Queues\DiagnosticsQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\DiagnosticsTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\I2cTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\I2sTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\LedStripsTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\Tasks\SpiTask.cpp" />
-    <ClCompile Include="..\..\main\M00_System\WatchDog.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\EspBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\WindowsBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\ServicesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\UtilitiesContext.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\ApplicationArena.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\ApplicationsFactory.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\ApplicationsManager.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\ApplicationsTask.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Applications\Application.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Applications\ApplicationsInfo.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Applications\IApplication.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Applications\Send.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Games\Game.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Games\Highscore.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\IEventListener.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\IoStates\IoStates.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\IoStates\JoystickState.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsSettings.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2cOutputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2sInputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\I2sOutputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\LedStripsQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\QueueWriters.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\SevenSegmentsDisplaysQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Utilities\Utility.cpp" />
-    <ClCompile Include="..\..\main\M21_Games\Pong.cpp" />
-    <ClCompile Include="..\..\main\M24_Utilities\AutoRun.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\MenuApplication.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\Renderer\Renderer.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\Renderer\StatesRenderer.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\ApplicationModesStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\ApplicationSelectionStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\HighscoresStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\SettingsStates.cpp" />
-    <ClCompile Include="..\..\main\M25_Menu\States\States.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\I2c\I2cInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\LedStrips\Color.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\LedStrips\Position.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\Queue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\QueueProcessor.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\SevenSegmentsDisplays\SevenSegmentsDisplaysQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\Spi\SpiInputQueue.cpp" />
-    <ClCompile Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\DomainModel.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Led.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2s.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2s\WavFile.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStrips.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzer.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCard.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\EspInterruptHandler.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IInterruptHandler.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017EspInterruptHandler.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\WindowsInterruptHandler.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerTaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws2812Rmt.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriver.cpp" />
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiButton.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLed.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\GdiScreen.cpp" />
-    <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\EspGpioService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\GpioService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Gpio\WindowsGpio.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\EspI2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\I2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2c\WindowsI2c.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2s\EspI2sService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2s\I2sService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\I2s\WindowsI2sService.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Nvs\EspNvs.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Nvs\Nvs.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Nvs\WindowsNvs.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Pwm\EspPwm.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Pwm\Pwm.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Pwm\WindowsPwm.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Random\EspRandom.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Random\Random.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Random\WindowsRandom.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Rmt\EspRmt.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Rmt\Rmt.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Rmt\WindowsRmt.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Service.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Spi\EspSpi.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Spi\Spi.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Spi\WindowsSpi.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Uart\EspUart.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Uart\Uart.cpp" />
-    <ClCompile Include="..\..\main\M80_Services\Uart\WindowsUart.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Container\ContainerUtilities.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Dirty\Dirty.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Dirty\IDirty.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Initializable\IInitializable.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Initializable\Initializable.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Log\Log.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Math\MathUtilities.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\String\StringUtilities.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Task\Task.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Time\TimeUtilities.cpp" />
-    <ClCompile Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.cpp" />
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.cpp" />
+    <ClCompile Include="M50_DeviceModels\DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\I2c\Lcd2004</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\I2s\I2sDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\PassiveBuzzer\PassiveBuzzerContextTests.cpp">
+      <Filter>M10_Composition\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\Ws28xx\GrbBufferFillerTests.cpp">
+      <Filter>M50_DeviceModels\Ws28xx</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\Ws28xx\Ws28xxDeviceModelTests.cpp">
+      <Filter>M50_DeviceModels\Ws28xx</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\DeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\I2c\Ds3231</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2c\I2cDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegateTests.cpp">
+      <Filter>M60_DeviceDrivers\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\I2c\Lcd2004</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2c\Tm1637\Tm1637DeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\I2c\Tm1637</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\I2s\I2sDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\Spi\SpiDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegateTests.cpp">
+      <Filter>M60_DeviceDrivers\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\Ws28xx\Ws2812RmtTests.cpp">
+      <Filter>M60_DeviceDrivers\Ws28xx</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriverTests.cpp">
+      <Filter>M60_DeviceDrivers\Ws28xx</Filter>
+    </ClCompile>
+    <ClCompile Include="M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegateTests.cpp">
+      <Filter>M60_DeviceDrivers\Ws28xx</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Gpio\GpioTests.cpp">
+      <Filter>M80_Services\Gpio</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\I2c\I2cTests.cpp">
+      <Filter>M80_Services\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\I2s\I2sTests.cpp">
+      <Filter>M80_Services\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Nvs\NvsTests.cpp">
+      <Filter>M80_Services\Nvs</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Pwm\PwmTests.cpp">
+      <Filter>M80_Services\Pwm</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Random\RandomTests.cpp">
+      <Filter>M80_Services\Random</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Rmt\RmtTests.cpp">
+      <Filter>M80_Services\Rmt</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Service\ServiceTests.cpp">
+      <Filter>M80_Services\Service</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Spi\SpiTests.cpp">
+      <Filter>M80_Services\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="M80_Services\Uart\UartTests.cpp">
+      <Filter>M80_Services\Uart</Filter>
+    </ClCompile>
+    <ClCompile Include="M81_RtosServices\RtosQueue\RtosQueueTests.cpp">
+      <Filter>M81_RtosServices\RtosQueue</Filter>
+    </ClCompile>
+    <ClCompile Include="M81_RtosServices\RtosService\RtosServiceTests.cpp">
+      <Filter>M81_RtosServices\RtosService</Filter>
+    </ClCompile>
+    <ClCompile Include="M81_RtosServices\RtosTask\RtosTaskTests.cpp">
+      <Filter>M81_RtosServices\RtosTask</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Algorithm\AlgorithmTests.cpp">
+      <Filter>M90_Utilities\Algorithm</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Assert\AssertTests.cpp">
+      <Filter>M90_Utilities\Assert</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Container\ContainerUtilitiesTests.cpp">
+      <Filter>M90_Utilities\Container</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Dirty\DirtyTests.cpp">
+      <Filter>M90_Utilities\Dirty</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Initializable\InitializableTests.cpp">
+      <Filter>M90_Utilities\Initializable</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Log\LogTests.cpp">
+      <Filter>M90_Utilities\Log</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Math\BitUtilitiesTests.cpp">
+      <Filter>M90_Utilities\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Math\MathUtilitiesTests.cpp">
+      <Filter>M90_Utilities\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\String\StringUtilitiesTests.cpp">
+      <Filter>M90_Utilities\String</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Task\TaskTests.cpp">
+      <Filter>M90_Utilities\Task</Filter>
+    </ClCompile>
+    <ClCompile Include="M90_Utilities\Time\TimeUtilitiesTests.cpp">
+      <Filter>M90_Utilities\Time</Filter>
+    </ClCompile>
+    <ClCompile Include="Unittests.cpp" />
+    <ClCompile Include="M10_Composition\ApplicationsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\BuilderTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\ContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\DiagnosticsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\I2cContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\LedStripsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\PassiveBuzzerContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\ServicesContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\SevenSegmentsDisplaysContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\SpiContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\UtilitiesContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Unittests.h" />
-    <ClInclude Include="..\..\main\M00_System\DeviceSettings.hpp" />
-    <ClInclude Include="..\..\main\M00_System\DeviceSettingsValidator.hpp" />
-    <ClInclude Include="..\..\main\M00_System\DiagnosticsManager.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Orchestrator.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Queues\DiagnosticsQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\DiagnosticsTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\I2cTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\I2sTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\LedStripsTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\SpiTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\WatchDog.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\EspBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\WindowsBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\ServicesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\ApplicationArena.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\ApplicationsFactory.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\ApplicationsManager.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\ApplicationsTask.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Applications\Application.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Applications\ApplicationIds.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Applications\ApplicationsInfo.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Applications\IApplication.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Applications\Send.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Games\Game.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\IoStates\IoStates.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\IoStates\JoystickState.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsSettings.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2cOutputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2sInputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2sOutputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\LedStripsQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\QueueWriters.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\SevenSegmentsDisplaysQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Utilities\Utility.hpp" />
-    <ClInclude Include="..\..\main\M21_Games\Pong.hpp" />
-    <ClInclude Include="..\..\main\M24_Utilities\AutoRun.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\MenuApplication.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\Renderer\Renderer.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\Renderer\StatesRenderer.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\ApplicationModesStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\ApplicationSelectionStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\HighscoresStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\SettingsStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\States.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\I2c\I2cInputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sInputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\LedStrips\Color.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\LedStrips\Position.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\Queue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\QueueProcessor.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\SevenSegmentsDisplays\SevenSegmentsDisplaysQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiInputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\Types.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\DomainModel.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTime.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPins.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ILed.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Led.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2s.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\WavFile.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\IDomainModel.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStrips.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzer.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCard.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\IDs3231DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\ILcd2004DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\IMcp23017DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\IDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\IMicroSdCardDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\IWs28xxDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\DateTime\Ds3231DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\II2cDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\ILcd2004DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IMcp23017DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017InterruptHandler.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017Registers.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\II2sDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\IInmp1441DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\IDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\ITaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\IPassiveBuzzerDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerTaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\ITm1637DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\ISpiDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\IMicroSdCardDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\IWs2812Rmt.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\IWs28xxDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws2812Rmt.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiButton.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLed.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\GdiScreen.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\GdiSimulator.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\IGdiMouseInput.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\EspGpioService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\GpioService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\IGpioService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\WindowsGpio.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\EspI2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\I2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\II2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\WindowsI2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\EspI2sService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\I2sService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\II2sService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\WindowsI2sService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Intellisense\Bypass.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Intellisense\EspBypass.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\IService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\EspNvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\INvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\Nvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\WindowsNvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\EspPwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\IPwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\Pwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\WindowsPwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\EspRandom.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\IRandom.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\Random.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\WindowsRandom.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\EspRmt.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\IRmt.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\Rmt.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\WindowsRmt.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Service.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\EspSpi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\ISpi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\Spi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\WindowsSpi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\EspUart.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\IUart.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\Uart.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\WindowsUart.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\WindowsEspErr.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\IRtosQueue.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\IRtosTask.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\IRtosService.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Algorithm\Algorithm.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Algorithm\IAlgorithm.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Assert\Assert.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Assert\IAssert.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Container\ContainerUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Container\IContainerUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Dirty\Dirty.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Dirty\IDirty.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Initializable\IInitializable.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Initializable\Initializable.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Log\ILog.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Log\Log.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Math\BitUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Math\IMathUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Math\MathUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\String\IStringUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\String\StringUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Task\Task.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Time\ITimeUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Time\TimeUtilities.hpp" />
-    <ClInclude Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
+    <ClInclude Include="M20_Applications\TestSupport.hpp" />
+    <ClInclude Include="M10_Composition\M10TestDoubles.hpp" />
     <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\**\*.hpp" />
-    <ClInclude Include="..\..\main\M00_System\DeviceConstants.hpp" />
+    <ClInclude Include="Unittests.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M00_System\DeviceSettings.hpp" />
     <ClInclude Include="..\..\main\M00_System\DeviceSettingsValidator.hpp" />
     <ClInclude Include="..\..\main\M00_System\DiagnosticsManager.hpp" />
@@ -2493,7 +478,6 @@
     <ClInclude Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\DiagnosticsTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\I2cTask.hpp" />
-    <ClInclude Include="..\..\main\M00_System\Tasks\I2sTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\LedStripsTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.hpp" />
@@ -2520,6 +504,7 @@
     <ClInclude Include="..\..\main\M10_Composition\Spi\SpiContext.hpp" />
     <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationArena.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\ApplicationCommandsResolver.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsFactory.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsManager.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsTask.hpp" />
@@ -2531,16 +516,16 @@
     <ClInclude Include="..\..\main\M20_Applications\Games\Game.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\IoStates.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\JoystickState.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsMenu.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsSettings.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\I2cOutputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2sInputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Queues\I2sOutputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\LedStripsQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\QueueWriters.hpp" />
@@ -2548,23 +533,21 @@
     <ClInclude Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Utilities\Utility.hpp" />
-    <ClInclude Include="..\..\main\M21_Games\Pong.hpp" />
-    <ClInclude Include="..\..\main\M24_Utilities\AutoRun.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\MenuApplication.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\Renderer\Renderer.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\Renderer\StatesRenderer.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\ApplicationModesStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\ApplicationSelectionStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\HighscoresStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\SettingsStates.hpp" />
-    <ClInclude Include="..\..\main\M25_Menu\States\States.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\DateTime\DateTimeInputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\DateTime\DateTimeOutputQueue.hpp" />
+    <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp" />
+    <ClInclude Include="..\..\main\M24_Utilities\AutoRun\AutoRun.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\MenuApplication.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IRenderer.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IStatesRenderer.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\Renderer.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\StatesRenderer.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationModesStates.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\States\HighscoresStates.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\States\SettingsStates.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\States\States.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\I2c\I2cInputQueue.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sInputQueue.hpp" />
-    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\LedStrips\Color.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\LedStrips\Position.hpp" />
@@ -2576,36 +559,32 @@
     <ClInclude Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\Types.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\DomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTimeDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPins.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPinsDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ILed.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPins.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Led.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2s.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2s\WavFile.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004DomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelConstants.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\IDomainModel.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStrips.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzer.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCard.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelArray.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\DeviceModel.hpp" />
@@ -2615,17 +594,11 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\IMcp23017DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\IDeviceModel.hpp" />
-    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelArray.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\IMicroSdCardDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.hpp" />
@@ -2633,22 +606,16 @@
     <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\IDs3231DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\II2cDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\ILcd2004DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IMcp23017DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017InterruptHandler.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017Registers.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\II2sDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\IInmp1441DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\IDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\ITaskDeviceDriversDelegate.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\IPassiveBuzzerDeviceDriver.hpp" />
@@ -2657,6 +624,7 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\ITm1637DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriverArray.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\ISpiDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\IMicroSdCardDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriver.hpp" />
@@ -2669,7 +637,6 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.hpp" />
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiButton.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLed.hpp" />
@@ -2678,46 +645,46 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\GdiScreen.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\GdiSimulator.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\IGdiMouseInput.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\EspGpioService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\GpioService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\IGpioService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Gpio\WindowsGpio.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\EspI2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\I2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\II2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2c\WindowsI2c.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\EspI2sService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\I2sService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\II2sService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\I2s\WindowsI2sService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\EspGpioService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\GpioService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\IGpioService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\EspI2cService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\I2cService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\II2cService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2cService\WindowsI2cService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2sService\EspI2sService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2sService\I2sService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2sService\II2sService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\I2sService\WindowsI2sService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\IService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\NvsService\EspNvsService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\NvsService\INvsService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\NvsService\NvsService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\NvsService\WindowsNvsService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\Intellisense\Bypass.hpp" />
     <ClInclude Include="..\..\main\M80_Services\Intellisense\EspBypass.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\IService.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\EspNvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\INvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\Nvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Nvs\WindowsNvs.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\EspPwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\IPwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\Pwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Pwm\WindowsPwm.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\EspRandom.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\IRandom.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\Random.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Random\WindowsRandom.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\EspRmt.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\IRmt.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\Rmt.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Rmt\WindowsRmt.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\PwmService\EspPwmService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\PwmService\IPwmService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\PwmService\PwmService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\PwmService\WindowsPwmService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RandomService\EspRandomService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RandomService\IRandomService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RandomService\RandomService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RandomService\WindowsRandomService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RmtService\EspRmtService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RmtService\IRmtService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RmtService\RmtService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\RmtService\WindowsRmtService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\Service.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\EspSpi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\ISpi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\Spi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Spi\WindowsSpi.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\EspUart.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\IUart.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\Uart.hpp" />
-    <ClInclude Include="..\..\main\M80_Services\Uart\WindowsUart.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\SpiService\EspSpiService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\SpiService\ISpiService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\SpiService\SpiService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\SpiService\WindowsSpiService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\UartService\EspUartService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\UartService\IUartService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\UartService\UartService.hpp" />
+    <ClInclude Include="..\..\main\M80_Services\UartService\WindowsUartService.hpp" />
     <ClInclude Include="..\..\main\M80_Services\WindowsEspErr.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\IRtosQueue.hpp" />
@@ -2752,165 +719,50 @@
     <ClInclude Include="..\..\main\M90_Utilities\Time\ITimeUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Time\TimeUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTime.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTime.hpp" />
+    <ClInclude Include="..\..\main\M00_System\DeviceConstants.hpp" />
+    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sInputQueue.hpp" />
+    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2s.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\WavFile.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\II2sDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\IInmp1441DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="M10_Composition">
-      <UniqueIdentifier>{8e6f0f5a-4b6c-4e74-9a52-1f8a5c3d7b10}</UniqueIdentifier>
+      <UniqueIdentifier>{7c1ce5b2-e4a7-4865-9175-0d65075347ba}</UniqueIdentifier>
     </Filter>
-    <Filter Include="M90_Utilities">
-      <UniqueIdentifier>{e980cf6d-40d4-49ff-8a7b-ff225c45db4a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Algorithm">
-      <UniqueIdentifier>{f3bc1407-efe5-400d-bd4b-85f4fcbe1ccb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Assert">
-      <UniqueIdentifier>{131d421e-d444-4dc8-91fd-0da856fc9b6b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Math">
-      <UniqueIdentifier>{4d76d227-34e0-43be-a5ac-d9f8ec40c430}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\ContainerUtilities">
-      <UniqueIdentifier>{3b3ee44c-d91f-4cf1-b982-6cdb43db6aa7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Dirty">
-      <UniqueIdentifier>{f5158e6d-5c92-4fb0-ae30-75b15574e075}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Initializable">
-      <UniqueIdentifier>{1ffa2742-edc8-4a9b-8b56-fd97f9331d59}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\String">
-      <UniqueIdentifier>{516bede7-75eb-4e9a-9c7b-4963c5c58236}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Log">
-      <UniqueIdentifier>{3b09f367-9372-41a9-bacc-820fa95632fc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Time">
-      <UniqueIdentifier>{ef23b101-f491-40e7-82a7-cb6ce200e539}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M90_Utilities\Task">
-      <UniqueIdentifier>{45567974-31a5-450d-8b12-fe7965a16059}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M81_RtosServices">
-      <UniqueIdentifier>{9a910edb-ea47-4b21-b057-ee049211d34b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M81_RtosServices\RtosService">
-      <UniqueIdentifier>{08592719-fe01-4cb1-b628-9c19427cb75b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M81_RtosServices\RtosQueue">
-      <UniqueIdentifier>{07d5f0a3-5841-40d7-986e-7978e415008e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M81_RtosServices\RtosTask">
-      <UniqueIdentifier>{1b37a44d-1f24-4aad-95dd-6f2215b87ac7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services">
-      <UniqueIdentifier>{e4a25269-6542-48d8-8ce0-47bdd6ceb6a1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\Gpio">
-      <UniqueIdentifier>{6fa54ca8-92b8-46a7-8479-ef6e87f7dc1c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\I2c">
-      <UniqueIdentifier>{82936cd9-687d-42de-ac98-e04410dc0ab8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\I2s">
-      <UniqueIdentifier>{0ef7fa7b-cbe8-4b97-959b-b33a0932ed22}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\Nvs">
-      <UniqueIdentifier>{803fb7c7-11a7-4c82-b614-3694dc04fbf1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\Pwm">
-      <UniqueIdentifier>{7fb2371d-5794-44ad-9ade-3dabcaab2632}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\Random">
-      <UniqueIdentifier>{ddd2614e-2be2-4e6c-a786-314719619bb0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\Rmt">
-      <UniqueIdentifier>{f581ed52-c2ed-4436-bec8-22e7c4736d53}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\Spi">
-      <UniqueIdentifier>{9980120a-14ac-49ea-bba1-92354e4a4c8a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M80_Services\Uart">
-      <UniqueIdentifier>{266d09b4-becf-40ae-9a9b-fc17adb56c72}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers">
-      <UniqueIdentifier>{44cadc59-e99b-4f1a-9c06-7cbae11dc1e1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\I2c">
-      <UniqueIdentifier>{1db5633a-d8c2-49c0-9073-38870b6b6e1d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\I2s">
-      <UniqueIdentifier>{b85d8d2a-9683-4f69-89fa-53c6c54f7d8a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\PassiveBuzzer">
-      <UniqueIdentifier>{dbe93423-2853-41bd-9a9f-d143f7637754}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\Spi">
-      <UniqueIdentifier>{14f0a89a-08b1-436b-b3ec-c0bf0f01530f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\Ws28xx">
-      <UniqueIdentifier>{54b3a465-9d55-4827-a99c-43edb7fe3364}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\Audio">
-      <UniqueIdentifier>{f7401392-79f0-4a7a-8c8e-489745b38354}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\I2c\Lcd2004">
-      <UniqueIdentifier>{68d8ed58-5cfa-45ee-a065-ea04e1dd1fd3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\I2c\Mcp23017">
-      <UniqueIdentifier>{b7c00a96-ec30-48e5-ae60-6acb670d01dc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\I2c\Tm1637">
-      <UniqueIdentifier>{ca618ccb-fb25-4153-9b96-0ac00f9687a6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M60_DeviceDrivers\Spi\MicroSdCard">
-      <UniqueIdentifier>{af85017d-1bd7-4b36-8345-a75ef80da16e}</UniqueIdentifier>
+    <Filter Include="M10_Composition\PassiveBuzzer">
+      <UniqueIdentifier>{6f18a613-cec2-4ed0-801e-e0ee43a39a8f}</UniqueIdentifier>
     </Filter>
     <Filter Include="M30_Messages">
       <UniqueIdentifier>{5f4c0f8e-3b1a-4a95-8f65-2c0f7e9a1b21}</UniqueIdentifier>
     </Filter>
-    <Filter Include="M50_DeviceModels">
-      <UniqueIdentifier>{0b74cdb9-237c-43f5-a835-51f51ba38d64}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\I2s">
-      <UniqueIdentifier>{a5026bc2-943a-4f20-8ea9-f0f84072c521}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\PassiveBuzzer">
-      <UniqueIdentifier>{b0e57574-5dda-4c3a-9181-fcd3d80de388}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\I2c">
-      <UniqueIdentifier>{caa5d2fd-56c5-48a2-bc54-21b8c2c32c4a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\I2c\Mcp23017">
-      <UniqueIdentifier>{17dbe81f-4200-4fc7-b1c6-3555139de814}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\I2c\Lcd2004">
-      <UniqueIdentifier>{e8c45764-f764-498a-b150-d852719df6a3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\SevenSegmentsDisplays">
-      <UniqueIdentifier>{781a07c6-9bd0-4de5-8e10-8020d8c31e5f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637">
-      <UniqueIdentifier>{5c7eec67-e872-4468-a682-4d02f725fa7e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\Ws28xx">
-      <UniqueIdentifier>{f3e86e34-b784-4be6-9903-d947685006a8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\Spi">
-      <UniqueIdentifier>{fe3f0714-9877-4d5e-a5c8-f89df7ba5775}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M50_DeviceModels\Spi\MicroSdCard">
-      <UniqueIdentifier>{2f67b0a7-a325-41c5-8a8b-03d4989feaca}</UniqueIdentifier>
-    </Filter>
     <Filter Include="M40_DomainModels">
-      <UniqueIdentifier>{042e0844-9505-4846-bd08-9f18fbd4dddb}</UniqueIdentifier>
+      <UniqueIdentifier>{49589902-3a8e-4063-9dcf-a41c5bb60242}</UniqueIdentifier>
     </Filter>
     <Filter Include="M40_DomainModels\I2c">
-      <UniqueIdentifier>{4c2a20a4-edf8-4c96-ac39-299a090c1d00}</UniqueIdentifier>
+      <UniqueIdentifier>{da98c86a-2c97-47a8-94b6-242fec29a7ff}</UniqueIdentifier>
     </Filter>
     <Filter Include="M40_DomainModels\I2c\DateTime">
-      <UniqueIdentifier>{325a4328-380a-48a7-9a34-3bcc8094b5e7}</UniqueIdentifier>
+      <UniqueIdentifier>{c0d56cad-8f6b-4d13-bcc4-f205a8bb0c21}</UniqueIdentifier>
     </Filter>
     <Filter Include="M40_DomainModels\I2c\IoPins">
       <UniqueIdentifier>{52603844-eca3-4562-a3e1-e0ce05558a38}</UniqueIdentifier>
@@ -2936,8 +788,152 @@
     <Filter Include="M40_DomainModels\Spi\MicroSdCard">
       <UniqueIdentifier>{f8fa9e38-d251-4171-a596-f248814b7363}</UniqueIdentifier>
     </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="packages.config" />
+    <Filter Include="M50_DeviceModels">
+      <UniqueIdentifier>{0b74cdb9-237c-43f5-a835-51f51ba38d64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2c">
+      <UniqueIdentifier>{caa5d2fd-56c5-48a2-bc54-21b8c2c32c4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2c\Ds3231">
+      <UniqueIdentifier>{56348c28-0437-4c8d-811a-21655b9ec368}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2c\Lcd2004">
+      <UniqueIdentifier>{e8c45764-f764-498a-b150-d852719df6a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2c\Mcp23017">
+      <UniqueIdentifier>{17dbe81f-4200-4fc7-b1c6-3555139de814}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\I2s">
+      <UniqueIdentifier>{a5026bc2-943a-4f20-8ea9-f0f84072c521}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\PassiveBuzzer">
+      <UniqueIdentifier>{b0e57574-5dda-4c3a-9181-fcd3d80de388}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\SevenSegmentsDisplays">
+      <UniqueIdentifier>{781a07c6-9bd0-4de5-8e10-8020d8c31e5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637">
+      <UniqueIdentifier>{5c7eec67-e872-4468-a682-4d02f725fa7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\Spi">
+      <UniqueIdentifier>{fe3f0714-9877-4d5e-a5c8-f89df7ba5775}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\Spi\MicroSdCard">
+      <UniqueIdentifier>{2f67b0a7-a325-41c5-8a8b-03d4989feaca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M50_DeviceModels\Ws28xx">
+      <UniqueIdentifier>{f3e86e34-b784-4be6-9903-d947685006a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers">
+      <UniqueIdentifier>{44cadc59-e99b-4f1a-9c06-7cbae11dc1e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\I2c">
+      <UniqueIdentifier>{1db5633a-d8c2-49c0-9073-38870b6b6e1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\I2c\Ds3231">
+      <UniqueIdentifier>{240bb31b-ebbf-495f-aa8c-b45c4c659609}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\I2c\Lcd2004">
+      <UniqueIdentifier>{68d8ed58-5cfa-45ee-a065-ea04e1dd1fd3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\I2c\Mcp23017">
+      <UniqueIdentifier>{b7c00a96-ec30-48e5-ae60-6acb670d01dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\I2c\Tm1637">
+      <UniqueIdentifier>{ca618ccb-fb25-4153-9b96-0ac00f9687a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\I2s">
+      <UniqueIdentifier>{b85d8d2a-9683-4f69-89fa-53c6c54f7d8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\PassiveBuzzer">
+      <UniqueIdentifier>{dbe93423-2853-41bd-9a9f-d143f7637754}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\Spi">
+      <UniqueIdentifier>{14f0a89a-08b1-436b-b3ec-c0bf0f01530f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\Spi\MicroSdCard">
+      <UniqueIdentifier>{af85017d-1bd7-4b36-8345-a75ef80da16e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M60_DeviceDrivers\Ws28xx">
+      <UniqueIdentifier>{54b3a465-9d55-4827-a99c-43edb7fe3364}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services">
+      <UniqueIdentifier>{e4a25269-6542-48d8-8ce0-47bdd6ceb6a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Gpio">
+      <UniqueIdentifier>{6fa54ca8-92b8-46a7-8479-ef6e87f7dc1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\I2c">
+      <UniqueIdentifier>{82936cd9-687d-42de-ac98-e04410dc0ab8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\I2s">
+      <UniqueIdentifier>{0ef7fa7b-cbe8-4b97-959b-b33a0932ed22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Nvs">
+      <UniqueIdentifier>{803fb7c7-11a7-4c82-b614-3694dc04fbf1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Pwm">
+      <UniqueIdentifier>{7fb2371d-5794-44ad-9ade-3dabcaab2632}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Random">
+      <UniqueIdentifier>{ddd2614e-2be2-4e6c-a786-314719619bb0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Rmt">
+      <UniqueIdentifier>{f581ed52-c2ed-4436-bec8-22e7c4736d53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Service">
+      <UniqueIdentifier>{2538f719-f563-4ccc-9746-8b3f33c53a69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Spi">
+      <UniqueIdentifier>{9980120a-14ac-49ea-bba1-92354e4a4c8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M80_Services\Uart">
+      <UniqueIdentifier>{266d09b4-becf-40ae-9a9b-fc17adb56c72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M81_RtosServices">
+      <UniqueIdentifier>{9a910edb-ea47-4b21-b057-ee049211d34b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M81_RtosServices\RtosQueue">
+      <UniqueIdentifier>{07d5f0a3-5841-40d7-986e-7978e415008e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M81_RtosServices\RtosService">
+      <UniqueIdentifier>{08592719-fe01-4cb1-b628-9c19427cb75b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M81_RtosServices\RtosTask">
+      <UniqueIdentifier>{1b37a44d-1f24-4aad-95dd-6f2215b87ac7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities">
+      <UniqueIdentifier>{e980cf6d-40d4-49ff-8a7b-ff225c45db4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Algorithm">
+      <UniqueIdentifier>{f3bc1407-efe5-400d-bd4b-85f4fcbe1ccb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Assert">
+      <UniqueIdentifier>{131d421e-d444-4dc8-91fd-0da856fc9b6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Container">
+      <UniqueIdentifier>{d9b9b85f-b17c-475b-9f93-2438fcb6c950}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Dirty">
+      <UniqueIdentifier>{f5158e6d-5c92-4fb0-ae30-75b15574e075}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Initializable">
+      <UniqueIdentifier>{1ffa2742-edc8-4a9b-8b56-fd97f9331d59}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Log">
+      <UniqueIdentifier>{3b09f367-9372-41a9-bacc-820fa95632fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Math">
+      <UniqueIdentifier>{4d76d227-34e0-43be-a5ac-d9f8ec40c430}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\String">
+      <UniqueIdentifier>{516bede7-75eb-4e9a-9c7b-4963c5c58236}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Task">
+      <UniqueIdentifier>{45567974-31a5-450d-8b12-fe7965a16059}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M90_Utilities\Time">
+      <UniqueIdentifier>{ef23b101-f491-40e7-82a7-cb6ce200e539}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>

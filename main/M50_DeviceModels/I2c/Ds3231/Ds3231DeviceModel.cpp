@@ -40,10 +40,12 @@ namespace M50::I2c
     void Ds3231DeviceModel::Initialize()
     {
         // No functionality required.
+        MarkInitialized();
     }
 
     M30::Types::DateTimeStamp Ds3231DeviceModel::GetDateTime()
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         GetAssert().IsNotNullptr(
             M30::Types::ETaskId::I2cTask,
             _ds3231DeviceDriver,
@@ -60,6 +62,7 @@ namespace M50::I2c
     void Ds3231DeviceModel::SetDateTime(
         const M30::Types::DateTimeStamp dateTime)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _dateTimeStamp.year = dateTime.year;
         _dateTimeStamp.month = dateTime.month;
         _dateTimeStamp.day = dateTime.day;
@@ -81,6 +84,7 @@ namespace M50::I2c
 
     float Ds3231DeviceModel::GetTemperature()
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         GetAssert().IsNotNullptr(
             M30::Types::ETaskId::I2cTask,
             _ds3231DeviceDriver,

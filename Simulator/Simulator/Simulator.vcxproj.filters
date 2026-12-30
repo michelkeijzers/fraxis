@@ -1456,7 +1456,6 @@
     <Image Include="small.ico" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\CMakePresets.json" />
     <None Include="..\..\main\.editorconfig">
       <Filter>main</Filter>
     </None>
@@ -1774,8 +1773,5 @@
     <Filter Include="main\M90_Utilities\Time">
       <UniqueIdentifier>{6391f63c-73ae-42b8-9d90-e46e2e80a34e}</UniqueIdentifier>
     </Filter>
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="..\CMakeLists.txt" />
   </ItemGroup>
 </Project>

@@ -101,5 +101,6 @@ namespace M50::Mcp23017Tests
 
         EXPECT_DEATH((void)model.GetInputBit(2), ".*");
         EXPECT_DEATH(model.SetOutputBit(0, true), ".*");
+        EXPECT_DEATH(model.SetGpioStates(1), ".*");
     }
 }
