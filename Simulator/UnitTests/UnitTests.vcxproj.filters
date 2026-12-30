@@ -199,9 +199,9 @@
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\EspRtos.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\Rtos.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Assert\Assert.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Container\ContainerUtilities.cpp" />
@@ -608,13 +608,13 @@
     <ClCompile Include="M80_Services\Nvs\NvsTests.cpp">
       <Filter>M80_Services\Nvs</Filter>
     </ClCompile>
-    <ClCompile Include="M81_RtosServices\Rtos\EspRtosTests.cpp">
-      <Filter>M81_RtosServices\Rtos</Filter>
+    <ClCompile Include="M81_RtosServices\RtosService\RtosServiceTests.cpp">
+      <Filter>M81_RtosServices\RtosService</Filter>
     </ClCompile>
-    <ClCompile Include="M81_RtosServices\RtosQueue\EspRtosQueueTests.cpp">
+    <ClCompile Include="M81_RtosServices\RtosQueue\RtosQueueTests.cpp">
       <Filter>M81_RtosServices\RtosQueue</Filter>
     </ClCompile>
-    <ClCompile Include="M81_RtosServices\RtosTask\EspRtosTaskTests.cpp">
+    <ClCompile Include="M81_RtosServices\RtosTask\RtosTaskTests.cpp">
       <Filter>M81_RtosServices\RtosTask</Filter>
     </ClCompile>
     <ClCompile Include="M80_Services\Pwm\PwmTests.cpp">
@@ -1255,9 +1255,9 @@
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.cpp" />
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\EspRtos.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\Rtos.cpp" />
-    <ClCompile Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp" />
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Container\ContainerUtilities.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Dirty\Dirty.cpp" />
@@ -1515,10 +1515,10 @@
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\IRtosTask.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\EspRtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\IRtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\Rtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\IRtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Algorithm\Algorithm.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Algorithm\IAlgorithm.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Assert\Assert.hpp" />
@@ -2608,10 +2608,10 @@
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\IRtosTask.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.hpp" />
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\EspRtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\IRtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\Rtos.hpp" />
-    <ClInclude Include="..\..\main\M81_RtosServices\Rtos\WindowsRtos.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\IRtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp" />
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Algorithm\Algorithm.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Algorithm\IAlgorithm.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Assert\Assert.hpp" />
@@ -2673,7 +2673,7 @@
     <Filter Include="M81_RtosServices">
       <UniqueIdentifier>{9a910edb-ea47-4b21-b057-ee049211d34b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="M81_RtosServices\Rtos">
+    <Filter Include="M81_RtosServices\RtosService">
       <UniqueIdentifier>{08592719-fe01-4cb1-b628-9c19427cb75b}</UniqueIdentifier>
     </Filter>
     <Filter Include="M81_RtosServices\RtosQueue">
