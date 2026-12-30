@@ -798,6 +798,21 @@
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="M00_System\DeviceSettingsValidatorTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\DiagnosticsManagerTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\DiagnosticsQueueTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\OrchestratorTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="M00_System\WatchDogTests.cpp">
+      <Filter>M00_System</Filter>
+    </ClCompile>
     <ClCompile Include="M30_Messages\ColorTests.cpp">
       <Filter>M30_Messages</Filter>
     </ClCompile>
@@ -2168,6 +2183,7 @@
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
+    <ClInclude Include="M00_System\M00TestDoubles.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
@@ -2807,6 +2823,9 @@
     </Filter>
     <Filter Include="M60_DeviceDrivers\Spi\MicroSdCard">
       <UniqueIdentifier>{af85017d-1bd7-4b36-8345-a75ef80da16e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M00_System">
+      <UniqueIdentifier>{6f6b1a2c-3d4e-4f50-9a61-7b8c9d0e1f22}</UniqueIdentifier>
     </Filter>
     <Filter Include="M30_Messages">
       <UniqueIdentifier>{5f4c0f8e-3b1a-4a95-8f65-2c0f7e9a1b21}</UniqueIdentifier>
