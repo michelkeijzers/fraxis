@@ -275,7 +275,7 @@ namespace M27::ApplicationModesStatesTests
                 EApplicationMode::ResetLastStartTime }));
     }
 
-    TEST(ApplicationModesStatesTest, QuitProcessReturnsToStart)
+    TEST(ApplicationModesStatesTest, QuitProcessStopsApplicationAndReturnsToStart)
     {
         StatesFixture fixture;
         fixture.GoToApplicationModes();
@@ -283,7 +283,21 @@ namespace M27::ApplicationModesStatesTests
         modes.SetSelectedApplicationMode(EApplicationMode::Quit);
 
         modes.ProcessApplicationMode();
-        EXPECT_EQ(fixture.commands.stopApplicationCalls, 0);
+        EXPECT_EQ(fixture.commands.stopApplicationCalls, 1);
+        EXPECT_EQ(
+            fixture.commands.lastStoppedApplicationId,
+            M20::Applications::EApplicationId::Pong);
         EXPECT_EQ(modes.GetSelectedApplicationMode(), EApplicationMode::Start);
+        EXPECT_EQ(
+            modes.GetSelectableApplicationModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Start,
+                EApplicationMode::Settings,
+                EApplicationMode::Highscores,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetSettings,
+                EApplicationMode::ResetHighscores,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
     }
 }

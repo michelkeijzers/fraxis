@@ -251,6 +251,7 @@ namespace M27::States
         {
             _states.StopApplication();
             _selectedApplicationMode = EApplicationMode::Start;
+            FilterSelectableApplicationModes();
         }
         break;
 

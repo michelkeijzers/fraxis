@@ -207,4 +207,54 @@ namespace M27::MenuFlowTests
                 EApplicationMode::ResetNumberOfTimesStarted,
                 EApplicationMode::ResetLastStartTime }));
     }
+
+    TEST(MenuFlowTest, QuitStopsApplicationAndRestoresIdleModeMenu)
+    {
+        MenuFlowFixture fixture;
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        ASSERT_NE(fixture.manager.GetActiveApplication(), nullptr);
+
+        fixture.manager.OnSystemButtonChanged(true);
+        ASSERT_TRUE(fixture.manager.IsPaused());
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("- Resume"));
+        EXPECT_EQ(screen[2], Padded("> Quit"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
+        EXPECT_FALSE(fixture.manager.IsPaused());
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("> Start"));
+        EXPECT_EQ(screen[2], Padded("  Settings"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Start,
+                EApplicationMode::Settings,
+                EApplicationMode::Highscores,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetSettings,
+                EApplicationMode::ResetHighscores,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+    }
 }

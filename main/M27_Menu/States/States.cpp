@@ -395,9 +395,26 @@ namespace M27::States
 
     void States::StopApplication()
     {
-        //EApplicationId applicationIdToQuit = ApplicationsInfo::GetIdByIndex(
-        //    _applicationSelectionStates.GetSelectableApplicationIndices()
-        //    [_applicationSelectionStates.GetSelectedApplicationIndex()]);
-        //TODO _applicationCommandsResolver().StopApplication(applicationIdToQuit);
+        const std::vector<uint16_t> selectableApplicationIndices =
+            _applicationSelectionStates.GetSelectableApplicationIndices();
+        const uint16_t selectedApplicationIndex =
+            _applicationSelectionStates.GetSelectedApplicationIndex();
+        if (static_cast<size_t>(selectedApplicationIndex) >=
+            selectableApplicationIndices.size())
+        {
+            return;
+        }
+
+        const uint16_t applicationIndex =
+            selectableApplicationIndices[selectedApplicationIndex];
+        if (applicationIndex >=
+            M20::Applications::ApplicationsInfo::GetNumberOfApplications())
+        {
+            return;
+        }
+
+        M20::Applications::EApplicationId applicationIdToQuit = 
+            M20::Applications::ApplicationsInfo::GetIdByIndex(applicationIndex);
+        _applicationCommandsResolver().StopApplication(applicationIdToQuit);
     }
 }
