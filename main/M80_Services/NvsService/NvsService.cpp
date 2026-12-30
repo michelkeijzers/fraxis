@@ -86,7 +86,11 @@ namespace M80::NvsService
         std::string_view key,
         std::string& value)
     {
-        Open(EReadWriteMode::ReadOnly);
+        const esp_err_t err = Open(EReadWriteMode::ReadOnly);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return ReadStringWhileInReadOnlyMode(key, value);
     }
 
@@ -94,7 +98,11 @@ namespace M80::NvsService
         std::string_view key,
         std::string_view value)
     {
-        Open(EReadWriteMode::ReadWrite);
+        const esp_err_t err = Open(EReadWriteMode::ReadWrite);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return WriteStringWhileInReadWriteMode(key, value);
     }
 
@@ -102,7 +110,11 @@ namespace M80::NvsService
         std::string_view key,
         uint8_t& value)
     {
-        Open(EReadWriteMode::ReadOnly);
+        const esp_err_t err = Open(EReadWriteMode::ReadOnly);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return ReadUint8WhileInReadOnlyMode(key, value);
     }
 
@@ -110,7 +122,11 @@ namespace M80::NvsService
         std::string_view key,
         uint8_t value)
     {
-        Open(EReadWriteMode::ReadWrite);
+        const esp_err_t err = Open(EReadWriteMode::ReadWrite);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return WriteUint8WhileInReadWriteMode(key, value);
     }
 
@@ -118,7 +134,11 @@ namespace M80::NvsService
         std::string_view key,
         uint16_t& value)
     {
-        Open(EReadWriteMode::ReadOnly);
+        const esp_err_t err = Open(EReadWriteMode::ReadOnly);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return ReadUint16WhileInReadOnlyMode(key, value);
     }
 
@@ -126,7 +146,11 @@ namespace M80::NvsService
         std::string_view key,
         uint16_t value)
     {
-        Open(EReadWriteMode::ReadWrite);
+        const esp_err_t err = Open(EReadWriteMode::ReadWrite);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return WriteUint16WhileInReadWriteMode(key, value);
     }
 
@@ -134,7 +158,11 @@ namespace M80::NvsService
         std::string_view key,
         uint32_t& value)
     {
-        Open(EReadWriteMode::ReadOnly);
+        const esp_err_t err = Open(EReadWriteMode::ReadOnly);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return ReadUint32WhileInReadOnlyMode(key, value);
     }
 
@@ -142,7 +170,11 @@ namespace M80::NvsService
         std::string_view key,
         uint32_t value)
     {
-        Open(EReadWriteMode::ReadWrite);
+        const esp_err_t err = Open(EReadWriteMode::ReadWrite);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return WriteUint32WhileInReadWriteMode(key, value);
     }
 
@@ -151,7 +183,11 @@ namespace M80::NvsService
         uint8_t* data,
         size_t& length)
     {
-        Open(EReadWriteMode::ReadOnly);
+        const esp_err_t err = Open(EReadWriteMode::ReadOnly);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return ReadBlobWhileInReadOnlyMode(key, data, length);
     }
 
@@ -160,7 +196,11 @@ namespace M80::NvsService
         const uint8_t* data,
         size_t length)
     {
-        Open(EReadWriteMode::ReadWrite);
+        const esp_err_t err = Open(EReadWriteMode::ReadWrite);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return WriteBlobWhileInReadWriteMode(key, data, length);
     }
 }

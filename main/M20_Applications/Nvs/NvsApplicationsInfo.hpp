@@ -97,5 +97,7 @@ namespace M20::Nvs
         bool _numberOfTimesStartedDirty;
 
         bool _lastStartTimesDirty;
+
+        bool _defaultsWritten;
     };
 } // namespace M20::Nvs
