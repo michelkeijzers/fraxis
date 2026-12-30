@@ -50,7 +50,7 @@ namespace M20::Nvs
         if (size_t size = sizeof(_favorites);
             _nvsService.ReadBlob(
                 FAVORITES_KEY,
-                reinterpret_cast<uint8_t *>(_favorites.data()), size)) // NOSONAR: std::byte
+                reinterpret_cast<uint8_t *>(_favorites.data()), size) == ESP_OK) // NOSONAR: std::byte
         {
             // No action needed.
         }
@@ -60,7 +60,8 @@ namespace M20::Nvs
                 M30::Types::ETaskId::System,
                 _nvsService.WriteBlob(
                     FAVORITES_KEY,
-                    reinterpret_cast<uint8_t *>(_favorites.data()), size), // NOSONAR: std::byte
+                    reinterpret_cast<uint8_t *>(_favorites.data()),
+                    sizeof(_favorites)), // NOSONAR: std::byte
                 ESP_OK, 
                 "Failed to write favorites.");
         }
@@ -76,7 +77,7 @@ namespace M20::Nvs
                 NUMBER_OF_TIMES_STARTED_KEY,
                 reinterpret_cast<uint8_t *>(
                     _numberOfTimesStarted.data()), // NOSONAR: std::byte
-                size))
+                size) == ESP_OK)
         {
             // No action needed.
         }
@@ -88,7 +89,7 @@ namespace M20::Nvs
                     NUMBER_OF_TIMES_STARTED_KEY,
                     reinterpret_cast<uint8_t *>(
                         _numberOfTimesStarted.data()), // NOSONAR: std::byte
-                    size),
+                    sizeof(_numberOfTimesStarted)),
                 ESP_OK, 
                 "Failed to write NumberOfTimesStarted.");
         }
@@ -102,7 +103,7 @@ namespace M20::Nvs
     {
         if (size_t size = sizeof(_lastStartTimes); _nvsService.ReadBlob(
             LAST_START_TIMES_KEY,
-            reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size)) // NOSONAR S9545: std::byte
+            reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size) == ESP_OK) // NOSONAR S9545: std::byte
         {
             // No action needed.
         }
@@ -113,7 +114,8 @@ namespace M20::Nvs
                 _nvsService.WriteBlob(
                     LAST_START_TIMES_KEY,
                     reinterpret_cast<uint8_t *>(
-                        _lastStartTimes.data()), size), // NOSONAR S9545: std::byte
+                        _lastStartTimes.data()),
+                    sizeof(_lastStartTimes)), // NOSONAR S9545: std::byte
                 ESP_OK, 
                 "Failed to write LastStartTimes.");
         }
@@ -227,7 +229,7 @@ namespace M20::Nvs
                 _nvsService.WriteBlob(
                     FAVORITES_KEY,
                     reinterpret_cast<uint8_t *>(_favorites.data()), // NOSONAR S6022: std::byte
-                    sizeof(_favorites.data())),
+                    sizeof(_favorites)),
                 ESP_OK, "Failed to sync favorites.");
             _favoritesDirty = false;
         }
@@ -243,7 +245,7 @@ namespace M20::Nvs
                     NUMBER_OF_TIMES_STARTED_KEY,
                     reinterpret_cast<uint8_t *>( // NOSONAR S6022: std::byte
                         _numberOfTimesStarted.data()),
-                    sizeof(_numberOfTimesStarted.data())),
+                    sizeof(_numberOfTimesStarted)),
                 ESP_OK,
                 "Failed to sync NumberOfTimesStarted.");
             _numberOfTimesStartedDirty = false;
@@ -259,7 +261,7 @@ namespace M20::Nvs
                 _nvsService.WriteBlob(
                     LAST_START_TIMES_KEY,
                     reinterpret_cast<uint8_t *>(_lastStartTimes.data()), // NOSONAR: std::byte
-                    sizeof(_lastStartTimes.data())),
+                    sizeof(_lastStartTimes)),
                 ESP_OK, 
                 "Failed to sync LastStartTimes.");
             _lastStartTimesDirty = false;
