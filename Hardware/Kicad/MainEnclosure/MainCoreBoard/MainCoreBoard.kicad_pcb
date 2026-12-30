@@ -45051,7 +45051,7 @@
 			)
 		)
 	)
-	(gr_text "J2 UP"
+	(gr_text "J2UP"
 		(at 73.01 48.2 0)
 		(layer "F.SilkS")
 		(uuid "7d32588e-a5c9-4c1b-b83a-79411acd521b")
@@ -45062,7 +45062,7 @@
 			)
 		)
 	)
-	(gr_text "J2 RT"
+	(gr_text "J2RT"
 		(at 77.67 48.2 0)
 		(layer "F.SilkS")
 		(uuid "b87e46df-1b30-4898-96cf-7885ff748cc3")
@@ -45073,7 +45073,7 @@
 			)
 		)
 	)
-	(gr_text "J2 DN"
+	(gr_text "J2DN"
 		(at 82.32 48.2 0)
 		(layer "F.SilkS")
 		(uuid "e3957a2d-b720-403f-abdb-ac0c4b5492c0")
@@ -45084,7 +45084,7 @@
 			)
 		)
 	)
-	(gr_text "J2 LT"
+	(gr_text "J2LT"
 		(at 86.98 48.2 0)
 		(layer "F.SilkS")
 		(uuid "c2ab746d-c961-45c0-8946-85a8b87de45b")
@@ -45095,7 +45095,7 @@
 			)
 		)
 	)
-	(gr_text "J2 BTN"
+	(gr_text "J2BN"
 		(at 91.64 48.2 0)
 		(layer "F.SilkS")
 		(uuid "364c66d3-5df7-4564-92d4-0f59d6b79a27")
@@ -45106,7 +45106,7 @@
 			)
 		)
 	)
-	(gr_text "J1 UP"
+	(gr_text "J1UP"
 		(at 96.29 48.2 0)
 		(layer "F.SilkS")
 		(uuid "32ffb997-4228-4c65-8b71-2ce0da922533")
@@ -45117,7 +45117,7 @@
 			)
 		)
 	)
-	(gr_text "J1 RT"
+	(gr_text "J1RT"
 		(at 100.95 48.2 0)
 		(layer "F.SilkS")
 		(uuid "b4ccfeca-1bf9-4b44-81a7-4dc76af8872a")
@@ -45128,7 +45128,7 @@
 			)
 		)
 	)
-	(gr_text "J1 DN"
+	(gr_text "J1DN"
 		(at 105.61 48.2 0)
 		(layer "F.SilkS")
 		(uuid "12ba5475-da2d-4dc2-8d9d-8f1fa9274477")
@@ -45139,7 +45139,7 @@
 			)
 		)
 	)
-	(gr_text "J1 LT"
+	(gr_text "J1LT"
 		(at 110.34 48.2 0)
 		(layer "F.SilkS")
 		(uuid "cfbad376-64ee-4d4b-8aef-fb4569b7b4d7")
@@ -45150,7 +45150,7 @@
 			)
 		)
 	)
-	(gr_text "J1 BTN"
+	(gr_text "J1BN"
 		(at 114.91 48.2 0)
 		(layer "F.SilkS")
 		(uuid "ca57fa02-c8a5-4696-8b8d-516e6c5bf7fa")
@@ -45260,7 +45260,7 @@
 			)
 		)
 	)
-	(gr_text "CP CLK"
+	(gr_text "CPCK"
 		(at 71.00 145 0)
 		(layer "F.SilkS")
 		(uuid "bd9f06a7-dd47-45a4-a1f5-4cf21a881843")
@@ -45271,7 +45271,7 @@
 			)
 		)
 	)
-	(gr_text "CP DIN"
+	(gr_text "CPDN"
 		(at 75.83 145 0)
 		(layer "F.SilkS")
 		(uuid "25353e5b-e58a-47ae-a359-73ef48599764")
@@ -45282,7 +45282,7 @@
 			)
 		)
 	)
-	(gr_text "CP GND"
+	(gr_text "CPG"
 		(at 81.11 145 0)
 		(layer "F.SilkS")
 		(uuid "fa03c43e-9e84-4a9e-9b20-fec605465402")
@@ -45293,7 +45293,7 @@
 			)
 		)
 	)
-	(gr_text "P2 CLK"
+	(gr_text "P2CK"
 		(at 86.39 145 0)
 		(layer "F.SilkS")
 		(uuid "32c38b0f-41d5-4e3e-8c7d-498764a3880c")
@@ -45304,7 +45304,7 @@
 			)
 		)
 	)
-	(gr_text "P2 DIN"
+	(gr_text "P2DN"
 		(at 91.67 145 0)
 		(layer "F.SilkS")
 		(uuid "b3b66859-773d-4d7a-b269-754f640e473d")
@@ -45315,7 +45315,7 @@
 			)
 		)
 	)
-	(gr_text "P2 GND"
+	(gr_text "P2G"
 		(at 96.95 145 0)
 		(layer "F.SilkS")
 		(uuid "82d2ceab-fed1-440a-a593-b3606898f457")
@@ -45326,7 +45326,7 @@
 			)
 		)
 	)
-	(gr_text "I2S GND"
+	(gr_text "I2SG"
 		(at 102.96 145 0)
 		(layer "F.SilkS")
 		(uuid "f0c6894b-1f04-4217-b412-f27fb5ed3587")
@@ -45337,7 +45337,7 @@
 			)
 		)
 	)
-	(gr_text "I2S DIN"
+	(gr_text "I2SD"
 		(at 108.39 145 0)
 		(layer "F.SilkS")
 		(uuid "d5fc465f-0f77-4fa4-a8f6-c6685f0e8353")
@@ -45348,7 +45348,7 @@
 			)
 		)
 	)
-	(gr_text "I2S WS"
+	(gr_text "I2SW"
 		(at 113.83 145 0)
 		(layer "F.SilkS")
 		(uuid "3cb05240-c9b2-4a47-9320-79c5c363465a")
@@ -45359,7 +45359,7 @@
 			)
 		)
 	)
-	(gr_text "I2S BCK"
+	(gr_text "I2SB"
 		(at 119.26 145 0)
 		(layer "F.SilkS")
 		(uuid "074e3bb1-897b-4a97-a1c0-5a296c154d6b")
@@ -45370,7 +45370,7 @@
 			)
 		)
 	)
-	(gr_text "P1 DAT"
+	(gr_text "P1DT"
 		(at 126.42 145 0)
 		(layer "F.SilkS")
 		(uuid "6f3b6273-71eb-48f7-aeab-295e27f15f9b")
@@ -45381,7 +45381,7 @@
 			)
 		)
 	)
-	(gr_text "P1 GND"
+	(gr_text "P1G"
 		(at 131.24 145 0)
 		(layer "F.SilkS")
 		(uuid "592dcd53-929b-4d6e-b047-1e354c5e38b5")
@@ -45392,7 +45392,7 @@
 			)
 		)
 	)
-	(gr_text "CP DAT"
+	(gr_text "CPDT"
 		(at 136.55 145 0)
 		(layer "F.SilkS")
 		(uuid "40d00db1-4904-4c0d-9014-e89dc7523603")
@@ -45403,7 +45403,7 @@
 			)
 		)
 	)
-	(gr_text "CP GND"
+	(gr_text "CPG"
 		(at 140.96 145 0)
 		(layer "F.SilkS")
 		(uuid "a0cef03b-58df-4edf-8e8b-a4ef7ab2c1c2")
@@ -45414,7 +45414,7 @@
 			)
 		)
 	)
-	(gr_text "P2 DAT"
+	(gr_text "P2DT"
 		(at 145.89 145 0)
 		(layer "F.SilkS")
 		(uuid "15085e0b-3321-4d5e-ab95-0d5b4134de36")
@@ -45425,7 +45425,7 @@
 			)
 		)
 	)
-	(gr_text "P2 GND"
+	(gr_text "P2G"
 		(at 150.71 145 0)
 		(layer "F.SilkS")
 		(uuid "5b7f4c9d-46a2-43f9-a70f-604dca5de537")
@@ -45436,7 +45436,7 @@
 			)
 		)
 	)
-	(gr_text "SYS B"
+	(gr_text "SYSB"
 		(at 61.25 69.58 90)
 		(layer "F.SilkS")
 		(uuid "e8684e01-d7f3-4c6c-bf6b-03ba27473dc6")
@@ -45447,7 +45447,7 @@
 			)
 		)
 	)
-	(gr_text "P2 LED"
+	(gr_text "P2LD"
 		(at 61.25 73.72 90)
 		(layer "F.SilkS")
 		(uuid "a9fb2a14-c341-43d0-9d77-34b71f7c060e")
@@ -45480,7 +45480,7 @@
 			)
 		)
 	)
-	(gr_text "SELECT"
+	(gr_text "SLCT"
 		(at 61.25 86.83 90)
 		(layer "F.SilkS")
 		(uuid "f43a704e-fec4-4147-9ce4-8be1d9a14686")
@@ -45491,7 +45491,7 @@
 			)
 		)
 	)
-	(gr_text "P1 LED"
+	(gr_text "P1LD"
 		(at 61.25 91.38 90)
 		(layer "F.SilkS")
 		(uuid "ac8491f7-053d-4efd-8b26-6b38d3339fb7")
@@ -45502,7 +45502,7 @@
 			)
 		)
 	)
-	(gr_text "T1 GND"
+	(gr_text "T1G"
 		(at 61.25 126.09 90)
 		(layer "F.SilkS")
 		(uuid "330604b2-55fd-4e78-86ad-4cfcf0a057b6")
@@ -45513,7 +45513,7 @@
 			)
 		)
 	)
-	(gr_text "T1 DIN"
+	(gr_text "T1DN"
 		(at 61.25 131.00 90)
 		(layer "F.SilkS")
 		(uuid "7835ed71-9373-4987-8306-0d31508f87fe")
@@ -45524,7 +45524,7 @@
 			)
 		)
 	)
-	(gr_text "T1 CLK"
+	(gr_text "T1CK"
 		(at 61.25 135.62 90)
 		(layer "F.SilkS")
 		(uuid "8bc8ad70-35f0-45ac-9b26-fad5be12bc44")
@@ -45601,7 +45601,7 @@
 			)
 		)
 	)
-	(gr_text "UART TX"
+	(gr_text "UTX"
 		(at 158 99.16 90)
 		(layer "F.SilkS")
 		(uuid "6fc9449d-db45-4f46-90ed-3fb4af8600f7")
@@ -45612,7 +45612,7 @@
 			)
 		)
 	)
-	(gr_text "UART RX"
+	(gr_text "URX"
 		(at 158 104.24 90)
 		(layer "F.SilkS")
 		(uuid "f7204eb2-6f22-4372-818e-6b6274b323d7")
@@ -45623,7 +45623,7 @@
 			)
 		)
 	)
-	(gr_text "U GND"
+	(gr_text "UGND"
 		(at 158 108.95 90)
 		(layer "F.SilkS")
 		(uuid "3713f3f1-06fb-4444-912f-75bfeb9ae136")

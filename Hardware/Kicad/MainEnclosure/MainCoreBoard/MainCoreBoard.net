@@ -9498,19 +9498,19 @@
 	(libraries
 		(library
 			(logical "74xx")
-			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_sym")
 		)
 		(library
 			(logical "Connector")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
 		)
 		(library
 			(logical "Connector_Generic")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
 		)
 		(library
 			(logical "Device")
-			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
 		)
 		(library
 			(logical "ESP32_S3_DevKit_New")
