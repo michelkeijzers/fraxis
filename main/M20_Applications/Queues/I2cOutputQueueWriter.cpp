@@ -36,7 +36,7 @@ namespace M20::Queues
         message.type = M30::I2c::I2cOutputQueue::Message::EType::Led;
         message.led.id = ledId;
         message.led.state = state;
-        GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void I2cOutputQueueWriter::SendLcd2004PredefinedCharacter(
@@ -47,7 +47,7 @@ namespace M20::Queues
         message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004PredefinedCharacter;
         message.lcd2004PredefinedCharacter.slotIndex = slotIndex;
         message.lcd2004PredefinedCharacter.predefinedCharacterIndex = predefinedCharacterIndex;
-        GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void I2cOutputQueueWriter::SendLcd2004CustomCharacter(
@@ -64,7 +64,7 @@ namespace M20::Queues
             message.lcd2004CustomCharacter.data[index] = data[index];
         }
         
-        GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void I2cOutputQueueWriter::SendLcd2004Line(
@@ -77,6 +77,6 @@ namespace M20::Queues
         GetStringUtilities().CopyToBuffer(
             line, message.lcd2004Line.content.data(),
             M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH + 1);
-        GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 } // namespace M20::Queues

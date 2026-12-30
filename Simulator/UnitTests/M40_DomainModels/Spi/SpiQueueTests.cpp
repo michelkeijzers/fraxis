@@ -19,7 +19,7 @@ namespace M40::SpiQueueTests
     class TestInputRtosQueue : public M81::RtosQueue::IRtosQueue
     {
     public:
-        bool Send(const void* itemToQueue, uint32_t) override
+        bool Send(const void* itemToQueue, uint32_t /*msToWait*/) override
         {
             sent.push_back(*static_cast<const M30::Spi::SpiInputQueue::Message*>(
                 itemToQueue));

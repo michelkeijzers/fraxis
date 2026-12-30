@@ -34,9 +34,13 @@ namespace M40::I2cQueueTests
     public:
         bool Send(const void* itemToQueue, uint32_t) override
         {
+            if (!sendResult)
+            {
+                return false;
+            }
             sent.push_back(*static_cast<const M30::I2c::I2cInputQueue::Message*>(
                 itemToQueue));
-            return sendResult;
+            return true;
         }
 
         bool Receive(void*, uint32_t) override { return false; }
@@ -171,6 +175,32 @@ namespace M40::I2cQueueTests
         EXPECT_EQ(fixture.rtosQueue.sent[1].joystickDirection.id, EJoystickId::Player2);
         EXPECT_EQ(fixture.rtosQueue.sent[1].joystickDirection.direction,
             EJoystickDirection::Up);
+    }
+
+    TEST(I2cInputQueueWriterTest, KeepsDirtyAndRetriesWhenQueueIsFull)
+    {
+        WriterFixture fixture;
+        fixture.mcp.PressBit(M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON);
+        fixture.mcp.PressBit(M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT);
+        fixture.mcp.PressBit(M00::DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON);
+        fixture.ioPins->UpdateInputs();
+        fixture.rtosQueue.sendResult = false;
+
+        fixture.writer->SendMessages();
+
+        EXPECT_TRUE(fixture.rtosQueue.sent.empty());
+        EXPECT_TRUE(fixture.joystickPtrs[0]->GetButtonStateDirty().IsDirty());
+        EXPECT_TRUE(fixture.joystickPtrs[0]->GetDirectionDirty().IsDirty());
+        EXPECT_TRUE(fixture.systemButtonPtr->GetStateDirty().IsDirty());
+        EXPECT_EQ(fixture.writer->GetDroppedMessageCount(), 0U);
+
+        fixture.rtosQueue.sendResult = true;
+        fixture.writer->SendMessages();
+
+        EXPECT_FALSE(fixture.joystickPtrs[0]->GetButtonStateDirty().IsDirty());
+        EXPECT_FALSE(fixture.joystickPtrs[0]->GetDirectionDirty().IsDirty());
+        EXPECT_FALSE(fixture.systemButtonPtr->GetStateDirty().IsDirty());
+        EXPECT_EQ(fixture.rtosQueue.sent.size(), 3U);
     }
 
     TEST(I2cInputQueueWriterTest, SendsSystemButtonMessageAndClearsDirty)

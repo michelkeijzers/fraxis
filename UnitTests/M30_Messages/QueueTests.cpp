@@ -72,4 +72,42 @@ namespace
         CHECK(&processor.GetLog() == &logMock);
         CHECK(&processor.GetStringUtilities() == &stringUtilities);
     }
+
+    TEST(M30QueueProcessor, SendMessageReturnsQueueResult)
+    {
+        ut::MockAssert assertMock;
+        ut::MockLog logMock;
+        ut::MockStringUtilities stringUtilities;
+        ut::MockRtosQueue rtosQueue;
+        M30::QueueProcessor processor(assertMock, logMock, stringUtilities);
+        M30::Queue queue(rtosQueue);
+        processor.SetQueue(queue);
+        const uint32_t message = 1;
+
+        CHECK(processor.SendMessage(&message));
+        rtosQueue.sendResult = false;
+        CHECK(!processor.SendMessage(&message));
+        CHECK_EQ(rtosQueue.sendCalls, 2);
+    }
+
+    TEST(M30QueueProcessor, SendMessageOrCountDropCountsFailedSends)
+    {
+        ut::MockAssert assertMock;
+        ut::MockLog logMock;
+        ut::MockStringUtilities stringUtilities;
+        ut::MockRtosQueue rtosQueue;
+        M30::QueueProcessor processor(assertMock, logMock, stringUtilities);
+        M30::Queue queue(rtosQueue);
+        processor.SetQueue(queue);
+        const uint32_t message = 1;
+
+        CHECK_EQ(processor.GetDroppedMessageCount(), 0u);
+        processor.SendMessageOrCountDrop(&message);
+        CHECK_EQ(processor.GetDroppedMessageCount(), 0u);
+
+        rtosQueue.sendResult = false;
+        processor.SendMessageOrCountDrop(&message);
+        processor.SendMessageOrCountDrop(&message);
+        CHECK_EQ(processor.GetDroppedMessageCount(), 2u);
+    }
 }

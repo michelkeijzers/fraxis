@@ -49,7 +49,7 @@ namespace M40::SpiService
             // NOSONAR TODO SPI
             M30::Spi::SpiInputQueue::Message message {};
             message.type = M30::Spi::SpiInputQueue::Message::EType::MicroSdCardRead; // NOSONAR TODO
-            const bool sent = GetSpiInputQueue().GetRtosQueue().Send(&message, 0);
+            const bool sent = SendMessage(&message);
             if (sent)
             {
                 _log.Text(M30::Types::ETaskId::SpiTask, "SPI messages sent");

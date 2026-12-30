@@ -153,6 +153,21 @@ namespace
         CHECK_EQ(fixture.assertMock.failCalls, 0);
     }
 
+    TEST(M00DiagnosticsQueueWriter, CountsDroppedMessagesWhenQueueIsFull)
+    {
+        DiagnosticsQueueFixture fixture;
+        fixture.rtosQueue.sendResult = false;
+
+        fixture.writer.SendHeartBeat(ETaskId::I2cTask, microseconds{ 1'000 });
+        fixture.writer.SendTaskData(ETaskId::SpiTask, microseconds{ 2'000 }, 2048);
+        fixture.writer.SendLogEntry(
+            ETaskId::DiagnosticsTask, microseconds{ 3'000 },
+            ELogLevel::Warning, "dropped");
+
+        CHECK(fixture.rtosQueue.sent.empty());
+        CHECK_EQ(fixture.writer.GetDroppedMessageCount(), 3u);
+    }
+
     TEST(M00DiagnosticsQueueReader, HandleMessageReturnsFalseWhenQueueIsEmpty)
     {
         DiagnosticsQueueFixture fixture;

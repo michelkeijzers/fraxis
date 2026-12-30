@@ -42,7 +42,7 @@ namespace M00::Queues
         message.heartBeat.header.taskId = taskId;
         message.heartBeat.header.timeStamp = timeStamp;
         // NOLINTEND(cppcoreguidelines-pro-type-union-access)
-        GetDiagnosticsQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void DiagnosticsQueueWriter::SendTaskData(
@@ -57,7 +57,7 @@ namespace M00::Queues
         message.taskData.header.timeStamp = timeStamp;
         message.taskData.stackSize = stackSize;
         // NOLINTEND(cppcoreguidelines-pro-type-union-access)
-        GetDiagnosticsQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void DiagnosticsQueueWriter::SendLogEntry(
@@ -87,6 +87,6 @@ namespace M00::Queues
         message.logEntry.text[MAX_TEXT_LENGTH] = '\0';
 
         // NOLINTEND(cppcoreguidelines-pro-type-union-access)
-        GetDiagnosticsQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 }

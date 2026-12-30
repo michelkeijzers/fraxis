@@ -6,6 +6,8 @@
 #pragma once
 
 #include "Queue.hpp"
+#include <atomic>
+#include <cstdint>
 
 namespace M90::Assert
 {
@@ -57,6 +59,12 @@ namespace M30
 
         M90::String::IStringUtilities& GetStringUtilities() const;
 
+        [[nodiscard]] bool SendMessage(const void* message);
+
+        void SendMessageOrCountDrop(const void* message);
+
+        [[nodiscard]] uint32_t GetDroppedMessageCount() const;
+
     private:
         M90::Assert::IAssert& _assert;
 
@@ -65,5 +73,7 @@ namespace M30
         M90::String::IStringUtilities& _stringUtilities;
 
         Queue* _queue;
+
+        std::atomic<uint32_t> _droppedMessageCount;
     };
 }

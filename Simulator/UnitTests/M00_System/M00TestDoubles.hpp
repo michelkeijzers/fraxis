@@ -170,9 +170,9 @@ namespace M00::UnitTests
     public:
         using Message = M30::Diagnostics::DiagnosticsQueue::Message;
 
-        bool Send(const void* itemToQueue, uint32_t) override
+        bool Send(const void* itemToQueue, uint32_t /*msToWait*/) override
         {
-            if (itemToQueue == nullptr)
+            if (itemToQueue == nullptr || !sendResult)
             {
                 return false;
             }
@@ -219,5 +219,6 @@ namespace M00::UnitTests
 
         std::deque<Message> sent;
         std::deque<Message> incoming;
+        bool sendResult = true;
     };
 }

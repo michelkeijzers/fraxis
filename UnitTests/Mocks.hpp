@@ -268,7 +268,7 @@ namespace ut
         bool Send(const void* /*itemToQueue*/, uint32_t /*msToWait*/) override
         {
             ++sendCalls;
-            return true;
+            return sendResult;
         }
 
         bool Receive(void* /*item*/, uint32_t /*msToWait*/) override
@@ -294,6 +294,7 @@ namespace ut
 
         int sendCalls = 0;
         int receiveCalls = 0;
+        bool sendResult = true;
     };
 
     class MockDeviceModel final : public M50::IDeviceModel

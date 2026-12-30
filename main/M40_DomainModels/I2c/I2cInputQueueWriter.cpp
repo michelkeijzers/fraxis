@@ -45,8 +45,10 @@ namespace M40::I2c
             message.type = M30::I2c::I2cInputQueue::Message::EType::JoystickButton;
             message.joystickButton.id = joystick.GetId();
             message.joystickButton.pressed = joystick.GetButtonState();
-            GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-            joystick.GetButtonStateDirty().ClearDirty();
+            if (SendMessage(&message))
+            {
+                joystick.GetButtonStateDirty().ClearDirty();
+            }
         }
 
         if (joystick.GetDirectionDirty().IsDirty())
@@ -55,8 +57,10 @@ namespace M40::I2c
             message.type = M30::I2c::I2cInputQueue::Message::EType::JoystickDirection;
             message.joystickDirection.id = joystick.GetId();
             message.joystickDirection.direction = joystick.GetDirection();
-            GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-            joystick.GetDirectionDirty().ClearDirty();
+            if (SendMessage(&message))
+            {
+                joystick.GetDirectionDirty().ClearDirty();
+            }
         }
     }
 
@@ -69,8 +73,10 @@ namespace M40::I2c
             M30::I2c::I2cInputQueue::Message message{};
             message.type = M30::I2c::I2cInputQueue::Message::EType::SystemButton;
             message.systemButton.pressed = systemButton.GetState();
-            GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-            dirty.ClearDirty();
+            if (SendMessage(&message))
+            {
+                dirty.ClearDirty();
+            }
         }
     }
 } // namespace M40::I2c

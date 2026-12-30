@@ -19,7 +19,7 @@ namespace ut
 
         bool Send(const void* itemToQueue, uint32_t /*msToWait*/) override
         {
-            if (itemToQueue == nullptr)
+            if (itemToQueue == nullptr || !sendResult)
             {
                 return false;
             }
@@ -66,5 +66,6 @@ namespace ut
 
         std::deque<Message> sent;
         std::deque<Message> incoming;
+        bool sendResult = true;
     };
 }
