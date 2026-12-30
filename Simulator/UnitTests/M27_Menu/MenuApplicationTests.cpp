@@ -128,6 +128,36 @@ namespace M27::MenuApplicationTests
         EXPECT_EQ(fixture.renderer.renderCalls, 0);
     }
 
+    TEST(MenuApplicationTest, RunningApplicationSuppressesMenuRendering)
+    {
+        MenuApplicationFixture fixture;
+
+        fixture.application.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player1,
+            M30::Types::EJoystickDirection::Up);
+        fixture.application.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player1, true);
+        fixture.application.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player1, true);
+        fixture.application.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player1, true);
+        const int renderCallsBeforeStart = fixture.renderer.renderCalls;
+
+        // Start sets the selected mode to Running; the menu must not render.
+        fixture.application.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player1, true);
+        EXPECT_EQ(fixture.renderer.renderCalls, renderCallsBeforeStart);
+
+        // Pause sets the selected mode to Resume; the menu renders again.
+        fixture.application.OnSystemButtonChanged(true);
+        EXPECT_EQ(fixture.renderer.renderCalls, renderCallsBeforeStart + 1);
+
+        // Resume sets the selected mode to Running; the menu must not render.
+        fixture.application.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player1, true);
+        EXPECT_EQ(fixture.renderer.renderCalls, renderCallsBeforeStart + 1);
+    }
+
     TEST(MenuApplicationTest, CenteredJoystickDirectionIsIgnored)
     {
         MenuApplicationFixture fixture;

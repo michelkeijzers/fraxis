@@ -67,13 +67,14 @@ namespace M27::States
 
         void ExecuteS040State();
 
+        void FilterSelectableApplicationModes();
+
         void OnJoystickUp();
         void OnJoystickDown();
 
         void ProcessApplicationMode();
 
     private:
-        void FilterSelectableApplicationModes();
 
         States& _states;
 

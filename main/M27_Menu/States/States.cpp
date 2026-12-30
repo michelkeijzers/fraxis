@@ -138,6 +138,7 @@ namespace M27::States
                 _applicationCommandsResolver().PauseApplication();
                 _applicationModesStates.SetSelectedApplicationMode(
                     ApplicationModesStates::EApplicationMode::Resume);
+                _applicationModesStates.FilterSelectableApplicationModes();
             }
             break;
 
