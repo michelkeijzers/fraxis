@@ -212,6 +212,56 @@ namespace M27::RendererTests
         EXPECT_EQ(result[3], Padded("> Delta"));
     }
 
+    TEST(RendererTest, RenderWithRealStatesRendererHandlesOutOfRangeApplicationIndex)
+    {
+        StatesFixture baseFixture;
+        M90::Container::ContainerUtilities containerUtilities;
+        M27::Renderer::StatesRenderer statesRenderer{
+            baseFixture.states, baseFixture.assertion, containerUtilities };
+        M90::String::StringUtilities stringUtilities{ baseFixture.assertion };
+        M27::Renderer::Renderer renderer{
+            statesRenderer, baseFixture.assertion, stringUtilities, baseFixture.states };
+
+        baseFixture.GoToTypeSelection();
+        baseFixture.GoToViewModeSelection();
+        baseFixture.GoToApplicationSelection();
+        baseFixture.nvsMenu.lastSelectedApplicationIndex = 65535;
+
+        const auto result = renderer.Render();
+        EXPECT_EQ(result[0], Padded("Select  Game"));
+        EXPECT_EQ(result[1], Padded(""));
+        EXPECT_EQ(result[2], Padded(""));
+        EXPECT_EQ(result[3], Padded(""));
+    }
+
+    TEST(RendererTest, RenderItemsWithEmptyListLeavesItemLinesBlank)
+    {
+        RendererFixture fixture;
+        fixture.statesRenderer.lines[0] = "Header";
+        fixture.statesRenderer.renderItems = true;
+        fixture.statesRenderer.renderedSelectedIndex = 0;
+
+        const auto result = fixture.renderer.Render();
+        EXPECT_EQ(result[0], Padded("Header"));
+        EXPECT_EQ(result[1], Padded(""));
+        EXPECT_EQ(result[2], Padded(""));
+        EXPECT_EQ(result[3], Padded(""));
+    }
+
+    TEST(RendererTest, RenderItemsIgnoresSelectedIndexOutsideList)
+    {
+        RendererFixture fixture;
+        fixture.statesRenderer.items = { "Alpha", "Beta" };
+        fixture.statesRenderer.renderItems = true;
+        fixture.statesRenderer.renderedSelectedIndex = 65535;
+
+        const auto result = fixture.renderer.Render();
+        EXPECT_EQ(result[0], Padded(""));
+        EXPECT_EQ(result[1], Padded(""));
+        EXPECT_EQ(result[2], Padded(""));
+        EXPECT_EQ(result[3], Padded(""));
+    }
+
     TEST(RendererTest, RenderItemsShowsFirstItemAndEmptiesUnusedLines)
     {
         RendererFixture fixture;

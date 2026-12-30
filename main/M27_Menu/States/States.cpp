@@ -374,9 +374,16 @@ namespace M27::States
             return;
         }
 
+        const uint16_t applicationIndex =
+            selectableApplicationIndices[selectedApplicationIndex];
+        if (applicationIndex >=
+            M20::Applications::ApplicationsInfo::GetNumberOfApplications())
+        {
+            return;
+        }
+
         M20::Applications::EApplicationId applicationIdToStart = 
-            M20::Applications::ApplicationsInfo::GetIdByIndex(
-                selectableApplicationIndices[selectedApplicationIndex]);
+            M20::Applications::ApplicationsInfo::GetIdByIndex(applicationIndex);
         _applicationCommandsResolver().StartApplication(applicationIdToStart);
     }
 

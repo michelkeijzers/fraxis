@@ -142,6 +142,48 @@ namespace M27::StatesRendererTests
         EXPECT_FALSE(fixture.renderer.GetRenderItems());
     }
 
+    TEST(StatesRendererTest, GetRenderedLineReturnsEmptyForOutOfRangeLine)
+    {
+        StatesRendererFixture fixture;
+        fixture.renderer.RenderS000();
+
+        EXPECT_TRUE(fixture.renderer.GetRenderedLine(4).empty());
+        EXPECT_TRUE(fixture.renderer.GetRenderedLine(255).empty());
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(3), "--------------------");
+    }
+
+    TEST(StatesRendererTest, RenderS021KeepsItemsWhenSelectedTagIndexIsOutOfRange)
+    {
+        StatesRendererFixture fixture;
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectedApplicationType(Application::EType::Game);
+        fixture.states.GetApplicationSelectionStates().FilterSelectableTags();
+        fixture.nvsMenu.lastSelectedTagIndex = 255;
+        fixture.renderer.RenderS021();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Select Tag");
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 255);
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 2U);
+        EXPECT_EQ(items[0], "Arcade");
+        EXPECT_EQ(items[1], "Continuous");
+    }
+
+    TEST(StatesRendererTest, RenderS040KeepsModesWhenSelectedModeIsOutOfRange)
+    {
+        StatesRendererFixture fixture;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            static_cast<ApplicationModesStates::EApplicationMode>(255));
+        fixture.renderer.RenderS040();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 255);
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 8U);
+        EXPECT_EQ(items[0], "Start");
+        EXPECT_EQ(items[7], "Reset Start Time");
+    }
+
     TEST(StatesRendererTest, RenderS050RendersHighscoresHeader)
     {
         StatesRendererFixture fixture;

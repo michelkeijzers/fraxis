@@ -52,14 +52,14 @@ namespace M27::Renderer
         void FillCurrentResult(
             const std::array<int16_t, NUMBER_OF_ITEM_LINES>& lineItemIndices,
             uint16_t selectedItemIndex,
-            uint16_t numberOfItems,
+            size_t numberOfItems,
             std::span<const std::string_view> stringsToShow);
 
         [[nodiscard]] char CalculateSymbol(
             uint8_t lineIndex,
             int16_t itemIndex,
             uint16_t selectedItemIndex,
-            uint16_t numberOfItems) const;
+            size_t numberOfItems) const;
 
         // void Cls(std::array<std::string, NUMBER_OF_LINES>& result); // NOSONAR TODO Menu (?)
 
