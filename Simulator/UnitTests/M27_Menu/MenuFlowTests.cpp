@@ -379,21 +379,12 @@ namespace M27::MenuFlowTests
         fixture.manager.OnSystemButtonChanged(true);
         ASSERT_TRUE(fixture.manager.IsPaused());
 
-        // System button goes home while the application stays paused.
+        ASSERT_NE(fixture.manager.GetActiveApplication(), nullptr);
+
+        // System button stays on the paused mode menu and keeps Resume shown.
         fixture.manager.OnSystemButtonChanged(true);
         EXPECT_TRUE(fixture.manager.IsPaused());
-        ASSERT_NE(fixture.manager.GetActiveApplication(), nullptr);
-        EXPECT_EQ(
-            fixture.states.GetCurrentState(),
-            M27::States::States::EState::S010_SelectApplicationType);
-
-        fixture.manager.OnJoystickButtonChanged(
-            Types::EJoystickId::Player1, true);
-        fixture.manager.OnJoystickButtonChanged(
-            Types::EJoystickId::Player1, true);
-        fixture.manager.OnJoystickButtonChanged(
-            Types::EJoystickId::Player1, true);
-
+        EXPECT_NE(fixture.manager.GetActiveApplication(), nullptr);
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
             M27::States::States::EState::S040_ApplicationMode);
@@ -405,6 +396,92 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(screen[0], "        Pong        ");
         EXPECT_EQ(screen[1], Padded("> Resume"));
         EXPECT_EQ(screen[2], Padded("  Quit"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+    }
+
+    TEST(MenuFlowTest, PausedMenuStaysBoundToPausedApplication)
+    {
+        MenuFlowFixture fixture;
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        auto* const pausedApplication = fixture.manager.GetActiveApplication();
+        ASSERT_NE(pausedApplication, nullptr);
+
+        fixture.manager.OnSystemButtonChanged(true);
+        ASSERT_TRUE(fixture.manager.IsPaused());
+
+        auto& selection = fixture.states.GetApplicationSelectionStates();
+        EXPECT_EQ(
+            selection.GetSelectedApplicationType(),
+            M20::Applications::Application::EType::Game);
+        EXPECT_EQ(selection.GetSelectableApplicationIndices(),
+            (std::vector<uint16_t>{ 1 }));
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
+
+        // System button and left cannot leave the paused mode menu.
+        fixture.manager.OnSystemButtonChanged(true);
+        ASSERT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+        EXPECT_TRUE(fixture.manager.IsPaused());
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), pausedApplication);
+        EXPECT_EQ(
+            selection.GetSelectedApplicationType(),
+            M20::Applications::Application::EType::Game);
+        EXPECT_EQ(selection.GetSelectableApplicationIndices(),
+            (std::vector<uint16_t>{ 1 }));
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Left);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+        EXPECT_EQ(
+            fixture.states.GetApplicationModesStates().GetSelectedApplicationMode(),
+            EApplicationMode::Resume);
+        EXPECT_TRUE(fixture.manager.IsPaused());
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), pausedApplication);
+
+        // Up selects Quit, but type and application stay bound to Pong.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+        EXPECT_EQ(
+            fixture.states.GetApplicationModesStates().GetSelectedApplicationMode(),
+            EApplicationMode::Quit);
+        EXPECT_EQ(
+            selection.GetSelectedApplicationType(),
+            M20::Applications::Application::EType::Game);
+        EXPECT_EQ(selection.GetSelectableApplicationIndices(),
+            (std::vector<uint16_t>{ 1 }));
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
+        EXPECT_TRUE(fixture.manager.IsPaused());
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), pausedApplication);
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Left);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+        EXPECT_EQ(
+            fixture.states.GetApplicationModesStates().GetSelectedApplicationMode(),
+            EApplicationMode::Quit);
+
+        const auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("- Resume"));
+        EXPECT_EQ(screen[2], Padded("> Quit"));
         EXPECT_EQ(screen[3], Padded("v Highscores"));
     }
 }

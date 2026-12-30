@@ -141,6 +141,12 @@ namespace M27::States
                 _applicationModesStates.FilterSelectableApplicationModes();
                 break;
             }
+            if ((_applicationCommandsResolver().GetActiveApplication() != nullptr) &&
+                _applicationCommandsResolver().IsPaused())
+            {
+                // Keep the paused mode menu until the user resumes or quits.
+                break;
+            }
             [[fallthrough]];
 
         default:
