@@ -128,6 +128,9 @@ namespace M20
 
     void ApplicationsTask::Run()
     {
+        M20::Applications::ApplicationsInfo::SetAssert(_assert);
+        M20::Applications::ApplicationsInfo::SetNvsApplicationsInfo(
+            _nvsApplicationsInfo);
         _nvsSettings.Read();
         _nvsApplicationsInfo.Read();
 

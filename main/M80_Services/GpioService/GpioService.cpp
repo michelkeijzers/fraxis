@@ -6,12 +6,11 @@
 
 namespace M80::GpioService
 {
-    /* static */ bool GpioService::_isIsrServiceInstalled = false;
-
     GpioService::GpioService(
         M90::Assert::IAssert& assert)
     :
-        Service(assert)
+        Service(assert),
+        _isIsrServiceInstalled(false)
     {
         // No functionality required.
     }

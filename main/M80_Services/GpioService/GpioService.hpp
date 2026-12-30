@@ -40,6 +40,6 @@ namespace M80::GpioService
         virtual esp_err_t InstallIsrServiceWhenNotInstalledYet() = 0;
 
     private:
-        static bool _isIsrServiceInstalled;
+        bool _isIsrServiceInstalled;
     };
 }
