@@ -1,0 +1,23 @@
+name: Visual Studio project sync
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-studio-project-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  project-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check Visual Studio project file lists
+        run: python3 scripts/check_vcxproj_sync.py
