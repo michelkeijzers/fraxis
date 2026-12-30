@@ -33,7 +33,8 @@ namespace M10::Diagnostics
         M90::Assert::IAssert& assert, 
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities)
+        M90::Time::ITimeUtilities& timeUtilities,
+        M00::WatchDog::RecoveryAction recoveryAction)
     {
         std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
             rtosService.CreateQueue(
@@ -52,7 +53,7 @@ namespace M10::Diagnostics
         // Create the watchdog before the queue reader that references it.
         context.SetWatchDog(std::make_unique<WatchDog>(
             context.GetDiagnosticsManager(), context.GetQueueWriter(),
-            timeUtilities));
+            timeUtilities, recoveryAction));
 
         context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
             context.GetQueue(), context.GetWatchDog(),

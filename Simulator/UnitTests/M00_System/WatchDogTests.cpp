@@ -20,6 +20,13 @@ namespace M00::WatchDogTests
 
     namespace
     {
+        std::vector<ETaskId> recoveredTasks;
+
+        void RecordRecovery(ETaskId taskId)
+        {
+            recoveredTasks.push_back(taskId);
+        }
+
         struct WatchDogFixture
         {
             UnitTests::RecordingAssert assertion;
@@ -31,7 +38,13 @@ namespace M00::WatchDogTests
                 queue, assertion, log, strings };
             UnitTests::TestTimeUtilities time;
             M00::DiagnosticsManager manager{ assertion, strings };
-            M00::WatchDog watchDog{ manager, writer, time };
+            M00::WatchDog watchDog;
+
+            explicit WatchDogFixture(
+                M00::WatchDog::RecoveryAction recoveryAction = nullptr)
+                : watchDog(manager, writer, time, recoveryAction)
+            {
+            }
         };
 
         struct TaskTimeout
@@ -176,6 +189,31 @@ namespace M00::WatchDogTests
             fixture.strings.copiedTexts.begin() + 1,
             fixture.strings.copiedTexts.end());
         EXPECT_EQ(actualTail, expectedTail);
+    }
+
+    TEST(WatchDogTest, CheckTimeoutsCallsRecoveryActionOncePerTimedOutTask)
+    {
+        recoveredTasks.clear();
+        WatchDogFixture fixture{ RecordRecovery };
+
+        fixture.time.now = microseconds{ 5'000'000 };
+        fixture.watchDog.CheckTimeouts();
+
+        const std::vector<ETaskId> expected =
+        {
+            ETaskId::ApplicationsTask,
+            ETaskId::DiagnosticsTask,
+            ETaskId::I2cTask,
+            ETaskId::LedStripsTask,
+            ETaskId::PassiveBuzzerTask,
+            ETaskId::SevenSegmentsDisplaysTask,
+            ETaskId::SpiTask
+        };
+        EXPECT_EQ(recoveredTasks, expected);
+
+        fixture.time.now = microseconds{ 10'000'000 };
+        fixture.watchDog.CheckTimeouts();
+        EXPECT_EQ(recoveredTasks, expected);
     }
 
     TEST(WatchDogTest, SendHeartBeatWritesCurrentTimeToDiagnosticsQueue)

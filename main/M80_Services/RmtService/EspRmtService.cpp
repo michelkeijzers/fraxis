@@ -6,6 +6,7 @@
 
 #include "EspRmtService.hpp"
 #include "freertos/FreeRTOS.h"
+#include <limits>
 
 namespace M80::RmtService
 {
@@ -120,14 +121,19 @@ namespace M80::RmtService
             &transmit_config);
     }
 
-    esp_err_t EspRmtService::TxWaitAllDone(uint8_t channel)
+    esp_err_t EspRmtService::TxWaitAllDone(
+        uint8_t channel,
+        uint32_t timeoutInMs)
     {
         if (!IsValidChannel(channel) || _channels[channel] == nullptr)
         {
             return ESP_ERR_INVALID_ARG;
         }
-        constexpr int infiniteWait = -1;
-        return rmt_tx_wait_all_done(_channels[channel], infiniteWait);
+        const int timeoutMs = (timeoutInMs >
+            static_cast<uint32_t>(std::numeric_limits<int>::max()))
+            ? std::numeric_limits<int>::max()
+            : static_cast<int>(timeoutInMs);
+        return rmt_tx_wait_all_done(_channels[channel], timeoutMs);
     }
 }
 

@@ -23,7 +23,7 @@ namespace M80::RmtTests
         EXPECT_EQ(rmt.Enable(channel), ESP_OK);
         EXPECT_EQ(rmt.NewSimpleEncoder(channel), ESP_OK);
         EXPECT_EQ(rmt.Transmit(channel, payload.data(), sizeof(payload)), ESP_OK);
-        EXPECT_EQ(rmt.TxWaitAllDone(channel), ESP_OK);
+        EXPECT_EQ(rmt.TxWaitAllDone(channel, 100), ESP_OK);
         EXPECT_EQ(rmt.DelEncoder(channel), ESP_OK);
         EXPECT_EQ(rmt.DelChannel(channel), ESP_OK);
     }
@@ -44,7 +44,7 @@ namespace M80::RmtTests
             EXPECT_EQ(rmt.NewSimpleEncoder(channel), ESP_OK);
             EXPECT_EQ(rmt.Transmit(channel, payload, sizeof(payload)), ESP_OK);
             EXPECT_EQ(rmt.Transmit(channel, nullptr, 0), ESP_OK);
-            EXPECT_EQ(rmt.TxWaitAllDone(channel), ESP_OK);
+            EXPECT_EQ(rmt.TxWaitAllDone(channel, 100), ESP_OK);
             EXPECT_EQ(rmt.DelEncoder(channel), ESP_OK);
             EXPECT_EQ(rmt.DelChannel(channel), ESP_OK);
         }

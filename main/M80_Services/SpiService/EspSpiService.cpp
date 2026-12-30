@@ -7,6 +7,8 @@
 #include "EspSpiService.hpp"
 #include "driver/spi_master.h"
 #include "esp_err.h"
+#include "freertos/FreeRTOS.h"
+#include <algorithm>
 #include <cstring>
 
 namespace
@@ -16,6 +18,23 @@ namespace
         spi_transaction_t transaction;
         spi_device_handle_t deviceHandle;
     };
+
+    TickType_t ToTicks(uint32_t timeoutInMs)
+    {
+        constexpr TickType_t MAX_FINITE_TICKS =
+            static_cast<TickType_t>(portMAX_DELAY - 1);
+        uint64_t ticks = (static_cast<uint64_t>(timeoutInMs) *
+            static_cast<uint64_t>(configTICK_RATE_HZ)) / 1000U;
+        if (ticks > MAX_FINITE_TICKS)
+        {
+            ticks = MAX_FINITE_TICKS;
+        }
+        if ((timeoutInMs > 0U) && (ticks == 0U))
+        {
+            ticks = 1U;
+        }
+        return static_cast<TickType_t>(ticks);
+    }
 }
 
 namespace M80::SpiService
@@ -28,7 +47,18 @@ namespace M80::SpiService
         // No functionality required.
     }
 
-    EspSpiService::~EspSpiService() = default;
+    EspSpiService::~EspSpiService()
+    {
+        for (spi_device_handle_t deviceHandle : _deviceHandles)
+        {
+            if (deviceHandle != nullptr)
+            {
+                ReapCompletedTransactions(deviceHandle);
+            }
+        }
+        // Transactions still owned by the SPI driver stay pending and are
+        // not deleted here.
+    }
 
     bool EspSpiService::IsValidPort(
         uint8_t port)
@@ -102,6 +132,106 @@ namespace M80::SpiService
         return GetDeviceHandle(port) != nullptr;
     }
 
+    bool EspSpiService::ExecuteTransaction(
+        spi_device_handle_t deviceHandle,
+        const spi_transaction_t& transaction,
+        uint32_t timeoutInMs)
+    {
+        if (deviceHandle == nullptr)
+        {
+            return false;
+        }
+
+        ReapCompletedTransactions(deviceHandle);
+        if (!_pendingTransactions.empty())
+        {
+            // A previous transaction did not finish yet. Fail fast and keep
+            // the queued descriptor valid for the SPI driver.
+            return false;
+        }
+
+        auto* queued = new PendingTransaction();
+        queued->transaction = transaction;
+
+        const size_t txBytes = (transaction.length + 7U) / 8U;
+        if ((transaction.tx_buffer != nullptr) && (txBytes > 0U))
+        {
+            queued->txBuffer.resize(txBytes);
+            std::memcpy(
+                queued->txBuffer.data(), transaction.tx_buffer, txBytes);
+            queued->transaction.tx_buffer = queued->txBuffer.data();
+        }
+
+        const size_t rxBits = (transaction.rxlength != 0U)
+            ? transaction.rxlength
+            : transaction.length;
+        const size_t rxBytes = (rxBits + 7U) / 8U;
+        if ((transaction.rx_buffer != nullptr) && (rxBytes > 0U))
+        {
+            queued->callerRxBuffer =
+                static_cast<uint8_t*>(transaction.rx_buffer);
+            queued->rxBuffer.resize(rxBytes);
+            queued->transaction.rx_buffer = queued->rxBuffer.data();
+        }
+
+        esp_err_t result = spi_device_queue_trans(
+            deviceHandle, &queued->transaction, 0);
+        if (result != ESP_OK)
+        {
+            delete queued;
+            return false;
+        }
+
+        const TickType_t ticksToWait = ToTicks(timeoutInMs);
+        spi_transaction_t* completed = nullptr;
+        result = spi_device_get_trans_result(
+            deviceHandle, &completed, ticksToWait);
+        if (result != ESP_OK)
+        {
+            // The driver still owns the transaction and its buffers until it
+            // completes. Do not write to the caller's buffer after timing out.
+            queued->callerRxBuffer = nullptr;
+            _pendingTransactions.push_back(queued);
+            return false;
+        }
+
+        if ((completed == &queued->transaction) &&
+            (queued->callerRxBuffer != nullptr) && !queued->rxBuffer.empty())
+        {
+            std::memcpy(
+                queued->callerRxBuffer, queued->rxBuffer.data(),
+                queued->rxBuffer.size());
+        }
+        delete queued;
+        return true;
+    }
+
+    void EspSpiService::ReapCompletedTransactions(
+        spi_device_handle_t deviceHandle)
+    {
+        while (!_pendingTransactions.empty())
+        {
+            spi_transaction_t* completed = nullptr;
+            if (spi_device_get_trans_result(deviceHandle, &completed, 0) != ESP_OK)
+            {
+                break;
+            }
+
+            auto it = std::find_if(
+                _pendingTransactions.begin(),
+                _pendingTransactions.end(),
+                [completed](const PendingTransaction* pending)
+                {
+                    return &pending->transaction == completed;
+                });
+            if (it != _pendingTransactions.end())
+            {
+                delete *it;
+                _pendingTransactions.erase(it);
+            }
+        }
+    }
+
     bool EspSpiService::Transfer(
         uint8_t port,
         const uint8_t* dataOut,
@@ -109,7 +239,6 @@ namespace M80::SpiService
         size_t length,
         uint32_t timeoutInMs)
     {
-        (void)timeoutInMs;
         spi_device_handle_t deviceHandle = GetDeviceHandle(port);
         if (deviceHandle == nullptr)
         {
@@ -122,7 +251,7 @@ namespace M80::SpiService
         t.tx_buffer = dataOut;
         t.rx_buffer = dataIn;
 
-        return (spi_device_transmit(deviceHandle, &t) == ESP_OK);
+        return ExecuteTransaction(deviceHandle, t, timeoutInMs);
     }
 
     bool EspSpiService::Write(
@@ -131,7 +260,6 @@ namespace M80::SpiService
         size_t length,
         uint32_t timeoutInMs)
     {
-        (void)timeoutInMs;
         spi_device_handle_t deviceHandle = GetDeviceHandle(port);
         if (deviceHandle == nullptr)
         {
@@ -143,7 +271,7 @@ namespace M80::SpiService
         t.length = length * 8;
         t.tx_buffer = data;
 
-        return (spi_device_transmit(deviceHandle, &t) == ESP_OK);
+        return ExecuteTransaction(deviceHandle, t, timeoutInMs);
     }
 
     bool EspSpiService::Read(
@@ -152,7 +280,6 @@ namespace M80::SpiService
         size_t length,
         uint32_t timeoutInMs)
     {
-        (void)timeoutInMs;
         spi_device_handle_t deviceHandle = GetDeviceHandle(port);
         if (deviceHandle == nullptr)
         {
@@ -164,7 +291,7 @@ namespace M80::SpiService
         t.length = length * 8;
         t.rx_buffer = data;
 
-        return (spi_device_transmit(deviceHandle, &t) == ESP_OK);
+        return ExecuteTransaction(deviceHandle, t, timeoutInMs);
     }
 
     void* EspSpiService::TransactionCreate(
@@ -230,13 +357,13 @@ namespace M80::SpiService
         void* transaction,
         uint32_t timeoutInMs)
     {
-        (void)timeoutInMs;
         auto* wrapper = static_cast<EspSpiTransaction*>(transaction);
         if ((wrapper == nullptr) || (wrapper->deviceHandle == nullptr))
         {
             return false;
         }
-        return (spi_device_transmit(wrapper->deviceHandle, &wrapper->transaction) == ESP_OK);
+        return ExecuteTransaction(
+            wrapper->deviceHandle, wrapper->transaction, timeoutInMs);
     }
 }
 

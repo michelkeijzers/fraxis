@@ -44,7 +44,9 @@ namespace M80::RmtService
             const void* payload,
             size_t payload_bytes) override;
         
-        esp_err_t TxWaitAllDone(uint8_t channel) override;
+        esp_err_t TxWaitAllDone(
+            uint8_t channel,
+            uint32_t timeoutInMs) override;
     };
 }
 

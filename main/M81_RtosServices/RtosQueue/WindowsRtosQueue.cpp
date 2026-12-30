@@ -63,6 +63,7 @@ namespace M81::RtosQueue
         auto data = std::move(_queue.front());
         _queue.pop_front();
         std::memcpy(buffer, data.data(), _itemSize);
+        _cv.notify_all(); // Wake senders that wait for space.
         return true;
     }
 

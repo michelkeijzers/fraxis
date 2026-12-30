@@ -8,6 +8,7 @@
 
 #include "SpiService.hpp"
 #include "driver/spi_master.h"
+#include <vector>
 
 namespace M90::Assert
 {
@@ -92,12 +93,30 @@ namespace M80::SpiService
             uint32_t timeoutInMs) override;
 
     private:
+        struct PendingTransaction
+        {
+            spi_transaction_t transaction{};
+            std::vector<uint8_t> txBuffer;
+            std::vector<uint8_t> rxBuffer;
+            uint8_t* callerRxBuffer = nullptr;
+        };
+
         static constexpr size_t SPI_PORT_COUNT = 3;
 
         spi_device_handle_t GetDeviceHandle(
             uint8_t port);
 
+        bool ExecuteTransaction(
+            spi_device_handle_t deviceHandle,
+            const spi_transaction_t& transaction,
+            uint32_t timeoutInMs);
+
+        void ReapCompletedTransactions(
+            spi_device_handle_t deviceHandle);
+
         spi_device_handle_t _deviceHandles[SPI_PORT_COUNT] = {};
+
+        std::vector<PendingTransaction*> _pendingTransactions;
     };
 }
 

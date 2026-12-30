@@ -28,11 +28,13 @@ namespace M00
     WatchDog::WatchDog(
         DiagnosticsManager& diagnosticsManager,
         M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
-        M90::Time::ITimeUtilities& timeUtilities)
+        M90::Time::ITimeUtilities& timeUtilities,
+        RecoveryAction recoveryAction)
     : 
         _diagnosticsManager(diagnosticsManager),
         _diagnosticsQueueWriter(diagnosticsQueueWriter),
         _timeUtilities(timeUtilities),
+        _recoveryAction(recoveryAction),
         _lastApplicationsTaskHeartBeatTimeStamp(
             timeUtilities.GetCurrentTimeInUs()),
         _lastDiagnosticsTaskHeartBeatTimeStamp(
@@ -133,6 +135,22 @@ namespace M00
         }   
     }
 
+    void WatchDog::ReportTimeout(
+        M30::Types::ETaskId taskId,
+        std::chrono::microseconds currentTime,
+        const char* message)
+    {
+        _diagnosticsManager.OnLogEntry(
+            M30::Types::ETaskId::DiagnosticsTask,
+            currentTime,
+            M30::Types::ELogLevel::Error,
+            message);
+        if (_recoveryAction != nullptr)
+        {
+            _recoveryAction(taskId);
+        }
+    }
+
     void WatchDog::CheckTimeouts()
     {
         std::chrono::microseconds currentTickCount = _timeUtilities.GetCurrentTimeInUs();
@@ -141,10 +159,9 @@ namespace M00
             currentTickCount)
         {
             _applicationsTaskTimeoutReported = true;
-            _diagnosticsManager.OnLogEntry(
-                M30::Types::ETaskId::DiagnosticsTask, 
+            ReportTimeout(
+                M30::Types::ETaskId::ApplicationsTask,
                 currentTickCount,
-                M30::Types::ELogLevel::Error,
                 "ApplicationsTask heartbeat timeout");
         }
 
@@ -153,10 +170,9 @@ namespace M00
             currentTickCount)
         {
             _diagnosticsTaskTimeoutReported = true;
-            _diagnosticsManager.OnLogEntry(
+            ReportTimeout(
                 M30::Types::ETaskId::DiagnosticsTask,
                 currentTickCount,
-                M30::Types::ELogLevel::Error,
                 "DiagnosticsTask heartbeat timeout");
         }
 
@@ -164,10 +180,9 @@ namespace M00
             _lastI2cTaskHeartBeatTimeStamp + I2C_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
         {
             _i2cTaskTimeoutReported = true;
-            _diagnosticsManager.OnLogEntry(
-                M30::Types::ETaskId::DiagnosticsTask, 
-                currentTickCount, 
-                M30::Types::ELogLevel::Error,
+            ReportTimeout(
+                M30::Types::ETaskId::I2cTask,
+                currentTickCount,
                 "I2cTask heartbeat timeout");
         }
 
@@ -176,10 +191,9 @@ namespace M00
             currentTickCount)
         {
             _ledStripsTaskTimeoutReported = true;
-            _diagnosticsManager.OnLogEntry(
-                M30::Types::ETaskId::DiagnosticsTask, 
-                currentTickCount, 
-                M30::Types::ELogLevel::Error,
+            ReportTimeout(
+                M30::Types::ETaskId::LedStripsTask,
+                currentTickCount,
                 "LedStripsTask heartbeat timeout");
         }
 
@@ -188,10 +202,9 @@ namespace M00
             currentTickCount)
         {
             _passiveBuzzerTaskTimeoutReported = true;
-            _diagnosticsManager.OnLogEntry(
-                M30::Types::ETaskId::DiagnosticsTask,
+            ReportTimeout(
+                M30::Types::ETaskId::PassiveBuzzerTask,
                 currentTickCount,
-                M30::Types::ELogLevel::Error,
                 "PassiveBuzzerTask heartbeat timeout");
         }
 
@@ -200,10 +213,9 @@ namespace M00
             SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
         {
             _sevenSegmentsDisplaysTaskTimeoutReported = true;
-            _diagnosticsManager.OnLogEntry(
-                M30::Types::ETaskId::DiagnosticsTask,
+            ReportTimeout(
+                M30::Types::ETaskId::SevenSegmentsDisplaysTask,
                 currentTickCount,
-                M30::Types::ELogLevel::Error,
                 "SevenSegmentsDisplaysTask heartbeat timeout");
         }
 
@@ -211,10 +223,9 @@ namespace M00
             _lastSpiTaskHeartBeatTimeStamp + SPI_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
         {
             _spiTaskTimeoutReported = true;
-            _diagnosticsManager.OnLogEntry(
-                M30::Types::ETaskId::DiagnosticsTask,
+            ReportTimeout(
+                M30::Types::ETaskId::SpiTask,
                 currentTickCount,
-                M30::Types::ELogLevel::Error,
                 "SpiTask heartbeat timeout");
         }
     }

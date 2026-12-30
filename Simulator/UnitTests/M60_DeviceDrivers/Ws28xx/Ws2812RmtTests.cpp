@@ -61,10 +61,13 @@ namespace M60::Ws28xxTests
             return TransmitResult;
         }
 
-        esp_err_t TxWaitAllDone(uint8_t channel) override
+        esp_err_t TxWaitAllDone(
+            uint8_t channel,
+            uint32_t timeoutInMs) override
         {
             TxWaitAllDoneCallCount++;
             LastChannel = channel;
+            LastWaitTimeoutMs = timeoutInMs;
             return TxWaitAllDoneResult;
         }
 
@@ -81,6 +84,7 @@ namespace M60::Ws28xxTests
         uint8_t TransmitChannel = 0;
         uint8_t LastPin = 0;
         size_t LastBufferSize = 0;
+        uint32_t LastWaitTimeoutMs = 0;
 
         esp_err_t NewTxChannelResult = ESP_OK;
         esp_err_t EnableResult = ESP_OK;
@@ -150,5 +154,6 @@ namespace M60::Ws28xxTests
 
         EXPECT_EQ(mockRmt.TxWaitAllDoneCallCount, 1U);
         EXPECT_EQ(mockRmt.LastChannel, 2U);
+        EXPECT_EQ(mockRmt.LastWaitTimeoutMs, 100U);
     }
 }
