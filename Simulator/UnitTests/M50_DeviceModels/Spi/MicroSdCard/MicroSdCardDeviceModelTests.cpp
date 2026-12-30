@@ -6,6 +6,7 @@
 #include "../../../../../main/M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
 #include "../../../../../main/M50_DeviceModels/Spi/MicroSdCard/IMicroSdCardDeviceModel.hpp"
 #include "../../../M90_Utilities/TestDoubles.hpp"
+#include "../../../../../main/M90_Utilities/Assert/Assert.hpp"
 #include "../../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include <array>
 #include <string>
@@ -49,6 +50,19 @@ namespace M50::MicroSdCardTests
         EXPECT_TRUE(model.ListFiles(paths));
         EXPECT_TRUE(paths.empty());
         EXPECT_TRUE(model.CloseFile());
+    }
+
+    TEST(MicroSdCardDeviceModelTest, RejectsFileChangesBeforeInitialization)
+    {
+        M90::UnitTests::TestLog log;
+        M90::Assert::Assert assertion{ log };
+        M90::String::StringUtilities strings{ assertion };
+        M50::SpiService::MicroSdCardDeviceModel implementation{
+            assertion, log, strings };
+        M50::SpiService::IMicroSdCardDeviceModel& model = implementation;
+
+        EXPECT_DEATH(model.OpenFile("/logs/session.bin"), ".*");
+        EXPECT_DEATH(model.CloseFile(), ".*");
     }
 
     TEST(MicroSdCardDeviceModelTest, InitializeMarksInitialized)

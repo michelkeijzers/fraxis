@@ -155,6 +155,19 @@ namespace M50::Ds3231Tests
         EXPECT_EQ(cachedDateTime.dayOfWeek, 3);
     }
 
+    TEST(Ds3231DeviceModelTest, RejectsClockOperationsBeforeInitialization)
+    {
+        M90::UnitTests::TestLog log;
+        M90::Assert::Assert assertion{ log };
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
+        const M30::Types::DateTimeStamp setDateTime{ 2026, 7, 28, 12, 34, 56, 3 };
+
+        EXPECT_DEATH((void)model.GetDateTime(), ".*");
+        EXPECT_DEATH(model.SetDateTime(setDateTime), ".*");
+        EXPECT_DEATH((void)model.GetTemperature(), ".*");
+    }
+
     TEST(Ds3231DeviceModelTest, InitializeMarksInitialized)
     {
         M90::UnitTests::TestAssert assertion;

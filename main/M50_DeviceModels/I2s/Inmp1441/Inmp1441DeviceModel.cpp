@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Inmp1441DeviceModel.hpp"
+#include "../../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M50::I2s
 {
@@ -44,6 +45,7 @@ namespace M50::I2s
     void Inmp1441DeviceModel::SetRecording(
         bool recording)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2sTask, IsInitialized());
         _isRecording = recording;
     }
 }

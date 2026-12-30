@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "PassiveBuzzerDeviceModel.hpp"
+#include "../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M50::PassiveBuzzer
 {
@@ -34,6 +35,8 @@ namespace M50::PassiveBuzzer
     void PassiveBuzzerDeviceModel::SetFrequency(
         uint32_t frequency)
     {
+        GetAssert().IsTrue(
+            M30::Types::ETaskId::PassiveBuzzerTask, IsInitialized());
         _frequency = frequency;
     }
 
@@ -45,6 +48,8 @@ namespace M50::PassiveBuzzer
     void PassiveBuzzerDeviceModel::SetPlaying(
         bool playing)
     {
+        GetAssert().IsTrue(
+            M30::Types::ETaskId::PassiveBuzzerTask, IsInitialized());
         _isPlaying = playing;
     }
 }

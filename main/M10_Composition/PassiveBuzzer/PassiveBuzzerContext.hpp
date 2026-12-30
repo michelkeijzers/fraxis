@@ -54,7 +54,7 @@ using M00::Tasks::PassiveBuzzerTask;
     public:
         PassiveBuzzerContext();
 
-        ~PassiveBuzzerContext() = default;
+        ~PassiveBuzzerContext();
 
         // Task 
 

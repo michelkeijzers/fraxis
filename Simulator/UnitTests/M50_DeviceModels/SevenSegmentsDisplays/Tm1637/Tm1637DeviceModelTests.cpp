@@ -118,6 +118,12 @@ namespace M50::Tm1637Tests
         EXPECT_DEATH((void)model.GetDigit(4), ".*");
     }
 
+    TEST_F(Tm1637DeviceModelTest, RejectsBrightnessAndEnableBeforeInitialization)
+    {
+        EXPECT_DEATH(model.SetBrightness(1), ".*");
+        EXPECT_DEATH(model.Enable(false), ".*");
+    }
+
     TEST_F(Tm1637DeviceModelTest, SupportsSixDigitsAndIgnoresUnchangedAuxiliarySegmentState)
     {
         model.SetNumberOfDigits(6);

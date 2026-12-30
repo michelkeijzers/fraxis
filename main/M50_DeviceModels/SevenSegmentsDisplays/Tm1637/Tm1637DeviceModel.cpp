@@ -39,6 +39,7 @@ namespace M50::SevenSegmentsDisplays
     void Tm1637DeviceModel::Enable(
         bool on)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _isEnabled = on;
         MarkDirty();
     }
@@ -51,6 +52,7 @@ namespace M50::SevenSegmentsDisplays
     void Tm1637DeviceModel::SetBrightness(
         uint8_t brightness)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         GetAssert().IsBetween(M30::Types::ETaskId::I2cTask, brightness, 0, 8, "brightness");
         _brightness = brightness;
         MarkDirty();
