@@ -1,11 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp">
-      <Filter>main\M90_Utilities\Algorithm</Filter>
+    <ClCompile Include="..\..\main\M00_System\DeviceSettingsValidator.cpp">
+      <Filter>main\M00_System</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Applications\Application.cpp">
-      <Filter>main\M20_Applications\Applications</Filter>
+    <ClCompile Include="..\..\main\M00_System\DiagnosticsManager.cpp">
+      <Filter>main\M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\main.cpp">
+      <Filter>main\M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Orchestrator.cpp">
+      <Filter>main\M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Queues\DiagnosticsQueueReader.cpp">
+      <Filter>main\M00_System\Queues</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.cpp">
+      <Filter>main\M00_System\Queues</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Tasks\DiagnosticsTask.cpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Tasks\I2cTask.cpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Tasks\LedStripsTask.cpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.cpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.cpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\Tasks\SpiTask.cpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M00_System\WatchDog.cpp">
+      <Filter>main\M00_System</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Applications</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Builder.cpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Diagnostics</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\EspBuilder.cpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.cpp">
+      <Filter>main\M10_Composition\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.cpp">
+      <Filter>main\M10_Composition\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.cpp">
+      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.cpp">
+      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.cpp">
+      <Filter>main\M10_Composition\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\WindowsBuilder.cpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsContext.cpp">
+      <Filter>main\M10_Composition\Applications</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Context.cpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.cpp">
+      <Filter>main\M10_Composition\Diagnostics</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cContext.cpp">
+      <Filter>main\M10_Composition\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.cpp">
+      <Filter>main\M10_Composition\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.cpp">
+      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\ServicesContext.cpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.cpp">
+      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiContext.cpp">
+      <Filter>main\M10_Composition\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M10_Composition\UtilitiesContext.cpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\ApplicationArena.cpp">
+      <Filter>main\M20_Applications</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\ApplicationsFactory.cpp">
+      <Filter>main\M20_Applications</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\ApplicationsManager.cpp">
       <Filter>main\M20_Applications</Filter>
@@ -13,17 +112,29 @@
     <ClCompile Include="..\..\main\M20_Applications\ApplicationsTask.cpp">
       <Filter>main\M20_Applications</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M90_Utilities\Assert\Assert.cpp">
-      <Filter>main\M90_Utilities\Assert</Filter>
+    <ClCompile Include="..\..\main\M20_Applications\Applications\Application.cpp">
+      <Filter>main\M20_Applications\Applications</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\EspBuilder.cpp">
-      <Filter>main\M10_Composition</Filter>
+    <ClCompile Include="..\..\main\M20_Applications\Applications\ApplicationsInfo.cpp">
+      <Filter>main\M20_Applications\Applications</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\WindowsBuilder.cpp">
-      <Filter>main\M10_Composition</Filter>
+    <ClCompile Include="..\..\main\M20_Applications\Applications\IApplication.cpp">
+      <Filter>main\M20_Applications\Applications</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\ServicesContext.cpp">
-      <Filter>main\M10_Composition</Filter>
+    <ClCompile Include="..\..\main\M20_Applications\Applications\Send.cpp">
+      <Filter>main\M20_Applications\Applications</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Games\Game.cpp">
+      <Filter>main\M20_Applications\Games</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Games\Highscore.cpp">
+      <Filter>main\M20_Applications\Games</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp">
+      <Filter>main\M20_Applications\Games</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\IEventListener.cpp">
+      <Filter>main\M20_Applications</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp">
       <Filter>main\M20_Applications\IoStates</Filter>
@@ -34,6 +145,12 @@
     <ClCompile Include="..\..\main\M20_Applications\IoStates\JoystickState.cpp">
       <Filter>main\M20_Applications\IoStates</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.cpp">
+      <Filter>main\M20_Applications\Nvs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsSettings.cpp">
+      <Filter>main\M20_Applications\Nvs</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.cpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClCompile>
@@ -43,17 +160,101 @@
     <ClCompile Include="..\..\main\M20_Applications\Queues\LedStripsQueueWriter.cpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.cpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\Queues\QueueWriters.cpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\IEventListener.cpp">
-      <Filter>main\M20_Applications</Filter>
+    <ClCompile Include="..\..\main\M20_Applications\Queues\SevenSegmentsDisplaysQueueWriter.cpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.cpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.cpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Utilities\Utility.cpp">
+      <Filter>main\M20_Applications\Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M21_Games\Pong\Pong.cpp">
+      <Filter>main\M21_Games\Pong</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M24_Utilities\AutoRun\AutoRun.cpp">
+      <Filter>main\M24_Utilities\AutoRun</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\MenuApplication.cpp">
+      <Filter>main\M27_Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\Renderer\Renderer.cpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\Renderer\StatesRenderer.cpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationModesStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\States.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp">
+      <Filter>main\M30_Messages\Diagnostics</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\I2c\I2cInputQueue.cpp">
+      <Filter>main\M30_Messages\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.cpp">
+      <Filter>main\M30_Messages\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\LedStrips\Color.cpp">
+      <Filter>main\M30_Messages\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.cpp">
+      <Filter>main\M30_Messages\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\LedStrips\Position.cpp">
+      <Filter>main\M30_Messages\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.cpp">
+      <Filter>main\M30_Messages\PassiveBuzzer</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M30_Messages\Queue.cpp">
       <Filter>main\M30_Messages</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M30_Messages\QueueProcessor.cpp">
       <Filter>main\M30_Messages</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\SevenSegmentsDisplays\SevenSegmentsDisplaysQueue.cpp">
+      <Filter>main\M30_Messages\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\Spi\SpiInputQueue.cpp">
+      <Filter>main\M30_Messages\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.cpp">
+      <Filter>main\M30_Messages\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\DomainModel.cpp">
+      <Filter>main\M40_DomainModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.cpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.cpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.cpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
@@ -67,11 +268,8 @@
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.cpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.cpp">
-      <Filter>main\M40_DomainModels\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp">
-      <Filter>main\M40_DomainModels\I2c</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.cpp">
+      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStripsDomainModel.cpp">
       <Filter>main\M40_DomainModels\LedStrips</Filter>
@@ -79,20 +277,113 @@
     <ClCompile Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.cpp">
       <Filter>main\M40_DomainModels\LedStrips</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\DomainModel.cpp">
-      <Filter>main\M40_DomainModels</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.cpp">
+      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.cpp">
+      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.cpp">
+      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.cpp">
+      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.cpp">
+      <Filter>main\M40_DomainModels\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.cpp">
+      <Filter>main\M40_DomainModels\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.cpp">
+      <Filter>main\M40_DomainModels\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\DeviceModel.cpp">
+      <Filter>main\M50_DeviceModels</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.cpp">
+      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.cpp">
       <Filter>main\M50_DeviceModels\Ws28xx</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\DeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Lcd2004</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\EspInterruptHandler.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IInterruptHandler.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\WindowsInterruptHandler.cpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerTaskDeviceDriversDelegate.cpp">
+      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.cpp">
+      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegate.cpp">
+      <Filter>main\M60_DeviceDrivers\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.cpp">
+      <Filter>main\M60_DeviceDrivers</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws2812Rmt.cpp">
       <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\DeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers</Filter>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.cpp">
+      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.cpp">
       <Filter>main\M70_WindowsGdi\Components</Filter>
@@ -118,29 +409,80 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp">
       <Filter>main\M70_WindowsGdi</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\GpioService\EspGpioService.cpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\GpioService\GpioService.cpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\I2cService\EspI2cService.cpp">
+      <Filter>main\M80_Services\I2cService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\I2cService\I2cService.cpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\I2cService\WindowsI2cService.cpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\RandomService\EspRandomService.cpp">
-      <Filter>main\M80_Services\RandomService</Filter>
+    <ClCompile Include="..\..\main\M80_Services\I2sService\EspI2sService.cpp">
+      <Filter>main\M80_Services\I2sService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\RandomService\WindowsRandomService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\I2sService\I2sService.cpp">
+      <Filter>main\M80_Services\I2sService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\I2sService\WindowsI2sService.cpp">
+      <Filter>main\M80_Services\I2sService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\NvsService\EspNvsService.cpp">
+      <Filter>main\M80_Services\NvsService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\NvsService\NvsService.cpp">
+      <Filter>main\M80_Services\NvsService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\NvsService\WindowsNvsService.cpp">
+      <Filter>main\M80_Services\NvsService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\PwmService\EspPwmService.cpp">
+      <Filter>main\M80_Services\PwmService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\PwmService\PwmService.cpp">
+      <Filter>main\M80_Services\PwmService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\PwmService\WindowsPwmService.cpp">
+      <Filter>main\M80_Services\PwmService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\RandomService\EspRandomService.cpp">
       <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\RandomService\RandomService.cpp">
       <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\RmtService\RmtService.cpp">
-      <Filter>main\M80_Services\RmtService</Filter>
+    <ClCompile Include="..\..\main\M80_Services\RandomService\WindowsRandomService.cpp">
+      <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\RmtService\EspRmtService.cpp">
       <Filter>main\M80_Services\RmtService</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\RmtService\RmtService.cpp">
+      <Filter>main\M80_Services\RmtService</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\RmtService\WindowsRmtService.cpp">
       <Filter>main\M80_Services\RmtService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\Service.cpp">
+      <Filter>main\M80_Services</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\SpiService\EspSpiService.cpp">
+      <Filter>main\M80_Services\SpiService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\SpiService\SpiService.cpp">
+      <Filter>main\M80_Services\SpiService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M80_Services\SpiService\WindowsSpiService.cpp">
+      <Filter>main\M80_Services\SpiService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\UartService\EspUartService.cpp">
       <Filter>main\M80_Services\UartService</Filter>
@@ -150,6 +492,42 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\UartService\WindowsUartService.cpp">
       <Filter>main\M80_Services\UartService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.cpp">
+      <Filter>main\M81_RtosServices\RtosQueue</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.cpp">
+      <Filter>main\M81_RtosServices\RtosQueue</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.cpp">
+      <Filter>main\M81_RtosServices\RtosQueue</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.cpp">
+      <Filter>main\M81_RtosServices\RtosTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.cpp">
+      <Filter>main\M81_RtosServices\RtosTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.cpp">
+      <Filter>main\M81_RtosServices\RtosTask</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp">
+      <Filter>main\M90_Utilities\Algorithm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M90_Utilities\Assert\Assert.cpp">
+      <Filter>main\M90_Utilities\Assert</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M90_Utilities\Container\ContainerUtilities.cpp">
+      <Filter>main\M90_Utilities\Container</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Dirty\Dirty.cpp">
       <Filter>main\M90_Utilities\Dirty</Filter>
@@ -166,413 +544,190 @@
     <ClCompile Include="..\..\main\M90_Utilities\Log\Log.cpp">
       <Filter>main\M90_Utilities\Log</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M90_Utilities\Math\MathUtilities.cpp">
+      <Filter>main\M90_Utilities\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M90_Utilities\String\StringUtilities.cpp">
+      <Filter>main\M90_Utilities\String</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M90_Utilities\Task\Task.cpp">
+      <Filter>main\M90_Utilities\Task</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Time\TimeUtilities.cpp">
       <Filter>main\M90_Utilities\Time</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.cpp">
       <Filter>main\M90_Utilities\Time</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M90_Utilities\Task\Task.cpp">
-      <Filter>main\M90_Utilities\Task</Filter>
+    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sInputQueue.cpp">
+      <Filter>main\M30_Messages\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M90_Utilities\String\StringUtilities.cpp">
-      <Filter>main\M90_Utilities\String</Filter>
+    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.cpp">
+      <Filter>main\M30_Messages\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\DeviceSettingsValidator.cpp">
-      <Filter>main\M00_System</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2s.cpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\DiagnosticsManager.cpp">
-      <Filter>main\M00_System</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.cpp">
+      <Filter>main\M40_DomainModels\I2s\I2sDac</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\main.cpp">
-      <Filter>main\M00_System</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.cpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Orchestrator.cpp">
-      <Filter>main\M00_System</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.cpp">
+      <Filter>main\M40_DomainModels\I2s\I2sMicrophone</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\WatchDog.cpp">
-      <Filter>main\M00_System</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.cpp">
+      <Filter>main\M40_DomainModels\I2s\I2sMixer</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Queues\DiagnosticsQueueReader.cpp">
-      <Filter>main\M00_System\Queues</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.cpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.cpp">
-      <Filter>main\M00_System\Queues</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.cpp">
+      <Filter>main\M40_DomainModels\I2s\SdCardI2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Applications\IApplication.cpp">
-      <Filter>main\M20_Applications\Applications</Filter>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\WavFile.cpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Applications\Send.cpp">
-      <Filter>main\M20_Applications\Applications</Filter>
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.cpp">
-      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\I2s\Inmp1441</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\NvsService\EspNvsService.cpp">
-      <Filter>main\M80_Services\NvsService</Filter>
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.cpp">
+      <Filter>main\M50_DeviceModels\I2s\Max53987a</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\NvsService\NvsService.cpp">
-      <Filter>main\M80_Services\NvsService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\NvsService\WindowsNvsService.cpp">
-      <Filter>main\M80_Services\NvsService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\SpiService\EspSpiService.cpp">
-      <Filter>main\M80_Services\SpiService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\SpiService\SpiService.cpp">
-      <Filter>main\M80_Services\SpiService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\SpiService\WindowsSpiService.cpp">
-      <Filter>main\M80_Services\SpiService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Games\Game.cpp">
-      <Filter>main\M20_Applications\Games</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Games\Highscore.cpp">
-      <Filter>main\M20_Applications\Games</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp">
-      <Filter>main\M20_Applications\Games</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Utilities\Utility.cpp">
-      <Filter>main\M20_Applications\Utilities</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.cpp">
-      <Filter>main\M40_DomainModels\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.cpp">
-      <Filter>main\M40_DomainModels\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.cpp">
-      <Filter>main\M40_DomainModels\Spi\MicroSdCard</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.cpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.cpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\PwmService\EspPwmService.cpp">
-      <Filter>main\M80_Services\Pwm</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\PwmService\PwmService.cpp">
-      <Filter>main\M80_Services\Pwm</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\PwmService\WindowsPwmService.cpp">
-      <Filter>main\M80_Services\Pwm</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp">
-      <Filter>main\M30_Messages\Diagnostics</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\I2c\I2cInputQueue.cpp">
-      <Filter>main\M30_Messages\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.cpp">
-      <Filter>main\M30_Messages\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\LedStrips\Color.cpp">
-      <Filter>main\M30_Messages\LedStrips</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.cpp">
-      <Filter>main\M30_Messages\LedStrips</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\LedStrips\Position.cpp">
-      <Filter>main\M30_Messages\LedStrips</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\Spi\SpiInputQueue.cpp">
-      <Filter>main\M30_Messages\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.cpp">
-      <Filter>main\M30_Messages\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Applications\ApplicationsInfo.cpp">
-      <Filter>main\M20_Applications\Applications</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsSettings.cpp">
-      <Filter>main\M20_Applications\Nvs</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\ApplicationArena.cpp">
-      <Filter>main\M20_Applications</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\ApplicationsFactory.cpp">
-      <Filter>main\M20_Applications</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.cpp">
-      <Filter>main\M20_Applications\Nvs</Filter>
-    </ClCompile>
-    <ClCompile Include="..\UnitTests\M81_RtosServices\RtosTask\EspRtosTaskTests.cpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp">
-      <Filter>main\M81_RtosServices\RtosService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp">
-      <Filter>main\M81_RtosServices\RtosService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.cpp">
-      <Filter>main\M81_RtosServices\RtosQueue</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.cpp">
-      <Filter>main\M81_RtosServices\RtosQueue</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.cpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.cpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegate.cpp">
-      <Filter>main\M60_DeviceDrivers\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.cpp">
-      <Filter>main\M60_DeviceDrivers\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Lcd2004</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\EspInterruptHandler.cpp">
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017EspInterruptHandler.cpp">
       <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\WindowsInterruptHandler.cpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.cpp">
+      <Filter>main\M60_DeviceDrivers\I2s</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.cpp">
-      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2s\Inmp1441</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\UtilitiesContext.cpp">
-      <Filter>main\M10_Composition</Filter>
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp">
+      <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\DeviceModel.cpp">
-      <Filter>main\M50_DeviceModels</Filter>
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\Service.cpp">
-      <Filter>main\M80_Services</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2cService\I2cService.cpp">
-      <Filter>main\M80_Services\I2cService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp">
-      <Filter>main\M81_RtosServices\RtosService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.cpp">
-      <Filter>main\M81_RtosServices\RtosQueue</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.cpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M90_Utilities\Container\ContainerUtilities.cpp">
-      <Filter>main\M90_Utilities\Container</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M90_Utilities\Math\MathUtilities.cpp">
+    <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp">
       <Filter>main\M90_Utilities\Math</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2sService\EspI2sService.cpp">
-      <Filter>main\M80_Services\I2sService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2sService\I2sService.cpp">
-      <Filter>main\M80_Services\I2sService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2sService\WindowsI2sService.cpp">
-      <Filter>main\M80_Services\I2sService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.cpp">
-      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.cpp">
-      <Filter>main\M30_Messages\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.cpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerTaskDeviceDriversDelegate.cpp">
-      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.cpp">
-      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.cpp">
-      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.cpp">
-      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.cpp">
-      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.cpp">
-      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M20_Applications\Queues\SevenSegmentsDisplaysQueueWriter.cpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M30_Messages\SevenSegmentsDisplays\SevenSegmentsDisplaysQueue.cpp">
-      <Filter>main\M30_Messages\SevenSegmentsDisplays</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Tasks\DiagnosticsTask.cpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Tasks\I2cTask.cpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Tasks\LedStripsTask.cpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.cpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.cpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M00_System\Tasks\SpiTask.cpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IInterruptHandler.cpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.cpp">
-      <Filter>main\M60_DeviceDrivers</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\I2c\Mcp23017</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.cpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp">
-      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.cpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.cpp">
-      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.cpp">
-      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.cpp">
-      <Filter>main\M10_Composition\LedStrips</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.cpp">
-      <Filter>main\M10_Composition\LedStrips</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\Renderer\Renderer.cpp">
-      <Filter>main\M27_Menu\Renderer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\Renderer\StatesRenderer.cpp">
-      <Filter>main\M27_Menu\Renderer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationModesStates.cpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.cpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\States\States.cpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\MenuApplication.cpp">
-      <Filter>main\M27_Menu</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.cpp">
-      <Filter>main\M10_Composition\Diagnostics</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.cpp">
-      <Filter>main\M10_Composition\Diagnostics</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.cpp">
-      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.cpp">
-      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.cpp">
-      <Filter>main\M10_Composition\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiContext.cpp">
-      <Filter>main\M10_Composition\Spi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.cpp">
-      <Filter>main\M10_Composition\Applications</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsContext.cpp">
-      <Filter>main\M10_Composition\Applications</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cContext.cpp">
-      <Filter>main\M10_Composition\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.cpp">
-      <Filter>main\M10_Composition\I2c</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Builder.cpp">
-      <Filter>main\M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M10_Composition\Context.cpp">
-      <Filter>main\M10_Composition</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\GpioService\EspGpioService.cpp">
-      <Filter>main\M80_Services\GpioService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\GpioService\GpioService.cpp">
-      <Filter>main\M80_Services\GpioService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp">
-      <Filter>main\M80_Services\GpioService</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M24_Utilities\AutoRun\AutoRun.cpp">
-      <Filter>main\M24_Utilities\AutoRun</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M21_Games\Pong\Pong.cpp">
-      <Filter>main\M21_Games\Pong</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="targetver.h" />
-    <ClInclude Include="..\..\main\M90_Utilities\Algorithm\Algorithm.hpp">
-      <Filter>main\M90_Utilities\Algorithm</Filter>
+    <ClInclude Include="..\..\main\M00_System\DeviceSettings.hpp">
+      <Filter>main\M00_System</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Applications\Application.hpp">
-      <Filter>main\M20_Applications\Applications</Filter>
+    <ClInclude Include="..\..\main\M00_System\DeviceSettingsValidator.hpp">
+      <Filter>main\M00_System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\DiagnosticsManager.hpp">
+      <Filter>main\M00_System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Orchestrator.hpp">
+      <Filter>main\M00_System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Queues\DiagnosticsQueueReader.hpp">
+      <Filter>main\M00_System\Queues</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.hpp">
+      <Filter>main\M00_System\Queues</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Tasks\DiagnosticsTask.hpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Tasks\I2cTask.hpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Tasks\LedStripsTask.hpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.hpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.hpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\Tasks\SpiTask.hpp">
+      <Filter>main\M00_System\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\WatchDog.hpp">
+      <Filter>main\M00_System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Builder.hpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\EspBuilder.hpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.hpp">
+      <Filter>main\M10_Composition\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.hpp">
+      <Filter>main\M10_Composition\LedStrips</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.hpp">
+      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.hpp">
+      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.hpp">
+      <Filter>main\M10_Composition\Spi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\WindowsBuilder.hpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsContext.hpp">
+      <Filter>main\M10_Composition\Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Context.hpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.hpp">
+      <Filter>main\M10_Composition\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cContext.hpp">
+      <Filter>main\M10_Composition\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.hpp">
+      <Filter>main\M10_Composition\LedStrips</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.hpp">
+      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\ServicesContext.hpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.hpp">
+      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiContext.hpp">
+      <Filter>main\M10_Composition\Spi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\ApplicationArena.hpp">
+      <Filter>main\M20_Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\ApplicationCommandsResolver.hpp">
+      <Filter>main\M20_Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\ApplicationsFactory.hpp">
+      <Filter>main\M20_Applications</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsManager.hpp">
       <Filter>main\M20_Applications</Filter>
@@ -580,20 +735,35 @@
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsTask.hpp">
       <Filter>main\M20_Applications</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Assert\Assert.hpp">
-      <Filter>main\M90_Utilities\Assert</Filter>
+    <ClInclude Include="..\..\main\M20_Applications\Applications\Application.hpp">
+      <Filter>main\M20_Applications\Applications</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Math\BitUtilities.hpp">
-      <Filter>main\M90_Utilities\Math</Filter>
+    <ClInclude Include="..\..\main\M20_Applications\Applications\ApplicationIds.hpp">
+      <Filter>main\M20_Applications\Applications</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\EspBuilder.hpp">
-      <Filter>main\M10_Composition</Filter>
+    <ClInclude Include="..\..\main\M20_Applications\Applications\ApplicationsInfo.hpp">
+      <Filter>main\M20_Applications\Applications</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\WindowsBuilder.hpp">
-      <Filter>main\M10_Composition</Filter>
+    <ClInclude Include="..\..\main\M20_Applications\Applications\IApplication.hpp">
+      <Filter>main\M20_Applications\Applications</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\ServicesContext.hpp">
-      <Filter>main\M10_Composition</Filter>
+    <ClInclude Include="..\..\main\M20_Applications\Applications\Send.hpp">
+      <Filter>main\M20_Applications\Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Games\Game.hpp">
+      <Filter>main\M20_Applications\Games</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp">
+      <Filter>main\M20_Applications\Games</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp">
+      <Filter>main\M20_Applications\Games</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp">
+      <Filter>main\M20_Applications</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp">
+      <Filter>main\M20_Applications</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp">
       <Filter>main\M20_Applications\IoStates</Filter>
@@ -604,6 +774,15 @@
     <ClInclude Include="..\..\main\M20_Applications\IoStates\JoystickState.hpp">
       <Filter>main\M20_Applications\IoStates</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsMenu.hpp">
+      <Filter>main\M20_Applications\Nvs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.hpp">
+      <Filter>main\M20_Applications\Nvs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsSettings.hpp">
+      <Filter>main\M20_Applications\Nvs</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Queues\I2cInputQueueReader.hpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClInclude>
@@ -613,11 +792,80 @@
     <ClInclude Include="..\..\main\M20_Applications\Queues\LedStripsQueueWriter.hpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.hpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Queues\QueueWriters.hpp">
       <Filter>main\M20_Applications\Queues</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp">
-      <Filter>main\M20_Applications</Filter>
+    <ClInclude Include="..\..\main\M20_Applications\Queues\SevenSegmentsDisplaysQueueWriter.hpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.hpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.hpp">
+      <Filter>main\M20_Applications\Queues</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Utilities\Utility.hpp">
+      <Filter>main\M20_Applications\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp">
+      <Filter>main\M21_Games\Pong</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M24_Utilities\AutoRun\AutoRun.hpp">
+      <Filter>main\M24_Utilities\AutoRun</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\MenuApplication.hpp">
+      <Filter>main\M27_Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IRenderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\IStatesRenderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\Renderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\Renderer\StatesRenderer.hpp">
+      <Filter>main\M27_Menu\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationModesStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\HighscoresStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\SettingsStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\States.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.hpp">
+      <Filter>main\M30_Messages\Diagnostics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\I2c\I2cInputQueue.hpp">
+      <Filter>main\M30_Messages\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.hpp">
+      <Filter>main\M30_Messages\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\LedStrips\Color.hpp">
+      <Filter>main\M30_Messages\LedStrips</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.hpp">
+      <Filter>main\M30_Messages\LedStrips</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\LedStrips\Position.hpp">
+      <Filter>main\M30_Messages\LedStrips</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.hpp">
+      <Filter>main\M30_Messages\PassiveBuzzer</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M30_Messages\Queue.hpp">
       <Filter>main\M30_Messages</Filter>
@@ -625,10 +873,52 @@
     <ClInclude Include="..\..\main\M30_Messages\QueueProcessor.hpp">
       <Filter>main\M30_Messages</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\SevenSegmentsDisplays\SevenSegmentsDisplaysQueue.hpp">
+      <Filter>main\M30_Messages\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiInputQueue.hpp">
+      <Filter>main\M30_Messages\Spi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.hpp">
+      <Filter>main\M30_Messages\Spi</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M30_Messages\Types.hpp">
       <Filter>main\M30_Messages</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\DomainModel.hpp">
+      <Filter>main\M40_DomainModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTimeDomainModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp">
+      <Filter>main\M40_DomainModels\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPinsDomainModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ILed.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.hpp">
@@ -640,11 +930,17 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.hpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp">
-      <Filter>main\M40_DomainModels\I2c</Filter>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004DomainModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp">
-      <Filter>main\M40_DomainModels\I2c</Filter>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelConstants.hpp">
+      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\IDomainModel.hpp">
+      <Filter>main\M40_DomainModels</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsDomainModel.hpp">
       <Filter>main\M40_DomainModels\LedStrips</Filter>
@@ -652,20 +948,167 @@
     <ClInclude Include="..\..\main\M40_DomainModels\LedStrips\LedStripsQueueReader.hpp">
       <Filter>main\M40_DomainModels\LedStrips</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\DomainModel.hpp">
-      <Filter>main\M40_DomainModels</Filter>
+    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.hpp">
+      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\IDomainModel.hpp">
-      <Filter>main\M40_DomainModels</Filter>
+    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.hpp">
+      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.hpp">
+      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.hpp">
+      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelArray.hpp">
+      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.hpp">
+      <Filter>main\M40_DomainModels\Spi\MicroSdCard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.hpp">
+      <Filter>main\M40_DomainModels\Spi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.hpp">
+      <Filter>main\M40_DomainModels\Spi</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\DeviceModel.hpp">
       <Filter>main\M50_DeviceModels</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\IDs3231DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\ILcd2004DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\IMcp23017DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Mcp23017</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2c\Mcp23017</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M50_DeviceModels\IDeviceModel.hpp">
       <Filter>main\M50_DeviceModels</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelArray.hpp">
+      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\IMicroSdCardDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.hpp">
+      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\IWs28xxDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\Ws28xxDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\IDs3231DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\II2cDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\ILcd2004DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Lcd2004</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IMcp23017DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017InterruptHandler.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017Registers.hpp">
+      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\IDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\ITaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\IPassiveBuzzerDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerTaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\ITm1637DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriverArray.hpp">
+      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\ISpiDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\Spi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\IMicroSdCardDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\Spi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers\Spi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\IWs2812Rmt.hpp">
+      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\IWs28xxDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws2812Rmt.hpp">
       <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
@@ -673,11 +1116,8 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxDeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\IDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.hpp">
       <Filter>main\M70_WindowsGdi\Components</Filter>
@@ -706,329 +1146,29 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\IGdiMouseInput.hpp">
       <Filter>main\M70_WindowsGdi</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\EspGpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\GpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\IGpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp">
+      <Filter>main\M80_Services\GpioService</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2cService\EspI2cService.hpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2cService\I2cService.hpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2cService\WindowsI2cService.hpp">
-      <Filter>main\M80_Services\I2cService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Intellisense\EspBypass.hpp">
-      <Filter>main\M80_Services\Intellisense</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RandomService\EspRandomService.hpp">
-      <Filter>main\M80_Services\RandomService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RandomService\WindowsRandomService.hpp">
-      <Filter>main\M80_Services\RandomService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RandomService\RandomService.hpp">
-      <Filter>main\M80_Services\RandomService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RmtService\RmtService.hpp">
-      <Filter>main\M80_Services\RmtService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RmtService\EspRmtService.hpp">
-      <Filter>main\M80_Services\RmtService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RmtService\WindowsRmtService.hpp">
-      <Filter>main\M80_Services\RmtService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\UartService\EspUartService.hpp">
-      <Filter>main\M80_Services\UartService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\UartService\UartService.hpp">
-      <Filter>main\M80_Services\UartService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\UartService\WindowsUartService.hpp">
-      <Filter>main\M80_Services\UartService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Dirty\IDirty.hpp">
-      <Filter>main\M90_Utilities\Dirty</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Dirty\Dirty.hpp">
-      <Filter>main\M90_Utilities\Dirty</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Initializable\Initializable.hpp">
-      <Filter>main\M90_Utilities\Initializable</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Initializable\IInitializable.hpp">
-      <Filter>main\M90_Utilities\Initializable</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Log\Log.hpp">
-      <Filter>main\M90_Utilities\Log</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Math\MathUtilities.hpp">
-      <Filter>main\M90_Utilities\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Time\TimeUtilities.hpp">
-      <Filter>main\M90_Utilities\Time</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.hpp">
-      <Filter>main\M90_Utilities\Time</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Task\Task.hpp">
-      <Filter>main\M90_Utilities\Task</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\String\StringUtilities.hpp">
-      <Filter>main\M90_Utilities\String</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\DeviceSettings.hpp">
-      <Filter>main\M00_System</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\DeviceSettingsValidator.hpp">
-      <Filter>main\M00_System</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\DiagnosticsManager.hpp">
-      <Filter>main\M00_System</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Orchestrator.hpp">
-      <Filter>main\M00_System</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\WatchDog.hpp">
-      <Filter>main\M00_System</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Queues\DiagnosticsQueueWriter.hpp">
-      <Filter>main\M00_System\Queues</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Queues\DiagnosticsQueueReader.hpp">
-      <Filter>main\M00_System\Queues</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Applications\IApplication.hpp">
-      <Filter>main\M20_Applications\Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Applications\Send.hpp">
-      <Filter>main\M20_Applications\Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\GrbBufferFiller.hpp">
-      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\NvsService\EspNvsService.hpp">
-      <Filter>main\M80_Services\NvsService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\NvsService\NvsService.hpp">
-      <Filter>main\M80_Services\NvsService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\NvsService\WindowsNvsService.hpp">
-      <Filter>main\M80_Services\NvsService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\SpiService\EspSpiService.hpp">
-      <Filter>main\M80_Services\SpiService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\SpiService\SpiService.hpp">
-      <Filter>main\M80_Services\SpiService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\SpiService\WindowsSpiService.hpp">
-      <Filter>main\M80_Services\SpiService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Games\Game.hpp">
-      <Filter>main\M20_Applications\Games</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp">
-      <Filter>main\M20_Applications\Games</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp">
-      <Filter>main\M20_Applications\Games</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Utilities\Utility.hpp">
-      <Filter>main\M20_Applications\Utilities</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiInputQueueWriter.hpp">
-      <Filter>main\M40_DomainModels\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\SpiOutputQueueReader.hpp">
-      <Filter>main\M40_DomainModels\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModel.hpp">
-      <Filter>main\M40_DomainModels\Spi\MicroSdCard</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\SpiDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Queues\SpiInputQueueReader.hpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.hpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\PwmService\EspPwmService.hpp">
-      <Filter>main\M80_Services\Pwm</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\PwmService\PwmService.hpp">
-      <Filter>main\M80_Services\Pwm</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\PwmService\WindowsPwmService.hpp">
-      <Filter>main\M80_Services\Pwm</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.hpp">
-      <Filter>main\M30_Messages\Diagnostics</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\I2c\I2cInputQueue.hpp">
-      <Filter>main\M30_Messages\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\I2c\I2cOutputQueue.hpp">
-      <Filter>main\M30_Messages\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\LedStrips\Color.hpp">
-      <Filter>main\M30_Messages\LedStrips</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\LedStrips\Position.hpp">
-      <Filter>main\M30_Messages\LedStrips</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiInputQueue.hpp">
-      <Filter>main\M30_Messages\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiOutputQueue.hpp">
-      <Filter>main\M30_Messages\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\LedStrips\LedStripsQueue.hpp">
-      <Filter>main\M30_Messages\LedStrips</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Applications\ApplicationsInfo.hpp">
-      <Filter>main\M20_Applications\Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsSettings.hpp">
-      <Filter>main\M20_Applications\Nvs</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Applications\ApplicationIds.hpp">
-      <Filter>main\M20_Applications\Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\ApplicationArena.hpp">
-      <Filter>main\M20_Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\ApplicationsFactory.hpp">
-      <Filter>main\M20_Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Nvs\NvsApplicationsInfo.hpp">
-      <Filter>main\M20_Applications\Nvs</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Container\ContainerUtilities.hpp">
-      <Filter>main\M90_Utilities\Container</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\WindowsEspErr.hpp">
-      <Filter>main\M80_Services</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp">
-      <Filter>main\M81_RtosServices\RtosService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp">
-      <Filter>main\M81_RtosServices\RtosService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp">
-      <Filter>main\M81_RtosServices\RtosService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.hpp">
-      <Filter>main\M81_RtosServices\RtosQueue</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.hpp">
-      <Filter>main\M81_RtosServices\RtosQueue</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.hpp">
-      <Filter>main\M81_RtosServices\RtosQueue</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.hpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.hpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.hpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Intellisense\Bypass.hpp">
-      <Filter>main\M80_Services\Intellisense</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\SpiTaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\MicroSdCardDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cTaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Lcd2004</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\InterruptHandler.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017Registers.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\IRtosQueue.hpp">
-      <Filter>main\M81_RtosServices\RtosQueue</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\IRtosTask.hpp">
-      <Filter>main\M81_RtosServices\RtosTask</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RandomService\IRandomService.hpp">
-      <Filter>main\M80_Services\RandomService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\IRtosService.hpp">
-      <Filter>main\M81_RtosServices\RtosService</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2cService\II2cService.hpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\NvsService\INvsService.hpp">
-      <Filter>main\M80_Services\NvsService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\PwmService\IPwmService.hpp">
-      <Filter>main\M80_Services\Pwm</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RmtService\IRmtService.hpp">
-      <Filter>main\M80_Services\RmtService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\SpiService\ISpiService.hpp">
-      <Filter>main\M80_Services\SpiService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\UartService\IUartService.hpp">
-      <Filter>main\M80_Services\UartService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp">
-      <Filter>main\M10_Composition</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Algorithm\IAlgorithm.hpp">
-      <Filter>main\M90_Utilities\Algorithm</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Assert\IAssert.hpp">
-      <Filter>main\M90_Utilities\Assert</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\Service.hpp">
-      <Filter>main\M80_Services</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\IService.hpp">
-      <Filter>main\M80_Services</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\String\IStringUtilities.hpp">
-      <Filter>main\M90_Utilities\String</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Container\IContainerUtilities.hpp">
-      <Filter>main\M90_Utilities\Container</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Log\ILog.hpp">
-      <Filter>main\M90_Utilities\Log</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Math\IMathUtilities.hpp">
-      <Filter>main\M90_Utilities\Math</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M90_Utilities\Time\ITimeUtilities.hpp">
-      <Filter>main\M90_Utilities\Time</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\IWs28xxDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\MicroSdCard\IMicroSdCardDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\Spi\MicroSdCard</Filter>
+    <ClInclude Include="..\..\main\M80_Services\I2cService\WindowsI2cService.hpp">
+      <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2sService\EspI2sService.hpp">
       <Filter>main\M80_Services\I2sService</Filter>
@@ -1042,279 +1182,271 @@
     <ClInclude Include="..\..\main\M80_Services\I2sService\WindowsI2sService.hpp">
       <Filter>main\M80_Services\I2sService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\IPassiveBuzzerDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    <ClInclude Include="..\..\main\M80_Services\IService.hpp">
+      <Filter>main\M80_Services</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    <ClInclude Include="..\..\main\M80_Services\NvsService\EspNvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.hpp">
+    <ClInclude Include="..\..\main\M80_Services\NvsService\INvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\NvsService\NvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\NvsService\WindowsNvsService.hpp">
+      <Filter>main\M80_Services\NvsService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\Intellisense\Bypass.hpp">
+      <Filter>main\M80_Services\Intellisense</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\Intellisense\EspBypass.hpp">
+      <Filter>main\M80_Services\Intellisense</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\PwmService\EspPwmService.hpp">
+      <Filter>main\M80_Services\PwmService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\PwmService\IPwmService.hpp">
+      <Filter>main\M80_Services\PwmService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\PwmService\PwmService.hpp">
+      <Filter>main\M80_Services\PwmService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\PwmService\WindowsPwmService.hpp">
+      <Filter>main\M80_Services\PwmService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\EspRandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\IRandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\RandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RandomService\WindowsRandomService.hpp">
+      <Filter>main\M80_Services\RandomService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\EspRmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\IRmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\RmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\RmtService\WindowsRmtService.hpp">
+      <Filter>main\M80_Services\RmtService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\Service.hpp">
+      <Filter>main\M80_Services</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\EspSpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\ISpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\SpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\SpiService\WindowsSpiService.hpp">
+      <Filter>main\M80_Services\SpiService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\UartService\EspUartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\UartService\IUartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\UartService\UartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\UartService\WindowsUartService.hpp">
+      <Filter>main\M80_Services\UartService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M80_Services\WindowsEspErr.hpp">
+      <Filter>main\M80_Services</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.hpp">
+      <Filter>main\M81_RtosServices\RtosQueue</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\IRtosQueue.hpp">
+      <Filter>main\M81_RtosServices\RtosQueue</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.hpp">
+      <Filter>main\M81_RtosServices\RtosQueue</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.hpp">
+      <Filter>main\M81_RtosServices\RtosQueue</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.hpp">
+      <Filter>main\M81_RtosServices\RtosTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\IRtosTask.hpp">
+      <Filter>main\M81_RtosServices\RtosTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.hpp">
+      <Filter>main\M81_RtosServices\RtosTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.hpp">
+      <Filter>main\M81_RtosServices\RtosTask</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\IRtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp">
+      <Filter>main\M81_RtosServices\RtosService</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Algorithm\Algorithm.hpp">
+      <Filter>main\M90_Utilities\Algorithm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Algorithm\IAlgorithm.hpp">
+      <Filter>main\M90_Utilities\Algorithm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Assert\Assert.hpp">
+      <Filter>main\M90_Utilities\Assert</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Assert\IAssert.hpp">
+      <Filter>main\M90_Utilities\Assert</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Container\ContainerUtilities.hpp">
+      <Filter>main\M90_Utilities\Container</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Container\IContainerUtilities.hpp">
+      <Filter>main\M90_Utilities\Container</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Dirty\Dirty.hpp">
+      <Filter>main\M90_Utilities\Dirty</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Dirty\IDirty.hpp">
+      <Filter>main\M90_Utilities\Dirty</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Initializable\IInitializable.hpp">
+      <Filter>main\M90_Utilities\Initializable</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Initializable\Initializable.hpp">
+      <Filter>main\M90_Utilities\Initializable</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Log\ILog.hpp">
+      <Filter>main\M90_Utilities\Log</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Log\Log.hpp">
+      <Filter>main\M90_Utilities\Log</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Math\BitUtilities.hpp">
+      <Filter>main\M90_Utilities\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Math\IMathUtilities.hpp">
+      <Filter>main\M90_Utilities\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Math\MathUtilities.hpp">
+      <Filter>main\M90_Utilities\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\String\IStringUtilities.hpp">
+      <Filter>main\M90_Utilities\String</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\String\StringUtilities.hpp">
+      <Filter>main\M90_Utilities\String</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Task\Task.hpp">
+      <Filter>main\M90_Utilities\Task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Time\ITimeUtilities.hpp">
+      <Filter>main\M90_Utilities\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Time\TimeUtilities.hpp">
+      <Filter>main\M90_Utilities\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.hpp">
+      <Filter>main\M90_Utilities\Time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M00_System\DeviceConstants.hpp">
+      <Filter>main\M00_System</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sInputQueue.hpp">
+      <Filter>main\M30_Messages\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.hpp">
+      <Filter>main\M30_Messages\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2s.hpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.hpp">
+      <Filter>main\M40_DomainModels\I2s\I2sDac</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.hpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.hpp">
+      <Filter>main\M40_DomainModels\I2s\I2sMicrophone</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.hpp">
+      <Filter>main\M40_DomainModels\I2s\I2sMixer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.hpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.hpp">
+      <Filter>main\M40_DomainModels\I2s\SdCardI2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\WavFile.hpp">
+      <Filter>main\M40_DomainModels\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s\Inmp1441</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s\Inmp1441</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s\Max53987a</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.hpp">
+      <Filter>main\M50_DeviceModels\I2s\Max53987a</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp">
       <Filter>main\M50_DeviceModels\PassiveBuzzer</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModel.hpp">
-      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2s</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\PassiveBuzzer\PassiveBuzzerQueue.hpp">
-      <Filter>main\M30_Messages\PassiveBuzzer</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.hpp">
+      <Filter>main\M60_DeviceDrivers\I2s</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Queues\PassiveBuzzerQueueWriter.hpp">
-      <Filter>main\M20_Applications\Queues</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\II2sDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2s</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerTaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers\PassiveBuzzer</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\IInmp1441DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2s\Inmp1441</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReader.hpp">
-      <Filter>main\M40_DomainModels\PassiveBuzzer</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2s\Inmp1441</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModel.hpp">
-      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp">
+      <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModel.hpp">
-      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\ITm1637DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReader.hpp">
-      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Queues\SevenSegmentsDisplaysQueueWriter.hpp">
-      <Filter>main\M20_Applications\Queues</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M30_Messages\SevenSegmentsDisplays\SevenSegmentsDisplaysQueue.hpp">
-      <Filter>main\M30_Messages\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Tasks\DiagnosticsTask.hpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Tasks\I2cTask.hpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Tasks\LedStripsTask.hpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Tasks\PassiveBuzzerTask.hpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.hpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M00_System\Tasks\SpiTask.hpp">
-      <Filter>main\M00_System\Tasks</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\IWs2812Rmt.hpp">
-      <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\Spi\ISpiDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\II2cDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IMcp23017DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\ILcd2004DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Lcd2004</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\I2cDeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\ITaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\TaskDeviceDriversDelegate.hpp">
-      <Filter>main\M60_DeviceDrivers</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2c\Mcp23017</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\Ws28xx\IWs28xxDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\Ws28xx</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\IMcp23017DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2c\Mcp23017</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\ILcd2004DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2c\Lcd2004</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\IMicroSdCardDeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\Spi\MicroSdCard</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\ITm1637DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPinsDomainModel.hpp">
-      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp">
-      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ILed.hpp">
-      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp">
-      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\ILcd2004DomainModel.hpp">
-      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp">
-      <Filter>main\M40_DomainModels\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp">
-      <Filter>main\M40_DomainModels\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\I2c\Ds3231\IDs3231DeviceModel.hpp">
-      <Filter>main\M50_DeviceModels\I2c\Ds3231</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\DateTimeDomainModel.hpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTimeDomainModel.hpp">
-      <Filter>main\M40_DomainModels\I2c\DateTime</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Ds3231\IDs3231DeviceDriver.hpp">
-      <Filter>main\M60_DeviceDrivers\I2c\Ds3231</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.hpp">
-      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.hpp">
-      <Filter>main\M10_Composition\PassiveBuzzer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.hpp">
-      <Filter>main\M10_Composition\LedStrips</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.hpp">
-      <Filter>main\M10_Composition\LedStrips</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\Renderer\Renderer.hpp">
-      <Filter>main\M27_Menu\Renderer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\Renderer\StatesRenderer.hpp">
-      <Filter>main\M27_Menu\Renderer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationModesStates.hpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.hpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\States\HighscoresStates.hpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\States\SettingsStates.hpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\States\States.hpp">
-      <Filter>main\M27_Menu\States</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\MenuApplication.hpp">
-      <Filter>main\M27_Menu</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.hpp">
-      <Filter>main\M10_Composition\Diagnostics</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.hpp">
-      <Filter>main\M10_Composition\Diagnostics</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.hpp">
-      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.hpp">
-      <Filter>main\M10_Composition\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelArray.hpp">
-      <Filter>main\M40_DomainModels\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelArray.hpp">
-      <Filter>main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\SevenSegmentsDisplays\Tm1637DeviceDriverArray.hpp">
-      <Filter>main\M60_DeviceDrivers\SevenSegmentsDisplays</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.hpp">
-      <Filter>main\M10_Composition\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiContext.hpp">
-      <Filter>main\M10_Composition\Spi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.hpp">
-      <Filter>main\M10_Composition\Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsContext.hpp">
-      <Filter>main\M10_Composition\Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cContext.hpp">
-      <Filter>main\M10_Composition\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.hpp">
-      <Filter>main\M10_Composition\I2c</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Builder.hpp">
-      <Filter>main\M10_Composition</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M10_Composition\Context.hpp">
-      <Filter>main\M10_Composition</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\GpioService\EspGpioService.hpp">
-      <Filter>main\M80_Services\GpioService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\GpioService\GpioService.hpp">
-      <Filter>main\M80_Services\GpioService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\GpioService\IGpioService.hpp">
-      <Filter>main\M80_Services\GpioService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp">
-      <Filter>main\M80_Services\GpioService</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M24_Utilities\AutoRun\AutoRun.hpp">
-      <Filter>main\M24_Utilities\AutoRun</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp">
-      <Filter>main\M21_Games\Pong</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\Renderer\IRenderer.hpp">
-      <Filter>main\M27_Menu\Renderer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\Renderer\IStatesRenderer.hpp">
-      <Filter>main\M27_Menu\Renderer</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp">
-      <Filter>main\M20_Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\ApplicationCommandsResolver.hpp">
-      <Filter>main\M20_Applications</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Nvs\INvsMenu.hpp">
-      <Filter>main\M20_Applications\Nvs</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelConstants.hpp">
-      <Filter>main\M40_DomainModels\I2c\Lcd2004</Filter>
-    </ClInclude>
+    <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Simulator.rc" />
@@ -1330,53 +1462,284 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Filter Include="Docs">
-      <UniqueIdentifier>{6ba6773d-7ee0-4e22-908b-b4dd979c6a70}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Docs\Design Decisions">
-      <UniqueIdentifier>{3c4eb66c-3078-4952-ada0-5dd98d3e6272}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Docs\ProjectAdmi">
-      <UniqueIdentifier>{85d5a2aa-5028-4d82-947b-5d74daaf1ada}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Docs\Software Design">
-      <UniqueIdentifier>{f02b374a-b8e7-4fad-b11f-d4f654887af3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Docs\Software Design\Layers">
-      <UniqueIdentifier>{9463cda1-1d19-4256-bf3d-a494a40714e0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Hardware">
-      <UniqueIdentifier>{55d91d86-ec89-4845-bf5e-56578083cde1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="main">
       <UniqueIdentifier>{52d2f13f-1fc6-4789-aea5-2669cef72a04}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M00_System">
       <UniqueIdentifier>{1d4bde77-2785-4a97-8d36-764f9f0e5522}</UniqueIdentifier>
     </Filter>
+    <Filter Include="main\M00_System\Queues">
+      <UniqueIdentifier>{12ae0cfa-3b0b-4799-8cbb-c5508514545a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M00_System\Tasks">
+      <UniqueIdentifier>{f448320b-f30f-4606-8ceb-b7d53ba0b2a1}</UniqueIdentifier>
+    </Filter>
     <Filter Include="main\M10_Composition">
       <UniqueIdentifier>{8dbc0d42-b72a-40c2-a361-b8fce410a317}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Applications">
+      <UniqueIdentifier>{a76b117b-3cf8-4bea-914c-d7178b64baa3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Diagnostics">
+      <UniqueIdentifier>{a97056b0-3e40-4ad3-83b7-1c2c9f523e5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\I2c">
+      <UniqueIdentifier>{cb75f0dd-018a-48dc-8b3c-a01814d3331d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\LedStrips">
+      <UniqueIdentifier>{3884ff06-6c80-4ae8-a642-65315a9700a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\PassiveBuzzer">
+      <UniqueIdentifier>{abdf7368-e6a6-4716-bd38-5101f1ef850e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\SevenSegmentsDisplays">
+      <UniqueIdentifier>{a60a1ea2-bc97-4302-9574-227b40cdf4af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M10_Composition\Spi">
+      <UniqueIdentifier>{7614d2ef-51d7-489d-9619-ae4d421e74c7}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M20_Applications">
       <UniqueIdentifier>{4f943c68-c155-4315-9913-93c71224085b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="main\M20_Applications\Applications">
+      <UniqueIdentifier>{d251ca2d-ffa1-45d1-8117-d397d708f5b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M20_Applications\Games">
+      <UniqueIdentifier>{0d7ccd31-1f5d-4758-af9b-9b0713fd0c42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M20_Applications\IoStates">
+      <UniqueIdentifier>{64ece6b0-7cf7-42f6-9fe2-e440685187cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M20_Applications\Nvs">
+      <UniqueIdentifier>{4af25795-c34d-456d-9e97-93aae729b9bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M20_Applications\Queues">
+      <UniqueIdentifier>{f575c5c0-0516-438f-b022-eabaa79b04d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M20_Applications\Utilities">
+      <UniqueIdentifier>{a3e2e00e-a484-4271-900c-1eeb066097dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M21_Games">
+      <UniqueIdentifier>{e4975072-be1b-44d9-849a-70bf5a264ee5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M21_Games\Pong">
+      <UniqueIdentifier>{3e37532e-6c0f-4f8e-a3ad-b6b7f3d2bf21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M24_Utilities">
+      <UniqueIdentifier>{a383dbcd-f690-42e0-acc5-7a42faaa1f7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M24_Utilities\AutoRun">
+      <UniqueIdentifier>{06f71b8d-bf14-45b1-ad96-2fc62d7e5c6b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M27_Menu">
+      <UniqueIdentifier>{74b93429-deb1-436a-aef1-5e7521450fb4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M27_Menu\Renderer">
+      <UniqueIdentifier>{9b8849a4-4344-41cc-93e2-febd2cdf0892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M27_Menu\States">
+      <UniqueIdentifier>{9fa2cc48-d653-4340-92ad-057bbf6808ee}</UniqueIdentifier>
+    </Filter>
     <Filter Include="main\M30_Messages">
       <UniqueIdentifier>{6dbf053a-f5a4-415a-83d4-d9e221511026}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M30_Messages\Diagnostics">
+      <UniqueIdentifier>{64471ddd-3fdd-4ae1-af28-f8665ebc9a16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M30_Messages\I2c">
+      <UniqueIdentifier>{d822bb24-1a95-4c31-a537-aa424dee4b98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M30_Messages\I2s">
+      <UniqueIdentifier>{d2aa6b62-d0d2-4a5a-baba-7ad3780782cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M30_Messages\LedStrips">
+      <UniqueIdentifier>{1bf7167f-4210-490f-bb50-92f63b3dc734}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M30_Messages\PassiveBuzzer">
+      <UniqueIdentifier>{7644c113-5ed6-4c58-bb4d-e9b7cfcc5bb1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M30_Messages\SevenSegmentsDisplays">
+      <UniqueIdentifier>{021670c3-0937-459d-947d-a5717ea5c984}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M30_Messages\Spi">
+      <UniqueIdentifier>{3d1435f6-9a9c-41c3-ac8d-7909a9917a14}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M40_DomainModels">
       <UniqueIdentifier>{eae040d2-f20f-4801-9292-0742c7241a5f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="main\M40_DomainModels\I2c">
+      <UniqueIdentifier>{af025e07-2aee-40bc-b818-9543c2b63912}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2c\DateTime">
+      <UniqueIdentifier>{98a20762-b9ab-406e-95f5-9fdd08c58df3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2c\IoPins">
+      <UniqueIdentifier>{83503bcf-0bf1-4a08-b564-60520ab61df9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2c\Lcd2004">
+      <UniqueIdentifier>{a80dc591-91e6-43b5-93cf-c882c92591a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2s">
+      <UniqueIdentifier>{195636dc-cdb0-4c1f-8363-a9bcbc31afe3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2s\I2sDac">
+      <UniqueIdentifier>{10764760-2082-438d-b54c-2e44984e8862}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2s\I2sMicrophone">
+      <UniqueIdentifier>{2a33c860-a9da-40d1-aa76-94d581790528}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2s\I2sMixer">
+      <UniqueIdentifier>{80ddd09d-1835-4e72-8a6a-bea0447819f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\I2s\SdCardI2s">
+      <UniqueIdentifier>{3a78f23b-0c3a-4529-a7a7-4e4ed3f72586}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\LedStrips">
+      <UniqueIdentifier>{b19abf3f-28ea-41aa-bbc2-0a19622ceb70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\PassiveBuzzer">
+      <UniqueIdentifier>{6088c52c-a1ef-465f-b7ca-0d5e0bafc38b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\SevenSegmentsDisplays">
+      <UniqueIdentifier>{0fa1567a-010f-48f1-b914-ec752cb86fdc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\Spi">
+      <UniqueIdentifier>{1a512494-87d7-48f0-875e-a7670f58f7b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M40_DomainModels\Spi\MicroSdCard">
+      <UniqueIdentifier>{bbc5eb90-dea6-4bf8-85f4-c881f15c031f}</UniqueIdentifier>
+    </Filter>
     <Filter Include="main\M50_DeviceModels">
       <UniqueIdentifier>{f85b0889-242e-42f5-b92c-6ef0b978c353}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2c">
+      <UniqueIdentifier>{f2fb500a-1fcf-4934-9418-60ba176e3fe4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2c\Ds3231">
+      <UniqueIdentifier>{0f8636dc-5383-44cb-9f02-139bb4f92474}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2c\Lcd2004">
+      <UniqueIdentifier>{6620ec1a-b84d-4828-8a65-b2de9fb5b1e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2c\Mcp23017">
+      <UniqueIdentifier>{169dd25f-30c1-45c7-b5bd-f409bce0f88b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2s">
+      <UniqueIdentifier>{0a2308bd-3ab4-4bfd-bc59-3f4db7552a4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2s\Inmp1441">
+      <UniqueIdentifier>{24de86f5-6e23-4f36-aae7-f5cbbd163584}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\I2s\Max53987a">
+      <UniqueIdentifier>{39e0a065-de72-4b5e-b4ec-4916554e6375}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\PassiveBuzzer">
+      <UniqueIdentifier>{3e5f4e11-317f-41ca-baf3-b813bb4958e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\SevenSegmentsDisplays">
+      <UniqueIdentifier>{3b84b2d9-3fbf-48c2-92d8-e187717b0326}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637">
+      <UniqueIdentifier>{be4d0b11-4fcd-44a0-ac53-e2744ebee0fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\Spi">
+      <UniqueIdentifier>{a660e46a-2276-4611-a57d-20bb3b8b0ba8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\Spi\MicroSdCard">
+      <UniqueIdentifier>{9daaf2a9-7c5d-4153-a44e-6a225706491e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M50_DeviceModels\Ws28xx">
+      <UniqueIdentifier>{aee02966-d849-4bc1-8ba7-8b8259e42070}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M60_DeviceDrivers">
       <UniqueIdentifier>{aba5b689-ed5a-4f4c-8ea7-df3ffe942e92}</UniqueIdentifier>
     </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2c">
+      <UniqueIdentifier>{bb4b36f9-33df-4df6-8312-9f9e7c0ba537}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2c\Ds3231">
+      <UniqueIdentifier>{b2eee9ac-4009-4b5b-ba94-433f6509869a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2c\Lcd2004">
+      <UniqueIdentifier>{c779dc48-8e2d-4ea2-b936-64e7a1d05784}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2c\Mcp23017">
+      <UniqueIdentifier>{d639ecbb-7aa4-4aa8-a4b9-75322a33ecd7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2s">
+      <UniqueIdentifier>{5aaffcef-8609-453d-a102-3ac82ca5300d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2s\Inmp1441">
+      <UniqueIdentifier>{64bc7081-b55d-41e9-a00d-17106ac81ae2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\I2s\Max53987a">
+      <UniqueIdentifier>{c3c113ed-5bf9-4438-a048-c183a413b46b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\PassiveBuzzer">
+      <UniqueIdentifier>{5417e4ad-1a7d-40dc-982a-7ee150a7fed5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\SevenSegmentsDisplays">
+      <UniqueIdentifier>{0f650cf9-e67f-42da-9444-282b2ee10802}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\Spi">
+      <UniqueIdentifier>{c32d5cd2-eb26-4a18-bc2c-7b330d9fa78e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\Spi\MicroSdCard">
+      <UniqueIdentifier>{f7912169-f73e-41ba-a67e-64e1f4e987ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M60_DeviceDrivers\Ws28xx">
+      <UniqueIdentifier>{826dfdb1-8da8-43ef-8a99-b7f230e18bd7}</UniqueIdentifier>
+    </Filter>
     <Filter Include="main\M70_WindowsGdi">
       <UniqueIdentifier>{bf0d244a-8f5b-4874-9c91-f4c8a54ea359}</UniqueIdentifier>
     </Filter>
+    <Filter Include="main\M70_WindowsGdi\Components">
+      <UniqueIdentifier>{aa2bcd33-02c0-413f-8fc1-9b0c9b861703}</UniqueIdentifier>
+    </Filter>
     <Filter Include="main\M80_Services">
       <UniqueIdentifier>{dd25776c-a91d-47ca-b572-de5daff4f665}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\GpioService">
+      <UniqueIdentifier>{34ad9f68-e006-4150-a132-3c802cbb08b1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\I2cService">
+      <UniqueIdentifier>{c5fcc814-0c08-4541-bab9-721c5511be22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\I2sService">
+      <UniqueIdentifier>{f2b603bc-6f9c-43cf-81ad-c99e2724f30e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\Intellisense">
+      <UniqueIdentifier>{4df95bd4-0ed2-41fd-bff3-7cf582a83840}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\NvsService">
+      <UniqueIdentifier>{b7a6bff3-aac7-4645-aba3-e292ffe00c78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\PwmService">
+      <UniqueIdentifier>{b0b13641-c935-4eff-b8d9-78706afa6795}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\RandomService">
+      <UniqueIdentifier>{7a1e2823-0591-468f-977d-c459bc267b90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\RmtService">
+      <UniqueIdentifier>{350cd2a7-36ce-4b22-82e7-beb74ed38293}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\SpiService">
+      <UniqueIdentifier>{bc6cfcb2-cf4f-4e16-8b00-3fae178afb7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M80_Services\UartService">
+      <UniqueIdentifier>{56384941-60f2-47be-b569-7e8ca0d3dd4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M81_RtosServices">
+      <UniqueIdentifier>{a387e0f0-70a2-47ee-937e-7bdea2e874ea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M81_RtosServices\RtosQueue">
+      <UniqueIdentifier>{4a8b2a15-cafa-4ca0-b0c6-41f16b184688}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M81_RtosServices\RtosService">
+      <UniqueIdentifier>{55687959-6509-405c-9883-dd0e39669ba3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M81_RtosServices\RtosTask">
+      <UniqueIdentifier>{d74699b4-fc32-4b35-bb39-32fe42f983da}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M90_Utilities">
       <UniqueIdentifier>{291148ec-9df5-47b4-82f9-66f7bcedfd17}</UniqueIdentifier>
@@ -1384,32 +1747,11 @@
     <Filter Include="main\M90_Utilities\Algorithm">
       <UniqueIdentifier>{51c3389e-97b7-4fd6-bfa2-a133869b3172}</UniqueIdentifier>
     </Filter>
-    <Filter Include="main\M20_Applications\Applications">
-      <UniqueIdentifier>{d251ca2d-ffa1-45d1-8117-d397d708f5b2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\IoStates">
-      <UniqueIdentifier>{64ece6b0-7cf7-42f6-9fe2-e440685187cd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Queues">
-      <UniqueIdentifier>{f575c5c0-0516-438f-b022-eabaa79b04d6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Applications\Demos">
-      <UniqueIdentifier>{2ced6550-fc79-4caf-b46c-5dd41d3fc3cf}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Applications\Games">
-      <UniqueIdentifier>{2e5decb5-675d-4a3f-a94a-38f450350327}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Applications\Menu">
-      <UniqueIdentifier>{f4eecb4d-a0d4-40e3-a784-79a60c3689cf}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Applications\Tools">
-      <UniqueIdentifier>{9bc55201-54cd-4316-b967-7173f6726201}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Applications\Utilities">
-      <UniqueIdentifier>{c52cb2e4-1a5c-48b7-bfd6-cd339d516528}</UniqueIdentifier>
-    </Filter>
     <Filter Include="main\M90_Utilities\Assert">
       <UniqueIdentifier>{fe7e76ba-c78e-4a3d-8cc7-c40a089bb4d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M90_Utilities\Container">
+      <UniqueIdentifier>{5717ecb1-b6e8-415b-b9ca-e0d988eb6b7b}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M90_Utilities\Dirty">
       <UniqueIdentifier>{b7d9b9e8-277d-4219-8575-960a244426dd}</UniqueIdentifier>
@@ -1431,252 +1773,6 @@
     </Filter>
     <Filter Include="main\M90_Utilities\Time">
       <UniqueIdentifier>{6391f63c-73ae-42b8-9d90-e46e2e80a34e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition">
-      <UniqueIdentifier>{a1b76f27-16bf-4baf-83a9-965b6f63480d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition">
-      <UniqueIdentifier>{e1b3255d-8d73-42b9-84a5-7454805510e7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2c">
-      <UniqueIdentifier>{af025e07-2aee-40bc-b818-9543c2b63912}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2c\IoPins">
-      <UniqueIdentifier>{83503bcf-0bf1-4a08-b564-60520ab61df9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\LedStrips">
-      <UniqueIdentifier>{b19abf3f-28ea-41aa-bbc2-0a19622ceb70}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\Ws28xx">
-      <UniqueIdentifier>{aee02966-d849-4bc1-8ba7-8b8259e42070}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\I2c">
-      <UniqueIdentifier>{bb4b36f9-33df-4df6-8312-9f9e7c0ba537}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\Ws28xx">
-      <UniqueIdentifier>{826dfdb1-8da8-43ef-8a99-b7f230e18bd7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M70_WindowsGdi\Components">
-      <UniqueIdentifier>{aa2bcd33-02c0-413f-8fc1-9b0c9b861703}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\I2cService">
-      <UniqueIdentifier>{c5fcc814-0c08-4541-bab9-721c5511be22}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\Intellisense">
-      <UniqueIdentifier>{4df95bd4-0ed2-41fd-bff3-7cf582a83840}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M00_System\Queues">
-      <UniqueIdentifier>{12ae0cfa-3b0b-4799-8cbb-c5508514545a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M21_Games">
-      <UniqueIdentifier>{e4975072-be1b-44d9-849a-70bf5a264ee5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M22_Demos">
-      <UniqueIdentifier>{353c8e5a-3036-4574-8d15-9fe74a66b5ba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M23_Tools">
-      <UniqueIdentifier>{3bb6649c-1196-4350-862a-f2b828995cdc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M24_Utilities">
-      <UniqueIdentifier>{a383dbcd-f690-42e0-acc5-7a42faaa1f7f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M81_RtosServices">
-      <UniqueIdentifier>{a387e0f0-70a2-47ee-937e-7bdea2e874ea}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M81_RtosServices\RtosService">
-      <UniqueIdentifier>{55687959-6509-405c-9883-dd0e39669ba3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M81_RtosServices\RtosQueue">
-      <UniqueIdentifier>{4a8b2a15-cafa-4ca0-b0c6-41f16b184688}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M81_RtosServices\RtosTask">
-      <UniqueIdentifier>{d74699b4-fc32-4b35-bb39-32fe42f983da}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Games">
-      <UniqueIdentifier>{0d7ccd31-1f5d-4758-af9b-9b0713fd0c42}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Demos">
-      <UniqueIdentifier>{b4c67960-cb3b-41a9-8476-1f50e7ca14fb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Tools">
-      <UniqueIdentifier>{08049d50-c4c2-4951-9a87-51c84cadd6ac}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Utilities">
-      <UniqueIdentifier>{a3e2e00e-a484-4271-900c-1eeb066097dc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\Spi">
-      <UniqueIdentifier>{1a512494-87d7-48f0-875e-a7670f58f7b0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\Spi\MicroSdCard">
-      <UniqueIdentifier>{bbc5eb90-dea6-4bf8-85f4-c881f15c031f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\Spi">
-      <UniqueIdentifier>{c32d5cd2-eb26-4a18-bc2c-7b330d9fa78e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\Pwm">
-      <UniqueIdentifier>{7eae0134-cddd-4065-b5d4-6cbe8858abb2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M30_Messages\LedStrips">
-      <UniqueIdentifier>{1bf7167f-4210-490f-bb50-92f63b3dc734}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M30_Messages\I2c">
-      <UniqueIdentifier>{d822bb24-1a95-4c31-a537-aa424dee4b98}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M30_Messages\Spi">
-      <UniqueIdentifier>{3d1435f6-9a9c-41c3-ac8d-7909a9917a14}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M30_Messages\Diagnostics">
-      <UniqueIdentifier>{64471ddd-3fdd-4ae1-af28-f8665ebc9a16}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M20_Applications\Nvs">
-      <UniqueIdentifier>{4af25795-c34d-456d-9e97-93aae729b9bf}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M90_Utilities\Container">
-      <UniqueIdentifier>{5717ecb1-b6e8-415b-b9ca-e0d988eb6b7b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\I2c\Mcp23017">
-      <UniqueIdentifier>{d639ecbb-7aa4-4aa8-a4b9-75322a33ecd7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\I2c\Lcd2004">
-      <UniqueIdentifier>{c779dc48-8e2d-4ea2-b936-64e7a1d05784}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\Spi\MicroSdCard">
-      <UniqueIdentifier>{f7912169-f73e-41ba-a67e-64e1f4e987ba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\PassiveBuzzer">
-      <UniqueIdentifier>{5417e4ad-1a7d-40dc-982a-7ee150a7fed5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\PassiveBuzzer">
-      <UniqueIdentifier>{3e5f4e11-317f-41ca-baf3-b813bb4958e8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\PassiveBuzzer">
-      <UniqueIdentifier>{6088c52c-a1ef-465f-b7ca-0d5e0bafc38b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M30_Messages\PassiveBuzzer">
-      <UniqueIdentifier>{7644c113-5ed6-4c58-bb4d-e9b7cfcc5bb1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\SevenSegmentsDisplays">
-      <UniqueIdentifier>{0f650cf9-e67f-42da-9444-282b2ee10802}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\SevenSegmentsDisplays">
-      <UniqueIdentifier>{0fa1567a-010f-48f1-b914-ec752cb86fdc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2c\Lcd2004">
-      <UniqueIdentifier>{a80dc591-91e6-43b5-93cf-c882c92591a6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M30_Messages\SevenSegmentsDisplays">
-      <UniqueIdentifier>{021670c3-0937-459d-947d-a5717ea5c984}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M00_System\Tasks">
-      <UniqueIdentifier>{f448320b-f30f-4606-8ceb-b7d53ba0b2a1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\SevenSegmentsDisplays">
-      <UniqueIdentifier>{3b84b2d9-3fbf-48c2-92d8-e187717b0326}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\I2c">
-      <UniqueIdentifier>{f2fb500a-1fcf-4934-9418-60ba176e3fe4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\Spi">
-      <UniqueIdentifier>{a660e46a-2276-4611-a57d-20bb3b8b0ba8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\Spi\MicroSdCard">
-      <UniqueIdentifier>{9daaf2a9-7c5d-4153-a44e-6a225706491e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\I2c\Lcd2004">
-      <UniqueIdentifier>{6620ec1a-b84d-4828-8a65-b2de9fb5b1e1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\I2c\Mcp23017">
-      <UniqueIdentifier>{169dd25f-30c1-45c7-b5bd-f409bce0f88b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637">
-      <UniqueIdentifier>{be4d0b11-4fcd-44a0-ac53-e2744ebee0fd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M40_DomainModels\I2c\DateTime">
-      <UniqueIdentifier>{98a20762-b9ab-406e-95f5-9fdd08c58df3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M60_DeviceDrivers\I2c\Ds3231">
-      <UniqueIdentifier>{b2eee9ac-4009-4b5b-ba94-433f6509869a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M50_DeviceModels\I2c\Ds3231">
-      <UniqueIdentifier>{0f8636dc-5383-44cb-9f02-139bb4f92474}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\PassiveBuzzer">
-      <UniqueIdentifier>{abdf7368-e6a6-4716-bd38-5101f1ef850e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\PassiveBuzzer">
-      <UniqueIdentifier>{dfa6cab8-b0bb-4d4c-9565-ccffb650d242}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\LedStrips">
-      <UniqueIdentifier>{3884ff06-6c80-4ae8-a642-65315a9700a0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\LedStrips">
-      <UniqueIdentifier>{a60b0dd2-588a-4ca3-a184-f959448fb497}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M27_Menu">
-      <UniqueIdentifier>{74b93429-deb1-436a-aef1-5e7521450fb4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M27_Menu\Renderer">
-      <UniqueIdentifier>{9b8849a4-4344-41cc-93e2-febd2cdf0892}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M27_Menu\States">
-      <UniqueIdentifier>{9fa2cc48-d653-4340-92ad-057bbf6808ee}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\Diagnostics">
-      <UniqueIdentifier>{a97056b0-3e40-4ad3-83b7-1c2c9f523e5e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\Diagnostics">
-      <UniqueIdentifier>{56ee8c28-873c-4b8b-98a6-5eb23bde2fae}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\SevenSegmentsDisplays">
-      <UniqueIdentifier>{a60a1ea2-bc97-4302-9574-227b40cdf4af}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\SevenSegmentsDisplays">
-      <UniqueIdentifier>{e11db5df-6561-4ee1-8330-988b175dbbca}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\Spi">
-      <UniqueIdentifier>{7614d2ef-51d7-489d-9619-ae4d421e74c7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\Spi">
-      <UniqueIdentifier>{1fca2213-0bf5-4c43-923a-317711f7dd91}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\Applications">
-      <UniqueIdentifier>{a76b117b-3cf8-4bea-914c-d7178b64baa3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\Applications">
-      <UniqueIdentifier>{6dafcc23-eb90-42a2-a501-7744c9cb2a5e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\I2c">
-      <UniqueIdentifier>{cb75f0dd-018a-48dc-8b3c-a01814d3331d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M10_Composition\I2c">
-      <UniqueIdentifier>{a1abf985-218b-4fd3-bcfd-772d31ee8cbd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\GpioService">
-      <UniqueIdentifier>{34ad9f68-e006-4150-a132-3c802cbb08b1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\NvsService">
-      <UniqueIdentifier>{b7a6bff3-aac7-4645-aba3-e292ffe00c78}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\I2sService">
-      <UniqueIdentifier>{f2b603bc-6f9c-43cf-81ad-c99e2724f30e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\RandomService">
-      <UniqueIdentifier>{7a1e2823-0591-468f-977d-c459bc267b90}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\RmtService">
-      <UniqueIdentifier>{350cd2a7-36ce-4b22-82e7-beb74ed38293}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\SpiService">
-      <UniqueIdentifier>{bc6cfcb2-cf4f-4e16-8b00-3fae178afb7b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M80_Services\UartService">
-      <UniqueIdentifier>{56384941-60f2-47be-b569-7e8ca0d3dd4a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M24_Utilities\AutoRun">
-      <UniqueIdentifier>{06f71b8d-bf14-45b1-ad96-2fc62d7e5c6b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M21_Games\Pong">
-      <UniqueIdentifier>{3e37532e-6c0f-4f8e-a3ad-b6b7f3d2bf21}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
