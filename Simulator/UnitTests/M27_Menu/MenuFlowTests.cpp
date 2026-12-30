@@ -257,4 +257,106 @@ namespace M27::MenuFlowTests
                 EApplicationMode::ResetNumberOfTimesStarted,
                 EApplicationMode::ResetLastStartTime }));
     }
+
+    TEST(MenuFlowTest, AutoRunSelectStartPauseResumeQuitUpdatesLcdLines)
+    {
+        MenuFlowFixture fixture;
+        const std::string autoRunHeader = "      AutoRun       ";
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("Select  Utility"));
+        EXPECT_EQ(screen[1], Padded("> AutoRun"));
+        EXPECT_EQ(screen[2], Padded(""));
+        EXPECT_EQ(screen[3], Padded(""));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], autoRunHeader);
+        EXPECT_EQ(screen[1], Padded("> Start"));
+        EXPECT_EQ(screen[2], Padded("  Settings"));
+        EXPECT_EQ(screen[3], Padded("v Make Favorite"));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        ASSERT_NE(fixture.manager.GetActiveApplication(), nullptr);
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("AutoRun"));
+        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[2], Padded(""));
+        EXPECT_EQ(screen[3], Padded(""));
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+
+        fixture.manager.OnSystemButtonChanged(true);
+        EXPECT_TRUE(fixture.manager.IsPaused());
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], autoRunHeader);
+        EXPECT_EQ(screen[1], Padded("> Resume"));
+        EXPECT_EQ(screen[2], Padded("  Quit"));
+        EXPECT_EQ(screen[3], Padded("v Make Favorite"));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        EXPECT_FALSE(fixture.manager.IsPaused());
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("AutoRun"));
+        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[2], Padded(""));
+        EXPECT_EQ(screen[3], Padded(""));
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+
+        fixture.manager.OnSystemButtonChanged(true);
+        ASSERT_TRUE(fixture.manager.IsPaused());
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], autoRunHeader);
+        EXPECT_EQ(screen[1], Padded("- Resume"));
+        EXPECT_EQ(screen[2], Padded("> Quit"));
+        EXPECT_EQ(screen[3], Padded("v Make Favorite"));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
+        EXPECT_FALSE(fixture.manager.IsPaused());
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], autoRunHeader);
+        EXPECT_EQ(screen[1], Padded("> Start"));
+        EXPECT_EQ(screen[2], Padded("  Settings"));
+        EXPECT_EQ(screen[3], Padded("v Make Favorite"));
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Start,
+                EApplicationMode::Settings,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetSettings,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+    }
 }
