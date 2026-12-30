@@ -26,6 +26,7 @@ namespace M50::SpiService
     void MicroSdCardDeviceModel::Initialize()
     {
         // NOSONAR TODO MICRO_SD
+        MarkInitialized();
     }
 
     uint8_t MicroSdCardDeviceModel::GetSpiPort() const

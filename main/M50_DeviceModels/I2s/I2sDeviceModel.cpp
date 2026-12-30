@@ -31,6 +31,7 @@ namespace M50::I2s
     void I2sDeviceModel::Initialize()
     {
         // No functionality rerquired.
+        MarkInitialized();
     }
 
     uint8_t I2sDeviceModel::GetBclkPin() const
