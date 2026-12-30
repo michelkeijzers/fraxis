@@ -1,0 +1,43 @@
+name: Whitespace check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whitespace-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trailing-whitespace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check trailing whitespace in changed files
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            head="${{ github.event.pull_request.head.sha }}"
+            base="$(git merge-base "$base" "$head")"
+          else
+            base="${{ github.event.before }}"
+            head="${{ github.sha }}"
+            if [ -z "$base" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+              if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+                base="HEAD~1"
+              else
+                base="HEAD"
+              fi
+            fi
+          fi
+          python3 scripts/check_trailing_whitespace.py "$base" "$head"

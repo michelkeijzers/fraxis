@@ -18,6 +18,8 @@ namespace M90::String
     public:
         IStringUtilities() = default;
 
+        virtual ~IStringUtilities() = default;
+
         virtual std::string Center(
             std::string_view text,
             size_t width) = 0;
