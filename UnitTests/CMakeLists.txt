@@ -58,9 +58,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M90_Utilities/Time/TimeUtilities.cpp"
 )
 
-add_executable(fraxis_unit_tests
-    ${PRODUCTION_SOURCES}
-    Main.cpp
+set(TEST_SOURCES
     M00_System/DeviceSettingsValidatorTests.cpp
     M00_System/DiagnosticsManagerTests.cpp
     M00_System/DiagnosticsQueueTests.cpp
@@ -88,6 +86,12 @@ add_executable(fraxis_unit_tests
     M90_Utilities/TimeUtilitiesTests.cpp
 )
 
+add_executable(fraxis_unit_tests
+    ${PRODUCTION_SOURCES}
+    Main.cpp
+    ${TEST_SOURCES}
+)
+
 target_include_directories(fraxis_unit_tests PRIVATE
     "${MAIN_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}"
@@ -100,4 +104,24 @@ else()
 endif()
 
 enable_testing()
-add_test(NAME fraxis_unit_tests COMMAND fraxis_unit_tests)
+
+# Register each TEST(Suite, Name) case as its own CTest test. The test binary
+# accepts a "Suite.Name" argument to run only that case.
+set(REGISTERED_TESTS)
+foreach(test_source IN LISTS TEST_SOURCES)
+    file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/${test_source}" test_lines
+        REGEX "^[ \t]*TEST\\([ \t]*[A-Za-z0-9_]+[ \t]*,[ \t]*[A-Za-z0-9_]+[ \t]*\\)")
+    foreach(test_line IN LISTS test_lines)
+        if(test_line MATCHES "TEST\\([ \t]*([A-Za-z0-9_]+)[ \t]*,[ \t]*([A-Za-z0-9_]+)[ \t]*\\)")
+            set(test_full_name "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
+            add_test(NAME "${test_full_name}"
+                COMMAND $<TARGET_FILE:fraxis_unit_tests> "${test_full_name}")
+            list(APPEND REGISTERED_TESTS "${test_full_name}")
+        endif()
+    endforeach()
+endforeach()
+
+list(LENGTH REGISTERED_TESTS registered_test_count)
+if(registered_test_count EQUAL 0)
+    message(FATAL_ERROR "No unit tests were found in TEST_SOURCES")
+endif()

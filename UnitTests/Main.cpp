@@ -6,13 +6,31 @@
 
 #include <exception>
 #include <iostream>
+#include <string>
+#include <string_view>
 
-int main()
+int main(int argc, char** argv)
 {
+    std::string_view filter;
+    if (argc > 1)
+    {
+        filter = argv[1];
+    }
+
+    int totalTests = 0;
     int failedTests = 0;
 
     for (const auto& testCase : ut::Registry())
     {
+        const std::string fullName =
+            std::string(testCase.suite) + "." + testCase.name;
+
+        if (!filter.empty() && filter != fullName)
+        {
+            continue;
+        }
+
+        ++totalTests;
         ut::CurrentFailed() = false;
 
         try
@@ -32,17 +50,22 @@ int main()
         if (ut::CurrentFailed())
         {
             ++failedTests;
-            std::cout << "[ FAIL ] " << testCase.suite << "." << testCase.name << std::endl;
+            std::cout << "[ FAIL ] " << fullName << std::endl;
         }
         else
         {
-            std::cout << "[   OK ] " << testCase.suite << "." << testCase.name << std::endl;
+            std::cout << "[   OK ] " << fullName << std::endl;
         }
     }
 
-    const auto total = static_cast<int>(ut::Registry().size());
-    std::cout << total << " tests, " << (total - failedTests) << " passed, "
-              << failedTests << " failed" << std::endl;
+    if (!filter.empty() && totalTests == 0)
+    {
+        std::cout << "No test named " << filter << std::endl;
+        return 1;
+    }
+
+    std::cout << totalTests << " tests, " << (totalTests - failedTests)
+              << " passed, " << failedTests << " failed" << std::endl;
 
     return (failedTests == 0) ? 0 : 1;
 }
