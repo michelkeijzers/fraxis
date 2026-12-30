@@ -18,7 +18,7 @@ Special modifier steps or bonus signals may occasionally flash during a sequence
 
 ## ORIENTATION
 
-Both ($5 \times 72$ or $16 \times 16$)
+Both (5 × 72 or 16 × 16)
 
 ## CORE RULES
 

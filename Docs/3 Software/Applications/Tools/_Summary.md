@@ -32,7 +32,7 @@ Visualization: The 4-digit TM1637 displays show minutes and seconds (or millisec
 
 ### Audio Visualizer
 
-Concept: Real-time frequency analysis or volume tracking driven by an analog microphone input (like an INMP441) or audio line-in.Visualization: The $5 \times 72$ matrix transforms into a multi-band graphic equalizer, a pulsing VU meter, or reactive waveform ripples that dance to ambient room music or generated sounds.
+Concept: Real-time frequency analysis or volume tracking driven by an analog microphone input (like an INMP441) or audio line-in.Visualization: The 5 × 72 matrix transforms into a multi-band graphic equalizer, a pulsing VU meter, or reactive waveform ripples that dance to ambient room music or generated sounds.
 
 ### Clock
 

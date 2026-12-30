@@ -2,7 +2,7 @@
 
 ## Background
 
-Defend your goal line while attempting to hit the ball past your opponent's paddle. The game takes place on a constrained matrix grid ($5 \times 72$ horizontal playfield or $16 \times 16$ square matrix). The objective depends on the selected game mode and settings, typically to reach a target score or survive as long as possible.
+Defend your goal line while attempting to hit the ball past your opponent's paddle. The game takes place on a constrained matrix grid (5 × 72 horizontal playfield or 16 × 16 square matrix). The objective depends on the selected game mode and settings, typically to reach a target score or survive as long as possible.
 
 Special elements or power-up pixels may appear on the playing field. Passing the ball through these elements triggers special effects or grants bonus points.
 
@@ -18,7 +18,7 @@ Special elements or power-up pixels may appear on the playing field. Passing the
 
 ## ORIENTATION
 
-Horizontal ($5 \times 72$), Square ($16 \times 16$)
+Horizontal (5 × 72), Square (16 × 16)
 
 ## CORE RULES
 
