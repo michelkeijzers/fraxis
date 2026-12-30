@@ -208,6 +208,9 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
     <ClCompile Include="M20_Applications\ApplicationArenaTests.cpp" />
+    <ClCompile Include="M20_Applications\ApplicationsManagerTests.cpp" />
+    <ClCompile Include="M20_Applications\ApplicationsFactoryTests.cpp" />
+    <ClCompile Include="M20_Applications\ApplicationsTaskTests.cpp" />
     <ClCompile Include="M20_Applications\Applications\ApplicationTests.cpp" />
     <ClCompile Include="M20_Applications\Applications\ApplicationsInfoTests.cpp" />
     <ClCompile Include="M20_Applications\Applications\SendTests.cpp" />
@@ -215,6 +218,7 @@
     <ClCompile Include="M20_Applications\IoStates\IoStatesTests.cpp" />
     <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
     <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
+    <ClCompile Include="M20_Applications\Queues\I2cInputQueueReaderTests.cpp" />
     <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
     <ClCompile Include="M21_Games\Pong\PongTests.cpp" />
     <ClCompile Include="M24_Utilities\AutoRun\AutoRunTests.cpp" />
@@ -489,6 +493,7 @@
     <ClInclude Include="M27_Menu\TestDoubles.hpp" />
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="M20_Applications\TestSupport.hpp" />
+    <ClInclude Include="M20_Applications\ApplicationsTestSupport.hpp" />
     <ClInclude Include="M10_Composition\M10TestDoubles.hpp" />
     <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
     <ClInclude Include="M00_System\M00TestDoubles.hpp" />

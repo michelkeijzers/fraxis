@@ -295,6 +295,11 @@ namespace M20
         _nvsSettings.Sync();
     }
 
+    M20::Nvs::NvsSettings& ApplicationsManager::GetNvsSettings()
+    {
+        return _nvsSettings;
+    }
+
     M20::Nvs::NvsApplicationsInfo& ApplicationsManager::GetNvsApplicationsInfo()
     {
         _assert.IsNotNullptr(
