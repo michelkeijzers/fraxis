@@ -180,7 +180,8 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(nvs.namespaces.size(), 2U);
         EXPECT_EQ(nvs.namespaces[0], NvsSettings::NAMESPACE);
         EXPECT_EQ(nvs.namespaces[1], NvsApplicationsInfo::NAMESPACE);
-        EXPECT_EQ(nvs.closeCalls, 2);
+        EXPECT_EQ(nvs.closeCalls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 2);
         EXPECT_EQ(nvs.writeBlobCalls, 3);
 
         EXPECT_EQ(fixture.i2cInputMessages.receiveCalls, 2);
