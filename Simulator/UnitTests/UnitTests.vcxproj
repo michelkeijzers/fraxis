@@ -340,6 +340,10 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M30_Messages\ColorTests.cpp" />
+    <ClCompile Include="M30_Messages\PositionTests.cpp" />
+    <ClCompile Include="M30_Messages\QueueMessageTests.cpp" />
+    <ClCompile Include="M30_Messages\QueueTests.cpp" />
     <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp" />
     <ClCompile Include="M40_DomainModels\DomainModelTests.cpp" />
     <ClCompile Include="M40_DomainModels\I2c\I2cQueueTests.cpp" />
@@ -356,6 +360,7 @@
     <ClCompile Include="M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelTests.cpp" />
     <ClCompile Include="M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModelTests.cpp" />
     <ClCompile Include="M40_DomainModels\Spi\SpiQueueTests.cpp" />
+    <ClCompile Include="M50_DeviceModels\DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModelTests.cpp" />
@@ -363,6 +368,7 @@
     <ClCompile Include="M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModelTests.cpp" />
+    <ClCompile Include="M50_DeviceModels\Ws28xx\GrbBufferFillerTests.cpp" />
     <ClCompile Include="M50_DeviceModels\Ws28xx\Ws28xxDeviceModelTests.cpp" />
     <ClCompile Include="M60_DeviceDrivers\DeviceDriverTests.cpp" />
     <ClCompile Include="M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriverTests.cpp" />

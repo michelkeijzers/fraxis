@@ -117,4 +117,28 @@ namespace M50::Tm1637Tests
         EXPECT_DEATH(model.SetDigit(0, 10), ".*");
         EXPECT_DEATH((void)model.GetDigit(4), ".*");
     }
+
+    TEST_F(Tm1637DeviceModelTest, SupportsSixDigitsAndIgnoresUnchangedAuxiliarySegmentState)
+    {
+        model.SetNumberOfDigits(6);
+        implementation.Initialize();
+        EXPECT_EQ(model.GetNumberOfDigits(), 6);
+
+        model.SetCharacter(5, '8');
+        EXPECT_EQ(model.GetSegmentsValue(5), 0x80);
+        model.ClearDirty();
+        EXPECT_FALSE(model.IsCharacterDirty(5));
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetAuxiliarySegment(5, false);
+        EXPECT_FALSE(model.GetAuxiliarySegment(5));
+        EXPECT_FALSE(model.IsCharacterDirty(5));
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetAuxiliarySegment(5, true);
+        EXPECT_TRUE(model.GetAuxiliarySegment(5));
+        EXPECT_TRUE(model.IsCharacterDirty(5));
+        EXPECT_TRUE(implementation.IsDirty());
+        EXPECT_EQ(model.GetSegmentsValue(5), 0x00);
+    }
 }

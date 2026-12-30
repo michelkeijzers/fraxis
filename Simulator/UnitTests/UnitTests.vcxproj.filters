@@ -798,6 +798,18 @@
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
+    <ClCompile Include="M30_Messages\ColorTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
+    <ClCompile Include="M30_Messages\PositionTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
+    <ClCompile Include="M30_Messages\QueueMessageTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
+    <ClCompile Include="M30_Messages\QueueTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
     <ClCompile Include="M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModelTests.cpp">
       <Filter>M50_DeviceModels\I2c\Lcd2004</Filter>
     </ClCompile>
@@ -2795,6 +2807,9 @@
     </Filter>
     <Filter Include="M60_DeviceDrivers\Spi\MicroSdCard">
       <UniqueIdentifier>{af85017d-1bd7-4b36-8345-a75ef80da16e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M30_Messages">
+      <UniqueIdentifier>{5f4c0f8e-3b1a-4a95-8f65-2c0f7e9a1b21}</UniqueIdentifier>
     </Filter>
     <Filter Include="M50_DeviceModels">
       <UniqueIdentifier>{0b74cdb9-237c-43f5-a835-51f51ba38d64}</UniqueIdentifier>

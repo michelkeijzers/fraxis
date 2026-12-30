@@ -127,6 +127,8 @@ namespace M50::Ds3231Tests
         model.Initialize();
 
         const auto dateTime = model.GetDateTime();
+        EXPECT_EQ(assertion.isNotNullptrCalls, 1);
+        EXPECT_EQ(assertion.lastPointer, nullptr);
         EXPECT_EQ(dateTime.year, 0);
         EXPECT_EQ(dateTime.month, 0);
         EXPECT_EQ(dateTime.day, 0);
@@ -135,5 +137,21 @@ namespace M50::Ds3231Tests
         EXPECT_EQ(dateTime.second, 0);
         EXPECT_EQ(dateTime.dayOfWeek, 0);
         EXPECT_FLOAT_EQ(model.GetTemperature(), 0.0f);
+        EXPECT_EQ(assertion.isNotNullptrCalls, 2);
+        EXPECT_EQ(assertion.lastPointer, nullptr);
+
+        const M30::Types::DateTimeStamp setDateTime{ 2026, 7, 28, 12, 34, 56, 3 };
+        model.SetDateTime(setDateTime);
+        EXPECT_EQ(assertion.isNotNullptrCalls, 3);
+        EXPECT_EQ(assertion.lastPointer, nullptr);
+        const auto cachedDateTime = model.GetDateTime();
+        EXPECT_EQ(assertion.isNotNullptrCalls, 4);
+        EXPECT_EQ(cachedDateTime.year, 2026);
+        EXPECT_EQ(cachedDateTime.month, 7);
+        EXPECT_EQ(cachedDateTime.day, 28);
+        EXPECT_EQ(cachedDateTime.hour, 12);
+        EXPECT_EQ(cachedDateTime.minute, 34);
+        EXPECT_EQ(cachedDateTime.second, 56);
+        EXPECT_EQ(cachedDateTime.dayOfWeek, 3);
     }
 }
