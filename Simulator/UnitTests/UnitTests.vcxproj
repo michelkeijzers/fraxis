@@ -132,6 +132,7 @@
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="M20_Applications\TestSupport.hpp" />
     <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
+    <ClInclude Include="M00_System\M00TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -350,6 +351,11 @@
     <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
     <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
     <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
+    <ClCompile Include="M00_System\DeviceSettingsValidatorTests.cpp" />
+    <ClCompile Include="M00_System\DiagnosticsManagerTests.cpp" />
+    <ClCompile Include="M00_System\DiagnosticsQueueTests.cpp" />
+    <ClCompile Include="M00_System\OrchestratorTests.cpp" />
+    <ClCompile Include="M00_System\WatchDogTests.cpp" />
     <ClCompile Include="M30_Messages\ColorTests.cpp" />
     <ClCompile Include="M30_Messages\PositionTests.cpp" />
     <ClCompile Include="M30_Messages\QueueMessageTests.cpp" />
