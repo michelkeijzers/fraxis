@@ -74,7 +74,7 @@ namespace M20::Nvs
 
     void NvsSettings::ReadNvsVersion()
     {
-        if (_nvsService.ReadUint8(NVS_VERSION_KEY, _nvsVersion))
+        if (_nvsService.ReadUint8(NVS_VERSION_KEY, _nvsVersion) == ESP_OK)
         {
             // For future use, we can check the NVS version and perform
             // migrations if needed.
@@ -92,7 +92,7 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLogLevels()
     {
-        if (_nvsService.ReadUint32(LOG_LEVELS_KEY, _logLevels))
+        if (_nvsService.ReadUint32(LOG_LEVELS_KEY, _logLevels) == ESP_OK)
         {
             _log.SetLogLevels(_logLevels);
         }
@@ -109,7 +109,7 @@ namespace M20::Nvs
 
     void NvsSettings::Read7SegmentsBrightness()
     {
-        if (_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness))
+        if (_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness) == ESP_OK)
         {
             _sevenSegmentsDisplaysQueueWriter.SendTm1637Brightness(
                 M30::Types::ETm1637Id::CentralPanel, _sevenSegmentsBrightness);
@@ -127,7 +127,7 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLedStripsBrightness()
     {
-        if (_nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness))
+        if (_nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness) == ESP_OK)
         {
             _ledStripsQueueWriter.SendLedStripsBrightness(_ledStripsBrightness);
         }
@@ -152,8 +152,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedApplicationIndex()
     {
-        if (!_nvsService.ReadUint16(
-            LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex))
+        if (_nvsService.ReadUint16(
+            LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex) != ESP_OK)
         {
             _lastSelectedApplicationIndex = 0;
             _assert.Equals(
@@ -167,8 +167,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedViewModeIndex()
     {
-        if (!_nvsService.ReadUint8(
-            LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex))
+        if (_nvsService.ReadUint8(
+            LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex) != ESP_OK)
         {
             _lastSelectedViewModeIndex = 0;
             _assert.Equals(
@@ -182,8 +182,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedApplicationTypeIndex()
     {
-        if (!_nvsService.ReadUint8(
-            LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex))
+        if (_nvsService.ReadUint8(
+            LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex) != ESP_OK)
         {
             _lastSelectedApplicationTypeIndex = 0;
             _assert.Equals(
@@ -197,7 +197,7 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedTagIndex()
     {
-        if (!_nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex))
+        if (_nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex) != ESP_OK)
         {
             _lastSelectedTagIndex = 0;
             _assert.Equals(

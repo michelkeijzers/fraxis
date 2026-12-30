@@ -27,8 +27,10 @@ namespace M10::PassiveBuzzer
 
     void PassiveBuzzerContext::Initialize()
     {
-        // TODO (if needed).
+        GetDeviceModel().Initialize();
     }
+
+    PassiveBuzzerContext::~PassiveBuzzerContext() = default;
 
     PassiveBuzzerTask& PassiveBuzzerContext::GetTask()
     {

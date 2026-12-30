@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "MicroSdCardDeviceModel.hpp"
+#include "../../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M50::SpiService
 {
@@ -26,6 +27,7 @@ namespace M50::SpiService
     void MicroSdCardDeviceModel::Initialize()
     {
         // NOSONAR TODO MICRO_SD
+        MarkInitialized();
     }
 
     uint8_t MicroSdCardDeviceModel::GetSpiPort() const
@@ -54,6 +56,7 @@ namespace M50::SpiService
     bool MicroSdCardDeviceModel::OpenFile(
         std::string_view filePath)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::SpiTask, IsInitialized());
         _currentFilePath = filePath;
         _isFileOpen = true;
         return true;
@@ -62,6 +65,7 @@ namespace M50::SpiService
     // NOSONAR TODO MICRO_SD
     bool MicroSdCardDeviceModel::CloseFile()
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::SpiTask, IsInitialized());
         _isFileOpen = false;
         _currentFilePath.clear();
         return true;

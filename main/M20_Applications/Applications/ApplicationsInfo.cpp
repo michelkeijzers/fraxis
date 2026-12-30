@@ -135,8 +135,8 @@ namespace M20::Applications
     /* static */ bool
     ApplicationsInfo::GetFavoriteById(EApplicationId applicationId)
     {
-        _nvsApplicationsInfo->GetFavorite(GetIndexById(applicationId));
-        return true;
+        return _nvsApplicationsInfo->GetFavorite(
+            GetIndexById(applicationId));
     }
 
     /* static */ uint32_t

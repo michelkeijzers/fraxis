@@ -58,6 +58,7 @@ namespace M50::I2c
     void Mcp23017DeviceModel::SetGpioStates(
         uint16_t gpioStates)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _gpioStates = gpioStates;
 
     }

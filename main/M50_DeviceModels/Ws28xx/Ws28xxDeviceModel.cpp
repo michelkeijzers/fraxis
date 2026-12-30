@@ -74,6 +74,7 @@ namespace M50::Ws28xx
 
     void Ws28xxDeviceModel::SetFrameReady()
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _frameReady = true;
     }
 
