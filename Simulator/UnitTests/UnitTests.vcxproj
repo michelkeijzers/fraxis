@@ -130,6 +130,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
+    <ClInclude Include="M20_Applications\TestSupport.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -339,6 +340,15 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M20_Applications\ApplicationArenaTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\ApplicationTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\ApplicationsInfoTests.cpp" />
+    <ClCompile Include="M20_Applications\Applications\SendTests.cpp" />
+    <ClCompile Include="M20_Applications\Games\HighscoreTests.cpp" />
+    <ClCompile Include="M20_Applications\IoStates\IoStatesTests.cpp" />
+    <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
+    <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
+    <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
     <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />
