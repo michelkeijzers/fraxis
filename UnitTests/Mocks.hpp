@@ -13,11 +13,15 @@
 #include "M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
 #include "M50_DeviceModels/SevenSegmentsDisplays/Tm1637/ITm1637DeviceModel.hpp"
 #include "M90_Utilities/String/IStringUtilities.hpp"
+#include "M90_Utilities/Time/ITimeUtilities.hpp"
 
+#include <algorithm>
 #include <array>
+#include <chrono>
 #include <cstdint>
 #include <source_location>
 #include <span>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -99,12 +103,14 @@ namespace ut
     class MockAssert final : public M90::Assert::IAssert
     {
     public:
-        void Fail(
+        [[noreturn]] void Fail(
             M30::Types::ETaskId /*taskId*/,
-            std::string_view /*message*/,
+            std::string_view message,
             std::source_location /*sourceLocation*/) override
         {
             ++failCalls;
+            lastFailMessage = std::string(message);
+            throw std::runtime_error(lastFailMessage);
         }
 
         void IsTrue(
@@ -129,26 +135,34 @@ namespace ut
 
         void IsNotNullptr(
             M30::Types::ETaskId /*taskId*/,
-            void* /*pointer*/,
-            std::string_view /*variableName*/,
+            void* pointer,
+            std::string_view variableName,
             std::source_location /*sourceLocation*/) override
         {
+            ++isNotNullptrCalls;
+            lastPointer = pointer;
+            lastVariableName = std::string(variableName);
         }
 
         void IsNotNullptr(
             M30::Types::ETaskId /*taskId*/,
-            const void* /*pointer*/,
-            std::string_view /*variableName*/,
+            const void* pointer,
+            std::string_view variableName,
             std::source_location /*sourceLocation*/) override
         {
+            ++isNotNullptrCalls;
+            lastPointer = pointer;
+            lastVariableName = std::string(variableName);
         }
 
         void IsEsp32Pin(
             M30::Types::ETaskId /*taskId*/,
-            uint8_t /*pin*/,
+            uint8_t pin,
             std::string_view /*message*/,
             std::source_location /*sourceLocation*/) override
         {
+            ++isEsp32PinCalls;
+            pins.push_back(pin);
         }
 
         std::string ToString(uint32_t value) override
@@ -199,29 +213,40 @@ namespace ut
             _lastNotEqualsPassed = (real != 0);
         }
 
+        struct BetweenCall
+        {
+            uint32_t value;
+            uint32_t minValueIncluding;
+            uint32_t maxValueExcluding;
+        };
+
         void IsBetween(
             M30::Types::ETaskId /*taskId*/,
-            uint32_t /*value*/,
-            uint32_t /*minValueIncluding*/,
-            uint32_t /*maxValueExcluding*/,
+            uint32_t value,
+            uint32_t minValueIncluding,
+            uint32_t maxValueExcluding,
             std::string_view /*message*/,
             std::source_location /*sourceLocation*/) override
         {
             ++isBetweenCalls;
+            betweenCalls.push_back({ value, minValueIncluding, maxValueExcluding });
         }
 
         void AreUnique(
             M30::Types::ETaskId /*taskId*/,
-            std::span<uint8_t> /*span*/,
+            std::span<uint8_t> span,
             std::string_view /*message*/,
             std::source_location /*sourceLocation*/) override
         {
             ++areUniqueCalls;
+            uniqueSpans.emplace_back(span.begin(), span.end());
         }
 
         int failCalls = 0;
         int isTrueCalls = 0;
         int isFalseCalls = 0;
+        int isNotNullptrCalls = 0;
+        int isEsp32PinCalls = 0;
         int equalsCalls = 0;
         int notEqualsCalls = 0;
         int isBetweenCalls = 0;
@@ -229,6 +254,12 @@ namespace ut
         bool _lastCondition = false;
         bool _lastEqualsPassed = false;
         bool _lastNotEqualsPassed = false;
+        const void* lastPointer = nullptr;
+        std::string lastVariableName;
+        std::string lastFailMessage;
+        std::vector<uint8_t> pins;
+        std::vector<BetweenCall> betweenCalls;
+        std::vector<std::vector<uint8_t>> uniqueSpans;
     };
 
     class MockRtosQueue final : public M81::RtosQueue::IRtosQueue
@@ -424,9 +455,30 @@ namespace ut
             return {};
         }
 
-        void CopyToBuffer(std::string_view /*source*/, char* /*buffer*/,
-            size_t /*bufferSize*/) override
+        void CopyToBuffer(std::string_view source, char* buffer,
+            size_t bufferSize) override
         {
+            ++copyToBufferCalls;
+            copiedTexts.emplace_back(source);
+            copiedBufferSizes.push_back(bufferSize);
+
+            const bool fits = source.size() < bufferSize;
+            _assert.IsTrue(
+                M30::Types::ETaskId::System,
+                fits,
+                "String too long for buffer",
+                std::source_location::current());
+
+            if ((buffer == nullptr) || !fits)
+            {
+                return;
+            }
+
+            for (size_t index = 0; index < source.size(); ++index)
+            {
+                buffer[index] = source[index];
+            }
+            buffer[source.size()] = '\0';
         }
 
         int CountDifferentCharacters(const std::string_view /*string1*/,
@@ -445,7 +497,41 @@ namespace ut
             return _assert;
         }
 
+        int copyToBufferCalls = 0;
+        std::vector<std::string> copiedTexts;
+        std::vector<size_t> copiedBufferSizes;
+
     private:
         MockAssert _assert;
+    };
+
+    class MockTimeUtilities final : public M90::Time::ITimeUtilities
+    {
+    public:
+        std::chrono::microseconds GetCurrentTimeInUs() const override
+        {
+            return now;
+        }
+
+        std::chrono::microseconds GetUsBetween(
+            std::chrono::microseconds fromUs,
+            std::chrono::microseconds toUs) const override
+        {
+            return toUs - fromUs;
+        }
+
+        std::chrono::microseconds GetUsSince(
+            std::chrono::microseconds startUs) const override
+        {
+            return now - startUs;
+        }
+
+        std::chrono::microseconds FrequencyToIntervalUs(
+            uint32_t frequencyInHz) const override
+        {
+            return std::chrono::microseconds(1'000'000 / frequencyInHz);
+        }
+
+        std::chrono::microseconds now{ 0 };
     };
 }

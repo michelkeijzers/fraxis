@@ -22,7 +22,9 @@ namespace M50::I2s
     Max53987aDeviceModel::~Max53987aDeviceModel() = default;
 
     void Max53987aDeviceModel::Initialize()
-    {}
+    {
+        MarkInitialized();
+    }
 
     uint8_t Max53987aDeviceModel::GetI2sPort() const
     {

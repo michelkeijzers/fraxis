@@ -149,6 +149,7 @@ namespace
             {
                 link->bytes.insert(link->bytes.end(), data, data + length);
                 LastWrittenData.assign(data, data + length);
+                WrittenDataHistory.emplace_back(data, data + length);
             }
             MasterWriteCallCount++;
             return ESP_OK;
@@ -189,6 +190,7 @@ namespace
         uint8_t LastRegisterAddress = 0;
         uint32_t TimeoutMs = 0;
         std::vector<uint8_t> LastWrittenData;
+        std::vector<std::vector<uint8_t>> WrittenDataHistory;
         std::vector<uint8_t> LastWrittenBytes;
         std::vector<uint8_t> RegisterAddresses;
         uint8_t MockReadReturnValue = 0xAA;
@@ -297,5 +299,40 @@ namespace M60::I2c::Tests
         EXPECT_EQ(i2c.RegisterAddresses, (std::vector<uint8_t>{
             MCP23017_IODIRA, MCP23017_IODIRB, MCP23017_GPINTENA, MCP23017_GPINTENB,
             MCP23017_INTCONA, MCP23017_INTCONB, MCP23017_INTCAPA, MCP23017_INTCAPB }));
+    }
+
+    TEST_F(Mcp23017DeviceDriverTest, WritesOutputLatchRegistersAndClearsDirty)
+    {
+        implementation.Initialize();
+        const size_t registerCountAfterInitialize = i2c.RegisterAddresses.size();
+        const size_t writeCountAfterInitialize = i2c.MasterWriteCallCount;
+        const size_t historyCountAfterInitialize = i2c.WrittenDataHistory.size();
+        EXPECT_FALSE(model.IsDirty());
+
+        driver.WriteToDriver();
+        EXPECT_EQ(i2c.MasterWriteCallCount, writeCountAfterInitialize);
+        EXPECT_EQ(i2c.RegisterAddresses.size(), registerCountAfterInitialize);
+        EXPECT_EQ(i2c.WrittenDataHistory.size(), historyCountAfterInitialize);
+
+        model.SetOutputBit(15, true);
+        driver.WriteToDriver();
+        EXPECT_FALSE(model.IsDirty());
+        EXPECT_EQ(i2c.MasterWriteCallCount, writeCountAfterInitialize + 2);
+        EXPECT_EQ(i2c.RegisterAddresses.size(), registerCountAfterInitialize + 2);
+        EXPECT_EQ(i2c.RegisterAddresses[registerCountAfterInitialize], MCP23017_OLATA);
+        EXPECT_EQ(i2c.RegisterAddresses[registerCountAfterInitialize + 1], MCP23017_OLATB);
+        ASSERT_EQ(i2c.WrittenDataHistory.size(), historyCountAfterInitialize + 2);
+        EXPECT_EQ(i2c.WrittenDataHistory[historyCountAfterInitialize],
+            (std::vector<uint8_t>{ 0x80 }));
+        EXPECT_EQ(i2c.WrittenDataHistory[historyCountAfterInitialize + 1],
+            (std::vector<uint8_t>{ 0x00 }));
+
+        model.SetOutputBit(7, true);
+        driver.WriteToDriver();
+        ASSERT_EQ(i2c.WrittenDataHistory.size(), historyCountAfterInitialize + 4);
+        EXPECT_EQ(i2c.WrittenDataHistory[historyCountAfterInitialize + 2],
+            (std::vector<uint8_t>{ 0x80 }));
+        EXPECT_EQ(i2c.WrittenDataHistory[historyCountAfterInitialize + 3],
+            (std::vector<uint8_t>{ 0x80 }));
     }
 }

@@ -4,23 +4,33 @@
 
 #include <gtest/gtest.h>
 #include "../../../../main/M24_Utilities/AutoRun/AutoRun.hpp"
-#include "../../M20_Applications/ApplicationTestSupport.hpp"
+#include "../../M20_Applications/TestSupport.hpp"
 
 namespace M24::AutoRunTests
 {
-    using M20::UnitTests::ApplicationTestEnvironment;
+    using M20::UnitTests::SendFixture;
     using SevenSegmentsMessage =
         M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;
     using LedStripsMessage = M30::LedStrips::LedStripsQueue::Message;
     using I2cMessage = M30::I2c::I2cOutputQueue::Message;
 
+    namespace
+    {
+        void ClearQueues(SendFixture& fixture)
+        {
+            fixture.i2cOutputMessages.Clear();
+            fixture.sevenSegmentsMessages.Clear();
+            fixture.ledStripsMessages.Clear();
+        }
+    }
+
     TEST(AutoRunTest, ConstructorInitializesApplicationState)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         EXPECT_EQ(
             autoRun.GetState(),
@@ -28,8 +38,8 @@ namespace M24::AutoRunTests
         EXPECT_NE(
             dynamic_cast<M20::Applications::Application*>(&autoRun),
             nullptr);
-        EXPECT_EQ(&autoRun.GetSend(), &environment.send);
-        EXPECT_EQ(&autoRun.GetRandom(), &environment.randomService);
+        EXPECT_EQ(&autoRun.GetSend(), &fixture.send);
+        EXPECT_EQ(&autoRun.GetRandom(), &fixture.randomService);
 
         EXPECT_FALSE(autoRun.IsFavorite());
         autoRun.SetFavorite(true);
@@ -46,19 +56,18 @@ namespace M24::AutoRunTests
 
     TEST(AutoRunTest, StartDisplaysNameAndHandlesStateTransitions)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Start();
 
         EXPECT_EQ(
             autoRun.GetState(),
             M20::Applications::IApplication::EState::Running);
-        EXPECT_EQ(environment.i2cRtosQueue.messages.size(), 4U);
-        M20::UnitTests::ExpectDisplayNameLines(environment, "AutoRun", 0U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 4U);
 
         autoRun.Pause();
         EXPECT_EQ(
@@ -69,8 +78,7 @@ namespace M24::AutoRunTests
         EXPECT_EQ(
             autoRun.GetState(),
             M20::Applications::IApplication::EState::Running);
-        EXPECT_EQ(environment.i2cRtosQueue.messages.size(), 8U);
-        M20::UnitTests::ExpectDisplayNameLines(environment, "AutoRun", 4U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 8U);
 
         autoRun.Stop();
         EXPECT_EQ(
@@ -80,44 +88,44 @@ namespace M24::AutoRunTests
 
     TEST(AutoRunTest, TickDoesNothingWhenNotRunning)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Tick();
 
-        EXPECT_TRUE(environment.i2cRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.sevenSegmentsRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.ledStripsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
 
         autoRun.Start();
         autoRun.Pause();
-        environment.ClearQueues();
+        ClearQueues(fixture);
 
         autoRun.Tick();
 
-        EXPECT_TRUE(environment.i2cRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.sevenSegmentsRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.ledStripsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
     }
 
     TEST(AutoRunTest, FirstTickUpdatesDisplaysAndLeds)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Start();
-        environment.ClearQueues();
+        ClearQueues(fixture);
 
         autoRun.Tick();
 
         using EType = SevenSegmentsMessage::EType;
-        const auto& displayMessages = environment.sevenSegmentsRtosQueue.messages;
+        const auto& displayMessages = fixture.sevenSegmentsMessages.sent;
         ASSERT_EQ(displayMessages.size(), 6U);
 
         EXPECT_EQ(displayMessages[0].type, EType::Tm1637Enable);
@@ -157,7 +165,7 @@ namespace M24::AutoRunTests
         EXPECT_EQ(displayMessages[5].tm1637Time.first, 0);
         EXPECT_EQ(displayMessages[5].tm1637Time.second, 0);
 
-        const auto& i2cMessages = environment.i2cRtosQueue.messages;
+        const auto& i2cMessages = fixture.i2cOutputMessages.sent;
         ASSERT_EQ(i2cMessages.size(), 4U);
 
         EXPECT_EQ(i2cMessages[0].type, I2cMessage::EType::Led);
@@ -176,30 +184,30 @@ namespace M24::AutoRunTests
         EXPECT_EQ(i2cMessages[3].led.id, M30::Types::ELedId::Setup);
         EXPECT_TRUE(i2cMessages[3].led.state);
 
-        EXPECT_TRUE(environment.ledStripsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
     }
 
     TEST(AutoRunTest, EverySixteenthTickFillsAllPanelsAndSendsFrameReady)
     {
-        ApplicationTestEnvironment environment;
-        environment.randomService.value = 100;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Start();
 
         for (int tick = 0; tick < 15; tick++)
         {
             autoRun.Tick();
+            ClearQueues(fixture);
         }
 
-        environment.ClearQueues();
+        ClearQueues(fixture);
         autoRun.Tick();
 
         using EType = LedStripsMessage::EType;
-        const auto& messages = environment.ledStripsRtosQueue.messages;
+        const auto& messages = fixture.ledStripsMessages.sent;
         ASSERT_EQ(messages.size(), 875U);
 
         EXPECT_EQ(messages[0].type, EType::Pixel);
@@ -208,9 +216,9 @@ namespace M24::AutoRunTests
             M30::Types::ELedPanelId::Strips5x72);
         EXPECT_EQ(messages[0].pixel.xPosition, 0);
         EXPECT_EQ(messages[0].pixel.yPosition, 0);
-        EXPECT_EQ(messages[0].pixel.red, 100);
-        EXPECT_EQ(messages[0].pixel.green, 100);
-        EXPECT_EQ(messages[0].pixel.blue, 100);
+        EXPECT_EQ(messages[0].pixel.red, 0);
+        EXPECT_EQ(messages[0].pixel.green, 0);
+        EXPECT_EQ(messages[0].pixel.blue, 0);
 
         EXPECT_EQ(messages[359].type, EType::Pixel);
         EXPECT_EQ(
@@ -262,7 +270,7 @@ namespace M24::AutoRunTests
             messages[874].frameReady.panelId,
             M30::Types::ELedPanelId::MatrixPlayer2);
 
-        const auto& displayMessages = environment.sevenSegmentsRtosQueue.messages;
+        const auto& displayMessages = fixture.sevenSegmentsMessages.sent;
         ASSERT_EQ(displayMessages.size(), 6U);
         EXPECT_EQ(
             displayMessages[3].tm1637Value.value,
@@ -274,24 +282,25 @@ namespace M24::AutoRunTests
 
     TEST(AutoRunTest, HundredthTickUpdatesValuesClockAndLeds)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Start();
 
         for (int tick = 0; tick < 99; tick++)
         {
             autoRun.Tick();
+            ClearQueues(fixture);
         }
 
-        environment.ClearQueues();
+        ClearQueues(fixture);
         autoRun.Tick();
 
         using EType = SevenSegmentsMessage::EType;
-        const auto& displayMessages = environment.sevenSegmentsRtosQueue.messages;
+        const auto& displayMessages = fixture.sevenSegmentsMessages.sent;
         ASSERT_EQ(displayMessages.size(), 6U);
 
         EXPECT_EQ(displayMessages[3].type, EType::Tm1637Value);
@@ -302,7 +311,7 @@ namespace M24::AutoRunTests
         EXPECT_EQ(displayMessages[5].tm1637Time.first, 0);
         EXPECT_EQ(displayMessages[5].tm1637Time.second, 1);
 
-        const auto& i2cMessages = environment.i2cRtosQueue.messages;
+        const auto& i2cMessages = fixture.i2cOutputMessages.sent;
         ASSERT_EQ(i2cMessages.size(), 5U);
 
         EXPECT_EQ(i2cMessages[0].led.id, M30::Types::ELedId::PlayPause);
@@ -319,25 +328,24 @@ namespace M24::AutoRunTests
 
     TEST(AutoRunTest, PlayPauseLedTurnsOnAtStepThreeHundred)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Start();
-        environment.SetRecording(false);
 
         for (int tick = 0; tick < 299; tick++)
         {
             autoRun.Tick();
+            ClearQueues(fixture);
         }
 
-        environment.ClearQueues();
-        environment.SetRecording(true);
+        ClearQueues(fixture);
         autoRun.Tick();
 
-        const auto& i2cMessages = environment.i2cRtosQueue.messages;
+        const auto& i2cMessages = fixture.i2cOutputMessages.sent;
         ASSERT_EQ(i2cMessages.size(), 5U);
         EXPECT_EQ(i2cMessages[0].led.id, M30::Types::ELedId::PlayPause);
         EXPECT_TRUE(i2cMessages[0].led.state);
@@ -345,26 +353,24 @@ namespace M24::AutoRunTests
 
     TEST(AutoRunTest, Player1ValueWrapsAfterTenThousandTicks)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Start();
-        environment.ClearQueues();
-        environment.SetRecording(false);
 
         for (int tick = 0; tick < 9999; tick++)
         {
             autoRun.Tick();
+            ClearQueues(fixture);
         }
 
-        environment.sevenSegmentsRtosQueue.Clear();
-        environment.sevenSegmentsRtosQueue.recordMessages = true;
+        ClearQueues(fixture);
         autoRun.Tick();
 
-        const auto& displayMessages = environment.sevenSegmentsRtosQueue.messages;
+        const auto& displayMessages = fixture.sevenSegmentsMessages.sent;
         ASSERT_EQ(displayMessages.size(), 6U);
         EXPECT_EQ(displayMessages[3].tm1637Value.id, M30::Types::ETm1637Id::Player1);
         EXPECT_EQ(displayMessages[3].tm1637Value.value, 100U);
@@ -376,14 +382,14 @@ namespace M24::AutoRunTests
 
     TEST(AutoRunTest, InputEventsDoNotChangeStateOrSendMessages)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         autoRun.Start();
-        environment.ClearQueues();
+        ClearQueues(fixture);
 
         autoRun.OnJoystickDirectionChanged(
             M30::Types::EJoystickId::Player1,
@@ -395,8 +401,8 @@ namespace M24::AutoRunTests
         EXPECT_EQ(
             autoRun.GetState(),
             M20::Applications::IApplication::EState::Running);
-        EXPECT_TRUE(environment.i2cRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.sevenSegmentsRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.ledStripsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
     }
 }

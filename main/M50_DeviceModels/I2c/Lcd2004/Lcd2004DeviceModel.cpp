@@ -76,6 +76,7 @@ namespace M50::I2c
         uint8_t slotIndex,
         uint8_t predefinedCharacterIndex)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _isPredefinedCharacter[slotIndex] = true;
         _predefinedCharacterIndices[slotIndex] = predefinedCharacterIndex;
         _isCharacterDirty[slotIndex] = true;
@@ -87,6 +88,7 @@ namespace M50::I2c
         std::array<uint8_t, 
         M40::I2c::Lcd2004DomainModelConstants::CUSTOM_CHARACTER_DATA_LENGTH> data)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _isPredefinedCharacter[slotIndex] = false; // Custom character
         for (uint8_t index = 0; 
             index < M40::I2c::Lcd2004DomainModelConstants::CUSTOM_CHARACTER_DATA_LENGTH; 
@@ -133,6 +135,7 @@ namespace M50::I2c
     void Lcd2004DeviceModel::ClearCharacterDirty(
         uint8_t slotIndex)
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _isCharacterDirty[slotIndex] = false;
     }
 
@@ -143,6 +146,7 @@ namespace M50::I2c
 
     void Lcd2004DeviceModel::ClearCursorDirty()
     {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _isCursorDirty = false;
     }
 

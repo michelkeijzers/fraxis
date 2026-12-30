@@ -5,27 +5,40 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M21_Games/Pong/Pong.hpp"
 #include "../../../../main/M20_Applications/Games/Game.hpp"
-#include "../../M20_Applications/ApplicationTestSupport.hpp"
+#include "../../M20_Applications/TestSupport.hpp"
+#include <string>
 
 namespace M21::PongTests
 {
-    using M20::UnitTests::ApplicationTestEnvironment;
+    namespace
+    {
+        std::string PaddedName(const std::string& name)
+        {
+            return name + std::string(20 - name.size(), ' ');
+        }
+    }
+
+    using M20::UnitTests::SendFixture;
 
     TEST(PongTest, ConstructorInitializesGameState)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M21::Pong::Pong pong(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         EXPECT_EQ(
             pong.GetState(),
             M20::Applications::IApplication::EState::Idle);
-        EXPECT_NE(dynamic_cast<M20::Applications::Application*>(&pong), nullptr);
-        EXPECT_NE(dynamic_cast<M20::Games::Game*>(&pong), nullptr);
-        EXPECT_EQ(&pong.GetSend(), &environment.send);
-        EXPECT_EQ(&pong.GetRandom(), &environment.randomService);
+        EXPECT_NE(
+            dynamic_cast<M20::Applications::Application*>(&pong),
+            nullptr);
+        EXPECT_NE(
+            dynamic_cast<M20::Games::Game*>(&pong),
+            nullptr);
+        EXPECT_EQ(&pong.GetSend(), &fixture.send);
+        EXPECT_EQ(&pong.GetRandom(), &fixture.randomService);
 
         EXPECT_FALSE(pong.IsFavorite());
         pong.SetFavorite(true);
@@ -53,21 +66,33 @@ namespace M21::PongTests
 
     TEST(PongTest, StartDisplaysNameAndHandlesStateTransitions)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M21::Pong::Pong pong(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
-        EXPECT_TRUE(environment.i2cRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
 
         pong.Start();
 
         EXPECT_EQ(
             pong.GetState(),
             M20::Applications::IApplication::EState::Running);
-        EXPECT_EQ(environment.i2cRtosQueue.messages.size(), 4U);
-        M20::UnitTests::ExpectDisplayNameLines(environment, "Pong", 0U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 4U);
+        for (uint8_t index = 0; index < 4; ++index)
+        {
+            const auto& message = fixture.i2cOutputMessages.sent[index];
+            EXPECT_TRUE(message.type ==
+                M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line);
+            EXPECT_EQ(message.lcd2004Line.number, index);
+            const std::string expected = (index == 0)
+                ? PaddedName("Pong")
+                : PaddedName("");
+            EXPECT_EQ(
+                std::string(message.lcd2004Line.content.data()),
+                expected);
+        }
 
         pong.Pause();
         EXPECT_EQ(
@@ -78,8 +103,7 @@ namespace M21::PongTests
         EXPECT_EQ(
             pong.GetState(),
             M20::Applications::IApplication::EState::Running);
-        EXPECT_EQ(environment.i2cRtosQueue.messages.size(), 8U);
-        M20::UnitTests::ExpectDisplayNameLines(environment, "Pong", 4U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 8U);
 
         pong.Stop();
         EXPECT_EQ(
@@ -89,24 +113,23 @@ namespace M21::PongTests
 
     TEST(PongTest, TickEnablesDisplaysOnlyWhenRunning)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M21::Pong::Pong pong(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         pong.Tick();
-        EXPECT_TRUE(environment.i2cRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.sevenSegmentsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
 
         pong.Start();
-        environment.ClearQueues();
+        fixture.sevenSegmentsMessages.Clear();
 
         pong.Tick();
 
         using EType =
             M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::EType;
-        const auto& messages = environment.sevenSegmentsRtosQueue.messages;
+        const auto& messages = fixture.sevenSegmentsMessages.sent;
         ASSERT_EQ(messages.size(), 4U);
 
         EXPECT_EQ(messages[0].type, EType::Tm1637Enable);
@@ -116,36 +139,43 @@ namespace M21::PongTests
         EXPECT_TRUE(messages[0].tm1637Enable.on);
 
         EXPECT_EQ(messages[1].type, EType::Tm1637Enable);
-        EXPECT_EQ(messages[1].tm1637Enable.id, M30::Types::ETm1637Id::Player1);
+        EXPECT_EQ(
+            messages[1].tm1637Enable.id,
+            M30::Types::ETm1637Id::Player1);
         EXPECT_TRUE(messages[1].tm1637Enable.on);
 
         EXPECT_EQ(messages[2].type, EType::Tm1637Enable);
-        EXPECT_EQ(messages[2].tm1637Enable.id, M30::Types::ETm1637Id::Player2);
+        EXPECT_EQ(
+            messages[2].tm1637Enable.id,
+            M30::Types::ETm1637Id::Player2);
         EXPECT_TRUE(messages[2].tm1637Enable.on);
 
         EXPECT_EQ(messages[3].type, EType::Tm1637Value);
-        EXPECT_EQ(messages[3].tm1637Value.id, M30::Types::ETm1637Id::Player1);
+        EXPECT_EQ(
+            messages[3].tm1637Value.id,
+            M30::Types::ETm1637Id::Player1);
         EXPECT_EQ(messages[3].tm1637Value.value, 50000U);
 
-        EXPECT_TRUE(environment.i2cRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.ledStripsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
 
         pong.Pause();
-        environment.ClearQueues();
+        fixture.sevenSegmentsMessages.Clear();
         pong.Tick();
-        EXPECT_TRUE(environment.sevenSegmentsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
     }
 
     TEST(PongTest, InputEventsDoNotChangeStateOrSendMessages)
     {
-        ApplicationTestEnvironment environment;
+        SendFixture fixture;
         M21::Pong::Pong pong(
-            environment.send,
-            environment.randomService,
-            environment.stringUtilities);
+            fixture.send,
+            fixture.randomService,
+            fixture.strings);
 
         pong.Start();
-        environment.ClearQueues();
+        fixture.i2cOutputMessages.Clear();
+        fixture.sevenSegmentsMessages.Clear();
+        fixture.ledStripsMessages.Clear();
 
         pong.OnJoystickDirectionChanged(
             M30::Types::EJoystickId::Player1,
@@ -157,7 +187,8 @@ namespace M21::PongTests
         EXPECT_EQ(
             pong.GetState(),
             M20::Applications::IApplication::EState::Running);
-        EXPECT_TRUE(environment.i2cRtosQueue.messages.empty());
-        EXPECT_TRUE(environment.sevenSegmentsRtosQueue.messages.empty());
+        EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
     }
 }
