@@ -1,0 +1,210 @@
+// @file MenuFlowTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include <gtest/gtest.h>
+#include "../M20_Applications/TestSupport.hpp"
+#include "TestDoubles.hpp"
+#include "../../../main/M20_Applications/ApplicationCommandsResolver.hpp"
+#include "../../../main/M20_Applications/ApplicationsManager.hpp"
+#include "../../../main/M20_Applications/Applications/ApplicationsInfo.hpp"
+#include "../../../main/M20_Applications/Nvs/NvsApplicationsInfo.hpp"
+#include "../../../main/M20_Applications/Nvs/NvsSettings.hpp"
+#include "../../../main/M27_Menu/MenuApplication.hpp"
+#include "../../../main/M27_Menu/Renderer/Renderer.hpp"
+#include "../../../main/M27_Menu/Renderer/StatesRenderer.hpp"
+#include "../../../main/M27_Menu/States/States.hpp"
+#include "../../../main/M90_Utilities/Container/ContainerUtilities.hpp"
+#include "../../../main/M90_Utilities/Math/MathUtilities.hpp"
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace M27::MenuFlowTests
+{
+    using M20::UnitTests::MockNvsService;
+    using M20::UnitTests::SendFixture;
+    using M27::MenuTests::TestTimeUtilities;
+    using M30::Types;
+    using EApplicationMode =
+        M27::States::ApplicationModesStates::EApplicationMode;
+
+    std::string Padded(const std::string& text)
+    {
+        std::string result = text;
+        result.append(20U - text.size(), ' ');
+        return result;
+    }
+
+    class MenuFlowFixture
+    {
+    public:
+        MenuFlowFixture()
+        :
+            nvsSettings(
+                nvsService,
+                sendFixture.assertion,
+                sendFixture.log,
+                sendFixture.i2cOutputWriter,
+                sendFixture.ledStripsWriter,
+                sendFixture.sevenSegmentsWriter),
+            applicationsInfo(nvsService, sendFixture.assertion),
+            managerPtr(nullptr),
+            resolver([this]() -> M20::IApplicationCommands&
+            {
+                return *managerPtr;
+            }),
+            states(
+                resolver,
+                nvsSettings,
+                sendFixture.randomService,
+                sendFixture.assertion,
+                mathUtilities,
+                timeUtilities),
+            statesRenderer(states, sendFixture.assertion, containerUtilities),
+            renderer(statesRenderer, sendFixture.assertion, sendFixture.strings, states),
+            menu(
+                [this]() { return managerPtr->IsMenuApplicationActive(); },
+                sendFixture.send,
+                renderer,
+                states,
+                sendFixture.randomService,
+                sendFixture.strings),
+            manager(
+                sendFixture.send,
+                nvsSettings,
+                menu,
+                sendFixture.randomService,
+                sendFixture.assertion,
+                sendFixture.strings)
+        {
+            M20::Applications::ApplicationsInfo::SetAssert(sendFixture.assertion);
+            M20::Applications::ApplicationsInfo::SetNvsApplicationsInfo(
+                applicationsInfo);
+            managerPtr = &manager;
+            manager.SetQueueWriters(sendFixture.queueWriters);
+            manager.SetNvsApplicationsInfo(applicationsInfo);
+            manager.Initialize();
+            ApplyLcdMessages();
+        }
+
+        std::array<std::string, 4> CurrentScreen()
+        {
+            ApplyLcdMessages();
+            return screen;
+        }
+
+        std::vector<EApplicationMode> SelectableModes()
+        {
+            return states.GetApplicationModesStates()
+                .GetSelectableApplicationModes();
+        }
+
+        SendFixture sendFixture;
+        MockNvsService nvsService;
+        M20::Nvs::NvsSettings nvsSettings;
+        M20::Nvs::NvsApplicationsInfo applicationsInfo;
+        TestTimeUtilities timeUtilities;
+        M90::Math::MathUtilities mathUtilities;
+        M20::ApplicationsManager* managerPtr;
+        M20::ApplicationCommandsResolver resolver;
+        M27::States::States states;
+        M90::Container::ContainerUtilities containerUtilities;
+        M27::Renderer::StatesRenderer statesRenderer;
+        M27::Renderer::Renderer renderer;
+        M27::MenuApplication menu;
+        M20::ApplicationsManager manager;
+        std::array<std::string, 4> screen{};
+        std::size_t processedMessages = 0;
+
+    private:
+        void ApplyLcdMessages()
+        {
+            const auto& sent = sendFixture.i2cOutputMessages.sent;
+            for (; processedMessages < sent.size(); ++processedMessages)
+            {
+                const auto& message = sent[processedMessages];
+                if (message.type ==
+                    M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line)
+                {
+                    screen[message.lcd2004Line.number] =
+                        std::string(message.lcd2004Line.content.data());
+                }
+            }
+        }
+    };
+
+    TEST(MenuFlowTest, SelectStartPauseResumeUpdatesLcdLines)
+    {
+        MenuFlowFixture fixture;
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("Select  Game"));
+        EXPECT_EQ(screen[1], Padded("> Pong"));
+        EXPECT_EQ(screen[2], Padded(""));
+        EXPECT_EQ(screen[3], Padded(""));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("> Start"));
+        EXPECT_EQ(screen[2], Padded("  Settings"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        ASSERT_NE(fixture.manager.GetActiveApplication(), nullptr);
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("Pong"));
+        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[2], Padded(""));
+        EXPECT_EQ(screen[3], Padded(""));
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Highscores,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetHighscores,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+
+        fixture.manager.OnSystemButtonChanged(true);
+        EXPECT_TRUE(fixture.manager.IsPaused());
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("> Resume"));
+        EXPECT_EQ(screen[2], Padded("  Quit"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        EXPECT_FALSE(fixture.manager.IsPaused());
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("Pong"));
+        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[2], Padded(""));
+        EXPECT_EQ(screen[3], Padded(""));
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Highscores,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetHighscores,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+    }
+}

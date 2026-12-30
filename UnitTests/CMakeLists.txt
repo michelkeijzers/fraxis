@@ -253,6 +253,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/I2cInputQueueReaderTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/QueueWriterTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/MenuApplicationTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/MenuFlowTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/RendererTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/StatesRendererTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/ApplicationModesStatesTests.cpp"

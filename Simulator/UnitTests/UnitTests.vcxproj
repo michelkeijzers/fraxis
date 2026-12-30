@@ -361,6 +361,7 @@
     <ClCompile Include="M21_Games\Pong\PongTests.cpp" />
     <ClCompile Include="M24_Utilities\AutoRun\AutoRunTests.cpp" />
     <ClCompile Include="M27_Menu\MenuApplicationTests.cpp" />
+    <ClCompile Include="M27_Menu\MenuFlowTests.cpp" />
     <ClCompile Include="M27_Menu\Renderer\RendererTests.cpp" />
     <ClCompile Include="M27_Menu\Renderer\StatesRendererTests.cpp" />
     <ClCompile Include="M27_Menu\States\ApplicationModesStatesTests.cpp" />
