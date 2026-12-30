@@ -89,4 +89,17 @@ namespace M50::Mcp23017Tests
         EXPECT_DEATH((void)model.GetInputBit(1), ".*");
         EXPECT_DEATH(model.SetOutputBit(2, true), ".*");
     }
+
+    TEST(Mcp23017DeviceModelTest, RejectsAccessBeforeInitialization)
+    {
+        M90::UnitTests::TestLog log;
+        M90::Assert::Assert assertion{ log };
+        M90::String::StringUtilities strings{ assertion };
+        std::list<uint8_t> inputs{ 2 };
+        M50::I2c::Mcp23017DeviceModel model{
+            0x20, inputs, assertion, log, strings };
+
+        EXPECT_DEATH((void)model.GetInputBit(2), ".*");
+        EXPECT_DEATH(model.SetOutputBit(0, true), ".*");
+    }
 }
