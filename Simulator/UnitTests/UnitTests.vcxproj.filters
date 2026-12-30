@@ -207,8 +207,68 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M30_Messages\ColorTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
+    <ClCompile Include="M30_Messages\PositionTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
+    <ClCompile Include="M30_Messages\QueueMessageTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
+    <ClCompile Include="M30_Messages\QueueTests.cpp">
+      <Filter>M30_Messages</Filter>
+    </ClCompile>
     <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp">
       <Filter>M40_DomainModels\I2c\DateTime</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\DomainModelTests.cpp">
+      <Filter>M40_DomainModels</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2c\I2cQueueTests.cpp">
+      <Filter>M40_DomainModels\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2c\IoPins\IoPinsTests.cpp">
+      <Filter>M40_DomainModels\I2c\IoPins</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelTests.cpp">
+      <Filter>M40_DomainModels\I2c\Lcd2004</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2s\I2sDomainModelsTests.cpp">
+      <Filter>M40_DomainModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2s\I2sQueuesTests.cpp">
+      <Filter>M40_DomainModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2s\WavFileTests.cpp">
+      <Filter>M40_DomainModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\LedStrips\LedStripsDomainModelTests.cpp">
+      <Filter>M40_DomainModels\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\LedStrips\LedStripsQueueReaderTests.cpp">
+      <Filter>M40_DomainModels\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModelTests.cpp">
+      <Filter>M40_DomainModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReaderTests.cpp">
+      <Filter>M40_DomainModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReaderTests.cpp">
+      <Filter>M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelTests.cpp">
+      <Filter>M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModelTests.cpp">
+      <Filter>M40_DomainModels\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\Spi\SpiQueueTests.cpp">
+      <Filter>M40_DomainModels\Spi</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\DeviceModelTests.cpp">
+      <Filter>M50_DeviceModels</Filter>
     </ClCompile>
     <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp">
       <Filter>M50_DeviceModels\I2c\Ds3231</Filter>
@@ -230,6 +290,9 @@
     </ClCompile>
     <ClCompile Include="M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModelTests.cpp">
       <Filter>M50_DeviceModels\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="M50_DeviceModels\Ws28xx\GrbBufferFillerTests.cpp">
+      <Filter>M50_DeviceModels\Ws28xx</Filter>
     </ClCompile>
     <ClCompile Include="M50_DeviceModels\Ws28xx\Ws28xxDeviceModelTests.cpp">
       <Filter>M50_DeviceModels\Ws28xx</Filter>
@@ -300,20 +363,23 @@
     <ClCompile Include="M80_Services\Rmt\RmtTests.cpp">
       <Filter>M80_Services\Rmt</Filter>
     </ClCompile>
+    <ClCompile Include="M80_Services\Service\ServiceTests.cpp">
+      <Filter>M80_Services\Service</Filter>
+    </ClCompile>
     <ClCompile Include="M80_Services\Spi\SpiTests.cpp">
       <Filter>M80_Services\Spi</Filter>
     </ClCompile>
     <ClCompile Include="M80_Services\Uart\UartTests.cpp">
       <Filter>M80_Services\Uart</Filter>
     </ClCompile>
-    <ClCompile Include="M81_RtosServices\RtosQueue\EspRtosQueueTests.cpp">
+    <ClCompile Include="M81_RtosServices\RtosQueue\RtosQueueTests.cpp">
       <Filter>M81_RtosServices\RtosQueue</Filter>
     </ClCompile>
-    <ClCompile Include="M81_RtosServices\RtosTask\EspRtosTaskTests.cpp">
-      <Filter>M81_RtosServices\RtosTask</Filter>
+    <ClCompile Include="M81_RtosServices\RtosService\RtosServiceTests.cpp">
+      <Filter>M81_RtosServices\RtosService</Filter>
     </ClCompile>
-    <ClCompile Include="M81_RtosServices\Rtos\EspRtosTests.cpp">
-      <Filter>M81_RtosServices\Rtos</Filter>
+    <ClCompile Include="M81_RtosServices\RtosTask\RtosTaskTests.cpp">
+      <Filter>M81_RtosServices\RtosTask</Filter>
     </ClCompile>
     <ClCompile Include="M90_Utilities\Algorithm\AlgorithmTests.cpp">
       <Filter>M90_Utilities\Algorithm</Filter>
@@ -352,6 +418,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
+    <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -632,6 +699,9 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <Filter Include="M30_Messages">
+      <UniqueIdentifier>{5f4c0f8e-3b1a-4a95-8f65-2c0f7e9a1b21}</UniqueIdentifier>
+    </Filter>
     <Filter Include="M40_DomainModels">
       <UniqueIdentifier>{49589902-3a8e-4063-9dcf-a41c5bb60242}</UniqueIdentifier>
     </Filter>
@@ -640,6 +710,30 @@
     </Filter>
     <Filter Include="M40_DomainModels\I2c\DateTime">
       <UniqueIdentifier>{c0d56cad-8f6b-4d13-bcc4-f205a8bb0c21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2c\IoPins">
+      <UniqueIdentifier>{52603844-eca3-4562-a3e1-e0ce05558a38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2c\Lcd2004">
+      <UniqueIdentifier>{78a696ca-404c-4a12-8782-acc9169f9515}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2s">
+      <UniqueIdentifier>{eeabb00e-5718-48c1-b16a-3156174aa191}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\LedStrips">
+      <UniqueIdentifier>{c73c9c40-3c90-42b5-994d-70650946491d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\PassiveBuzzer">
+      <UniqueIdentifier>{126650b4-8cb7-4d35-a5de-644d43b892d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\SevenSegmentsDisplays">
+      <UniqueIdentifier>{8888e640-8b47-4408-8716-3e40e7581e49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\Spi">
+      <UniqueIdentifier>{4f4e6dc2-e240-441d-91aa-499115dde6f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\Spi\MicroSdCard">
+      <UniqueIdentifier>{f8fa9e38-d251-4171-a596-f248814b7363}</UniqueIdentifier>
     </Filter>
     <Filter Include="M50_DeviceModels">
       <UniqueIdentifier>{0b74cdb9-237c-43f5-a835-51f51ba38d64}</UniqueIdentifier>
@@ -734,6 +828,9 @@
     <Filter Include="M80_Services\Rmt">
       <UniqueIdentifier>{f581ed52-c2ed-4436-bec8-22e7c4736d53}</UniqueIdentifier>
     </Filter>
+    <Filter Include="M80_Services\Service">
+      <UniqueIdentifier>{2538f719-f563-4ccc-9746-8b3f33c53a69}</UniqueIdentifier>
+    </Filter>
     <Filter Include="M80_Services\Spi">
       <UniqueIdentifier>{9980120a-14ac-49ea-bba1-92354e4a4c8a}</UniqueIdentifier>
     </Filter>
@@ -746,11 +843,11 @@
     <Filter Include="M81_RtosServices\RtosQueue">
       <UniqueIdentifier>{07d5f0a3-5841-40d7-986e-7978e415008e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="M81_RtosServices\RtosService">
+      <UniqueIdentifier>{08592719-fe01-4cb1-b628-9c19427cb75b}</UniqueIdentifier>
+    </Filter>
     <Filter Include="M81_RtosServices\RtosTask">
       <UniqueIdentifier>{1b37a44d-1f24-4aad-95dd-6f2215b87ac7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="M81_RtosServices\Rtos">
-      <UniqueIdentifier>{08592719-fe01-4cb1-b628-9c19427cb75b}</UniqueIdentifier>
     </Filter>
     <Filter Include="M90_Utilities">
       <UniqueIdentifier>{e980cf6d-40d4-49ff-8a7b-ff225c45db4a}</UniqueIdentifier>

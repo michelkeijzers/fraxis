@@ -1,0 +1,392 @@
+// @file QueueMessageTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include <gtest/gtest.h>
+#include "../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
+#include "../../../main/M30_Messages/I2c/I2cInputQueue.hpp"
+#include "../../../main/M30_Messages/I2c/I2cOutputQueue.hpp"
+#include "../../../main/M30_Messages/I2s/I2sInputQueue.hpp"
+#include "../../../main/M30_Messages/I2s/I2sOutputQueue.hpp"
+#include "../../../main/M30_Messages/LedStrips/LedStripsQueue.hpp"
+#include "../../../main/M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
+#include "../../../main/M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
+#include "../../../main/M30_Messages/Spi/SpiInputQueue.hpp"
+#include "../../../main/M30_Messages/Spi/SpiOutputQueue.hpp"
+#include <array>
+#include <cstdint>
+#include <vector>
+
+namespace M30::QueueMessageTests
+{
+    // Several Message types cannot be default constructed on the host compiler:
+    // their unions contain members with default initializers, which deletes the
+    // default constructor. Zeroed storage mirrors how the firmware treats these
+    // messages as plain buffers.
+    template <typename Message>
+    Message& MakeMessage(std::vector<uint8_t>& storage)
+    {
+        storage.assign(sizeof(Message), 0);
+        return *reinterpret_cast<Message*>(storage.data());
+    }
+
+    TEST(QueueMessageTest, LedStripsQueueBrightnessMessageRoundTrip)
+    {
+        using Message = M30::LedStrips::LedStripsQueue::Message;
+        Message message;
+        message.type = Message::EType::Brightness;
+        message.brightness.percentage = 80;
+        EXPECT_TRUE(message.type == Message::EType::Brightness);
+        EXPECT_EQ(message.brightness.percentage, 80);
+    }
+
+    TEST(QueueMessageTest, LedStripsQueuePixelMessageRoundTrip)
+    {
+        using Message = M30::LedStrips::LedStripsQueue::Message;
+        Message message;
+        message.type = Message::EType::Pixel;
+        message.pixel.panelId = M30::Types::ELedPanelId::MatrixPlayer2;
+        message.pixel.xPosition = 12;
+        message.pixel.yPosition = 34;
+        message.pixel.red = 10;
+        message.pixel.green = 20;
+        message.pixel.blue = 30;
+
+        EXPECT_TRUE(message.type == Message::EType::Pixel);
+        EXPECT_TRUE(message.pixel.panelId == M30::Types::ELedPanelId::MatrixPlayer2);
+        EXPECT_EQ(message.pixel.xPosition, 12);
+        EXPECT_EQ(message.pixel.yPosition, 34);
+        EXPECT_EQ(message.pixel.red, 10);
+        EXPECT_EQ(message.pixel.green, 20);
+        EXPECT_EQ(message.pixel.blue, 30);
+    }
+
+    TEST(QueueMessageTest, LedStripsQueueFrameReadyMessageRoundTrip)
+    {
+        using Message = M30::LedStrips::LedStripsQueue::Message;
+        Message message;
+        message.type = Message::EType::FrameReady;
+        message.frameReady.panelId = M30::Types::ELedPanelId::MatrixPlayer1;
+        EXPECT_TRUE(message.type == Message::EType::FrameReady);
+        EXPECT_TRUE(message.frameReady.panelId == M30::Types::ELedPanelId::MatrixPlayer1);
+    }
+
+    TEST(QueueMessageTest, PassiveBuzzerQueuePlayStopAndSetFrequencyMessages)
+    {
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+
+        Message playMessage;
+        playMessage.type = Message::EType::Play;
+        playMessage.play.passiveBuzzerId =
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer;
+        EXPECT_TRUE(playMessage.type == Message::EType::Play);
+        EXPECT_TRUE(playMessage.play.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+
+        Message stopMessage;
+        stopMessage.type = Message::EType::Stop;
+        stopMessage.stop.passiveBuzzerId =
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer;
+        EXPECT_TRUE(stopMessage.type == Message::EType::Stop);
+        EXPECT_TRUE(stopMessage.stop.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+
+        Message frequencyMessage;
+        frequencyMessage.type = Message::EType::SetFrequency;
+        frequencyMessage.setFrequency.passiveBuzzerId =
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer;
+        frequencyMessage.setFrequency.frequency = 440;
+        EXPECT_TRUE(frequencyMessage.type == Message::EType::SetFrequency);
+        EXPECT_TRUE(frequencyMessage.setFrequency.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        EXPECT_EQ(frequencyMessage.setFrequency.frequency, 440u);
+    }
+
+    TEST(QueueMessageTest, SevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip)
+    {
+        using Message = M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::Tm1637Value;
+        message.tm1637Value.id = M30::Types::ETm1637Id::Player2;
+        message.tm1637Value.value = 123456;
+
+        EXPECT_TRUE(message.type == Message::EType::Tm1637Value);
+        EXPECT_TRUE(message.tm1637Value.id == M30::Types::ETm1637Id::Player2);
+        EXPECT_EQ(message.tm1637Value.value, 123456u);
+    }
+
+    TEST(QueueMessageTest, SevenSegmentsDisplaysQueueTm1637TimeMessageRoundTrip)
+    {
+        using Message = M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::Tm1637Time;
+        message.tm1637Time.id = M30::Types::ETm1637Id::CentralPanel;
+        message.tm1637Time.first = 12;
+        message.tm1637Time.second = 34;
+
+        EXPECT_TRUE(message.type == Message::EType::Tm1637Time);
+        EXPECT_TRUE(message.tm1637Time.id == M30::Types::ETm1637Id::CentralPanel);
+        EXPECT_EQ(message.tm1637Time.first, 12);
+        EXPECT_EQ(message.tm1637Time.second, 34);
+    }
+
+    TEST(QueueMessageTest, SevenSegmentsDisplaysQueueEnableAndBrightnessMessages)
+    {
+        using Message = M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;
+        std::vector<uint8_t> storage;
+        Message& enableMessage = MakeMessage<Message>(storage);
+        enableMessage.type = Message::EType::Tm1637Enable;
+        enableMessage.tm1637Enable.id = M30::Types::ETm1637Id::Player1;
+        enableMessage.tm1637Enable.on = true;
+        EXPECT_TRUE(enableMessage.tm1637Enable.id == M30::Types::ETm1637Id::Player1);
+        EXPECT_TRUE(enableMessage.tm1637Enable.on);
+
+        Message& brightnessMessage = MakeMessage<Message>(storage);
+        brightnessMessage.type = Message::EType::Tm1637Brightness;
+        brightnessMessage.tm1637Brightness.id = M30::Types::ETm1637Id::Player2;
+        brightnessMessage.tm1637Brightness.brightness = 7;
+        EXPECT_TRUE(brightnessMessage.tm1637Brightness.id == M30::Types::ETm1637Id::Player2);
+        EXPECT_EQ(brightnessMessage.tm1637Brightness.brightness, 7);
+    }
+
+    TEST(QueueMessageTest, I2cInputQueueJoystickDirectionMessageRoundTrip)
+    {
+        using Message = M30::I2c::I2cInputQueue::Message;
+        Message message;
+        message.type = Message::EType::JoystickDirection;
+        message.joystickDirection.id = M30::Types::EJoystickId::Player1;
+        message.joystickDirection.direction = M30::Types::EJoystickDirection::UpLeft;
+
+        EXPECT_TRUE(message.type == Message::EType::JoystickDirection);
+        EXPECT_TRUE(message.joystickDirection.id == M30::Types::EJoystickId::Player1);
+        EXPECT_TRUE(message.joystickDirection.direction ==
+            M30::Types::EJoystickDirection::UpLeft);
+    }
+
+    TEST(QueueMessageTest, I2cInputQueueJoystickAndSystemButtonMessages)
+    {
+        using Message = M30::I2c::I2cInputQueue::Message;
+
+        Message joystickMessage;
+        joystickMessage.type = Message::EType::JoystickButton;
+        joystickMessage.joystickButton.id = M30::Types::EJoystickId::Player2;
+        joystickMessage.joystickButton.pressed = true;
+        EXPECT_TRUE(joystickMessage.type == Message::EType::JoystickButton);
+        EXPECT_TRUE(joystickMessage.joystickButton.id == M30::Types::EJoystickId::Player2);
+        EXPECT_TRUE(joystickMessage.joystickButton.pressed);
+
+        Message systemMessage;
+        systemMessage.type = Message::EType::SystemButton;
+        systemMessage.systemButton.pressed = true;
+        EXPECT_TRUE(systemMessage.type == Message::EType::SystemButton);
+        EXPECT_TRUE(systemMessage.systemButton.pressed);
+    }
+
+    TEST(QueueMessageTest, I2cOutputQueueLedMessageRoundTrip)
+    {
+        using Message = M30::I2c::I2cOutputQueue::Message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::Led;
+        message.led.id = M30::Types::ELedId::PlayPause;
+        message.led.state = true;
+
+        EXPECT_TRUE(message.type == Message::EType::Led);
+        EXPECT_TRUE(message.led.id == M30::Types::ELedId::PlayPause);
+        EXPECT_TRUE(message.led.state);
+    }
+
+    TEST(QueueMessageTest, I2cOutputQueueLcd2004LineMessageRoundTrip)
+    {
+        using Message = M30::I2c::I2cOutputQueue::Message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::Lcd2004Line;
+        message.lcd2004Line.number = 1;
+        message.lcd2004Line.content[0] = 'H';
+        message.lcd2004Line.content[1] = 'i';
+
+        EXPECT_TRUE(message.type == Message::EType::Lcd2004Line);
+        EXPECT_EQ(message.lcd2004Line.number, 1);
+        EXPECT_TRUE(message.lcd2004Line.content[0] == 'H');
+        EXPECT_TRUE(message.lcd2004Line.content[1] == 'i');
+    }
+
+    TEST(QueueMessageTest, I2cOutputQueueLcd2004CharacterMessages)
+    {
+        using Message = M30::I2c::I2cOutputQueue::Message;
+        std::vector<uint8_t> storage;
+
+        Message& predefinedMessage = MakeMessage<Message>(storage);
+        predefinedMessage.type = Message::EType::Lcd2004PredefinedCharacter;
+        predefinedMessage.lcd2004PredefinedCharacter.slotIndex = 2;
+        predefinedMessage.lcd2004PredefinedCharacter.predefinedCharacterIndex = 5;
+        EXPECT_TRUE(predefinedMessage.type == Message::EType::Lcd2004PredefinedCharacter);
+        EXPECT_EQ(predefinedMessage.lcd2004PredefinedCharacter.slotIndex, 2);
+        EXPECT_EQ(predefinedMessage.lcd2004PredefinedCharacter.predefinedCharacterIndex, 5);
+
+        Message& customMessage = MakeMessage<Message>(storage);
+        customMessage.type = Message::EType::Lcd2004CustomCharacter;
+        customMessage.lcd2004CustomCharacter.slotIndex = 3;
+        customMessage.lcd2004CustomCharacter.data[0] = 0x1F;
+        customMessage.lcd2004CustomCharacter.data[7] = 0x11;
+        EXPECT_TRUE(customMessage.type == Message::EType::Lcd2004CustomCharacter);
+        EXPECT_EQ(customMessage.lcd2004CustomCharacter.slotIndex, 3);
+        EXPECT_EQ(customMessage.lcd2004CustomCharacter.data[0], 0x1F);
+        EXPECT_EQ(customMessage.lcd2004CustomCharacter.data[7], 0x11);
+    }
+
+    TEST(QueueMessageTest, SpiInputQueueMicroSdCardReadMessageRoundTrip)
+    {
+        using Message = M30::Spi::SpiInputQueue::Message;
+        EXPECT_EQ(M30::Spi::SpiInputQueue::SPI_BUFFER_SIZE, 512);
+
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::MicroSdCardRead;
+        message.microSdCardRead.length = 512;
+        message.microSdCardRead.data[0] = 0xAB;
+        message.microSdCardRead.data[511] = 0xCD;
+
+        EXPECT_TRUE(message.type == Message::EType::MicroSdCardRead);
+        EXPECT_EQ(message.microSdCardRead.length, 512);
+        EXPECT_EQ(message.microSdCardRead.data[0], 0xAB);
+        EXPECT_EQ(message.microSdCardRead.data[511], 0xCD);
+    }
+
+    TEST(QueueMessageTest, SpiOutputQueueMicroSdCardWriteMessageRoundTrip)
+    {
+        using Message = M30::Spi::SpiOutputQueue::Message;
+        EXPECT_EQ(M30::Spi::SpiOutputQueue::SPI_BUFFER_SIZE, 512);
+
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::MicroSdCardWrite;
+        message.microSdCardWrite.length = 10;
+        message.microSdCardWrite.data[9] = 0x42;
+
+        EXPECT_TRUE(message.type == Message::EType::MicroSdCardWrite);
+        EXPECT_EQ(message.microSdCardWrite.length, 10);
+        EXPECT_EQ(message.microSdCardWrite.data[9], 0x42);
+    }
+
+    TEST(QueueMessageTest, DiagnosticsQueueTaskDataMessageRoundTrip)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::TaskData;
+        message.taskData.header.taskId = M30::Types::ETaskId::LedStripsTask;
+        message.taskData.stackSize = 4096;
+
+        EXPECT_TRUE(message.type == Message::EType::TaskData);
+        EXPECT_TRUE(message.taskData.header.taskId == M30::Types::ETaskId::LedStripsTask);
+        EXPECT_EQ(message.taskData.stackSize, 4096u);
+    }
+
+    TEST(QueueMessageTest, DiagnosticsQueueLogEntryAndHeartBeatMessages)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+        std::vector<uint8_t> storage;
+        Message& message = MakeMessage<Message>(storage);
+
+        message.type = Message::EType::LogEntry;
+        message.logEntry.header.taskId = M30::Types::ETaskId::DiagnosticsTask;
+        message.logEntry.logLevel = M30::Types::ELogLevel::Warning;
+        message.logEntry.text[0] = 'L';
+        message.logEntry.text[1] = 'o';
+        message.logEntry.text[2] = 'g';
+        EXPECT_TRUE(message.logEntry.header.taskId == M30::Types::ETaskId::DiagnosticsTask);
+        EXPECT_TRUE(message.logEntry.logLevel == M30::Types::ELogLevel::Warning);
+        EXPECT_TRUE(message.logEntry.text[0] == 'L');
+        EXPECT_TRUE(message.logEntry.text[2] == 'g');
+
+        Message& heartBeatMessage = MakeMessage<Message>(storage);
+        heartBeatMessage.type = Message::EType::HeartBeat;
+        heartBeatMessage.heartBeat.header.taskId = M30::Types::ETaskId::System;
+        EXPECT_TRUE(heartBeatMessage.type == Message::EType::HeartBeat);
+        EXPECT_TRUE(heartBeatMessage.heartBeat.header.taskId == M30::Types::ETaskId::System);
+    }
+
+    TEST(QueueMessageTest, DiagnosticsQueueLogEntryConstants)
+    {
+        using DiagnosticsQueue = M30::Diagnostics::DiagnosticsQueue;
+        EXPECT_EQ(static_cast<int>(DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH), 255);
+    }
+
+    TEST(QueueMessageTest, I2sInputQueueSamplesRecordedMessageRoundTrip)
+    {
+        using Message = I2sInputQueue::Message;
+        std::array<int16_t, 4> samples = { 1, -2, 3, -4 };
+
+        Message message;
+        message.type = Message::EType::SamplesRecorded;
+        message.samplesRecorded.buffer = samples.data();
+        message.samplesRecorded.length = samples.size();
+        message.samplesRecorded.deviceId = M30::Types::EI2sDeviceId::Microphone;
+
+        EXPECT_TRUE(message.type == Message::EType::SamplesRecorded);
+        EXPECT_EQ(message.samplesRecorded.buffer, samples.data());
+        EXPECT_EQ(message.samplesRecorded.length, samples.size());
+        EXPECT_TRUE(message.samplesRecorded.deviceId == M30::Types::EI2sDeviceId::Microphone);
+    }
+
+    TEST(QueueMessageTest, I2sOutputQueuePlaySamplesAndPlayWavFileMessages)
+    {
+        using Message = I2sOutputQueue::Message;
+        const std::array<int16_t, 2> samples = { 10, -10 };
+
+        Message playSamplesMessage;
+        playSamplesMessage.type = Message::EType::PlaySamples;
+        playSamplesMessage.playSamples.buffer = samples.data();
+        playSamplesMessage.playSamples.length = samples.size();
+        playSamplesMessage.playSamples.deviceId = M30::Types::EI2sDeviceId::Dac;
+        EXPECT_TRUE(playSamplesMessage.type == Message::EType::PlaySamples);
+        EXPECT_EQ(playSamplesMessage.playSamples.buffer, samples.data());
+        EXPECT_EQ(playSamplesMessage.playSamples.length, samples.size());
+        EXPECT_TRUE(playSamplesMessage.playSamples.deviceId == M30::Types::EI2sDeviceId::Dac);
+
+        const char fileName[] = "test.wav";
+        Message playWavFileMessage;
+        playWavFileMessage.type = Message::EType::PlayWavFile;
+        playWavFileMessage.playWavFile.filename = fileName;
+        playWavFileMessage.playWavFile.stream = true;
+        EXPECT_TRUE(playWavFileMessage.type == Message::EType::PlayWavFile);
+        EXPECT_EQ(playWavFileMessage.playWavFile.filename, fileName);
+        EXPECT_TRUE(playWavFileMessage.playWavFile.stream);
+    }
+
+    TEST(QueueMessageTest, AllQueueMessageItemSizesMatchMessageTypes)
+    {
+        EXPECT_EQ(M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::Diagnostics::DiagnosticsQueue::Message)));
+        EXPECT_EQ(M30::I2c::I2cInputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::I2c::I2cInputQueue::Message)));
+        EXPECT_EQ(M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::I2c::I2cOutputQueue::Message)));
+        EXPECT_EQ(I2sInputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(I2sInputQueue::Message)));
+        EXPECT_EQ(I2sOutputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(I2sOutputQueue::Message)));
+        EXPECT_EQ(M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::LedStrips::LedStripsQueue::Message)));
+        EXPECT_EQ(M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::PassiveBuzzer::PassiveBuzzerQueue::Message)));
+        EXPECT_EQ(M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(
+                M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message)));
+        EXPECT_EQ(M30::Spi::SpiInputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::Spi::SpiInputQueue::Message)));
+        EXPECT_EQ(M30::Spi::SpiOutputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(M30::Spi::SpiOutputQueue::Message)));
+    }
+}

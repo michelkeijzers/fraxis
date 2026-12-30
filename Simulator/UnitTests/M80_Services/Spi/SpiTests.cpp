@@ -45,4 +45,23 @@ namespace M80::SpiTests
         EXPECT_TRUE(spi.TransactionExecute(transaction, 10));
         spi.TransactionDelete(transaction);
     }
+
+    TEST(SpiServiceTest, WindowsImplementationSupportsSecondPortAndEmptyTransfers)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::SpiService::WindowsSpiService implementation{ assertion };
+        M80::SpiService::ISpiService& spi = implementation;
+
+        EXPECT_TRUE(spi.IsValidPort(1));
+        EXPECT_TRUE(spi.ParamConfig(1, 11, 13, 12, 10, 1'000'000));
+        EXPECT_TRUE(spi.DriverInstall(1));
+        EXPECT_TRUE(spi.Transfer(1, nullptr, nullptr, 4, 10));
+        uint8_t byte = 0xAA;
+        EXPECT_TRUE(spi.Transfer(1, nullptr, &byte, 1, 10));
+        EXPECT_EQ(byte, 0);
+        EXPECT_TRUE(spi.Write(1, nullptr, 0, 10));
+        EXPECT_TRUE(spi.Read(1, &byte, 1, 10));
+        EXPECT_EQ(byte, 0);
+        EXPECT_EQ(spi.TransactionCreate(1, 0), nullptr);
+    }
 }

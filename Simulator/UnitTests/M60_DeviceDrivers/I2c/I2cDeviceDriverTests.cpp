@@ -207,4 +207,18 @@ namespace M60::I2cTests
         EXPECT_EQ(mockI2c.MasterCmdBeginCallCount, 2U);
         EXPECT_EQ(mockI2c.CmdLinkDeleteCallCount, 2U);
     }
+
+    TEST(I2cDeviceDriverTest, ValidatesPortAndFrequencyThroughAssert)
+    {
+        M90::UnitTests::TestAssert assertion;
+        MockI2c mockI2c;
+
+        M60::I2c::I2cDeviceDriver valid{ 1, 21, 22, 400'000, mockI2c, assertion };
+        EXPECT_EQ(mockI2c.IsValidPortCallCount, 1U);
+        EXPECT_TRUE(assertion.lastIsTrueCondition);
+
+        M60::I2c::I2cDeviceDriver invalidFrequency{ 1, 21, 22, 200'000, mockI2c, assertion };
+        EXPECT_EQ(mockI2c.IsValidPortCallCount, 2U);
+        EXPECT_FALSE(assertion.lastIsTrueCondition);
+    }
 }

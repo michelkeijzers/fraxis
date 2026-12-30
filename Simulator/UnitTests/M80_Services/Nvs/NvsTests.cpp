@@ -227,6 +227,38 @@ namespace M80::NvsTests
         EXPECT_EQ(nvs.flashInitCalls, 2U);
     }
 
+    TEST_F(NvsTest, ErasesFlashAfterNewVersionError)
+    {
+        nvs.flashInitResult = ESP_ERR_NVS_NEW_VERSION_FOUND;
+        EXPECT_EQ(service.Initialize(), ESP_OK);
+        EXPECT_EQ(nvs.flashEraseCalls, 1U);
+        EXPECT_EQ(nvs.flashInitCalls, 2U);
+    }
+
+    TEST_F(NvsTest, DoesNotEraseFlashForOtherInitializationErrors)
+    {
+        nvs.flashInitResult = ESP_FAIL;
+        EXPECT_EQ(service.Initialize(), ESP_FAIL);
+        EXPECT_EQ(nvs.flashEraseCalls, 0U);
+        EXPECT_EQ(nvs.flashInitCalls, 1U);
+    }
+
+    TEST_F(NvsTest, PropagatesFlashEraseFailureWithoutSecondInit)
+    {
+        nvs.flashInitResult = ESP_ERR_NVS_NO_FREE_PAGES;
+        nvs.flashEraseResult = ESP_FAIL;
+        EXPECT_EQ(service.Initialize(), ESP_FAIL);
+        EXPECT_EQ(nvs.flashEraseCalls, 1U);
+        EXPECT_EQ(nvs.flashInitCalls, 1U);
+    }
+
+    TEST_F(NvsTest, InitializesWithoutEraseWhenFlashIsValid)
+    {
+        EXPECT_EQ(service.Initialize(), ESP_OK);
+        EXPECT_EQ(nvs.flashEraseCalls, 0U);
+        EXPECT_EQ(nvs.flashInitCalls, 1U);
+    }
+
     TEST_F(NvsTest, ReadsAndWritesEveryNumericAndBlobTypeThroughInterface)
     {
         EXPECT_EQ(service.WriteUint8("u8", 0xA5), ESP_OK);
@@ -255,6 +287,35 @@ namespace M80::NvsTests
         EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadOnly);
     }
 
+    TEST_F(NvsTest, BlobReadReportsInvalidLengthAndUpdatesRequiredLength)
+    {
+        const std::array<uint8_t, 4> written{ 1, 2, 3, 4 };
+        EXPECT_EQ(service.WriteBlob("blob", written.data(), written.size()), ESP_OK);
+
+        std::array<uint8_t, 2> small{};
+        size_t length = small.size();
+        EXPECT_EQ(service.ReadBlob("blob", small.data(), length), ESP_ERR_NVS_INVALID_LENGTH);
+        EXPECT_EQ(length, written.size());
+        EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadOnly);
+
+        std::array<uint8_t, 4> full{};
+        length = full.size();
+        EXPECT_EQ(service.ReadBlob("blob", full.data(), length), ESP_OK);
+        EXPECT_EQ(full, written);
+        EXPECT_EQ(length, written.size());
+        EXPECT_EQ(nvs.lastMode, TestableNvs::ReadWriteMode::ReadOnly);
+    }
+
+    TEST_F(NvsTest, EraseAndLifecycleOperationsSucceedThroughInterface)
+    {
+        EXPECT_EQ(service.WriteString("key", "value"), ESP_OK);
+        EXPECT_EQ(service.EraseKey("key"), ESP_OK);
+        EXPECT_TRUE(nvs.value.empty());
+        EXPECT_EQ(service.EraseNamespace(), ESP_OK);
+        EXPECT_EQ(service.Close(), ESP_OK);
+        EXPECT_EQ(service.CommitAndClose(), ESP_OK);
+    }
+
     TEST(WindowsNvsTest, PersistsTypedValuesAndReportsBlobLengthErrors)
     {
         M90::UnitTests::TestAssert assertion;
@@ -280,8 +341,14 @@ namespace M80::NvsTests
         uint32_t value32 = 0;
         EXPECT_EQ(nvs.ReadString("text", text), ESP_OK);
         EXPECT_EQ(text, "value");
+        ASSERT_EQ(nvs.WriteString("text", "overwritten"), ESP_OK);
+        EXPECT_EQ(nvs.ReadString("text", text), ESP_OK);
+        EXPECT_EQ(text, "overwritten");
         EXPECT_EQ(nvs.ReadString("missing", text), ESP_ERR_NVS_NOT_FOUND);
         EXPECT_TRUE(text.empty());
+        EXPECT_EQ(nvs.ReadUint8("missingNumeric", value8), ESP_ERR_NVS_NOT_FOUND);
+        EXPECT_EQ(nvs.ReadUint16("missingNumeric", value16), ESP_ERR_NVS_NOT_FOUND);
+        EXPECT_EQ(nvs.ReadUint32("missingNumeric", value32), ESP_ERR_NVS_NOT_FOUND);
         ASSERT_EQ(nvs.WriteString("empty", ""), ESP_OK);
         EXPECT_EQ(nvs.ReadString("empty", text), ESP_OK);
         EXPECT_TRUE(text.empty());

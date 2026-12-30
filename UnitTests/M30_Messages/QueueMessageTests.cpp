@@ -6,12 +6,15 @@
 #include "M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "M30_Messages/I2c/I2cInputQueue.hpp"
 #include "M30_Messages/I2c/I2cOutputQueue.hpp"
+#include "M30_Messages/I2s/I2sInputQueue.hpp"
+#include "M30_Messages/I2s/I2sOutputQueue.hpp"
 #include "M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "M30_Messages/Spi/SpiInputQueue.hpp"
 #include "M30_Messages/Spi/SpiOutputQueue.hpp"
 
+#include <array>
 #include <vector>
 
 namespace
@@ -201,6 +204,47 @@ namespace
         CHECK_EQ(DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH, 255);
     }
 
+    TEST(M30QueueMessages, I2sInputQueueSamplesRecordedMessageRoundTrip)
+    {
+        using Message = I2sInputQueue::Message;
+        std::array<int16_t, 4> samples = { 1, -2, 3, -4 };
+        Message message;
+        message.type = Message::EType::SamplesRecorded;
+        message.samplesRecorded.buffer = samples.data();
+        message.samplesRecorded.length = samples.size();
+        message.samplesRecorded.deviceId = M30::Types::EI2sDeviceId::Microphone;
+
+        CHECK(message.type == Message::EType::SamplesRecorded);
+        CHECK(message.samplesRecorded.buffer == samples.data());
+        CHECK_EQ(message.samplesRecorded.length, samples.size());
+        CHECK(message.samplesRecorded.deviceId == M30::Types::EI2sDeviceId::Microphone);
+    }
+
+    TEST(M30QueueMessages, I2sOutputQueuePlaySamplesAndPlayWavFileMessages)
+    {
+        using Message = I2sOutputQueue::Message;
+        const std::array<int16_t, 2> samples = { 10, -10 };
+
+        Message playSamplesMessage;
+        playSamplesMessage.type = Message::EType::PlaySamples;
+        playSamplesMessage.playSamples.buffer = samples.data();
+        playSamplesMessage.playSamples.length = samples.size();
+        playSamplesMessage.playSamples.deviceId = M30::Types::EI2sDeviceId::Dac;
+        CHECK(playSamplesMessage.type == Message::EType::PlaySamples);
+        CHECK(playSamplesMessage.playSamples.buffer == samples.data());
+        CHECK_EQ(playSamplesMessage.playSamples.length, samples.size());
+        CHECK(playSamplesMessage.playSamples.deviceId == M30::Types::EI2sDeviceId::Dac);
+
+        const char fileName[] = "test.wav";
+        Message playWavFileMessage;
+        playWavFileMessage.type = Message::EType::PlayWavFile;
+        playWavFileMessage.playWavFile.filename = fileName;
+        playWavFileMessage.playWavFile.stream = true;
+        CHECK(playWavFileMessage.type == Message::EType::PlayWavFile);
+        CHECK(playWavFileMessage.playWavFile.filename == fileName);
+        CHECK(playWavFileMessage.playWavFile.stream);
+    }
+
     TEST(M30QueueMessages, AllQueueMessageItemSizesMatchMessageTypes)
     {
         CHECK_EQ(M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE,
@@ -209,6 +253,10 @@ namespace
             static_cast<uint32_t>(sizeof(M30::I2c::I2cInputQueue::Message)));
         CHECK_EQ(M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_ITEM_SIZE,
             static_cast<uint32_t>(sizeof(M30::I2c::I2cOutputQueue::Message)));
+        CHECK_EQ(I2sInputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(I2sInputQueue::Message)));
+        CHECK_EQ(I2sOutputQueue::MESSAGE_QUEUE_ITEM_SIZE,
+            static_cast<uint32_t>(sizeof(I2sOutputQueue::Message)));
         CHECK_EQ(M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_ITEM_SIZE,
             static_cast<uint32_t>(sizeof(M30::LedStrips::LedStripsQueue::Message)));
         CHECK_EQ(M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_ITEM_SIZE,
@@ -227,6 +275,8 @@ namespace
         CHECK(M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH > 0);
+        CHECK(I2sInputQueue::MESSAGE_QUEUE_LENGTH > 0);
+        CHECK(I2sOutputQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH > 0);
         CHECK(M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH > 0);

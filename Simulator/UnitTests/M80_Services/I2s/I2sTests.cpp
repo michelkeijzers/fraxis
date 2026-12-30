@@ -56,4 +56,40 @@ namespace M80::I2sTests
         EXPECT_EQ(samples[0], 11);
         EXPECT_EQ(samples[1], 12);
     }
+
+    TEST(I2sServiceTest, ReadBeforeStartAndAfterStopReturnsNoSamples)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::II2sService& i2s = implementation;
+        implementation.SetInputData({ 1, 2 });
+        std::array<int16_t, 2> samples{ 7, 9 };
+
+        EXPECT_EQ(i2s.Read(0, samples.data(), sizeof(samples), 0), 0U);
+        EXPECT_EQ(samples[0], 7);
+        EXPECT_EQ(samples[1], 9);
+
+        EXPECT_TRUE(i2s.Start(0));
+        EXPECT_EQ(i2s.Read(0, samples.data(), sizeof(samples), 0), sizeof(samples));
+        EXPECT_EQ(samples[0], 1);
+        EXPECT_EQ(samples[1], 2);
+
+        EXPECT_TRUE(i2s.Stop(0));
+        implementation.SetInputData({ 3, 4 });
+        EXPECT_EQ(i2s.Read(0, samples.data(), sizeof(samples), 0), 0U);
+        EXPECT_EQ(samples[0], 1);
+        EXPECT_EQ(samples[1], 2);
+    }
+
+    TEST(I2sServiceTest, WriteReturnsRequestedLengthAndClockCanBeChanged)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::II2sService& i2s = implementation;
+        const std::array<int16_t, 3> samples{ 1, 2, 3 };
+
+        EXPECT_EQ(i2s.Write(0, samples.data(), sizeof(samples), 0), sizeof(samples));
+        EXPECT_TRUE(i2s.SetClock(0, 44'100));
+        EXPECT_TRUE(i2s.ParamConfig(0, 16, 0, 39, 18, 44'100, 16, 2));
+    }
 }

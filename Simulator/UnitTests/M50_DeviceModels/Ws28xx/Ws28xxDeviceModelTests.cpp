@@ -7,6 +7,7 @@
 #include "../../../../main/M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
 #include "../../../../main/M50_DeviceModels/Ws28xx/GrbBufferFiller.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
+#include "../../../../main/M90_Utilities/Assert/Assert.hpp"
 #include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include <array>
 #include <vector>
@@ -105,5 +106,45 @@ namespace M50::Ws28xxTests
         std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> emptyOutput;
         emptyModel.FillGrbBufferToSend(emptyOutput);
         EXPECT_TRUE(emptyOutput.empty());
+    }
+
+    TEST_F(Ws28xxDeviceModelTest, ComparesRgbStructsByValue)
+    {
+        using RgbStruct = M50::Ws28xx::IWs28xxDeviceModel::RgbStruct;
+        const RgbStruct first{ 10, 20, 30 };
+        EXPECT_TRUE(M50::Ws28xx::Ws28xxDeviceModel::IsRgbEqual(
+            first, RgbStruct{ 10, 20, 30 }));
+        EXPECT_FALSE(M50::Ws28xx::Ws28xxDeviceModel::IsRgbEqual(
+            first, RgbStruct{ 10, 20, 31 }));
+    }
+
+    TEST_F(Ws28xxDeviceModelTest, RejectsUseBeforeInitialization)
+    {
+        M90::Assert::Assert strictAssertion{ log };
+        M90::String::StringUtilities strictStrings{ strictAssertion };
+        M50::Ws28xx::Ws28xxDeviceModel implementation{
+            1, 60, strictAssertion, log, strictStrings };
+        M50::Ws28xx::IWs28xxDeviceModel& model = implementation;
+
+        EXPECT_EQ(model.GetLeds(), nullptr);
+        EXPECT_DEATH(model.SetBrightness(10), ".*");
+        EXPECT_DEATH(model.SetPixel(0, 1, 2, 3), ".*");
+        std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> output(1);
+        EXPECT_DEATH(model.FillGrbBufferToSend(output), ".*");
+    }
+
+    TEST_F(Ws28xxDeviceModelTest, RejectsBrightnessAboveHundredWhenSendingFrame)
+    {
+        M90::Assert::Assert strictAssertion{ log };
+        M90::String::StringUtilities strictStrings{ strictAssertion };
+        M50::Ws28xx::Ws28xxDeviceModel implementation{
+            1, 60, strictAssertion, log, strictStrings };
+        M50::Ws28xx::IWs28xxDeviceModel& model = implementation;
+        implementation.Initialize();
+
+        model.SetBrightness(101);
+        model.SetFrameReady();
+        std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> output(1);
+        EXPECT_DEATH(model.FillGrbBufferToSend(output), ".*");
     }
 }

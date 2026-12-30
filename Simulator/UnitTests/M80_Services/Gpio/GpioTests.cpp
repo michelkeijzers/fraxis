@@ -6,6 +6,7 @@
 #include "../../../../main/M80_Services/GpioService/GpioService.hpp"
 #include "../../../../main/M80_Services/GpioService/IGpioService.hpp"
 #include "../../../../main/M80_Services/GpioService/WindowsGpioService.hpp"
+#include "../../../../main/M00_System/DeviceSettings.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::GpioTests
@@ -62,5 +63,26 @@ namespace M80::GpioTests
         EXPECT_EQ(gpio.InstallIsrService(), ESP_OK);
         EXPECT_EQ(gpio.AddMcp23017InterruptHandler(4, nullptr, nullptr), ESP_OK);
         gpio.DelayUs(25);
+    }
+
+    TEST(GpioTest, WindowsImplementationHandlesTm1637PanelPins)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::GpioService::WindowsGpioService implementation{ assertion };
+        M80::GpioService::IGpioService& gpio = implementation;
+
+        EXPECT_EQ(gpio.SetLevel(M00::DeviceSettings::PIN_TM1637_CENTRAL_PANEL_DATA, true), ESP_OK);
+        EXPECT_EQ(gpio.SetLevel(M00::DeviceSettings::PIN_TM1637_PLAYER_1_DATA, false), ESP_OK);
+        EXPECT_EQ(gpio.SetLevel(M00::DeviceSettings::PIN_TM1637_PLAYER_2_DATA, true), ESP_OK);
+        EXPECT_EQ(gpio.SetLevel(255, true), ESP_OK);
+        gpio.DelayUs(0);
+    }
+
+    TEST(GpioTest, ExposesServiceAssert)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::GpioService::WindowsGpioService implementation{ assertion };
+
+        EXPECT_EQ(&implementation.GetAssert(), &assertion);
     }
 }
