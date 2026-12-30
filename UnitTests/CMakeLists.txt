@@ -6,11 +6,27 @@
 cmake_minimum_required(VERSION 3.16)
 project(fraxis_unit_tests CXX)
 
+option(FRAXIS_BUILD_M20_M27_TESTS "Build host tests for M20 and M27" OFF)
+option(FRAXIS_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(MAIN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../main)
+set(SIMULATOR_UNIT_TESTS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../Simulator/UnitTests)
+
+if(FRAXIS_ENABLE_SANITIZERS)
+    if(MSVC)
+        message(FATAL_ERROR "Sanitizers are not supported with MSVC in this project")
+    endif()
+    add_compile_options(
+        -fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -fno-sanitize-recover=undefined
+    )
+    add_link_options(-fsanitize=address,undefined)
+endif()
 
 # Production sources that are platform independent and can run on the host.
 # ESP-IDF bound sources (Esp* implementations, FreeRTOS based tasks, Log which
@@ -124,4 +140,112 @@ endforeach()
 list(LENGTH REGISTERED_TESTS registered_test_count)
 if(registered_test_count EQUAL 0)
     message(FATAL_ERROR "No unit tests were found in TEST_SOURCES")
+endif()
+
+if(FRAXIS_BUILD_M20_M27_TESTS)
+    find_package(GTest REQUIRED)
+
+    set(M20_M27_PRODUCTION_SOURCES
+        "${MAIN_DIR}/M20_Applications/ApplicationArena.cpp"
+        "${MAIN_DIR}/M20_Applications/ApplicationsFactory.cpp"
+        "${MAIN_DIR}/M20_Applications/ApplicationsManager.cpp"
+        "${MAIN_DIR}/M20_Applications/ApplicationsTask.cpp"
+        "${MAIN_DIR}/M20_Applications/Applications/Application.cpp"
+        "${MAIN_DIR}/M20_Applications/Applications/ApplicationsInfo.cpp"
+        "${MAIN_DIR}/M20_Applications/Applications/IApplication.cpp"
+        "${MAIN_DIR}/M20_Applications/Applications/Send.cpp"
+        "${MAIN_DIR}/M20_Applications/Games/Game.cpp"
+        "${MAIN_DIR}/M20_Applications/Games/Highscore.cpp"
+        "${MAIN_DIR}/M20_Applications/Games/Highscores.cpp"
+        "${MAIN_DIR}/M20_Applications/IEventListener.cpp"
+        "${MAIN_DIR}/M20_Applications/IoStates/ButtonState.cpp"
+        "${MAIN_DIR}/M20_Applications/IoStates/IoStates.cpp"
+        "${MAIN_DIR}/M20_Applications/IoStates/JoystickState.cpp"
+        "${MAIN_DIR}/M20_Applications/Nvs/NvsApplicationsInfo.cpp"
+        "${MAIN_DIR}/M20_Applications/Nvs/NvsSettings.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/I2cInputQueueReader.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/I2cOutputQueueWriter.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/LedStripsQueueWriter.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/PassiveBuzzerQueueWriter.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/QueueWriters.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/SevenSegmentsDisplaysQueueWriter.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/SpiInputQueueReader.cpp"
+        "${MAIN_DIR}/M20_Applications/Queues/SpiOutputQueueWriter.cpp"
+        "${MAIN_DIR}/M20_Applications/Utilities/Utility.cpp"
+        "${MAIN_DIR}/M21_Games/Pong/Pong.cpp"
+        "${MAIN_DIR}/M24_Utilities/AutoRun/AutoRun.cpp"
+        "${MAIN_DIR}/M27_Menu/MenuApplication.cpp"
+        "${MAIN_DIR}/M27_Menu/Renderer/Renderer.cpp"
+        "${MAIN_DIR}/M27_Menu/Renderer/StatesRenderer.cpp"
+        "${MAIN_DIR}/M27_Menu/States/ApplicationModesStates.cpp"
+        "${MAIN_DIR}/M27_Menu/States/ApplicationSelectionStates.cpp"
+        "${MAIN_DIR}/M27_Menu/States/HighscoresStates.cpp"
+        "${MAIN_DIR}/M27_Menu/States/SettingsStates.cpp"
+        "${MAIN_DIR}/M27_Menu/States/States.cpp"
+        "${MAIN_DIR}/M80_Services/RandomService/RandomService.cpp"
+        "${MAIN_DIR}/M90_Utilities/Task/Task.cpp"
+    )
+
+    set(M20_M27_TEST_SOURCES
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationArenaTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationsManagerTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationsFactoryTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationsTaskTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Applications/ApplicationTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Applications/ApplicationsInfoTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Applications/SendTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Games/HighscoreTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/IoStates/IoStatesTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Nvs/NvsApplicationsInfoTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Nvs/NvsSettingsTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/I2cInputQueueReaderTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/QueueWriterTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/MenuApplicationTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/RendererTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/StatesRendererTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/ApplicationModesStatesTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/ApplicationSelectionStatesTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/SettingsStatesTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/StatesTests.cpp"
+    )
+
+    add_executable(fraxis_m20_m27_tests
+        ${PRODUCTION_SOURCES}
+        ${M20_M27_PRODUCTION_SOURCES}
+        ${M20_M27_TEST_SOURCES}
+    )
+
+    target_include_directories(fraxis_m20_m27_tests PRIVATE
+        "${MAIN_DIR}"
+        "${SIMULATOR_UNIT_TESTS_DIR}"
+    )
+
+    target_link_libraries(fraxis_m20_m27_tests PRIVATE GTest::gtest_main)
+
+    if(MSVC)
+        target_compile_options(fraxis_m20_m27_tests PRIVATE /W4)
+    else()
+        target_compile_options(fraxis_m20_m27_tests PRIVATE -Wall -Wextra)
+    endif()
+
+    set(M20_M27_REGISTERED_TESTS)
+    foreach(test_source IN LISTS M20_M27_TEST_SOURCES)
+        file(STRINGS "${test_source}" test_lines
+            REGEX "^[ \\t]*TEST\\([ \\t]*[A-Za-z0-9_]+[ \\t]*,[ \\t]*[A-Za-z0-9_]+[ \\t]*\\)")
+        foreach(test_line IN LISTS test_lines)
+            if(test_line MATCHES "TEST\\([ \\t]*([A-Za-z0-9_]+)[ \\t]*,[ \\t]*([A-Za-z0-9_]+)[ \\t]*\\)")
+                set(test_full_name "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
+                set(ctest_name "M20M27.${test_full_name}")
+                add_test(NAME "${ctest_name}"
+                    COMMAND $<TARGET_FILE:fraxis_m20_m27_tests> "${test_full_name}")
+                set_tests_properties("${ctest_name}" PROPERTIES LABELS "m20_m27")
+                list(APPEND M20_M27_REGISTERED_TESTS "${test_full_name}")
+            endif()
+        endforeach()
+    endforeach()
+
+    list(LENGTH M20_M27_REGISTERED_TESTS m20_m27_test_count)
+    if(m20_m27_test_count EQUAL 0)
+        message(FATAL_ERROR "No M20 or M27 unit tests were found")
+    endif()
 endif()
