@@ -7,7 +7,10 @@
 #include "../../../../main/M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../../../main/M81_RtosServices/RtosQueue/WindowsRtosQueue.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
+#include <atomic>
+#include <chrono>
 #include <cstdint>
+#include <thread>
 
 namespace M81::RtosQueueTests
 {
@@ -101,5 +104,27 @@ namespace M81::RtosQueueTests
         uint32_t item = 0;
         EXPECT_FALSE(queue.Receive(&item, 1));
         EXPECT_FALSE(queue.Peek(&item, 1));
+    }
+
+    TEST_F(RtosQueueTest, ReceiveWakesSenderWaitingForSpace)
+    {
+        const uint32_t values[Capacity] = { 1u, 2u, 3u };
+        for (const uint32_t value : values)
+        {
+            ASSERT_TRUE(queue.Send(&value, 0));
+        }
+
+        const uint32_t extra = 4u;
+        std::atomic<bool> sendResult{ false };
+        std::thread sender([&] { sendResult = queue.Send(&extra, 1000); });
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+
+        uint32_t received = 0;
+        ASSERT_TRUE(queue.Receive(&received, 0));
+        EXPECT_EQ(received, 1u);
+        sender.join();
+
+        EXPECT_TRUE(sendResult.load());
+        EXPECT_EQ(queue.MessagesWaiting(), Capacity);
     }
 }

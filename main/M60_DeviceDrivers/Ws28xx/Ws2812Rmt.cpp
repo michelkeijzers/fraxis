@@ -118,9 +118,10 @@ namespace M60::Ws28xx
 
     void Ws2812Rmt::WaitUntilDone()
     {
+        constexpr uint32_t RMT_TX_TIMEOUT_MS = 100;
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask,
-            _rmtService.TxWaitAllDone(_rmtChannel),
+            _rmtService.TxWaitAllDone(_rmtChannel, RMT_TX_TIMEOUT_MS),
             ESP_OK,
             "Failed to wait for transmission to complete");
     }

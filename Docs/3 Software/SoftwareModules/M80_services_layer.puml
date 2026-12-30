@@ -279,7 +279,7 @@ package "Rmt Package" as RmtPackage
         + NewSimpleEncoder() : bool <<pure virtual>>
         + Transmit(
             const void* payload, \n size_t payload_bytes) : bool <<pure virtual>>
-        + TxWaitAllDone() : bool <<pure virtual>>
+        + TxWaitAllDone(uint8_t channel, uint32_t timeoutInMs) : esp_err_t <<pure virtual>>
     }
 
     class EspRmt
@@ -292,7 +292,7 @@ package "Rmt Package" as RmtPackage
         - NewSimpleEncoder()
         - Transmit(
             const void* payload, \n size_t payload_bytes) 
-        - TxWaitAllDone()
+        - TxWaitAllDone(uint8_t channel, uint32_t timeoutInMs)
         - rmt_channel_handle_t _channel
         - rmt_encoder_handle_t _encoder
     }

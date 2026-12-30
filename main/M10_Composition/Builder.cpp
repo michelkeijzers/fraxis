@@ -35,7 +35,28 @@
 #include "PassiveBuzzer/PassiveBuzzerTaskBuilder.hpp"
 #include "SevenSegmentsDisplays/SevenSegmentsDisplaysTaskBuilder.hpp"
 #include "Spi/SpiTaskBuilder.hpp"
+#ifdef ESP_PLATFORM
+#include "esp_system.h"
+#else
+#include <cstdlib>
+#endif
 #include <memory>
+
+namespace
+{
+    void RecoverTimedOutTask(M30::Types::ETaskId taskId)
+    {
+        (void)taskId;
+#ifdef ESP_PLATFORM
+        // Restart the device so a stuck task cannot block the system.
+        esp_restart();
+#else
+        // Stop the simulator, as an assert does, so a stuck task cannot
+        // block it.
+        std::abort();
+#endif
+    }
+}
 
 namespace M80::RandomService
 {
@@ -87,6 +108,11 @@ namespace M10
         return *_context;
     }
 
+    M00::WatchDog::RecoveryAction Builder::GetWatchDogRecoveryAction() const
+    {
+        return RecoverTimedOutTask;
+    }
+
     /// @brief Builds all (most) instances used.
     /// @remarks The build order is not the same as the module numbers. The
     /// build order is
@@ -133,7 +159,8 @@ namespace M10
             assert, 
             log,
             stringUtilities, 
-            timeUtilities);
+            timeUtilities,
+            GetWatchDogRecoveryAction());
 
         I2cTaskBuilder i2cTaskBuilder;
         i2cTaskBuilder.Build(

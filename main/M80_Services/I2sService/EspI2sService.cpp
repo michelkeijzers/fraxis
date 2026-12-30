@@ -7,6 +7,27 @@
 
 #include "EspI2sService.hpp"
 #include "driver/i2s.h"
+#include "freertos/FreeRTOS.h"
+
+namespace
+{
+    TickType_t ToTicks(uint32_t timeoutInMs)
+    {
+        constexpr TickType_t MAX_FINITE_TICKS =
+            static_cast<TickType_t>(portMAX_DELAY - 1);
+        uint64_t ticks = (static_cast<uint64_t>(timeoutInMs) *
+            static_cast<uint64_t>(configTICK_RATE_HZ)) / 1000U;
+        if (ticks > MAX_FINITE_TICKS)
+        {
+            ticks = MAX_FINITE_TICKS;
+        }
+        if ((timeoutInMs > 0U) && (ticks == 0U))
+        {
+            ticks = 1U;
+        }
+        return static_cast<TickType_t>(ticks);
+    }
+}
 
 namespace M80::I2sService
 {
@@ -88,8 +109,8 @@ namespace M80::I2sService
         i2s_port_t i2sPort = static_cast<i2s_port_t>(port);
         size_t bytesRead = 0;
 
-        constexpr TickType_t infiniteWait = static_cast<TickType_t>(-1);
-        esp_err_t result = i2s_read(i2sPort, buffer, length,& bytesRead, infiniteWait);
+        const TickType_t ticksToWait = ToTicks(timeoutInMs);
+        esp_err_t result = i2s_read(i2sPort, buffer, length, &bytesRead, ticksToWait);
         if (result != ESP_OK)
         {
             return 0;
@@ -106,8 +127,8 @@ namespace M80::I2sService
         i2s_port_t i2sPort = static_cast<i2s_port_t>(port);
         size_t bytesWritten = 0;
 
-        constexpr TickType_t infiniteWait = static_cast<TickType_t>(-1);
-        esp_err_t result = i2s_write(i2sPort, buffer, length,& bytesWritten, infiniteWait);
+        const TickType_t ticksToWait = ToTicks(timeoutInMs);
+        esp_err_t result = i2s_write(i2sPort, buffer, length, &bytesWritten, ticksToWait);
 
         if (result != ESP_OK)
         {

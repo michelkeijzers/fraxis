@@ -6,6 +6,7 @@
 #pragma once
 
 #include "Context.hpp"
+#include "../M00_System/WatchDog.hpp"
 #include <memory>
 
 namespace M00
@@ -111,6 +112,8 @@ namespace M10
         virtual void BuildUtilitiesContext();
 
         virtual void BuildServicesContext() = 0;
+
+        virtual M00::WatchDog::RecoveryAction GetWatchDogRecoveryAction() const;
 
     private:
         std::unique_ptr<Context> _context;

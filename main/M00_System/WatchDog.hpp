@@ -29,6 +29,8 @@ namespace M00
     class WatchDog
     {
     public:
+        using RecoveryAction = void (*)(M30::Types::ETaskId);
+
         const static std::chrono::microseconds APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US;
     
         const static std::chrono::microseconds DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US;
@@ -46,7 +48,8 @@ namespace M00
         WatchDog(
             DiagnosticsManager& diagnosticsManager,
             M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
-            M90::Time::ITimeUtilities& timeUtilities);
+            M90::Time::ITimeUtilities& timeUtilities,
+            RecoveryAction recoveryAction = nullptr);
 
         WatchDog(
             const WatchDog&) = delete;
@@ -74,11 +77,18 @@ namespace M00
         void CheckTimeouts();
 
     private:
+        void ReportTimeout(
+            M30::Types::ETaskId taskId,
+            std::chrono::microseconds currentTime,
+            const char* message);
+
         DiagnosticsManager& _diagnosticsManager;   
 
         M00::Queues::DiagnosticsQueueWriter& _diagnosticsQueueWriter;
 
         M90::Time::ITimeUtilities& _timeUtilities;
+
+        RecoveryAction _recoveryAction;
 
         std::chrono::microseconds _lastApplicationsTaskHeartBeatTimeStamp;
     

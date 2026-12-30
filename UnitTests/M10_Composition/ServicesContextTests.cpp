@@ -217,7 +217,7 @@ namespace
             return ESP_OK;
         }
 
-        esp_err_t TxWaitAllDone(uint8_t) override { return ESP_OK; }
+        esp_err_t TxWaitAllDone(uint8_t, uint32_t) override { return ESP_OK; }
     };
 
     class FakeRandomService final : public M80::RandomService::IRandomService

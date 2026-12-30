@@ -5,10 +5,8 @@
 
 #pragma once
 
-namespace M00
-{
-class WatchDog;
-}
+#include "../../M00_System/WatchDog.hpp"
+
 namespace M10::Diagnostics
 {
     class DiagnosticsContext;
@@ -55,7 +53,8 @@ namespace M10::Diagnostics
             DiagnosticsContext& context,
             M90::Assert::IAssert& assert, M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
-            M90::Time::ITimeUtilities& timeUtilities);
+            M90::Time::ITimeUtilities& timeUtilities,
+            M00::WatchDog::RecoveryAction recoveryAction);
 
     private:
         void CreateTask(

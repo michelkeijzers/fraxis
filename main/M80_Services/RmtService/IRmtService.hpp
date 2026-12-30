@@ -42,6 +42,8 @@ namespace M80::RmtService
             const void* payload, // NOSONAR S5008: TODO: void* to more useful
             size_t payload_bytes) = 0;
 
-        virtual esp_err_t TxWaitAllDone(uint8_t channel) = 0;
+        virtual esp_err_t TxWaitAllDone(
+            uint8_t channel,
+            uint32_t timeoutInMs) = 0;
     };
 }

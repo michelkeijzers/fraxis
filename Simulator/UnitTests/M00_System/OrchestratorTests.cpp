@@ -31,6 +31,13 @@ namespace M00::OrchestratorTests
 {
     namespace
     {
+        std::vector<M30::Types::ETaskId> recoveredTasks;
+
+        void RecordRecovery(M30::Types::ETaskId taskId)
+        {
+            recoveredTasks.push_back(taskId);
+        }
+
         class TestRtosTask final : public M81::RtosTask::IRtosTask
         {
         public:
@@ -326,6 +333,11 @@ namespace M00::OrchestratorTests
                 nvsService = nvs.get();
                 services.SetNvs(std::move(nvs));
             }
+
+            M00::WatchDog::RecoveryAction GetWatchDogRecoveryAction() const override
+            {
+                return RecordRecovery;
+            }
         };
 
         std::vector<std::string> ExpectedStartOrder()
@@ -391,12 +403,15 @@ namespace M00::OrchestratorTests
         const size_t entriesBefore = builder.log->entryNames.size();
         const size_t exitsBefore = builder.log->exitNames.size();
         builder.strings->copiedTexts.clear();
+        recoveredTasks.clear();
 
         builder.timeUtilities->now = std::chrono::microseconds{ 5'000'000 };
         auto& watchDog = builder.GetContext().GetDiagnosticsContext().GetWatchDog();
         watchDog.CheckTimeouts();
         ASSERT_EQ(builder.strings->copiedTexts.size(), 7U);
+        EXPECT_EQ(recoveredTasks.size(), 7U);
         builder.strings->copiedTexts.clear();
+        recoveredTasks.clear();
 
         orchestrator.StartTasks();
 
@@ -433,5 +448,7 @@ namespace M00::OrchestratorTests
         ASSERT_EQ(builder.strings->copiedTexts.size(), 1U);
         EXPECT_EQ(builder.strings->copiedTexts[0],
             "LedStripsTask heartbeat timeout");
+        ASSERT_EQ(recoveredTasks.size(), 1U);
+        EXPECT_EQ(recoveredTasks[0], M30::Types::ETaskId::LedStripsTask);
     }
 }

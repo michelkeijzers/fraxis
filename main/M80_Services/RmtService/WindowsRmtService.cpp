@@ -53,7 +53,9 @@ namespace M80::RmtService
         return ESP_OK;
     }
 
-    esp_err_t WindowsRmtService::TxWaitAllDone(uint8_t /* channel */)
+    esp_err_t WindowsRmtService::TxWaitAllDone(
+        uint8_t /* channel */,
+        uint32_t /* timeoutInMs */)
     {
         return ESP_OK;
     }
