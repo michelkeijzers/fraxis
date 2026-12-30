@@ -9,5 +9,7 @@ The idea is to be able to show demos, games and tools.
 
 # DOCUMENTATION
 
+The generated Doxygen documentation is published on GitHub Pages: https://michelkeijzers.github.io/fraxis/
+
 In the Docs folder, UML diagrams can be found.
 Also an extensive document (Fraxis.odt) shows the design decisions and more information about the project.
