@@ -4,49 +4,55 @@
 
 #include <gtest/gtest.h>
 #include "../../../../main/M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
-#include "../../../../main/M80_Services/Rmt/IRmt.hpp"
+#include "../../../../main/M80_Services/RmtService/IRmtService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M60::Ws28xxTests
 {
-    class MockRmt : public M80::Rmt::IRmt
+    class MockRmt : public M80::RmtService::IRmtService
     {
     public:
 
-        esp_err_t NewTxChannel(uint8_t gpio_num) override
+        esp_err_t DelEncoder(uint8_t channel) override
+        {
+            DelEncoderCallCount++;
+            LastChannel = channel;
+            return DelEncoderResult;
+        }
+
+        esp_err_t DelChannel(uint8_t channel) override
+        {
+            DelChannelCallCount++;
+            LastChannel = channel;
+            return DelChannelResult;
+        }
+
+        esp_err_t NewTxChannel(uint8_t channel, uint8_t gpio_num) override
         {
             NewTxChannelCallCount++;
+            LastChannel = channel;
             LastPin = gpio_num;
             return NewTxChannelResult;
         }
 
-        esp_err_t Enable() override
+        esp_err_t Enable(uint8_t channel) override
         {
             EnableCallCount++;
+            LastChannel = channel;
             return EnableResult;
         }
 
-        esp_err_t NewSimpleEncoder() override
+        esp_err_t NewSimpleEncoder(uint8_t channel) override
         {
             NewSimpleEncoderCallCount++;
+            LastChannel = channel;
             return NewSimpleEncoderResult;
         }
 
-        esp_err_t DelEncoder() override
-        {
-            DelEncoderCallCount++;
-            return DelEncoderResult;
-        }
-
-        esp_err_t DelChannel() override
-        {
-            DelChannelCallCount++;
-            return DelChannelResult;
-        }
-
-        esp_err_t Transmit(const void* symbol_buffer, size_t buffer_size) override
+        esp_err_t Transmit(uint8_t channel, const void* symbol_buffer, size_t buffer_size) override
         {
             TransmitCallCount++;
+            TransmitChannel = channel;
             LastBufferSize = buffer_size;
             if (symbol_buffer && buffer_size > 0)
             {
@@ -55,9 +61,10 @@ namespace M60::Ws28xxTests
             return TransmitResult;
         }
 
-        esp_err_t TxWaitAllDone() override
+        esp_err_t TxWaitAllDone(uint8_t channel) override
         {
             TxWaitAllDoneCallCount++;
+            LastChannel = channel;
             return TxWaitAllDoneResult;
         }
 
@@ -70,6 +77,8 @@ namespace M60::Ws28xxTests
         size_t TransmitCallCount = 0;
         size_t TxWaitAllDoneCallCount = 0;
 
+        uint8_t LastChannel = 0;
+        uint8_t TransmitChannel = 0;
         uint8_t LastPin = 0;
         size_t LastBufferSize = 0;
 
@@ -92,10 +101,11 @@ namespace M60::Ws28xxTests
     TEST_F(Ws2812RmtTest, Initialize_ConfiguresAndEnablesRmtChannel)
     {
         {
-            M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 8, mockRmt);
+            M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, 8, mockRmt);
             ledStrip.Initialize();
 
             EXPECT_EQ(mockRmt.NewTxChannelCallCount, 1U);
+            EXPECT_EQ(mockRmt.LastChannel, 2U);
             EXPECT_EQ(mockRmt.LastPin, 4U);
             EXPECT_EQ(mockRmt.EnableCallCount, 1U);
             EXPECT_EQ(mockRmt.NewSimpleEncoderCallCount, 1U);
@@ -103,6 +113,7 @@ namespace M60::Ws28xxTests
 
         EXPECT_EQ(mockRmt.DelEncoderCallCount, 1U);
         EXPECT_EQ(mockRmt.DelChannelCallCount, 1U);
+        EXPECT_EQ(mockRmt.LastChannel, 2U);
     }
 
 #ifndef ESP_PLATFORM
@@ -117,7 +128,7 @@ namespace M60::Ws28xxTests
 
     TEST_F(Ws2812RmtTest, Send_TransmitsEncodedSymbolsAndWaits)
     {
-        M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, mockRmt);
+        M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, 2, mockRmt);
         ledStrip.Initialize();
 
         // Sample GRB data for 2 LEDs (Green, Red, Blue)
@@ -129,6 +140,7 @@ namespace M60::Ws28xxTests
         ledStrip.Send(grbData);
 
         EXPECT_EQ(mockRmt.TransmitCallCount, 1U);
+        EXPECT_EQ(mockRmt.TransmitChannel, 2U);
         EXPECT_EQ(mockRmt.TxWaitAllDoneCallCount, 1U);
         // Expected buffer size: (2 LEDs * 24 bits + 1 reset symbol) * sizeof(rmt_symbol_word_t)
         size_t expectedSymbols = (2 * 24 + 1);

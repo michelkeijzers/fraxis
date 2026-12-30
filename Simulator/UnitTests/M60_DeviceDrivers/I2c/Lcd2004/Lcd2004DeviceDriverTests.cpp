@@ -6,7 +6,7 @@
 #include "../../../../../main/M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../../../../../main/M60_DeviceDrivers/I2c/II2cDeviceDriver.hpp"
 #include "../../../../../main/M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
-#include "../../../../../main/M80_Services/I2c/WindowsI2c.hpp"
+#include "../../../../../main/M80_Services/I2cService/II2cService.hpp"
 #include "../../../../../main/M90_Utilities/Container/ContainerUtilities.hpp"
 #include "../../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../../../../main/M81_RtosServices/RtosTask/IRtosTask.hpp"
@@ -15,6 +15,29 @@
 
 namespace M60::Lcd2004Tests
 {
+    class MockI2cService : public M80::I2cService::II2cService
+    {
+    public:
+        bool IsValidPort(uint8_t) override { return true; }
+        esp_err_t ParamConfig(uint8_t, uint8_t, uint8_t, uint32_t) override { return ESP_OK; }
+        esp_err_t DriverInstall(uint8_t) override { return ESP_OK; }
+        esp_err_t MasterWriteToDevice(
+            uint8_t, uint8_t, const uint8_t*, size_t, uint32_t) override { return ESP_OK; }
+        esp_err_t MasterReadFromDevice(
+            uint8_t, uint8_t, uint8_t*, size_t, uint32_t) override { return ESP_OK; }
+        void* CmdLinkCreate() override { return nullptr; }
+        void CmdLinkDelete(void*) override {}
+        esp_err_t MasterStart(void*) override { return ESP_OK; }
+        esp_err_t MasterWriteDeviceAddress(void*, uint8_t) override { return ESP_OK; }
+        esp_err_t MasterWriteRegisterAddress(void*, uint8_t) override { return ESP_OK; }
+        esp_err_t MasterWriteByte(void*, uint8_t) override { return ESP_OK; }
+        esp_err_t MasterReadByte(void*, uint8_t*) override { return ESP_OK; }
+        esp_err_t MasterWrite(void*, const uint8_t*, size_t) override { return ESP_OK; }
+        esp_err_t MasterRead(void*, uint8_t*, size_t) override { return ESP_OK; }
+        esp_err_t MasterStop(void*) override { return ESP_OK; }
+        esp_err_t MasterCmdBegin(uint8_t, void*, uint32_t) override { return ESP_OK; }
+    };
+
     class MockRtosTask : public M81::RtosTask::IRtosTask
     {
     public:
@@ -31,8 +54,8 @@ namespace M60::Lcd2004Tests
     class MockI2cDeviceDriver : public M60::I2c::II2cDeviceDriver
     {
     public:
-        explicit MockI2cDeviceDriver(M80::I2c::II2c& i2c) : i2cService(i2c) {}
-        M80::I2c::II2c& GetI2c() override { return i2cService; }
+        explicit MockI2cDeviceDriver(M80::I2cService::II2cService& i2c) : i2cService(i2c) {}
+        M80::I2cService::II2cService& GetI2c() override { return i2cService; }
         void Initialize() override {}
         void Read(uint8_t, uint8_t*, size_t) override {}
         void Write(uint8_t address, const uint8_t* data, size_t length) override
@@ -45,7 +68,7 @@ namespace M60::Lcd2004Tests
         void WriteRegister(uint8_t, uint8_t, uint8_t) override {}
         void WriteRegister(uint8_t, uint8_t, const uint8_t*, size_t) override {}
 
-        M80::I2c::II2c& i2cService;
+        M80::I2cService::II2cService& i2cService;
         std::vector<uint8_t> addresses;
         std::vector<std::vector<uint8_t>> writes;
     };
@@ -57,9 +80,8 @@ namespace M60::Lcd2004Tests
         M90::String::StringUtilities stringUtilities{ assertion };
         M90::Container::ContainerUtilities containerUtilities;
         M50::I2c::Lcd2004DeviceModel model{
-            assertion, log, containerUtilities, stringUtilities };
-        model.SetI2cAddress(0x27);
-        M80::I2c::WindowsI2c i2cService{ assertion };
+            0x27, assertion, log, containerUtilities, stringUtilities };
+        MockI2cService i2cService;
         MockI2cDeviceDriver i2cDriver{ i2cService };
         MockRtosTask rtosTask;
         M60::I2c::Lcd2004DeviceDriver implementation{
@@ -85,11 +107,10 @@ namespace M60::Lcd2004Tests
         M90::String::StringUtilities stringUtilities{ assertion };
         M90::Container::ContainerUtilities containerUtilities;
         M50::I2c::Lcd2004DeviceModel model{
-            assertion, log, containerUtilities, stringUtilities };
-        model.SetI2cAddress(0x27);
+            0x27, assertion, log, containerUtilities, stringUtilities };
         model.Initialize();
 
-        M80::I2c::WindowsI2c i2cService{ assertion };
+        MockI2cService i2cService;
         MockI2cDeviceDriver i2cDriver{ i2cService };
         MockRtosTask rtosTask;
         M60::I2c::Lcd2004DeviceDriver implementation{

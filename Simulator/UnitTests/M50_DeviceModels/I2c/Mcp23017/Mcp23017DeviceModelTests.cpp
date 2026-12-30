@@ -17,12 +17,11 @@ namespace M50::Mcp23017Tests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities strings{ assertion };
-        M50::I2c::Mcp23017DeviceModel implementation{ assertion, log, strings };
-        M50::I2c::IMcp23017DeviceModel& model = implementation;
         std::list<uint8_t> inputs{ 0, 7, 8, 15 };
+        M50::I2c::Mcp23017DeviceModel implementation{
+            0x20, inputs, assertion, log, strings };
+        M50::I2c::IMcp23017DeviceModel& model = implementation;
 
-        model.SetI2cAddress(0x20);
-        model.SetInputBits(inputs);
         implementation.Initialize();
 
         EXPECT_EQ(model.GetI2cAddress(), 0x20);
@@ -34,18 +33,16 @@ namespace M50::Mcp23017Tests
         EXPECT_TRUE(model.GetInputBit(15));
     }
 
-    TEST(Mcp23017DeviceModelTest, ReplacesInputMaskAndReportsUpdatedInputState)
+    TEST(Mcp23017DeviceModelTest, ReportsUpdatedInputStateForConfiguredInputPins)
     {
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities strings{ assertion };
-        M50::I2c::Mcp23017DeviceModel implementation{ assertion, log, strings };
+        std::list<uint8_t> inputs{ 3 };
+        M50::I2c::Mcp23017DeviceModel implementation{
+            0x20, inputs, assertion, log, strings };
         M50::I2c::IMcp23017DeviceModel& model = implementation;
-        std::list<uint8_t> firstInputs{ 2, 10 };
-        std::list<uint8_t> replacementInputs{ 3 };
 
-        model.SetInputBits(firstInputs);
-        model.SetInputBits(replacementInputs);
         implementation.Initialize();
         EXPECT_EQ(model.GetInputPinsMask(), 1U << 3);
         EXPECT_TRUE(model.GetInputBit(3));
@@ -61,10 +58,10 @@ namespace M50::Mcp23017Tests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities strings{ assertion };
-        M50::I2c::Mcp23017DeviceModel implementation{ assertion, log, strings };
-        M50::I2c::IMcp23017DeviceModel& model = implementation;
         std::list<uint8_t> inputs{ 1, 9 };
-        model.SetInputBits(inputs);
+        M50::I2c::Mcp23017DeviceModel implementation{
+            0x20, inputs, assertion, log, strings };
+        M50::I2c::IMcp23017DeviceModel& model = implementation;
         implementation.Initialize();
 
         EXPECT_FALSE(implementation.IsDirty());
@@ -84,9 +81,9 @@ namespace M50::Mcp23017Tests
         M90::UnitTests::TestLog log;
         M90::Assert::Assert assertion{ log };
         M90::String::StringUtilities strings{ assertion };
-        M50::I2c::Mcp23017DeviceModel model{ assertion, log, strings };
         std::list<uint8_t> inputs{ 2 };
-        model.SetInputBits(inputs);
+        M50::I2c::Mcp23017DeviceModel model{
+            0x20, inputs, assertion, log, strings };
         model.Initialize();
 
         EXPECT_DEATH((void)model.GetInputBit(1), ".*");

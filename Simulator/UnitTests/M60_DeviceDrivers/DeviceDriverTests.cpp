@@ -5,8 +5,8 @@
 #include "gtest/gtest.h"
 #include "../../../main/M60_DeviceDrivers/DeviceDriver.hpp"
 #include "../../../main/M50_DeviceModels/IDeviceModel.hpp"
-#include "../M90_Utilities/TestDoubles.hpp"
 #include "../../../main/M90_Utilities/String/StringUtilities.hpp"
+#include "../M90_Utilities/TestDoubles.hpp"
 
 namespace M60::Tests
 {
@@ -20,25 +20,25 @@ namespace M60::Tests
     {
     public:
         TestableDeviceDriver(
-            M90::Assert::IAssert& assertion, 
+            M50::IDeviceModel& deviceModel,
+            M90::Assert::IAssert& assertion,
             M90::String::IStringUtilities& utilities)
-        : M60::DeviceDriver(_deviceModel, assertion, utilities)
+        : M60::DeviceDriver(deviceModel, assertion, utilities)
         {}
 
         void Initialize() override { MarkInitialized(); }
-
-    private:
-        MockDeviceModel _deviceModel;
     };
 
     TEST(DeviceDriverTest, ImplementsDeviceDriverContract)
     {
+        MockDeviceModel deviceModel;
         M90::UnitTests::TestAssert assertion;
         M90::String::StringUtilities utilities{ assertion };
-        TestableDeviceDriver implementation{ assertion, utilities };
+        TestableDeviceDriver implementation{ deviceModel, assertion, utilities };
         M60::IDeviceDriver& driver = implementation;
 
         EXPECT_FALSE(driver.IsInitialized());
+        EXPECT_EQ(&driver.GetDeviceModel(), &deviceModel);
         EXPECT_EQ(&driver.GetAssert(), &assertion);
         EXPECT_EQ(&driver.GetStringUtilities(), &utilities);
         driver.Initialize();

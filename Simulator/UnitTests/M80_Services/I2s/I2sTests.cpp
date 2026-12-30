@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/I2s/WindowsI2sService.hpp"
-#include "../../../../main/M80_Services/I2s/II2sService.hpp"
+#include "../../../../main/M80_Services/I2sService/WindowsI2sService.hpp"
+#include "../../../../main/M80_Services/I2sService/II2sService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <array>
 
@@ -12,8 +12,8 @@ namespace M80::I2sTests
     TEST(I2sServiceTest, ConfiguresAndReadsSamplesThroughInterface)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2s::WindowsI2sService implementation{ assertion };
-        M80::I2s::II2sService& i2s = implementation;
+        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::II2sService& i2s = implementation;
 
         EXPECT_TRUE(i2s.ParamConfig(0, 1, 2, 3, 4, 16'000, 16, 1));
         EXPECT_TRUE(i2s.DriverInstall(0));
@@ -37,8 +37,8 @@ namespace M80::I2sTests
     TEST(I2sServiceTest, EmptyInputZeroLengthAndRestartAreHandled)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2s::WindowsI2sService implementation{ assertion };
-        M80::I2s::II2sService& i2s = implementation;
+        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::II2sService& i2s = implementation;
         std::array<int16_t, 2> samples{ 7, 9 };
 
         EXPECT_EQ(i2s.Read(0, samples.data(), sizeof(samples), 0), 0U);

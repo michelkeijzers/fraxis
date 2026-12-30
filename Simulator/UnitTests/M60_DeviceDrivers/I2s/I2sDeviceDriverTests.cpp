@@ -11,14 +11,13 @@
 #include "../../../../main/M60_DeviceDrivers/ITaskDeviceDriversDelegate.hpp"
 #include "../../../../main/M50_DeviceModels/I2s/Inmp1441/IInmp1441DeviceModel.hpp"
 #include "../../../../main/M50_DeviceModels/I2s/Max53987a/IMax53987aDeviceModel.hpp"
-#include "../../../../main/M80_Services/I2s/II2sService.hpp"
-#include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
+#include "../../../../main/M80_Services/I2sService/II2sService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <array>
 
 namespace M60::I2sTests
 {
-    class TestI2sService : public M80::I2s::II2sService
+    class TestI2sService : public M80::I2sService::II2sService
     {
     public:
         bool ParamConfig(uint8_t port, uint8_t bclk, uint8_t ws, uint8_t din, uint8_t dout,
@@ -63,9 +62,8 @@ namespace M60::I2sTests
     TEST(I2sDeviceDriverTest, ForwardsConfigurationAndAudioOperationsThroughInterfaces)
     {
         M90::UnitTests::TestAssert assertion;
-        M90::String::StringUtilities stringUtilities{ assertion };
         TestI2sService service;
-        M60::I2s::I2sDeviceDriver implementation{assertion};
+        M60::I2s::I2sDeviceDriver implementation{ assertion };
         M60::I2s::II2sDeviceDriver& driver = implementation;
         driver.SetI2s(service);
         driver.SetConfiguration(1, 2, 3, 4, 5, 48'000, 24, 2);
@@ -137,7 +135,7 @@ namespace M60::I2sTests
         M90::UnitTests::TestAssert assertion;
         TestInmp1441Model model;
         TestI2sService service;
-        M60::I2s::Inmp1441DeviceDriver implementation {model, assertion };
+        M60::I2s::Inmp1441DeviceDriver implementation{ model, assertion };
         M60::I2s::IInmp1441DeviceDriver& microphone = implementation;
         implementation.SetI2s(service);
         implementation.SetConfiguration(0, 1, 2, 3, 4, 16'000, 16, 1);
@@ -161,8 +159,9 @@ namespace M60::I2sTests
         M90::UnitTests::TestAssert assertion;
         TestI2sService service;
         TestMax53987aModel model;
-        M60::I2s::Max53987aDeviceDriver implementation { model, assertion };
+        M60::I2s::Max53987aDeviceDriver implementation{ model, assertion };
         M60::I2s::IMax53987aDeviceDriver& dac = implementation;
+        EXPECT_EQ(&dac, &implementation);
         implementation.SetI2s(service);
         implementation.SetConfiguration(1, 2, 3, 4, 5, 48'000, 16, 2);
         implementation.Initialize();

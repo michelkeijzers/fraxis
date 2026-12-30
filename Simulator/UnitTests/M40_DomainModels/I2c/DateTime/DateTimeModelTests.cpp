@@ -1,9 +1,9 @@
-// @file DateTimeTests.cpp
+// @file DateTimeModelTests.cpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../../main/M40_DomainModels/I2c/DateTime/DateTime.hpp"
+#include "../../../../../main/M40_DomainModels/I2c/DateTime/DateTimeDomainModel.hpp"
 #include "../../../../../main/M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../../../../main/M50_DeviceModels/I2c/Ds3231/IDs3231DeviceModel.hpp"
 #include "../../../../../main/M90_Utilities/Assert/Assert.hpp"
@@ -16,13 +16,12 @@ namespace M40::DateTimeTests
     {
     public:
         uint8_t GetI2cAddress() const override { return i2cAddress; }
-        void SetI2cAddress(uint8_t value) override { i2cAddress = value; }
-        Types::DateTimeStamp GetDateTime() override { return dateTime; }
-        void SetDateTime(const Types::DateTimeStamp value) override { dateTime = value; }
+        M30::Types::DateTimeStamp GetDateTime() override { return dateTime; }
+        void SetDateTime(const M30::Types::DateTimeStamp value) override { dateTime = value; }
         float GetTemperature() override { return temperature; }
 
         uint8_t i2cAddress = 0;
-        Types::DateTimeStamp dateTime{};
+        M30::Types::DateTimeStamp dateTime{};
         float temperature = 0.0f;
     };
 
@@ -33,9 +32,10 @@ namespace M40::DateTimeTests
         M90::String::StringUtilities strings{ assertion };
         M50::I2c::Ds3231DeviceModel deviceModel{ assertion, log, strings };
         TestDs3231DeviceModel ds3231DeviceModel;
-        M40::I2c::DateTime model{ ds3231DeviceModel, deviceModel, assertion, log };
+        M40::I2c::DateTimeDomainModel model{
+            deviceModel, ds3231DeviceModel, assertion, log };
 
-        const Types::DateTimeStamp expected{ 2026, 6, 17, 14, 35, 42, 3 };
+        const M30::Types::DateTimeStamp expected{ 2026, 6, 17, 14, 35, 42, 3 };
         model.SetDateTime(expected);
 
         EXPECT_EQ(&model.GetDs3231DeviceModel(), &ds3231DeviceModel);

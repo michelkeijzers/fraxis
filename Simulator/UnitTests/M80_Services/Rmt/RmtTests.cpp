@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/Rmt/WindowsRmt.hpp"
-#include "../../../../main/M80_Services/Rmt/IRmt.hpp"
+#include "../../../../main/M80_Services/RmtService/WindowsRmtService.hpp"
+#include "../../../../main/M80_Services/RmtService/IRmtService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <array>
 
@@ -13,16 +13,18 @@ namespace M80::RmtTests
     TEST(RmtServiceTest, WindowsImplementationSupportsFullLifecycle)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::Rmt::WindowsRmt implementation{ assertion };
-        M80::Rmt::IRmt& rmt = implementation;
+        M80::RmtService::WindowsRmtService implementation{ assertion };
+        M80::RmtService::IRmtService& rmt = implementation;
         const std::array<uint32_t, 2> payload{ 0x12345678, 0xABCDEF01 };
+        constexpr uint8_t channel = 0;
+        constexpr uint8_t pin = 38;
 
-        EXPECT_EQ(rmt.NewTxChannel(4), ESP_OK);
-        EXPECT_EQ(rmt.Enable(), ESP_OK);
-        EXPECT_EQ(rmt.NewSimpleEncoder(), ESP_OK);
-        EXPECT_EQ(rmt.Transmit(payload.data(), sizeof(payload)), ESP_OK);
-        EXPECT_EQ(rmt.TxWaitAllDone(), ESP_OK);
-        EXPECT_EQ(rmt.DelEncoder(), ESP_OK);
-        EXPECT_EQ(rmt.DelChannel(), ESP_OK);
+        EXPECT_EQ(rmt.NewTxChannel(channel, pin), ESP_OK);
+        EXPECT_EQ(rmt.Enable(channel), ESP_OK);
+        EXPECT_EQ(rmt.NewSimpleEncoder(channel), ESP_OK);
+        EXPECT_EQ(rmt.Transmit(channel, payload.data(), sizeof(payload)), ESP_OK);
+        EXPECT_EQ(rmt.TxWaitAllDone(channel), ESP_OK);
+        EXPECT_EQ(rmt.DelEncoder(channel), ESP_OK);
+        EXPECT_EQ(rmt.DelChannel(channel), ESP_OK);
     }
 }

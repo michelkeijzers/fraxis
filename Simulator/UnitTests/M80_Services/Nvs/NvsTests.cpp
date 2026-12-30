@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/Nvs/Nvs.hpp"
-#include "../../../../main/M80_Services/Nvs/INvs.hpp"
-#include "../../../../main/M80_Services/Nvs/WindowsNvs.hpp"
+#include "../../../../main/M80_Services/NvsService/NvsService.hpp"
+#include "../../../../main/M80_Services/NvsService/INvsService.hpp"
+#include "../../../../main/M80_Services/NvsService/WindowsNvsService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <algorithm>
 #include <array>
@@ -15,28 +15,29 @@
 
 namespace M80::NvsTests
 {
-    class TestableNvs : public M80::Nvs::Nvs {
+    class TestableNvs : public M80::NvsService::NvsService {
     public:
         explicit TestableNvs(M90::Assert::IAssert& assertion)
-            : M80::Nvs::Nvs(assertion)
+            : M80::NvsService::NvsService(assertion)
         {}
 
         // Expose the protected enum for unit testing
-        using ReadWriteMode = Nvs::EReadWriteMode;
+        using ReadWriteMode = M80::NvsService::NvsService::EReadWriteMode;
 
         // Expose protected methods for unit testing
-        using Nvs::Nvs::GetReadWriteMode;
-        using Nvs::SetReadWriteMode;
-        using Nvs::SetPartition;
-        using Nvs::SetNamespace;
-        using Nvs::GetPartition;
-        using Nvs::GetNamespace;
-        using Nvs::GoingFromReadOnlyToReadWrite;
+        using M80::NvsService::NvsService::GetReadWriteMode;
+        using M80::NvsService::NvsService::SetReadWriteMode;
+        using M80::NvsService::NvsService::SetPartition;
+        using M80::NvsService::NvsService::SetNamespace;
+        using M80::NvsService::NvsService::GetPartition;
+        using M80::NvsService::NvsService::GetNamespace;
+        using M80::NvsService::NvsService::GoingFromReadOnlyToReadWrite;
 
-        // Implement pure virtual methods from Nvs (stubs for testing)
+        // Implement pure virtual methods from NvsService (stubs for testing)
         esp_err_t FlashInit() override
         {
-            return flashInitResult;
+            ++flashInitCalls;
+            return (flashInitCalls == 1) ? flashInitResult : ESP_OK;
         }
 
         esp_err_t FlashErase() override
@@ -70,7 +71,7 @@ namespace M80::NvsTests
 
         esp_err_t CommitAndClose() override { return ESP_OK; }
 
-        // Add stubs for any other pure virtual methods your Nvs class defines:
+        // Add stubs for any other pure virtual methods your NvsService class defines:
         // Read/Write worker stubs...
         esp_err_t ReadStringWhileInReadOnlyMode(std::string_view, std::string& result) override
         {
@@ -141,6 +142,7 @@ namespace M80::NvsTests
         EReadWriteMode lastMode = EReadWriteMode::ReadOnly;
         esp_err_t flashInitResult = ESP_OK;
         esp_err_t flashEraseResult = ESP_OK;
+        size_t flashInitCalls = 0;
         size_t flashEraseCalls = 0;
         uint8_t uint8Value = 0;
         uint16_t uint16Value = 0;
@@ -153,14 +155,14 @@ namespace M80::NvsTests
     protected:
         M90::UnitTests::TestAssert assertion;
         TestableNvs nvs{ assertion };
-        M80::Nvs::INvs& service = nvs;
+        M80::NvsService::INvsService& service = nvs;
     };
 
-    class TestWindowsNvs : public M80::Nvs::WindowsNvs
+    class TestWindowsNvs : public M80::NvsService::WindowsNvsService
     {
     public:
-        using M80::Nvs::WindowsNvs::WindowsNvs;
-        using M80::Nvs::WindowsNvs::FlashErase;
+        using M80::NvsService::WindowsNvsService::WindowsNvsService;
+        using M80::NvsService::WindowsNvsService::FlashErase;
     };
 
     // Test initial default state
@@ -222,6 +224,7 @@ namespace M80::NvsTests
         nvs.flashInitResult = ESP_ERR_NVS_NO_FREE_PAGES;
         EXPECT_EQ(service.Initialize(), ESP_OK);
         EXPECT_EQ(nvs.flashEraseCalls, 1U);
+        EXPECT_EQ(nvs.flashInitCalls, 2U);
     }
 
     TEST_F(NvsTest, ReadsAndWritesEveryNumericAndBlobTypeThroughInterface)
@@ -256,7 +259,7 @@ namespace M80::NvsTests
     {
         M90::UnitTests::TestAssert assertion;
         TestWindowsNvs implementation{ assertion };
-        M80::Nvs::INvs& nvs = implementation;
+        M80::NvsService::INvsService& nvs = implementation;
         const std::string partition = "UnitTests";
         const std::string nameSpace = "case_" + std::to_string(
             std::chrono::steady_clock::now().time_since_epoch().count());

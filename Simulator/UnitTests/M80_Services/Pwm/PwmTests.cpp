@@ -3,18 +3,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/Pwm/Pwm.hpp"
-#include "../../../../main/M80_Services/Pwm/IPwm.hpp"
-#include "../../../../main/M80_Services/Pwm/WindowsPwm.hpp"
+#include "../../../../main/M80_Services/PwmService/PwmService.hpp"
+#include "../../../../main/M80_Services/PwmService/IPwmService.hpp"
+#include "../../../../main/M80_Services/PwmService/WindowsPwmService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::PwmTests
 {
-    class TestablePwm : public M80::Pwm::Pwm
+    class TestablePwm : public M80::PwmService::PwmService
     {
     public:
         explicit TestablePwm(M90::Assert::IAssert& assertion)
-            : M80::Pwm::Pwm(assertion)
+            : M80::PwmService::PwmService(assertion)
         {}
 
         esp_err_t ConfigTimer() override { ++configTimerCalls; return configTimerResult; }
@@ -37,7 +37,7 @@ namespace M80::PwmTests
     protected:
         M90::UnitTests::TestAssert assertion;
         TestablePwm implementation{ assertion };
-        M80::Pwm::IPwm& pwm = implementation;
+        M80::PwmService::IPwmService& pwm = implementation;
     };
 
     TEST_F(PwmTest, ConfigAndMutationsUseInterface)
@@ -102,8 +102,8 @@ namespace M80::PwmTests
     TEST(WindowsPwmTest, ImplementsInterfaceAndHardwareHooks)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::Pwm::WindowsPwm implementation{ assertion };
-        M80::Pwm::IPwm& pwm = implementation;
+        M80::PwmService::WindowsPwmService implementation{ assertion };
+        M80::PwmService::IPwmService& pwm = implementation;
 
         pwm.Config(18, 1000, 25.0f);
         EXPECT_EQ(pwm.SetFrequency(2000), ESP_OK);

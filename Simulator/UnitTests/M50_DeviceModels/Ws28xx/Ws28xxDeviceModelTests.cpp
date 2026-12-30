@@ -19,15 +19,15 @@ namespace M50::Ws28xxTests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities strings{ assertion };
-        M50::Ws28xx::Ws28xxDeviceModel implementation{ assertion, log, strings };
-        M50::Ws28xx::IWs28xxDeviceModel& model = implementation;
     };
 
     TEST_F(Ws28xxDeviceModelTest, AllocatesLedBufferAndTracksPixelChanges)
     {
-        EXPECT_EQ(model.GetNumberOfLeds(), 0);
-        model.SetNumberOfLeds(2);
-        model.SetMaxCurrentConsumption(60);
+        M50::Ws28xx::Ws28xxDeviceModel implementation{
+            2, 60, assertion, log, strings };
+        M50::Ws28xx::IWs28xxDeviceModel& model = implementation;
+
+        EXPECT_EQ(model.GetNumberOfLeds(), 2);
         implementation.Initialize();
         ASSERT_NE(model.GetLeds(), nullptr);
         EXPECT_FALSE(implementation.IsDirty());
@@ -46,8 +46,9 @@ namespace M50::Ws28xxTests
 
     TEST_F(Ws28xxDeviceModelTest, AppliesGammaAndCurrentLimitOnlyForReadyFrames)
     {
-        model.SetNumberOfLeds(2);
-        model.SetMaxCurrentConsumption(20);
+        M50::Ws28xx::Ws28xxDeviceModel implementation{
+            2, 20, assertion, log, strings };
+        M50::Ws28xx::IWs28xxDeviceModel& model = implementation;
         implementation.Initialize();
         model.SetPixel(0, 255, 255, 255);
         model.SetPixel(1, 0, 128, 1);
@@ -78,8 +79,9 @@ namespace M50::Ws28xxTests
 
     TEST_F(Ws28xxDeviceModelTest, BrightnessControlsCurrentBudgetAndZeroLedFrames)
     {
-        model.SetNumberOfLeds(1);
-        model.SetMaxCurrentConsumption(60);
+        M50::Ws28xx::Ws28xxDeviceModel implementation{
+            1, 60, assertion, log, strings };
+        M50::Ws28xx::IWs28xxDeviceModel& model = implementation;
         implementation.Initialize();
         model.SetPixel(0, 100, 100, 100);
         std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> output(1);
@@ -96,7 +98,8 @@ namespace M50::Ws28xxTests
         model.FillGrbBufferToSend(output);
         EXPECT_GT(output[0].red, 0);
 
-        M50::Ws28xx::Ws28xxDeviceModel emptyModel{ assertion, log, strings };
+        M50::Ws28xx::Ws28xxDeviceModel emptyModel{
+            0, 60, assertion, log, strings };
         emptyModel.Initialize();
         emptyModel.SetFrameReady();
         std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> emptyOutput;

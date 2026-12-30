@@ -31,8 +31,7 @@ namespace M60::Ws28xxTests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities stringUtilities{ assertion };
-        M50::Ws28xx::Ws28xxDeviceModel model{ assertion, log, stringUtilities };
-        model.SetNumberOfLeds(2);
+        M50::Ws28xx::Ws28xxDeviceModel model{ 2, 60, assertion, log, stringUtilities };
         model.Initialize();
         model.SetFrameReady();
         TestRmt rmt;

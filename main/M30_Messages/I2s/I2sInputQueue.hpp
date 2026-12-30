@@ -14,7 +14,12 @@
 class I2sInputQueue : public M30::Queue
 {
 public:
-    I2sInputQueue() = default;
+    explicit I2sInputQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue)
+    :
+        M30::Queue(rtosQueue)
+    {}
+
 
     I2sInputQueue(
         const I2sInputQueue&) = delete;
@@ -45,7 +50,7 @@ public:
             {
                 int16_t* buffer;
                 size_t length;
-                Types::EI2sDeviceId deviceId;
+                M30::Types::EI2sDeviceId deviceId;
             } samplesRecorded;
         };
     };
