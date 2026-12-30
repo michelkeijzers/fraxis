@@ -117,7 +117,11 @@ namespace M27::Renderer
         _itemsToRender.clear();
         for (auto tag : _states.GetApplicationSelectionStates().GetSelectableTags())
         {
-            _itemsToRender.push_back(tagToStrings[static_cast<uint16_t>(tag)]);
+            const auto tagIndex = static_cast<size_t>(tag);
+            if (tagIndex < tagToStrings.size())
+            {
+                _itemsToRender.push_back(tagToStrings[tagIndex]);
+            }
         }
 
         _renderItems = true;
@@ -160,6 +164,10 @@ namespace M27::Renderer
         for (uint16_t selectableApplicationIndex :
             _states.GetApplicationSelectionStates().GetSelectableApplicationIndices())
         {
+            if (selectableApplicationIndex >= ApplicationsInfo::GetNumberOfApplications())
+            {
+                continue;
+            }
             _itemsToRender.push_back(
                 ApplicationsInfo::GetNameByIndex(selectableApplicationIndex));
         }
@@ -200,18 +208,19 @@ namespace M27::Renderer
         _itemsToRender.clear();
         auto selectableApplicationModes =
             _states.GetApplicationModesStates().GetSelectableApplicationModes();
-        for (auto applicationMode : selectableApplicationModes)
-        {
-            _itemsToRender.push_back(
-                applicationModesToStrings[static_cast<uint16_t>(applicationMode)]);
-        }
 
-        // Convert application modes to int vector.
+        // Convert application modes to names and int vector, skipping invalid modes.
         std::vector<int> selectableApplicationModesAsInts{};
         selectableApplicationModesAsInts.reserve(selectableApplicationModes.size());
-        for (const auto mode : selectableApplicationModes)
+        for (const auto applicationMode : selectableApplicationModes)
         {
-            selectableApplicationModesAsInts.push_back(static_cast<int>(mode));
+            const auto applicationModeIndex = static_cast<size_t>(applicationMode);
+            if (applicationModeIndex >= applicationModesToStrings.size())
+            {
+                continue;
+            }
+            _itemsToRender.push_back(applicationModesToStrings[applicationModeIndex]);
+            selectableApplicationModesAsInts.push_back(static_cast<int>(applicationMode));
         }
 
         // Find index.
@@ -280,6 +289,10 @@ namespace M27::Renderer
     std::string_view StatesRenderer::GetRenderedLine(
         uint8_t lineNumber) const
     {
+        if (lineNumber >= _renderedLines.size())
+        {
+            return {};
+        }
         return _renderedLines[lineNumber];
     }
 

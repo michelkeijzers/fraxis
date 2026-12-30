@@ -132,7 +132,7 @@ namespace M27::Renderer
         uint8_t lineIndex,
         int16_t itemIndex,
         uint16_t selectedItemIndex,
-        uint16_t numberOfItems) const
+        size_t numberOfItems) const
     {
         if (itemIndex == selectedItemIndex)
         {
@@ -145,14 +145,16 @@ namespace M27::Renderer
         }
         else if (lineIndex == 1)
         {
-            if (itemIndex == numberOfItems - 1)
+            if ((itemIndex >= 0) &&
+                (static_cast<size_t>(itemIndex) + 1U == numberOfItems))
             {
                 return '_';
             }
         }
         else if (lineIndex == 2)
         {
-            if (itemIndex == numberOfItems - 1)
+            if ((itemIndex >= 0) &&
+                (static_cast<size_t>(itemIndex) + 1U == numberOfItems))
             {
                 return '_';
             }
@@ -216,7 +218,14 @@ namespace M27::Renderer
         uint16_t selectedIndex)
     {
         std::array<int16_t, NUMBER_OF_ITEM_LINES> lineItemIndices = {};
-        const auto numberOfItems = static_cast<uint16_t>(stringsToShow.size());
+        const size_t numberOfItems = stringsToShow.size();
+
+        if ((numberOfItems == 0U) || (selectedIndex >= numberOfItems))
+        {
+            lineItemIndices.fill(-1);
+            FillCurrentResult(lineItemIndices, selectedIndex, numberOfItems, stringsToShow);
+            return;
+        }
 
         if (selectedIndex == 0)
         {
@@ -224,7 +233,7 @@ namespace M27::Renderer
             lineItemIndices[1] = 1;
             lineItemIndices[2] = 2;
         }
-        else if ((selectedIndex == numberOfItems - 1) && (selectedIndex < stringsToShow.size()))
+        else if (selectedIndex == numberOfItems - 1U)
         {
             lineItemIndices[0] = static_cast<int16_t>(selectedIndex - 2U);
             lineItemIndices[1] = static_cast<int16_t>(selectedIndex - 1U);
@@ -244,7 +253,7 @@ namespace M27::Renderer
             lineItemIndices[2]++;
         }
 
-        for (uint8_t index = 0; index < 3; index++)
+        for (uint8_t index = 0; index < NUMBER_OF_ITEM_LINES; index++)
         {
             if ((lineItemIndices[index] < 0) ||
                 (static_cast<size_t>(lineItemIndices[index]) >= stringsToShow.size()))
@@ -259,7 +268,7 @@ namespace M27::Renderer
     void Renderer::FillCurrentResult(
         const std::array<int16_t, NUMBER_OF_ITEM_LINES>& lineItemIndices,
         uint16_t selectedItemIndex,
-        uint16_t numberOfItems,
+        size_t numberOfItems,
         std::span<const std::string_view> stringsToShow)
     {
         for (uint8_t lineIndex = 0; lineIndex < NUMBER_OF_ITEM_LINES; lineIndex++)
@@ -276,7 +285,8 @@ namespace M27::Renderer
 
             const int16_t itemIndex = _iterationLines[lineIndex].index;
 
-            if (itemIndex >= 0 && itemIndex < numberOfItems)
+            if ((itemIndex >= 0) &&
+                (static_cast<size_t>(itemIndex) < stringsToShow.size()))
             {
                 _currentResult[static_cast<size_t>(lineIndex) + 1] =
                     std::string(1, _iterationLines[lineIndex].symbol) + " " +
