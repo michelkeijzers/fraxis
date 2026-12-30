@@ -1,6 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="M21_Games\Pong\PongTests.cpp">
+      <Filter>M21_Games\Pong</Filter>
+    </ClCompile>
+    <ClCompile Include="M24_Utilities\AutoRun\AutoRunTests.cpp">
+      <Filter>M24_Utilities\AutoRun</Filter>
+    </ClCompile>
     <ClCompile Include="M90_Utilities\Algorithm\AlgorithmTests.cpp">
       <Filter>M90_Utilities\Algorithm</Filter>
     </ClCompile>
@@ -2108,6 +2114,7 @@
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
+    <ClInclude Include="M20_Applications\ApplicationTestSupport.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
@@ -2777,6 +2784,21 @@
     </Filter>
     <Filter Include="M50_DeviceModels\Spi">
       <UniqueIdentifier>{fe3f0714-9877-4d5e-a5c8-f89df7ba5775}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M20_Applications">
+      <UniqueIdentifier>{a3b5d7e9-1c2f-4a6b-8d0e-5f7a9c1b3d4e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M21_Games">
+      <UniqueIdentifier>{b4c6e8fa-2d3a-4b7c-9e1f-6a8b0c2d4e5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M21_Games\Pong">
+      <UniqueIdentifier>{c5d7f9ab-3e4b-4c8d-af20-7b9c1d3e5f60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M24_Utilities">
+      <UniqueIdentifier>{d6e80abc-4f5c-4d9e-b031-8cad2e4f6071}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M24_Utilities\AutoRun">
+      <UniqueIdentifier>{e7f91bcd-5a6d-4eaf-c142-9dbe3f507182}</UniqueIdentifier>
     </Filter>
     <Filter Include="M50_DeviceModels\Spi\MicroSdCard">
       <UniqueIdentifier>{2f67b0a7-a325-41c5-8a8b-03d4989feaca}</UniqueIdentifier>
