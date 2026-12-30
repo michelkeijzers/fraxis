@@ -12,6 +12,8 @@ namespace M60::Ws28xx
     public:
         virtual ~IWs28xxDeviceDriver() = default;
 
-        virtual void WriteToLedStrip() = 0;
+        virtual bool WriteToLedStrip() = 0;
+
+        virtual void WaitForLedStrip() = 0;
     };
 }

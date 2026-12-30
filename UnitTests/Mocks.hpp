@@ -333,8 +333,9 @@ namespace ut
             _pixels.push_back({index, red, green, blue});
         }
 
-        void FillGrbBufferToSend(std::vector<RgbStruct>& /*rgbBuffer*/) override
+        bool FillGrbBufferToSend(std::vector<RgbStruct>& /*rgbBuffer*/) override
         {
+            return false;
         }
 
         RgbStruct* GetLeds() override

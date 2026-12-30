@@ -91,21 +91,24 @@ namespace M50::Ws28xx
         return { green, red, blue };
     }
 
-    void Ws28xxDeviceModel::FillGrbBufferToSend(
+    bool Ws28xxDeviceModel::FillGrbBufferToSend(
         std::vector<Ws28xxDeviceModel::RgbStruct>& grbBuffer)
     {
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
 
-        if (_frameReady)
+        if (!_frameReady)
         {
-            GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, _brightness <= 100, "brightness");
-            GrbBufferFiller filler(
-                _leds.get(),
-                _numberOfLeds,
-                grbBuffer.data(),
-                static_cast<uint16_t>(_maxCurrentConsumption * _brightness / 100));
-            filler.Run();
-            _frameReady = false;
+            return false;
         }
+
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, _brightness <= 100, "brightness");
+        GrbBufferFiller filler(
+            _leds.get(),
+            _numberOfLeds,
+            grbBuffer.data(),
+            static_cast<uint16_t>(_maxCurrentConsumption * _brightness / 100));
+        filler.Run();
+        _frameReady = false;
+        return true;
     }
 }

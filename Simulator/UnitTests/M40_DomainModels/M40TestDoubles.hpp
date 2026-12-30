@@ -245,7 +245,7 @@ namespace M40::UnitTests
             pixels.push_back({ index, red, green, blue });
         }
 
-        void FillGrbBufferToSend(std::vector<RgbStruct>&) override {}
+        bool FillGrbBufferToSend(std::vector<RgbStruct>&) override { return false; }
 
         void SetFrameReady() override { frameReady = true; }
 

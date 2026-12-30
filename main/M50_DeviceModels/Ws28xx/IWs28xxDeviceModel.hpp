@@ -51,7 +51,7 @@ namespace M50::Ws28xx
             uint8_t green,
             uint8_t blue) = 0;
 
-        virtual void FillGrbBufferToSend(
+        [[nodiscard]] virtual bool FillGrbBufferToSend(
             std::vector<IWs28xxDeviceModel::RgbStruct>& rgbBuffer) = 0;
 
         virtual void SetFrameReady() = 0;

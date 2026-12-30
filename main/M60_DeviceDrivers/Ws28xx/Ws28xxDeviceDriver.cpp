@@ -4,9 +4,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Ws28xxDeviceDriver.hpp"
-#include "Ws2812Rmt.hpp"
+#include "IWs2812Rmt.hpp"
 #include "../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
-#include <vector>
 
 namespace M60::Ws28xx
 {
@@ -20,8 +19,8 @@ namespace M60::Ws28xx
     :
         DeviceDriver(deviceModel, assert, stringUtilities),
         _ws28xxDeviceModel(ws28xxDeviceModel),
-        _numberOfLeds(numberOfLeds),
-        _ws2812Rmt(ws2812Rmt)
+        _ws2812Rmt(ws2812Rmt),
+        _grbBuffer(numberOfLeds)
     {
         // No actions required.
     }
@@ -35,11 +34,20 @@ namespace M60::Ws28xx
         MarkInitialized();
     }
 
-    void Ws28xxDeviceDriver::WriteToLedStrip()
+    bool Ws28xxDeviceDriver::WriteToLedStrip()
     {
-        std::vector<M50::Ws28xx::Ws28xxDeviceModel::RgbStruct> destinationBuffer(_numberOfLeds);
-        _ws28xxDeviceModel.FillGrbBufferToSend(destinationBuffer);
-        _ws2812Rmt.Send(reinterpret_cast<const unsigned char*>( // NOSONAR ESP32 prefers char*
-            destinationBuffer.data()));
+        if (!_ws28xxDeviceModel.FillGrbBufferToSend(_grbBuffer))
+        {
+            return false;
+        }
+
+        _ws2812Rmt.Transmit(reinterpret_cast<const uint8_t*>( // NOSONAR ESP32 prefers char*
+            _grbBuffer.data()));
+        return true;
+    }
+
+    void Ws28xxDeviceDriver::WaitForLedStrip()
+    {
+        _ws2812Rmt.WaitUntilDone();
     }
 }

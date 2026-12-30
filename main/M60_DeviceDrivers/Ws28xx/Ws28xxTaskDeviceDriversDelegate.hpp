@@ -53,5 +53,7 @@ namespace M60::Ws28xx
 
     private:
         std::vector<M60::Ws28xx::IWs28xxDeviceDriver*> _ws28xxDeviceDrivers;
+
+        std::vector<M60::Ws28xx::IWs28xxDeviceDriver*> _startedDrivers;
     };
 }
