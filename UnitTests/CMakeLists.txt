@@ -33,6 +33,8 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M40_DomainModels/DomainModel.cpp"
     "${MAIN_DIR}/M40_DomainModels/LedStrips/LedStripsDomainModel.cpp"
     "${MAIN_DIR}/M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.cpp"
+    "${MAIN_DIR}/M10_Composition/ServicesContext.cpp"
+    "${MAIN_DIR}/M10_Composition/UtilitiesContext.cpp"
     "${MAIN_DIR}/M50_DeviceModels/DeviceModel.cpp"
     "${MAIN_DIR}/M50_DeviceModels/Ws28xx/GrbBufferFiller.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/DeviceDriver.cpp"
@@ -54,6 +56,8 @@ set(PRODUCTION_SOURCES
 add_executable(fraxis_unit_tests
     ${PRODUCTION_SOURCES}
     Main.cpp
+    M10_Composition/ServicesContextTests.cpp
+    M10_Composition/UtilitiesContextTests.cpp
     M30_Messages/ColorTests.cpp
     M30_Messages/PositionTests.cpp
     M30_Messages/QueueMessageTests.cpp

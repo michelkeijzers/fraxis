@@ -131,6 +131,7 @@
   <ItemGroup>
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
+    <ClInclude Include="M10_Composition\M10TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -340,6 +341,17 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M10_Composition\BuilderTests.cpp" />
+    <ClCompile Include="M10_Composition\ContextTests.cpp" />
+    <ClCompile Include="M10_Composition\DiagnosticsContextTests.cpp" />
+    <ClCompile Include="M10_Composition\ServicesContextTests.cpp" />
+    <ClCompile Include="M10_Composition\UtilitiesContextTests.cpp" />
+    <ClCompile Include="M10_Composition\ApplicationsContextTests.cpp" />
+    <ClCompile Include="M10_Composition\I2cContextTests.cpp" />
+    <ClCompile Include="M10_Composition\LedStripsContextTests.cpp" />
+    <ClCompile Include="M10_Composition\PassiveBuzzerContextTests.cpp" />
+    <ClCompile Include="M10_Composition\SevenSegmentsDisplaysContextTests.cpp" />
+    <ClCompile Include="M10_Composition\SpiContextTests.cpp" />
     <ClCompile Include="M30_Messages\ColorTests.cpp" />
     <ClCompile Include="M30_Messages\PositionTests.cpp" />
     <ClCompile Include="M30_Messages\QueueMessageTests.cpp" />

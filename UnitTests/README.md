@@ -1,7 +1,7 @@
 # Unit tests
 
-Host unit tests for the platform independent modules (M30 up to M99) of the
-fraxis firmware. The tests use a small dependency-free test framework
+Host unit tests for the platform independent modules (M10 and M30 up to M99)
+of the fraxis firmware. The tests use a small dependency-free test framework
 (see `TestFramework.hpp`) and run on any machine with CMake and a C++20
 compiler.
 
@@ -15,6 +15,9 @@ ctest --test-dir UnitTests/build --output-on-failure
 
 ## Scope
 
+- M10_Composition: utilities and services context (set/get of injected
+  dependencies). The remaining sub-contexts and builders depend on Windows or
+  ESP-IDF sources and are tested in the Visual Studio unit test project.
 - M30_Messages: messages, queues and queue processor (pure logic).
 - M40_DomainModels: domain model base, led strips domain model (serpentine
   pixel indexing), TM1637 domain model (value/time formatting).
@@ -32,5 +35,5 @@ Hardware or OS bound code is not unit tested on the host:
 - Esp* service/driver implementations (ESP-IDF peripherals, FreeRTOS).
 - `M90_Utilities/Log` and `M90_Utilities/Task` (Windows.h / FreeRTOS bound).
 - `M70_WindowsGdi` (Windows GDI simulator only).
-- Modules below M30 (M00 system bring-up, M10 composition, M20-M27
-  applications) are excluded on purpose; their code is still in flux.
+- M00 system bring-up and M20-M27 applications are excluded on purpose;
+  their code is still in flux.

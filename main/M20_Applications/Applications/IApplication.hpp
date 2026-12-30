@@ -6,6 +6,7 @@
 #pragma once
 
 #include <span>
+#include <cstdint>
 #include <string>
 
 namespace M20::Applications

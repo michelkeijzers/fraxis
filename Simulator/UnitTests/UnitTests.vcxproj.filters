@@ -1,6 +1,42 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClInclude Include="M10_Composition\M10TestDoubles.hpp">
+      <Filter>M10_Composition</Filter>
+    </ClInclude>
+    <ClCompile Include="M10_Composition\ApplicationsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\I2cContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\LedStripsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\PassiveBuzzerContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\SevenSegmentsDisplaysContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\SpiContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\BuilderTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\ContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\DiagnosticsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\ServicesContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\UtilitiesContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
     <ClCompile Include="M90_Utilities\Algorithm\AlgorithmTests.cpp">
       <Filter>M90_Utilities\Algorithm</Filter>
     </ClCompile>
@@ -23,21 +59,26 @@
     <ClCompile Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\SpiTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\WatchDog.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\Builder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\EspBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\TasksBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\WindowsBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\Context.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DeviceDriversContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DeviceModelsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\QueuesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\ServicesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\SystemContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\TasksContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\UtilitiesContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Builder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\EspBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\WindowsBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Context.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\ServicesContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\UtilitiesContext.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\ApplicationArena.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\ApplicationsFactory.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\ApplicationsManager.cpp" />
@@ -1143,21 +1184,26 @@
     <ClCompile Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\Tasks\SpiTask.cpp" />
     <ClCompile Include="..\..\main\M00_System\WatchDog.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\Builder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\EspBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\TasksBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Builder\WindowsBuilder.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\Context.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DeviceDriversContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DeviceModelsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\QueuesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\ServicesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\SystemContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\TasksContext.cpp" />
-    <ClCompile Include="..\..\main\M10_Composition\Context\UtilitiesContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Builder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\EspBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\WindowsBuilder.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Applications\ApplicationsContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Context.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\I2c\I2cContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\ServicesContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\Spi\SpiContext.cpp" />
+    <ClCompile Include="..\..\main\M10_Composition\UtilitiesContext.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\ApplicationArena.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\ApplicationsFactory.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\ApplicationsManager.cpp" />
@@ -1351,21 +1397,26 @@
     <ClInclude Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\SpiTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\WatchDog.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\Builder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\EspBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\TasksBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\WindowsBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\Context.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DeviceDriversContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DeviceModelsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\QueuesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\ServicesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\SystemContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\TasksContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\UtilitiesContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Builder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\EspBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\WindowsBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Context.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\ServicesContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationArena.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsFactory.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsManager.hpp" />
@@ -2448,21 +2499,26 @@
     <ClInclude Include="..\..\main\M00_System\Tasks\SevenSegmentsDisplaysTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\Tasks\SpiTask.hpp" />
     <ClInclude Include="..\..\main\M00_System\WatchDog.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\Builder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\EspBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\TasksBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Builder\WindowsBuilder.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\Context.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DeviceDriversContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DeviceModelsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\DomainModelsQueueProcessorsContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\QueuesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\ServicesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\SystemContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\TaskDeviceDriversDelegatesContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\TasksContext.hpp" />
-    <ClInclude Include="..\..\main\M10_Composition\Context\UtilitiesContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Builder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\EspBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiTaskBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\WindowsBuilder.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Applications\ApplicationsContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Context.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Diagnostics\DiagnosticsContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\I2c\I2cContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\LedStrips\LedStripsContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\PassiveBuzzer\PassiveBuzzerContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\ServicesContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\SevenSegmentsDisplays\SevenSegmentsDisplaysContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\Spi\SpiContext.hpp" />
+    <ClInclude Include="..\..\main\M10_Composition\UtilitiesContext.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationArena.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsFactory.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\ApplicationsManager.hpp" />
@@ -2700,6 +2756,9 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTime.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <Filter Include="M10_Composition">
+      <UniqueIdentifier>{8e6f0f5a-4b6c-4e74-9a52-1f8a5c3d7b10}</UniqueIdentifier>
+    </Filter>
     <Filter Include="M90_Utilities">
       <UniqueIdentifier>{e980cf6d-40d4-49ff-8a7b-ff225c45db4a}</UniqueIdentifier>
     </Filter>
