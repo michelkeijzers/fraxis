@@ -18,14 +18,15 @@ namespace M90::LogTests
 {
     struct CapturedMessage
     {
-        DiagnosticsQueue::Message::EType type = DiagnosticsQueue::Message::EType::LogEntry;
+        M30::Diagnostics::DiagnosticsQueue::Message::EType type =
+            M30::Diagnostics::DiagnosticsQueue::Message::EType::LogEntry;
         struct
         {
             struct
             {
-                Types::ETaskId taskId = Types::ETaskId::System;
+                M30::Types::ETaskId taskId = M30::Types::ETaskId::System;
             } header;
-            Types::ELogLevel logLevel = Types::ELogLevel::Debug;
+            M30::Types::ELogLevel logLevel = M30::Types::ELogLevel::Debug;
             std::string text;
         } logEntry;
     };
@@ -35,7 +36,8 @@ namespace M90::LogTests
     public:
         bool Send(const void* itemToQueue, uint32_t) override
         {
-            const auto& message = *static_cast<const DiagnosticsQueue::Message*>(itemToQueue);
+            const auto& message = *static_cast<
+                const M30::Diagnostics::DiagnosticsQueue::Message*>(itemToQueue);
             CapturedMessage captured;
             captured.type = message.type;
             captured.logEntry.header.taskId = message.logEntry.header.taskId;
@@ -55,7 +57,8 @@ namespace M90::LogTests
 
         uint32_t SpacesAvailable() const override
         {
-            return DiagnosticsQueue::MESSAGE_QUEUE_LENGTH - MessagesWaiting();
+            return M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH -
+                MessagesWaiting();
         }
 
         std::vector<CapturedMessage> messages;
@@ -69,13 +72,13 @@ namespace M90::LogTests
         M90::Log::ILog& log = implementation;
         M90::UnitTests::TestAssert assertion;
         M90::String::StringUtilities stringUtilities{ assertion };
-        DiagnosticsQueue diagnosticsQueue;
-        DiagnosticsQueueWriter writer{ diagnosticsQueue, assertion, log, stringUtilities };
         TestRtosQueue rtosQueue;
+        M30::Diagnostics::DiagnosticsQueue diagnosticsQueue{ rtosQueue };
+        M00::Queues::DiagnosticsQueueWriter writer{
+            diagnosticsQueue, assertion, log, stringUtilities };
 
         void SetUp() override
         {
-            diagnosticsQueue.SetRtosQueue(rtosQueue);
             log.SetDiagnostics(diagnosticsQueue, writer);
         }
     };
@@ -91,35 +94,64 @@ namespace M90::LogTests
 
     TEST_F(LogTest, EmitsFormattedEntriesThroughInterface)
     {
-        log.Int(Types::ETaskId::System, "Answer", 42);
-        log.String(Types::ETaskId::Windows, "Text", "hello");
-        log.Text(Types::ETaskId::System, "notice", Types::ELogLevel::Info);
+        log.Int(M30::Types::ETaskId::System, "Answer", 42);
+        log.String(M30::Types::ETaskId::Windows, "Text", "hello");
+        log.Text(M30::Types::ETaskId::System, "notice", M30::Types::ELogLevel::Info);
+        log.Text(M30::Types::ETaskId::Windows, "default");
 
-        ASSERT_EQ(rtosQueue.messages.size(), 3U);
-        EXPECT_EQ(rtosQueue.messages[0].type, DiagnosticsQueue::Message::EType::LogEntry);
-        EXPECT_EQ(rtosQueue.messages[0].logEntry.header.taskId, Types::ETaskId::System);
-        EXPECT_EQ(rtosQueue.messages[0].logEntry.logLevel, Types::ELogLevel::Debug);
+        ASSERT_EQ(rtosQueue.messages.size(), 4U);
+        EXPECT_EQ(rtosQueue.messages[0].type,
+            M30::Diagnostics::DiagnosticsQueue::Message::EType::LogEntry);
+        EXPECT_EQ(rtosQueue.messages[0].logEntry.header.taskId,
+            M30::Types::ETaskId::System);
+        EXPECT_EQ(rtosQueue.messages[0].logEntry.logLevel,
+            M30::Types::ELogLevel::Debug);
         EXPECT_STREQ(rtosQueue.messages[0].logEntry.text.data(), "Answer: 42\n");
         EXPECT_STREQ(rtosQueue.messages[1].logEntry.text.data(), "Text: hello\n");
-        EXPECT_EQ(rtosQueue.messages[2].logEntry.logLevel, Types::ELogLevel::Info);
+        EXPECT_EQ(rtosQueue.messages[2].logEntry.logLevel, M30::Types::ELogLevel::Info);
         EXPECT_STREQ(rtosQueue.messages[2].logEntry.text.data(), "notice\n");
+        EXPECT_EQ(rtosQueue.messages[3].logEntry.header.taskId,
+            M30::Types::ETaskId::Windows);
+        EXPECT_EQ(rtosQueue.messages[3].logEntry.logLevel,
+            M30::Types::ELogLevel::Debug);
+        EXPECT_STREQ(rtosQueue.messages[3].logEntry.text.data(), "default\n");
     }
 
     TEST_F(LogTest, FormatsOtherValuesAndEntryExitIndentation)
     {
         int value = 10;
-        log.Entry(Types::ETaskId::System, "Work");
-        log.UInt(Types::ETaskId::System, "Unsigned", 12);
-        log.Char(Types::ETaskId::System, "Letter", 'A');
-        log.Pointer(Types::ETaskId::System, "Pointer", &value);
-        log.Pointer(Types::ETaskId::System, "Null", nullptr);
-        log.IntAsBits(Types::ETaskId::System, "Bits", 0x0F0F);
-        log.Exit(Types::ETaskId::System, "Work");
+        log.Entry(M30::Types::ETaskId::System, "Work");
+        log.UInt(M30::Types::ETaskId::System, "Unsigned", 12);
+        log.Char(M30::Types::ETaskId::System, "Letter", 'A');
+        log.Pointer(M30::Types::ETaskId::System, "Pointer", &value);
+        log.Pointer(M30::Types::ETaskId::System, "Null", nullptr);
+        log.IntAsBits(M30::Types::ETaskId::System, "Bits", 0x0F0F);
+        log.Exit(M30::Types::ETaskId::System, "Work");
 
         ASSERT_EQ(rtosQueue.messages.size(), 7U);
         EXPECT_STREQ(rtosQueue.messages[0].logEntry.text.data(), ">Work\n");
         EXPECT_STREQ(rtosQueue.messages[1].logEntry.text.data(), "Unsigned: 12d\n");
         EXPECT_STREQ(rtosQueue.messages[2].logEntry.text.data(), "Letter: A\n");
+        EXPECT_EQ(std::string(rtosQueue.messages[3].logEntry.text.data())
+            .rfind("Pointer: ", 0), 0U);
+        EXPECT_EQ(std::string(rtosQueue.messages[4].logEntry.text.data())
+            .rfind("Null: ", 0), 0U);
+        EXPECT_STREQ(rtosQueue.messages[5].logEntry.text.data(),
+            "Bits: 0000 0000 0000 0000 0000 1111 0000 1111\n");
         EXPECT_STREQ(rtosQueue.messages[6].logEntry.text.data(), "<Work\n");
+    }
+
+    TEST_F(LogTest, IndentsNestedEntryAndExitCalls)
+    {
+        log.Entry(M30::Types::ETaskId::System, "Outer");
+        log.Entry(M30::Types::ETaskId::System, "Inner");
+        log.Exit(M30::Types::ETaskId::System, "Inner");
+        log.Exit(M30::Types::ETaskId::System, "Outer");
+
+        ASSERT_EQ(rtosQueue.messages.size(), 4U);
+        EXPECT_STREQ(rtosQueue.messages[0].logEntry.text.data(), ">Outer\n");
+        EXPECT_STREQ(rtosQueue.messages[1].logEntry.text.data(), "  >Inner\n");
+        EXPECT_STREQ(rtosQueue.messages[2].logEntry.text.data(), "  <Inner\n");
+        EXPECT_STREQ(rtosQueue.messages[3].logEntry.text.data(), "<Outer\n");
     }
 }

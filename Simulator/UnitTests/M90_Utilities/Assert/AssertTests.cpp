@@ -19,7 +19,7 @@ namespace M90::AssertTests
         M90::UnitTests::TestLog log;
         M90::Assert::Assert implementation{ log };
         M90::Assert::IAssert& assertion = implementation;
-        const Types::ETaskId taskId = Types::ETaskId::System;
+        const M30::Types::ETaskId taskId = M30::Types::ETaskId::System;
     };
 
     TEST_F(AssertTest, FailAndConditionalAssertions)
@@ -31,6 +31,14 @@ namespace M90::AssertTests
         EXPECT_DEATH(assertion.IsFalse(taskId, true), ".*");
     }
 
+    TEST_F(AssertTest, PassingConditionalAssertionsDoNotLog)
+    {
+        assertion.IsTrue(taskId, true);
+        assertion.IsFalse(taskId, false);
+
+        EXPECT_EQ(log.textCalls, 0);
+    }
+
     TEST_F(AssertTest, PointerAndPinAssertions)
     {
         int value = 42;
@@ -39,6 +47,7 @@ namespace M90::AssertTests
 
         EXPECT_NO_FATAL_FAILURE(assertion.IsNotNullptr(taskId, pointer));
         EXPECT_NO_FATAL_FAILURE(assertion.IsNotNullptr(taskId, constPointer));
+        EXPECT_EQ(log.textCalls, 0);
         EXPECT_DEATH(assertion.IsNotNullptr(taskId, static_cast<void*>(nullptr)), ".*");
         EXPECT_DEATH(assertion.IsNotNullptr(taskId, static_cast<const void*>(nullptr)), ".*");
 
@@ -55,13 +64,18 @@ namespace M90::AssertTests
     TEST_F(AssertTest, ValueAssertions)
     {
         EXPECT_EQ(assertion.ToString(1234), "1234");
+        EXPECT_EQ(assertion.ToString(0), "0");
         EXPECT_NO_FATAL_FAILURE(assertion.Equals(taskId, uint32_t{ 5 }, uint32_t{ 5 }, "value"));
         EXPECT_NO_FATAL_FAILURE(assertion.Equals(taskId, 5, 5, "value"));
+        EXPECT_NO_FATAL_FAILURE(assertion.Equals(taskId, -5, -5, "value"));
         EXPECT_NO_FATAL_FAILURE(assertion.NotEquals(taskId, uint32_t{ 5 }, uint32_t{ 6 }, "value"));
         EXPECT_NO_FATAL_FAILURE(assertion.IsNot0(taskId, 1, "value"));
         EXPECT_NO_FATAL_FAILURE(assertion.IsBetween(taskId, 5, 5, 6));
+        EXPECT_NO_FATAL_FAILURE(assertion.IsBetween(taskId, 5, 0, 6));
         std::array<uint8_t, 3> uniqueValues = { 1, 2, 3 };
         EXPECT_NO_FATAL_FAILURE(assertion.AreUnique(taskId, uniqueValues));
+        EXPECT_NO_FATAL_FAILURE(assertion.AreUnique(taskId, std::span<uint8_t>{}));
+        EXPECT_EQ(log.textCalls, 0);
 
         EXPECT_DEATH(assertion.Equals(taskId, uint32_t{ 5 }, uint32_t{ 6 }, "value"), ".*");
         EXPECT_DEATH(assertion.Equals(taskId, 5, 6, "value"), ".*");

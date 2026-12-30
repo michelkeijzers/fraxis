@@ -12,8 +12,11 @@ namespace M90::InitializableTests
     public:
         void Initialize() override
         {
+            ++initializeCalls;
             MarkInitialized();
         }
+
+        int initializeCalls = 0;
     };
 
     TEST(InitializableTest, InitializeAndStateAreAccessibleThroughInterface)
@@ -24,7 +27,19 @@ namespace M90::InitializableTests
         EXPECT_FALSE(initializable.IsInitialized());
         initializable.Initialize();
         EXPECT_TRUE(initializable.IsInitialized());
+        EXPECT_EQ(implementation.initializeCalls, 1);
         initializable.MarkInitialized();
         EXPECT_TRUE(initializable.IsInitialized());
+        EXPECT_EQ(implementation.initializeCalls, 1);
+    }
+
+    TEST(InitializableTest, MarkInitializedMarksWithoutCallingInitialize)
+    {
+        TestInitializable initializable;
+
+        initializable.MarkInitialized();
+
+        EXPECT_TRUE(initializable.IsInitialized());
+        EXPECT_EQ(initializable.initializeCalls, 0);
     }
 }

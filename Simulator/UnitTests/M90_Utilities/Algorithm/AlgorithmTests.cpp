@@ -35,4 +35,26 @@ namespace M90::AlgorithmTests
         EXPECT_EQ(dwordA, 654321);
         EXPECT_EQ(dwordB, 123456);
     }
+
+    TEST(AlgorithmTest, SwapsBoundaryValuesAndEqualValues)
+    {
+        M90::Algorithm::Algorithm implementation;
+        M90::Algorithm::IAlgorithm& algorithm = implementation;
+
+        uint8_t byteMax = 255;
+        uint8_t byteZero = 0;
+        algorithm.Swap(byteMax, byteZero);
+        EXPECT_EQ(byteMax, 0);
+        EXPECT_EQ(byteZero, 255);
+
+        uint16_t wordMax = 65535;
+        uint16_t wordOne = 1;
+        algorithm.Swap(wordMax, wordOne);
+        EXPECT_EQ(wordMax, 1);
+        EXPECT_EQ(wordOne, 65535);
+
+        uint32_t dwordValue = 7;
+        algorithm.Swap(dwordValue, dwordValue);
+        EXPECT_EQ(dwordValue, 7);
+    }
 }

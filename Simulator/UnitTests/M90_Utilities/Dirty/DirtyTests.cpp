@@ -20,4 +20,16 @@ namespace M90::DirtyTests
         dirty.MarkDirty();
         EXPECT_TRUE(dirty.IsDirty());
     }
+
+    TEST(DirtyTest, RepeatedMarkAndClearKeepExpectedState)
+    {
+        M90::Dirty::Dirty dirty;
+
+        dirty.MarkDirty();
+        dirty.MarkDirty();
+        EXPECT_TRUE(dirty.IsDirty());
+        dirty.ClearDirty();
+        dirty.ClearDirty();
+        EXPECT_FALSE(dirty.IsDirty());
+    }
 }

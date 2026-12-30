@@ -43,4 +43,17 @@ namespace M90::MathTests
         EXPECT_EQ(utilities.SetBit(highBit, 30, false), 0);
         EXPECT_FALSE(utilities.IsBitSet(0, 30));
     }
+
+    TEST(BitUtilitiesTest, HandlesBitZeroAndNegativeValues)
+    {
+        M90::Math::BitUtilities utilities;
+
+        EXPECT_EQ(utilities.SetBit(0, 0, true), 1);
+        EXPECT_TRUE(utilities.IsBitSet(1, 0));
+        EXPECT_FALSE(utilities.IsBitSet(0, 0));
+        EXPECT_EQ(utilities.SetBit(1, 0, false), 0);
+
+        EXPECT_TRUE(utilities.IsBitSet(-1, 31));
+        EXPECT_EQ(utilities.SetBit(-1, 0, false), -2);
+    }
 }
