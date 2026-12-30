@@ -243,7 +243,7 @@ namespace M27::States
                 _selectedApplicationMode = Running;
                 FilterSelectableApplicationModes();
 
-                // Sync NVS settings when starting an application as the timer of the menu is not called 
+                // Sync NVS settings when starting an application as the timer of the menu is not called
                 // anymore.
                 _applicationCommandsResolver().SyncNvsSettings();
             }
