@@ -1,0 +1,81 @@
+name: KiCad design rules
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kicad-design-rules-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  design-rules:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install KiCad 10
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends kicad kicad-symbols kicad-footprints
+
+      - name: Run schematic and PCB design rule checks
+        shell: bash
+        run: |
+          set -u
+
+          report_dir="$RUNNER_TEMP/kicad-reports"
+          mkdir -p "$report_dir"
+
+          mapfile -d '' boards < <(find Hardware/Kicad -name '*.kicad_pcb' -print0 | sort -z)
+          if [[ ${#boards[@]} -eq 0 ]]; then
+            echo "::error::No KiCad PCB files found under Hardware/Kicad"
+            exit 1
+          fi
+
+          status=0
+
+          for board in "${boards[@]}"; do
+            dir=$(dirname "$board")
+            name=$(basename "$board" .kicad_pcb)
+            schematic="$dir/$name.kicad_sch"
+            erc_report="$report_dir/$name-erc.rpt"
+            drc_report="$report_dir/$name-drc.rpt"
+
+            echo "::group::Schematic ERC: $name"
+            if [[ ! -f "$schematic" ]]; then
+              echo "::error::Missing schematic for $name: $schematic"
+              status=1
+            elif ! kicad-cli sch erc --severity-error --exit-code-violations --output "$erc_report" "$schematic"; then
+              status=1
+            fi
+            if [[ -f "$erc_report" ]]; then
+              cat "$erc_report"
+            fi
+            echo "::endgroup::"
+
+            echo "::group::PCB DRC: $name"
+            if ! kicad-cli pcb drc --severity-error --refill-zones --exit-code-violations --output "$drc_report" "$board"; then
+              status=1
+            fi
+            if [[ -f "$drc_report" ]]; then
+              cat "$drc_report"
+            fi
+            echo "::endgroup::"
+          done
+
+          exit "$status"
+
+      - name: Upload design rule reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-design-rule-reports
+          path: ${{ runner.temp }}/kicad-reports/
+          if-no-files-found: error
