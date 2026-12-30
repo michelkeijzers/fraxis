@@ -63,6 +63,7 @@ namespace M20::NvsTests
             M20::Nvs::NvsApplicationsInfo::NAMESPACE);
         EXPECT_EQ(nvs.namespaces.size(), 1U);
         EXPECT_EQ(nvs.closeCalls, 1);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 0);
         EXPECT_EQ(nvs.readBlobCalls, 3);
 
         EXPECT_TRUE(info.GetFavorite(0));
@@ -90,7 +91,8 @@ namespace M20::NvsTests
 
         EXPECT_EQ(nvs.currentNamespace,
             M20::Nvs::NvsApplicationsInfo::NAMESPACE);
-        EXPECT_EQ(nvs.closeCalls, 1);
+        EXPECT_EQ(nvs.closeCalls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
         EXPECT_EQ(nvs.readBlobCalls, 3);
         // Missing blobs are written back with the full array sizes.
         EXPECT_EQ(nvs.writeBlobCalls, 3);
@@ -118,7 +120,8 @@ namespace M20::NvsTests
         info.Read();
 
         EXPECT_EQ(nvs.currentNamespace, Info::NAMESPACE);
-        EXPECT_EQ(nvs.closeCalls, 1);
+        EXPECT_EQ(nvs.closeCalls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
         EXPECT_EQ(nvs.readBlobCalls, 3);
         EXPECT_EQ(nvs.writeBlobCalls, 3);
         ASSERT_EQ(nvs.writtenBlobKeys.size(), 3U);
@@ -134,7 +137,7 @@ namespace M20::NvsTests
         nvs.writtenBlobKeys.clear();
         info.Sync();
         EXPECT_TRUE(nvs.writtenBlobKeys.empty());
-        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 2);
     }
 
     TEST_F(NvsApplicationsInfoTest, ReadWithLongerBlobsRewritesFullValues)
@@ -151,6 +154,8 @@ namespace M20::NvsTests
 
         EXPECT_EQ(nvs.readBlobCalls, 3);
         EXPECT_EQ(nvs.writeBlobCalls, 3);
+        EXPECT_EQ(nvs.closeCalls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
         ASSERT_EQ(nvs.writtenBlobLengths.size(), 3U);
         EXPECT_EQ(nvs.writtenBlobLengths[0], sizeof(std::array<bool, 3>));
         EXPECT_EQ(nvs.writtenBlobLengths[1], sizeof(std::array<uint16_t, 3>));

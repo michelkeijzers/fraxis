@@ -54,7 +54,8 @@ namespace M20::Nvs
         _ledStripsBrightness(DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT),
         _lastSelectedApplicationIndex(0), _lastSelectedViewModeIndex(0),
         _lastSelectedApplicationTypeIndex(0), 
-        _lastSelectedTagIndex(0)
+        _lastSelectedTagIndex(0),
+        _defaultsWritten(false)
     {
         // No functionality required
     }
@@ -62,6 +63,7 @@ namespace M20::Nvs
     void NvsSettings::Read()
     {
         _nvsService.SetNamespace(NAMESPACE);
+        _defaultsWritten = false;
 
         ReadNvsVersion();
         ReadLogLevels();
@@ -69,7 +71,18 @@ namespace M20::Nvs
         ReadLedStripsBrightness();
         ReadApplicationSettings();
 
-        _nvsService.Close();
+        if (_defaultsWritten)
+        {
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.CommitAndClose(),
+                ESP_OK,
+                "Failed to commit NVS settings defaults.");
+        }
+        else
+        {
+            _nvsService.Close();
+        }
     }
 
     void NvsSettings::ReadNvsVersion()
@@ -87,6 +100,7 @@ namespace M20::Nvs
                 _nvsService.WriteUint8(NVS_VERSION_KEY, _nvsVersion),
                 ESP_OK, 
                 "Failed to write NVS version.");
+            _defaultsWritten = true;
         }
     }
 
@@ -104,6 +118,7 @@ namespace M20::Nvs
                 _nvsService.WriteUint32(LOG_LEVELS_KEY, _logLevels),
                 ESP_OK, 
                 "Failed to write log levels.");
+            _defaultsWritten = true;
         }
     }
 
@@ -122,6 +137,7 @@ namespace M20::Nvs
                 _nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness),
                 ESP_OK,
                 "Failed to write 7 segments brightness.");
+            _defaultsWritten = true;
         }
     }
 
@@ -139,6 +155,7 @@ namespace M20::Nvs
                 _nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness),
                 ESP_OK, 
                 "Failed to write led strips brightness.");
+            _defaultsWritten = true;
         }
     }
 
@@ -162,6 +179,7 @@ namespace M20::Nvs
                     LAST_SELECTED_APPLICATION_INDEX_KEY, _lastSelectedApplicationIndex),
                 ESP_OK, 
                 "Failed to write last selected application index.");
+            _defaultsWritten = true;
         }
     }
 
@@ -177,6 +195,7 @@ namespace M20::Nvs
                     LAST_SELECTED_VIEW_MODE_INDEX_KEY, _lastSelectedViewModeIndex),
                 ESP_OK, 
                 "Failed to write last selected view mode index.");
+            _defaultsWritten = true;
         }
     }
 
@@ -192,6 +211,7 @@ namespace M20::Nvs
                     LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY, _lastSelectedApplicationTypeIndex),
                 ESP_OK,
                 "Failed to write last selected application type index.");
+            _defaultsWritten = true;
         }
     }
 
@@ -205,6 +225,7 @@ namespace M20::Nvs
                 _nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex),
                 ESP_OK, 
                 "Failed to write last selected tag index.");
+            _defaultsWritten = true;
         }
     }
 

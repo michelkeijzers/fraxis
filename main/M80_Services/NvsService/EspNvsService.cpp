@@ -19,6 +19,7 @@ namespace M80::NvsService
         NvsService(assert),
         _handle(0)
     {
+        SetPartition("nvs");
         SetReadWriteMode(EReadWriteMode::ReadOnly);
     }
 
@@ -35,17 +36,29 @@ namespace M80::NvsService
     esp_err_t EspNvsService::Open(
         EReadWriteMode mode)
     {
-        // Make reading possible with NVS_READWRITE to prevent unnecessary nvs_open_from_partition 
-        // calls.
-        if ((_handle == 0) || GoingFromReadOnlyToReadWrite(mode))
+        if ((_handle != 0) && (GetReadWriteMode() == mode))
         {
-            return nvs_open_from_partition(
-                GetPartition().data(),
-                GetNamespace().data(),
-                ReadWriteModeToNvsReadWriteMode(GetReadWriteMode()),
-               & _handle);
+            return ESP_OK;
         }
-        return ESP_OK;
+
+        if (_handle != 0)
+        {
+            nvs_close(_handle);
+            _handle = 0;
+        }
+
+        nvs_handle_t handle = 0;
+        const esp_err_t err = nvs_open_from_partition(
+            GetPartition().data(),
+            GetNamespace().data(),
+            ReadWriteModeToNvsReadWriteMode(mode),
+            &handle);
+        if (err == ESP_OK)
+        {
+            _handle = handle;
+            SetReadWriteMode(mode);
+        }
+        return err;
     }
 
     esp_err_t EspNvsService::WriteStringWhileInReadWriteMode(
@@ -59,8 +72,37 @@ namespace M80::NvsService
         std::string_view key,
         std::string& value)
     {
+        value.clear();
+
         size_t length = 0;
-        return nvs_get_str(_handle, key.data(), value.data(),& length);
+        esp_err_t err = nvs_get_str(_handle, key.data(), nullptr, &length);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
+
+        if (length == 0)
+        {
+            return ESP_OK;
+        }
+
+        std::string buffer(length, '\0');
+        err = nvs_get_str(_handle, key.data(), buffer.data(), &length);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
+
+        if ((length > 0) && (buffer[length - 1] == '\0'))
+        {
+            buffer.resize(length - 1);
+        }
+        else
+        {
+            buffer.resize(length);
+        }
+        value = buffer;
+        return ESP_OK;
     }
 
     esp_err_t EspNvsService::WriteUint8WhileInReadWriteMode(
@@ -124,14 +166,22 @@ namespace M80::NvsService
     esp_err_t EspNvsService::EraseKey(
         std::string_view key)
     {
-        Open(EReadWriteMode::ReadWrite);
+        const esp_err_t err = Open(EReadWriteMode::ReadWrite);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
         return nvs_erase_key(_handle, key.data());
     }
 
     esp_err_t EspNvsService::EraseNamespace()
     {
-        Open(EReadWriteMode::ReadWrite);
-        esp_err_t err = nvs_erase_all(_handle);
+        esp_err_t err = Open(EReadWriteMode::ReadWrite);
+        if (err != ESP_OK)
+        {
+            return err;
+        }
+        err = nvs_erase_all(_handle);
         if (err == ESP_OK)
         {
             err = CommitAndClose();
@@ -153,17 +203,14 @@ namespace M80::NvsService
 
     esp_err_t EspNvsService::CommitAndClose()
     {
-        if (_handle != 0)
+        if (_handle == 0)
         {
             return ESP_FAIL;
         }
 
-        esp_err_t err = nvs_commit(_handle);
-        if (err == ESP_OK)
-        {
-            err = Close();
-        }
-        return err;
+        const esp_err_t err = nvs_commit(_handle);
+        const esp_err_t closeErr = Close();
+        return (err == ESP_OK) ? closeErr : err;
     }
 
     nvs_open_mode_t EspNvsService::ReadWriteModeToNvsReadWriteMode(

@@ -185,5 +185,7 @@ namespace M20::Nvs
         uint8_t _lastSelectedApplicationTypeIndex;
 
         uint8_t _lastSelectedTagIndex;
+
+        bool _defaultsWritten;
     };
 } // namespace M20::Nvs

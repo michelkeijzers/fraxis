@@ -138,6 +138,7 @@ namespace M20::NvsTests
 
         EXPECT_EQ(nvs.currentNamespace, NvsSettings::NAMESPACE);
         EXPECT_EQ(nvs.closeCalls, 1);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 0);
         EXPECT_EQ(nvs.writeUint8Calls, 0);
         EXPECT_EQ(nvs.writeUint16Calls, 0);
         EXPECT_EQ(nvs.writeUint32Calls, 0);
@@ -174,7 +175,8 @@ namespace M20::NvsTests
         settings.Read();
 
         EXPECT_EQ(nvs.currentNamespace, NvsSettings::NAMESPACE);
-        EXPECT_EQ(nvs.closeCalls, 1);
+        EXPECT_EQ(nvs.closeCalls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
         EXPECT_EQ(nvs.writeUint8Calls, 6);
         EXPECT_EQ(nvs.writeUint16Calls, 1);
         EXPECT_EQ(nvs.writeUint32Calls, 1);

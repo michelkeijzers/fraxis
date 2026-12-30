@@ -29,7 +29,8 @@ namespace M20::Nvs
         _lastStartTimes(), 
         _favoritesDirty(false),
         _numberOfTimesStartedDirty(false), 
-        _lastStartTimesDirty(false)
+        _lastStartTimesDirty(false),
+        _defaultsWritten(false)
     {
         // No functioality required.
     }
@@ -37,10 +38,22 @@ namespace M20::Nvs
     void NvsApplicationsInfo::Read()
     {
         _nvsService.SetNamespace(NAMESPACE);
+        _defaultsWritten = false;
         ReadFavorites();
         ReadNumberOfTimesStarted();
         ReadLastStartTimes();
-        _nvsService.Close();
+        if (_defaultsWritten)
+        {
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.CommitAndClose(),
+                ESP_OK,
+                "Failed to commit ApplicationsInfo defaults.");
+        }
+        else
+        {
+            _nvsService.Close();
+        }
     }
 
     /// @brief Reads the favorites. If there is a size mismatch, write all
@@ -65,6 +78,7 @@ namespace M20::Nvs
                     sizeof(_favorites)), // NOSONAR: std::byte
                 ESP_OK, 
                 "Failed to write favorites.");
+            _defaultsWritten = true;
         }
 
         _favoritesDirty = false;
@@ -95,6 +109,7 @@ namespace M20::Nvs
                     sizeof(_numberOfTimesStarted)),
                 ESP_OK, 
                 "Failed to write NumberOfTimesStarted.");
+            _defaultsWritten = true;
         }
 
         _numberOfTimesStartedDirty = false;
@@ -123,6 +138,7 @@ namespace M20::Nvs
                     sizeof(_lastStartTimes)), // NOSONAR S9545: std::byte
                 ESP_OK, 
                 "Failed to write LastStartTimes.");
+            _defaultsWritten = true;
         }
 
         _lastStartTimesDirty = false;

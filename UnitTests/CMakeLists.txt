@@ -61,6 +61,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M60_DeviceDrivers/DeviceDriver.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/TaskDeviceDriversDelegate.cpp"
     "${MAIN_DIR}/M80_Services/Service.cpp"
+    "${MAIN_DIR}/M80_Services/NvsService/NvsService.cpp"
     "${MAIN_DIR}/M81_RtosServices/RtosQueue/RtosQueue.cpp"
     "${MAIN_DIR}/M81_RtosServices/RtosService/RtosService.cpp"
     "${MAIN_DIR}/M81_RtosServices/RtosTask/RtosTask.cpp"
@@ -92,6 +93,7 @@ set(TEST_SOURCES
     M50_DeviceModels/GrbBufferFillerTests.cpp
     M60_DeviceDrivers/DeviceDriverTests.cpp
     M80_Services/ServiceTests.cpp
+    M80_Services/NvsServiceTests.cpp
     M81_RtosServices/RtosServicesTests.cpp
     M90_Utilities/AlgorithmTests.cpp
     M90_Utilities/AssertTests.cpp
@@ -119,6 +121,37 @@ else()
     target_compile_options(fraxis_unit_tests PRIVATE -Wall -Wextra)
 endif()
 
+# Host tests for the ESP NVS implementation, compiled against minimal fake
+# ESP-IDF headers so the real EspNvsService.cpp is exercised.
+set(ESP_NVS_TEST_SOURCES
+    M80_Services/EspNvsServiceTests.cpp
+)
+
+add_executable(fraxis_esp_nvs_tests
+    "${MAIN_DIR}/M80_Services/Service.cpp"
+    "${MAIN_DIR}/M80_Services/NvsService/NvsService.cpp"
+    "${MAIN_DIR}/M80_Services/NvsService/EspNvsService.cpp"
+    Main.cpp
+    ${ESP_NVS_TEST_SOURCES}
+)
+
+target_compile_definitions(fraxis_esp_nvs_tests PRIVATE ESP_PLATFORM=1)
+
+target_include_directories(fraxis_esp_nvs_tests BEFORE PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/FakeEspIdf"
+)
+
+target_include_directories(fraxis_esp_nvs_tests PRIVATE
+    "${MAIN_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+
+if(MSVC)
+    target_compile_options(fraxis_esp_nvs_tests PRIVATE /W4)
+else()
+    target_compile_options(fraxis_esp_nvs_tests PRIVATE -Wall -Wextra)
+endif()
+
 enable_testing()
 
 # Register each TEST(Suite, Name) case as its own CTest test. The test binary
@@ -140,6 +173,25 @@ endforeach()
 list(LENGTH REGISTERED_TESTS registered_test_count)
 if(registered_test_count EQUAL 0)
     message(FATAL_ERROR "No unit tests were found in TEST_SOURCES")
+endif()
+
+set(ESP_NVS_REGISTERED_TESTS)
+foreach(test_source IN LISTS ESP_NVS_TEST_SOURCES)
+    file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/${test_source}" test_lines
+        REGEX "^[ \\t]*TEST\\([ \\t]*[A-Za-z0-9_]+[ \\t]*,[ \\t]*[A-Za-z0-9_]+[ \\t]*\\)")
+    foreach(test_line IN LISTS test_lines)
+        if(test_line MATCHES "TEST\\([ \\t]*([A-Za-z0-9_]+)[ \\t]*,[ \\t]*([A-Za-z0-9_]+)[ \\t]*\\)")
+            set(test_full_name "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
+            add_test(NAME "${test_full_name}"
+                COMMAND $<TARGET_FILE:fraxis_esp_nvs_tests> "${test_full_name}")
+            list(APPEND ESP_NVS_REGISTERED_TESTS "${test_full_name}")
+        endif()
+    endforeach()
+endforeach()
+
+list(LENGTH ESP_NVS_REGISTERED_TESTS esp_nvs_test_count)
+if(esp_nvs_test_count EQUAL 0)
+    message(FATAL_ERROR "No ESP NVS unit tests were found")
 endif()
 
 if(FRAXIS_BUILD_M20_M27_TESTS)
@@ -231,13 +283,13 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
     set(M20_M27_REGISTERED_TESTS)
     foreach(test_source IN LISTS M20_M27_TEST_SOURCES)
         file(STRINGS "${test_source}" test_lines
-            REGEX "^[ \\t]*TEST\\([ \\t]*[A-Za-z0-9_]+[ \\t]*,[ \\t]*[A-Za-z0-9_]+[ \\t]*\\)")
+            REGEX "^[ \\t]*TEST(_F)?\\([ \\t]*[A-Za-z0-9_]+[ \\t]*,[ \\t]*[A-Za-z0-9_]+[ \\t]*\\)")
         foreach(test_line IN LISTS test_lines)
-            if(test_line MATCHES "TEST\\([ \\t]*([A-Za-z0-9_]+)[ \\t]*,[ \\t]*([A-Za-z0-9_]+)[ \\t]*\\)")
-                set(test_full_name "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}")
+            if(test_line MATCHES "^[ \\t]*TEST(_F)?\\([ \\t]*([A-Za-z0-9_]+)[ \\t]*,[ \\t]*([A-Za-z0-9_]+)[ \\t]*\\)")
+                set(test_full_name "${CMAKE_MATCH_2}.${CMAKE_MATCH_3}")
                 set(ctest_name "M20M27.${test_full_name}")
                 add_test(NAME "${ctest_name}"
-                    COMMAND $<TARGET_FILE:fraxis_m20_m27_tests> "${test_full_name}")
+                    COMMAND $<TARGET_FILE:fraxis_m20_m27_tests> "--gtest_filter=${test_full_name}")
                 set_tests_properties("${ctest_name}" PROPERTIES LABELS "m20_m27")
                 list(APPEND M20_M27_REGISTERED_TESTS "${test_full_name}")
             endif()
