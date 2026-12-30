@@ -120,6 +120,28 @@ namespace M27::StatesRendererTests
         EXPECT_EQ(utilityItems[0], "AutoRun");
     }
 
+    TEST(StatesRendererTest, RenderS030RendersNamesInSortedSelectableListOrder)
+    {
+        StatesRendererFixture fixture;
+        auto& selection = fixture.states.GetApplicationSelectionStates();
+        selection.SetSelectedApplicationType(Application::EType::Game);
+        selection.SetSelectedViewMode(ApplicationSelectionStates::EViewMode::Recent);
+        selection.SetSelectableApplicationIndices({ 1, 2 });
+        fixture.applicationsInfo.SetLastStartTime(1, 100);
+        fixture.applicationsInfo.SetLastStartTime(2, 200);
+
+        fixture.renderer.RenderS030();
+
+        const auto sortedIndices = selection.GetSelectableApplicationIndices();
+        ASSERT_EQ(sortedIndices.size(), 2U);
+        EXPECT_EQ(sortedIndices[0], 2);
+        EXPECT_EQ(sortedIndices[1], 1);
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 2U);
+        EXPECT_EQ(items[0], "AutoRun");
+        EXPECT_EQ(items[1], "Pong");
+    }
+
     TEST(StatesRendererTest, RenderS040RendersModesAndSubstitutesHeader)
     {
         StatesRendererFixture fixture;

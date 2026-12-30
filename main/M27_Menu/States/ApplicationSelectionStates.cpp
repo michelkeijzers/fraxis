@@ -43,6 +43,12 @@ namespace M27::States
         return _selectableApplicationIndices;
     }
 
+    void ApplicationSelectionStates::SetSelectableApplicationIndices(
+        std::vector<uint16_t> selectableApplicationIndices)
+    {
+        _selectableApplicationIndices = selectableApplicationIndices;
+    }
+
     uint16_t ApplicationSelectionStates::GetSelectedApplicationIndex() const
     {
         return _nvsMenu.GetLastSelectedApplicationIndex();

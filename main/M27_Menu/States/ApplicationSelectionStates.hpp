@@ -109,6 +109,9 @@ namespace M27::States
 
         [[nodiscard]] std::vector<uint16_t> GetSelectableApplicationIndices() const;
 
+        void SetSelectableApplicationIndices(
+            std::vector<uint16_t> selectableApplicationIndices);
+
         void SortSelectableApplications();
 
     private:

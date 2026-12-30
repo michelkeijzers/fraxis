@@ -160,6 +160,8 @@ namespace M27::Renderer
 
         _renderedLines[0] += " " + applicationType;
 
+        _states.GetApplicationSelectionStates().SortSelectableApplications();
+
         _itemsToRender.clear();
         for (uint16_t selectableApplicationIndex :
             _states.GetApplicationSelectionStates().GetSelectableApplicationIndices())
@@ -171,7 +173,6 @@ namespace M27::Renderer
             _itemsToRender.push_back(
                 ApplicationsInfo::GetNameByIndex(selectableApplicationIndex));
         }
-        _states.GetApplicationSelectionStates().SortSelectableApplications();
         _assert.Equals(M30::Types::ETaskId::ApplicationsTask,
             static_cast<uint16_t>(_itemsToRender.size()),
             static_cast<uint16_t>(
