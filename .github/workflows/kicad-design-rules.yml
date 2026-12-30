@@ -2,7 +2,13 @@ name: KiCad design rules
 
 on:
   push:
+    paths:
+      - 'Hardware/Kicad/**'
+      - '.github/workflows/kicad-design-rules.yml'
   pull_request:
+    paths:
+      - 'Hardware/Kicad/**'
+      - '.github/workflows/kicad-design-rules.yml'
   workflow_dispatch:
 
 permissions:
