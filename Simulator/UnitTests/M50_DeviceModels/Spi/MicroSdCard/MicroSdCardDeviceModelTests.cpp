@@ -50,4 +50,17 @@ namespace M50::MicroSdCardTests
         EXPECT_TRUE(paths.empty());
         EXPECT_TRUE(model.CloseFile());
     }
+
+    TEST(MicroSdCardDeviceModelTest, InitializeMarksInitialized)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::SpiService::MicroSdCardDeviceModel implementation{
+            assertion, log, strings };
+
+        EXPECT_FALSE(implementation.IsInitialized());
+        implementation.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
+    }
 }

@@ -131,6 +131,7 @@
   <ItemGroup>
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="M20_Applications\TestSupport.hpp" />
+    <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -349,7 +350,26 @@
     <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
     <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
     <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
+    <ClCompile Include="M30_Messages\ColorTests.cpp" />
+    <ClCompile Include="M30_Messages\PositionTests.cpp" />
+    <ClCompile Include="M30_Messages\QueueMessageTests.cpp" />
+    <ClCompile Include="M30_Messages\QueueTests.cpp" />
     <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\DomainModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\I2c\I2cQueueTests.cpp" />
+    <ClCompile Include="M40_DomainModels\I2c\IoPins\IoPinsTests.cpp" />
+    <ClCompile Include="M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\I2s\I2sDomainModelsTests.cpp" />
+    <ClCompile Include="M40_DomainModels\I2s\I2sQueuesTests.cpp" />
+    <ClCompile Include="M40_DomainModels\I2s\WavFileTests.cpp" />
+    <ClCompile Include="M40_DomainModels\LedStrips\LedStripsDomainModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\LedStrips\LedStripsQueueReaderTests.cpp" />
+    <ClCompile Include="M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReaderTests.cpp" />
+    <ClCompile Include="M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReaderTests.cpp" />
+    <ClCompile Include="M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\Spi\SpiQueueTests.cpp" />
     <ClCompile Include="M50_DeviceModels\DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModelTests.cpp" />

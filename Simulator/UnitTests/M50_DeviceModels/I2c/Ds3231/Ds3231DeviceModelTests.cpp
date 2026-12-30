@@ -154,4 +154,16 @@ namespace M50::Ds3231Tests
         EXPECT_EQ(cachedDateTime.second, 56);
         EXPECT_EQ(cachedDateTime.dayOfWeek, 3);
     }
+
+    TEST(Ds3231DeviceModelTest, InitializeMarksInitialized)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
+
+        EXPECT_FALSE(model.IsInitialized());
+        model.Initialize();
+        EXPECT_TRUE(model.IsInitialized());
+    }
 }
