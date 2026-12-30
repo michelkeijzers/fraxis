@@ -1,0 +1,69 @@
+// @file PassiveBuzzerDomainModelTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include <gtest/gtest.h>
+#include "../../../../main/M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
+#include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
+#include "../M40TestDoubles.hpp"
+
+namespace M40::PassiveBuzzerTests
+{
+    class Fixture
+    {
+    public:
+        Fixture()
+        :
+            strings{ assertion },
+            deviceModel{ assertion, log, strings },
+            domainModel{ buzzerDeviceModel, deviceModel, assertion, log }
+        {
+        }
+
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings;
+        M40::UnitTests::TestDeviceModel deviceModel;
+        M40::UnitTests::TestPassiveBuzzerDeviceModel buzzerDeviceModel;
+        M40::PassiveBuzzer::PassiveBuzzerDomainModel domainModel;
+    };
+
+    TEST(PassiveBuzzerDomainModelTest, StartsStoppedWithZeroFrequency)
+    {
+        Fixture fixture;
+
+        EXPECT_FALSE(fixture.domainModel.IsPlaying());
+        EXPECT_EQ(fixture.domainModel.GetFrequency(), 0U);
+        EXPECT_EQ(&fixture.domainModel.GetPassiveBuzzerDeviceModel(),
+            &fixture.buzzerDeviceModel);
+    }
+
+    TEST(PassiveBuzzerDomainModelTest, StoresFrequency)
+    {
+        Fixture fixture;
+
+        fixture.domainModel.SetFrequency(440);
+
+        EXPECT_EQ(fixture.domainModel.GetFrequency(), 440U);
+    }
+
+    TEST(PassiveBuzzerDomainModelTest, StartAndStopUpdatePlayingState)
+    {
+        Fixture fixture;
+
+        fixture.domainModel.Start();
+        EXPECT_TRUE(fixture.domainModel.IsPlaying());
+
+        fixture.domainModel.Stop();
+        EXPECT_FALSE(fixture.domainModel.IsPlaying());
+    }
+
+    TEST(PassiveBuzzerDomainModelTest, ExposesBaseDomainModelDependencies)
+    {
+        Fixture fixture;
+
+        EXPECT_EQ(&fixture.domainModel.GetDeviceModel(), &fixture.deviceModel);
+        EXPECT_EQ(&fixture.domainModel.GetAssert(), &fixture.assertion);
+        EXPECT_EQ(&fixture.domainModel.GetLog(), &fixture.log);
+    }
+}

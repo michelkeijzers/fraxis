@@ -1067,7 +1067,54 @@
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
     <ClCompile Include="..\..\main\**\*.cpp" />
-    <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp" />
+    <ClCompile Include="M40_DomainModels\DomainModelTests.cpp">
+      <Filter>M40_DomainModels</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp">
+      <Filter>M40_DomainModels\I2c\DateTime</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2c\I2cQueueTests.cpp">
+      <Filter>M40_DomainModels\I2c</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2c\IoPins\IoPinsTests.cpp">
+      <Filter>M40_DomainModels\I2c\IoPins</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2c\Lcd2004\Lcd2004DomainModelTests.cpp">
+      <Filter>M40_DomainModels\I2c\Lcd2004</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2s\I2sDomainModelsTests.cpp">
+      <Filter>M40_DomainModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2s\I2sQueuesTests.cpp">
+      <Filter>M40_DomainModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\I2s\WavFileTests.cpp">
+      <Filter>M40_DomainModels\I2s</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\LedStrips\LedStripsDomainModelTests.cpp">
+      <Filter>M40_DomainModels\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\LedStrips\LedStripsQueueReaderTests.cpp">
+      <Filter>M40_DomainModels\LedStrips</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\PassiveBuzzer\PassiveBuzzerDomainModelTests.cpp">
+      <Filter>M40_DomainModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\PassiveBuzzer\PassiveBuzzerQueueReaderTests.cpp">
+      <Filter>M40_DomainModels\PassiveBuzzer</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\SevenSegmentsDisplays\SevenSegmentsDisplaysQueueReaderTests.cpp">
+      <Filter>M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\SevenSegmentsDisplays\Tm1637DomainModelTests.cpp">
+      <Filter>M40_DomainModels\SevenSegmentsDisplays</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\Spi\MicroSdCard\MicroSdCardDomainModelTests.cpp">
+      <Filter>M40_DomainModels\Spi\MicroSdCard</Filter>
+    </ClCompile>
+    <ClCompile Include="M40_DomainModels\Spi\SpiQueueTests.cpp">
+      <Filter>M40_DomainModels\Spi</Filter>
+    </ClCompile>
     <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />
     <ClCompile Include="M60_DeviceDrivers\I2c\Ds3231\Ds3231DeviceDriverTests.cpp" />
     <ClCompile Include="..\..\main\M00_System\DeviceSettingsValidator.cpp" />
@@ -2108,6 +2155,7 @@
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
+    <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
     <ClInclude Include="..\..\main\**\*.hpp" />
@@ -2780,6 +2828,39 @@
     </Filter>
     <Filter Include="M50_DeviceModels\Spi\MicroSdCard">
       <UniqueIdentifier>{2f67b0a7-a325-41c5-8a8b-03d4989feaca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels">
+      <UniqueIdentifier>{042e0844-9505-4846-bd08-9f18fbd4dddb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2c">
+      <UniqueIdentifier>{4c2a20a4-edf8-4c96-ac39-299a090c1d00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2c\DateTime">
+      <UniqueIdentifier>{325a4328-380a-48a7-9a34-3bcc8094b5e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2c\IoPins">
+      <UniqueIdentifier>{52603844-eca3-4562-a3e1-e0ce05558a38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2c\Lcd2004">
+      <UniqueIdentifier>{78a696ca-404c-4a12-8782-acc9169f9515}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\I2s">
+      <UniqueIdentifier>{eeabb00e-5718-48c1-b16a-3156174aa191}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\LedStrips">
+      <UniqueIdentifier>{c73c9c40-3c90-42b5-994d-70650946491d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\PassiveBuzzer">
+      <UniqueIdentifier>{126650b4-8cb7-4d35-a5de-644d43b892d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\SevenSegmentsDisplays">
+      <UniqueIdentifier>{8888e640-8b47-4408-8716-3e40e7581e49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\Spi">
+      <UniqueIdentifier>{4f4e6dc2-e240-441d-91aa-499115dde6f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="M40_DomainModels\Spi\MicroSdCard">
+      <UniqueIdentifier>{f8fa9e38-d251-4171-a596-f248814b7363}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
