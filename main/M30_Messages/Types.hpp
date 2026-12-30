@@ -30,6 +30,7 @@ namespace M30
             PassiveBuzzerTask,
             SevenSegmentsDisplaysTask,
             SpiTask,
+            I2sTask,
         };
 
         enum class ELogLevel : uint8_t
@@ -104,6 +105,12 @@ namespace M30
         enum class EPassiveBuzzerId : uint8_t
         {
             SystemPassiveBuzzer = 0
+        };
+
+        enum class EI2sDeviceId : uint8_t
+        {
+            Microphone = 0,
+            Dac = 1
         };
 
         struct DateTimeStamp

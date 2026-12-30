@@ -18,8 +18,8 @@ namespace M50::MicroSdCardTests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities strings{ assertion };
-        M50::Spi::MicroSdCardDeviceModel implementation{ assertion, log, strings };
-        M50::Spi::IMicroSdCardDeviceModel& model = implementation;
+        M50::SpiService::MicroSdCardDeviceModel implementation{ assertion, log, strings };
+        M50::SpiService::IMicroSdCardDeviceModel& model = implementation;
 
         EXPECT_EQ(model.GetSpiPort(), 0);
         EXPECT_EQ(model.GetCsPin(), 0);

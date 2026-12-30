@@ -6,13 +6,13 @@
 #include "../../../../main/M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
 #include "../../../../main/M60_DeviceDrivers/Spi/ISpiDeviceDriver.hpp"
 #include "../../../../main/M60_DeviceDrivers/IDeviceDriver.hpp"
-#include "../../../../main/M80_Services/Spi/ISpi.hpp"
+#include "../../../../main/M80_Services/SpiService/ISpiService.hpp"
 #include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M60::SpiTests
 {
-    class TestSpi : public M80::Spi::ISpi
+    class TestSpi : public M80::SpiService::ISpiService
     {
     public:
         bool IsValidPort(uint8_t port) override
@@ -68,8 +68,9 @@ namespace M60::SpiTests
         M90::UnitTests::TestAssert assertion;
         M90::String::StringUtilities stringUtilities{ assertion };
         TestSpi spi;
-        M60::Spi::SpiDeviceDriver implementation{
-             1, 23, 19, 18, 10, 4'000'000, spi, assertion  };
+        M60::SpiService::SpiDeviceDriver implementation{
+             1, 23, 19, 18, 10, 4'000'000, spi, assertion };
+        implementation.Initialize();
 
         EXPECT_EQ(spi.isValidPortCalls, 1U);
         EXPECT_EQ(spi.lastPort, 1U);

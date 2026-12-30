@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/I2c/WindowsI2c.hpp"
-#include "../../../../main/M80_Services/I2c/II2c.hpp"
+#include "../../../../main/M80_Services/I2cService/WindowsI2cService.hpp"
+#include "../../../../main/M80_Services/I2cService/II2cService.hpp"
 #include "../../../../main/M60_DeviceDrivers/I2c/Mcp23017/Mcp23017Registers.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
@@ -13,8 +13,8 @@ namespace M80::I2cTests
     TEST(I2cServiceTest, WindowsImplementationIsUsableThroughInterface)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2c::WindowsI2c implementation{ assertion };
-        M80::I2c::II2c& i2c = implementation;
+        M80::I2cService::WindowsI2cService implementation{ assertion };
+        M80::I2cService::II2cService& i2c = implementation;
 
         EXPECT_TRUE(i2c.IsValidPort(0));
         EXPECT_TRUE(i2c.IsValidPort(1));
@@ -32,7 +32,8 @@ namespace M80::I2cTests
         EXPECT_EQ(i2c.MasterWriteDeviceAddress(command, 0x55), ESP_OK);
         EXPECT_EQ(i2c.MasterWriteRegisterAddress(command, M60::I2c::MCP23017_IODIRA), ESP_OK);
         EXPECT_EQ(i2c.MasterWriteByte(command, 0xFF), ESP_OK);
-        EXPECT_EQ(i2c.MasterReadByte(command, nullptr), ESP_OK);
+        uint8_t readByte = 0;
+        EXPECT_EQ(i2c.MasterReadByte(command, &readByte), ESP_OK);
         EXPECT_EQ(i2c.MasterWrite(command, bytes, sizeof(bytes)), ESP_OK);
         EXPECT_EQ(i2c.MasterRead(command, nullptr, 0), ESP_OK);
         EXPECT_EQ(i2c.MasterStop(command), ESP_OK);

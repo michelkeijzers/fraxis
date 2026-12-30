@@ -14,7 +14,12 @@
 class I2sOutputQueue : public M30::Queue
 {
 public:
-    I2sOutputQueue() = default;
+    explicit I2sOutputQueue(
+        M81::RtosQueue::IRtosQueue& rtosQueue)
+    :
+        M30::Queue(rtosQueue)
+    {}
+
 
     I2sOutputQueue(
         const I2sOutputQueue&) = delete;
@@ -46,7 +51,7 @@ public:
             {
                 const int16_t* buffer;
                 size_t length;
-                Types::EI2sDeviceId deviceId;
+                M30::Types::EI2sDeviceId deviceId;
             } playSamples;
 
             struct

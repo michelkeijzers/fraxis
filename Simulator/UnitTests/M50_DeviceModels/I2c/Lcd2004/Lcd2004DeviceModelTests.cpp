@@ -19,16 +19,16 @@ namespace M50::Lcd2004Tests
         M90::UnitTests::TestLog log;
         M90::Container::ContainerUtilities containers;
         M90::String::StringUtilities strings{ assertion };
-        M50::I2c::Lcd2004DeviceModel implementation{ assertion, log, containers, strings };
+        M50::I2c::Lcd2004DeviceModel implementation{
+            0x27, assertion, log, containers, strings };
         M50::I2c::ILcd2004DeviceModel& model = implementation;
 
-        EXPECT_EQ(model.GetI2cAddress(), 0);
-        EXPECT_EQ(model.GetDirtyLineNumber(), -1);
-        model.SetI2cAddress(0x27);
+        EXPECT_EQ(model.GetI2cAddress(), 0x27);
         implementation.Initialize();
         EXPECT_EQ(model.GetI2cAddress(), 0x27);
-        EXPECT_EQ(model.GetLine(0), std::string(20, ' '));
-        EXPECT_EQ(model.GetPreviousLine(0), std::string(20, ' '));
+        EXPECT_EQ(model.GetDirtyLineNumber(), -1);
+        EXPECT_EQ(std::string(model.GetLine(0)), std::string(20, ' '));
+        EXPECT_EQ(std::string(model.GetPreviousLine(0)), std::string(20, ' '));
 
         model.SetLine(0, std::string(20, ' '));
         EXPECT_EQ(model.GetDirtyLineNumber(), -1);
@@ -36,9 +36,9 @@ namespace M50::Lcd2004Tests
         model.SetLine(2, "short");
         EXPECT_NE(model.GetDirtyLineNumber(), -1);
         EXPECT_EQ(model.GetDirtyLineNumber(), 2);
-        EXPECT_EQ(model.GetLine(2), "short");
+        EXPECT_EQ(std::string(model.GetLine(2)), "short");
         model.UpdateLine(2);
-        EXPECT_EQ(model.GetPreviousLine(2), "short");
+        EXPECT_EQ(std::string(model.GetPreviousLine(2)), "short");
         EXPECT_EQ(model.GetDirtyLineNumber(), -1);
     }
 
@@ -48,7 +48,8 @@ namespace M50::Lcd2004Tests
         M90::UnitTests::TestLog log;
         M90::Container::ContainerUtilities containers;
         M90::String::StringUtilities strings{ assertion };
-        M50::I2c::Lcd2004DeviceModel implementation{ assertion, log, containers, strings };
+        M50::I2c::Lcd2004DeviceModel implementation{
+            0x27, assertion, log, containers, strings };
         M50::I2c::ILcd2004DeviceModel& model = implementation;
         implementation.Initialize();
 
@@ -64,7 +65,7 @@ namespace M50::Lcd2004Tests
         model.SetLine(0, changed);
         EXPECT_TRUE(model.PerCharacterStrategy(0));
         model.UpdateLine(0);
-        EXPECT_EQ(model.GetPreviousLine(0), changed);
+        EXPECT_EQ(std::string(model.GetPreviousLine(0)), changed);
     }
 
     TEST(Lcd2004DeviceModelTest, TracksCustomAndPredefinedCharacterDirtyFlags)
@@ -73,7 +74,8 @@ namespace M50::Lcd2004Tests
         M90::UnitTests::TestLog log;
         M90::Container::ContainerUtilities containers;
         M90::String::StringUtilities strings{ assertion };
-        M50::I2c::Lcd2004DeviceModel implementation{ assertion, log, containers, strings };
+        M50::I2c::Lcd2004DeviceModel implementation{
+            0x27, assertion, log, containers, strings };
         M50::I2c::ILcd2004DeviceModel& model = implementation;
 
         for (uint8_t slot = 0; slot < 8; ++slot)

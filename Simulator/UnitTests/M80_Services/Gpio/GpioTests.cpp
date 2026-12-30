@@ -3,18 +3,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/Gpio/Gpio.hpp"
-#include "../../../../main/M80_Services/Gpio/IGpio.hpp"
-#include "../../../../main/M80_Services/Gpio/WindowsGpio.hpp"
+#include "../../../../main/M80_Services/GpioService/GpioService.hpp"
+#include "../../../../main/M80_Services/GpioService/IGpioService.hpp"
+#include "../../../../main/M80_Services/GpioService/WindowsGpioService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::GpioTests
 {
-    class TestGpio : public M80::Gpio::Gpio
+    class TestGpio : public M80::GpioService::GpioService
     {
     public:
         explicit TestGpio(M90::Assert::IAssert& assertion)
-            : M80::Gpio::Gpio(assertion)
+            : M80::GpioService::GpioService(assertion)
         {}
 
         esp_err_t ConfigAsOutput(uint8_t) override { return ESP_OK; }
@@ -37,7 +37,7 @@ namespace M80::GpioTests
     {
         M90::UnitTests::TestAssert assertion;
         TestGpio gpio(assertion);
-        M80::Gpio::IGpio& service = gpio;
+        M80::GpioService::IGpioService& service = gpio;
 
         gpio.installResult = ESP_FAIL;
         EXPECT_EQ(service.InstallIsrService(), ESP_FAIL);
@@ -53,8 +53,8 @@ namespace M80::GpioTests
     TEST(GpioTest, WindowsImplementationSupportsNonDisplayOperations)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::Gpio::WindowsGpio implementation{ assertion };
-        M80::Gpio::IGpio& gpio = implementation;
+        M80::GpioService::WindowsGpioService implementation{ assertion };
+        M80::GpioService::IGpioService& gpio = implementation;
 
         EXPECT_EQ(gpio.ConfigAsOutput(18), ESP_OK);
         EXPECT_EQ(gpio.ConfigAsInterruptInput(19), ESP_OK);

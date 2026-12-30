@@ -19,7 +19,8 @@ namespace M50::Tm1637Tests
         M90::UnitTests::TestLog log;
         M90::Assert::Assert assertion{ log };
         M90::String::StringUtilities strings{ assertion };
-        M50::SevenSegmentsDisplays::Tm1637DeviceModel implementation{ assertion, log, strings };
+        M50::SevenSegmentsDisplays::Tm1637DeviceModel implementation{
+            0, assertion, log, strings };
         M50::SevenSegmentsDisplays::ITm1637DeviceModel& model = implementation;
     };
 
@@ -44,7 +45,7 @@ namespace M50::Tm1637Tests
         model.SetBrightness(7);
         EXPECT_EQ(model.GetBrightness(), 7);
         EXPECT_TRUE(implementation.IsDirty());
-        model.ClearDirty();
+        implementation.ClearDirty();
         EXPECT_FALSE(implementation.IsDirty());
 
         model.Enable(false);

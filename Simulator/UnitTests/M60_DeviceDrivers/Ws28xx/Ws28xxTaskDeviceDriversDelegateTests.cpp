@@ -29,10 +29,10 @@ namespace M60::Ws28xxTests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities stringUtilities{ assertion };
-        M50::Ws28xx::Ws28xxDeviceModel model{ assertion, log, stringUtilities };
+        M50::Ws28xx::Ws28xxDeviceModel model{ 1, 60, assertion, log, stringUtilities };
         TestWs28xxDeviceDriver deviceDriver;
         M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate implementation{
-            deviceDriver, assertion, log };
+            { &deviceDriver }, assertion, log };
         M60::ITaskDeviceDriversDelegate& delegate = implementation;
 
         EXPECT_EQ(&delegate.GetAssert(), &assertion);

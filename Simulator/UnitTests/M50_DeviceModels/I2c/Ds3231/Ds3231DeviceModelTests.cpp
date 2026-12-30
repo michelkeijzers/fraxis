@@ -6,7 +6,7 @@
 #include "../../../../../main/M50_DeviceModels/I2c/Ds3231/Ds3231DeviceModel.hpp"
 #include "../../../../../main/M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
 #include "../../../../../main/M60_DeviceDrivers/I2c/II2cDeviceDriver.hpp"
-#include "../../../../../main/M80_Services/I2c/WindowsI2c.hpp"
+#include "../../../../../main/M80_Services/I2cService/II2cService.hpp"
 #include "../../../../../main/M90_Utilities/Assert/Assert.hpp"
 #include "../../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../../M90_Utilities/TestDoubles.hpp"
@@ -16,11 +16,34 @@
 
 namespace M50::Ds3231Tests
 {
+    class TestI2cService : public M80::I2cService::II2cService
+    {
+    public:
+        bool IsValidPort(uint8_t port) override { return port <= 1; }
+        esp_err_t ParamConfig(uint8_t, uint8_t, uint8_t, uint32_t) override { return ESP_OK; }
+        esp_err_t DriverInstall(uint8_t) override { return ESP_OK; }
+        esp_err_t MasterWriteToDevice(
+            uint8_t, uint8_t, const uint8_t*, size_t, uint32_t) override { return ESP_OK; }
+        esp_err_t MasterReadFromDevice(
+            uint8_t, uint8_t, uint8_t*, size_t, uint32_t) override { return ESP_OK; }
+        void* CmdLinkCreate() override { return nullptr; }
+        void CmdLinkDelete(void*) override {}
+        esp_err_t MasterStart(void*) override { return ESP_OK; }
+        esp_err_t MasterWriteDeviceAddress(void*, uint8_t) override { return ESP_OK; }
+        esp_err_t MasterWriteRegisterAddress(void*, uint8_t) override { return ESP_OK; }
+        esp_err_t MasterWriteByte(void*, uint8_t) override { return ESP_OK; }
+        esp_err_t MasterReadByte(void*, uint8_t*) override { return ESP_OK; }
+        esp_err_t MasterWrite(void*, const uint8_t*, size_t) override { return ESP_OK; }
+        esp_err_t MasterRead(void*, uint8_t*, size_t) override { return ESP_OK; }
+        esp_err_t MasterStop(void*) override { return ESP_OK; }
+        esp_err_t MasterCmdBegin(uint8_t, void*, uint32_t) override { return ESP_OK; }
+    };
+
     class TestI2cDeviceDriver : public M60::I2c::II2cDeviceDriver
     {
     public:
-        explicit TestI2cDeviceDriver(M80::I2c::II2c& i2c) : i2cService(i2c) {}
-        M80::I2c::II2c& GetI2c() override { return i2cService; }
+        explicit TestI2cDeviceDriver(M80::I2cService::II2cService& i2c) : i2cService(i2c) {}
+        M80::I2cService::II2cService& GetI2c() override { return i2cService; }
         void Initialize() override {}
         void Read(uint8_t, uint8_t*, size_t) override {}
         void Write(uint8_t, const uint8_t*, size_t) override {}
@@ -51,7 +74,7 @@ namespace M50::Ds3231Tests
             writtenRegisters.assign(data, data + length);
         }
 
-        M80::I2c::II2c& i2cService;
+        M80::I2cService::II2cService& i2cService;
         std::array<uint8_t, 7> dateTimeRegisters{ 0x56, 0x34, 0x12, 3, 0x28, 0x07, 0x24 };
         std::array<uint8_t, 2> temperatureRegisters{ 25, 0x80 };
         std::vector<uint8_t> writtenRegisters;
@@ -66,16 +89,16 @@ namespace M50::Ds3231Tests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities strings{ assertion };
-        M80::I2c::WindowsI2c i2cService{ assertion };
+        TestI2cService i2cService;
         TestI2cDeviceDriver i2cDriver{ i2cService };
         M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
-        M60::I2c::Ds3231DeviceDriver driver{14, model, model, i2cDriver, assertion, log, strings };
-        model.SetI2cAddress(0x68);
-        model.SetDs3231DeviceDriver(driver);
+        M60::I2c::Ds3231DeviceDriver driver{
+            0x68, model, model, i2cDriver, assertion, log, strings };
+        model.SetDeviceDriver(driver);
 
-        EXPECT_EQ(model.GetI2cAddress(), 0x68);
+        EXPECT_EQ(model.GetI2cAddress(), 0);
         model.Initialize();
-        const Types::DateTimeStamp setDateTime{ 2026, 7, 28, 12, 34, 56, 3 };
+        const M30::Types::DateTimeStamp setDateTime{ 2026, 7, 28, 12, 34, 56, 3 };
         model.SetDateTime(setDateTime);
         EXPECT_EQ(i2cDriver.lastWriteAddress, 0x68);
         EXPECT_EQ(i2cDriver.lastWriteRegister, 0x00);
@@ -101,7 +124,6 @@ namespace M50::Ds3231Tests
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities strings{ assertion };
         M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
-        model.SetI2cAddress(0x68);
         model.Initialize();
 
         const auto dateTime = model.GetDateTime();

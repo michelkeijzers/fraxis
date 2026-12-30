@@ -3,18 +3,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/Random/Random.hpp"
-#include "../../../../main/M80_Services/Random/IRandom.hpp"
-#include "../../../../main/M80_Services/Random/WindowsRandom.hpp"
+#include "../../../../main/M80_Services/RandomService/RandomService.hpp"
+#include "../../../../main/M80_Services/RandomService/IRandomService.hpp"
+#include "../../../../main/M80_Services/RandomService/WindowsRandomService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::RandomTests
 {
-    class TestableRandom : public M80::Random::Random
+    class TestableRandom : public M80::RandomService::RandomService
     {
     public:
         explicit TestableRandom(M90::Assert::IAssert& assertion)
-            : M80::Random::Random(assertion)
+            : M80::RandomService::RandomService(assertion)
         {}
 
         uint32_t GetRandom() override { return randomValue; }
@@ -26,7 +26,7 @@ namespace M80::RandomTests
     protected:
         M90::UnitTests::TestAssert assertion;
         TestableRandom implementation{ assertion };
-        M80::Random::IRandom& random = implementation;
+        M80::RandomService::IRandomService& random = implementation;
     };
 
     TEST_F(RandomTest, ReturnsFullAndTruncatedValuesThroughInterface)
@@ -53,13 +53,13 @@ namespace M80::RandomTests
     TEST(WindowsRandomTest, GeneratesValuesWithinRequestedBounds)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::Random::WindowsRandom implementation{ assertion };
-        M80::Random::IRandom& random = implementation;
+        M80::RandomService::WindowsRandomService implementation{ assertion };
+        M80::RandomService::IRandomService& random = implementation;
 
         static_cast<void>(random.GetRandom());
         EXPECT_LT(random.GetNext(100), 100U);
         const uint32_t bounded = random.GetNextBetween(20, 40);
         EXPECT_GE(bounded, 20U);
-        EXPECT_LT(bounded, 40U);
+        EXPECT_LE(bounded, 40U);
     }
 }

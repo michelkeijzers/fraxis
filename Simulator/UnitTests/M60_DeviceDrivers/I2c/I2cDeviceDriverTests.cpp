@@ -5,13 +5,13 @@
 #include "gtest/gtest.h"
 #include "../../../../main/M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
 #include "../../../../main/M60_DeviceDrivers/I2c/II2cDeviceDriver.hpp"
-#include "../../../../main/M80_Services/I2c/II2c.hpp"
+#include "../../../../main/M80_Services/I2cService/II2cService.hpp"
 #include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace
 {
-    class MockI2c : public M80::I2c::II2c
+    class MockI2c : public M80::I2cService::II2cService
     {
     public:
         MockI2c() = default;
