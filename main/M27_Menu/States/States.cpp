@@ -139,8 +139,9 @@ namespace M27::States
                 _applicationModesStates.SetSelectedApplicationMode(
                     ApplicationModesStates::EApplicationMode::Resume);
                 _applicationModesStates.FilterSelectableApplicationModes();
+                break;
             }
-            break;
+            [[fallthrough]];
 
         default:
             SetState(EState::S010_SelectApplicationType); // Return home

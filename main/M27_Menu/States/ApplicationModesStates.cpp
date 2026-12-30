@@ -38,7 +38,9 @@ namespace M27::States
     void ApplicationModesStates::ExecuteS040State()
     {
         FilterSelectableApplicationModes();
-        _selectedApplicationMode = EApplicationMode::Start;
+        _selectedApplicationMode = _selectableApplicationModes.empty()
+            ? EApplicationMode::Start
+            : _selectableApplicationModes.front();
     }
 
     void ApplicationModesStates::FilterSelectableApplicationModes()

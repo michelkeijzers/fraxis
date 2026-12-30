@@ -359,4 +359,52 @@ namespace M27::MenuFlowTests
                 EApplicationMode::ResetNumberOfTimesStarted,
                 EApplicationMode::ResetLastStartTime }));
     }
+
+    TEST(MenuFlowTest, PausedReturnToModeMenuSelectsAndShowsResume)
+    {
+        MenuFlowFixture fixture;
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        ASSERT_NE(fixture.manager.GetActiveApplication(), nullptr);
+
+        fixture.manager.OnSystemButtonChanged(true);
+        ASSERT_TRUE(fixture.manager.IsPaused());
+
+        // System button goes home while the application stays paused.
+        fixture.manager.OnSystemButtonChanged(true);
+        EXPECT_TRUE(fixture.manager.IsPaused());
+        ASSERT_NE(fixture.manager.GetActiveApplication(), nullptr);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S010_SelectApplicationType);
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+        EXPECT_EQ(
+            fixture.states.GetApplicationModesStates().GetSelectedApplicationMode(),
+            EApplicationMode::Resume);
+
+        const auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("> Resume"));
+        EXPECT_EQ(screen[2], Padded("  Quit"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+    }
 }
