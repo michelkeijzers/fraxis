@@ -20,10 +20,25 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install KiCad 10
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends kicad kicad-symbols kicad-footprints
+          apt_options=(
+            -o Acquire::Retries=5
+            -o Acquire::http::Timeout=120
+            -o Acquire::https::Timeout=120
+          )
+          sudo apt-get "${apt_options[@]}" update
+          for attempt in 1 2 3; do
+            if sudo apt-get "${apt_options[@]}" install --yes --no-install-recommends kicad kicad-symbols kicad-footprints; then
+              exit 0
+            fi
+            echo "KiCad install failed on attempt $attempt; refreshing package lists and retrying."
+            sudo apt-get "${apt_options[@]}" update
+            sleep 10
+          done
+          exit 1
 
       - name: Run schematic and PCB design rule checks
         shell: bash
