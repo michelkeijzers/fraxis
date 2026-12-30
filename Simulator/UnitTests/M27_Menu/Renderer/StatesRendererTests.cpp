@@ -1,0 +1,166 @@
+// @file StatesRendererTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include <gtest/gtest.h>
+#include "../TestDoubles.hpp"
+#include "../../../../main/M27_Menu/Renderer/StatesRenderer.hpp"
+#include "../../../../main/M90_Utilities/Container/ContainerUtilities.hpp"
+
+#include <vector>
+
+namespace M27::StatesRendererTests
+{
+    using namespace M27::MenuTests;
+    using M20::Applications::Application;
+    using M27::States::ApplicationModesStates;
+    using M27::States::ApplicationSelectionStates;
+
+    class StatesRendererFixture : public StatesFixture
+    {
+    public:
+        M90::Container::ContainerUtilities containerUtilities;
+        M27::Renderer::StatesRenderer renderer{
+            states, assertion, containerUtilities };
+    };
+
+    TEST(StatesRendererTest, RenderS000RendersWelcomeLines)
+    {
+        StatesRendererFixture fixture;
+        fixture.renderer.RenderS000();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "--------------------");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "Welcome to");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "FRAXIS v0.1");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(3), "--------------------");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+        EXPECT_FALSE(fixture.renderer.GetSubstituteLine0WithApplicationName());
+    }
+
+    TEST(StatesRendererTest, RenderS010RendersApplicationTypes)
+    {
+        StatesRendererFixture fixture;
+        fixture.nvsMenu.lastSelectedApplicationTypeIndex = static_cast<uint8_t>(
+            Application::EType::Utility);
+        fixture.renderer.RenderS010();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Select Type");
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 3);
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 4U);
+        EXPECT_EQ(items[0], "Game");
+        EXPECT_EQ(items[1], "Demo");
+        EXPECT_EQ(items[2], "Tool");
+        EXPECT_EQ(items[3], "Utility");
+    }
+
+    TEST(StatesRendererTest, RenderS020RendersViewModes)
+    {
+        StatesRendererFixture fixture;
+        fixture.nvsMenu.lastSelectedViewModeIndex = static_cast<uint8_t>(
+            ApplicationSelectionStates::EViewMode::Tag);
+        fixture.renderer.RenderS020();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Select View Mode");
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 5);
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 8U);
+        EXPECT_EQ(items[0], "All");
+        EXPECT_EQ(items[4], "Alphabetic");
+        EXPECT_EQ(items[7], "Random");
+    }
+
+    TEST(StatesRendererTest, RenderS021RendersSelectableTags)
+    {
+        StatesRendererFixture fixture;
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectedApplicationType(Application::EType::Game);
+        fixture.states.GetApplicationSelectionStates().FilterSelectableTags();
+        fixture.nvsMenu.lastSelectedTagIndex = 1;
+        fixture.renderer.RenderS021();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Select Tag");
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 1);
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 2U);
+        EXPECT_EQ(items[0], "Arcade");
+        EXPECT_EQ(items[1], "Continuous");
+    }
+
+    TEST(StatesRendererTest, RenderS030RendersApplicationSelection)
+    {
+        StatesRendererFixture fixture;
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectedApplicationType(Application::EType::Game);
+        fixture.states.GetApplicationSelectionStates().FilterSelectableApplications();
+        fixture.renderer.RenderS030();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Select  Game");
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 0);
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 1U);
+        EXPECT_EQ(items[0], "Pong");
+
+        StatesRendererFixture utilityFixture;
+        utilityFixture.nvsMenu.lastSelectedApplicationTypeIndex = static_cast<uint8_t>(
+            Application::EType::Utility);
+        utilityFixture.states.GetApplicationSelectionStates()
+            .SetSelectedApplicationType(Application::EType::Utility);
+        utilityFixture.states.GetApplicationSelectionStates()
+            .FilterSelectableApplications();
+        utilityFixture.renderer.RenderS030();
+
+        EXPECT_EQ(utilityFixture.renderer.GetRenderedLine(0), "Select  Utility");
+        const auto utilityItems = utilityFixture.renderer.GetItemsToRender();
+        ASSERT_EQ(utilityItems.size(), 1U);
+        EXPECT_EQ(utilityItems[0], "AutoRun");
+    }
+
+    TEST(StatesRendererTest, RenderS040RendersModesAndSubstitutesHeader)
+    {
+        StatesRendererFixture fixture;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            ApplicationModesStates::EApplicationMode::Settings);
+        fixture.renderer.RenderS040();
+
+        EXPECT_TRUE(fixture.renderer.GetSubstituteLine0WithApplicationName());
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 1);
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 8U);
+        EXPECT_EQ(items[0], "Start");
+        EXPECT_EQ(items[1], "Settings");
+        EXPECT_EQ(items[7], "Reset Start Time");
+
+        fixture.renderer.Clear();
+        EXPECT_FALSE(fixture.renderer.GetSubstituteLine0WithApplicationName());
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+    }
+
+    TEST(StatesRendererTest, RenderS050RendersHighscoresHeader)
+    {
+        StatesRendererFixture fixture;
+        fixture.renderer.RenderS050();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Highscores");
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        EXPECT_TRUE(fixture.renderer.GetItemsToRender().empty());
+    }
+
+    TEST(StatesRendererTest, RenderDefaultRendersNotImplemented)
+    {
+        StatesRendererFixture fixture;
+        fixture.renderer.RenderDefault();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "NOT IMPLEMENTED");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "YET");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(3), "");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+    }
+}

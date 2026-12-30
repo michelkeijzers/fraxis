@@ -218,6 +218,13 @@
     <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
     <ClCompile Include="M21_Games\Pong\PongTests.cpp" />
     <ClCompile Include="M24_Utilities\AutoRun\AutoRunTests.cpp" />
+    <ClCompile Include="M27_Menu\MenuApplicationTests.cpp" />
+    <ClCompile Include="M27_Menu\Renderer\RendererTests.cpp" />
+    <ClCompile Include="M27_Menu\Renderer\StatesRendererTests.cpp" />
+    <ClCompile Include="M27_Menu\States\ApplicationModesStatesTests.cpp" />
+    <ClCompile Include="M27_Menu\States\ApplicationSelectionStatesTests.cpp" />
+    <ClCompile Include="M27_Menu\States\SettingsStatesTests.cpp" />
+    <ClCompile Include="M27_Menu\States\StatesTests.cpp" />
     <ClCompile Include="M00_System\DeviceSettingsValidatorTests.cpp">
       <Filter>M00_System</Filter>
     </ClCompile>
@@ -479,6 +486,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="M27_Menu\TestDoubles.hpp" />
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="M20_Applications\TestSupport.hpp" />
     <ClInclude Include="M10_Composition\M10TestDoubles.hpp" />
