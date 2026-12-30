@@ -60,3 +60,29 @@ jobs:
           ctest --test-dir UnitTests/build-m20-m27-sanitizers
           --output-on-failure
           -L m20_m27
+
+  unit-tests-sanitizers:
+    runs-on: ubuntu-latest
+    env:
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure host sanitizer tests
+        run: >-
+          cmake -S UnitTests -B UnitTests/build-sanitizers
+          -DCMAKE_BUILD_TYPE=Debug
+          -DFRAXIS_ENABLE_SANITIZERS=ON
+
+      - name: Build host sanitizer tests
+        run: >-
+          cmake --build UnitTests/build-sanitizers
+          --target fraxis_unit_tests fraxis_esp_nvs_tests
+          --parallel 2
+
+      - name: Run host sanitizer tests
+        run: >-
+          ctest --test-dir UnitTests/build-sanitizers
+          --output-on-failure
