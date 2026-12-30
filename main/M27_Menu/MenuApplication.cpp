@@ -121,6 +121,15 @@ namespace M27
     void MenuApplication::Render(
         bool alwaysRender)
     {
+        // Do not overwrite the running application's screen with the menu.
+        if ((_states.GetCurrentState() ==
+                States::States::EState::S040_ApplicationMode) &&
+            (_states.GetApplicationModesStates().GetSelectedApplicationMode() ==
+                States::ApplicationModesStates::EApplicationMode::Running))
+        {
+            return;
+        }
+
         _renderer.Render();
 
         if (_renderer.IsDirty() || alwaysRender)

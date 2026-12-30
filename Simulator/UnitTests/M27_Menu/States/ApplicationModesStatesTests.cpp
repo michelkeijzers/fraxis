@@ -102,6 +102,30 @@ namespace M27::ApplicationModesStatesTests
                 EApplicationMode::ResetLastStartTime }));
     }
 
+    TEST(ApplicationModesStatesTest, SystemButtonPauseRefreshesSelectableModes)
+    {
+        StatesFixture fixture;
+        M20::Applications::Send send{ fixture.assertion };
+        TestRandomService random{ fixture.assertion };
+        M90::String::StringUtilities stringUtilities{ fixture.assertion };
+        TestApplication application{ send, random, stringUtilities };
+        fixture.GoToApplicationModes();
+        fixture.states.OnJoystickButtonPressed();
+
+        // ApplicationsManager sets the active application and pause state.
+        fixture.commands.activeApplication = &application;
+        fixture.commands.paused = true;
+        fixture.states.OnSystemButtonPressed();
+
+        const auto selectableModes =
+            fixture.states.GetApplicationModesStates().GetSelectableApplicationModes();
+
+        EXPECT_TRUE(Contains(selectableModes, EApplicationMode::Resume));
+        EXPECT_TRUE(Contains(selectableModes, EApplicationMode::Quit));
+        EXPECT_FALSE(Contains(selectableModes, EApplicationMode::Start));
+        EXPECT_FALSE(Contains(selectableModes, EApplicationMode::Settings));
+    }
+
     TEST(ApplicationModesStatesTest, PausedApplicationSelectsResumeAndQuit)
     {
         StatesFixture fixture;
@@ -187,6 +211,30 @@ namespace M27::ApplicationModesStatesTests
             EApplicationMode::Running);
     }
 
+    TEST(ApplicationModesStatesTest, StartProcessRefreshesSelectableModes)
+    {
+        StatesFixture fixture;
+        M20::Applications::Send send{ fixture.assertion };
+        TestRandomService random{ fixture.assertion };
+        M90::String::StringUtilities stringUtilities{ fixture.assertion };
+        TestApplication application{ send, random, stringUtilities };
+        fixture.GoToApplicationModes();
+
+        // ApplicationsManager makes the started application active.
+        fixture.commands.activeApplication = &application;
+        fixture.states.OnJoystickButtonPressed();
+
+        EXPECT_EQ(fixture.commands.startApplicationCalls, 1);
+        EXPECT_EQ(
+            fixture.states.GetApplicationModesStates().GetSelectableApplicationModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Highscores,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetHighscores,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+    }
+
     TEST(ApplicationModesStatesTest, ResumeProcessResumesApplication)
     {
         StatesFixture fixture;
@@ -197,6 +245,34 @@ namespace M27::ApplicationModesStatesTests
         modes.ProcessApplicationMode();
         EXPECT_EQ(fixture.commands.resumeApplicationCalls, 1);
         EXPECT_EQ(modes.GetSelectedApplicationMode(), EApplicationMode::Running);
+    }
+
+    TEST(ApplicationModesStatesTest, ResumeProcessRefreshesSelectableModes)
+    {
+        StatesFixture fixture;
+        M20::Applications::Send send{ fixture.assertion };
+        TestRandomService random{ fixture.assertion };
+        M90::String::StringUtilities stringUtilities{ fixture.assertion };
+        TestApplication application{ send, random, stringUtilities };
+        fixture.commands.activeApplication = &application;
+        fixture.commands.paused = true;
+        fixture.GoToApplicationModes();
+        auto& modes = fixture.states.GetApplicationModesStates();
+        modes.SetSelectedApplicationMode(EApplicationMode::Resume);
+
+        // ApplicationsManager clears the pause flag before the menu filters.
+        fixture.commands.paused = false;
+        modes.ProcessApplicationMode();
+
+        EXPECT_EQ(fixture.commands.resumeApplicationCalls, 1);
+        EXPECT_EQ(
+            modes.GetSelectableApplicationModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Highscores,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetHighscores,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
     }
 
     TEST(ApplicationModesStatesTest, QuitProcessReturnsToStart)

@@ -99,17 +99,24 @@ namespace M27::Renderer
         {
             if ((index == 0) && (_statesRenderer.GetSubstituteLine0WithApplicationName()))
             {
-                uint16_t applicationIndex =
-                    _states.GetApplicationSelectionStates()
-                        .GetSelectedApplicationIndex();
-                if (applicationIndex >= ApplicationsInfo::NUMBER_OF_APPLICATIONS)
+                const auto& selectionStates =
+                    _states.GetApplicationSelectionStates();
+                const uint16_t selectedIndex =
+                    selectionStates.GetSelectedApplicationIndex();
+                const auto selectableIndices =
+                    selectionStates.GetSelectableApplicationIndices();
+                auto applicationName = ApplicationsInfo::GetNameByIndex(0);
+                if ((selectedIndex < selectableIndices.size()) &&
+                    (selectableIndices[selectedIndex] <
+                        ApplicationsInfo::NUMBER_OF_APPLICATIONS))
                 {
-                    applicationIndex = 0;
+                    applicationName =
+                        ApplicationsInfo::GetNameByIndex(selectableIndices[selectedIndex]);
                 }
 
                 _currentResult[index] = 
                     _stringUtilities.Center(
-                        ApplicationsInfo::GetNameByIndex(applicationIndex),
+                        applicationName,
                         M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH);
             }
             else
