@@ -238,13 +238,18 @@ namespace M27::States
             break;
 
         case S030_SelectApplication:
-            _applicationSelectionStates.SetSelectedApplicationIndex(
-                static_cast<uint16_t>(_mathUtilities.Clamp(
-                    _applicationSelectionStates.GetSelectedApplicationIndex() - 1, 
-                    0, 
-                    static_cast<int>(
-                        _applicationSelectionStates.GetSelectableApplicationIndices().size()) -
+            if (!_applicationSelectionStates
+                    .GetSelectableApplicationIndices().empty())
+            {
+                _applicationSelectionStates.SetSelectedApplicationIndex(
+                    static_cast<uint16_t>(_mathUtilities.Clamp(
+                        _applicationSelectionStates.GetSelectedApplicationIndex() - 1,
+                        0,
+                        static_cast<int>(
+                            _applicationSelectionStates
+                                .GetSelectableApplicationIndices().size()) -
                             1)));
+            }
             break;
 
         case S040_ApplicationMode: 
@@ -285,13 +290,18 @@ namespace M27::States
             break;
 
         case S030_SelectApplication:
-            _applicationSelectionStates.SetSelectedApplicationIndex(
-                static_cast<uint16_t>(_mathUtilities.Clamp(
-                    _applicationSelectionStates.GetSelectedApplicationIndex() + 1, 
-                    0, 
-                    static_cast<int>(
-                        _applicationSelectionStates.GetSelectableApplicationIndices().size()) -
+            if (!_applicationSelectionStates
+                    .GetSelectableApplicationIndices().empty())
+            {
+                _applicationSelectionStates.SetSelectedApplicationIndex(
+                    static_cast<uint16_t>(_mathUtilities.Clamp(
+                        _applicationSelectionStates.GetSelectedApplicationIndex() + 1,
+                        0,
+                        static_cast<int>(
+                            _applicationSelectionStates
+                                .GetSelectableApplicationIndices().size()) -
                             1)));
+            }
             break;
 
         case S040_ApplicationMode:
@@ -354,10 +364,19 @@ namespace M27::States
 
     void States::StartApplication()
     {
+        const std::vector<uint16_t> selectableApplicationIndices =
+            _applicationSelectionStates.GetSelectableApplicationIndices();
+        const uint16_t selectedApplicationIndex =
+            _applicationSelectionStates.GetSelectedApplicationIndex();
+        if (static_cast<size_t>(selectedApplicationIndex) >=
+            selectableApplicationIndices.size())
+        {
+            return;
+        }
+
         M20::Applications::EApplicationId applicationIdToStart = 
             M20::Applications::ApplicationsInfo::GetIdByIndex(
-            _applicationSelectionStates.GetSelectableApplicationIndices()
-            [GetApplicationSelectionStates().GetSelectedApplicationIndex()]);
+                selectableApplicationIndices[selectedApplicationIndex]);
         _applicationCommandsResolver().StartApplication(applicationIdToStart);
     }
 

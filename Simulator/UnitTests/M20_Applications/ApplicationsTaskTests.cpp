@@ -7,8 +7,11 @@
 #include "../../../main/M00_System/DiagnosticsManager.hpp"
 #include "../../../main/M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../../main/M00_System/WatchDog.hpp"
+#include "../../../main/M20_Applications/Applications/ApplicationsInfo.hpp"
+#include "../../../main/M20_Applications/Applications/IApplication.hpp"
 #include "../../../main/M20_Applications/ApplicationsTask.hpp"
 #include "../../../main/M20_Applications/Nvs/NvsSettings.hpp"
+#include "../../../main/M27_Menu/States/ApplicationSelectionStates.hpp"
 #include "../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../../main/M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../../main/M30_Messages/I2c/I2cOutputQueue.hpp"
@@ -143,11 +146,11 @@ namespace M20::ApplicationsTaskTests
 
         ApplicationsTaskFixture fixture;
         auto& nvs = fixture.applications.nvsService;
-        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 1;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 2;
         nvs.uint8Values[
-            NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 1;
-        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 0;
+            NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 3;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 1;
 
         M30::I2c::I2cInputQueue::Message inputMessage{};
         inputMessage.type =
@@ -165,12 +168,14 @@ namespace M20::ApplicationsTaskTests
 
         auto& selection = fixture.applications.menu.GetStates()
             .GetApplicationSelectionStates();
-        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 1);
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
         EXPECT_EQ(selection.GetSelectedViewMode(), M27::States::
             ApplicationSelectionStates::EViewMode::MostUsed);
         EXPECT_TRUE(selection.GetSelectedApplicationType() ==
-            M20::Applications::Application::EType::Demo);
-        EXPECT_EQ(selection.GetSelectedTagIndex(), 0);
+            M20::Applications::Application::EType::Utility);
+        EXPECT_EQ(selection.GetSelectedTagIndex(), 1);
+        EXPECT_EQ(selection.GetSelectableTags().size(), 2U);
+        EXPECT_EQ(selection.GetSelectableApplicationIndices().size(), 1U);
 
         EXPECT_EQ(nvs.namespaces.size(), 2U);
         EXPECT_EQ(nvs.namespaces[0], NvsSettings::NAMESPACE);
@@ -195,6 +200,132 @@ namespace M20::ApplicationsTaskTests
 
         EXPECT_EQ(rtosTaskPtr->delayCalls, 1);
         EXPECT_EQ(rtosTaskPtr->lastDelayUs, 1U);
+    }
+
+    TEST(ApplicationsTaskTest, RunReplacesInvalidNvsMenuValuesWithDefaults)
+    {
+        using M20::Applications::ApplicationsInfo;
+        using M20::Applications::IApplication;
+        using M27::States::ApplicationSelectionStates;
+        using NvsSettings = M20::Nvs::NvsSettings;
+
+        ApplicationsTaskFixture fixture;
+        auto& nvs = fixture.applications.nvsService;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] =
+            ApplicationsInfo::NUMBER_OF_APPLICATIONS;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] =
+            ApplicationSelectionStates::NUMBER_OF_VIEW_MODES;
+        nvs.uint8Values[
+            NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
+            IApplication::NUMBER_OF_TYPES;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] =
+            IApplication::NUMBER_OF_TAGS;
+
+        auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        EXPECT_THROW(fixture.task.Run(), StopRunLoop);
+
+        auto& selection = fixture.applications.menu.GetStates()
+            .GetApplicationSelectionStates();
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
+        EXPECT_EQ(selection.GetSelectedViewMode(),
+            ApplicationSelectionStates::EViewMode::All);
+        EXPECT_TRUE(selection.GetSelectedApplicationType() ==
+            M20::Applications::Application::EType::Game);
+        EXPECT_EQ(selection.GetSelectedTagIndex(), 0);
+    }
+
+    TEST(ApplicationsTaskTest, RunRejectsApplicationIndexOutsideSelectableApplications)
+    {
+        using M20::Applications::Application;
+        using M27::States::ApplicationSelectionStates;
+        using NvsSettings = M20::Nvs::NvsSettings;
+
+        ApplicationsTaskFixture fixture;
+        auto& nvs = fixture.applications.nvsService;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 1;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] =
+            static_cast<uint8_t>(
+                ApplicationSelectionStates::EViewMode::All);
+        nvs.uint8Values[
+            NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
+            static_cast<uint8_t>(Application::EType::Game);
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 0;
+
+        auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        EXPECT_THROW(fixture.task.Run(), StopRunLoop);
+
+        auto& selection = fixture.applications.menu.GetStates()
+            .GetApplicationSelectionStates();
+        const auto selectableApplications =
+            selection.GetSelectableApplicationIndices();
+        ASSERT_EQ(selectableApplications.size(), 1U);
+        EXPECT_EQ(selectableApplications[0], 1);
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
+    }
+
+    TEST(ApplicationsTaskTest, RunRejectsTagIndexOutsideSelectableTagsForRestoredType)
+    {
+        using M20::Applications::Application;
+        using M27::States::ApplicationSelectionStates;
+        using NvsSettings = M20::Nvs::NvsSettings;
+
+        ApplicationsTaskFixture fixture;
+        auto& nvs = fixture.applications.nvsService;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] =
+            static_cast<uint8_t>(ApplicationSelectionStates::EViewMode::Tag);
+        nvs.uint8Values[
+            NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
+            static_cast<uint8_t>(Application::EType::Game);
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 2;
+
+        auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        EXPECT_THROW(fixture.task.Run(), StopRunLoop);
+
+        auto& selection = fixture.applications.menu.GetStates()
+            .GetApplicationSelectionStates();
+        ASSERT_EQ(selection.GetSelectableTags().size(), 2U);
+        EXPECT_EQ(selection.GetSelectedTagIndex(), 0);
+        EXPECT_TRUE(selection.GetSelectedViewMode() ==
+            ApplicationSelectionStates::EViewMode::Tag);
+        const auto selectableApplications =
+            selection.GetSelectableApplicationIndices();
+        ASSERT_EQ(selectableApplications.size(), 1U);
+        EXPECT_EQ(selectableApplications[0], 1);
+    }
+
+    TEST(ApplicationsTaskTest, RunRejectsTagIndexWhenRestoredTypeHasNoTags)
+    {
+        using M20::Applications::Application;
+        using M27::States::ApplicationSelectionStates;
+        using NvsSettings = M20::Nvs::NvsSettings;
+
+        ApplicationsTaskFixture fixture;
+        auto& nvs = fixture.applications.nvsService;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] =
+            static_cast<uint8_t>(
+                ApplicationSelectionStates::EViewMode::All);
+        nvs.uint8Values[
+            NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
+            static_cast<uint8_t>(Application::EType::Demo);
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 1;
+
+        auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        EXPECT_THROW(fixture.task.Run(), StopRunLoop);
+
+        auto& selection = fixture.applications.menu.GetStates()
+            .GetApplicationSelectionStates();
+        EXPECT_TRUE(selection.GetSelectableTags().empty());
+        EXPECT_EQ(selection.GetSelectedTagIndex(), 0);
     }
 
     TEST(ApplicationsTaskTest, TaskEntryRunsTask)

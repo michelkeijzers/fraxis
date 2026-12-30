@@ -4,6 +4,7 @@
 
 #include <gtest/gtest.h>
 #include "../TestDoubles.hpp"
+#include "../../../../main/M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../../../main/M27_Menu/Renderer/Renderer.hpp"
 #include "../../../../main/M27_Menu/Renderer/IStatesRenderer.hpp"
 #include "../../../../main/M27_Menu/Renderer/StatesRenderer.hpp"
@@ -237,6 +238,18 @@ namespace M27::RendererTests
         EXPECT_EQ(result[1], Padded(""));
         EXPECT_EQ(result[2], Padded(""));
         EXPECT_EQ(result[3], Padded(""));
+    }
+
+    TEST(RendererTest, RenderSubstitutesLine0WithMenuNameWhenSelectedIndexIsOutOfRange)
+    {
+        RendererFixture fixture;
+        fixture.nvsMenu.lastSelectedApplicationIndex =
+            M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS + 5;
+        fixture.statesRenderer.lines[0] = "Ignored";
+        fixture.statesRenderer.substitute = true;
+
+        const auto result = fixture.renderer.Render();
+        EXPECT_EQ(result[0], "        Menu        ");
     }
 
     TEST(RendererTest, RenderPadsAndTruncatesLinesToLcdWidth)

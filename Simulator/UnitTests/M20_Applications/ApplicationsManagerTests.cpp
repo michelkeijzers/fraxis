@@ -162,6 +162,18 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(application.tickCalls, 2);
     }
 
+    TEST(ApplicationsManagerTest, ResumeWithoutActiveApplicationKeepsState)
+    {
+        ApplicationsTestFixture fixture;
+
+        fixture.manager.ResumeApplication();
+
+        EXPECT_FALSE(fixture.manager.IsPaused());
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
+        EXPECT_EQ(fixture.menu.resumeCalls, 0);
+        EXPECT_EQ(fixture.menu.tickCalls, 0);
+    }
+
     TEST(ApplicationsManagerTest, StartAndStopApplicationManageLifecycleAndDeviceResets)
     {
         ApplicationsTestFixture fixture;

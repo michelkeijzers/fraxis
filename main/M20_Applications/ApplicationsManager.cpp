@@ -172,7 +172,10 @@ namespace M20
     void ApplicationsManager::ResumeApplication()
     {
         _isPaused = false;
-        _activeApplication->Resume();
+        if (_activeApplication)
+        {
+            _activeApplication->Resume();
+        }
     }
 
     void ApplicationsManager::StartApplication(

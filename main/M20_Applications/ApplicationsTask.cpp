@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Applications/ApplicationsInfo.hpp"
+#include "Applications/IApplication.hpp"
 #include "ApplicationsTask.hpp"
 #include "../M00_System/WatchDog.hpp"
 #include "ApplicationsManager.hpp"
@@ -12,6 +13,7 @@
 #include "../M90_Utilities/Assert/IAssert.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
 #include "../M90_Utilities/Math/MathUtilities.hpp"
+#include <cstddef>
 #include <cstring>
 
 namespace M20
@@ -127,21 +129,50 @@ namespace M20
     void ApplicationsTask::Run()
     {
         _nvsSettings.Read();
+        _nvsApplicationsInfo.Read();
+
+        using M20::Applications::Application;
+        using M20::Applications::IApplication;
+        using M27::States::ApplicationSelectionStates;
 
         M27::MenuApplication& menuApplication = _applicationsManager.GetMenuApplication();
-        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedApplicationIndex(
-            _nvsSettings.GetLastSelectedApplicationIndex());
-        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedViewMode(
-                static_cast<
-                M27::States::ApplicationSelectionStates::EViewMode>(
-                    _nvsSettings.GetLastSelectedViewModeIndex()));
-        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedApplicationType(
-                static_cast<M20::Applications::Application::EType>(
-                    _nvsSettings.GetLastSelectedApplicationTypeIndex()));
-        menuApplication.GetStates().GetApplicationSelectionStates().SetSelectedTagIndex(
-            _nvsSettings.GetLastSelectedTagIndex());
+        ApplicationSelectionStates& selectionStates =
+            menuApplication.GetStates().GetApplicationSelectionStates();
 
-        _nvsApplicationsInfo.Read();
+        const uint8_t applicationTypeIndex =
+            _nvsSettings.GetLastSelectedApplicationTypeIndex();
+        selectionStates.SetSelectedApplicationType(
+            (applicationTypeIndex < IApplication::NUMBER_OF_TYPES)
+                ? static_cast<Application::EType>(applicationTypeIndex)
+                : Application::EType::Game);
+
+        selectionStates.FilterSelectableTags();
+        const uint8_t tagIndex = _nvsSettings.GetLastSelectedTagIndex();
+        const std::size_t selectableTagCount =
+            selectionStates.GetSelectableTags().size();
+        selectionStates.SetSelectedTagIndex(
+            (static_cast<std::size_t>(tagIndex) < selectableTagCount)
+                ? tagIndex
+                : 0);
+
+        const uint8_t viewModeIndex =
+            _nvsSettings.GetLastSelectedViewModeIndex();
+        selectionStates.SetSelectedViewMode(
+            (viewModeIndex < ApplicationSelectionStates::NUMBER_OF_VIEW_MODES)
+                ? static_cast<ApplicationSelectionStates::EViewMode>(
+                    viewModeIndex)
+                : ApplicationSelectionStates::EViewMode::All);
+
+        selectionStates.FilterSelectableApplications();
+        const uint16_t applicationIndex =
+            _nvsSettings.GetLastSelectedApplicationIndex();
+        const std::size_t selectableApplicationCount =
+            selectionStates.GetSelectableApplicationIndices().size();
+        selectionStates.SetSelectedApplicationIndex(
+            (static_cast<std::size_t>(applicationIndex) <
+                selectableApplicationCount)
+                ? applicationIndex
+                : 0);
 
         while (true)
         {

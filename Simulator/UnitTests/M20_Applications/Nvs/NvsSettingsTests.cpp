@@ -302,4 +302,35 @@ namespace M20::NvsTests
         EXPECT_EQ(nvs.writeUint32Calls, 0);
         EXPECT_EQ(nvs.commitAndCloseCalls, 1);
     }
+
+    TEST_F(NvsSettingsTest, SyncWithMissingKeysWritesCurrentValues)
+    {
+        using NvsSettings = M20::Nvs::NvsSettings;
+
+        settings.Sync();
+
+        EXPECT_EQ(nvs.currentNamespace, NvsSettings::NAMESPACE);
+        EXPECT_EQ(nvs.writeUint32Calls, 1);
+        EXPECT_EQ(nvs.writeUint16Calls, 1);
+        EXPECT_EQ(nvs.writeUint8Calls, 5);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+
+        EXPECT_EQ(nvs.uint32Values[NvsSettings::LOG_LEVELS_KEY], 0U);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY],
+            M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY],
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(
+            nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY],
+            0);
+        EXPECT_EQ(
+            nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY],
+            0);
+        EXPECT_EQ(
+            nvs.uint8Values[
+                NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY],
+            0);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY], 0);
+        EXPECT_TRUE(assertion.lastEqualsPassed);
+    }
 }
