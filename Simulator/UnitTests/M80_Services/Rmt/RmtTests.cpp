@@ -27,4 +27,26 @@ namespace M80::RmtTests
         EXPECT_EQ(rmt.DelEncoder(channel), ESP_OK);
         EXPECT_EQ(rmt.DelChannel(channel), ESP_OK);
     }
+
+    TEST(RmtServiceTest, WindowsImplementationSupportsEveryTxChannel)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M80::RmtService::WindowsRmtService implementation{ assertion };
+        M80::RmtService::IRmtService& rmt = implementation;
+        const uint8_t payload[] = { 0xAB };
+
+        EXPECT_EQ(M80::RmtService::IRmtService::NUMBER_OF_CHANNELS, 4U);
+        for (uint8_t channel = 0; channel < M80::RmtService::IRmtService::NUMBER_OF_CHANNELS; ++channel)
+        {
+            EXPECT_EQ(rmt.DelChannel(channel), ESP_OK);
+            EXPECT_EQ(rmt.NewTxChannel(channel, static_cast<uint8_t>(30 + channel)), ESP_OK);
+            EXPECT_EQ(rmt.Enable(channel), ESP_OK);
+            EXPECT_EQ(rmt.NewSimpleEncoder(channel), ESP_OK);
+            EXPECT_EQ(rmt.Transmit(channel, payload, sizeof(payload)), ESP_OK);
+            EXPECT_EQ(rmt.Transmit(channel, nullptr, 0), ESP_OK);
+            EXPECT_EQ(rmt.TxWaitAllDone(channel), ESP_OK);
+            EXPECT_EQ(rmt.DelEncoder(channel), ESP_OK);
+            EXPECT_EQ(rmt.DelChannel(channel), ESP_OK);
+        }
+    }
 }

@@ -65,6 +65,34 @@ namespace M80::PwmTests
         EXPECT_EQ(implementation.adjustDutyCycleCalls, 1);
     }
 
+    TEST_F(PwmTest, StopWhenNotStartedIsNoOp)
+    {
+        EXPECT_EQ(pwm.Stop(), ESP_OK);
+        EXPECT_EQ(implementation.ledcStopCalls, 0);
+        EXPECT_FALSE(pwm.GetStarted());
+    }
+
+    TEST_F(PwmTest, ConfigDoesNotStartHardware)
+    {
+        pwm.Config(5, 500, 10.0f);
+        EXPECT_EQ(implementation.configTimerCalls, 0);
+        EXPECT_EQ(implementation.adjustFrequencyCalls, 0);
+        EXPECT_EQ(implementation.adjustDutyCycleCalls, 0);
+        EXPECT_EQ(implementation.ledcStopCalls, 0);
+        EXPECT_FALSE(pwm.GetStarted());
+    }
+
+    TEST_F(PwmTest, StartWhenAlreadyStartedConfiguresTimerAgain)
+    {
+        ASSERT_EQ(pwm.Start(), ESP_OK);
+        ASSERT_EQ(pwm.Start(), ESP_OK);
+        EXPECT_EQ(implementation.configTimerCalls, 2);
+        EXPECT_TRUE(pwm.GetStarted());
+        ASSERT_EQ(pwm.Stop(), ESP_OK);
+        EXPECT_EQ(implementation.ledcStopCalls, 1);
+        EXPECT_FALSE(pwm.GetStarted());
+    }
+
     TEST_F(PwmTest, StartAndStopDelegateToHardwareHooks)
     {
         EXPECT_EQ(pwm.Start(), ESP_OK);
