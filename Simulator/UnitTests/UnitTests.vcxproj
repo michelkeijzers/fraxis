@@ -339,6 +339,10 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M30_Messages\ColorTests.cpp" />
+    <ClCompile Include="M30_Messages\PositionTests.cpp" />
+    <ClCompile Include="M30_Messages\QueueMessageTests.cpp" />
+    <ClCompile Include="M30_Messages\QueueTests.cpp" />
     <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />

@@ -21,6 +21,8 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M30_Messages/Diagnostics/DiagnosticsQueue.cpp"
     "${MAIN_DIR}/M30_Messages/I2c/I2cInputQueue.cpp"
     "${MAIN_DIR}/M30_Messages/I2c/I2cOutputQueue.cpp"
+    "${MAIN_DIR}/M30_Messages/I2s/I2sInputQueue.cpp"
+    "${MAIN_DIR}/M30_Messages/I2s/I2sOutputQueue.cpp"
     "${MAIN_DIR}/M30_Messages/LedStrips/Color.cpp"
     "${MAIN_DIR}/M30_Messages/LedStrips/Position.cpp"
     "${MAIN_DIR}/M30_Messages/LedStrips/LedStripsQueue.cpp"
