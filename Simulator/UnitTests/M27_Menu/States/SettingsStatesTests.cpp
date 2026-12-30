@@ -41,6 +41,28 @@ namespace M27::SettingsStatesTests
         EXPECT_EQ(fixture.commands.syncNvsApplicationsInfoCalls, 2);
     }
 
+    TEST(SettingsStatesTest, DoesNotSyncAgainRightAfterTenSecondSync)
+    {
+        CommandsFixture fixture;
+        SettingsStates settings(fixture.resolver, fixture.time);
+
+        settings.CheckSyncNvsSettings();
+        fixture.time.Advance(microseconds(10'000'000));
+        settings.CheckSyncNvsSettings();
+        ASSERT_EQ(fixture.commands.syncNvsSettingsCalls, 2);
+        ASSERT_EQ(fixture.commands.syncNvsApplicationsInfoCalls, 2);
+
+        fixture.time.Advance(microseconds(1));
+        settings.CheckSyncNvsSettings();
+        EXPECT_EQ(fixture.commands.syncNvsSettingsCalls, 2);
+        EXPECT_EQ(fixture.commands.syncNvsApplicationsInfoCalls, 2);
+
+        fixture.time.Advance(microseconds(9'999'999));
+        settings.CheckSyncNvsSettings();
+        EXPECT_EQ(fixture.commands.syncNvsSettingsCalls, 3);
+        EXPECT_EQ(fixture.commands.syncNvsApplicationsInfoCalls, 3);
+    }
+
     TEST(SettingsStatesTest, EmptyResolverDoesNotSyncOrFail)
     {
         M90::UnitTests::TestAssert assertion;

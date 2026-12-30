@@ -38,6 +38,7 @@ namespace M27::States
             _initialized = true;
             _applicationCommandsResolver().SyncNvsSettings();
             _applicationCommandsResolver().SyncNvsApplicationsInfo();
+            _timeSinceNvsSync = _timeUtilities.GetCurrentTimeInUs();
         }
     }
 }
