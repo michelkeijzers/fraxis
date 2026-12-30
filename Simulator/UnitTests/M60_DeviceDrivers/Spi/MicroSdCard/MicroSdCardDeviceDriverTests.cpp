@@ -31,6 +31,7 @@ namespace M60::SpiTests
         model.SetSpiPort(0);
         model.SetCsPin(5);
         implementation.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
 
         EXPECT_TRUE(driver.OpenFile("/music/test.wav"));
         EXPECT_TRUE(driver.CloseFile());

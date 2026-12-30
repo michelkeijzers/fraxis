@@ -72,6 +72,8 @@ namespace M60::SpiTests
              1, 23, 19, 18, 10, 4'000'000, spi, assertion };
         implementation.Initialize();
 
+        EXPECT_EQ(&implementation.GetSpi(), &spi);
+        EXPECT_TRUE(implementation.IsInitialized());
         EXPECT_EQ(spi.isValidPortCalls, 1U);
         EXPECT_EQ(spi.lastPort, 1U);
 
