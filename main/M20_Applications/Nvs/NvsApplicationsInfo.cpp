@@ -48,9 +48,10 @@ namespace M20::Nvs
     void NvsApplicationsInfo::ReadFavorites()
     {
         if (size_t size = sizeof(_favorites);
-            _nvsService.ReadBlob(
+            (_nvsService.ReadBlob(
                 FAVORITES_KEY,
-                reinterpret_cast<uint8_t *>(_favorites.data()), size) == ESP_OK) // NOSONAR: std::byte
+                reinterpret_cast<uint8_t *>(_favorites.data()), size) == ESP_OK) &&
+            (size == sizeof(_favorites))) // NOSONAR: std::byte
         {
             // No action needed.
         }
@@ -73,11 +74,13 @@ namespace M20::Nvs
     /// there is a size mismatch, write all values.
     void NvsApplicationsInfo::ReadNumberOfTimesStarted()
     {
-        if (size_t size = sizeof(_numberOfTimesStarted); _nvsService.ReadBlob(
+        if (size_t size = sizeof(_numberOfTimesStarted);
+            (_nvsService.ReadBlob(
                 NUMBER_OF_TIMES_STARTED_KEY,
                 reinterpret_cast<uint8_t *>(
                     _numberOfTimesStarted.data()), // NOSONAR: std::byte
-                size) == ESP_OK)
+                size) == ESP_OK) &&
+            (size == sizeof(_numberOfTimesStarted)))
         {
             // No action needed.
         }
@@ -101,9 +104,11 @@ namespace M20::Nvs
     /// size mismatch, write all values.
     void NvsApplicationsInfo::ReadLastStartTimes()
     {
-        if (size_t size = sizeof(_lastStartTimes); _nvsService.ReadBlob(
-            LAST_START_TIMES_KEY,
-            reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size) == ESP_OK) // NOSONAR S9545: std::byte
+        if (size_t size = sizeof(_lastStartTimes);
+            (_nvsService.ReadBlob(
+                LAST_START_TIMES_KEY,
+                reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size) == ESP_OK) &&
+            (size == sizeof(_lastStartTimes))) // NOSONAR S9545: std::byte
         {
             // No action needed.
         }

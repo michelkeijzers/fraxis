@@ -214,9 +214,16 @@ namespace M27::States
         uint16_t applicationIndex, 
         bool& append)
     {
+        const uint8_t selectedTagIndex = GetSelectedTagIndex();
+        if (static_cast<size_t>(selectedTagIndex) >= _selectableTags.size())
+        {
+            return;
+        }
+
+        const IApplication::ETag selectedTag = _selectableTags[selectedTagIndex];
         for (IApplication::ETag tag : ApplicationsInfo::GetTagsByIndex(applicationIndex))
         {
-            if (tag == _selectableTags[GetSelectedTagIndex()])
+            if (tag == selectedTag)
             {
                 append = true;
                 break;

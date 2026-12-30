@@ -8,6 +8,7 @@
 #include "../TestSupport.hpp"
 #include <array>
 #include <cstdint>
+#include <vector>
 
 namespace M20::NvsTests
 {
@@ -105,6 +106,56 @@ namespace M20::NvsTests
             EXPECT_EQ(info.GetNumberOfTimesStarted(index), 0);
             EXPECT_EQ(info.GetLastStartTime(index), 0U);
         }
+    }
+
+    TEST_F(NvsApplicationsInfoTest, ReadWithShorterBlobsRewritesFullValues)
+    {
+        using Info = M20::Nvs::NvsApplicationsInfo;
+        nvs.blobValues[Info::FAVORITES_KEY] = { 1 };
+        nvs.blobValues[Info::NUMBER_OF_TIMES_STARTED_KEY] = { 1, 0 };
+        nvs.blobValues[Info::LAST_START_TIMES_KEY] = { 1, 0, 0, 0 };
+
+        info.Read();
+
+        EXPECT_EQ(nvs.currentNamespace, Info::NAMESPACE);
+        EXPECT_EQ(nvs.closeCalls, 1);
+        EXPECT_EQ(nvs.readBlobCalls, 3);
+        EXPECT_EQ(nvs.writeBlobCalls, 3);
+        ASSERT_EQ(nvs.writtenBlobKeys.size(), 3U);
+        EXPECT_EQ(nvs.writtenBlobKeys[0], Info::FAVORITES_KEY);
+        EXPECT_EQ(nvs.writtenBlobKeys[1], Info::NUMBER_OF_TIMES_STARTED_KEY);
+        EXPECT_EQ(nvs.writtenBlobKeys[2], Info::LAST_START_TIMES_KEY);
+        ASSERT_EQ(nvs.writtenBlobLengths.size(), 3U);
+        EXPECT_EQ(nvs.writtenBlobLengths[0], sizeof(std::array<bool, 3>));
+        EXPECT_EQ(nvs.writtenBlobLengths[1], sizeof(std::array<uint16_t, 3>));
+        EXPECT_EQ(nvs.writtenBlobLengths[2], sizeof(std::array<uint32_t, 3>));
+        EXPECT_TRUE(assertion.lastEqualsPassed);
+
+        nvs.writtenBlobKeys.clear();
+        info.Sync();
+        EXPECT_TRUE(nvs.writtenBlobKeys.empty());
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+    }
+
+    TEST_F(NvsApplicationsInfoTest, ReadWithLongerBlobsRewritesFullValues)
+    {
+        using Info = M20::Nvs::NvsApplicationsInfo;
+        nvs.blobValues[Info::FAVORITES_KEY] =
+            std::vector<uint8_t>(sizeof(std::array<bool, 3>) + 1, 0);
+        nvs.blobValues[Info::NUMBER_OF_TIMES_STARTED_KEY] =
+            std::vector<uint8_t>(sizeof(std::array<uint16_t, 3>) + 1, 0);
+        nvs.blobValues[Info::LAST_START_TIMES_KEY] =
+            std::vector<uint8_t>(sizeof(std::array<uint32_t, 3>) + 1, 0);
+
+        info.Read();
+
+        EXPECT_EQ(nvs.readBlobCalls, 3);
+        EXPECT_EQ(nvs.writeBlobCalls, 3);
+        ASSERT_EQ(nvs.writtenBlobLengths.size(), 3U);
+        EXPECT_EQ(nvs.writtenBlobLengths[0], sizeof(std::array<bool, 3>));
+        EXPECT_EQ(nvs.writtenBlobLengths[1], sizeof(std::array<uint16_t, 3>));
+        EXPECT_EQ(nvs.writtenBlobLengths[2], sizeof(std::array<uint32_t, 3>));
+        EXPECT_TRUE(assertion.lastEqualsPassed);
     }
 
     TEST_F(NvsApplicationsInfoTest, SetFavoriteWritesOnlyOnChange)

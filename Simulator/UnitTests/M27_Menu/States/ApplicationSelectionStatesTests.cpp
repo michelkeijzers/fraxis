@@ -170,6 +170,22 @@ namespace M27::ApplicationSelectionStatesTests
             (std::vector<uint16_t>{ 2 }));
     }
 
+    TEST(ApplicationSelectionStatesTest, OutOfRangeTagIndexDoesNotReadSelectableTags)
+    {
+        StatesFixture fixture;
+        auto& selection = fixture.states.GetApplicationSelectionStates();
+
+        selection.SetSelectedViewMode(ApplicationSelectionStates::EViewMode::Tag);
+        selection.SetSelectedApplicationType(Application::EType::Game);
+        selection.FilterSelectableTags();
+        ASSERT_EQ(selection.GetSelectableTags().size(), 2U);
+
+        selection.SetSelectedTagIndex(2);
+        selection.FilterSelectableApplications();
+
+        EXPECT_TRUE(selection.GetSelectableApplicationIndices().empty());
+    }
+
     TEST(ApplicationSelectionStatesTest, RegularViewModesIncludeAllApplicationsOfType)
     {
         StatesFixture fixture;

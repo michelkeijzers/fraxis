@@ -307,13 +307,12 @@ namespace M20::Nvs
 
     void NvsSettings::SyncLogLevelsToNvs()
     {
-        uint32_t nvsLogLevels;
-        
-        // Do not check read, the key can not exist (during first boot).
-        _nvsService.ReadUint32(LOG_LEVELS_KEY, nvsLogLevels);
-        uint32_t logLevels = _log.GetLogLevels();
-        
-        if (nvsLogLevels != logLevels)
+        uint32_t nvsLogLevels = 0;
+        const uint32_t logLevels = _log.GetLogLevels();
+
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint32(LOG_LEVELS_KEY, nvsLogLevels) != ESP_OK) ||
+            (nvsLogLevels != logLevels))
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
@@ -325,11 +324,11 @@ namespace M20::Nvs
 
     void NvsSettings::Sync7SegmentsBrightnessToNvs()
     {
-        // Do not check read, the key can not exist (during first boot).
-        uint8_t nvsBrightness;
-        _nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, nvsBrightness);
+        uint8_t nvsBrightness = 0;
 
-        if (nvsBrightness != _sevenSegmentsBrightness)
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, nvsBrightness) != ESP_OK) ||
+            (nvsBrightness != _sevenSegmentsBrightness))
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
@@ -341,12 +340,11 @@ namespace M20::Nvs
 
     void NvsSettings::SyncLedStripsBrightnessToNvs()
     {
-        uint8_t nvsBrightness;
-        
-        // Do not check read, the key can not exist (during first boot).
-        _nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, nvsBrightness);
-        
-        if (nvsBrightness != _ledStripsBrightness)
+        uint8_t nvsBrightness = 0;
+
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, nvsBrightness) != ESP_OK) ||
+            (nvsBrightness != _ledStripsBrightness))
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
@@ -366,12 +364,13 @@ namespace M20::Nvs
 
     void NvsSettings::SyncLastSelectedApplicationIndexToNvs()
     {
-        // Do not check read, the key can not exist (during first boot).
-        uint16_t nvsLastSelectedApplicationIndex;
-        _nvsService.ReadUint16(
-            LAST_SELECTED_APPLICATION_INDEX_KEY, nvsLastSelectedApplicationIndex);
+        uint16_t nvsLastSelectedApplicationIndex = 0;
 
-        if (nvsLastSelectedApplicationIndex != _lastSelectedApplicationIndex)
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint16(
+                LAST_SELECTED_APPLICATION_INDEX_KEY,
+                nvsLastSelectedApplicationIndex) != ESP_OK) ||
+            (nvsLastSelectedApplicationIndex != _lastSelectedApplicationIndex))
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
@@ -384,12 +383,13 @@ namespace M20::Nvs
 
     void NvsSettings::SyncLastSelectedViewModeIndexToNvs()
     {
-        uint8_t nvsLastSelectedViewModeIndex;
+        uint8_t nvsLastSelectedViewModeIndex = 0;
 
-        // Do not check read, the key can not exist (during first boot).
-        _nvsService.ReadUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY, nvsLastSelectedViewModeIndex);
-
-        if (nvsLastSelectedViewModeIndex != _lastSelectedViewModeIndex)
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint8(
+                LAST_SELECTED_VIEW_MODE_INDEX_KEY,
+                nvsLastSelectedViewModeIndex) != ESP_OK) ||
+            (nvsLastSelectedViewModeIndex != _lastSelectedViewModeIndex))
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
@@ -402,13 +402,14 @@ namespace M20::Nvs
 
     void NvsSettings::SyncLastSelectedApplicationTypeIndexToNvs()
     {
-        uint8_t nvsLastSelectedApplicationTypeIndex;
-        // Do not check read, the key can not exist (during first boot).
-        _nvsService.ReadUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
-                              nvsLastSelectedApplicationTypeIndex);
+        uint8_t nvsLastSelectedApplicationTypeIndex = 0;
 
-        if (nvsLastSelectedApplicationTypeIndex !=
-            _lastSelectedApplicationTypeIndex)
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint8(
+                LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
+                nvsLastSelectedApplicationTypeIndex) != ESP_OK) ||
+            (nvsLastSelectedApplicationTypeIndex !=
+                _lastSelectedApplicationTypeIndex))
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,
@@ -421,10 +422,13 @@ namespace M20::Nvs
 
     void NvsSettings::SyncLastSelectedTagIndexToNvs()
     {
-        uint8_t nvsLastSelectedTag;
-        // Do not check read, the key can not exist (during first boot).
-        _nvsService.ReadUint8(LAST_SELECTED_TAG_INDEX_KEY, nvsLastSelectedTag);
-        if (nvsLastSelectedTag != _lastSelectedTagIndex)
+        uint8_t nvsLastSelectedTag = 0;
+
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint8(
+                LAST_SELECTED_TAG_INDEX_KEY,
+                nvsLastSelectedTag) != ESP_OK) ||
+            (nvsLastSelectedTag != _lastSelectedTagIndex))
         {
             _assert.Equals(
                 M30::Types::ETaskId::System,

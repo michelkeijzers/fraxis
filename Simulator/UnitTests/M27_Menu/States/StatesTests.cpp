@@ -178,6 +178,40 @@ namespace M27::StatesTests
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
             M27::States::States::EState::S030_SelectApplication);
+
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(
+            fixture.states.GetApplicationSelectionStates()
+                .GetSelectedApplicationIndex(),
+            0);
+        fixture.states.OnJoystickDown();
+        EXPECT_EQ(
+            fixture.states.GetApplicationSelectionStates()
+                .GetSelectedApplicationIndex(),
+            0);
+    }
+
+    TEST(StatesTest, StartApplicationIgnoresIndexOutsideSelectableApplications)
+    {
+        StatesFixture fixture;
+        auto& selection = fixture.states.GetApplicationSelectionStates();
+        selection.SetSelectedApplicationType(
+            M20::Applications::Application::EType::Game);
+        selection.SetSelectedViewMode(
+            M27::States::ApplicationSelectionStates::EViewMode::All);
+        selection.FilterSelectableApplications();
+        ASSERT_EQ(selection.GetSelectableApplicationIndices().size(), 1U);
+        selection.SetSelectedApplicationIndex(1);
+
+        fixture.states.StartApplication();
+        EXPECT_EQ(fixture.commands.startApplicationCalls, 0);
+
+        selection.SetSelectedApplicationIndex(0);
+        fixture.states.StartApplication();
+        EXPECT_EQ(fixture.commands.startApplicationCalls, 1);
+        EXPECT_EQ(
+            fixture.commands.lastStartedApplicationId,
+            M20::Applications::EApplicationId::Pong);
     }
 
     TEST(StatesTest, ApplicationSelectionIndexStaysClampedWithOneApplication)
