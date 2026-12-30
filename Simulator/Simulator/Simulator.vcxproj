@@ -301,7 +301,7 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\ILcd2004DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Lcd2004\Lcd2004DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\IMcp23017DeviceDriver.hpp" />
-    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\InterruptHandler.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017InterruptHandler.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017Registers.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\IDeviceDriver.hpp" />
@@ -407,6 +407,32 @@
     <ClInclude Include="..\..\main\M90_Utilities\Time\ITimeUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Time\TimeUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.hpp" />
+    <ClInclude Include="..\..\main\M00_System\DeviceConstants.hpp" />
+    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sInputQueue.hpp" />
+    <ClInclude Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2s.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2s\WavFile.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\II2sDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\IInmp1441DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\IMax53987aDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\II2sDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\IInmp1441DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp" />
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
@@ -513,7 +539,6 @@
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Lcd2004\Lcd2004DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\I2c\Mcp23017\Mcp23017DeviceModel.cpp" />
-    <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\PassiveBuzzer\PassiveBuzzerDeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\SevenSegmentsDisplays\Tm1637\Tm1637DeviceModel.cpp" />
     <ClCompile Include="..\..\main\M50_DeviceModels\Spi\MicroSdCard\MicroSdCardDeviceModel.cpp" />
@@ -597,6 +622,26 @@
     <ClCompile Include="..\..\main\M90_Utilities\Task\Task.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Time\TimeUtilities.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Time\WindowsHighResolutionTimer.cpp" />
+    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sInputQueue.cpp" />
+    <ClCompile Include="..\..\main\M30_Messages\I2s\I2sOutputQueue.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2s.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sDac\I2sDac.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sInputQueueWriter.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMicrophone\I2sMicrophone.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sMixer\I2sMixer.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\I2sOutputQueueReader.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\SdCardI2s\SdCardI2s.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2s\WavFile.cpp" />
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\I2sDeviceModel.cpp" />
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Inmp1441\Inmp1441DeviceModel.cpp" />
+    <ClCompile Include="..\..\main\M50_DeviceModels\I2s\Max53987a\Max53987aDeviceModel.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017EspInterruptHandler.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sDeviceDriver.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\I2sTaskDeviceDriversDelegate.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.cpp" />
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
+    <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
     <ClCompile Include="..\UnitTests\M81_RtosServices\RtosTask\EspRtosTaskTests.cpp" />
   </ItemGroup>
   <ItemGroup>
