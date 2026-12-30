@@ -40,6 +40,7 @@ namespace M50::I2c
     void Ds3231DeviceModel::Initialize()
     {
         // No functionality required.
+        MarkInitialized();
     }
 
     M30::Types::DateTimeStamp Ds3231DeviceModel::GetDateTime()

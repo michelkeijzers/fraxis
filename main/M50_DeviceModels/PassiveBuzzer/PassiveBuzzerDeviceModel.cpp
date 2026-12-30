@@ -23,6 +23,7 @@ namespace M50::PassiveBuzzer
     void PassiveBuzzerDeviceModel::Initialize()
     {
         // No functionality required.
+        MarkInitialized();
     }
 
     uint32_t PassiveBuzzerDeviceModel::GetFrequency() const

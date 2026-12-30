@@ -33,4 +33,17 @@ namespace M50::PassiveBuzzerTests
         EXPECT_EQ(model.GetFrequency(), 0U);
         EXPECT_FALSE(model.IsPlaying());
     }
+
+    TEST(PassiveBuzzerDeviceModelTest, InitializeMarksInitialized)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::PassiveBuzzer::PassiveBuzzerDeviceModel implementation{
+            assertion, log, strings };
+
+        EXPECT_FALSE(implementation.IsInitialized());
+        implementation.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
+    }
 }

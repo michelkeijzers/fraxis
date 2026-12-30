@@ -21,7 +21,9 @@ namespace M50::I2s
     Inmp1441DeviceModel::~Inmp1441DeviceModel() = default;
 
     void Inmp1441DeviceModel::Initialize()
-    {}
+    {
+        MarkInitialized();
+    }
 
     uint8_t Inmp1441DeviceModel::GetI2sPort() const
     {

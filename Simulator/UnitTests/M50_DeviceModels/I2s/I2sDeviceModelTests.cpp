@@ -87,4 +87,40 @@ namespace M50::I2sTests
         implementation.Initialize();
         EXPECT_EQ(model.GetI2sPort(), 1);
     }
+
+    TEST(I2sDeviceModelTest, InitializeMarksInitialized)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2s::I2sDeviceModel implementation{ assertion, log, strings };
+
+        EXPECT_FALSE(implementation.IsInitialized());
+        implementation.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
+    }
+
+    TEST(Inmp1441DeviceModelTest, InitializeMarksInitialized)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2s::Inmp1441DeviceModel implementation{ assertion, log, strings };
+
+        EXPECT_FALSE(implementation.IsInitialized());
+        implementation.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
+    }
+
+    TEST(Max53987aDeviceModelTest, InitializeMarksInitialized)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2s::Max53987aDeviceModel implementation{ assertion, log, strings };
+
+        EXPECT_FALSE(implementation.IsInitialized());
+        implementation.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
+    }
 }
