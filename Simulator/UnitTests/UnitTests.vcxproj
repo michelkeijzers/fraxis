@@ -352,6 +352,8 @@
     <ClCompile Include="M20_Applications\Nvs\NvsApplicationsInfoTests.cpp" />
     <ClCompile Include="M20_Applications\Nvs\NvsSettingsTests.cpp" />
     <ClCompile Include="M20_Applications\Queues\QueueWriterTests.cpp" />
+    <ClCompile Include="M21_Games\Pong\PongTests.cpp" />
+    <ClCompile Include="M24_Utilities\AutoRun\AutoRunTests.cpp" />
     <ClCompile Include="M00_System\DeviceSettingsValidatorTests.cpp" />
     <ClCompile Include="M00_System\DiagnosticsManagerTests.cpp" />
     <ClCompile Include="M00_System\DiagnosticsQueueTests.cpp" />
