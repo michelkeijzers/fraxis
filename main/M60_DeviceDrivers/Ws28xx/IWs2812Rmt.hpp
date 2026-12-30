@@ -16,7 +16,9 @@ namespace M60::Ws28xx
 
         virtual void Initialize() = 0;
 
-        virtual void Send(
+        virtual void Transmit(
             const uint8_t* grb_data) = 0;
+
+        virtual void WaitUntilDone() = 0;
     };
 }

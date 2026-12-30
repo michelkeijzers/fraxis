@@ -55,7 +55,7 @@ namespace M50::Ws28xx
             RgbStruct rgb1,
             RgbStruct rgb2);
 
-        virtual void FillGrbBufferToSend(
+        [[nodiscard]] bool FillGrbBufferToSend(
             std::vector<Ws28xxDeviceModel::RgbStruct>& rgbBuffer) override;
 
         void SetFrameReady() override;

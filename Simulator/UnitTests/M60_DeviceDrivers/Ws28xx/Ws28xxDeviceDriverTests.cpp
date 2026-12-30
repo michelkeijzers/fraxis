@@ -16,18 +16,20 @@ namespace M60::Ws28xxTests
     {
     public:
         void Initialize() override { ++initializeCalls; }
-        void Send(const uint8_t* data) override
+        void Transmit(const uint8_t* data) override
         {
-            ++sendCalls;
+            ++transmitCalls;
             lastData = data;
             if (data != nullptr && copyLength > 0)
             {
                 sentData.assign(data, data + copyLength);
             }
         }
+        void WaitUntilDone() override { ++waitCalls; }
 
         int initializeCalls = 0;
-        int sendCalls = 0;
+        int transmitCalls = 0;
+        int waitCalls = 0;
         const uint8_t* lastData = nullptr;
         size_t copyLength = 0;
         std::vector<uint8_t> sentData;
@@ -40,20 +42,26 @@ namespace M60::Ws28xxTests
         void SetBrightness(uint8_t) override {}
         void SetPixel(uint16_t, uint8_t, uint8_t, uint8_t) override {}
 
-        void FillGrbBufferToSend(std::vector<RgbStruct>& rgbBuffer) override
+        bool FillGrbBufferToSend(std::vector<RgbStruct>& rgbBuffer) override
         {
             lastBufferSize = rgbBuffer.size();
+            if (!frameReady)
+            {
+                return false;
+            }
             if (rgbBuffer.size() >= 2)
             {
                 rgbBuffer[0] = { 0x11, 0x22, 0x33 };
                 rgbBuffer[1] = { 0x44, 0x55, 0x66 };
             }
+            return true;
         }
 
         void SetFrameReady() override {}
         RgbStruct* GetLeds() override { return nullptr; }
 
         size_t lastBufferSize = 0;
+        bool frameReady = true;
     };
 
     TEST(Ws28xxDeviceDriverTest, InitializesAndSendsThroughDriverInterfaces)
@@ -71,11 +79,14 @@ namespace M60::Ws28xxTests
         M60::IDeviceDriver& deviceDriver = implementation;
 
         deviceDriver.Initialize();
-        strip.WriteToLedStrip();
+        EXPECT_TRUE(strip.WriteToLedStrip());
+        EXPECT_EQ(rmt.waitCalls, 0);
+        strip.WaitForLedStrip();
 
         EXPECT_TRUE(deviceDriver.IsInitialized());
         EXPECT_EQ(rmt.initializeCalls, 1);
-        EXPECT_EQ(rmt.sendCalls, 1);
+        EXPECT_EQ(rmt.transmitCalls, 1);
+        EXPECT_EQ(rmt.waitCalls, 1);
         EXPECT_NE(rmt.lastData, nullptr);
     }
 
@@ -94,11 +105,36 @@ namespace M60::Ws28xxTests
         M60::Ws28xx::IWs28xxDeviceDriver& strip = implementation;
 
         implementation.Initialize();
-        strip.WriteToLedStrip();
+        EXPECT_TRUE(strip.WriteToLedStrip());
 
         EXPECT_EQ(ws28xxModel.lastBufferSize, 2U);
-        EXPECT_EQ(rmt.sendCalls, 1);
+        EXPECT_EQ(rmt.transmitCalls, 1);
         EXPECT_EQ(rmt.sentData, (std::vector<uint8_t>{
             0x11, 0x22, 0x33, 0x44, 0x55, 0x66 }));
+    }
+
+    TEST(Ws28xxDeviceDriverTest, SkipsTransmitWhenNoFrameIsReady)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities stringUtilities{ assertion };
+        M50::Ws28xx::Ws28xxDeviceModel model{ 2, 60, assertion, log, stringUtilities };
+        model.Initialize();
+        TestRmt rmt;
+        M60::Ws28xx::Ws28xxDeviceDriver implementation{
+            model, model, 2, rmt, assertion, stringUtilities };
+        M60::Ws28xx::IWs28xxDeviceDriver& strip = implementation;
+
+        implementation.Initialize();
+        EXPECT_FALSE(strip.WriteToLedStrip());
+
+        EXPECT_EQ(rmt.transmitCalls, 0);
+
+        model.SetFrameReady();
+        EXPECT_TRUE(strip.WriteToLedStrip());
+        EXPECT_EQ(rmt.transmitCalls, 1);
+
+        EXPECT_FALSE(strip.WriteToLedStrip());
+        EXPECT_EQ(rmt.transmitCalls, 1);
     }
 }

@@ -57,13 +57,13 @@ namespace M50::Ws28xxTests
 
         std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> output(2);
         output[0] = { 7, 8, 9 };
-        model.FillGrbBufferToSend(output);
+        EXPECT_FALSE(model.FillGrbBufferToSend(output));
         EXPECT_EQ(output[0].green, 7);
         EXPECT_EQ(output[0].red, 8);
         EXPECT_EQ(output[0].blue, 9);
 
         model.SetFrameReady();
-        model.FillGrbBufferToSend(output);
+        EXPECT_TRUE(model.FillGrbBufferToSend(output));
         EXPECT_LT(output[0].red, 255);
         EXPECT_EQ(output[0].red, output[0].green);
         EXPECT_EQ(output[0].green, output[0].blue);
@@ -72,7 +72,7 @@ namespace M50::Ws28xxTests
         EXPECT_TRUE(implementation.IsDirty());
 
         const auto firstFrame = output;
-        model.FillGrbBufferToSend(output);
+        EXPECT_FALSE(model.FillGrbBufferToSend(output));
         EXPECT_EQ(output[0].red, firstFrame[0].red);
         EXPECT_EQ(output[0].green, firstFrame[0].green);
         EXPECT_EQ(output[0].blue, firstFrame[0].blue);
@@ -89,14 +89,14 @@ namespace M50::Ws28xxTests
 
         model.SetBrightness(0);
         model.SetFrameReady();
-        model.FillGrbBufferToSend(output);
+        EXPECT_TRUE(model.FillGrbBufferToSend(output));
         EXPECT_EQ(output[0].red, 0);
         EXPECT_EQ(output[0].green, 0);
         EXPECT_EQ(output[0].blue, 0);
 
         model.SetBrightness(100);
         model.SetFrameReady();
-        model.FillGrbBufferToSend(output);
+        EXPECT_TRUE(model.FillGrbBufferToSend(output));
         EXPECT_GT(output[0].red, 0);
 
         M50::Ws28xx::Ws28xxDeviceModel emptyModel{
@@ -104,7 +104,7 @@ namespace M50::Ws28xxTests
         emptyModel.Initialize();
         emptyModel.SetFrameReady();
         std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct> emptyOutput;
-        emptyModel.FillGrbBufferToSend(emptyOutput);
+        EXPECT_TRUE(emptyModel.FillGrbBufferToSend(emptyOutput));
         EXPECT_TRUE(emptyOutput.empty());
     }
 

@@ -7,9 +7,11 @@
 
 #include "IWs28xxDeviceDriver.hpp"
 #include "../DeviceDriver.hpp"
-#include "Ws2812Rmt.hpp"
+#include "IWs2812Rmt.hpp"
+#include "../../M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
 #include <cstdint>
 #include <memory>
+#include <vector>
 
 namespace M50::Ws28xx
 {
@@ -62,13 +64,16 @@ namespace M60::Ws28xx
 
         void Initialize() override;
 
-        void WriteToLedStrip() override;
+        [[nodiscard]] bool WriteToLedStrip() override;
+
+        void WaitForLedStrip() override;
 
     private:
         M50::Ws28xx::IWs28xxDeviceModel& _ws28xxDeviceModel;
 
-        uint16_t _numberOfLeds;
-
         IWs2812Rmt& _ws2812Rmt;
+
+        std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct>
+            _grbBuffer;
     };
 }

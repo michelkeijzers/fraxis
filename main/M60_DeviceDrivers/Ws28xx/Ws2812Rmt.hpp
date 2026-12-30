@@ -46,8 +46,10 @@ namespace M60::Ws28xx
 
         void Initialize() override;
 
-        void Send(
+        void Transmit(
             const uint8_t* grb_data) override;
+
+        void WaitUntilDone() override;
 
     private:
         using rmt_symbol_word_t = struct {

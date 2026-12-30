@@ -55,7 +55,7 @@ namespace M60::Ws28xx
             "Failed to create RMT encoder");
     }
 
-    void Ws2812Rmt::Send(
+    void Ws2812Rmt::Transmit(
         const uint8_t* grb_data)
     {
         // WS2812 timing (in 10 MHz ticks)
@@ -114,7 +114,10 @@ namespace M60::Ws28xx
                 symbolCount * sizeof(rmt_symbol_word_t)),
             ESP_OK,
             "Failed to transmit symbols");
+    }
 
+    void Ws2812Rmt::WaitUntilDone()
+    {
         _assert.Equals(
             M30::Types::ETaskId::LedStripsTask,
             _rmtService.TxWaitAllDone(_rmtChannel),
