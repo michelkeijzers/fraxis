@@ -50,6 +50,22 @@ namespace M80::RandomTests
         EXPECT_EQ(random.GetNextBetween(5, 5), 5);
     }
 
+    TEST_F(RandomTest, GetNextBetweenIncludesUpperBoundAndZeroMinimum)
+    {
+        implementation.randomValue = 5;
+        EXPECT_EQ(random.GetNextBetween(5, 10), 10);
+        implementation.randomValue = 7;
+        EXPECT_EQ(random.GetNextBetween(0, 3), 3);
+        implementation.randomValue = 0;
+        EXPECT_EQ(random.GetNextBetween(0, 3), 0);
+    }
+
+    TEST_F(RandomTest, GetNextMaxOneReturnsZero)
+    {
+        implementation.randomValue = 0xFFFFFFFF;
+        EXPECT_EQ(random.GetNext(1), 0);
+    }
+
     TEST(WindowsRandomTest, GeneratesValuesWithinRequestedBounds)
     {
         M90::UnitTests::TestAssert assertion;

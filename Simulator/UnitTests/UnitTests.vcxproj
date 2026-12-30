@@ -372,11 +372,12 @@
     <ClCompile Include="M80_Services\Pwm\PwmTests.cpp" />
     <ClCompile Include="M80_Services\Random\RandomTests.cpp" />
     <ClCompile Include="M80_Services\Rmt\RmtTests.cpp" />
+    <ClCompile Include="M80_Services\Service\ServiceTests.cpp" />
     <ClCompile Include="M80_Services\Spi\SpiTests.cpp" />
     <ClCompile Include="M80_Services\Uart\UartTests.cpp" />
-    <ClCompile Include="M81_RtosServices\RtosQueue\EspRtosQueueTests.cpp" />
-    <ClCompile Include="M81_RtosServices\RtosTask\EspRtosTaskTests.cpp" />
-    <ClCompile Include="M81_RtosServices\Rtos\EspRtosTests.cpp" />
+    <ClCompile Include="M81_RtosServices\RtosQueue\RtosQueueTests.cpp" />
+    <ClCompile Include="M81_RtosServices\RtosService\RtosServiceTests.cpp" />
+    <ClCompile Include="M81_RtosServices\RtosTask\RtosTaskTests.cpp" />
     <ClCompile Include="M90_Utilities\Algorithm\AlgorithmTests.cpp" />
     <ClCompile Include="M90_Utilities\Assert\AssertTests.cpp" />
     <ClCompile Include="M90_Utilities\Container\ContainerUtilitiesTests.cpp" />
