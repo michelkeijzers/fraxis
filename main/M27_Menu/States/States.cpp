@@ -413,7 +413,7 @@ namespace M27::States
             return;
         }
 
-        M20::Applications::EApplicationId applicationIdToQuit = 
+        M20::Applications::EApplicationId applicationIdToQuit =
             M20::Applications::ApplicationsInfo::GetIdByIndex(applicationIndex);
         _applicationCommandsResolver().StopApplication(applicationIdToQuit);
     }
