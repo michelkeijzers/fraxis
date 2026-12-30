@@ -42,4 +42,20 @@ namespace M60::Ws28xxTests
 
         EXPECT_EQ(deviceDriver.writeCalls, 1U);
     }
+
+    TEST(Ws28xxTaskDeviceDriversDelegateTest, WritesEachInjectedDriverAndSkipsNull)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        TestWs28xxDeviceDriver firstDriver;
+        TestWs28xxDeviceDriver secondDriver;
+        M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate implementation{
+            { &firstDriver, nullptr, &secondDriver }, assertion, log };
+
+        implementation.Initialize();
+        implementation.Run();
+
+        EXPECT_EQ(firstDriver.writeCalls, 1U);
+        EXPECT_EQ(secondDriver.writeCalls, 1U);
+    }
 }

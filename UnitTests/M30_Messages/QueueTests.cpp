@@ -6,6 +6,8 @@
 #include "Mocks.hpp"
 #include "M30_Messages/Queue.hpp"
 #include "M30_Messages/QueueProcessor.hpp"
+#include "M30_Messages/I2s/I2sInputQueue.hpp"
+#include "M30_Messages/I2s/I2sOutputQueue.hpp"
 #include "M30_Messages/LedStrips/LedStripsQueue.hpp"
 
 namespace
@@ -23,6 +25,18 @@ namespace
         M30::LedStrips::LedStripsQueue queue(rtosQueue);
         M30::Queue& base = queue;
         CHECK(&base.GetRtosQueue() == &rtosQueue);
+    }
+
+    TEST(M30I2sQueues, InheritFromQueue)
+    {
+        ut::MockRtosQueue rtosQueue;
+        I2sInputQueue inputQueue(rtosQueue);
+        M30::Queue& inputBase = inputQueue;
+        CHECK(&inputBase.GetRtosQueue() == &rtosQueue);
+
+        I2sOutputQueue outputQueue(rtosQueue);
+        M30::Queue& outputBase = outputQueue;
+        CHECK(&outputBase.GetRtosQueue() == &rtosQueue);
     }
 
     TEST(M30LedStripsQueue, ConstantsMatchMessageLayout)
