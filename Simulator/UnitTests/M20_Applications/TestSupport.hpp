@@ -43,6 +43,10 @@ namespace M20::UnitTests
         bool Send(const void* itemToQueue, uint32_t /*msToWait*/) override
         {
             ++sendCalls;
+            if (!sendResult)
+            {
+                return false;
+            }
             if (itemToQueue != nullptr)
             {
                 alignas(TMessage) std::array<uint8_t, sizeof(TMessage)> storage{};
@@ -102,6 +106,7 @@ namespace M20::UnitTests
         std::vector<TMessage> received;
         int sendCalls = 0;
         int receiveCalls = 0;
+        bool sendResult = true;
     };
 
     class TestRandomService final : public M80::RandomService::IRandomService

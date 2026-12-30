@@ -31,7 +31,7 @@ namespace M20::Queues
         M30::LedStrips::LedStripsQueue::Message message{};
         message.type = M30::LedStrips::LedStripsQueue::Message::EType::Brightness;
         message.brightness.percentage = brightness;
-        GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void LedStripsQueueWriter::SendPixel(
@@ -50,7 +50,7 @@ namespace M20::Queues
         message.pixel.red = red;
         message.pixel.green = green;
         message.pixel.blue = blue;
-        GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void LedStripsQueueWriter::SendFrameReady(
@@ -59,6 +59,6 @@ namespace M20::Queues
         M30::LedStrips::LedStripsQueue::Message message{};
         message.type = M30::LedStrips::LedStripsQueue::Message::EType::FrameReady;
         message.frameReady.panelId = panelId;
-        GetLedStripsQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 } // namespace M20::Queues

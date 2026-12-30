@@ -161,6 +161,21 @@ namespace M00::DiagnosticsQueueTests
         EXPECT_EQ(fixture.assertion.failCalls, 0);
     }
 
+    TEST(DiagnosticsQueueWriterTest, CountsDroppedMessagesWhenQueueIsFull)
+    {
+        DiagnosticsQueueFixture fixture;
+        fixture.rtosQueue.sendResult = false;
+
+        fixture.writer.SendHeartBeat(ETaskId::I2cTask, microseconds{ 1'000 });
+        fixture.writer.SendTaskData(ETaskId::SpiTask, microseconds{ 2'000 }, 2048);
+        fixture.writer.SendLogEntry(
+            ETaskId::DiagnosticsTask, microseconds{ 3'000 },
+            ELogLevel::Warning, "dropped");
+
+        EXPECT_TRUE(fixture.rtosQueue.sent.empty());
+        EXPECT_EQ(fixture.writer.GetDroppedMessageCount(), 3U);
+    }
+
     TEST(DiagnosticsQueueReaderTest, HandleMessageReturnsFalseWhenQueueIsEmpty)
     {
         DiagnosticsQueueFixture fixture;

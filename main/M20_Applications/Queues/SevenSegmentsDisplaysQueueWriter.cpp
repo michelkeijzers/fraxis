@@ -38,7 +38,7 @@ namespace M20::Queues
             Tm1637Enable;
         message.tm1637Enable.id = tm1637Id;
         message.tm1637Enable.on = on;
-        GetSevenSegmentsDisplaysQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void SevenSegmentsDisplaysQueueWriter::SendTm1637Brightness(
@@ -51,7 +51,7 @@ namespace M20::Queues
                 Tm1637Brightness;
         message.tm1637Brightness.id = tm1637Id;
         message.tm1637Brightness.brightness = brightness;
-        GetSevenSegmentsDisplaysQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void SevenSegmentsDisplaysQueueWriter::SendTm1637Value(
@@ -63,7 +63,7 @@ namespace M20::Queues
         message.tm1637Value.id = tm1637Id;
         message.tm1637Value.value = value;
 
-        GetSevenSegmentsDisplaysQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 
     void SevenSegmentsDisplaysQueueWriter::SendTm1637Time(
@@ -75,6 +75,6 @@ namespace M20::Queues
         message.tm1637Time.id = tm1637Id;
         message.tm1637Time.first = first;
         message.tm1637Time.second = second;
-        GetSevenSegmentsDisplaysQueue().GetRtosQueue().Send(&message, 0);
+        SendMessageOrCountDrop(&message);
     }
 } // namespace M20::Queues

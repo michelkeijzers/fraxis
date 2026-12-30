@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "QueueProcessor.hpp"
+#include "../M81_RtosServices/RtosQueue/IRtosQueue.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp" 
 
 namespace M30
@@ -16,7 +17,8 @@ namespace M30
         _assert(assert),
         _log(log),
         _stringUtilities(stringUtilities),
-        _queue(nullptr)
+        _queue(nullptr),
+        _droppedMessageCount(0)
     {}
 
     void QueueProcessor::SetQueue(
@@ -43,5 +45,23 @@ namespace M30
     M90::String::IStringUtilities& QueueProcessor::GetStringUtilities() const
     {
         return _stringUtilities;
+    }
+
+    bool QueueProcessor::SendMessage(const void* message)
+    {
+        return GetQueue().GetRtosQueue().Send(message, 0);
+    }
+
+    void QueueProcessor::SendMessageOrCountDrop(const void* message)
+    {
+        if (!SendMessage(message))
+        {
+            _droppedMessageCount.fetch_add(1, std::memory_order_relaxed);
+        }
+    }
+
+    uint32_t QueueProcessor::GetDroppedMessageCount() const
+    {
+        return _droppedMessageCount.load(std::memory_order_relaxed);
     }
 }

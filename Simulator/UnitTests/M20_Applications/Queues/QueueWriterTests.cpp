@@ -60,6 +60,53 @@ namespace M20::QueuesTests
             M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line);
         EXPECT_EQ(message.lcd2004Line.number, 1);
         EXPECT_EQ(std::string(message.lcd2004Line.content.data()), "Hello");
+        EXPECT_EQ(fixture.i2cOutputWriter.GetDroppedMessageCount(), 0U);
+    }
+
+    TEST(QueueWriterTest, I2cOutputQueueWriterCountsDroppedMessagesWhenQueueIsFull)
+    {
+        M20::UnitTests::SendFixture fixture;
+        fixture.i2cOutputMessages.sendResult = false;
+
+        fixture.i2cOutputWriter.SendLed(M30::Types::ELedId::Player1, true);
+        fixture.i2cOutputWriter.SendLcd2004PredefinedCharacter(0, 1);
+        fixture.i2cOutputWriter.SendLcd2004CustomCharacter(0, {});
+        fixture.i2cOutputWriter.SendLcd2004Line(1, "Hello");
+
+        EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
+        EXPECT_EQ(fixture.i2cOutputWriter.GetDroppedMessageCount(), 4U);
+    }
+
+    TEST(QueueWriterTest, LedStripsQueueWriterCountsDroppedMessagesWhenQueueIsFull)
+    {
+        M20::UnitTests::SendFixture fixture;
+        fixture.ledStripsMessages.sendResult = false;
+
+        fixture.ledStripsWriter.SendLedStripsBrightness(50);
+        fixture.ledStripsWriter.SendPixel(
+            M30::Types::ELedPanelId::Strips5x72, 0, 0, 1, 2, 3);
+        fixture.ledStripsWriter.SendFrameReady(M30::Types::ELedPanelId::Strips5x72);
+
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        EXPECT_EQ(fixture.ledStripsWriter.GetDroppedMessageCount(), 3U);
+    }
+
+    TEST(QueueWriterTest, SevenSegmentsQueueWriterCountsDroppedMessagesWhenQueueIsFull)
+    {
+        M20::UnitTests::SendFixture fixture;
+        fixture.sevenSegmentsMessages.sendResult = false;
+
+        fixture.sevenSegmentsWriter.SendTm1637Enable(
+            M30::Types::ETm1637Id::Player1, true);
+        fixture.sevenSegmentsWriter.SendTm1637Brightness(
+            M30::Types::ETm1637Id::Player1, 5);
+        fixture.sevenSegmentsWriter.SendTm1637Value(
+            M30::Types::ETm1637Id::Player1, 1234);
+        fixture.sevenSegmentsWriter.SendTm1637Time(
+            M30::Types::ETm1637Id::Player1, 12, 34);
+
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+        EXPECT_EQ(fixture.sevenSegmentsWriter.GetDroppedMessageCount(), 4U);
     }
 
     TEST(QueueReaderTest, SpiInputQueueReaderRegistersQueueAndConsumesMessages)
