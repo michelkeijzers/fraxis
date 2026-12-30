@@ -620,6 +620,27 @@
     <ClCompile Include="M81_RtosServices\RtosTask\RtosTaskTests.cpp">
       <Filter>M81_RtosServices\RtosTask</Filter>
     </ClCompile>
+    <ClCompile Include="M27_Menu\MenuApplicationTests.cpp">
+      <Filter>M27_Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="M27_Menu\Renderer\RendererTests.cpp">
+      <Filter>M27_Menu\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="M27_Menu\Renderer\StatesRendererTests.cpp">
+      <Filter>M27_Menu\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="M27_Menu\States\ApplicationModesStatesTests.cpp">
+      <Filter>M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="M27_Menu\States\ApplicationSelectionStatesTests.cpp">
+      <Filter>M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="M27_Menu\States\SettingsStatesTests.cpp">
+      <Filter>M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="M27_Menu\States\StatesTests.cpp">
+      <Filter>M27_Menu\States</Filter>
+    </ClCompile>
     <ClCompile Include="M80_Services\Pwm\PwmTests.cpp">
       <Filter>M80_Services\Pwm</Filter>
     </ClCompile>

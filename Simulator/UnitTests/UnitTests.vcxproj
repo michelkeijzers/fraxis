@@ -129,6 +129,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="M27_Menu\TestDoubles.hpp" />
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
   </ItemGroup>
@@ -339,6 +340,13 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
+    <ClCompile Include="M27_Menu\MenuApplicationTests.cpp" />
+    <ClCompile Include="M27_Menu\Renderer\RendererTests.cpp" />
+    <ClCompile Include="M27_Menu\Renderer\StatesRendererTests.cpp" />
+    <ClCompile Include="M27_Menu\States\ApplicationModesStatesTests.cpp" />
+    <ClCompile Include="M27_Menu\States\ApplicationSelectionStatesTests.cpp" />
+    <ClCompile Include="M27_Menu\States\SettingsStatesTests.cpp" />
+    <ClCompile Include="M27_Menu\States\StatesTests.cpp" />
     <ClCompile Include="M40_DomainModels\I2c\DateTime\DateTimeModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\DeviceModelTests.cpp" />
     <ClCompile Include="M50_DeviceModels\I2c\Ds3231\Ds3231DeviceModelTests.cpp" />
