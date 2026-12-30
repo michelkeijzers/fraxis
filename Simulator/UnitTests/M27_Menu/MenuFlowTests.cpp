@@ -499,4 +499,57 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(screen[2], Padded("> Quit"));
         EXPECT_EQ(screen[3], Padded(""));
     }
+
+    TEST(MenuFlowTest, FailedStartKeepsModeMenuVisible)
+    {
+        MenuFlowFixture fixture;
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("> Start"));
+        EXPECT_EQ(screen[2], Padded("  Settings"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+        ASSERT_EQ(fixture.manager.GetActiveApplication(), nullptr);
+
+        // Force Start to fail by selecting an index outside the filtered list.
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectedApplicationIndex(1);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
+        EXPECT_FALSE(fixture.manager.IsPaused());
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+        EXPECT_EQ(
+            fixture.states.GetApplicationModesStates().GetSelectedApplicationMode(),
+            EApplicationMode::Start);
+        EXPECT_EQ(
+            fixture.SelectableModes(),
+            (std::vector<EApplicationMode>{
+                EApplicationMode::Start,
+                EApplicationMode::Settings,
+                EApplicationMode::Highscores,
+                EApplicationMode::MakeFavorite,
+                EApplicationMode::ResetSettings,
+                EApplicationMode::ResetHighscores,
+                EApplicationMode::ResetNumberOfTimesStarted,
+                EApplicationMode::ResetLastStartTime }));
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Menu        ");
+        EXPECT_EQ(screen[1], Padded("> Start"));
+        EXPECT_EQ(screen[2], Padded("  Settings"));
+        EXPECT_EQ(screen[3], Padded("v Highscores"));
+    }
 }

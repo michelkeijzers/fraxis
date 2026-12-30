@@ -370,7 +370,7 @@ namespace M27::States
         }
     }
 
-    void States::StartApplication()
+    bool States::StartApplication()
     {
         const std::vector<uint16_t> selectableApplicationIndices =
             _applicationSelectionStates.GetSelectableApplicationIndices();
@@ -379,7 +379,7 @@ namespace M27::States
         if (static_cast<size_t>(selectedApplicationIndex) >=
             selectableApplicationIndices.size())
         {
-            return;
+            return false;
         }
 
         const uint16_t applicationIndex =
@@ -387,12 +387,13 @@ namespace M27::States
         if (applicationIndex >=
             M20::Applications::ApplicationsInfo::GetNumberOfApplications())
         {
-            return;
+            return false;
         }
 
         M20::Applications::EApplicationId applicationIdToStart = 
             M20::Applications::ApplicationsInfo::GetIdByIndex(applicationIndex);
         _applicationCommandsResolver().StartApplication(applicationIdToStart);
+        return true;
     }
 
     void States::ResumeApplication()

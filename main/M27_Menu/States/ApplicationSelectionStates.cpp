@@ -47,6 +47,7 @@ namespace M27::States
         std::vector<uint16_t> selectableApplicationIndices)
     {
         _selectableApplicationIndices = selectableApplicationIndices;
+        ClampSelectedApplicationIndex();
     }
 
     uint16_t ApplicationSelectionStates::GetSelectedApplicationIndex() const
@@ -213,6 +214,18 @@ namespace M27::States
             {
                 _selectableApplicationIndices.push_back(applicationIndex);
             }
+        }
+        ClampSelectedApplicationIndex();
+    }
+
+    void ApplicationSelectionStates::ClampSelectedApplicationIndex()
+    {
+        const uint16_t maxIndex = _selectableApplicationIndices.empty()
+            ? 0
+            : static_cast<uint16_t>(_selectableApplicationIndices.size() - 1);
+        if (GetSelectedApplicationIndex() > maxIndex)
+        {
+            SetSelectedApplicationIndex(maxIndex);
         }
     }
 

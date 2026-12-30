@@ -121,7 +121,7 @@ namespace M27::States
     
         void OnJoystickButtonPressed();
     
-        void StartApplication();
+        bool StartApplication();
     
         void ResumeApplication();
     

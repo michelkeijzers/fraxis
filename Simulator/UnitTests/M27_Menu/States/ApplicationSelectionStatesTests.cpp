@@ -254,4 +254,36 @@ namespace M27::ApplicationSelectionStatesTests
                 << "view mode index " << static_cast<int>(mode);
         }
     }
+
+    TEST(ApplicationSelectionStatesTest, FilterClampsSelectedApplicationIndex)
+    {
+        StatesFixture fixture;
+        auto& selection = fixture.states.GetApplicationSelectionStates();
+        selection.SetSelectedViewMode(ApplicationSelectionStates::EViewMode::All);
+
+        selection.SetSelectedApplicationType(Application::EType::Game);
+        selection.SetSelectedApplicationIndex(4);
+        selection.FilterSelectableApplications();
+        EXPECT_EQ(
+            selection.GetSelectableApplicationIndices(),
+            (std::vector<uint16_t>{ 1 }));
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
+
+        selection.SetSelectedApplicationIndex(1);
+        selection.SetSelectedApplicationType(Application::EType::Demo);
+        selection.FilterSelectableApplications();
+        EXPECT_TRUE(selection.GetSelectableApplicationIndices().empty());
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
+    }
+
+    TEST(ApplicationSelectionStatesTest, SetSelectableApplicationIndicesClampsSelectedIndex)
+    {
+        StatesFixture fixture;
+        auto& selection = fixture.states.GetApplicationSelectionStates();
+        selection.SetSelectableApplicationIndices({ 1, 2 });
+        selection.SetSelectedApplicationIndex(1);
+
+        selection.SetSelectableApplicationIndices({ 1 });
+        EXPECT_EQ(selection.GetSelectedApplicationIndex(), 0);
+    }
 }
