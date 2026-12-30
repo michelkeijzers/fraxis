@@ -253,7 +253,7 @@ namespace M27::States
                 [](uint16_t a, uint16_t b)
                 {
                     return 
-                        ApplicationsInfo::GetNameByIndex(a) >
+                        ApplicationsInfo::GetNameByIndex(a) <
                         ApplicationsInfo::GetNameByIndex(b);
                 }
             );

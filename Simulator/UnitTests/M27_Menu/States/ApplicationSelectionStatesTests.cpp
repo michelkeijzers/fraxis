@@ -231,4 +231,27 @@ namespace M27::ApplicationSelectionStatesTests
             selection.GetSelectableApplicationIndices(),
             (std::vector<uint16_t>{ 1 }));
     }
+
+    TEST(ApplicationSelectionStatesTest, SortOrdersTwoApplicationsByNameAscending)
+    {
+        StatesFixture fixture;
+        auto& selection = fixture.states.GetApplicationSelectionStates();
+        const std::vector<ApplicationSelectionStates::EViewMode> modes{
+            ApplicationSelectionStates::EViewMode::All,
+            ApplicationSelectionStates::EViewMode::Alphabetic,
+            ApplicationSelectionStates::EViewMode::Favorites,
+            ApplicationSelectionStates::EViewMode::Tag
+        };
+
+        for (const auto mode : modes)
+        {
+            selection.SetSelectedViewMode(mode);
+            selection.SetSelectableApplicationIndices({ 1, 2 });
+            selection.SortSelectableApplications();
+            EXPECT_EQ(
+                selection.GetSelectableApplicationIndices(),
+                (std::vector<uint16_t>{ 2, 1 }))
+                << "view mode index " << static_cast<int>(mode);
+        }
+    }
 }
