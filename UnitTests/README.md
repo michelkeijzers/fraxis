@@ -17,6 +17,9 @@ ctest --test-dir UnitTests/build --output-on-failure
 
 - M00_System: device settings validator, diagnostics manager, diagnostics
   queue reader/writer and watchdog (pure logic).
+- M10_Composition: utilities and services context (set/get of injected
+  dependencies). The remaining sub-contexts and builders depend on Windows or
+  ESP-IDF sources and are tested in the Visual Studio unit test project.
 - M30_Messages: messages, queues and queue processor (pure logic).
 - M40_DomainModels: domain model base, led strips domain model (serpentine
   pixel indexing), TM1637 domain model (value/time formatting).
@@ -34,5 +37,6 @@ Hardware or OS bound code is not unit tested on the host:
 - Esp* service/driver implementations (ESP-IDF peripherals, FreeRTOS).
 - `M90_Utilities/Log` and `M90_Utilities/Task` (Windows.h / FreeRTOS bound).
 - `M70_WindowsGdi` (Windows GDI simulator only).
-- M10 composition and M20-M27 applications are excluded on purpose; the
-  orchestrator and composition are covered by the simulator unit tests.
+- M10 composition (except the utilities and services context tests) and
+  M20-M27 applications are excluded on purpose; the orchestrator and
+  composition are covered by the simulator unit tests.

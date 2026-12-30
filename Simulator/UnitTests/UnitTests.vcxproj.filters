@@ -442,10 +442,44 @@
       <Filter>M90_Utilities\Time</Filter>
     </ClCompile>
     <ClCompile Include="Unittests.cpp" />
+    <ClCompile Include="M10_Composition\ApplicationsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\BuilderTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\ContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\DiagnosticsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\I2cContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\LedStripsContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\PassiveBuzzerContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\ServicesContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\SevenSegmentsDisplaysContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\SpiContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
+    <ClCompile Include="M10_Composition\UtilitiesContextTests.cpp">
+      <Filter>M10_Composition</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="M90_Utilities\TestDoubles.hpp" />
     <ClInclude Include="M20_Applications\TestSupport.hpp" />
+    <ClInclude Include="M10_Composition\M10TestDoubles.hpp" />
     <ClInclude Include="M40_DomainModels\M40TestDoubles.hpp" />
     <ClInclude Include="M00_System\M00TestDoubles.hpp" />
     <ClInclude Include="Unittests.h" />
