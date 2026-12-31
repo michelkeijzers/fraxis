@@ -40,6 +40,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M00_System/WatchDog.cpp"
     "${MAIN_DIR}/M78_DiagnosticsMonitor/DiagnosticsLineParser.cpp"
     "${MAIN_DIR}/M78_DiagnosticsMonitor/DiagnosticsModel.cpp"
+    "${MAIN_DIR}/M78_DiagnosticsMonitor/DiagnosticsCsvExporter.cpp"
     "${MAIN_DIR}/M30_Messages/Queue.cpp"
     "${MAIN_DIR}/M30_Messages/QueueProcessor.cpp"
     "${MAIN_DIR}/M30_Messages/Diagnostics/DiagnosticsQueue.cpp"
@@ -93,6 +94,7 @@ set(TEST_SOURCES
     M00_System/WatchDogTests.cpp
     M78_DiagnosticsMonitor/DiagnosticsLineParserTests.cpp
     M78_DiagnosticsMonitor/DiagnosticsModelTests.cpp
+    M78_DiagnosticsMonitor/DiagnosticsCsvExporterTests.cpp
     M10_Composition/ServicesContextTests.cpp
     M10_Composition/UtilitiesContextTests.cpp
     M20_Applications/Inputs/ButtonStateMachineTests.cpp

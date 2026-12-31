@@ -140,12 +140,14 @@
     <ClCompile Include="SerialPort.cpp" />
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.cpp" />
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp" />
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MonitorWindow.hpp" />
     <ClInclude Include="SerialPort.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

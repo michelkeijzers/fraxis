@@ -351,6 +351,7 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.cpp" />
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp" />
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
     <ClCompile Include="M20_Applications\ApplicationArenaTests.cpp" />
     <ClCompile Include="M20_Applications\ApplicationsManagerTests.cpp" />
@@ -746,6 +747,7 @@
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

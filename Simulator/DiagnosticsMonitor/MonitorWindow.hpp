@@ -11,6 +11,7 @@
 #include <Windows.h>
 
 #include <cstdint>
+#include <cstdio>
 #include <string>
 #include <vector>
 
@@ -44,6 +45,24 @@ namespace M78
 
         HWND GetHwnd() const;
 
+        /// @brief Starts writing received bytes to a stream file.
+        /// @param path File to create or overwrite.
+        /// @param error Error text in English when the file cannot be opened.
+        /// @return True when recording started.
+        bool StartRecording(const std::wstring& path, std::wstring& error);
+
+        /// @brief Stops recording and closes the stream file.
+        void StopRecording();
+
+        /// @return True while received bytes are written to a file.
+        bool IsRecording() const;
+
+        /// @brief Writes the current session as CSV text.
+        /// @param path File to create or overwrite.
+        /// @param error Error text in English when the file cannot be written.
+        /// @return True when the file was written.
+        bool ExportCsv(const std::wstring& path, std::wstring& error);
+
     private:
         static LRESULT CALLBACK WindowProc(
             HWND hWnd,
@@ -64,8 +83,12 @@ namespace M78
 
         void ToggleConnection();
         void SendBootFactsRequest();
+        void ToggleRecording();
+        void ExportCsvWithDialog();
         void CloseConnection();
         void UpdateConnectionUi();
+        void CloseRecording();
+        void AppendRecording(const std::string& bytes);
         void EnsureBackBuffer(int width, int height);
         void ReleaseBackBuffer();
         void ReleaseDrawingObjects();
@@ -134,6 +157,8 @@ namespace M78
         HWND _portEdit = nullptr;
         HWND _connectButton = nullptr;
         HWND _requestButton = nullptr;
+        HWND _recordButton = nullptr;
+        HWND _exportButton = nullptr;
 
         HFONT _headingFont = nullptr;
         HFONT _bodyFont = nullptr;
@@ -156,5 +181,7 @@ namespace M78
         bool _connected = false;
         bool _statusIsError = false;
         std::wstring _statusMessage;
+        FILE* _recordingFile = nullptr;
+        std::wstring _recordingPath;
     };
 }

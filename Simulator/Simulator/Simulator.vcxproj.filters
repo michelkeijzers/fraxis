@@ -637,6 +637,9 @@
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.cpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp">
       <Filter>main\M90_Utilities\Math</Filter>
     </ClCompile>
@@ -1486,6 +1489,9 @@
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.hpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h" />

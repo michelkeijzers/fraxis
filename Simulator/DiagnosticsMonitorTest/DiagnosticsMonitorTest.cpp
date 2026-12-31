@@ -15,6 +15,8 @@ namespace
     constexpr int IDC_PORT_EDIT = 1001;
     constexpr int IDC_CONNECT_BUTTON = 1002;
     constexpr int IDC_REQUEST_BUTTON = 1003;
+    constexpr int IDC_RECORD_BUTTON = 1004;
+    constexpr int IDC_EXPORT_BUTTON = 1005;
     constexpr DWORD WAIT_TIMEOUT_MS = 5000u;
     constexpr DWORD FEED_TIME_MS = 1200u;
 
@@ -96,6 +98,35 @@ namespace
             }
             writtenTotal += static_cast<size_t>(written);
         }
+        return true;
+    }
+
+    std::wstring BuildTempFilePath(const wchar_t* fileName)
+    {
+        wchar_t directory[MAX_PATH] = {};
+        const DWORD length = GetTempPathW(MAX_PATH, directory);
+        if ((length == 0u) || (length >= MAX_PATH))
+        {
+            return std::wstring(fileName);
+        }
+        return std::wstring(directory) + fileName;
+    }
+
+    bool ReadFileBytes(const std::wstring& path, std::string& contents)
+    {
+        FILE* file = nullptr;
+        if ((_wfopen_s(&file, path.c_str(), L"rb") != 0) || (file == nullptr))
+        {
+            return false;
+        }
+        contents.clear();
+        char buffer[512];
+        size_t count = 0u;
+        while ((count = fread(buffer, 1u, sizeof(buffer), file)) > 0u)
+        {
+            contents.append(buffer, count);
+        }
+        fclose(file);
         return true;
     }
 
@@ -288,8 +319,11 @@ int wmain(int argc, wchar_t** argv)
     HWND portEdit = GetDlgItem(hwnd, IDC_PORT_EDIT);
     HWND connectButton = GetDlgItem(hwnd, IDC_CONNECT_BUTTON);
     HWND requestButton = GetDlgItem(hwnd, IDC_REQUEST_BUTTON);
+    HWND recordButton = GetDlgItem(hwnd, IDC_RECORD_BUTTON);
+    HWND exportButton = GetDlgItem(hwnd, IDC_EXPORT_BUTTON);
     if ((portEdit == nullptr) || (connectButton == nullptr) ||
-        (requestButton == nullptr))
+        (requestButton == nullptr) || (recordButton == nullptr) ||
+        (exportButton == nullptr))
     {
         fwprintf(stderr, L"FAIL: monitor window controls not found\n");
         DestroyWindow(hwnd);
@@ -300,6 +334,12 @@ int wmain(int argc, wchar_t** argv)
     ok &= Check(
         IsWindowEnabled(requestButton) == FALSE,
         L"Send #Y button is disabled before Connect");
+    ok &= Check(
+        IsWindowEnabled(recordButton) == FALSE,
+        L"Record button is disabled before Connect");
+    ok &= Check(
+        IsWindowEnabled(exportButton) != FALSE,
+        L"Export CSV button is enabled before Connect");
 
     SetWindowTextW(portEdit, argv[2]);
     SendMessageW(connectButton, BM_CLICK, 0u, 0);
@@ -307,9 +347,23 @@ int wmain(int argc, wchar_t** argv)
     ok &= Check(
         IsWindowEnabled(requestButton) != FALSE,
         L"Send #Y button is enabled after Connect");
+    ok &= Check(
+        IsWindowEnabled(recordButton) != FALSE,
+        L"Record button is enabled after Connect");
 
     std::string buffer;
     ok &= CheckResponse(partner, buffer, L"Connect sends #Y");
+
+    const std::wstring recordingPath =
+        BuildTempFilePath(L"diagnostics_monitor_test_stream.txt");
+    std::wstring error;
+    const bool recordingStarted = window.StartRecording(recordingPath, error);
+    if (!recordingStarted)
+    {
+        fwprintf(stderr, L"  %ls\n", error.c_str());
+    }
+    ok &= Check(recordingStarted, L"Recording starts");
+    ok &= Check(window.IsRecording(), L"Recording is active");
 
     if (!WriteAll(partner, beforeReset))
     {
@@ -319,8 +373,45 @@ int wmain(int argc, wchar_t** argv)
     PumpFor(FEED_TIME_MS);
     buffer.clear();
 
+    window.StopRecording();
+    ok &= Check(!window.IsRecording(), L"Recording stops");
+    std::string recorded;
+    ok &= Check(
+        ReadFileBytes(recordingPath, recorded) && (recorded == beforeReset),
+        L"Recording holds the received stream bytes");
+
     SendMessageW(requestButton, BM_CLICK, 0u, 0);
     ok &= CheckResponse(partner, buffer, L"Send #Y button sends #Y");
+
+    const std::wstring csvPath =
+        BuildTempFilePath(L"diagnostics_monitor_test_session.csv");
+    const bool exported = window.ExportCsv(csvPath, error);
+    if (!exported)
+    {
+        fwprintf(stderr, L"  %ls\n", error.c_str());
+    }
+    ok &= Check(exported, L"CSV export writes a file");
+    std::string csv;
+    ok &= Check(ReadFileBytes(csvPath, csv), L"CSV file can be read");
+    ok &= Check(
+        csv.find("category,timeMs,name,metric,value,unit,level,text\r\n") !=
+            std::string::npos,
+        L"CSV has the header row");
+    ok &= Check(
+        csv.find("system,,chip,") != std::string::npos,
+        L"CSV contains system facts");
+    ok &= Check(
+        csv.find("taskStack,") != std::string::npos,
+        L"CSV contains task stack history");
+    ok &= Check(
+        csv.find("queueFill,") != std::string::npos,
+        L"CSV contains queue fill history");
+    ok &= Check(
+        csv.find("memory,") != std::string::npos,
+        L"CSV contains memory history");
+    ok &= Check(
+        csv.find("log,3000,DIAG") != std::string::npos,
+        L"CSV contains log entries");
 
     buffer.clear();
     if (!WriteAll(partner, afterReset))
@@ -332,6 +423,8 @@ int wmain(int argc, wchar_t** argv)
 
     DestroyWindow(hwnd);
     PumpMessages();
+    DeleteFileW(recordingPath.c_str());
+    DeleteFileW(csvPath.c_str());
     CloseHandle(partner);
 
     wprintf(ok ? L"All diagnostics monitor tests passed.\n"

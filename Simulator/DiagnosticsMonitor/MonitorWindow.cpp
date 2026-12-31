@@ -5,11 +5,17 @@
 
 #include "MonitorWindow.hpp"
 
+#include "M78_DiagnosticsMonitor/DiagnosticsCsvExporter.hpp"
+
+#include <commdlg.h>
+
 #include <cstdio>
 #include <cwchar>
 #include <optional>
 #include <string>
 #include <string_view>
+
+#pragma comment(lib, "Comdlg32.lib")
 
 namespace
 {
@@ -23,6 +29,12 @@ namespace
     constexpr int IDC_PORT_EDIT = 1001;
     constexpr int IDC_CONNECT_BUTTON = 1002;
     constexpr int IDC_REQUEST_BUTTON = 1003;
+    constexpr int IDC_RECORD_BUTTON = 1004;
+    constexpr int IDC_EXPORT_BUTTON = 1005;
+    constexpr wchar_t TEXT_FILE_FILTER[] =
+        L"Diagnostics stream (*.txt)\0*.txt\0All files (*.*)\0*.*\0";
+    constexpr wchar_t CSV_FILE_FILTER[] =
+        L"CSV files (*.csv)\0*.csv\0All files (*.*)\0*.*\0";
 
     constexpr int TOOLBAR_HEIGHT = 44;
     constexpr int MARGIN = 12;
@@ -202,6 +214,61 @@ namespace
             return buffer;
         }
         return std::to_wstring(static_cast<uint64_t>(bytes)) + L" B";
+    }
+
+    std::wstring BuildDefaultFileName(
+        const wchar_t* prefix,
+        const wchar_t* extension)
+    {
+        SYSTEMTIME now{};
+        GetLocalTime(&now);
+        wchar_t buffer[80];
+        swprintf_s(
+            buffer,
+            80u,
+            L"%ls_%04u%02u%02u_%02u%02u%02u.%ls",
+            prefix,
+            static_cast<unsigned int>(now.wYear),
+            static_cast<unsigned int>(now.wMonth),
+            static_cast<unsigned int>(now.wDay),
+            static_cast<unsigned int>(now.wHour),
+            static_cast<unsigned int>(now.wMinute),
+            static_cast<unsigned int>(now.wSecond),
+            extension);
+        return buffer;
+    }
+
+    bool ShowSaveFileDialog(
+        HWND owner,
+        const wchar_t* title,
+        const wchar_t* filter,
+        const wchar_t* defaultExtension,
+        const std::wstring& defaultName,
+        std::wstring& path)
+    {
+        wchar_t fileName[512] = {};
+        wcsncpy_s(
+            fileName,
+            sizeof(fileName) / sizeof(fileName[0]),
+            defaultName.c_str(),
+            _TRUNCATE);
+        OPENFILENAMEW dialog{};
+        dialog.lStructSize = sizeof(dialog);
+        dialog.hwndOwner = owner;
+        dialog.lpstrFilter = filter;
+        dialog.lpstrFile = fileName;
+        dialog.nMaxFile = static_cast<DWORD>(
+            sizeof(fileName) / sizeof(fileName[0]));
+        dialog.lpstrTitle = title;
+        dialog.lpstrDefExt = defaultExtension;
+        dialog.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST |
+            OFN_NOCHANGEDIR;
+        if (GetSaveFileNameW(&dialog) == FALSE)
+        {
+            return false;
+        }
+        path = fileName;
+        return true;
     }
 
     std::wstring ApplicationStateText(M30::Types::EApplicationState state)
@@ -463,8 +530,37 @@ namespace M78
             _instance,
             nullptr);
 
+        _recordButton = CreateWindowExW(
+            0u,
+            L"BUTTON",
+            L"Record",
+            WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | WS_TABSTOP,
+            400,
+            8,
+            110,
+            26,
+            _hwnd,
+            reinterpret_cast<HMENU>(static_cast<INT_PTR>(IDC_RECORD_BUTTON)),
+            _instance,
+            nullptr);
+
+        _exportButton = CreateWindowExW(
+            0u,
+            L"BUTTON",
+            L"Export CSV",
+            WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | WS_TABSTOP,
+            516,
+            8,
+            108,
+            26,
+            _hwnd,
+            reinterpret_cast<HMENU>(static_cast<INT_PTR>(IDC_EXPORT_BUTTON)),
+            _instance,
+            nullptr);
+
         if ((_portEdit == nullptr) || (_connectButton == nullptr) ||
-            (_requestButton == nullptr))
+            (_requestButton == nullptr) || (_recordButton == nullptr) ||
+            (_exportButton == nullptr))
         {
             return false;
         }
@@ -486,6 +582,16 @@ namespace M78
                 WM_SETFONT,
                 reinterpret_cast<WPARAM>(_bodyFont),
                 TRUE);
+            SendMessageW(
+                _recordButton,
+                WM_SETFONT,
+                reinterpret_cast<WPARAM>(_bodyFont),
+                TRUE);
+            SendMessageW(
+                _exportButton,
+                WM_SETFONT,
+                reinterpret_cast<WPARAM>(_bodyFont),
+                TRUE);
         }
 
         UpdateConnectionUi();
@@ -502,6 +608,7 @@ namespace M78
         KillTimer(_hwnd, TIMER_ID);
         _connected = false;
         _serialPort.Close();
+        CloseRecording();
         ReleaseBackBuffer();
         ReleaseDrawingObjects();
         PostQuitMessage(0);
@@ -536,6 +643,7 @@ namespace M78
         const std::string received = _serialPort.TakeReceived();
         if (!received.empty())
         {
+            AppendRecording(received);
             _model.Feed(received);
             needsRedraw = true;
         }
@@ -596,6 +704,14 @@ namespace M78
         else if (id == IDC_REQUEST_BUTTON)
         {
             SendBootFactsRequest();
+        }
+        else if (id == IDC_RECORD_BUTTON)
+        {
+            ToggleRecording();
+        }
+        else if (id == IDC_EXPORT_BUTTON)
+        {
+            ExportCsvWithDialog();
         }
     }
 
@@ -663,8 +779,184 @@ namespace M78
         InvalidateRect(_hwnd, nullptr, FALSE);
     }
 
+    void MonitorWindow::ToggleRecording()
+    {
+        if (_recordingFile != nullptr)
+        {
+            const std::wstring path = _recordingPath;
+            StopRecording();
+            _statusMessage = L"Recording stopped: " + path;
+            _statusIsError = false;
+            InvalidateRect(_hwnd, nullptr, FALSE);
+            return;
+        }
+
+        std::wstring path;
+        if (!ShowSaveFileDialog(
+            _hwnd,
+            L"Save diagnostics recording",
+            TEXT_FILE_FILTER,
+            L"txt",
+            BuildDefaultFileName(L"diagnostics", L"txt"),
+            path))
+        {
+            return;
+        }
+
+        std::wstring error;
+        if (!StartRecording(path, error))
+        {
+            _statusMessage = error;
+            _statusIsError = true;
+        }
+        else
+        {
+            _statusMessage = L"Recording to " + path;
+            _statusIsError = false;
+        }
+        InvalidateRect(_hwnd, nullptr, FALSE);
+    }
+
+    void MonitorWindow::ExportCsvWithDialog()
+    {
+        std::wstring path;
+        if (!ShowSaveFileDialog(
+            _hwnd,
+            L"Export diagnostics session as CSV",
+            CSV_FILE_FILTER,
+            L"csv",
+            BuildDefaultFileName(L"diagnostics", L"csv"),
+            path))
+        {
+            return;
+        }
+
+        std::wstring error;
+        if (!ExportCsv(path, error))
+        {
+            _statusMessage = error;
+            _statusIsError = true;
+        }
+        else
+        {
+            _statusMessage = L"Exported CSV to " + path;
+            _statusIsError = false;
+        }
+        InvalidateRect(_hwnd, nullptr, FALSE);
+    }
+
+    bool MonitorWindow::StartRecording(
+        const std::wstring& path,
+        std::wstring& error)
+    {
+        error.clear();
+        if (_recordingFile != nullptr)
+        {
+            error = L"Recording is already running.";
+            return false;
+        }
+        if (path.empty())
+        {
+            error = L"No recording file selected.";
+            return false;
+        }
+
+        FILE* file = nullptr;
+        if ((_wfopen_s(&file, path.c_str(), L"wb") != 0) ||
+            (file == nullptr))
+        {
+            error = L"Cannot open the recording file: " + path;
+            return false;
+        }
+        _recordingFile = file;
+        _recordingPath = path;
+        UpdateConnectionUi();
+        return true;
+    }
+
+    void MonitorWindow::StopRecording()
+    {
+        CloseRecording();
+    }
+
+    bool MonitorWindow::IsRecording() const
+    {
+        return _recordingFile != nullptr;
+    }
+
+    bool MonitorWindow::ExportCsv(
+        const std::wstring& path,
+        std::wstring& error)
+    {
+        error.clear();
+        if (path.empty())
+        {
+            error = L"No CSV file selected.";
+            return false;
+        }
+
+        const std::string csv = DiagnosticsCsvExporter::Export(_model);
+        FILE* file = nullptr;
+        if ((_wfopen_s(&file, path.c_str(), L"wb") != 0) ||
+            (file == nullptr))
+        {
+            error = L"Cannot open the CSV file: " + path;
+            return false;
+        }
+
+        static constexpr unsigned char UTF8_BOM[] = { 0xEFu, 0xBBu, 0xBFu };
+        bool ok = fwrite(UTF8_BOM, 1u, sizeof(UTF8_BOM), file) ==
+            sizeof(UTF8_BOM);
+        if (ok)
+        {
+            ok = fwrite(csv.data(), 1u, csv.size(), file) == csv.size();
+        }
+        if (fclose(file) != 0)
+        {
+            ok = false;
+        }
+        if (!ok)
+        {
+            error = L"Cannot write the CSV file: " + path;
+            return false;
+        }
+        return true;
+    }
+
+    void MonitorWindow::CloseRecording()
+    {
+        if (_recordingFile != nullptr)
+        {
+            fclose(_recordingFile);
+            _recordingFile = nullptr;
+        }
+        _recordingPath.clear();
+        UpdateConnectionUi();
+    }
+
+    void MonitorWindow::AppendRecording(const std::string& bytes)
+    {
+        if ((_recordingFile == nullptr) || bytes.empty())
+        {
+            return;
+        }
+
+        const size_t written =
+            fwrite(bytes.data(), 1u, bytes.size(), _recordingFile);
+        const bool ok = (written == bytes.size()) &&
+            (fflush(_recordingFile) == 0);
+        if (!ok)
+        {
+            const std::wstring path = _recordingPath;
+            CloseRecording();
+            _statusMessage = L"Recording stopped: cannot write " + path;
+            _statusIsError = true;
+        }
+    }
+
     void MonitorWindow::CloseConnection()
     {
+        CloseRecording();
         _serialPort.Close();
         _connected = false;
         UpdateConnectionUi();
@@ -685,6 +977,19 @@ namespace M78
         if (_requestButton != nullptr)
         {
             EnableWindow(_requestButton, _connected ? TRUE : FALSE);
+        }
+        if (_recordButton != nullptr)
+        {
+            SetWindowTextW(
+                _recordButton,
+                (_recordingFile != nullptr) ? L"Stop record" : L"Record");
+            EnableWindow(
+                _recordButton,
+                ((_connected || (_recordingFile != nullptr)) ? TRUE : FALSE));
+        }
+        if (_exportButton != nullptr)
+        {
+            EnableWindow(_exportButton, TRUE);
         }
     }
 
@@ -837,9 +1142,9 @@ namespace M78
         }
         DrawCell(
             dc,
-            406,
+            632,
             12,
-            width - 406 - MARGIN,
+            width - 632 - MARGIN,
             20,
             _statusMessage,
             statusColor);
