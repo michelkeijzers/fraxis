@@ -72,12 +72,13 @@ namespace M10::Diagnostics
 
         log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
 
-        CreateTask(context, rtosService, assert, log);
+        CreateTask(context, rtosService, timeUtilities, assert, log);
     }
 
     void DiagnosticsTaskBuilder::CreateTask(
         DiagnosticsContext& context,
         M81::RtosService::IRtosService& rtosService,
+        M90::Time::ITimeUtilities& timeUtilities,
         M90::Assert::IAssert& assert, M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Diagnostics Task";
@@ -86,7 +87,9 @@ namespace M10::Diagnostics
         constexpr uint8_t TASK_CORE = 1;
 
         context.SetTask(std::make_unique<DiagnosticsTask>(
-            context.GetWatchDog(), context.GetQueueReader(), assert, log));
+            context.GetWatchDog(), context.GetQueueReader(),
+            context.GetQueueWriter(), rtosService, timeUtilities,
+            assert, log));
 
         std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
             rtosService.CreateTask(

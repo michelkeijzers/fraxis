@@ -10,6 +10,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <chrono>
+#include <span>
+#include <string>
+#include <string_view>
 
 namespace M00
 {
@@ -24,6 +27,11 @@ namespace M00::Queues
 namespace M90::Time
 {
     class ITimeUtilities;
+}
+
+namespace M30
+{
+    class Queue;
 }
 
 namespace M00
@@ -48,6 +56,18 @@ namespace M00
         const static std::chrono::microseconds SPI_TASK_HEARTBEAT_TIMEOUT_US;
 
         const static std::chrono::microseconds STACK_DATA_INTERVAL_US;
+
+        const static std::chrono::microseconds QUEUE_DATA_INTERVAL_US;
+
+        const static std::chrono::microseconds APPLICATION_DATA_INTERVAL_US;
+
+        struct QueueData
+        {
+            const char* queueName;
+            uint16_t filled;
+            uint16_t capacity;
+            uint32_t dropped;
+        };
 
         WatchDog(
             DiagnosticsManager& diagnosticsManager,
@@ -77,6 +97,19 @@ namespace M00
         void SendStackData(
             M30::Types::ETaskId taskId,
             uint32_t freeBytes);
+
+        static QueueData MakeQueueData(
+            const char* queueName,
+            M30::Queue& queue,
+            uint16_t capacity);
+
+        void SendQueueData(
+            M30::Types::ETaskId taskId,
+            std::span<const QueueData> queues);
+
+        void SendApplicationData(
+            std::string_view appName,
+            M30::Types::EApplicationState state);
 
         void OnHeartBeat(
             M30::Types::ETaskId taskId, 
@@ -115,6 +148,20 @@ namespace M00
         std::array<std::chrono::microseconds,
             static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u>
             _lastStackDataTimeStamps;
+
+        std::array<std::chrono::microseconds,
+            static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u>
+            _lastQueueDataTimeStamps;
+
+        std::string _lastApplicationName;
+
+        M30::Types::EApplicationState _lastApplicationState;
+
+        std::chrono::microseconds _applicationStateSince;
+
+        std::chrono::microseconds _lastApplicationDataTimeStamp;
+
+        bool _hasApplicationData;
 
         bool _applicationsTaskTimeoutReported;
 

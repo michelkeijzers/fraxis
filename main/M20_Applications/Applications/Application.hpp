@@ -65,6 +65,8 @@ namespace M20::Applications
 
         [[nodiscard]] EState GetState() const;
 
+        [[nodiscard]] EApplicationId GetApplicationId() const;
+
         void Start() override;
 
         void Pause() override;

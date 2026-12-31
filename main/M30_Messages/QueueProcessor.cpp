@@ -17,8 +17,7 @@ namespace M30
         _assert(assert),
         _log(log),
         _stringUtilities(stringUtilities),
-        _queue(nullptr),
-        _droppedMessageCount(0)
+        _queue(nullptr)
     {}
 
     void QueueProcessor::SetQueue(
@@ -56,12 +55,12 @@ namespace M30
     {
         if (!SendMessage(message))
         {
-            _droppedMessageCount.fetch_add(1, std::memory_order_relaxed);
+            GetQueue().CountDroppedMessage();
         }
     }
 
     uint32_t QueueProcessor::GetDroppedMessageCount() const
     {
-        return _droppedMessageCount.load(std::memory_order_relaxed);
+        return (_queue != nullptr) ? _queue->GetDroppedMessageCount() : 0u;
     }
 }

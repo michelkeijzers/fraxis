@@ -150,6 +150,17 @@ namespace M00::OrchestratorTests
                 return std::make_unique<TestRtosQueue>(_assertion);
             }
 
+            uint32_t GetFreeHeapBytes() override { return 0; }
+
+            uint32_t GetMinimumFreeHeapBytes() override { return 0; }
+
+            uint32_t GetLargestFreeBlockBytes() override { return 0; }
+
+            PlatformInfo GetPlatformInfo() override
+            {
+                return { "Test", "Unknown", "test", 0u };
+            }
+
             std::vector<std::string> createdTaskNames;
             std::vector<std::string> startedTaskNames;
 

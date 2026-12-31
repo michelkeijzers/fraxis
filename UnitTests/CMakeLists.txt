@@ -36,6 +36,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M00_System/DiagnosticsManager.cpp"
     "${MAIN_DIR}/M00_System/Queues/DiagnosticsQueueReader.cpp"
     "${MAIN_DIR}/M00_System/Queues/DiagnosticsQueueWriter.cpp"
+    "${MAIN_DIR}/M00_System/Tasks/DiagnosticsTask.cpp"
     "${MAIN_DIR}/M00_System/WatchDog.cpp"
     "${MAIN_DIR}/M30_Messages/Queue.cpp"
     "${MAIN_DIR}/M30_Messages/QueueProcessor.cpp"
@@ -78,6 +79,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M90_Utilities/Initializable/Initializable.cpp"
     "${MAIN_DIR}/M90_Utilities/Math/MathUtilities.cpp"
     "${MAIN_DIR}/M90_Utilities/String/StringUtilities.cpp"
+    "${MAIN_DIR}/M90_Utilities/Task/Task.cpp"
     "${MAIN_DIR}/M90_Utilities/Time/TimeUtilities.cpp"
 )
 
@@ -85,6 +87,7 @@ set(TEST_SOURCES
     M00_System/DeviceSettingsValidatorTests.cpp
     M00_System/DiagnosticsManagerTests.cpp
     M00_System/DiagnosticsQueueTests.cpp
+    M00_System/DiagnosticsTaskTests.cpp
     M00_System/WatchDogTests.cpp
     M10_Composition/ServicesContextTests.cpp
     M10_Composition/UtilitiesContextTests.cpp

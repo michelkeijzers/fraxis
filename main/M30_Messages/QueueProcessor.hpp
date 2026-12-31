@@ -6,7 +6,6 @@
 #pragma once
 
 #include "Queue.hpp"
-#include <atomic>
 #include <cstdint>
 
 namespace M90::Assert
@@ -73,7 +72,5 @@ namespace M30
         M90::String::IStringUtilities& _stringUtilities;
 
         Queue* _queue;
-
-        std::atomic<uint32_t> _droppedMessageCount;
     };
 }

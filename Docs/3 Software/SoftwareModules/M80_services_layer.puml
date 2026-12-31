@@ -69,6 +69,10 @@ package "RTOS" as RtosPackage
             void* param = nullptr) : RtosTask* 
         + <<abstract>> CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue*
+        + GetFreeHeapBytes() : uint32_t
+        + GetMinimumFreeHeapBytes() : uint32_t
+        + GetLargestFreeBlockBytes() : uint32_t
+        + GetPlatformInfo() : PlatformInfo
     }
 
     class EspRtos
@@ -80,6 +84,10 @@ package "RTOS" as RtosPackage
             void* param = nullptr) : RtosTask* 
         + CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue*
+        + GetFreeHeapBytes() : uint32_t
+        + GetMinimumFreeHeapBytes() : uint32_t
+        + GetLargestFreeBlockBytes() : uint32_t
+        + GetPlatformInfo() : PlatformInfo
     }
 
     class WindowsRtos
@@ -91,6 +99,10 @@ package "RTOS" as RtosPackage
             void* param = nullptr) : RtosTask* 
         + CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue*
+        + GetFreeHeapBytes() : uint32_t
+        + GetMinimumFreeHeapBytes() : uint32_t
+        + GetLargestFreeBlockBytes() : uint32_t
+        + GetPlatformInfo() : PlatformInfo
     }
 
     EspRtos -u-|> Rtos

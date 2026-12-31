@@ -80,6 +80,8 @@ namespace M20::Applications
 
     IApplication::EState Application::GetState() const { return _state; }
 
+    EApplicationId Application::GetApplicationId() const { return _applicationId; }
+
     void Application::Start()
     {
         _state = EState::Running;

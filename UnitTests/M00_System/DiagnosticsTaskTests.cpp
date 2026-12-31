@@ -1,0 +1,275 @@
+// @file DiagnosticsTaskTests.cpp
+// Copyright (c) 2026 Michel Keijzers
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include "TestFramework.hpp"
+#include "Mocks.hpp"
+#include "M00_System/M00TestDoubles.hpp"
+#include "M00_System/DiagnosticsManager.hpp"
+#include "M00_System/Tasks/DiagnosticsTask.hpp"
+#include "M00_System/WatchDog.hpp"
+#include "M00_System/Queues/DiagnosticsQueueReader.hpp"
+#include "M00_System/Queues/DiagnosticsQueueWriter.hpp"
+#include "M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
+#include "M81_RtosServices/RtosQueue/RtosQueue.hpp"
+#include "M81_RtosServices/RtosService/IRtosService.hpp"
+#include "M81_RtosServices/RtosTask/IRtosTask.hpp"
+
+#include <chrono>
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+
+namespace
+{
+    using std::chrono::microseconds;
+    using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+    struct StopRunLoop
+    {
+    };
+
+    class FakeRtosService final : public M81::RtosService::IRtosService
+    {
+    public:
+        std::unique_ptr<M81::RtosTask::IRtosTask> CreateTask(
+            TaskFunction_t,
+            const char*,
+            uint32_t,
+            uint8_t,
+            uint8_t,
+            void*) override
+        {
+            return nullptr;
+        }
+
+        std::unique_ptr<M81::RtosQueue::RtosQueue> CreateQueue(
+            uint32_t,
+            uint32_t) override
+        {
+            return nullptr;
+        }
+
+        uint32_t GetFreeHeapBytes() override
+        {
+            ++freeHeapCalls;
+            return freeHeap;
+        }
+
+        uint32_t GetMinimumFreeHeapBytes() override
+        {
+            ++minimumFreeHeapCalls;
+            return minimumFreeHeap;
+        }
+
+        uint32_t GetLargestFreeBlockBytes() override
+        {
+            ++largestFreeBlockCalls;
+            return largestFreeBlock;
+        }
+
+        PlatformInfo GetPlatformInfo() override
+        {
+            return { "TestChip", "PowerOn", "1.2.3", 240u };
+        }
+
+        uint32_t freeHeap = 0;
+        uint32_t minimumFreeHeap = 0;
+        uint32_t largestFreeBlock = 0;
+        int freeHeapCalls = 0;
+        int minimumFreeHeapCalls = 0;
+        int largestFreeBlockCalls = 0;
+    };
+
+    class AdvancingRtosTask final : public M81::RtosTask::IRtosTask
+    {
+    public:
+        AdvancingRtosTask(
+            ut::MockTimeUtilities& time,
+            int stopAtDelayCall)
+        : _time(time),
+          _stopAtDelayCall(stopAtDelayCall)
+        {
+        }
+
+        void Start() override
+        {
+        }
+
+        bool DelayTask(uint32_t) override
+        {
+            ++delayCalls;
+            if (delayCalls >= _stopAtDelayCall)
+            {
+                throw StopRunLoop{};
+            }
+            _time.now += microseconds{ 500'000 };
+            return true;
+        }
+
+        uint32_t GetTaskTickCount() override
+        {
+            return 0;
+        }
+
+        uint32_t GetStackFreeBytes() override
+        {
+            return 1536;
+        }
+
+    private:
+        ut::MockTimeUtilities& _time;
+        int _stopAtDelayCall;
+        int delayCalls = 0;
+    };
+
+    struct DiagnosticsTaskFixture
+    {
+        ut::MockAssert assertMock;
+        ut::MockLog logMock;
+        ut::MockStringUtilities stringUtilities;
+        ut::CapturingDiagnosticsRtosQueue rtosQueue;
+        M30::Diagnostics::DiagnosticsQueue queue{ rtosQueue };
+        M00::Queues::DiagnosticsQueueWriter writer{
+            queue, assertMock, logMock, stringUtilities };
+        ut::MockTimeUtilities time;
+        ut::MockUartService uart;
+        M00::DiagnosticsManager manager{ assertMock, stringUtilities, uart };
+        M00::WatchDog watchDog{ manager, writer, time };
+        M00::Queues::DiagnosticsQueueReader reader{
+            queue, watchDog, manager, assertMock, logMock, stringUtilities };
+        FakeRtosService rtosService;
+        M00::Tasks::DiagnosticsTask task;
+
+        DiagnosticsTaskFixture()
+        : task(
+            watchDog,
+            reader,
+            writer,
+            rtosService,
+            time,
+            assertMock,
+            logMock)
+        {
+        }
+    };
+
+    void RunTaskUntilStop(
+        DiagnosticsTaskFixture& fixture,
+        int stopAtDelayCall)
+    {
+        auto rtosTask = std::make_unique<AdvancingRtosTask>(
+            fixture.time, stopAtDelayCall);
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        bool stopped = false;
+        try
+        {
+            fixture.task.Run();
+        }
+        catch (const StopRunLoop&)
+        {
+            stopped = true;
+        }
+        CHECK(stopped);
+    }
+
+    TEST(M00DiagnosticsTask, MemoryDataIntervalConstantMatchesDesign)
+    {
+        CHECK_EQ(
+            M00::Tasks::DiagnosticsTask::MEMORY_DATA_INTERVAL_US.count(),
+            1'000'000);
+    }
+
+    TEST(M00DiagnosticsTask, RunSendsMemoryDataOncePerSecond)
+    {
+        DiagnosticsTaskFixture fixture;
+        fixture.rtosService.freeHeap = 12345;
+        fixture.rtosService.minimumFreeHeap = 10000;
+        fixture.rtosService.largestFreeBlock = 4096;
+        RunTaskUntilStop(fixture, 5);
+
+        int memoryMessages = 0;
+        std::vector<microseconds> timeStamps;
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            if (message.type != Message::EType::MemoryData)
+            {
+                continue;
+            }
+            ++memoryMessages;
+            timeStamps.push_back(message.memoryData.header.timeStamp);
+            CHECK(message.memoryData.header.taskId == M30::Types::ETaskId::System);
+            CHECK_EQ(message.memoryData.heapFree, 12345u);
+            CHECK_EQ(message.memoryData.heapMinFree, 10000u);
+            CHECK_EQ(message.memoryData.largestFreeBlock, 4096u);
+        }
+        CHECK_EQ(memoryMessages, 2);
+        CHECK_EQ(timeStamps.size(), 2u);
+        CHECK(timeStamps[0] == microseconds{ 1'000'000 });
+        CHECK(timeStamps[1] == microseconds{ 2'000'000 });
+        CHECK_EQ(fixture.rtosService.freeHeapCalls, 2);
+        CHECK_EQ(fixture.rtosService.minimumFreeHeapCalls, 2);
+        CHECK_EQ(fixture.rtosService.largestFreeBlockCalls, 2);
+    }
+
+    TEST(M00DiagnosticsTask, RunSendsBootInfoOnce)
+    {
+        DiagnosticsTaskFixture fixture;
+        RunTaskUntilStop(fixture, 1);
+
+        std::vector<std::pair<std::string, std::string>> facts;
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            if (message.type != Message::EType::Info)
+            {
+                continue;
+            }
+            CHECK(message.info.header.taskId == M30::Types::ETaskId::System);
+            CHECK(message.info.header.timeStamp == microseconds{ 0 });
+            facts.emplace_back(
+                message.info.key.data(), message.info.value.data());
+        }
+        CHECK_EQ(facts.size(), 4u);
+        CHECK(facts[0] == std::make_pair(std::string("chip"), std::string("TestChip")));
+        CHECK(facts[1] == std::make_pair(std::string("reset"), std::string("PowerOn")));
+        CHECK(facts[2] == std::make_pair(std::string("version"), std::string("1.2.3")));
+        CHECK(facts[3] == std::make_pair(std::string("cpuMHz"), std::string("240")));
+    }
+
+    TEST(M00DiagnosticsTask, RunSendsDiagnosticsQueueDataOncePerSecond)
+    {
+        DiagnosticsTaskFixture fixture;
+        RunTaskUntilStop(fixture, 5);
+
+        int queueMessages = 0;
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            if (message.type != Message::EType::QueueData)
+            {
+                continue;
+            }
+            ++queueMessages;
+            CHECK(message.queueData.header.taskId ==
+                M30::Types::ETaskId::DiagnosticsTask);
+            CHECK(std::string(message.queueData.queueName.data()) == "DIAG");
+            CHECK_EQ(message.queueData.capacity, 64u);
+            CHECK_EQ(message.queueData.dropped, 0u);
+        }
+        CHECK_EQ(queueMessages, 2);
+    }
+
+    TEST(M00DiagnosticsTask, RunDoesNotSendMemoryDataBeforeFirstSecond)
+    {
+        DiagnosticsTaskFixture fixture;
+        RunTaskUntilStop(fixture, 1);
+
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            CHECK(message.type != Message::EType::MemoryData);
+        }
+        CHECK_EQ(fixture.rtosService.freeHeapCalls, 0);
+    }
+}

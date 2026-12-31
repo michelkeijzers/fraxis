@@ -40,6 +40,17 @@ namespace
         {
             return nullptr;
         }
+
+        uint32_t GetFreeHeapBytes() override { return 0; }
+
+        uint32_t GetMinimumFreeHeapBytes() override { return 0; }
+
+        uint32_t GetLargestFreeBlockBytes() override { return 0; }
+
+        PlatformInfo GetPlatformInfo() override
+        {
+            return { "Test", "Unknown", "test", 0u };
+        }
     };
 
     class FakeGpioService final : public M80::GpioService::IGpioService
