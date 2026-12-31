@@ -235,31 +235,31 @@ namespace M40::IoPinsTests
                 M00::DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON }
         }};
 
-        CHECK_EQ(M40::I2c::PhysicalInputs::NUMBER_OF_INPUTS, 11u);
+        EXPECT_EQ(M40::I2c::PhysicalInputs::NUMBER_OF_INPUTS, 11u);
         inputs.UpdateInputs(mcp);
         for (const auto& mapping : mappings)
         {
             const auto id = mapping.first;
-            CHECK(!inputs.GetState(id));
-            CHECK(!inputs.GetStateDirty(id).IsDirty());
+            EXPECT_FALSE(inputs.GetState(id));
+            EXPECT_FALSE(inputs.GetStateDirty(id).IsDirty());
         }
 
         for (const auto& [id, bit] : mappings)
         {
             mcp.PressBit(bit);
             inputs.UpdateInputs(mcp);
-            CHECK(inputs.GetState(id));
-            CHECK(inputs.GetStateDirty(id).IsDirty());
+            EXPECT_TRUE(inputs.GetState(id));
+            EXPECT_TRUE(inputs.GetStateDirty(id).IsDirty());
 
             inputs.GetStateDirty(id).ClearDirty();
             inputs.UpdateInputs(mcp);
-            CHECK(inputs.GetState(id));
-            CHECK(!inputs.GetStateDirty(id).IsDirty());
+            EXPECT_TRUE(inputs.GetState(id));
+            EXPECT_FALSE(inputs.GetStateDirty(id).IsDirty());
 
             mcp.ReleaseBit(bit);
             inputs.UpdateInputs(mcp);
-            CHECK(!inputs.GetState(id));
-            CHECK(inputs.GetStateDirty(id).IsDirty());
+            EXPECT_FALSE(inputs.GetState(id));
+            EXPECT_TRUE(inputs.GetStateDirty(id).IsDirty());
             inputs.GetStateDirty(id).ClearDirty();
         }
     }
