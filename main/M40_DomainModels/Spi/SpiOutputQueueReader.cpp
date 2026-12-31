@@ -51,7 +51,7 @@ namespace M40::SpiService
 
     bool SpiOutputQueueReader::HandleMessage() 
     {
-        if (_pendingCount > 0U)
+        if (_pendingCount > 0)
         {
             // First send the pending responses before handling a new request.
             return false;
@@ -70,13 +70,13 @@ namespace M40::SpiService
 
     bool SpiOutputQueueReader::HasPendingResponse() const
     {
-        return _pendingCount > 0U;
+        return _pendingCount > 0;
     }
 
     const M30::Spi::SpiInputQueue::Message&
         SpiOutputQueueReader::GetPendingResponse() const
     {
-        if (_pendingCount == 0U)
+        if (_pendingCount == 0)
         {
             static const M30::Spi::SpiInputQueue::Message emptyMessage{};
             return emptyMessage;
@@ -87,7 +87,7 @@ namespace M40::SpiService
     M30::Spi::SpiInputQueue::Message
         SpiOutputQueueReader::PopPendingResponse()
     {
-        if (_pendingCount == 0U)
+        if (_pendingCount == 0)
         {
             return M30::Spi::SpiInputQueue::Message{};
         }

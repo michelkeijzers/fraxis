@@ -3,6 +3,10 @@
 // @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
 
+#if defined(_MSC_VER) && !defined(_CRT_SECURE_NO_WARNINGS)
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
 #include "MicroSdCardDeviceModel.hpp"
 #include "../../../M30_Messages/Types.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
@@ -115,11 +119,11 @@ namespace M50::SpiService
         esp_vfs_fat_sdmmc_mount_config_t mountConfig{};
         mountConfig.format_if_mount_failed = false;
         mountConfig.max_files = 4;
-        mountConfig.allocation_unit_size = 16 * 1024;
+        mountConfig.allocation_unit_size = 16U * 1024U;
 
         sdmmc_card_t* card = nullptr;
         const esp_err_t result = esp_vfs_fat_sdspi_mount(
-            _rootPath.c_str(), &mountConfig, &host, &slotConfig, &card);
+            _rootPath.c_str(), &host, &slotConfig, &mountConfig, &card);
         if (result != ESP_OK)
         {
             return false;
@@ -145,7 +149,7 @@ namespace M50::SpiService
         {
             return true;
         }
-        return mkdir(appsPath.c_str(), 0777) == 0;
+        return mkdir(appsPath.c_str(), static_cast<mode_t>(0777)) == 0;
 #else
         std::error_code error;
         std::filesystem::create_directories(appsPath, error);

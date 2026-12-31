@@ -60,7 +60,7 @@ namespace M20::Queues
     {
         const uint8_t requestId = _nextRequestId;
         ++_nextRequestId;
-        if (_nextRequestId == 0U)
+        if (_nextRequestId == 0)
         {
             _nextRequestId = 1U;
         }

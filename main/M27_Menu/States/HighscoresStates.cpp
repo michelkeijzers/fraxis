@@ -43,7 +43,7 @@ namespace M27::States
     void HighscoresStates::OnJoystickUp()
     {
         const uint8_t count = GetHighscores().GetCount();
-        if (count == 0U)
+        if (count == 0)
         {
             _selectedIndex = 0;
             return;
@@ -55,7 +55,7 @@ namespace M27::States
     void HighscoresStates::OnJoystickDown()
     {
         const uint8_t count = GetHighscores().GetCount();
-        if (count == 0U)
+        if (count == 0)
         {
             _selectedIndex = 0;
             return;

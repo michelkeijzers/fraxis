@@ -78,7 +78,7 @@ namespace M20::Games
         for (size_t index = 0; index < length; index++)
         {
             crc ^= static_cast<uint16_t>(static_cast<uint16_t>(data[index]) << 8U);
-            for (uint8_t bit = 0; bit < 8U; bit++)
+            for (uint8_t bit = 0; bit < 8; bit++)
             {
                 if ((crc & 0x8000U) != 0U)
                 {
@@ -167,8 +167,8 @@ namespace M20::Games
             return false;
         }
 
-        if ((buffer[NUMBER_OF_VERSIONS_OFFSET] == 0U) ||
-            (buffer[NUMBER_OF_PRESETS_OFFSET] == 0U))
+        if ((buffer[NUMBER_OF_VERSIONS_OFFSET] == 0) ||
+            (buffer[NUMBER_OF_PRESETS_OFFSET] == 0))
         {
             return false;
         }

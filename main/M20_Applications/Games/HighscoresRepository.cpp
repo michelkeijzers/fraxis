@@ -96,7 +96,7 @@ namespace M20::Games
         std::array<uint8_t, HighscoresFormat::MAX_FILE_SIZE> buffer{};
         const uint16_t length = HighscoresSerializer::Encode(
             highscores, applicationId, buffer.data(), buffer.size());
-        if (length > 0U)
+        if (length > 0)
         {
             _spiOutputQueueWriter.SendWrite(
                 HighscoresFormat::GetFilePath(applicationId),
@@ -190,7 +190,7 @@ namespace M20::Games
         }
         _readLength += copyLength;
 
-        if (!message.lastChunk && (message.bytesUsed > 0U))
+        if (!message.lastChunk && (message.bytesUsed > 0))
         {
             return;
         }

@@ -86,6 +86,7 @@ namespace M27::MenuFlowTests
             managerPtr = &manager;
             manager.SetQueueWriters(sendFixture.queueWriters);
             manager.SetNvsApplicationsInfo(applicationsInfo);
+            manager.SetHighscoresRepository(sendFixture.highscoresRepository);
             manager.Initialize();
             ApplyLcdMessages();
         }

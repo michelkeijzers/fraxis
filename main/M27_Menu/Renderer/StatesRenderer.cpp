@@ -305,7 +305,7 @@ namespace M27::Renderer
         const M20::Games::Highscores& highscores =
             highscoresStates.GetHighscores();
         const uint8_t count = highscores.GetCount();
-        if (count == 0U)
+        if (count == 0)
         {
             _renderedLines[1] = "No highscores";
             return;
@@ -334,7 +334,7 @@ namespace M27::Renderer
         std::string cursor(
             M27::States::PlayerIdStates::NAME_LENGTH, ' ');
         const uint8_t cursorPosition = playerIdStates.GetCursorPosition();
-        if (cursorPosition < cursor.size())
+        if (static_cast<size_t>(cursorPosition) < cursor.size())
         {
             cursor[cursorPosition] = '^';
         }
