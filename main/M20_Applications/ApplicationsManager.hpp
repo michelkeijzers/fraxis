@@ -126,6 +126,10 @@ namespace M20
         void OnSystemButtonChanged(
             bool state) override;
 
+        void OnInputEvent(
+            M30::Types::EInputId inputId,
+            Inputs::EInputEvent event) override;
+
         void Run();
 
         M20::IoStates::IoStates& GetIoStates();

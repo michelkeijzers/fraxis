@@ -7,6 +7,13 @@
 
 namespace M20
 {
+    void IEventListener::OnInputEvent(
+        M30::Types::EInputId,
+        Inputs::EInputEvent)
+    {
+        // No actions required
+    }
+
     void IEventListener::OnSdCardRead()
     {
         // No actions required

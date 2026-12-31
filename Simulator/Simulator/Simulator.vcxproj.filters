@@ -139,6 +139,9 @@
     <ClCompile Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.cpp">
       <Filter>main\M20_Applications\Inputs</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\InputManager.cpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp">
       <Filter>main\M20_Applications\IoStates</Filter>
     </ClCompile>
@@ -772,6 +775,9 @@
       <Filter>main\M20_Applications</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.hpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\InputManager.hpp">
       <Filter>main\M20_Applications\Inputs</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Inputs\InputTypes.hpp">

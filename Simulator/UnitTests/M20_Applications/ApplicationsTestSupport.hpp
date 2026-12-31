@@ -9,6 +9,7 @@
 #include "../M27_Menu/TestDoubles.hpp"
 #include "../../../main/M20_Applications/ApplicationCommandsResolver.hpp"
 #include "../../../main/M20_Applications/Applications/ApplicationsInfo.hpp"
+#include "../../../main/M20_Applications/Inputs/InputTypes.hpp"
 #include "../../../main/M20_Applications/Nvs/NvsApplicationsInfo.hpp"
 #include "../../../main/M20_Applications/Nvs/NvsSettings.hpp"
 #include "../../../main/M27_Menu/MenuApplication.hpp"
@@ -19,6 +20,7 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace M20::UnitTests
 {
@@ -108,6 +110,16 @@ namespace M20::UnitTests
             lastSystemButtonState = state;
         }
 
+        void OnInputEvent(
+            M30::Types::EInputId inputId,
+            M20::Inputs::EInputEvent event) override
+        {
+            ++inputEventCalls;
+            lastInputId = inputId;
+            lastInputEvent = event;
+            inputEvents.push_back(event);
+        }
+
         int startCalls = 0;
         int pauseCalls = 0;
         int resumeCalls = 0;
@@ -116,12 +128,18 @@ namespace M20::UnitTests
         int joystickDirectionCalls = 0;
         int joystickButtonCalls = 0;
         int systemButtonCalls = 0;
+        int inputEventCalls = 0;
         M30::Types::EJoystickId lastJoystickId =
             M30::Types::EJoystickId::Player1;
         M30::Types::EJoystickDirection lastJoystickDirection =
             M30::Types::EJoystickDirection::Centered;
         bool lastJoystickButtonState = false;
         bool lastSystemButtonState = false;
+        M30::Types::EInputId lastInputId =
+            M30::Types::EInputId::Player1JoystickUp;
+        M20::Inputs::EInputEvent lastInputEvent =
+            M20::Inputs::EInputEvent::Pressed;
+        std::vector<M20::Inputs::EInputEvent> inputEvents;
     };
 
     class SpyApplication final : public M20::Applications::Application
@@ -173,6 +191,16 @@ namespace M20::UnitTests
             lastSystemButtonState = state;
         }
 
+        void OnInputEvent(
+            M30::Types::EInputId inputId,
+            M20::Inputs::EInputEvent event) override
+        {
+            ++inputEventCalls;
+            lastInputId = inputId;
+            lastInputEvent = event;
+            inputEvents.push_back(event);
+        }
+
         int startCalls = 0;
         int pauseCalls = 0;
         int resumeCalls = 0;
@@ -181,12 +209,18 @@ namespace M20::UnitTests
         int joystickDirectionCalls = 0;
         int joystickButtonCalls = 0;
         int systemButtonCalls = 0;
+        int inputEventCalls = 0;
         M30::Types::EJoystickId lastJoystickId =
             M30::Types::EJoystickId::Player1;
         M30::Types::EJoystickDirection lastJoystickDirection =
             M30::Types::EJoystickDirection::Centered;
         bool lastJoystickButtonState = false;
         bool lastSystemButtonState = false;
+        M30::Types::EInputId lastInputId =
+            M30::Types::EInputId::Player1JoystickUp;
+        M20::Inputs::EInputEvent lastInputEvent =
+            M20::Inputs::EInputEvent::Pressed;
+        std::vector<M20::Inputs::EInputEvent> inputEvents;
     };
 
     struct ApplicationsTestFixture

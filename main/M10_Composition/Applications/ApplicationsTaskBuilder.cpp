@@ -137,7 +137,8 @@ namespace M10::Applications
             watchDog,
             assert,
             log,
-            stringUtilities));
+            stringUtilities,
+            timeUtilities));
 
         std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
             rtosService.CreateTask(

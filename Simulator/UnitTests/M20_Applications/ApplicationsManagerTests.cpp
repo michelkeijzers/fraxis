@@ -135,6 +135,53 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(fixture.menu.joystickButtonCalls, 0);
     }
 
+    TEST(ApplicationsManagerTest, InputEventRoutesLikeJoystickInputAndSystemAlwaysToMenu)
+    {
+        ApplicationsTestFixture fixture;
+        SpyApplication application{
+            fixture.sendFixture.send,
+            fixture.sendFixture.randomService,
+            fixture.sendFixture.strings };
+        fixture.manager.SetActiveApplication(application);
+
+        fixture.manager.OnInputEvent(
+            M30::Types::EInputId::Player1JoystickButton,
+            M20::Inputs::EInputEvent::SinglePress);
+        EXPECT_EQ(fixture.menu.inputEventCalls, 0);
+        EXPECT_EQ(application.inputEventCalls, 1);
+        EXPECT_TRUE(application.lastInputId ==
+            M30::Types::EInputId::Player1JoystickButton);
+        EXPECT_TRUE(application.lastInputEvent ==
+            M20::Inputs::EInputEvent::SinglePress);
+
+        fixture.manager.OnInputEvent(
+            M30::Types::EInputId::SystemButton,
+            M20::Inputs::EInputEvent::LongPressStart);
+        EXPECT_EQ(fixture.menu.inputEventCalls, 1);
+        EXPECT_EQ(application.inputEventCalls, 1);
+        EXPECT_TRUE(fixture.menu.lastInputId ==
+            M30::Types::EInputId::SystemButton);
+        EXPECT_TRUE(fixture.menu.lastInputEvent ==
+            M20::Inputs::EInputEvent::LongPressStart);
+
+        fixture.manager.PauseApplication();
+        fixture.manager.OnInputEvent(
+            M30::Types::EInputId::Player2JoystickButton,
+            M20::Inputs::EInputEvent::Repeat);
+        EXPECT_EQ(fixture.menu.inputEventCalls, 2);
+        EXPECT_EQ(application.inputEventCalls, 1);
+        EXPECT_TRUE(fixture.menu.lastInputEvent ==
+            M20::Inputs::EInputEvent::Repeat);
+
+        fixture.manager.ResumeApplication();
+        fixture.manager.OnInputEvent(
+            M30::Types::EInputId::Player2JoystickButton,
+            M20::Inputs::EInputEvent::DoublePress);
+        EXPECT_EQ(application.inputEventCalls, 2);
+        EXPECT_TRUE(application.lastInputEvent ==
+            M20::Inputs::EInputEvent::DoublePress);
+    }
+
     TEST(ApplicationsManagerTest, RunTicksMenuOrActiveApplication)
     {
         ApplicationsTestFixture fixture;

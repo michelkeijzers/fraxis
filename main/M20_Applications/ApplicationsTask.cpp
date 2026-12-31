@@ -42,7 +42,8 @@ namespace M20
         M00::WatchDog& watchDog,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities)
+        M90::String::IStringUtilities& stringUtilities,
+        M90::Time::ITimeUtilities& timeUtilities)
     : 
         Task(
             assert, 
@@ -56,7 +57,8 @@ namespace M20
             log, 
             stringUtilities, 
             i2cInputQueue,
-            _applicationsManager),
+            _applicationsManager,
+            timeUtilities),
         _i2cOutputQueue(i2cOutputQueue),
         _i2cOutputQueueWriter(
             assert, 
@@ -189,6 +191,7 @@ namespace M20
                 // Handle all messages.
             }
 
+            _i2cInputQueueReader.Update();
             _applicationsManager.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::ApplicationsTask);
             GetRtosTask().DelayTask(1);

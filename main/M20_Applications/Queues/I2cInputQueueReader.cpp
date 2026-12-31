@@ -6,6 +6,7 @@
 #include "I2cInputQueueReader.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
+#include "../../M90_Utilities/Time/ITimeUtilities.hpp"
 #include "../ApplicationsManager.hpp"
 
 namespace M20::Queues
@@ -14,10 +15,13 @@ namespace M20::Queues
         M90::Assert::IAssert& assert, M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
         M30::I2c::I2cInputQueue& i2cInputQueue,
-        ApplicationsManager& applicationsManager)
+        ApplicationsManager& applicationsManager,
+        M90::Time::ITimeUtilities& timeUtilities)
     :
         M30::QueueProcessor(assert, log, stringUtilities),
-        _applicationsManager(applicationsManager)
+        _applicationsManager(applicationsManager),
+        _inputManager(applicationsManager),
+        _timeUtilities(timeUtilities)
     {
         SetQueue(i2cInputQueue);
     }
@@ -48,7 +52,10 @@ namespace M20::Queues
                 break;
 
             case M30::I2c::I2cInputQueue::Message::EType::PhysicalInput:
-                // Raw inputs are consumed until the gesture engine is connected.
+                _inputManager.HandlePhysicalInput(
+                    message.physicalInput.id,
+                    message.physicalInput.pressed,
+                    _timeUtilities.GetCurrentTimeInUs());
                 break;
 
             case M30::I2c::I2cInputQueue::Message::EType::SystemButton:
@@ -62,5 +69,17 @@ namespace M20::Queues
             handled = true;
         }
         return handled;
+    }
+
+    bool I2cInputQueueReader::SetInputSettings(
+        M30::Types::EInputId id,
+        const M20::Inputs::InputSettings& settings)
+    {
+        return _inputManager.SetSettings(id, settings);
+    }
+
+    void I2cInputQueueReader::Update()
+    {
+        _inputManager.Update(_timeUtilities.GetCurrentTimeInUs());
     }
 } // namespace M20::Queues

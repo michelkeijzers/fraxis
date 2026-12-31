@@ -57,6 +57,8 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M10_Composition/ServicesContext.cpp"
     "${MAIN_DIR}/M10_Composition/UtilitiesContext.cpp"
     "${MAIN_DIR}/M20_Applications/Inputs/ButtonStateMachine.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/InputManager.cpp"
+    "${MAIN_DIR}/M20_Applications/IEventListener.cpp"
     "${MAIN_DIR}/M40_DomainModels/I2c/IoPins/PhysicalInputs.cpp"
     "${MAIN_DIR}/M50_DeviceModels/DeviceModel.cpp"
     "${MAIN_DIR}/M50_DeviceModels/Ws28xx/GrbBufferFiller.cpp"
@@ -85,6 +87,7 @@ set(TEST_SOURCES
     M10_Composition/ServicesContextTests.cpp
     M10_Composition/UtilitiesContextTests.cpp
     M20_Applications/Inputs/ButtonStateMachineTests.cpp
+    M20_Applications/Inputs/InputManagerTests.cpp
     M30_Messages/ColorTests.cpp
     M30_Messages/PositionTests.cpp
     M30_Messages/QueueMessageTests.cpp

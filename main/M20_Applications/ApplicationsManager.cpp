@@ -126,6 +126,23 @@ namespace M20
         _menuApplication.OnSystemButtonChanged(state);
     }
 
+    void ApplicationsManager::OnInputEvent(
+        M30::Types::EInputId inputId,
+        Inputs::EInputEvent event)
+    {
+        if ((inputId == M30::Types::EInputId::SystemButton) ||
+            (_activeApplication == nullptr) || _isPaused)
+        {
+            _menuApplication.OnInputEvent(inputId, event);
+        }
+        else
+        {
+            _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                                 _activeApplication, "_activeApplication");
+            _activeApplication->OnInputEvent(inputId, event);
+        }
+    }
+
     void ApplicationsManager::Run()
     {
         if (_activeApplication == nullptr)

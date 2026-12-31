@@ -98,7 +98,8 @@ namespace M20
             M00::WatchDog& watchDog,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Time::ITimeUtilities& timeUtilities);
 
         ApplicationsTask(
             const ApplicationsTask& ) = delete;

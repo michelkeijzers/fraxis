@@ -21,6 +21,7 @@
 #include "../../../main/M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../../main/M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../../main/M81_RtosServices/RtosTask/IRtosTask.hpp"
+#include <chrono>
 #include <memory>
 
 namespace M20::ApplicationsTaskTests
@@ -48,6 +49,38 @@ namespace M20::ApplicationsTaskTests
         int startCalls = 0;
         int delayCalls = 0;
         uint32_t lastDelayUs = 0;
+    };
+
+    class AdvanceTimeOnDelayRtosTask final : public M81::RtosTask::IRtosTask
+    {
+    public:
+        explicit AdvanceTimeOnDelayRtosTask(
+            M27::MenuTests::TestTimeUtilities& time)
+        :
+            _time(time)
+        {
+        }
+
+        void Start() override { ++startCalls; }
+
+        bool DelayTask(uint32_t) override
+        {
+            ++delayCalls;
+            _time.Advance(std::chrono::milliseconds(5));
+            if (delayCalls >= 2)
+            {
+                throw StopRunLoop{};
+            }
+            return true;
+        }
+
+        uint32_t GetTaskTickCount() override { return 0; }
+
+        int startCalls = 0;
+        int delayCalls = 0;
+
+    private:
+        M27::MenuTests::TestTimeUtilities& _time;
     };
 
     struct ApplicationsTaskFixture
@@ -79,7 +112,8 @@ namespace M20::ApplicationsTaskTests
                 watchDog,
                 applications.sendFixture.assertion,
                 applications.sendFixture.log,
-                applications.sendFixture.strings)
+                applications.sendFixture.strings,
+                applications.time)
         {
         }
 
@@ -201,6 +235,30 @@ namespace M20::ApplicationsTaskTests
 
         EXPECT_EQ(rtosTaskPtr->delayCalls, 1);
         EXPECT_EQ(rtosTaskPtr->lastDelayUs, 1U);
+    }
+
+    TEST(ApplicationsTaskTest, RunUpdatesInputTimersEachLoop)
+    {
+        ApplicationsTaskFixture fixture;
+        M30::I2c::I2cInputQueue::Message inputMessage{};
+        inputMessage.type =
+            M30::I2c::I2cInputQueue::Message::EType::PhysicalInput;
+        inputMessage.physicalInput.id =
+            M30::Types::EInputId::Player1JoystickButton;
+        inputMessage.physicalInput.pressed = true;
+        fixture.i2cInputMessages.PushReceived(inputMessage);
+
+        auto rtosTask = std::make_unique<AdvanceTimeOnDelayRtosTask>(
+            fixture.applications.time);
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        EXPECT_THROW(fixture.task.Run(), StopRunLoop);
+
+        EXPECT_EQ(fixture.applications.menu.inputEventCalls, 1);
+        EXPECT_TRUE(fixture.applications.menu.lastInputEvent ==
+            M20::Inputs::EInputEvent::Pressed);
+        EXPECT_TRUE(fixture.applications.menu.lastInputId ==
+            M30::Types::EInputId::Player1JoystickButton);
     }
 
     TEST(ApplicationsTaskTest, RunReplacesInvalidNvsMenuValuesWithDefaults)
