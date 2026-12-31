@@ -261,6 +261,10 @@ namespace M21::PongTests
         smallFixture.highscoresRepository.EditPresets(
                 M20::Applications::EApplicationId::Pong)
             .GetSelectedPreset().GetSettings()
+            .GetValue("Paddle Size")->SetInt(1);
+        smallFixture.highscoresRepository.EditPresets(
+                M20::Applications::EApplicationId::Pong)
+            .GetSelectedPreset().GetSettings()
             .GetValue("Ball Speed")->SetEnumIndex(2);
         small.Start();
         for (int tick = 0; tick < 20; tick++)

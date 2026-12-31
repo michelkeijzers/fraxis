@@ -311,6 +311,7 @@ namespace M40::SpiQueueTests
         fixture.sdDeviceModel.fileExistsResult = true;
         fixture.sdDeviceModel.deleteFileResult = true;
         fixture.sdDeviceModel.openFileResult = true;
+        fixture.sdDeviceModel.seekFileResult = true;
         fixture.sdDeviceModel.writeFileResult = true;
         auto request = MakeRequest(
             SpiOutputMessage::EType::Write, "/apps/app_01.bin", 6);
