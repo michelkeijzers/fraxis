@@ -107,6 +107,7 @@ Rules:
 - The queue keeps the full log text (up to 254 characters) as binary data. The split into `T` and `U` lines happens only on the PC link.
 - Non-printable characters in text and values become `.`.
 - Parser: keep a line only if it starts with `#`, has a known type letter, the right field count and a valid CRC. Ignore console text.
+- To ask for the boot facts again, send `#Y` followed by `\n` from the PC. The firmware first drains the queue, then sends the system facts and the registered task facts again. Other input lines are ignored.
 - Full layout, examples and CRC values: [Diagnostics Messages](DiagnosticsMessages.md).
 
 Example lines:

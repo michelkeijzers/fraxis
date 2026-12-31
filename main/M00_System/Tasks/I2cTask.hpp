@@ -5,7 +5,11 @@
 
 #pragma once
 
+#include "../WatchDog.hpp"
+#include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
+#include <array>
+#include <cstdint>
 #include "../../M60_DeviceDrivers/I2c/I2cTaskDeviceDriversDelegate.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
 
@@ -62,6 +66,15 @@ namespace M00::Tasks
     class I2cTask : public M90::Task::Task
     {
     public:
+        static constexpr std::array<M00::WatchDog::TaskQueueInfo, 1u>
+            TASK_QUEUES{{
+                {
+                    "I2CO",
+                    static_cast<uint16_t>(
+                        M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH)
+                }
+            }};
+
         explicit I2cTask(
             M40::I2c::I2cOutputQueueReader& i2cOutputQueueReader,
             M60::I2c::I2cTaskDeviceDriversDelegate& i2cTaskDeviceDriversDelegate,

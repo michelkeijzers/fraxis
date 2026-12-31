@@ -149,21 +149,9 @@ namespace M10::Applications
                 TASK_PRIORITY, TASK_CORE, &(applicationsContext.GetTask()));
 
         applicationsContext.GetTask().SetRtosTask(std::move(rtosTask));
-        const M00::WatchDog::TaskQueueInfo queues[] =
-        {
-            {
-                "I2CI",
-                static_cast<uint16_t>(
-                    M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH)
-            },
-            {
-                "SPII",
-                static_cast<uint16_t>(
-                    M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH)
-            }
-        };
         watchDog.RegisterTaskInfo(
             M30::Types::ETaskId::ApplicationsTask,
-            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE,
+            M20::ApplicationsTask::TASK_QUEUES);
     }
 } // namespace M10::Applications

@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <span>
 
@@ -25,5 +26,9 @@ namespace M80::UartService
         virtual void Send(
             uint8_t port,
             std::span<const std::byte> data) = 0;
+
+        virtual std::size_t Receive(
+            uint8_t port,
+            std::span<std::byte> data) = 0;
     };
 }

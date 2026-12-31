@@ -52,10 +52,8 @@ namespace M00::Tasks
             const M00::WatchDog::QueueData queues[] =
             {
                 M00::WatchDog::MakeQueueData(
-                    "BUZ",
-                    _passiveBuzzerQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH))
+                    TASK_QUEUES[0],
+                    _passiveBuzzerQueueReader.GetQueue())
             };
             _watchDog.SendQueueData(
                 M30::Types::ETaskId::PassiveBuzzerTask, queues);

@@ -49,7 +49,8 @@ namespace
 
         PlatformInfo GetPlatformInfo() override
         {
-            return { "Test", "Unknown", "test", 0u };
+            return { "Test", "Unknown", "test", 0u,
+                "Jan 1 2026", "12:00:00", "unknown", "none" };
         }
     };
 
@@ -257,6 +258,11 @@ namespace
 
         void Send(uint8_t, std::span<const std::byte>) override
         {
+        }
+
+        std::size_t Receive(uint8_t, std::span<std::byte>) override
+        {
+            return 0u;
         }
     };
 

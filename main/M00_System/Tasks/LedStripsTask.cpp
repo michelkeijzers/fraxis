@@ -49,10 +49,8 @@ namespace M00::Tasks
             const M00::WatchDog::QueueData queues[] =
             {
                 M00::WatchDog::MakeQueueData(
-                    "LED",
-                    _ledStripsQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH))
+                    TASK_QUEUES[0],
+                    _ledStripsQueueReader.GetQueue())
             };
             _watchDog.SendQueueData(M30::Types::ETaskId::LedStripsTask, queues);
             GetRtosTask().DelayTask(1);

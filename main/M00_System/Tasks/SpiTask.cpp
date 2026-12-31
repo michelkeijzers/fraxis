@@ -49,10 +49,8 @@ namespace M00::Tasks
             const M00::WatchDog::QueueData queues[] =
             {
                 M00::WatchDog::MakeQueueData(
-                    "SPIO",
-                    _spiOutputQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::Spi::SpiOutputQueue::MESSAGE_QUEUE_LENGTH))
+                    TASK_QUEUES[0],
+                    _spiOutputQueueReader.GetQueue())
             };
             _watchDog.SendQueueData(M30::Types::ETaskId::SpiTask, queues);
             GetRtosTask().DelayTask(1);

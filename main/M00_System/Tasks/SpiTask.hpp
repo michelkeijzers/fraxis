@@ -5,7 +5,11 @@
 
 #pragma once
 
+#include "../WatchDog.hpp"
+#include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M40_DomainModels/Spi/SpiOutputQueueReader.hpp"
+#include <array>
+#include <cstdint>
 #include "../../M60_DeviceDrivers/Spi/SpiTaskDeviceDriversDelegate.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
 
@@ -34,6 +38,15 @@ namespace M00::Tasks
     class SpiTask : public M90::Task::Task
     {
     public:
+        static constexpr std::array<M00::WatchDog::TaskQueueInfo, 1u>
+            TASK_QUEUES{{
+                {
+                    "SPIO",
+                    static_cast<uint16_t>(
+                        M30::Spi::SpiOutputQueue::MESSAGE_QUEUE_LENGTH)
+                }
+            }};
+
         explicit SpiTask(
             M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
             M60::SpiService::SpiTaskDeviceDriversDelegate& spiTaskDeviceDriversDelegate,

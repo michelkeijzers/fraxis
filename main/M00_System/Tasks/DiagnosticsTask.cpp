@@ -8,10 +8,13 @@
 #include "../Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M30_Messages/Types.hpp"
+#include "../../M80_Services/UartService/IUartService.hpp"
 #include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Time/ITimeUtilities.hpp"
+#include <array>
+#include <cstddef>
 #include <cstdio>
 
 namespace M00::Tasks
@@ -25,6 +28,7 @@ namespace M00::Tasks
         M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
         M81::RtosService::IRtosService& rtosService,
         M90::Time::ITimeUtilities& timeUtilities,
+        M80::UartService::IUartService& uartService,
         M90::Assert::IAssert& assert,
         M90::Log::ILog& log)
     :   
@@ -34,6 +38,7 @@ namespace M00::Tasks
         _watchDog(watchDog),
         _rtosService(rtosService),
         _timeUtilities(timeUtilities),
+        _uartService(uartService),
         _lastMemoryDataTimeStamp(timeUtilities.GetCurrentTimeInUs())
     {
         // No actions required.
@@ -46,18 +51,10 @@ namespace M00::Tasks
     void DiagnosticsTask::Run()
     {
         GetLog().Entry(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
-        while (_diagnosticsQueueReader.HandleMessage())
-        {
-            // Drain startup messages before sending the boot facts.
-        }
-        SendBootInfo();
-        _watchDog.SendRegisteredTaskInfo();
-        while (_diagnosticsQueueReader.HandleMessage())
-        {
-            // Drain the boot facts before other messages fill the queue.
-        }
+        SendInfoFacts();
         while (true)
         {
+            PollInfoRequest();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::DiagnosticsTask);
             _watchDog.SendStackData(
                 M30::Types::ETaskId::DiagnosticsTask,
@@ -66,17 +63,12 @@ namespace M00::Tasks
             const M00::WatchDog::QueueData queues[] =
             {
                 M00::WatchDog::MakeQueueData(
-                    "DIAG",
-                    _diagnosticsQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH))
+                    TASK_QUEUES[0],
+                    _diagnosticsQueueReader.GetQueue())
             };
             _watchDog.SendQueueData(M30::Types::ETaskId::DiagnosticsTask, queues);
 
-            while (_diagnosticsQueueReader.HandleMessage())
-            {
-                // Handle all messages until the queue is empty.
-            }
+            DrainQueue();
 
             _watchDog.CheckTimeouts();
             GetRtosTask().DelayTask(1);
@@ -100,6 +92,70 @@ namespace M00::Tasks
             M30::Types::ETaskId::System, now, "version", info.version);
         _diagnosticsQueueWriter.SendInfo(
             M30::Types::ETaskId::System, now, "cpuMHz", cpuMHz);
+        _diagnosticsQueueWriter.SendInfo(
+            M30::Types::ETaskId::System, now, "buildDate", info.buildDate);
+        _diagnosticsQueueWriter.SendInfo(
+            M30::Types::ETaskId::System, now, "buildTime", info.buildTime);
+        _diagnosticsQueueWriter.SendInfo(
+            M30::Types::ETaskId::System, now, "commit", info.commit);
+        _diagnosticsQueueWriter.SendInfo(
+            M30::Types::ETaskId::System, now, "idf", info.idfVersion);
+    }
+
+    void DiagnosticsTask::DrainQueue()
+    {
+        while (_diagnosticsQueueReader.HandleMessage())
+        {
+            // Handle all messages until the queue is empty.
+        }
+    }
+
+    void DiagnosticsTask::SendInfoFacts()
+    {
+        DrainQueue();
+        SendBootInfo();
+        _watchDog.SendRegisteredTaskInfo();
+        DrainQueue();
+    }
+
+    void DiagnosticsTask::PollInfoRequest()
+    {
+        std::byte buffer[16]{};
+        const std::size_t count = _uartService.Receive(
+            M00::DeviceSettings::UART_PC_PORT, buffer);
+        if (count == 0u)
+        {
+            return;
+        }
+        for (std::size_t index = 0u; index < count; ++index)
+        {
+            const char value = static_cast<char>(buffer[index]);
+            if (value == '\n')
+            {
+                const bool isInfoRequest =
+                    !_infoRequestOverflow &&
+                    (_infoRequestLength == 2u) &&
+                    (_infoRequestBuffer[0] == '#') &&
+                    (_infoRequestBuffer[1] == 'Y');
+                _infoRequestLength = 0u;
+                _infoRequestOverflow = false;
+                if (isInfoRequest)
+                {
+                    SendInfoFacts();
+                }
+            }
+            else if (value != '\r')
+            {
+                if (_infoRequestLength < _infoRequestBuffer.size())
+                {
+                    _infoRequestBuffer[_infoRequestLength++] = value;
+                }
+                else
+                {
+                    _infoRequestOverflow = true;
+                }
+            }
+        }
     }
 
     void DiagnosticsTask::SendMemoryData()

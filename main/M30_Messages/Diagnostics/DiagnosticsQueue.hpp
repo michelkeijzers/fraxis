@@ -29,7 +29,7 @@ namespace M30::Diagnostics
 
         const static uint8_t MAX_INFO_KEY_LENGTH = 16;
 
-        const static uint8_t MAX_INFO_VALUE_LENGTH = 24;
+        const static uint8_t MAX_INFO_VALUE_LENGTH = 65;
 
         DiagnosticsQueue(
             M81::RtosQueue::IRtosQueue& rtosQueue);
@@ -127,6 +127,7 @@ namespace M30::Diagnostics
         /// @details The DiagnosticsTask drains the queue in each loop. 64 entries
         /// of 280 bytes save about 262 KB SRAM compared to 1000 entries.
         constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 64;
+        constexpr static uint32_t SYSTEM_INFO_FACT_COUNT = 8;
         constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);    
     };
 

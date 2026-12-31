@@ -334,6 +334,8 @@ package "UART Package" as UartPackage
             uint8_t port, \n uint8_t txPin, \n uint8_t rxPin, \n uint32_t baudRate, \n uint16_t rxBufferSize, \n uint16_t txBufferSize) <<pure virtual>>
         + Send(
             uint8_t port, \n std::span<const std::byte> data) <<pure_virtual>>
+        + Receive(
+            uint8_t port, \n std::span<std::byte> data) <<pure_virtual>>
     }
     
     class EspUart
@@ -344,6 +346,8 @@ package "UART Package" as UartPackage
             uint8_t port, \n uint8_t txPin, \n uint8_t rxPin, \n uint32_t baudRate, \n uint16_t rxBufferSize, \n uint16_t txBufferSize)
         + Send(
             uint8_t port, \n std::span<const std::byte> data)
+        + Receive(
+            uint8_t port, \n std::span<std::byte> data)
     }
 
     class WindowsUart

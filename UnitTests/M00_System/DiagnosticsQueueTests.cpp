@@ -256,23 +256,69 @@ namespace
         CHECK_EQ(fixture.assertMock.failCalls, 0);
     }
 
-    TEST(M00DiagnosticsQueueWriter, SendInfoCopiesKeyAndValueAndTruncates)
+    TEST(M00DiagnosticsQueueWriter, SendInfoCopiesKeyAndValueAtMaximumLength)
     {
         DiagnosticsQueueFixture fixture;
+        const std::string key15(15, 'k');
+        const std::string value64(64, 'v');
 
         fixture.writer.SendInfo(
-            ETaskId::System, microseconds{ 0 },
-            "key_that_is_too_long", "value_that_is_longer_than_23_chars");
+            ETaskId::System, microseconds{ 0 }, key15, value64);
 
         CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
         const Message& message = fixture.rtosQueue.sent.back();
         CHECK(message.type == Message::EType::Info);
         CHECK(message.info.header.taskId == ETaskId::System);
         CHECK(message.info.header.timeStamp == microseconds{ 0 });
-        CHECK(std::string_view(message.info.key.data()) == "key_that_is_too");
-        CHECK(std::string_view(message.info.value.data()) ==
-            "value_that_is_longer_th");
+        CHECK(std::string_view(message.info.key.data()) == key15);
+        CHECK(std::string_view(message.info.value.data()) == value64);
         CHECK_EQ(fixture.assertMock.failCalls, 0);
+    }
+
+    TEST(M00DiagnosticsQueueWriter, SendInfoReportsErrorForLongKeyOrValue)
+    {
+        {
+            DiagnosticsQueueFixture fixture;
+            bool failed = false;
+            try
+            {
+                fixture.writer.SendInfo(
+                    ETaskId::System, microseconds{ 0 },
+                    std::string(16, 'k'), "value");
+            }
+            catch (const std::runtime_error& error)
+            {
+                failed = true;
+                CHECK(std::string(error.what()) ==
+                    "Info key too long (max 15)");
+            }
+            CHECK(failed);
+            CHECK_EQ(fixture.assertMock.failCalls, 1);
+            CHECK(fixture.assertMock.lastFailMessage ==
+                "Info key too long (max 15)");
+            CHECK(fixture.rtosQueue.sent.empty());
+        }
+        {
+            DiagnosticsQueueFixture fixture;
+            bool failed = false;
+            try
+            {
+                fixture.writer.SendInfo(
+                    ETaskId::System, microseconds{ 0 },
+                    "key", std::string(65, 'v'));
+            }
+            catch (const std::runtime_error& error)
+            {
+                failed = true;
+                CHECK(std::string(error.what()) ==
+                    "Info value too long (max 64)");
+            }
+            CHECK(failed);
+            CHECK_EQ(fixture.assertMock.failCalls, 1);
+            CHECK(fixture.assertMock.lastFailMessage ==
+                "Info value too long (max 64)");
+            CHECK(fixture.rtosQueue.sent.empty());
+        }
     }
 
     TEST(M00DiagnosticsQueueWriter, CountsDroppedMessagesWhenQueueIsFull)

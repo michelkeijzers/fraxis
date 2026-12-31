@@ -218,15 +218,16 @@ The I2S queues (`I2SI`, `I2SO`) are not reported yet because there is no I2S tas
 
 `ApplicationsTask` sends application data through `WatchDog::SendApplicationData`. It sends the current application name and state, and the time in that state. When no application is active it sends the menu application. It sends on change and then once per second while the name and state stay the same.
 
-#### `info` (EType 6, 56 bytes, implemented)
+#### `info` (EType 6, 104 bytes, implemented)
 
 | Offset | Size | Field | Notes |
 | ---: | ---: | --- | --- |
 | 0 | 16 | common header | `taskId` = task or `System` that owns the fact |
 | 16 | 16 | `key` | Max 15 characters plus `'\0'` |
-| 32 | 24 | `value` | Max 23 characters plus `'\0'` |
+| 32 | 65 | `value` | Max 64 characters plus `'\0'` |
+| 97 | 7 | padding | not used |
 
-One key and one value per message. Send at boot or when the value changes.
+One key and one value per message. Send at boot or on request. A key longer than 15 characters or a value longer than 64 characters reports an assert error.
 At boot, `DiagnosticsTask` sends these system facts with task `System` through `DiagnosticsQueueWriter::SendInfo`:
 
 | Key | Value |
@@ -235,8 +236,12 @@ At boot, `DiagnosticsTask` sends these system facts with task `System` through `
 | `reset` | `PowerOn` |
 | `version` | ESP application version |
 | `cpuMHz` | `240` |
+| `buildDate` | Build date, for example `Dec 31 2026` |
+| `buildTime` | Build time, for example `10:15:00` |
+| `commit` | Short Git commit hash, or `unknown` |
+| `idf` | ESP-IDF version, for example `v5.4.1` |
 
-On the Windows simulator the values are `Simulator`, `Unknown`, `simulator` and `0`.
+On the Windows simulator the values are `Simulator`, `Unknown`, `simulator`, `0`, the simulator build date and time, `unknown` for the commit and `none` for `idf`.
 
 Each task builder registers these task facts at boot with the task as `taskId`, through `WatchDog::RegisterTaskInfo`. The facts stay outside the queue until `DiagnosticsTask` sends them with `WatchDog::SendRegisteredTaskInfo`:
 
@@ -257,11 +262,13 @@ Each task builder registers these task facts at boot with the task as `taskId`, 
 | `SevenSegmentsDisplaysTask` | `SEG` | 3 | 1 | 4096 | `SEG,100` |
 | `SpiTask` | `SPI` | 3 | 1 | 4096 | `SPIO,100` |
 
-`ApplicationsTask` sends one `queue` message for each input queue it owns. Values are decimal text and are cut to 23 characters if too long.
+`ApplicationsTask` sends one `queue` message for each input queue it owns. Values are decimal text. A key longer than 15 characters or a value longer than 64 characters reports an assert error.
 
-At boot, `DiagnosticsTask` first drains the startup messages. Then it sends the 4 system facts and the 29 task facts (5 for `ApplicationsTask`, 4 for each other task) into the queue, and drains them at once. These 33 facts fit in the 64-entry queue. Startup logs and heartbeats are drained first, so they cannot push boot facts out of the queue.
+At boot, `DiagnosticsTask` first drains the startup messages. Then it sends the 8 system facts and the 29 task facts (5 for `ApplicationsTask`, 4 for each other task) into the queue, and drains them at once. These 37 facts fit in the 64-entry queue. Startup logs and heartbeats are drained first, so they cannot push boot facts out of the queue.
 
-The task info storage has fixed limits. An assert error is reported when more than 8 tasks are registered, when a task has more than 4 queues, or when a queue name is longer than 4 characters. No facts are dropped or truncated without an error.
+To ask for all facts again without a reboot, send `#Y` followed by `\n` from the PC on the PC link. `DiagnosticsTask` first drains the messages in the queue, then sends the 8 system facts and all registered task facts again, then drains them at once. Other input lines are ignored.
+
+The task info storage is sized from `ETaskId` (10 entries). An assert error is reported when more than 10 tasks are registered, when a task has more than 4 queues, when a queue name is longer than 4 characters, or when the system facts and registered task facts do not fit in the 64-entry queue. No facts are dropped or truncated without an error.
 
 ### From internal message to PC line
 
@@ -273,7 +280,7 @@ The task info storage has fixed limits. An assert error is reported when more th
 | `memoryData` | `M` | `DiagnosticsTask` | 1 per second |
 | `queueData` | `Q` | each task, for its own queues (see `queueData`) | 1 per second |
 | `applicationData` | `S` | `ApplicationsTask` | on change, then 1 per second |
-| `info` | `Y` | `DiagnosticsTask` at boot (system facts and registered task facts) | at boot |
+| `info` | `Y` | `DiagnosticsTask` at boot and on request (system facts and registered task facts) | at boot and on request |
 
 ## Part 2: UART diagnostics monitor lines (text)
 
@@ -315,7 +322,7 @@ Rules:
 - Numbers are decimal, no sign, no leading zeros, and `0` for zero.
 - Only the last field of a line may contain spaces and `|` (the text of type `T` and `U`, and the value of type `Y`). All other fields have no spaces or `|`.
 - The sender replaces every character outside 0x20 to 0x7E in text or value with `.`. A text can then never break a line.
-- The sender cuts text to the field width: 64 characters for text parts, 15 for `key`, 23 for `value`, 4 for `queueName`, 7 for `appName`.
+- The sender cuts text to the field width: 64 characters for text parts, 15 for `key`, 64 for `value`, 4 for `queueName`, 7 for `appName`.
 - The PC parser reads the known number of fields for the type. The last field runs up to the `*` of the CRC and may contain `|`.
 
 ### Type letters
@@ -403,7 +410,7 @@ At 921600 baud the link carries about 92 KB/s.
 | Type `M` memory data | 33 | 1 per second |
 | Type `Q` queue data | 27 | 1 per second per queue |
 | Type `S` application status | 32 | on change, then 1 per second |
-| Type `Y` info | 25 | at boot or on change |
+| Type `Y` info | 25 | at boot and on request |
 
 Ten tasks with stack and queue lines, memory and application status lines: about 35 lines and 1 KB per second. Log lines come on top.
 

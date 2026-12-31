@@ -5,7 +5,11 @@
 
 #pragma once
 
+#include "../WatchDog.hpp"
+#include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
+#include <array>
+#include <cstdint>
 #include "../../M60_DeviceDrivers/SevenSegmentsDisplays/SevenSegmentsDisplaysTaskDeviceDriversDelegate.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
 
@@ -29,6 +33,16 @@ namespace M00::Tasks
     class SevenSegmentsDisplaysTask : public M90::Task::Task
     {
     public:
+        static constexpr std::array<M00::WatchDog::TaskQueueInfo, 1u>
+            TASK_QUEUES{{
+                {
+                    "SEG",
+                    static_cast<uint16_t>(
+                        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::
+                            MESSAGE_QUEUE_LENGTH)
+                }
+            }};
+
         SevenSegmentsDisplaysTask(
             M40::SevenSegmentsDisplays::SevenSegmentsDisplaysQueueReader& 
                 sevenSegmentsDisplaysQueueReader,

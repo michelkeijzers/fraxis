@@ -88,17 +88,9 @@ namespace M10::PassiveBuzzer
                                    &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
-        const M00::WatchDog::TaskQueueInfo queues[] =
-        {
-            {
-                "BUZ",
-                static_cast<uint16_t>(
-                    M30::PassiveBuzzer::PassiveBuzzerQueue::
-                        MESSAGE_QUEUE_LENGTH)
-            }
-        };
         watchDog.RegisterTaskInfo(
             M30::Types::ETaskId::PassiveBuzzerTask,
-            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE,
+            M00::Tasks::PassiveBuzzerTask::TASK_QUEUES);
     }
 } // namespace M10::PassiveBuzzer

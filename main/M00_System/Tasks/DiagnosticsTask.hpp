@@ -8,8 +8,12 @@
 #include "../WatchDog.hpp"
 #include "../DiagnosticsManager.hpp"
 #include "../Queues/DiagnosticsQueueReader.hpp"
+#include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
+#include <array>
 #include <chrono>
+#include <cstddef>
+#include <cstdint>
 
 namespace M90::Assert
 {
@@ -37,6 +41,11 @@ namespace M90::Time
     class ITimeUtilities;
 }
 
+namespace M80::UartService
+{
+    class IUartService;
+}
+
 class RtosTask;
 
 namespace M00::Tasks
@@ -46,12 +55,23 @@ namespace M00::Tasks
     public:
         const static std::chrono::microseconds MEMORY_DATA_INTERVAL_US;
 
+        static constexpr std::array<M00::WatchDog::TaskQueueInfo, 1u>
+            TASK_QUEUES{{
+                {
+                    "DIAG",
+                    static_cast<uint16_t>(
+                        M30::Diagnostics::DiagnosticsQueue::
+                            MESSAGE_QUEUE_LENGTH)
+                }
+            }};
+
         explicit DiagnosticsTask(
             M00::WatchDog& watchDog,
             M00::Queues::DiagnosticsQueueReader& diagnosticsQueueReader,
             M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
             M81::RtosService::IRtosService& rtosService,
             M90::Time::ITimeUtilities& timeUtilities,
+            M80::UartService::IUartService& uartService,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
 
@@ -77,7 +97,15 @@ namespace M00::Tasks
             void* param);
 
     private:
+        static constexpr std::size_t INFO_REQUEST_MAX_LENGTH = 8u;
+
+        void DrainQueue();
+
         void SendBootInfo();
+
+        void SendInfoFacts();
+
+        void PollInfoRequest();
 
         void SendMemoryData();
 
@@ -91,6 +119,14 @@ namespace M00::Tasks
 
         M90::Time::ITimeUtilities& _timeUtilities;
 
+        M80::UartService::IUartService& _uartService;
+
         std::chrono::microseconds _lastMemoryDataTimeStamp;
+
+        std::array<char, INFO_REQUEST_MAX_LENGTH> _infoRequestBuffer{};
+
+        std::size_t _infoRequestLength = 0u;
+
+        bool _infoRequestOverflow = false;
     };
 }

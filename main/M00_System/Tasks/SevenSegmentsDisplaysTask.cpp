@@ -54,11 +54,8 @@ namespace M00::Tasks
             const M00::WatchDog::QueueData queues[] =
             {
                 M00::WatchDog::MakeQueueData(
-                    "SEG",
-                    _sevenSegmentsDisplaysQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::
-                            MESSAGE_QUEUE_LENGTH))
+                    TASK_QUEUES[0],
+                    _sevenSegmentsDisplaysQueueReader.GetQueue())
             };
             _watchDog.SendQueueData(
                 M30::Types::ETaskId::SevenSegmentsDisplaysTask, queues);
