@@ -24,6 +24,7 @@
 #include "../M00_System/M00TestDoubles.hpp"
 #include <chrono>
 #include <memory>
+#include <string>
 
 namespace M20::ApplicationsTaskTests
 {
@@ -227,8 +228,20 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(fixture.spiInputMessages.receiveCalls, 1);
         EXPECT_EQ(fixture.applications.menu.tickCalls, 1);
 
-        ASSERT_EQ(fixture.diagnosticsMessages.sent.size(), 1U);
-        const auto& heartbeat = fixture.diagnosticsMessages.sent[0];
+        ASSERT_EQ(fixture.diagnosticsMessages.sent.size(), 2U);
+        const auto& applicationData = fixture.diagnosticsMessages.sent[0];
+        EXPECT_TRUE(applicationData.type ==
+            M30::Diagnostics::DiagnosticsQueue::Message::EType::ApplicationData);
+        EXPECT_TRUE(applicationData.applicationData.header.taskId ==
+            M30::Types::ETaskId::ApplicationsTask);
+        EXPECT_EQ(applicationData.applicationData.header.timeStamp.count(), 0);
+        EXPECT_EQ(std::string(applicationData.applicationData.appName.data()),
+            "Menu");
+        EXPECT_TRUE(applicationData.applicationData.state ==
+            M30::Types::EApplicationState::Running);
+        EXPECT_EQ(applicationData.applicationData.timeInStateMs, 0U);
+
+        const auto& heartbeat = fixture.diagnosticsMessages.sent[1];
         EXPECT_TRUE(heartbeat.type ==
             M30::Diagnostics::DiagnosticsQueue::Message::EType::HeartBeat);
         EXPECT_TRUE(heartbeat.heartBeat.header.taskId ==
