@@ -12,6 +12,29 @@ The following inputs are connected to the MCP23017:
 - System button
 - 5 LEDs
 
+## Pin limitations
+
+On the MCP23017, GPA7 and GPB7 are output only. Do not connect buttons or sensors to these pins. The safe button inputs are GPA0-GPA6 and GPB0-GPB6 (14 pins).
+
+The button input map is:
+
+| MCP23017 pin | Bit | Function |
+|---|---:|---|
+| GPA0 | 8 | Player 1 up |
+| GPA1 | 9 | Player 1 down |
+| GPA2 | 10 | Player 1 button |
+| GPA3 | 11 | Player 1 left |
+| GPA4 | 12 | Player 2 up |
+| GPA5 | 13 | Player 2 button |
+| GPA6 | 14 | Player 1 right |
+| GPB0 | 0 | Player 2 right |
+| GPB1 | 1 | Player 2 left |
+| GPB2 | 2 | Player 2 down |
+| GPB6 | 6 | System button |
+
+The board wiring matches this map. The system button is on GPB6, the pause LED is on GPB7, the player 2 button is on GPA5, and the setup LED is on GPA7.
+
+
 | Item | Trace length | Inside wire length | Cable length
 |-----------|-------------|----------| ------------- | 
 | Joystick input | 5 cm |  20 cm | 100 cm

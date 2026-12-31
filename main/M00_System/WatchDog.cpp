@@ -6,7 +6,10 @@
 #include "WatchDog.hpp"
 #include "DiagnosticsManager.hpp"
 #include "Queues/DiagnosticsQueueWriter.hpp"
+#include "../M30_Messages/Queue.hpp"
+#include "../M81_RtosServices/RtosQueue/IRtosQueue.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
+#include <cstdio>
 
 namespace M00
 {
@@ -23,6 +26,12 @@ namespace M00
     const std::chrono::microseconds WatchDog::SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US =
         std::chrono::microseconds(1'000'000); // 1 second
     const std::chrono::microseconds WatchDog::SPI_TASK_HEARTBEAT_TIMEOUT_US =
+        std::chrono::microseconds(1'000'000); // 1 second
+    const std::chrono::microseconds WatchDog::STACK_DATA_INTERVAL_US =
+        std::chrono::microseconds(1'000'000); // 1 second
+    const std::chrono::microseconds WatchDog::QUEUE_DATA_INTERVAL_US =
+        std::chrono::microseconds(1'000'000); // 1 second
+    const std::chrono::microseconds WatchDog::APPLICATION_DATA_INTERVAL_US =
         std::chrono::microseconds(1'000'000); // 1 second
 
     WatchDog::WatchDog(
@@ -49,6 +58,13 @@ namespace M00
             timeUtilities.GetCurrentTimeInUs()),
         _lastSpiTaskHeartBeatTimeStamp(
             timeUtilities.GetCurrentTimeInUs()),
+        _lastStackDataTimeStamps{},
+        _lastQueueDataTimeStamps{},
+        _lastApplicationName(),
+        _lastApplicationState(M30::Types::EApplicationState::Idle),
+        _applicationStateSince(timeUtilities.GetCurrentTimeInUs()),
+        _lastApplicationDataTimeStamp(timeUtilities.GetCurrentTimeInUs()),
+        _hasApplicationData(false),
         _applicationsTaskTimeoutReported(false),
         _diagnosticsTaskTimeoutReported(false),
         _i2cTaskTimeoutReported(false),
@@ -57,7 +73,8 @@ namespace M00
         _sevenSegmentsDisplaysTaskTimeoutReported(false),
         _spiTaskTimeoutReported(false)
     {
-        // No functionality required.
+        _lastStackDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
+        _lastQueueDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
     }
 
     void WatchDog::Reset()
@@ -71,6 +88,13 @@ namespace M00
         _lastPassiveBuzzerTaskHeartBeatTimeStamp = now;
         _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp = now;
         _lastSpiTaskHeartBeatTimeStamp = now;
+        _lastStackDataTimeStamps.fill(now);
+        _lastQueueDataTimeStamps.fill(now);
+        _lastApplicationName.clear();
+        _lastApplicationState = M30::Types::EApplicationState::Idle;
+        _applicationStateSince = now;
+        _lastApplicationDataTimeStamp = now;
+        _hasApplicationData = false;
 
         _applicationsTaskTimeoutReported = false;
         _diagnosticsTaskTimeoutReported = false;
@@ -86,6 +110,173 @@ namespace M00
     {
         _diagnosticsQueueWriter.SendHeartBeat(
             taskId, _timeUtilities.GetCurrentTimeInUs());
+    }
+
+    void WatchDog::SendStackData(
+        M30::Types::ETaskId taskId,
+        uint32_t freeBytes)
+    {
+        const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+        const std::size_t taskIndex = static_cast<std::size_t>(taskId);
+        if (taskIndex >= _lastStackDataTimeStamps.size())
+        {
+            return;
+        }
+        if (now - _lastStackDataTimeStamps[taskIndex] < STACK_DATA_INTERVAL_US)
+        {
+            return;
+        }
+        _lastStackDataTimeStamps[taskIndex] = now;
+        _diagnosticsQueueWriter.SendStackData(taskId, now, freeBytes);
+    }
+
+    /* static */ WatchDog::QueueData WatchDog::MakeQueueData(
+        const char* queueName,
+        M30::Queue& queue,
+        uint16_t capacity)
+    {
+        return
+        {
+            queueName,
+            static_cast<uint16_t>(queue.GetRtosQueue().MessagesWaiting()),
+            capacity,
+            queue.GetDroppedMessageCount()
+        };
+    }
+
+    void WatchDog::SendQueueData(
+        M30::Types::ETaskId taskId,
+        std::span<const QueueData> queues)
+    {
+        const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+        const std::size_t taskIndex = static_cast<std::size_t>(taskId);
+        if (taskIndex >= _lastQueueDataTimeStamps.size())
+        {
+            return;
+        }
+        if (now - _lastQueueDataTimeStamps[taskIndex] < QUEUE_DATA_INTERVAL_US)
+        {
+            return;
+        }
+        _lastQueueDataTimeStamps[taskIndex] = now;
+        for (const QueueData& queue : queues)
+        {
+            _diagnosticsQueueWriter.SendQueueData(
+                taskId, now, queue.queueName, queue.filled, queue.capacity,
+                queue.dropped);
+        }
+    }
+
+    void WatchDog::SendApplicationData(
+        std::string_view appName,
+        M30::Types::EApplicationState state)
+    {
+        const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+        const bool changed = !_hasApplicationData ||
+            (appName != _lastApplicationName) ||
+            (state != _lastApplicationState);
+        if (changed)
+        {
+            _lastApplicationName = std::string(appName);
+            _lastApplicationState = state;
+            _applicationStateSince = now;
+            _hasApplicationData = true;
+        }
+        if (!changed &&
+            (now - _lastApplicationDataTimeStamp <
+                APPLICATION_DATA_INTERVAL_US))
+        {
+            return;
+        }
+        _lastApplicationDataTimeStamp = now;
+        const auto elapsedUs =
+            (now - _applicationStateSince).count();
+        const uint32_t timeInStateMs =
+            static_cast<uint32_t>(elapsedUs / 1000);
+        _diagnosticsQueueWriter.SendApplicationData(
+            M30::Types::ETaskId::ApplicationsTask,
+            now,
+            appName,
+            state,
+            timeInStateMs);
+    }
+
+    void WatchDog::RegisterTaskInfo(
+        M30::Types::ETaskId taskId,
+        uint8_t priority,
+        uint8_t core,
+        uint16_t stackTotal,
+        std::span<const TaskQueueInfo> queues)
+    {
+        if (_registeredTaskInfoCount >= MAX_TASK_INFO_COUNT)
+        {
+            return;
+        }
+
+        RegisteredTaskInfo& info =
+            _registeredTaskInfos[_registeredTaskInfoCount];
+        info.taskId = taskId;
+        info.priority = priority;
+        info.core = core;
+        info.stackTotal = stackTotal;
+        info.queueCount = 0;
+        for (const TaskQueueInfo& queue : queues)
+        {
+            if ((info.queueCount >= MAX_TASK_QUEUE_COUNT) ||
+                (queue.queueName == nullptr))
+            {
+                continue;
+            }
+            RegisteredTaskQueue& registeredQueue =
+                info.queues[info.queueCount];
+            std::size_t index = 0u;
+            while ((index + 1u < registeredQueue.queueName.size()) &&
+                (queue.queueName[index] != '\0'))
+            {
+                registeredQueue.queueName[index] = queue.queueName[index];
+                ++index;
+            }
+            registeredQueue.queueName[index] = '\0';
+            registeredQueue.capacity = queue.capacity;
+            ++info.queueCount;
+        }
+        ++_registeredTaskInfoCount;
+    }
+
+    void WatchDog::SendRegisteredTaskInfo()
+    {
+        const std::chrono::microseconds now =
+            _timeUtilities.GetCurrentTimeInUs();
+        char value[24]{};
+        for (uint8_t infoIndex = 0u;
+            infoIndex < _registeredTaskInfoCount; ++infoIndex)
+        {
+            const RegisteredTaskInfo& info =
+                _registeredTaskInfos[infoIndex];
+            std::snprintf(value, sizeof(value), "%u",
+                static_cast<unsigned>(info.priority));
+            _diagnosticsQueueWriter.SendInfo(
+                info.taskId, now, "priority", value);
+            std::snprintf(value, sizeof(value), "%u",
+                static_cast<unsigned>(info.core));
+            _diagnosticsQueueWriter.SendInfo(
+                info.taskId, now, "core", value);
+            std::snprintf(value, sizeof(value), "%u",
+                static_cast<unsigned>(info.stackTotal));
+            _diagnosticsQueueWriter.SendInfo(
+                info.taskId, now, "stackTotal", value);
+            for (uint8_t queueIndex = 0u;
+                queueIndex < info.queueCount; ++queueIndex)
+            {
+                const RegisteredTaskQueue& queue =
+                    info.queues[queueIndex];
+                std::snprintf(value, sizeof(value), "%s,%u",
+                    queue.queueName.data(),
+                    static_cast<unsigned>(queue.capacity));
+                _diagnosticsQueueWriter.SendInfo(
+                    info.taskId, now, "queue", value);
+            }
+        }
     }
 
     void WatchDog::OnHeartBeat(

@@ -62,6 +62,7 @@ class RtosTask <<M80 Service Layer>>
     + <<abstract>> Start()
     + <<abstract>> DelayTask(uint32_t ms)
     + <<abstract>> GetTaskTickCount()
+    + <<abstract>> GetStackFreeBytes()
     + <<abstract>> CreateQueue(
         uint32_t queueLength, \n uint32_t itemSize): RtosQueue*
 }
@@ -194,10 +195,14 @@ class DiagnosticsQueueWriter #lightgrey
     + ~DiagnosticsQueueWriter()
     + void SendHeartBeat(
         Types::ETaskId taskId, \n uint64_t timeStamp)
-    + void SendTaskData(
-        Types::ETaskId taskId, \n uint64_t timeStamp, \n uint64_t stackSize)
+    + void SendStackData(
+        Types::ETaskId taskId, \n uint64_t timeStamp, \n uint32_t freeBytes)
+    + void SendQueueData(
+        Types::ETaskId taskId, \n uint64_t timeStamp, \n string queueName, \n uint16_t filled, \n uint16_t capacity, \n uint32_t dropped)
     + void SendLogEntry(
         Types::ETaskId taskId, \n uint64_t timeStamp, \n Types::ELogLevel logLevel, \n const char* text)
+    + void SendInfo(
+        Types::ETaskId taskId, \n uint64_t timeStamp, \n string key, \n string value)
     - DiagnosticsQueue& GetDiagnosticsQueue()
 }
 
@@ -207,8 +212,8 @@ class DiagnosticsManager #lightgrey
 {
     + DiagnosticsManager(Context& context)
     + ~DiagnosticsManager()
-    + void OnTaskData(
-        Types::ETaskId taskId, \n uint64_t timeStamp, \n uint64_t stackSize)
+    + void OnStackData(
+        Types::ETaskId taskId, \n uint64_t timeStamp, \n uint32_t freeBytes)
     + void OnLogEntry(
         Types::ETaskId taskId, \n uint64_t timeStamp, \n Types::ELogLevel logLevel, \n const char* text)
 }
@@ -220,9 +225,17 @@ class WatchDog #lightgrey
     + <<static>> const uint16_t APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_MS
     + <<static>> const uint16_t I2C_TASK_HEARTBEAT_TIMEOUT_MS
     + <<static>> const uint16_t LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_MS
+    + <<static>> const std::chrono::microseconds STACK_DATA_INTERVAL_US
+    + <<static>> const std::chrono::microseconds QUEUE_DATA_INTERVAL_US
+    + <<static>> const std::chrono::microseconds APPLICATION_DATA_INTERVAL_US
     + Watchdog(DiagnostDiagnosticsManager& diagnosticsManager);
     + ~WatchDog()
     + void OnHeartBeat(Types::ETaskId taskId, uint64_t timeStamp)
+    + void SendStackData(Types::ETaskId taskId, uint32_t freeBytes)
+    + void SendQueueData(Types::ETaskId taskId, span<const QueueData> queues)
+    + void SendApplicationData(string appName, EApplicationState state)
+    + void RegisterTaskInfo(Types::ETaskId taskId, uint8_t priority, uint8_t core, uint16_t stackTotal, span<const TaskQueueInfo> queues)
+    + void SendRegisteredTaskInfo()
     + void CheckTimeouts()
     - uint64_t _lastApplicationsTaskHeartBeatTimeStamp
     - uint64_t _lastI2cTaskHeartBeatTimeStamp
@@ -261,6 +274,12 @@ class DeviceSettings
     + <<static>> const uint32_t UART_BAUD_RATE
     + <<static>> const uint16_t UART_RX_BUFFER_SIZE
     + <<static>> const uint16_t UART_TX_BUFFER_SIZE
+    + <<static>> const uint8_t UART_PC_PORT
+    + <<static>> const uint8_t UART_SUB_PORT
+    + <<static>> const uint8_t PIN_UART_PC_TX
+    + <<static>> const uint8_t PIN_UART_PC_RX
+    + <<static>> const uint8_t PIN_UART_SUB_TX
+    + <<static>> const uint8_t PIN_UART_SUB_RX
     + <<static>> const uint8_t PIN_I2C_SCL
     + <<static>> const uint8_t PIN_I2C_SDA
     + <<static>> const uint8_t PIN_MCP23017_INTERRUPT

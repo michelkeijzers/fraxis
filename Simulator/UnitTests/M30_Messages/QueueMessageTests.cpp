@@ -15,6 +15,7 @@
 #include "../../../main/M30_Messages/Spi/SpiOutputQueue.hpp"
 #include <array>
 #include <cstdint>
+#include <string_view>
 #include <vector>
 
 namespace M30::QueueMessageTests
@@ -153,37 +154,18 @@ namespace M30::QueueMessageTests
         EXPECT_EQ(brightnessMessage.tm1637Brightness.brightness, 7);
     }
 
-    TEST(QueueMessageTest, I2cInputQueueJoystickDirectionMessageRoundTrip)
+    TEST(QueueMessageTest, I2cInputQueuePhysicalInputMessageRoundTrip)
     {
         using Message = M30::I2c::I2cInputQueue::Message;
         Message message;
-        message.type = Message::EType::JoystickDirection;
-        message.joystickDirection.id = M30::Types::EJoystickId::Player1;
-        message.joystickDirection.direction = M30::Types::EJoystickDirection::UpLeft;
+        message.type = Message::EType::PhysicalInput;
+        message.physicalInput.id = M30::Types::EInputId::Player2JoystickButton;
+        message.physicalInput.pressed = true;
 
-        EXPECT_TRUE(message.type == Message::EType::JoystickDirection);
-        EXPECT_TRUE(message.joystickDirection.id == M30::Types::EJoystickId::Player1);
-        EXPECT_TRUE(message.joystickDirection.direction ==
-            M30::Types::EJoystickDirection::UpLeft);
-    }
-
-    TEST(QueueMessageTest, I2cInputQueueJoystickAndSystemButtonMessages)
-    {
-        using Message = M30::I2c::I2cInputQueue::Message;
-
-        Message joystickMessage;
-        joystickMessage.type = Message::EType::JoystickButton;
-        joystickMessage.joystickButton.id = M30::Types::EJoystickId::Player2;
-        joystickMessage.joystickButton.pressed = true;
-        EXPECT_TRUE(joystickMessage.type == Message::EType::JoystickButton);
-        EXPECT_TRUE(joystickMessage.joystickButton.id == M30::Types::EJoystickId::Player2);
-        EXPECT_TRUE(joystickMessage.joystickButton.pressed);
-
-        Message systemMessage;
-        systemMessage.type = Message::EType::SystemButton;
-        systemMessage.systemButton.pressed = true;
-        EXPECT_TRUE(systemMessage.type == Message::EType::SystemButton);
-        EXPECT_TRUE(systemMessage.systemButton.pressed);
+        EXPECT_TRUE(message.type == Message::EType::PhysicalInput);
+        EXPECT_TRUE(message.physicalInput.id ==
+            M30::Types::EInputId::Player2JoystickButton);
+        EXPECT_TRUE(message.physicalInput.pressed);
     }
 
     TEST(QueueMessageTest, I2cOutputQueueLedMessageRoundTrip)
@@ -278,19 +260,75 @@ namespace M30::QueueMessageTests
         EXPECT_EQ(message.microSdCardWrite.data[9], 0x42);
     }
 
-    TEST(QueueMessageTest, DiagnosticsQueueTaskDataMessageRoundTrip)
+    TEST(QueueMessageTest, DiagnosticsQueueStackDataMessageRoundTrip)
     {
         using Message = M30::Diagnostics::DiagnosticsQueue::Message;
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::TaskData;
-        message.taskData.header.taskId = M30::Types::ETaskId::LedStripsTask;
-        message.taskData.stackSize = 4096;
+        message.type = Message::EType::StackData;
+        message.stackData.header.taskId = M30::Types::ETaskId::LedStripsTask;
+        message.stackData.freeBytes = 4096;
 
-        EXPECT_TRUE(message.type == Message::EType::TaskData);
-        EXPECT_TRUE(message.taskData.header.taskId == M30::Types::ETaskId::LedStripsTask);
-        EXPECT_EQ(message.taskData.stackSize, 4096u);
+        EXPECT_TRUE(message.type == Message::EType::StackData);
+        EXPECT_TRUE(message.stackData.header.taskId == M30::Types::ETaskId::LedStripsTask);
+        EXPECT_EQ(message.stackData.freeBytes, 4096u);
+    }
+
+    TEST(QueueMessageTest, DiagnosticsQueueMonitorMessageLayouts)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        EXPECT_EQ(sizeof(Message), 280u);
+        EXPECT_EQ(static_cast<uint8_t>(Message::EType::HeartBeat), 0u);
+        EXPECT_EQ(static_cast<uint8_t>(Message::EType::StackData), 1u);
+        EXPECT_EQ(static_cast<uint8_t>(Message::EType::LogEntry), 2u);
+        EXPECT_EQ(static_cast<uint8_t>(Message::EType::MemoryData), 3u);
+        EXPECT_EQ(static_cast<uint8_t>(Message::EType::QueueData), 4u);
+        EXPECT_EQ(static_cast<uint8_t>(Message::EType::ApplicationData), 5u);
+        EXPECT_EQ(static_cast<uint8_t>(Message::EType::Info), 6u);
+
+        std::vector<uint8_t> storage;
+
+        Message& memory = MakeMessage<Message>(storage);
+        memory.type = Message::EType::MemoryData;
+        memory.memoryData.heapFree = 100;
+        memory.memoryData.heapMinFree = 90;
+        memory.memoryData.largestFreeBlock = 50;
+        EXPECT_EQ(memory.memoryData.heapFree, 100u);
+        EXPECT_EQ(memory.memoryData.heapMinFree, 90u);
+        EXPECT_EQ(memory.memoryData.largestFreeBlock, 50u);
+
+        Message& queue = MakeMessage<Message>(storage);
+        queue.type = Message::EType::QueueData;
+        queue.queueData.filled = 3;
+        queue.queueData.capacity = 64;
+        queue.queueData.dropped = 2;
+        queue.queueData.queueName[0] = 'D';
+        queue.queueData.queueName[1] = '\0';
+        EXPECT_EQ(static_cast<int>(queue.queueData.filled), 3);
+        EXPECT_EQ(static_cast<int>(queue.queueData.capacity), 64);
+        EXPECT_EQ(queue.queueData.dropped, 2u);
+        EXPECT_EQ(std::string_view(queue.queueData.queueName.data()), "D");
+
+        Message& application = MakeMessage<Message>(storage);
+        application.type = Message::EType::ApplicationData;
+        application.applicationData.appName[0] = 'P';
+        application.applicationData.appName[1] = '\0';
+        application.applicationData.timeInStateMs = 5600;
+        application.applicationData.state = M30::Types::EApplicationState::Running;
+        EXPECT_EQ(std::string_view(application.applicationData.appName.data()), "P");
+        EXPECT_EQ(application.applicationData.timeInStateMs, 5600u);
+        EXPECT_EQ(application.applicationData.state, M30::Types::EApplicationState::Running);
+
+        Message& info = MakeMessage<Message>(storage);
+        info.type = Message::EType::Info;
+        info.info.key[0] = 'c';
+        info.info.key[1] = '\0';
+        info.info.value[0] = 'x';
+        info.info.value[1] = '\0';
+        EXPECT_EQ(std::string_view(info.info.key.data()), "c");
+        EXPECT_EQ(std::string_view(info.info.value.data()), "x");
     }
 
     TEST(QueueMessageTest, DiagnosticsQueueLogEntryAndHeartBeatMessages)

@@ -38,20 +38,29 @@ namespace M27::States
     void ApplicationModesStates::ExecuteS040State()
     {
         FilterSelectableApplicationModes();
-        _selectedApplicationMode = EApplicationMode::Start;
+        _selectedApplicationMode = _selectableApplicationModes.empty()
+            ? EApplicationMode::Start
+            : _selectableApplicationModes.front();
     }
 
     void ApplicationModesStates::FilterSelectableApplicationModes()
     {
         _selectableApplicationModes.clear();
 
+        const M20::Applications::Application* activeApplication =
+            _applicationCommandsResolver().GetActiveApplication();
+        if ((activeApplication != nullptr) && _applicationCommandsResolver().IsPaused())
+        {
+            _selectableApplicationModes.push_back(EApplicationMode::Resume);
+            _selectableApplicationModes.push_back(EApplicationMode::Quit);
+            return;
+        }
+
         for (
             uint8_t applicationModeIndex = 0;
             applicationModeIndex < static_cast<uint16_t>(EApplicationMode::Last);
             applicationModeIndex++)
         {
-            const M20::Applications::Application* activeApplication = 
-                _applicationCommandsResolver().GetActiveApplication();
             auto applicationMode = 
                 static_cast<EApplicationMode>(applicationModeIndex);
             bool add = true;
@@ -229,12 +238,15 @@ namespace M27::States
         {
         case Start: 
         {
-            _states.StartApplication();
-            _selectedApplicationMode = Running;
+            if (_states.StartApplication())
+            {
+                _selectedApplicationMode = Running;
+                FilterSelectableApplicationModes();
 
-            // Sync NVS settings when starting an application as the timer of the menu is not called 
-            // anymore.
-            _applicationCommandsResolver().SyncNvsSettings();
+                // Sync NVS settings when starting an application as the timer of the menu is not called
+                // anymore.
+                _applicationCommandsResolver().SyncNvsSettings();
+            }
         }
         break;
 
@@ -242,6 +254,7 @@ namespace M27::States
         {
             _states.ResumeApplication();
             _selectedApplicationMode = Running;
+            FilterSelectableApplicationModes();
         }
         break;
 
@@ -249,6 +262,7 @@ namespace M27::States
         {
             _states.StopApplication();
             _selectedApplicationMode = EApplicationMode::Start;
+            FilterSelectableApplicationModes();
         }
         break;
 

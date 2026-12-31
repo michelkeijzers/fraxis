@@ -2,7 +2,7 @@
 
 ## Background
 
-Navigate a player vehicle through a narrow horizontal passage on a constrained matrix display ($5 \times 72$ horizontal playfield). The objective is to survive as long as possible and achieve the highest score by avoiding the shifting upper and lower cave boundaries, as well as optional internal obstacles.
+Navigate a player vehicle through a narrow horizontal passage on a constrained matrix display (5 × 72 horizontal playfield). The objective is to survive as long as possible and achieve the highest score by avoiding the shifting upper and lower cave boundaries, as well as optional internal obstacles.
 
 Because the playfield features a tight vertical height constraint of 5 pixels (where the outermost rows form the upper and lower tunnel boundaries), the game demands high concentration and swift reflexes.
 
@@ -20,7 +20,7 @@ Special elements or power-up pixels may occasionally spawn within the open tunne
 
 ## ORIENTATION
 
-Horizontal ($5 \times 72$)
+Horizontal (5 × 72)
 
 ## CORE RULES
 

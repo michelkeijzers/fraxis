@@ -15,6 +15,7 @@
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <thread>
 
 namespace M81::RtosServiceTests
@@ -76,6 +77,23 @@ namespace M81::RtosServiceTests
         ASSERT_TRUE(WaitUntilFinished(probe));
         EXPECT_EQ(probe.value.load(), 42);
         EXPECT_EQ(probe.calls.load(), 1);
+    }
+
+    TEST_F(RtosServiceTest, ReportsZeroHeapValuesOnWindows)
+    {
+        EXPECT_EQ(service.GetFreeHeapBytes(), 0u);
+        EXPECT_EQ(service.GetMinimumFreeHeapBytes(), 0u);
+        EXPECT_EQ(service.GetLargestFreeBlockBytes(), 0u);
+    }
+
+    TEST_F(RtosServiceTest, ReportsSimulatorPlatformInfoOnWindows)
+    {
+        const M81::RtosService::IRtosService::PlatformInfo info =
+            service.GetPlatformInfo();
+        EXPECT_EQ(std::string(info.chip), "Simulator");
+        EXPECT_EQ(std::string(info.resetReason), "Unknown");
+        EXPECT_EQ(std::string(info.version), "simulator");
+        EXPECT_EQ(info.cpuMHz, 0u);
     }
 
     TEST_F(RtosServiceTest, CreatesQueueWithRequestedCapacityAndItemSize)

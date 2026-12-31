@@ -33,6 +33,14 @@ namespace M81::RtosService
     public:
         using TaskFunction_t = void (*)(void*);
 
+        struct PlatformInfo
+        {
+            const char* chip;
+            const char* resetReason;
+            const char* version;
+            uint32_t cpuMHz;
+        };
+
         virtual ~IRtosService() = default;
 
         virtual std::unique_ptr<M81::RtosTask::IRtosTask> CreateTask(
@@ -46,5 +54,13 @@ namespace M81::RtosService
         virtual std::unique_ptr<M81::RtosQueue::RtosQueue> CreateQueue(
             uint32_t queueLength,
             uint32_t itemSize) = 0;
+
+        virtual uint32_t GetFreeHeapBytes() = 0;
+
+        virtual uint32_t GetMinimumFreeHeapBytes() = 0;
+
+        virtual uint32_t GetLargestFreeBlockBytes() = 0;
+
+        virtual PlatformInfo GetPlatformInfo() = 0;
     };
 }

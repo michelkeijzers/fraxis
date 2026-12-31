@@ -15,8 +15,6 @@ namespace M30::I2c { class I2cInputQueue; }
 namespace M40::I2c
 {
     class IoPinsDomainModel;
-    class IJoystick;
-    class ISystemButton;
 
     class I2cInputQueueWriter : public M30::QueueProcessor
     {
@@ -48,11 +46,7 @@ namespace M40::I2c
     private:
         M30::I2c::I2cInputQueue& GetI2cInputQueue();
 
-        void SendJoystickMessages(
-            IJoystick& joystick);
-
-        void SendSystemButtonMessage(
-            ISystemButton& systemButton);
+        void SendPhysicalInputMessages();
 
         IoPinsDomainModel& _ioPins;
     };

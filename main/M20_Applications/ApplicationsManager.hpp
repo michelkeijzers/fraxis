@@ -15,8 +15,11 @@
 #include "Applications/ApplicationsInfo.hpp"
 #include "ApplicationsFactory.hpp"
 #include "IEventListener.hpp"
+#include "Inputs/InputManager.hpp"
+#include "Inputs/JoystickDirectionResolver.hpp"
 #include <cstdint>
 #include <memory>
+#include <span>
 #include <vector>
 
 namespace M27
@@ -126,6 +129,30 @@ namespace M20
         void OnSystemButtonChanged(
             bool state) override;
 
+        void OnInputEvent(
+            M30::Types::EInputId inputId,
+            Inputs::EInputEvent event) override;
+
+        void HandlePhysicalInput(
+            M30::Types::EInputId inputId,
+            bool pressed,
+            Inputs::InputManager::TimePoint now);
+
+        void UpdateInputs(Inputs::InputManager::TimePoint now);
+
+        bool SetInput(
+            M30::Types::EInputId inputId,
+            const Inputs::InputSettings& settings);
+
+        bool SetInputs(std::span<const Inputs::InputSettings> settings);
+
+        bool ResetToMenuProfile();
+
+        [[nodiscard]] Inputs::InputSettings GetInputSettings(
+            M30::Types::EInputId inputId) const;
+
+        [[nodiscard]] Inputs::InputManager& GetInputManager();
+
         void Run();
 
         M20::IoStates::IoStates& GetIoStates();
@@ -172,6 +199,10 @@ namespace M20
 
         M20::IoStates::IoStates _ioStates;
 
+        Inputs::InputManager _inputManager;
+
+        Inputs::JoystickDirectionResolver _directionResolver;
+
         M20::Applications::Application *_activeApplication = nullptr;
 
         M27::MenuApplication& _menuApplication;
@@ -191,5 +222,7 @@ namespace M20
         void ResetLeds();
 
         void ClearLedStrips();
+
+        void SyncIoDirectionsFromResolver();
     };
 } // namespace M20

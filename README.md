@@ -1,5 +1,7 @@
 # README
 
+**Documentation:** [Doxygen documentation](https://michelkeijzers.github.io/fraxis/) | [Player manuals](https://michelkeijzers.github.io/fraxis/md_Manuals.html)
+
 This project's personal goal is to learn more about ESP32 with ESP-IDF programming.
 
 The project is a retro style computer with instead of a screen a 5x72 LED matrix, two joysticks (for each player), an 20x4 display, a display for time and scoring per player and a button and some LEDs.

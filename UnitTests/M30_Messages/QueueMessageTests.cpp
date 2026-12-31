@@ -15,6 +15,7 @@
 #include "M30_Messages/Spi/SpiOutputQueue.hpp"
 
 #include <array>
+#include <string_view>
 #include <vector>
 
 namespace
@@ -100,26 +101,18 @@ namespace
         CHECK_EQ(message.tm1637Time.second, 34);
     }
 
-    TEST(M30QueueMessages, I2cInputQueueJoystickDirectionMessageRoundTrip)
+    TEST(M30QueueMessages, I2cInputQueuePhysicalInputMessageRoundTrip)
     {
         using Message = M30::I2c::I2cInputQueue::Message;
         Message message;
-        message.type = Message::EType::JoystickDirection;
-        message.joystickDirection.id = M30::Types::EJoystickId::Player1;
-        message.joystickDirection.direction = M30::Types::EJoystickDirection::UpLeft;
+        message.type = Message::EType::PhysicalInput;
+        message.physicalInput.id = M30::Types::EInputId::Player2JoystickButton;
+        message.physicalInput.pressed = true;
 
-        CHECK(message.joystickDirection.id == M30::Types::EJoystickId::Player1);
-        CHECK(message.joystickDirection.direction ==
-            M30::Types::EJoystickDirection::UpLeft);
-    }
-
-    TEST(M30QueueMessages, I2cInputQueueSystemButtonMessageRoundTrip)
-    {
-        using Message = M30::I2c::I2cInputQueue::Message;
-        Message message;
-        message.type = Message::EType::SystemButton;
-        message.systemButton.pressed = true;
-        CHECK(message.systemButton.pressed);
+        CHECK(message.type == Message::EType::PhysicalInput);
+        CHECK(message.physicalInput.id ==
+            M30::Types::EInputId::Player2JoystickButton);
+        CHECK(message.physicalInput.pressed);
     }
 
     TEST(M30QueueMessages, I2cOutputQueueLedMessageRoundTrip)
@@ -184,18 +177,74 @@ namespace
         CHECK_EQ(message.microSdCardWrite.data[9], 0x42);
     }
 
-    TEST(M30QueueMessages, DiagnosticsQueueTaskDataMessageRoundTrip)
+    TEST(M30QueueMessages, DiagnosticsQueueStackDataMessageRoundTrip)
     {
         using Message = M30::Diagnostics::DiagnosticsQueue::Message;
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::TaskData;
-        message.taskData.header.taskId = M30::Types::ETaskId::LedStripsTask;
-        message.taskData.stackSize = 4096;
+        message.type = Message::EType::StackData;
+        message.stackData.header.taskId = M30::Types::ETaskId::LedStripsTask;
+        message.stackData.freeBytes = 4096;
 
-        CHECK(message.taskData.header.taskId == M30::Types::ETaskId::LedStripsTask);
-        CHECK_EQ(message.taskData.stackSize, 4096u);
+        CHECK(message.stackData.header.taskId == M30::Types::ETaskId::LedStripsTask);
+        CHECK_EQ(message.stackData.freeBytes, 4096u);
+    }
+
+    TEST(M30QueueMessages, DiagnosticsQueueMonitorMessageLayouts)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        CHECK_EQ(sizeof(Message), 280u);
+        CHECK_EQ(static_cast<uint8_t>(Message::EType::HeartBeat), 0u);
+        CHECK_EQ(static_cast<uint8_t>(Message::EType::StackData), 1u);
+        CHECK_EQ(static_cast<uint8_t>(Message::EType::LogEntry), 2u);
+        CHECK_EQ(static_cast<uint8_t>(Message::EType::MemoryData), 3u);
+        CHECK_EQ(static_cast<uint8_t>(Message::EType::QueueData), 4u);
+        CHECK_EQ(static_cast<uint8_t>(Message::EType::ApplicationData), 5u);
+        CHECK_EQ(static_cast<uint8_t>(Message::EType::Info), 6u);
+
+        std::vector<uint8_t> storage;
+
+        Message& memory = MakeMessage<Message>(storage);
+        memory.type = Message::EType::MemoryData;
+        memory.memoryData.heapFree = 100;
+        memory.memoryData.heapMinFree = 90;
+        memory.memoryData.largestFreeBlock = 50;
+        CHECK_EQ(memory.memoryData.heapFree, 100u);
+        CHECK_EQ(memory.memoryData.heapMinFree, 90u);
+        CHECK_EQ(memory.memoryData.largestFreeBlock, 50u);
+
+        Message& queue = MakeMessage<Message>(storage);
+        queue.type = Message::EType::QueueData;
+        queue.queueData.filled = 3;
+        queue.queueData.capacity = 64;
+        queue.queueData.dropped = 2;
+        queue.queueData.queueName[0] = 'D';
+        queue.queueData.queueName[1] = '\0';
+        CHECK_EQ(static_cast<int>(queue.queueData.filled), 3);
+        CHECK_EQ(static_cast<int>(queue.queueData.capacity), 64);
+        CHECK_EQ(queue.queueData.dropped, 2u);
+        CHECK(std::string_view(queue.queueData.queueName.data()) == "D");
+
+        Message& application = MakeMessage<Message>(storage);
+        application.type = Message::EType::ApplicationData;
+        application.applicationData.appName[0] = 'P';
+        application.applicationData.appName[1] = '\0';
+        application.applicationData.timeInStateMs = 5600;
+        application.applicationData.state = M30::Types::EApplicationState::Running;
+        CHECK(std::string_view(application.applicationData.appName.data()) == "P");
+        CHECK_EQ(application.applicationData.timeInStateMs, 5600u);
+        CHECK(application.applicationData.state == M30::Types::EApplicationState::Running);
+
+        Message& info = MakeMessage<Message>(storage);
+        info.type = Message::EType::Info;
+        info.info.key[0] = 'c';
+        info.info.key[1] = '\0';
+        info.info.value[0] = 'x';
+        info.info.value[1] = '\0';
+        CHECK(std::string_view(info.info.key.data()) == "c");
+        CHECK(std::string_view(info.info.value.data()) == "x");
     }
 
     TEST(M30QueueMessages, DiagnosticsQueueLogEntryConstants)

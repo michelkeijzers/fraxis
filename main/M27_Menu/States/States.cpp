@@ -138,8 +138,16 @@ namespace M27::States
                 _applicationCommandsResolver().PauseApplication();
                 _applicationModesStates.SetSelectedApplicationMode(
                     ApplicationModesStates::EApplicationMode::Resume);
+                _applicationModesStates.FilterSelectableApplicationModes();
+                break;
             }
-            break;
+            if ((_applicationCommandsResolver().GetActiveApplication() != nullptr) &&
+                _applicationCommandsResolver().IsPaused())
+            {
+                // Keep the paused mode menu until the user resumes or quits.
+                break;
+            }
+            [[fallthrough]];
 
         default:
             SetState(EState::S010_SelectApplicationType); // Return home
@@ -362,7 +370,38 @@ namespace M27::States
         }
     }
 
-    void States::StartApplication()
+    bool States::StartApplication()
+    {
+        const std::vector<uint16_t> selectableApplicationIndices =
+            _applicationSelectionStates.GetSelectableApplicationIndices();
+        const uint16_t selectedApplicationIndex =
+            _applicationSelectionStates.GetSelectedApplicationIndex();
+        if (static_cast<size_t>(selectedApplicationIndex) >=
+            selectableApplicationIndices.size())
+        {
+            return false;
+        }
+
+        const uint16_t applicationIndex =
+            selectableApplicationIndices[selectedApplicationIndex];
+        if (applicationIndex >=
+            M20::Applications::ApplicationsInfo::GetNumberOfApplications())
+        {
+            return false;
+        }
+
+        M20::Applications::EApplicationId applicationIdToStart = 
+            M20::Applications::ApplicationsInfo::GetIdByIndex(applicationIndex);
+        _applicationCommandsResolver().StartApplication(applicationIdToStart);
+        return true;
+    }
+
+    void States::ResumeApplication()
+    {
+        _applicationCommandsResolver().ResumeApplication();
+    }
+
+    void States::StopApplication()
     {
         const std::vector<uint16_t> selectableApplicationIndices =
             _applicationSelectionStates.GetSelectableApplicationIndices();
@@ -382,21 +421,8 @@ namespace M27::States
             return;
         }
 
-        M20::Applications::EApplicationId applicationIdToStart = 
+        M20::Applications::EApplicationId applicationIdToQuit =
             M20::Applications::ApplicationsInfo::GetIdByIndex(applicationIndex);
-        _applicationCommandsResolver().StartApplication(applicationIdToStart);
-    }
-
-    void States::ResumeApplication()
-    {
-        _applicationCommandsResolver().ResumeApplication();
-    }
-
-    void States::StopApplication()
-    {
-        //EApplicationId applicationIdToQuit = ApplicationsInfo::GetIdByIndex(
-        //    _applicationSelectionStates.GetSelectableApplicationIndices()
-        //    [_applicationSelectionStates.GetSelectedApplicationIndex()]);
-        //TODO _applicationCommandsResolver().StopApplication(applicationIdToQuit);
+        _applicationCommandsResolver().StopApplication(applicationIdToQuit);
     }
 }

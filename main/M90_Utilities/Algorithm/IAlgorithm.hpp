@@ -11,6 +11,8 @@ namespace M90::Algorithm
     class IAlgorithm
     {
     public:
+        virtual ~IAlgorithm() = default;
+
         virtual void Swap(
             uint16_t& a,
             uint16_t& b) = 0;

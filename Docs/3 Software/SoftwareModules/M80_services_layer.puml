@@ -69,6 +69,10 @@ package "RTOS" as RtosPackage
             void* param = nullptr) : RtosTask* 
         + <<abstract>> CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue*
+        + GetFreeHeapBytes() : uint32_t
+        + GetMinimumFreeHeapBytes() : uint32_t
+        + GetLargestFreeBlockBytes() : uint32_t
+        + GetPlatformInfo() : PlatformInfo
     }
 
     class EspRtos
@@ -80,6 +84,10 @@ package "RTOS" as RtosPackage
             void* param = nullptr) : RtosTask* 
         + CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue*
+        + GetFreeHeapBytes() : uint32_t
+        + GetMinimumFreeHeapBytes() : uint32_t
+        + GetLargestFreeBlockBytes() : uint32_t
+        + GetPlatformInfo() : PlatformInfo
     }
 
     class WindowsRtos
@@ -91,6 +99,10 @@ package "RTOS" as RtosPackage
             void* param = nullptr) : RtosTask* 
         + CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue*
+        + GetFreeHeapBytes() : uint32_t
+        + GetMinimumFreeHeapBytes() : uint32_t
+        + GetLargestFreeBlockBytes() : uint32_t
+        + GetPlatformInfo() : PlatformInfo
     }
 
     EspRtos -u-|> Rtos
@@ -142,6 +154,7 @@ package "RTOS Task Package" as RtosTaskPackage
         + virtual Start()
         + virtual DelayTask(uint32_t ms) : bool
         + virtual GetTaskTickCount() : uint32_t
+        + GetStackFreeBytes() : uint32_t
         + virtual CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue* 
     }
@@ -152,6 +165,7 @@ package "RTOS Task Package" as RtosTaskPackage
         + Start()
         + DelayTask(uint32_t ms) : bool
         + GetTaskTickCount() : uint32_t
+        + GetStackFreeBytes() : uint32_t
         + CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue* 
     }
@@ -162,6 +176,7 @@ package "RTOS Task Package" as RtosTaskPackage
         + Start()
         + DelayTask(uint32_t ms) : bool
         + GetTaskTickCount() : uint32_t
+        + GetStackFreeBytes() : uint32_t
         + CreateQueue(uint32_t queueLength, 
             uint32_t itemSize) : RtosQueue* 
     }
@@ -316,9 +331,9 @@ package "UART Package" as UartPackage
         + Uart() = default;
         + ~Uart() = default;
         + Initialize(
-            uint32_t baudRate, \n uint16_t rxBufferSize, \n uint16_t txBufferSize) <<pure virtual>>
+            uint8_t port, \n uint8_t txPin, \n uint8_t rxPin, \n uint32_t baudRate, \n uint16_t rxBufferSize, \n uint16_t txBufferSize) <<pure virtual>>
         + Send(
-            const char* data, \n const uint16_t length) <<pure_virtual>>
+            uint8_t port, \n std::span<const std::byte> data) <<pure_virtual>>
     }
     
     class EspUart
@@ -326,9 +341,9 @@ package "UART Package" as UartPackage
         + EspUart()
         + ~EspUart()
         + Initialize(
-            uint32_t baudRate, \n uint16_t rxBufferSize, \n uint16_t txBufferSize)
+            uint8_t port, \n uint8_t txPin, \n uint8_t rxPin, \n uint32_t baudRate, \n uint16_t rxBufferSize, \n uint16_t txBufferSize)
         + Send(
-            const char* data, \n const uint16_t length)
+            uint8_t port, \n std::span<const std::byte> data)
     }
 
     class WindowsUart

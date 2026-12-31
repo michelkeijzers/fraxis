@@ -33,6 +33,8 @@ namespace M81::RtosTask
 
         uint32_t GetTaskTickCount() override;
 
+        uint32_t GetStackFreeBytes() override;
+
     private:
         TaskFunction_t _taskFunction;
 

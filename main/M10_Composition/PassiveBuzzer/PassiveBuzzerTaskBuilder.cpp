@@ -7,6 +7,7 @@
 #include "../../M00_System/DeviceSettings.hpp"
 using M00::DeviceSettings;
 #include "../../M00_System/Tasks/PassiveBuzzerTask.hpp"
+#include "../../M00_System/WatchDog.hpp"
 #include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
@@ -87,5 +88,17 @@ namespace M10::PassiveBuzzer
                                    &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            {
+                "BUZ",
+                static_cast<uint16_t>(
+                    M30::PassiveBuzzer::PassiveBuzzerQueue::
+                        MESSAGE_QUEUE_LENGTH)
+            }
+        };
+        watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::PassiveBuzzerTask,
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
     }
 } // namespace M10::PassiveBuzzer

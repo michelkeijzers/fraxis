@@ -4,6 +4,19 @@
 
 Design of the UART protocol between Main and Sub.
 
+## Links
+
+The main ESP32-S3 uses two UART links at the same time:
+
+| Link | Port | TX | RX | Goes to |
+| -- | -- | -- | -- | -- |
+| PC diagnostics | UART0 | GPIO43 | GPIO44 | Dev board USB-UART bridge (USB cable to the PC) |
+| Sub ESP | UART1 | GPIO47 | GPIO48 | Edge pads J49 (TX) and J48 (RX) |
+
+The PC link carries diagnostics data and is separate from the Main to Sub protocol below.
+
+The firmware starts UART0 with the port and pin settings in `DeviceSettings` and sends diagnostics messages as printable text lines (see [Diagnostics](Diagnostics.md) and [Diagnostics Messages](DiagnosticsMessages.md)). `sdkconfig.defaults` keeps the ESP-IDF console on UART0 at 921600 baud, so one USB cable on the USB-UART bridge carries both the console text and the diagnostics lines. Each diagnostics line starts with `#` and has a type letter (`T`, `U`, `K`, `M`, `Q`, `S`, `Y`). Console text never looks like a diagnostics line, and the parser ignores it. The Sub link below uses its own command IDs.
+
 ## Design
 
 Instead of sending 30 or 60 fps WS data, the rendering is done on the Sub ESP. 

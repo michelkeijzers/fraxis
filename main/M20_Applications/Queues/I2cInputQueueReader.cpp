@@ -6,6 +6,7 @@
 #include "I2cInputQueueReader.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
+#include "../../M90_Utilities/Time/ITimeUtilities.hpp"
 #include "../ApplicationsManager.hpp"
 
 namespace M20::Queues
@@ -14,10 +15,12 @@ namespace M20::Queues
         M90::Assert::IAssert& assert, M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
         M30::I2c::I2cInputQueue& i2cInputQueue,
-        ApplicationsManager& applicationsManager)
+        ApplicationsManager& applicationsManager,
+        M90::Time::ITimeUtilities& timeUtilities)
     :
         M30::QueueProcessor(assert, log, stringUtilities),
-        _applicationsManager(applicationsManager)
+        _applicationsManager(applicationsManager),
+        _timeUtilities(timeUtilities)
     {
         SetQueue(i2cInputQueue);
     }
@@ -36,19 +39,11 @@ namespace M20::Queues
         {
             switch (message.type)
             {
-            case M30::I2c::I2cInputQueue::Message::EType::JoystickDirection:
-                _applicationsManager.OnJoystickDirectionChanged(
-                    message.joystickDirection.id,
-                    message.joystickDirection.direction);
-                break;
-
-            case M30::I2c::I2cInputQueue::Message::EType::JoystickButton:
-                _applicationsManager.OnJoystickButtonChanged(
-                    message.joystickButton.id, message.joystickButton.pressed);
-                break;
-
-            case M30::I2c::I2cInputQueue::Message::EType::SystemButton:
-                _applicationsManager.OnSystemButtonChanged(message.systemButton.pressed);
+            case M30::I2c::I2cInputQueue::Message::EType::PhysicalInput:
+                _applicationsManager.HandlePhysicalInput(
+                    message.physicalInput.id,
+                    message.physicalInput.pressed,
+                    _timeUtilities.GetCurrentTimeInUs());
                 break;
 
             default:
@@ -58,5 +53,17 @@ namespace M20::Queues
             handled = true;
         }
         return handled;
+    }
+
+    bool I2cInputQueueReader::SetInputSettings(
+        M30::Types::EInputId id,
+        const M20::Inputs::InputSettings& settings)
+    {
+        return _applicationsManager.SetInput(id, settings);
+    }
+
+    void I2cInputQueueReader::Update()
+    {
+        _applicationsManager.UpdateInputs(_timeUtilities.GetCurrentTimeInUs());
     }
 } // namespace M20::Queues

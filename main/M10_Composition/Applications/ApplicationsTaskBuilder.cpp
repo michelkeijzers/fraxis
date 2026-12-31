@@ -9,6 +9,9 @@
 #include "../../M27_Menu/Renderer/StatesRenderer.hpp"
 #include "../../M27_Menu/Renderer/Renderer.hpp"
 #include "../../M27_Menu/States/States.hpp"
+#include "../../M00_System/WatchDog.hpp"
+#include "../../M30_Messages/I2c/I2cInputQueue.hpp"
+#include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "ApplicationsContext.hpp"
@@ -137,7 +140,8 @@ namespace M10::Applications
             watchDog,
             assert,
             log,
-            stringUtilities));
+            stringUtilities,
+            timeUtilities));
 
         std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
             rtosService.CreateTask(
@@ -145,5 +149,21 @@ namespace M10::Applications
                 TASK_PRIORITY, TASK_CORE, &(applicationsContext.GetTask()));
 
         applicationsContext.GetTask().SetRtosTask(std::move(rtosTask));
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            {
+                "I2CI",
+                static_cast<uint16_t>(
+                    M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH)
+            },
+            {
+                "SPII",
+                static_cast<uint16_t>(
+                    M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH)
+            }
+        };
+        watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::ApplicationsTask,
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
     }
 } // namespace M10::Applications

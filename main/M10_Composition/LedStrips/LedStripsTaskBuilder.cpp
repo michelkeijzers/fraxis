@@ -7,6 +7,7 @@
 #include "../../M00_System/DeviceSettings.hpp"
 using M00::DeviceSettings;
 #include "../../M00_System/Tasks/LedStripsTask.hpp"
+#include "../../M00_System/WatchDog.hpp"
 #include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsDomainModel.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
@@ -129,5 +130,16 @@ namespace M10::LedStrips
                 TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            {
+                "LED",
+                static_cast<uint16_t>(
+                    M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH)
+            }
+        };
+        watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::LedStripsTask,
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
     }
 } // namespace M10::LedStrips

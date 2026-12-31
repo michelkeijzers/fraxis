@@ -184,6 +184,10 @@
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscore.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IEventListener.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\InputManager.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\InputProfiles.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\JoystickDirectionResolver.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IoStates\IoStates.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IoStates\JoystickState.cpp" />
@@ -225,6 +229,7 @@
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.cpp" />
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\PhysicalInputs.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Led.cpp" />
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\SystemButton.cpp" />
@@ -361,6 +366,7 @@
     <ClCompile Include="M21_Games\Pong\PongTests.cpp" />
     <ClCompile Include="M24_Utilities\AutoRun\AutoRunTests.cpp" />
     <ClCompile Include="M27_Menu\MenuApplicationTests.cpp" />
+    <ClCompile Include="M27_Menu\MenuFlowTests.cpp" />
     <ClCompile Include="M27_Menu\Renderer\RendererTests.cpp" />
     <ClCompile Include="M27_Menu\Renderer\StatesRendererTests.cpp" />
     <ClCompile Include="M27_Menu\States\ApplicationModesStatesTests.cpp" />
@@ -505,6 +511,11 @@
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\InputManager.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\InputProfiles.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\InputTypes.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\JoystickDirectionResolver.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\IoStates.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\JoystickState.hpp" />
@@ -550,12 +561,11 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTimeDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPinsDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ILed.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.hpp" />
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\PhysicalInputs.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\Led.hpp" />
@@ -731,6 +741,7 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

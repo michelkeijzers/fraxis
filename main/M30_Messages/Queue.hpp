@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <atomic>
+#include <cstdint>
 #include <memory>
 
 namespace M81::RtosQueue
@@ -37,7 +39,13 @@ namespace M30
 
         M81::RtosQueue::IRtosQueue& GetRtosQueue();
 
+        void CountDroppedMessage();
+
+        [[nodiscard]] uint32_t GetDroppedMessageCount() const;
+
     private:
         M81::RtosQueue::IRtosQueue& _rtosQueue;
+
+        std::atomic<uint32_t> _droppedMessageCount;
     };
 }

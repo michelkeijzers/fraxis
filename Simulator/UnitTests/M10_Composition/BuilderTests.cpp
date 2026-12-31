@@ -13,6 +13,11 @@
 #include "../../../main/M80_Services/SpiService/WindowsSpiService.hpp"
 #include "../../../main/M80_Services/UartService/WindowsUartService.hpp"
 #include "../../../main/M81_RtosServices/RtosService/WindowsRtosService.hpp"
+#include "../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
+#include "../../../main/M00_System/WatchDog.hpp"
+#include <map>
+#include <string>
+#include <vector>
 
 namespace M10::CompositionTests
 {
@@ -71,6 +76,78 @@ namespace M10::CompositionTests
             dynamic_cast<M80::PwmService::WindowsPwmService*>(
                 &services.GetPwm()),
             nullptr);
+    }
+
+    TEST(WindowsBuilderTest, BuildRegistersBootInfoForEachTaskAndSendsAll)
+    {
+        M10::WindowsBuilder builder;
+
+        builder.Build();
+
+        M10::Context& context = builder.GetContext();
+        auto& rtosQueue =
+            context.GetDiagnosticsContext().GetQueue().GetRtosQueue();
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+        Message message{};
+        int buildInfoCount = 0;
+        while (rtosQueue.Receive(&message, 0))
+        {
+            if (message.type == Message::EType::Info)
+            {
+                ++buildInfoCount;
+            }
+        }
+        EXPECT_EQ(buildInfoCount, 0);
+
+        context.GetDiagnosticsContext().GetWatchDog().SendRegisteredTaskInfo();
+
+        std::map<int, std::map<std::string, std::vector<std::string>>> facts;
+        int infoCount = 0;
+        while (rtosQueue.Receive(&message, 0))
+        {
+            if (message.type != Message::EType::Info)
+            {
+                continue;
+            }
+            ++infoCount;
+            facts[static_cast<int>(message.info.header.taskId)][
+                message.info.key.data()].push_back(message.info.value.data());
+        }
+
+        auto expectTask = [&facts](
+            M30::Types::ETaskId taskId,
+            const std::string& stackTotal,
+            const std::vector<std::string>& queues)
+        {
+            const auto& task = facts[static_cast<int>(taskId)];
+            ASSERT_EQ(task.at("priority"), std::vector<std::string>{ "3" });
+            ASSERT_EQ(task.at("core"), std::vector<std::string>{ "1" });
+            ASSERT_EQ(task.at("stackTotal"),
+                std::vector<std::string>{ stackTotal });
+            ASSERT_EQ(task.at("queue"), queues);
+        };
+
+        expectTask(
+            M30::Types::ETaskId::ApplicationsTask, "16384",
+            { "I2CI,25", "SPII,25" });
+        expectTask(
+            M30::Types::ETaskId::DiagnosticsTask, "4096", { "DIAG,64" });
+        expectTask(
+            M30::Types::ETaskId::I2cTask, "4096", { "I2CO,100" });
+        expectTask(
+            M30::Types::ETaskId::LedStripsTask, "4096", { "LED,1000" });
+        expectTask(
+            M30::Types::ETaskId::PassiveBuzzerTask, "4096", { "BUZ,10" });
+        expectTask(
+            M30::Types::ETaskId::SevenSegmentsDisplaysTask, "4096",
+            { "SEG,100" });
+        expectTask(
+            M30::Types::ETaskId::SpiTask, "4096", { "SPIO,100" });
+        EXPECT_EQ(infoCount, 29);
+        EXPECT_EQ(facts.size(), 7u);
+        EXPECT_EQ(
+            context.GetDiagnosticsContext().GetQueue().GetDroppedMessageCount(),
+            0u);
     }
 
     TEST(WindowsBuilderTest, BuildPopulatesSubContexts)

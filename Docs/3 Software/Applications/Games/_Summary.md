@@ -172,16 +172,16 @@
 
 ## Ideas
 
-### 1. Checkers (Dammen) on a $5 \times 20$ Board
-* **Concept:** A custom variant of checkers adapted to fit the dimensions of your WS2812B LED strips ($5$ rows wide).
-* **Gameplay:** Players use the Atari 2600 or Arduino joysticks to navigate pieces across the $5 \times 20$ grid, moving lengthwise across the board. TM1637 and LCD displays track turns, captured pieces, and timers.
+### 1. Checkers (Dammen) on a 5 × 20 Board
+* **Concept:** A custom variant of checkers adapted to fit the dimensions of your WS2812B LED strips (5 rows wide).
+* **Gameplay:** Players use the Atari 2600 or Arduino joysticks to navigate pieces across the 5 × 20 grid, moving lengthwise across the board. TM1637 and LCD displays track turns, captured pieces, and timers.
 
 ### 2. Ludo (Mens erger je niet) on a Matrix
 * **Concept:** A classic multi-player board game adapted for a matrix layout.
-* **Gameplay:** Supports 4 players on a $5 \times 72$ pixel layout. Players use joysticks to roll dice virtually and move their pawns across the long LED strip track.
+* **Gameplay:** Supports 4 players on a 5 × 72 pixel layout. Players use joysticks to roll dice virtually and move their pawns across the long LED strip track.
 
 ### 3. Go (Scrolling Viewport Variant)
-* **Concept:** Traditional Go ($13 \times 13$ or $19 \times 19$) played using a localized scrolling "viewport" (such as $5 \times 13$ or $5 \times 19$) on the narrow $5 \times 72$ physical matrix.
+* **Concept:** Traditional Go (13 × 13 or 19 × 19) played using a localized scrolling "viewport" (such as 5 × 13 or 5 × 19) on the narrow 5 × 72 physical matrix.
 * **Gameplay:** Players scroll their camera perspective across the larger virtual board using joysticks, introducing a tactical "Fog of War" exploration element to the game.
 
 ### 4. Gomoku / Pente (Five-in-a-Row)
@@ -189,10 +189,10 @@
 
 ### 5. Tron Light Cycles
 * **Concept:** Fast-paced arcade action where players drive light cycles leaving a trailing pixel path behind them.
-* **Gameplay:** Perfect for a $5 \times 72$ horizontal layout, where hitting a wall or a light trail results in instant elimination.
+* **Gameplay:** Perfect for a 5 × 72 horizontal layout, where hitting a wall or a light trail results in instant elimination.
 
 ### 6. Side-Scrolling Space Shooter
-* **Concept:** A retro arcade shooter where your ship moves vertically on the left side of the $5 \times 72$ matrix while enemies and asteroids approach from the right.
+* **Concept:** A retro arcade shooter where your ship moves vertically on the left side of the 5 × 72 matrix while enemies and asteroids approach from the right.
 
 ### 7. Line-Runner / Copter Game
 * **Concept:** An endurance reflex game where you guide a single pixel through a scrolling cave or tunnel, avoiding upper and lower boundaries.
@@ -282,7 +282,7 @@
 * **Concept:** Repeat back increasingly complex color and audio tone light sequences flashed across matrix quadrants.
 
 ### 36. Connect Four LED
-* **Concept:** Drop colored tokens into a $5 \times 7$ or larger vertical grid, aiming to align 4 consecutive matching pixels vertically, horizontally, or diagonally.
+* **Concept:** Drop colored tokens into a 5 × 7 or larger vertical grid, aiming to align 4 consecutive matching pixels vertically, horizontally, or diagonally.
 
 ### 37. Elevator Action Escape
 * **Concept:** Infiltrate a multi-story building using elevators and stairwells while dodging enemy guards and retrieving secret documents.

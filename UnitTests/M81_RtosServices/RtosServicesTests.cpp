@@ -68,6 +68,26 @@ namespace
         {
             return nullptr;
         }
+
+        uint32_t GetFreeHeapBytes() override
+        {
+            return 0;
+        }
+
+        uint32_t GetMinimumFreeHeapBytes() override
+        {
+            return 0;
+        }
+
+        uint32_t GetLargestFreeBlockBytes() override
+        {
+            return 0;
+        }
+
+        PlatformInfo GetPlatformInfo() override
+        {
+            return { "Test", "Unknown", "test", 0u };
+        }
     };
 
     class TestRtosTask final : public M81::RtosTask::RtosTask
@@ -85,6 +105,11 @@ namespace
         }
 
         [[nodiscard]] uint32_t GetTaskTickCount() override
+        {
+            return 0;
+        }
+
+        [[nodiscard]] uint32_t GetStackFreeBytes() override
         {
             return 0;
         }

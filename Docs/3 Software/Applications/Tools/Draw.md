@@ -2,7 +2,7 @@
 
 ## Background
 
-Draw is a pixel-art creation utility designed for low-resolution matrix displays ($5 \times 72$ horizontal playfield or $16 \times 16$ square matrix). It allows creators to paint, edit, and store visual artwork using two joysticks for intuitive canvas navigation and color manipulation. A secondary LCD2004 display provides real-time tool information, canvas metrics, and storage management menus.
+Draw is a pixel-art creation utility designed for low-resolution matrix displays (5 × 72 horizontal playfield or 16 × 16 square matrix). It allows creators to paint, edit, and store visual artwork using two joysticks for intuitive canvas navigation and color manipulation. A secondary LCD2004 display provides real-time tool information, canvas metrics, and storage management menus.
 
 ## ALTERNATIVE NAMES
 
@@ -17,13 +17,13 @@ Draw is a pixel-art creation utility designed for low-resolution matrix displays
 
 ## ORIENTATION
 
-Both ($5 \times 72$ or $16 \times 16$)
+Both (5 × 72 or 16 × 16)
 
 ## HARDWARE INTERFACE
 
 ### Displays
 
-* **Main LED Matrix ($5 \times 72$ or $16 \times 16$):** Displays the active canvas, active cursor position, and visual feedback.
+* **Main LED Matrix (5 × 72 or 16 × 16):** Displays the active canvas, active cursor position, and visual feedback.
 * **LCD2004 (20x4 Character Display):** Displays application status, active tool settings, color values, file navigation, and confirmation prompts.
 
 ### Dual Joystick Controls
@@ -81,7 +81,7 @@ The LCD2004 screen acts as the primary control center and menu system during edi
 
 * **Line 1:** Active tool name and parameters (e.g., Pencil, Eraser, Fill).
 * **Line 2:** Active color name and RGB values.
-* **Line 3:** Current cursor coordinates ($X, Y$).
+* **Line 3:** Current cursor coordinates (X, Y).
 * **Line 4:** Contextual button hints and action feedback.
 
 ---

@@ -21,7 +21,10 @@
 #include "../../../main/M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../../main/M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../../main/M81_RtosServices/RtosTask/IRtosTask.hpp"
+#include "../M00_System/M00TestDoubles.hpp"
+#include <chrono>
 #include <memory>
+#include <string>
 
 namespace M20::ApplicationsTaskTests
 {
@@ -44,10 +47,44 @@ namespace M20::ApplicationsTaskTests
         }
 
         uint32_t GetTaskTickCount() override { return 0; }
+        uint32_t GetStackFreeBytes() override { return 0; }
 
         int startCalls = 0;
         int delayCalls = 0;
         uint32_t lastDelayUs = 0;
+    };
+
+    class AdvanceTimeOnDelayRtosTask final : public M81::RtosTask::IRtosTask
+    {
+    public:
+        explicit AdvanceTimeOnDelayRtosTask(
+            M27::MenuTests::TestTimeUtilities& time)
+        :
+            _time(time)
+        {
+        }
+
+        void Start() override { ++startCalls; }
+
+        bool DelayTask(uint32_t) override
+        {
+            ++delayCalls;
+            _time.Advance(std::chrono::milliseconds(5));
+            if (delayCalls >= 2)
+            {
+                throw StopRunLoop{};
+            }
+            return true;
+        }
+
+        uint32_t GetTaskTickCount() override { return 0; }
+        uint32_t GetStackFreeBytes() override { return 0; }
+
+        int startCalls = 0;
+        int delayCalls = 0;
+
+    private:
+        M27::MenuTests::TestTimeUtilities& _time;
     };
 
     struct ApplicationsTaskFixture
@@ -56,7 +93,8 @@ namespace M20::ApplicationsTaskTests
         :
             diagnosticsManager(
                 applications.sendFixture.assertion,
-                applications.sendFixture.strings),
+                applications.sendFixture.strings,
+                diagnosticsUart),
             diagnosticsWriter(
                 diagnosticsQueue,
                 applications.sendFixture.assertion,
@@ -79,7 +117,8 @@ namespace M20::ApplicationsTaskTests
                 watchDog,
                 applications.sendFixture.assertion,
                 applications.sendFixture.log,
-                applications.sendFixture.strings)
+                applications.sendFixture.strings,
+                applications.time)
         {
         }
 
@@ -109,6 +148,7 @@ namespace M20::ApplicationsTaskTests
             diagnosticsMessages;
         M30::Diagnostics::DiagnosticsQueue diagnosticsQueue{
             diagnosticsMessages };
+        M00::UnitTests::RecordingUartService diagnosticsUart;
         M00::DiagnosticsManager diagnosticsManager;
         M00::Queues::DiagnosticsQueueWriter diagnosticsWriter;
         M00::WatchDog watchDog;
@@ -139,7 +179,7 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(fixture.applications.menu.startCalls, 1);
     }
 
-    TEST(ApplicationsTaskTest, RunRestoresNvsHandlesInputAndSendsHeartBeat)
+    TEST(ApplicationsTaskTest, RunRestoresNvsHandlesPhysicalInputAndSendsHeartBeat)
     {
         using M20::Nvs::NvsApplicationsInfo;
         using M20::Nvs::NvsSettings;
@@ -154,10 +194,10 @@ namespace M20::ApplicationsTaskTests
 
         M30::I2c::I2cInputQueue::Message inputMessage{};
         inputMessage.type =
-            M30::I2c::I2cInputQueue::Message::EType::JoystickDirection;
-        inputMessage.joystickDirection.id = M30::Types::EJoystickId::Player1;
-        inputMessage.joystickDirection.direction =
-            M30::Types::EJoystickDirection::Up;
+            M30::I2c::I2cInputQueue::Message::EType::PhysicalInput;
+        inputMessage.physicalInput.id =
+            M30::Types::EInputId::Player1JoystickUp;
+        inputMessage.physicalInput.pressed = true;
         fixture.i2cInputMessages.PushReceived(inputMessage);
 
         auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
@@ -180,18 +220,28 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(nvs.namespaces.size(), 2U);
         EXPECT_EQ(nvs.namespaces[0], NvsSettings::NAMESPACE);
         EXPECT_EQ(nvs.namespaces[1], NvsApplicationsInfo::NAMESPACE);
-        EXPECT_EQ(nvs.closeCalls, 2);
+        EXPECT_EQ(nvs.closeCalls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 2);
         EXPECT_EQ(nvs.writeBlobCalls, 3);
 
         EXPECT_EQ(fixture.i2cInputMessages.receiveCalls, 2);
         EXPECT_EQ(fixture.spiInputMessages.receiveCalls, 1);
-        EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 1);
-        EXPECT_TRUE(fixture.applications.menu.lastJoystickDirection ==
-            M30::Types::EJoystickDirection::Up);
         EXPECT_EQ(fixture.applications.menu.tickCalls, 1);
 
-        ASSERT_EQ(fixture.diagnosticsMessages.sent.size(), 1U);
-        const auto& heartbeat = fixture.diagnosticsMessages.sent[0];
+        ASSERT_EQ(fixture.diagnosticsMessages.sent.size(), 2U);
+        const auto& applicationData = fixture.diagnosticsMessages.sent[0];
+        EXPECT_TRUE(applicationData.type ==
+            M30::Diagnostics::DiagnosticsQueue::Message::EType::ApplicationData);
+        EXPECT_TRUE(applicationData.applicationData.header.taskId ==
+            M30::Types::ETaskId::ApplicationsTask);
+        EXPECT_EQ(applicationData.applicationData.header.timeStamp.count(), 0);
+        EXPECT_EQ(std::string(applicationData.applicationData.appName.data()),
+            "Menu");
+        EXPECT_TRUE(applicationData.applicationData.state ==
+            M30::Types::EApplicationState::Idle);
+        EXPECT_EQ(applicationData.applicationData.timeInStateMs, 0U);
+
+        const auto& heartbeat = fixture.diagnosticsMessages.sent[1];
         EXPECT_TRUE(heartbeat.type ==
             M30::Diagnostics::DiagnosticsQueue::Message::EType::HeartBeat);
         EXPECT_TRUE(heartbeat.heartBeat.header.taskId ==
@@ -200,6 +250,30 @@ namespace M20::ApplicationsTaskTests
 
         EXPECT_EQ(rtosTaskPtr->delayCalls, 1);
         EXPECT_EQ(rtosTaskPtr->lastDelayUs, 1U);
+    }
+
+    TEST(ApplicationsTaskTest, RunUpdatesInputTimersEachLoop)
+    {
+        ApplicationsTaskFixture fixture;
+        M30::I2c::I2cInputQueue::Message inputMessage{};
+        inputMessage.type =
+            M30::I2c::I2cInputQueue::Message::EType::PhysicalInput;
+        inputMessage.physicalInput.id =
+            M30::Types::EInputId::Player1JoystickButton;
+        inputMessage.physicalInput.pressed = true;
+        fixture.i2cInputMessages.PushReceived(inputMessage);
+
+        auto rtosTask = std::make_unique<AdvanceTimeOnDelayRtosTask>(
+            fixture.applications.time);
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        EXPECT_THROW(fixture.task.Run(), StopRunLoop);
+
+        EXPECT_EQ(fixture.applications.menu.inputEventCalls, 1);
+        EXPECT_TRUE(fixture.applications.menu.lastInputEvent ==
+            M20::Inputs::EInputEvent::Pressed);
+        EXPECT_TRUE(fixture.applications.menu.lastInputId ==
+            M30::Types::EInputId::Player1JoystickButton);
     }
 
     TEST(ApplicationsTaskTest, RunReplacesInvalidNvsMenuValuesWithDefaults)

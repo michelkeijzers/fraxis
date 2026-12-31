@@ -160,6 +160,7 @@ namespace M10
             log,
             stringUtilities, 
             timeUtilities,
+            GetContext().GetServices().GetUart(),
             GetWatchDogRecoveryAction());
 
         I2cTaskBuilder i2cTaskBuilder;

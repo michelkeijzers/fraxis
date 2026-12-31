@@ -9498,19 +9498,19 @@
 	(libraries
 		(library
 			(logical "74xx")
-			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_sym")
 		)
 		(library
 			(logical "Connector")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
 		)
 		(library
 			(logical "Connector_Generic")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
 		)
 		(library
 			(logical "Device")
-			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_symdir")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
 		)
 		(library
 			(logical "ESP32_S3_DevKit_New")
@@ -9632,8 +9632,8 @@
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "15")
-				(pinfunction "Pin_15_15")
+				(pin "9")
+				(pinfunction "Pin_9_9")
 				(pintype "passive")
 			)
 			(node
@@ -9696,8 +9696,8 @@
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "13")
-				(pinfunction "Pin_13_13")
+				(pin "10")
+				(pinfunction "Pin_10_10")
 				(pintype "passive")
 			)
 			(node
@@ -10734,8 +10734,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "10")
-				(pinfunction "Pin_10_10")
+				(pin "13")
+				(pinfunction "Pin_13_13")
 				(pintype "passive")
 			)
 			(node
@@ -10944,8 +10944,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "9")
-				(pinfunction "Pin_9_9")
+				(pin "15")
+				(pinfunction "Pin_15_15")
 				(pintype "passive")
 			)
 			(node

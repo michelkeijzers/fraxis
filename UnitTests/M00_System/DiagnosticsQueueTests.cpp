@@ -13,8 +13,10 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstring>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace
@@ -34,11 +36,53 @@ namespace
         M00::Queues::DiagnosticsQueueWriter writer{
             queue, assertMock, logMock, stringUtilities };
         ut::MockTimeUtilities time;
-        M00::DiagnosticsManager manager{ assertMock, stringUtilities };
+        ut::MockUartService uart;
+        M00::DiagnosticsManager manager{ assertMock, stringUtilities, uart };
         M00::WatchDog watchDog{ manager, writer, time };
         M00::Queues::DiagnosticsQueueReader reader{
             queue, watchDog, manager, assertMock, logMock, stringUtilities };
     };
+
+    std::string LineToString(const std::vector<std::byte>& data)
+    {
+        std::string result(data.size(), '\0');
+        if (!data.empty())
+        {
+            std::memcpy(result.data(), data.data(), data.size());
+        }
+        return result;
+    }
+
+    std::vector<std::string> SentLogTexts(const ut::MockUartService& uart)
+    {
+        std::vector<std::string> texts;
+        for (const std::vector<std::byte>& data : uart.sentData)
+        {
+            const std::string line = LineToString(data);
+            if (line.rfind("#T|", 0) != 0)
+            {
+                continue;
+            }
+            bool valid = true;
+            size_t position = 0u;
+            for (int field = 0; field < 5; ++field)
+            {
+                const size_t separator = line.find('|', position);
+                if (separator == std::string::npos)
+                {
+                    valid = false;
+                    break;
+                }
+                position = separator + 1u;
+            }
+            if (!valid || (line.size() < position + 4u))
+            {
+                continue;
+            }
+            texts.push_back(line.substr(position, line.size() - position - 4u));
+        }
+        return texts;
+    }
 
     Message MakeLogEntryMessage(
         ETaskId taskId,
@@ -69,18 +113,18 @@ namespace
         CHECK(message.heartBeat.header.timeStamp == microseconds{ 1'234 });
     }
 
-    TEST(M00DiagnosticsQueueWriter, SendTaskDataSendsTaskDataMessage)
+    TEST(M00DiagnosticsQueueWriter, SendStackDataSendsStackDataMessage)
     {
         DiagnosticsQueueFixture fixture;
 
-        fixture.writer.SendTaskData(ETaskId::SpiTask, microseconds{ 2'345 }, 4096);
+        fixture.writer.SendStackData(ETaskId::SpiTask, microseconds{ 2'345 }, 4096);
 
         CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
         const Message& message = fixture.rtosQueue.sent.back();
-        CHECK(message.type == Message::EType::TaskData);
-        CHECK(message.taskData.header.taskId == ETaskId::SpiTask);
-        CHECK(message.taskData.header.timeStamp == microseconds{ 2'345 });
-        CHECK_EQ(message.taskData.stackSize, 4096u);
+        CHECK(message.type == Message::EType::StackData);
+        CHECK(message.stackData.header.taskId == ETaskId::SpiTask);
+        CHECK(message.stackData.header.timeStamp == microseconds{ 2'345 });
+        CHECK_EQ(message.stackData.freeBytes, 4096u);
     }
 
     TEST(M00DiagnosticsQueueWriter, SendLogEntryCopiesShortText)
@@ -153,13 +197,91 @@ namespace
         CHECK_EQ(fixture.assertMock.failCalls, 0);
     }
 
+    TEST(M00DiagnosticsQueueWriter, SendMemoryDataSendsMemoryDataMessage)
+    {
+        DiagnosticsQueueFixture fixture;
+
+        fixture.writer.SendMemoryData(
+            ETaskId::System, microseconds{ 2'345 }, 1000, 900, 500);
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+        const Message& message = fixture.rtosQueue.sent.back();
+        CHECK(message.type == Message::EType::MemoryData);
+        CHECK(message.memoryData.header.taskId == ETaskId::System);
+        CHECK(message.memoryData.header.timeStamp == microseconds{ 2'345 });
+        CHECK_EQ(message.memoryData.heapFree, 1000u);
+        CHECK_EQ(message.memoryData.heapMinFree, 900u);
+        CHECK_EQ(message.memoryData.largestFreeBlock, 500u);
+    }
+
+    TEST(M00DiagnosticsQueueWriter, SendQueueDataCopiesQueueNameAndTruncates)
+    {
+        DiagnosticsQueueFixture fixture;
+
+        fixture.writer.SendQueueData(
+            ETaskId::DiagnosticsTask, microseconds{ 1'000 },
+            "DIAGNOSTICS", 3, 64, 2);
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+        const Message& message = fixture.rtosQueue.sent.back();
+        CHECK(message.type == Message::EType::QueueData);
+        CHECK(message.queueData.header.taskId == ETaskId::DiagnosticsTask);
+        CHECK(message.queueData.header.timeStamp == microseconds{ 1'000 });
+        CHECK_EQ(static_cast<int>(message.queueData.filled), 3);
+        CHECK_EQ(static_cast<int>(message.queueData.capacity), 64);
+        CHECK_EQ(message.queueData.dropped, 2u);
+        CHECK(std::string_view(message.queueData.queueName.data()) == "DIAG");
+        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 1u);
+        CHECK(fixture.stringUtilities.copiedTexts[0] == "DIAG");
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
+    }
+
+    TEST(M00DiagnosticsQueueWriter, SendApplicationDataCopiesAppName)
+    {
+        DiagnosticsQueueFixture fixture;
+
+        fixture.writer.SendApplicationData(
+            ETaskId::ApplicationsTask, microseconds{ 1'000 },
+            "Pong", M30::Types::EApplicationState::Running, 5600);
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+        const Message& message = fixture.rtosQueue.sent.back();
+        CHECK(message.type == Message::EType::ApplicationData);
+        CHECK(message.applicationData.header.taskId == ETaskId::ApplicationsTask);
+        CHECK(message.applicationData.header.timeStamp == microseconds{ 1'000 });
+        CHECK(std::string_view(message.applicationData.appName.data()) == "Pong");
+        CHECK_EQ(message.applicationData.timeInStateMs, 5600u);
+        CHECK(message.applicationData.state ==
+            M30::Types::EApplicationState::Running);
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
+    }
+
+    TEST(M00DiagnosticsQueueWriter, SendInfoCopiesKeyAndValueAndTruncates)
+    {
+        DiagnosticsQueueFixture fixture;
+
+        fixture.writer.SendInfo(
+            ETaskId::System, microseconds{ 0 },
+            "key_that_is_too_long", "value_that_is_longer_than_23_chars");
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+        const Message& message = fixture.rtosQueue.sent.back();
+        CHECK(message.type == Message::EType::Info);
+        CHECK(message.info.header.taskId == ETaskId::System);
+        CHECK(message.info.header.timeStamp == microseconds{ 0 });
+        CHECK(std::string_view(message.info.key.data()) == "key_that_is_too");
+        CHECK(std::string_view(message.info.value.data()) ==
+            "value_that_is_longer_th");
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
+    }
+
     TEST(M00DiagnosticsQueueWriter, CountsDroppedMessagesWhenQueueIsFull)
     {
         DiagnosticsQueueFixture fixture;
         fixture.rtosQueue.sendResult = false;
 
         fixture.writer.SendHeartBeat(ETaskId::I2cTask, microseconds{ 1'000 });
-        fixture.writer.SendTaskData(ETaskId::SpiTask, microseconds{ 2'000 }, 2048);
+        fixture.writer.SendStackData(ETaskId::SpiTask, microseconds{ 2'000 }, 2048);
         fixture.writer.SendLogEntry(
             ETaskId::DiagnosticsTask, microseconds{ 3'000 },
             ELogLevel::Warning, "dropped");
@@ -188,21 +310,22 @@ namespace
 
         CHECK_EQ(fixture.assertMock.isNotNullptrCalls, 1);
         CHECK(fixture.assertMock.lastVariableName == "text");
-        CHECK_EQ(fixture.stringUtilities.copyToBufferCalls, 1);
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 1u);
-        CHECK(fixture.stringUtilities.copiedTexts[0] == "Reader log");
-        CHECK_EQ(fixture.stringUtilities.copiedBufferSizes[0], 255u);
         CHECK_EQ(fixture.assertMock.failCalls, 0);
+        CHECK_EQ(fixture.stringUtilities.copyToBufferCalls, 0);
+        CHECK_EQ(fixture.uart.sentData.size(), 1u);
+        const std::vector<std::string> texts = SentLogTexts(fixture.uart);
+        CHECK_EQ(texts.size(), 1u);
+        CHECK(texts[0] == "Reader log");
     }
 
-    TEST(M00DiagnosticsQueueReader, HandleMessageForwardsTaskDataWithoutAssertions)
+    TEST(M00DiagnosticsQueueReader, HandleMessageForwardsStackDataWithoutAssertions)
     {
         DiagnosticsQueueFixture fixture;
         Message message{};
-        message.type = Message::EType::TaskData;
-        message.taskData.header.taskId = ETaskId::I2cTask;
-        message.taskData.header.timeStamp = microseconds{ 6'789 };
-        message.taskData.stackSize = 2048;
+        message.type = Message::EType::StackData;
+        message.stackData.header.taskId = ETaskId::I2cTask;
+        message.stackData.header.timeStamp = microseconds{ 6'789 };
+        message.stackData.freeBytes = 2048;
         fixture.rtosQueue.incoming.push_back(message);
 
         CHECK(fixture.reader.HandleMessage());
@@ -210,6 +333,72 @@ namespace
         CHECK_EQ(fixture.assertMock.isNotNullptrCalls, 0);
         CHECK_EQ(fixture.assertMock.failCalls, 0);
         CHECK_EQ(fixture.stringUtilities.copyToBufferCalls, 0);
+        CHECK_EQ(fixture.uart.sentData.size(), 1u);
+        CHECK(LineToString(fixture.uart.sentData[0]).rfind(
+            "#K|I2C|6|2048*", 0) == 0);
+    }
+
+    TEST(M00DiagnosticsQueueReader, HandleMessageForwardsMemoryQueueApplicationAndInfoMessages)
+    {
+        DiagnosticsQueueFixture fixture;
+
+        {
+            Message message{};
+            message.type = Message::EType::MemoryData;
+            message.memoryData.header.taskId = ETaskId::System;
+            message.memoryData.header.timeStamp = microseconds{ 5'000'000 };
+            message.memoryData.heapFree = 100;
+            message.memoryData.heapMinFree = 90;
+            message.memoryData.largestFreeBlock = 50;
+            fixture.rtosQueue.incoming.push_back(message);
+        }
+        {
+            Message message{};
+            message.type = Message::EType::QueueData;
+            message.queueData.header.taskId = ETaskId::DiagnosticsTask;
+            message.queueData.header.timeStamp = microseconds{ 5'000'000 };
+            std::copy_n("DIAG", 5, message.queueData.queueName.begin());
+            message.queueData.filled = 2;
+            message.queueData.capacity = 64;
+            message.queueData.dropped = 1;
+            fixture.rtosQueue.incoming.push_back(message);
+        }
+        {
+            Message message{};
+            message.type = Message::EType::ApplicationData;
+            message.applicationData.header.taskId = ETaskId::ApplicationsTask;
+            message.applicationData.header.timeStamp = microseconds{ 5'000'000 };
+            std::copy_n("Pong", 5, message.applicationData.appName.begin());
+            message.applicationData.timeInStateMs = 250;
+            message.applicationData.state =
+                M30::Types::EApplicationState::Running;
+            fixture.rtosQueue.incoming.push_back(message);
+        }
+        {
+            Message message{};
+            message.type = Message::EType::Info;
+            message.info.header.taskId = ETaskId::System;
+            message.info.header.timeStamp = microseconds{ 0 };
+            std::copy_n("chip", 5, message.info.key.begin());
+            std::copy_n("ESP32-S3", 9, message.info.value.begin());
+            fixture.rtosQueue.incoming.push_back(message);
+        }
+
+        for (int index = 0; index < 4; ++index)
+        {
+            CHECK(fixture.reader.HandleMessage());
+        }
+
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
+        CHECK_EQ(fixture.uart.sentData.size(), 4u);
+        CHECK(LineToString(fixture.uart.sentData[0]).rfind(
+            "#M|SYS|5000|100|90|50*", 0) == 0);
+        CHECK(LineToString(fixture.uart.sentData[1]).rfind(
+            "#Q|DIAG|5000|DIAG|2|64|1*", 0) == 0);
+        CHECK(LineToString(fixture.uart.sentData[2]).rfind(
+            "#S|APP|5000|Pong|Running|250*", 0) == 0);
+        CHECK(LineToString(fixture.uart.sentData[3]).rfind(
+            "#Y|SYS|0|chip=ESP32-S3*", 0) == 0);
     }
 
     TEST(M00DiagnosticsQueueReader, HandleHeartBeatUpdatesWatchDog)
@@ -226,17 +415,18 @@ namespace
 
         fixture.time.now = microseconds{ 2'000'000 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 6u);
-        for (const std::string& text : fixture.stringUtilities.copiedTexts)
+        std::vector<std::string> texts = SentLogTexts(fixture.uart);
+        CHECK_EQ(texts.size(), 6u);
+        for (const std::string& text : texts)
         {
             CHECK(text != "ApplicationsTask heartbeat timeout");
         }
 
         fixture.time.now = microseconds{ 2'000'001 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 7u);
-        CHECK(fixture.stringUtilities.copiedTexts.back() ==
-            "ApplicationsTask heartbeat timeout");
+        texts = SentLogTexts(fixture.uart);
+        CHECK_EQ(texts.size(), 7u);
+        CHECK(texts.back() == "ApplicationsTask heartbeat timeout");
     }
 
     TEST(M00DiagnosticsQueueReader, HandleUnknownMessageTypeFails)

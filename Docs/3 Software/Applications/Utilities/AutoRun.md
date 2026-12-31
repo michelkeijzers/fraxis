@@ -48,7 +48,7 @@ AutoRun does not feature configurable settings.
 
 | Hardware Output | Driven Component | Verification Objective |
 |---|---|---|
-| LED Matrix | $16 \times 16$ or $5 \times 72$ Array | Pixel activity, row/column drivers, color lines |
+| LED Matrix | 16 × 16 or 5 × 72 Array | Pixel activity, row/column drivers, color lines |
 | Numeric Displays | Score & Time Displays | Bus integrity, segment driver ICs |
 | Discrete Indicators | Dedicated 3mm LEDs | Individual micro-controller GPIO outputs |
 

@@ -40,6 +40,17 @@ namespace
         {
             return nullptr;
         }
+
+        uint32_t GetFreeHeapBytes() override { return 0; }
+
+        uint32_t GetMinimumFreeHeapBytes() override { return 0; }
+
+        uint32_t GetLargestFreeBlockBytes() override { return 0; }
+
+        PlatformInfo GetPlatformInfo() override
+        {
+            return { "Test", "Unknown", "test", 0u };
+        }
     };
 
     class FakeGpioService final : public M80::GpioService::IGpioService
@@ -239,11 +250,12 @@ namespace
     class FakeUartService final : public M80::UartService::IUartService
     {
     public:
-        void Initialize(uint32_t, uint16_t, uint16_t) override
+        void Initialize(
+            uint8_t, uint8_t, uint8_t, uint32_t, uint16_t, uint16_t) override
         {
         }
 
-        void Send(std::span<const std::byte>) override
+        void Send(uint8_t, std::span<const std::byte>) override
         {
         }
     };

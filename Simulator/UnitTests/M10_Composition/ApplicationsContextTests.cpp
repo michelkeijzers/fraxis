@@ -89,7 +89,7 @@ namespace M10::CompositionTests
             *ledStripsQueue, *passiveBuzzerQueue,
             *sevenSegmentsDisplaysQueue, *spiInputQueue, *spiOutputQueue,
             env.nvs, env.watchDog, env.assertion, env.log,
-            env.stringUtilities);
+            env.stringUtilities, env.timeUtilities);
 
         M20::Queues::I2cOutputQueueWriter* i2cOutputQueueWriterPtr =
             i2cOutputQueueWriter.get();

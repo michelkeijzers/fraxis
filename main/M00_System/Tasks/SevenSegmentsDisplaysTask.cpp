@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "SevenSegmentsDisplaysTask.hpp"
+#include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
 #include "../WatchDog.hpp"
@@ -47,6 +48,20 @@ namespace M00::Tasks
 
             _sevenSegmentsDisplaysTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::SevenSegmentsDisplaysTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::SevenSegmentsDisplaysTask,
+                GetRtosTask().GetStackFreeBytes());
+            const M00::WatchDog::QueueData queues[] =
+            {
+                M00::WatchDog::MakeQueueData(
+                    "SEG",
+                    _sevenSegmentsDisplaysQueueReader.GetQueue(),
+                    static_cast<uint16_t>(
+                        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::
+                            MESSAGE_QUEUE_LENGTH))
+            };
+            _watchDog.SendQueueData(
+                M30::Types::ETaskId::SevenSegmentsDisplaysTask, queues);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(

@@ -36,6 +36,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M00_System/DiagnosticsManager.cpp"
     "${MAIN_DIR}/M00_System/Queues/DiagnosticsQueueReader.cpp"
     "${MAIN_DIR}/M00_System/Queues/DiagnosticsQueueWriter.cpp"
+    "${MAIN_DIR}/M00_System/Tasks/DiagnosticsTask.cpp"
     "${MAIN_DIR}/M00_System/WatchDog.cpp"
     "${MAIN_DIR}/M30_Messages/Queue.cpp"
     "${MAIN_DIR}/M30_Messages/QueueProcessor.cpp"
@@ -56,6 +57,12 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.cpp"
     "${MAIN_DIR}/M10_Composition/ServicesContext.cpp"
     "${MAIN_DIR}/M10_Composition/UtilitiesContext.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/ButtonStateMachine.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/InputManager.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/InputProfiles.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/JoystickDirectionResolver.cpp"
+    "${MAIN_DIR}/M20_Applications/IEventListener.cpp"
+    "${MAIN_DIR}/M40_DomainModels/I2c/IoPins/PhysicalInputs.cpp"
     "${MAIN_DIR}/M50_DeviceModels/DeviceModel.cpp"
     "${MAIN_DIR}/M50_DeviceModels/Ws28xx/GrbBufferFiller.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/DeviceDriver.cpp"
@@ -72,6 +79,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M90_Utilities/Initializable/Initializable.cpp"
     "${MAIN_DIR}/M90_Utilities/Math/MathUtilities.cpp"
     "${MAIN_DIR}/M90_Utilities/String/StringUtilities.cpp"
+    "${MAIN_DIR}/M90_Utilities/Task/Task.cpp"
     "${MAIN_DIR}/M90_Utilities/Time/TimeUtilities.cpp"
 )
 
@@ -79,9 +87,14 @@ set(TEST_SOURCES
     M00_System/DeviceSettingsValidatorTests.cpp
     M00_System/DiagnosticsManagerTests.cpp
     M00_System/DiagnosticsQueueTests.cpp
+    M00_System/DiagnosticsTaskTests.cpp
     M00_System/WatchDogTests.cpp
     M10_Composition/ServicesContextTests.cpp
     M10_Composition/UtilitiesContextTests.cpp
+    M20_Applications/Inputs/ButtonStateMachineTests.cpp
+    M20_Applications/Inputs/InputManagerTests.cpp
+    M20_Applications/Inputs/InputProfilesTests.cpp
+    M20_Applications/Inputs/JoystickDirectionResolverTests.cpp
     M30_Messages/ColorTests.cpp
     M30_Messages/PositionTests.cpp
     M30_Messages/QueueMessageTests.cpp
@@ -210,6 +223,8 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M20_Applications/Games/Highscore.cpp"
         "${MAIN_DIR}/M20_Applications/Games/Highscores.cpp"
         "${MAIN_DIR}/M20_Applications/IEventListener.cpp"
+        "${MAIN_DIR}/M20_Applications/Inputs/InputProfiles.cpp"
+        "${MAIN_DIR}/M20_Applications/Inputs/JoystickDirectionResolver.cpp"
         "${MAIN_DIR}/M20_Applications/IoStates/ButtonState.cpp"
         "${MAIN_DIR}/M20_Applications/IoStates/IoStates.cpp"
         "${MAIN_DIR}/M20_Applications/IoStates/JoystickState.cpp"
@@ -253,6 +268,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/I2cInputQueueReaderTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/QueueWriterTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/MenuApplicationTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/MenuFlowTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/RendererTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/StatesRendererTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/ApplicationModesStatesTests.cpp"

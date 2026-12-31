@@ -10,6 +10,7 @@
 
 #ifdef ESP_PLATFORM
 #include "driver/i2c.h"
+#include "driver/uart.h"
 #include "hal/spi_types.h"
 #endif // ESP_PLATFORM
 
@@ -34,6 +35,21 @@ namespace M00
         static constexpr uint8_t  NVS_LED_STRIPS_BRIGHTNESS_DEFAULT = 100; // Percentage (0-100)
 
         // UART
+
+        // Only the Sub ESP link uses pins on the core board (edge pads J49/J48).
+        // UART0 goes to the dev board USB-UART bridge (PC link).
+#ifdef ESP_PLATFORM
+        static constexpr uint8_t  UART_PC_PORT  = UART_NUM_0;
+        static constexpr uint8_t  UART_SUB_PORT = UART_NUM_1;
+#else
+        static constexpr uint8_t  UART_PC_PORT  = 0;
+        static constexpr uint8_t  UART_SUB_PORT = 1;
+#endif
+
+        static constexpr uint8_t  PIN_UART_PC_TX  = 43;
+        static constexpr uint8_t  PIN_UART_PC_RX  = 44;
+        static constexpr uint8_t  PIN_UART_SUB_TX = 47;
+        static constexpr uint8_t  PIN_UART_SUB_RX = 48;
 
         static constexpr uint32_t UART_BAUD_RATE       = 921600; // bps
         static constexpr uint16_t UART_RX_BUFFER_SIZE  = 4096;   // bytes
@@ -81,6 +97,10 @@ namespace M00
 
         // MCP23017 ports and pins
 
+        // Only these pins are safe for inputs. GPA7 (bit 15) and GPB7 (bit 7)
+        // are output only on the MCP23017.
+        static constexpr uint16_t MCP23017_SAFE_INPUT_MASK = 0x7F7F;
+
         static constexpr uint8_t  MCP23017_BIT_PLAYER_1_JOYSTICK_UP         =   8;
         static constexpr uint8_t  MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN       =   9;
         static constexpr uint8_t  MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT       =  11;
@@ -92,13 +112,13 @@ namespace M00
         static constexpr uint8_t  MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN       =   2;
         static constexpr uint8_t  MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT       =   1;
         static constexpr uint8_t  MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT      =   0;
-        static constexpr uint8_t  MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON     =  15;
+        static constexpr uint8_t  MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON     =  13;
         static constexpr uint8_t  MCP23017_BIT_PLAYER_2_LED                 =   3;
 
-        static constexpr uint8_t  MCP23017_BIT_SYSTEM_BUTTON                =   7;
-        static constexpr uint8_t  MCP23017_BIT_PAUSE_LED                    =   6;
+        static constexpr uint8_t  MCP23017_BIT_SYSTEM_BUTTON                =   6;
+        static constexpr uint8_t  MCP23017_BIT_PAUSE_LED                    =   7;
         static constexpr uint8_t  MCP23017_BIT_SELECT_LED                   =   5;
-        static constexpr uint8_t  MCP23017_BIT_SETUP_LED                    =  13;
+        static constexpr uint8_t  MCP23017_BIT_SETUP_LED                    =  15;
 
         // LED strips and matrices
 

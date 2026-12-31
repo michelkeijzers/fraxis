@@ -95,6 +95,7 @@ package "MCP23017 DeviceDriver"
         + HasInterruptTriggered() : bool
         + <<static>> void SetInterruptTriggered()
         + ReadLastInterrupGpioStates() : uint16_t
+        + ReadGpioStates() : uint16_t
         + ReadFromDriver()
         + WriteToDriver()
         - GetGpio() : GpioService&
@@ -183,6 +184,7 @@ class I2cTask <<M00 Composition>> #yellow {}
 
 class I2cTaskDeviceriversDelegate #yellow
 {
+    + <<static>> const uint32_t MCP23017_READ_INPUTS_FREQUENCY = 200
     + <<static>> const uint32_t MCP23017_WRITE_GPIOS_FREQUENCY  = 100
     + <<static>> const uint32_t LCD2004_WRITE_DISPLAY_FREQUENCY =   5
     + <<static>> const uint32_t TM1637_WRITE_DISPLAY_FREQUENCY  = 180

@@ -121,6 +121,8 @@ namespace M27::States
         void FilterSelectableApplicationsByTags(
             uint16_t applicationIndex,
             bool& append);
+
+        void ClampSelectedApplicationIndex();
         
         M20::Nvs::INvsMenu& _nvsMenu;
 

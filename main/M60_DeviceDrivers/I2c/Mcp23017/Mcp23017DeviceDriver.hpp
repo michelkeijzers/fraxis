@@ -73,6 +73,8 @@ namespace M60::I2c
         
         uint16_t ReadLastInterrupGpioStates() override;
 
+        uint16_t ReadGpioStates() override;
+
         void WriteToDriver() override;
 
     private:

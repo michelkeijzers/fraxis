@@ -31,6 +31,7 @@ namespace M60::I2c
         _mcp23017DeviceDriver(mcp23017DeviceDriver),
         _assert(assert),
         _timeUtilities(timeUtilities),
+        _lastMcpReadUs(0),
         _lastMcpWriteUs(0),
         _lastLcdWriteUs(0)
     {
@@ -45,20 +46,26 @@ namespace M60::I2c
     void I2cTaskDeviceDriversDelegate::Run()
     {
         std::chrono::microseconds nowUs = _timeUtilities.GetCurrentTimeInUs();
+
+        if (std::chrono::microseconds readIntervalUs =
+            _timeUtilities.FrequencyToIntervalUs(
+                MCP23017_READ_INPUTS_FREQUENCY);
+            _mcp23017DeviceDriver.HasInterruptTriggered() ||
+            (nowUs - _lastMcpReadUs >= readIntervalUs))
+        {
+            uint16_t gpioStates = _mcp23017DeviceDriver.ReadGpioStates();
+            _mcp23017DeviceModel.SetGpioStates(gpioStates);
+            _ioPins.UpdateInputs();
+            _i2cInputQueueWriter.SendMessages();
+            _lastMcpReadUs = nowUs;
+        }
+
         if (std::chrono::microseconds lcdIntervalUs =
             _timeUtilities.FrequencyToIntervalUs(LCD2004_WRITE_DISPLAY_FREQUENCY);
             nowUs - _lastLcdWriteUs >= lcdIntervalUs)
         {
             _lcd2004DeviceDriver.Update();
             _lastLcdWriteUs = nowUs;
-        }
-
-        if (_mcp23017DeviceDriver.HasInterruptTriggered())
-        {
-            uint16_t gpioStates = _mcp23017DeviceDriver.ReadLastInterrupGpioStates();
-            _mcp23017DeviceModel.SetGpioStates(gpioStates);
-            _ioPins.UpdateInputs();
-            _i2cInputQueueWriter.SendMessages();
         }
 
         if (std::chrono::microseconds mcpIntervalUs =

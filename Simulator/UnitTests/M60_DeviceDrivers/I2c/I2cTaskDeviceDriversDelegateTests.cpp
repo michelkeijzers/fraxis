@@ -84,6 +84,7 @@ namespace M60::I2cTests
             void Start() override {}
             bool DelayTask(uint32_t) override { return true; }
             uint32_t GetTaskTickCount() override { return 0; }
+            uint32_t GetStackFreeBytes() override { return 0; }
         };
 
         class TestTimeUtilities final : public M90::Time::ITimeUtilities
@@ -166,12 +167,21 @@ namespace M60::I2cTests
                 return interruptGpioStates;
             }
 
+            uint16_t ReadGpioStates() override
+            {
+                ++readGpioCalls;
+                interruptTriggered = false;
+                return gpioStates;
+            }
+
             void WriteToDriver() override { ++writeToDriverCalls; }
 
             StubI2cDeviceDriver i2cDeviceDriver;
             bool interruptTriggered = false;
             uint16_t interruptGpioStates = 0;
+            uint16_t gpioStates = 0xFFFF;
             int readInterruptCalls = 0;
+            int readGpioCalls = 0;
             int writeToDriverCalls = 0;
         };
 
@@ -264,30 +274,62 @@ namespace M60::I2cTests
             EXPECT_EQ(mcp23017.writeToDriverCalls, 3);
         }
 
-        TEST_F(I2cTaskDeviceDriversDelegateTest, ReadsInterruptGpioStatesUpdatesInputsAndSendsMessages)
+        TEST_F(I2cTaskDeviceDriversDelegateTest, PollsGpioStatesAtTwoHundredHzWithoutInterrupt)
+        {
+            implementation.Initialize();
+
+            implementation.Run();
+            EXPECT_EQ(mcp23017.readGpioCalls, 0);
+
+            timeUtilities.now = std::chrono::microseconds{ 4'999 };
+            implementation.Run();
+            EXPECT_EQ(mcp23017.readGpioCalls, 0);
+
+            timeUtilities.now = std::chrono::microseconds{ 5'000 };
+            implementation.Run();
+            EXPECT_EQ(mcp23017.readGpioCalls, 1);
+
+            timeUtilities.now = std::chrono::microseconds{ 9'999 };
+            implementation.Run();
+            EXPECT_EQ(mcp23017.readGpioCalls, 1);
+
+            timeUtilities.now = std::chrono::microseconds{ 10'000 };
+            implementation.Run();
+            EXPECT_EQ(mcp23017.readGpioCalls, 2);
+
+            mcp23017.interruptTriggered = true;
+            timeUtilities.now = std::chrono::microseconds{ 10'001 };
+            implementation.Run();
+            EXPECT_EQ(mcp23017.readGpioCalls, 3);
+            EXPECT_FALSE(mcp23017.interruptTriggered);
+        }
+
+        TEST_F(I2cTaskDeviceDriversDelegateTest, ReadsGpioStatesOnInterruptUpdatesInputsAndSendsMessages)
         {
             implementation.Initialize();
             EXPECT_EQ(rtosQueue.sendCalls, 0);
 
             mcp23017.interruptTriggered = true;
-            mcp23017.interruptGpioStates = 0x0000;
+            mcp23017.gpioStates = 0x0000;
             timeUtilities.now = std::chrono::microseconds{ 1 };
             implementation.Run();
 
-            EXPECT_EQ(mcp23017.readInterruptCalls, 1);
+            EXPECT_EQ(mcp23017.readGpioCalls, 1);
+            EXPECT_EQ(mcp23017.readInterruptCalls, 0);
             EXPECT_EQ(model.GetGpioStates(), 0x0000);
             EXPECT_FALSE(mcp23017.interruptTriggered);
             EXPECT_EQ(lcd2004.updateCalls, 0);
             EXPECT_EQ(mcp23017.writeToDriverCalls, 0);
-            EXPECT_EQ(rtosQueue.sendCalls, 5);
+            EXPECT_EQ(rtosQueue.sendCalls, 11);
 
             mcp23017.interruptTriggered = true;
-            mcp23017.interruptGpioStates = 0x0000;
+            mcp23017.gpioStates = 0x0000;
             timeUtilities.now = std::chrono::microseconds{ 2 };
             implementation.Run();
 
-            EXPECT_EQ(mcp23017.readInterruptCalls, 2);
-            EXPECT_EQ(rtosQueue.sendCalls, 5);
+            EXPECT_EQ(mcp23017.readGpioCalls, 2);
+            EXPECT_EQ(mcp23017.readInterruptCalls, 0);
+            EXPECT_EQ(rtosQueue.sendCalls, 11);
         }
     }
 }

@@ -6,6 +6,7 @@
 #pragma once
 
 #include "../M30_Messages/Types.hpp"
+#include "Inputs/InputTypes.hpp"
 #include "IoStates/IoStates.hpp"
 #include "IoStates/JoystickState.hpp"
 
@@ -39,6 +40,10 @@ namespace M20
             bool state) = 0;
 
         virtual void OnSystemButtonChanged(bool state) = 0;
+
+        virtual void OnInputEvent(
+            M30::Types::EInputId inputId,
+            Inputs::EInputEvent event);
 
         virtual void OnSdCardRead();
     };

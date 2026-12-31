@@ -29,41 +29,97 @@ interface IEventListener
 {
     + IEventListener()
     + <<abstract>> OnJoystickDirectionChanged(
-        IoStates::EJoystickId id, \nJoystickState::EDirection direction)
+        EJoystickId id, EJoystickDirection direction)
     + <<abstract>> OnJoystickButtonChanged(
-        IoState:EJoystickId id, bool state)
+        EJoystickId id, bool state)
     + <<abstract>> OnSystemButtonChanged(bool state)
+    + OnInputEvent(EInputId inputId, EInputEvent event)
     + <<abstract>> OnSdCardRead()
 }
 
 class ApplicationsManager
 {
     + ApplicationsManager(
-        Context& context);
+        Send& send,
+        NvsSettings& nvsSettings,
+        MenuApplication& menuApplication,
+        IRandomService& randomService,
+        IAssert& assert,
+        IStringUtilities& stringUtilities)
+    + Initialize()
+    + GetSend() : Send&
     + GetQueueWriters() : QueueWriters&
     + SetQueueWriters(QueueWriters& queueWriters)
-    + SetNvsSettings(NvsSettings& nvsSettings)
-    + AddApplications()
+    + SetNvsApplicationsInfo(NvsApplicationsInfo& nvsApplicationsInfo)
     + OnJoystickDirectionChanged(
-        IoStates::EJoystickId id, \nJoystickState::EDirection direction)
-    + OnJoystickButtonChanged(\n IoState:EJoystickId id, bool state)
+        EJoystickId id, EJoystickDirection direction)
+    + OnJoystickButtonChanged(EJoystickId id, bool state)
     + OnSystemButtonChanged(bool state)
+    + OnInputEvent(EInputId inputId, EInputEvent event)
+    + HandlePhysicalInput(EInputId inputId, bool pressed, TimePoint now)
+    + UpdateInputs(TimePoint now)
+    + SetInput(EInputId inputId, InputSettings settings) : bool
+    + SetInputs(InputSettings settings) : bool
+    + ResetToMenuProfile() : bool
+    + GetInputSettings(EInputId inputId) : InputSettings
+    + GetInputManager() : InputManager&
     + Run()
     + GetIoStates() : IoStates&
-    + GetApplications() : std::vector<std::unique_ptr<Application>>&
-    + GetActiveApplication() : Application&
+    + GetActiveApplication() : Application*
     + SetActiveApplication(Application& application)
-    + PauseApplication(Application& application)
-    + ResumeApplication(Application& application)
-    + StopApplication(Application& application)
+    + IsPaused() : bool
+    + StartApplication(EApplicationId applicationId)
+    + PauseApplication()
+    + ResumeApplication()
+    + StopApplication(EApplicationId applicationId)
     + GetNvsSettings() : NvsSettings&
+    + GetNvsApplicationsInfo() : NvsApplicationsInfo&
     + SyncNvsSettings()
+    + SyncNvsApplicationsInfo()
+    + GetMenuApplication() : MenuApplication&
+    + IsMenuApplicationActive() : bool
     - DisableTm1637Displays()
     - ResetLeds()
     - ClearLedStrips()
+    - SyncIoDirectionsFromResolver()
 }
 
 ApplicationsManager -u-|> IEventListener
+
+package "Inputs"
+{
+    class InputManager
+    {
+        + SetInput(EInputId inputId, InputSettings settings) : bool
+        + SetInputs(InputSettings settings) : bool
+        + ResetToMenuProfile() : bool
+        + HandlePhysicalInput(EInputId inputId, bool pressed, TimePoint now)
+        + Update(TimePoint now)
+    }
+
+    class ButtonStateMachine
+    {
+        + Update(bool rawPressed, TimePoint now)
+        + GetEvents() : span<const EInputEvent>
+    }
+
+    class JoystickDirectionResolver
+    {
+        + OnInputEvent(EInputId inputId, EInputEvent event)
+        + Reset()
+    }
+
+    class InputProfiles
+    {
+        + {static} GetDefaultSettings()
+        + {static} GetMenuSettings()
+    }
+
+    InputManager *-- ButtonStateMachine : one per input
+    ApplicationsManager *-- InputManager
+    ApplicationsManager *-- JoystickDirectionResolver
+    InputManager ..> InputProfiles
+}
 
 package QueueHandlers
 {
@@ -78,8 +134,10 @@ package QueueHandlers
 
     class I2cInputQueueReader
     {
-        + I2cInputQueueReader(\n I2cInputQueue& i2cInputQueue,\n ApplicationsManager& applicationsManager)
+        + I2cInputQueueReader(\n IAssert& assert, ILog& log,\n IStringUtilities& stringUtilities,\n I2cInputQueue& i2cInputQueue,\n ApplicationsManager& applicationsManager,\n ITimeUtilities& timeUtilities)
         + HandleMessage() : bool
+        + SetInputSettings(EInputId id, \n InputSettings settings) : bool
+        + Update()
     }
 
     I2cInputQueueReader -u-|> QueueProcessor
@@ -202,23 +260,22 @@ package "Applications"
         + {abstract} Pause()
         + {abstract} Resume()
         + {abstract} Stop()
-        + {abstract} Run()
+        + {abstract} Tick()
     }
 
     abstract class Application <<abstract>>
     {
-        + EId { Menu, Pong }  
-        + EType { Menu, Game, Demo, Tool, Utility }
-        + GetApplicationsManager() : ApplicationsManager
+        + EApplicationId { Menu, Pong, AutoRun }
+        + EType { Game, Demo, Tool, Utility }
         + GetId() : EId
         + GetType() : EType
         + GetName() : string
-        + GetContext() : Context&
-        - _id : EId
-        - _type : EType
-        - _name : string
-        - _context : Context
+        + GetState() : EState
+        + Tick()
+        + SetInputManager(Inputs::InputManager* inputManager)
         # _send : Send
+        # SetInput(EInputId inputId, InputSettings settings) : bool
+        # SetInputs(InputSettings settings) : bool
     }
 
     Application -u-|> IApplication

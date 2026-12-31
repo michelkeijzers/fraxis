@@ -58,7 +58,11 @@ namespace M00
             DeviceSettings::PIN_I2S_BCLK,
             DeviceSettings::PIN_I2S_WS,
             DeviceSettings::PIN_I2S_DIN,
-            DeviceSettings::PIN_I2S_DOUT
+            DeviceSettings::PIN_I2S_DOUT,
+            DeviceSettings::PIN_UART_PC_TX,
+            DeviceSettings::PIN_UART_PC_RX,
+            DeviceSettings::PIN_UART_SUB_TX,
+            DeviceSettings::PIN_UART_SUB_RX
         };
 
         std::vector<uint8_t> pinsAsVector(pins.begin(), pins.end());
@@ -131,6 +135,28 @@ namespace M00
             DeviceSettings::MCP23017_BIT_SELECT_LED,
             DeviceSettings::MCP23017_BIT_SETUP_LED
         };
+
+        std::list inputBits = { // uint8_t
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON,
+            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON
+        };
+
+        for (uint8_t bit : inputBits)
+        {
+            _assert.IsTrue(
+                M30::Types::ETaskId::System,
+                (DeviceSettings::MCP23017_SAFE_INPUT_MASK & (1u << bit)) != 0u,
+                "MCP23017 input bit is not a safe input pin");
+        }
 
         std::vector<uint8_t> bitsAsVector(bits.begin(), bits.end());
         _assert.AreUnique(

@@ -29,6 +29,8 @@ class Types
     enum class EJoystickDirection { Centered, Up, UpRight, Right, DownRight, Down, DownLeft, Left, UpLeft }
     enum class ELedId { Player1, Player2, PlayPause, Select, Setup }
     enum class ETm1637Id { CentralPanel, Player, Player 2 }
+    enum class EInputId { Player1JoystickUp, ..., Player2JoystickButton, SystemButton }
+    enum class EInputEvent { Pressed, Released, SinglePress, DoublePress, LongPressStart, Repeat }
 }
 
 package "LedStrips" as LedStripsPackage
@@ -133,30 +135,17 @@ package "I2c" as I2cPackage
 
         struct message
         {
-            + enum class EType { JoystickDirection, JoystickButton, SystemButton }
+            + enum class EType { PhysicalInput }
             + EType type
         }
-        
-        struct joystickDirection
+
+        struct physicalInput
         {
-            EJoystickId joystickId
-            EJoystickDirection direction
+            Types::EInputId id
+            bool pressed
         }
 
-        struct joystickButton
-        {
-            EJoystickId id
-            bool pressed
-        } 
-
-        struct systemButton
-        {
-            bool pressed
-        } 
-
-        message *-- joystickDirection : union
-        message *-- joystickButton : union
-        message *-- systemButton : union
+        message *-- physicalInput : union
 
         I2cInputQueue *-- message
         ApplicationsTask <-- I2cInputQueue
@@ -342,13 +331,13 @@ package "Diagnostics" as DiagnosticsPackage
     {
         + DiagnosticsQueue()
         + ~DiagnosticsQueue()
-        + MESSAGE_QUEUE_LENGTH {static} : const uint32_t = 1000
+        + MESSAGE_QUEUE_LENGTH {static} : const uint32_t = 64
         + MESSAGE_QUEUE_ITEM_SIZE {static} : const uint32_t = sizeof_Message
     }
 
     struct message
     {
-        + Type { HeartBeat, TaskData, LogEntry } : enum class
+        + EType { HeartBeat, StackData, LogEntry, MemoryData, QueueData, ApplicationData, Info } : enum class
         + type : EType
     }
 
@@ -364,12 +353,12 @@ package "Diagnostics" as DiagnosticsPackage
 
     heartBeat *-- header
 
-    struct taskData
+    struct stackData
     {
-        + uint32_t stackSize
+        + uint32_t freeBytes
     }
 
-    taskData *-- header
+    stackData *-- header
 
     struct logEntry
     {
@@ -383,7 +372,7 @@ package "Diagnostics" as DiagnosticsPackage
     DiagnosticsQueue --> DiagnosticsTask
 
     message o-- heartBeat : union
-    message o-- taskData : union
+    message o-- stackData : union
     message o-- logEntry : union
 }
 

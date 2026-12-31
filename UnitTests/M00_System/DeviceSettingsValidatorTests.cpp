@@ -39,7 +39,11 @@ namespace
             DeviceSettings::PIN_I2S_BCLK,
             DeviceSettings::PIN_I2S_WS,
             DeviceSettings::PIN_I2S_DIN,
-            DeviceSettings::PIN_I2S_DOUT
+            DeviceSettings::PIN_I2S_DOUT,
+            DeviceSettings::PIN_UART_PC_TX,
+            DeviceSettings::PIN_UART_PC_RX,
+            DeviceSettings::PIN_UART_SUB_TX,
+            DeviceSettings::PIN_UART_SUB_RX
         };
     }
 
@@ -66,6 +70,39 @@ namespace
         };
     }
 
+    TEST(M00DeviceSettingsValidator, UsesOnlySafeMcp23017InputPins)
+    {
+        const std::vector<uint8_t> inputBits =
+        {
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON,
+            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON
+        };
+
+        CHECK_EQ(inputBits.size(), 11u);
+        for (const uint8_t bit : inputBits)
+        {
+            CHECK(bit != 7);
+            CHECK(bit != 15);
+            CHECK(
+                (DeviceSettings::MCP23017_SAFE_INPUT_MASK & (1u << bit)) != 0u);
+        }
+
+        CHECK_EQ(DeviceSettings::MCP23017_SAFE_INPUT_MASK, 0x7F7Fu);
+        CHECK_EQ(DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON, 13u);
+        CHECK_EQ(DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON, 6u);
+        CHECK_EQ(DeviceSettings::MCP23017_BIT_PAUSE_LED, 7u);
+        CHECK_EQ(DeviceSettings::MCP23017_BIT_SETUP_LED, 15u);
+    }
+
     TEST(M00DeviceSettingsValidator, ValidateChecksPinsAndMcp23017Bits)
     {
         ut::MockAssert assertMock;
@@ -76,11 +113,12 @@ namespace
         validator.Validate();
 
         CHECK_EQ(assertMock.failCalls, 0);
+        CHECK_EQ(assertMock.isTrueCalls, 11);
         CHECK_EQ(assertMock.areUniqueCalls, 2);
         CHECK_EQ(assertMock.uniqueSpans.size(), 2u);
         CHECK(assertMock.uniqueSpans[0] == expectedPins);
         CHECK(assertMock.uniqueSpans[1] == expectedBits);
-        CHECK_EQ(assertMock.isEsp32PinCalls, 21);
+        CHECK_EQ(assertMock.isEsp32PinCalls, 25);
         CHECK(assertMock.pins == expectedPins);
         CHECK_EQ(assertMock.isBetweenCalls, 16);
         CHECK_EQ(assertMock.betweenCalls.size(), 16u);

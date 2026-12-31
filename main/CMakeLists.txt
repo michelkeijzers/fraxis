@@ -45,6 +45,10 @@ set(COMPONENT_SRCS
     "M20_Applications/Applications/Application.cpp"
     "M20_Applications/Applications/ApplicationsInfo.cpp"
     "M20_Applications/Applications/Send.cpp"
+    "M20_Applications/Inputs/ButtonStateMachine.cpp"
+    "M20_Applications/Inputs/InputManager.cpp"
+    "M20_Applications/Inputs/InputProfiles.cpp"
+    "M20_Applications/Inputs/JoystickDirectionResolver.cpp"
     "M20_Applications/Games/Game.cpp"
     "M20_Applications/Games/Highscore.cpp"
     "M20_Applications/Games/Highscores.cpp"
@@ -94,6 +98,7 @@ set(COMPONENT_SRCS
     "M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.cpp"
     "M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModel.cpp"
     "M40_DomainModels/I2c/IoPins/IoPinsDomainModel.cpp"
+    "M40_DomainModels/I2c/IoPins/PhysicalInputs.cpp"
     "M40_DomainModels/I2c/IoPins/Joystick.cpp"
     "M40_DomainModels/I2c/IoPins/Led.cpp"
     "M40_DomainModels/I2c/IoPins/SystemButton.cpp"
@@ -182,6 +187,7 @@ idf_component_register(
     INCLUDE_DIRS "."
     REQUIRES
         driver
+        esp_app_format
         nvs_flash
 )
 

@@ -158,7 +158,7 @@ namespace M27::RendererTests
         fixture.statesRenderer.substitute = true;
         result = fixture.renderer.Render();
         EXPECT_EQ(fixture.statesRenderer.renderS040Calls, 1);
-        EXPECT_EQ(result[0], "        Menu        ");
+        EXPECT_EQ(result[0], "        Pong        ");
     }
 
     TEST(RendererTest, RenderWithRealStatesRendererRendersS030Items)
@@ -279,7 +279,9 @@ namespace M27::RendererTests
     TEST(RendererTest, RenderSubstitutesLine0WithCenteredApplicationName)
     {
         RendererFixture fixture;
-        fixture.nvsMenu.lastSelectedApplicationIndex = 1;
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectableApplicationIndices({ 1U });
+        fixture.nvsMenu.lastSelectedApplicationIndex = 0;
         fixture.statesRenderer.lines[0] = "Ignored";
         fixture.statesRenderer.substitute = true;
 
@@ -290,11 +292,41 @@ namespace M27::RendererTests
         EXPECT_EQ(result[3], Padded(""));
     }
 
+    TEST(RendererTest, RenderSubstitutesLine0WithNameFromSelectableApplicationList)
+    {
+        RendererFixture fixture;
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectableApplicationIndices({ 2U, 1U });
+        fixture.nvsMenu.lastSelectedApplicationIndex = 1;
+        fixture.statesRenderer.lines[0] = "Ignored";
+        fixture.statesRenderer.substitute = true;
+
+        const auto result = fixture.renderer.Render();
+        EXPECT_EQ(result[0], "        Pong        ");
+    }
+
     TEST(RendererTest, RenderSubstitutesLine0WithMenuNameWhenSelectedIndexIsOutOfRange)
     {
         RendererFixture fixture;
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectableApplicationIndices({ 1U });
         fixture.nvsMenu.lastSelectedApplicationIndex =
             M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS + 5;
+        fixture.statesRenderer.lines[0] = "Ignored";
+        fixture.statesRenderer.substitute = true;
+
+        const auto result = fixture.renderer.Render();
+        EXPECT_EQ(result[0], "        Menu        ");
+    }
+
+    TEST(RendererTest, RenderSubstitutesLine0WithMenuNameWhenSelectableEntryIsOutOfRange)
+    {
+        RendererFixture fixture;
+        fixture.states.GetApplicationSelectionStates()
+            .SetSelectableApplicationIndices(
+                { static_cast<uint16_t>(
+                    M20::Applications::ApplicationsInfo::NUMBER_OF_APPLICATIONS) });
+        fixture.nvsMenu.lastSelectedApplicationIndex = 0;
         fixture.statesRenderer.lines[0] = "Ignored";
         fixture.statesRenderer.substitute = true;
 

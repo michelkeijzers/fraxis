@@ -7,6 +7,7 @@
 #include "../../M00_System/DeviceSettings.hpp"
 using M00::DeviceSettings;
 #include "../../M00_System/Tasks/SevenSegmentsDisplaysTask.hpp"
+#include "../../M00_System/WatchDog.hpp"
 #include "../../M30_Messages/SevenSegmentsDisplays/SevenSegmentsDisplaysQueue.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/SevenSegmentsDisplaysQueueReader.hpp"
 #include "../../M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.hpp"
@@ -111,6 +112,18 @@ namespace M10::SevenSegmentsDisplays
                                    TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            {
+                "SEG",
+                static_cast<uint16_t>(
+                    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::
+                        MESSAGE_QUEUE_LENGTH)
+            }
+        };
+        watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::SevenSegmentsDisplaysTask,
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
     }
 
     uint8_t SevenSegmentsDisplaysTaskBuilder::GetDataPin(

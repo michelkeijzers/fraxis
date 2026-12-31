@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "I2cTask.hpp"
+#include "../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../M40_DomainModels/I2c/I2cOutputQueueReader.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
@@ -48,6 +49,18 @@ namespace M00::Tasks
 
             _i2cTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::I2cTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::I2cTask,
+                GetRtosTask().GetStackFreeBytes());
+            const M00::WatchDog::QueueData queues[] =
+            {
+                M00::WatchDog::MakeQueueData(
+                    "I2CO",
+                    _i2cOutputQueueReader.GetQueue(),
+                    static_cast<uint16_t>(
+                        M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH))
+            };
+            _watchDog.SendQueueData(M30::Types::ETaskId::I2cTask, queues);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::I2cTask, "I2cTask::Run()");

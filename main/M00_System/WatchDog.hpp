@@ -6,8 +6,13 @@
 #pragma once
 
 #include "../M30_Messages/Types.hpp"
+#include <array>
+#include <cstddef>
 #include <cstdint>
 #include <chrono>
+#include <span>
+#include <string>
+#include <string_view>
 
 namespace M00
 {
@@ -22,6 +27,11 @@ namespace M00::Queues
 namespace M90::Time
 {
     class ITimeUtilities;
+}
+
+namespace M30
+{
+    class Queue;
 }
 
 namespace M00
@@ -44,6 +54,26 @@ namespace M00
         const static std::chrono::microseconds SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US;
 
         const static std::chrono::microseconds SPI_TASK_HEARTBEAT_TIMEOUT_US;
+
+        const static std::chrono::microseconds STACK_DATA_INTERVAL_US;
+
+        const static std::chrono::microseconds QUEUE_DATA_INTERVAL_US;
+
+        const static std::chrono::microseconds APPLICATION_DATA_INTERVAL_US;
+
+        struct QueueData
+        {
+            const char* queueName;
+            uint16_t filled;
+            uint16_t capacity;
+            uint32_t dropped;
+        };
+
+        struct TaskQueueInfo
+        {
+            const char* queueName;
+            uint16_t capacity;
+        };
 
         WatchDog(
             DiagnosticsManager& diagnosticsManager,
@@ -70,6 +100,32 @@ namespace M00
         void SendHeartBeat(
             M30::Types::ETaskId taskId);
 
+        void SendStackData(
+            M30::Types::ETaskId taskId,
+            uint32_t freeBytes);
+
+        static QueueData MakeQueueData(
+            const char* queueName,
+            M30::Queue& queue,
+            uint16_t capacity);
+
+        void SendQueueData(
+            M30::Types::ETaskId taskId,
+            std::span<const QueueData> queues);
+
+        void SendApplicationData(
+            std::string_view appName,
+            M30::Types::EApplicationState state);
+
+        void RegisterTaskInfo(
+            M30::Types::ETaskId taskId,
+            uint8_t priority,
+            uint8_t core,
+            uint16_t stackTotal,
+            std::span<const TaskQueueInfo> queues);
+
+        void SendRegisteredTaskInfo();
+
         void OnHeartBeat(
             M30::Types::ETaskId taskId, 
             std::chrono::microseconds timeStamp);
@@ -77,6 +133,26 @@ namespace M00
         void CheckTimeouts();
 
     private:
+        static constexpr std::size_t MAX_TASK_INFO_COUNT = 8u;
+
+        static constexpr std::size_t MAX_TASK_QUEUE_COUNT = 4u;
+
+        struct RegisteredTaskQueue
+        {
+            std::array<char, 5> queueName{};
+            uint16_t capacity = 0;
+        };
+
+        struct RegisteredTaskInfo
+        {
+            M30::Types::ETaskId taskId = M30::Types::ETaskId::System;
+            uint8_t priority = 0;
+            uint8_t core = 0;
+            uint16_t stackTotal = 0;
+            uint8_t queueCount = 0;
+            std::array<RegisteredTaskQueue, MAX_TASK_QUEUE_COUNT> queues{};
+        };
+
         void ReportTimeout(
             M30::Types::ETaskId taskId,
             std::chrono::microseconds currentTime,
@@ -104,6 +180,24 @@ namespace M00
 
         std::chrono::microseconds _lastSpiTaskHeartBeatTimeStamp;
 
+        std::array<std::chrono::microseconds,
+            static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u>
+            _lastStackDataTimeStamps;
+
+        std::array<std::chrono::microseconds,
+            static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u>
+            _lastQueueDataTimeStamps;
+
+        std::string _lastApplicationName;
+
+        M30::Types::EApplicationState _lastApplicationState;
+
+        std::chrono::microseconds _applicationStateSince;
+
+        std::chrono::microseconds _lastApplicationDataTimeStamp;
+
+        bool _hasApplicationData;
+
         bool _applicationsTaskTimeoutReported;
 
         bool _diagnosticsTaskTimeoutReported;
@@ -117,5 +211,9 @@ namespace M00
         bool _sevenSegmentsDisplaysTaskTimeoutReported;
 
         bool _spiTaskTimeoutReported;
+
+        std::array<RegisteredTaskInfo, MAX_TASK_INFO_COUNT> _registeredTaskInfos{};
+
+        uint8_t _registeredTaskInfoCount = 0;
     };
 }

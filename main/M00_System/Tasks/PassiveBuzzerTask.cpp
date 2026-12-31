@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "PassiveBuzzerTask.hpp"
+#include "../../M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
 #include "../../M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
@@ -45,6 +46,19 @@ namespace M00::Tasks
 
             _passiveBuzzerTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::PassiveBuzzerTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::PassiveBuzzerTask,
+                GetRtosTask().GetStackFreeBytes());
+            const M00::WatchDog::QueueData queues[] =
+            {
+                M00::WatchDog::MakeQueueData(
+                    "BUZ",
+                    _passiveBuzzerQueueReader.GetQueue(),
+                    static_cast<uint16_t>(
+                        M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH))
+            };
+            _watchDog.SendQueueData(
+                M30::Types::ETaskId::PassiveBuzzerTask, queues);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");

@@ -52,6 +52,8 @@ namespace M60::I2c
     public:
         static constexpr uint32_t MCP23017_WRITE_GPIOS_FREQUENCY = 100; // Hz
 
+        static constexpr uint32_t MCP23017_READ_INPUTS_FREQUENCY = 200; // Hz
+
         static constexpr uint32_t LCD2004_WRITE_DISPLAY_FREQUENCY = 5; // Hz
 
         explicit I2cTaskDeviceDriversDelegate(
@@ -96,6 +98,8 @@ namespace M60::I2c
         M90::Assert::IAssert& _assert;
 
         M90::Time::ITimeUtilities& _timeUtilities;
+
+        std::chrono::microseconds _lastMcpReadUs;
 
         std::chrono::microseconds _lastMcpWriteUs;
 

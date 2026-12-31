@@ -16,6 +16,7 @@ namespace M90::TaskTests
         void Start() override {}
         bool DelayTask(uint32_t) override { return false; }
         uint32_t GetTaskTickCount() override { return 0; }
+        uint32_t GetStackFreeBytes() override { return 0; }
     };
 
     class TestTask : public M90::Task::Task
