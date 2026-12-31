@@ -1,8 +1,20 @@
 # MCP23017 SOFTWARE DEBOUNCING
 
-For the following items, software debouncing need to be implemented:
-- System button: likely a relative long software bouncing time
-- Joystick micro switches: likely a low software bouncing time (2-3 ms).
+For the following items, software debouncing is implemented:
+- System button: likely a relative long software bouncing time (20 ms default).
+- Joystick micro switches: likely a low software bouncing time (3 ms for directions, 5 ms for buttons).
+
+## Input events
+
+Every physical input has its own debounce and gesture state machine in the applications task.
+Each input can be `Disabled`, `SinglePress`, `DoublePress`, `LongPress`, or `RepeatLongPress`.
+Single press events keep the existing joystick direction, joystick button, and system button callbacks working.
+Other gesture events go to `OnInputEvent`.
+
+The menu profile uses single press on all inputs.
+When an application starts, resumes, pauses, or stops, the input manager restores the menu profile and lets the active application apply its own settings.
+An application can change one input at runtime with `SetInput`.
+A change while the input is held cancels pending timers and ignores the input until it is released.
 
 ## Input pins
 

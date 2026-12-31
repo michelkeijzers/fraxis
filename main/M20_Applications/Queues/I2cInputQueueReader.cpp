@@ -20,7 +20,6 @@ namespace M20::Queues
     :
         M30::QueueProcessor(assert, log, stringUtilities),
         _applicationsManager(applicationsManager),
-        _inputManager(applicationsManager),
         _timeUtilities(timeUtilities)
     {
         SetQueue(i2cInputQueue);
@@ -52,7 +51,7 @@ namespace M20::Queues
                 break;
 
             case M30::I2c::I2cInputQueue::Message::EType::PhysicalInput:
-                _inputManager.HandlePhysicalInput(
+                _applicationsManager.HandlePhysicalInput(
                     message.physicalInput.id,
                     message.physicalInput.pressed,
                     _timeUtilities.GetCurrentTimeInUs());
@@ -75,11 +74,11 @@ namespace M20::Queues
         M30::Types::EInputId id,
         const M20::Inputs::InputSettings& settings)
     {
-        return _inputManager.SetSettings(id, settings);
+        return _applicationsManager.SetInput(id, settings);
     }
 
     void I2cInputQueueReader::Update()
     {
-        _inputManager.Update(_timeUtilities.GetCurrentTimeInUs());
+        _applicationsManager.UpdateInputs(_timeUtilities.GetCurrentTimeInUs());
     }
 } // namespace M20::Queues

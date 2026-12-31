@@ -23,11 +23,37 @@
 #include "Applications/Send.hpp"
 #include "ApplicationsFactory.hpp"
 #include "ApplicationsTask.hpp"
+#include "Inputs/InputProfiles.hpp"
 #include "Queues/QueueWriters.hpp"
 #include <cstdint>
 
 namespace M20
 {
+    namespace
+    {
+        using EInputId = M30::Types::EInputId;
+        using EJoystickId = M30::Types::EJoystickId;
+
+        bool TryGetJoystickButton(
+            EInputId inputId,
+            EJoystickId& joystickId)
+        {
+            switch (inputId)
+            {
+            case EInputId::Player1JoystickButton:
+                joystickId = EJoystickId::Player1;
+                return true;
+
+            case EInputId::Player2JoystickButton:
+                joystickId = EJoystickId::Player2;
+                return true;
+
+            default:
+                return false;
+            }
+        }
+    }
+
     ApplicationsManager::ApplicationsManager(
         M20::Applications::Send& send,
         M20::Nvs::NvsSettings& nvsSettings,
@@ -38,30 +64,34 @@ namespace M20
     :
         _applicationArena(),
         _send(send),
-        _queueWriters(nullptr), 
+        _queueWriters(nullptr),
         _nvsSettings(nvsSettings),
-        _nvsApplicationsInfo(nullptr), 
+        _nvsApplicationsInfo(nullptr),
         _ioStates(),
-        _activeApplication(nullptr), 
+        _inputManager(*this),
+        _directionResolver(),
+        _activeApplication(nullptr),
         _menuApplication(menuApplication),
-        _randomService(randomService), 
+        _randomService(randomService),
         _assert(assert),
-        _stringUtilities(stringUtilities), 
+        _stringUtilities(stringUtilities),
         _isPaused(false),
         _destroyFunction(nullptr)
     {
-        //  No actions required.
+        _menuApplication.SetInputManager(&_inputManager);
+        ResetToMenuProfile();
     }
 
     void ApplicationsManager::Initialize()
     {
+        ResetToMenuProfile();
         _send.SetQueueWriters(GetQueueWriters());
         _menuApplication.Start();
     }
 
-    M20::Applications::Send& ApplicationsManager::GetSend() 
+    M20::Applications::Send& ApplicationsManager::GetSend()
     {
-        return _send; 
+        return _send;
     }
 
     M20::Queues::QueueWriters& ApplicationsManager::GetQueueWriters()
@@ -83,7 +113,7 @@ namespace M20
     }
 
     void ApplicationsManager::OnJoystickDirectionChanged(
-        M30::Types::EJoystickId id, 
+        M30::Types::EJoystickId id,
         M30::Types::EJoystickDirection direction)
     {
         _ioStates.GetJoystickState(id).SetDirection(direction);
@@ -130,6 +160,38 @@ namespace M20
         M30::Types::EInputId inputId,
         Inputs::EInputEvent event)
     {
+        const Inputs::InputSettings settings =
+            _inputManager.GetSettings(inputId);
+        const bool isLegacyEvent =
+            (settings.kind == Inputs::EInputKind::SinglePress) &&
+            ((event == Inputs::EInputEvent::Pressed) ||
+             (event == Inputs::EInputEvent::Released));
+
+        if (isLegacyEvent)
+        {
+            const bool state = (event == Inputs::EInputEvent::Pressed);
+            if (_directionResolver.IsDirectionInput(inputId))
+            {
+                const auto change =
+                    _directionResolver.OnInputEvent(inputId, event);
+                if (change.has_value())
+                {
+                    OnJoystickDirectionChanged(
+                        change->joystickId,
+                        change->direction);
+                }
+            }
+            else if (EJoystickId joystickId{};
+                     TryGetJoystickButton(inputId, joystickId))
+            {
+                OnJoystickButtonChanged(joystickId, state);
+            }
+            else if (inputId == EInputId::SystemButton)
+            {
+                OnSystemButtonChanged(state);
+            }
+        }
+
         if ((inputId == M30::Types::EInputId::SystemButton) ||
             (_activeApplication == nullptr) || _isPaused)
         {
@@ -141,6 +203,79 @@ namespace M20
                                  _activeApplication, "_activeApplication");
             _activeApplication->OnInputEvent(inputId, event);
         }
+    }
+
+    void ApplicationsManager::HandlePhysicalInput(
+        M30::Types::EInputId inputId,
+        bool pressed,
+        Inputs::InputManager::TimePoint now)
+    {
+        _inputManager.HandlePhysicalInput(inputId, pressed, now);
+    }
+
+    void ApplicationsManager::UpdateInputs(
+        Inputs::InputManager::TimePoint now)
+    {
+        _inputManager.Update(now);
+    }
+
+    bool ApplicationsManager::SetInput(
+        M30::Types::EInputId inputId,
+        const Inputs::InputSettings& settings)
+    {
+        if (!_inputManager.SetInput(inputId, settings))
+        {
+            return false;
+        }
+
+        _directionResolver.ClearInput(inputId);
+        SyncIoDirectionsFromResolver();
+        return true;
+    }
+
+    bool ApplicationsManager::SetInputs(
+        std::span<const Inputs::InputSettings> settings)
+    {
+        if (!_inputManager.SetInputs(settings))
+        {
+            return false;
+        }
+
+        _directionResolver.Reset();
+        SyncIoDirectionsFromResolver();
+        return true;
+    }
+
+    bool ApplicationsManager::ResetToMenuProfile()
+    {
+        if (!_inputManager.SetInputs(Inputs::InputProfiles::GetMenuSettings()))
+        {
+            return false;
+        }
+
+        _directionResolver.Reset();
+        SyncIoDirectionsFromResolver();
+        return true;
+    }
+
+    Inputs::InputSettings ApplicationsManager::GetInputSettings(
+        M30::Types::EInputId inputId) const
+    {
+        return _inputManager.GetSettings(inputId);
+    }
+
+    Inputs::InputManager& ApplicationsManager::GetInputManager()
+    {
+        return _inputManager;
+    }
+
+    void ApplicationsManager::SyncIoDirectionsFromResolver()
+    {
+        using enum M30::Types::EJoystickId;
+        _ioStates.GetJoystickState(Player1).SetDirection(
+            _directionResolver.GetDirection(Player1));
+        _ioStates.GetJoystickState(Player2).SetDirection(
+            _directionResolver.GetDirection(Player2));
     }
 
     void ApplicationsManager::Run()
@@ -168,13 +303,15 @@ namespace M20
     void ApplicationsManager::SetActiveApplication(
         M20::Applications::Application& application)
     {
+        ResetToMenuProfile();
         _activeApplication = &application;
+        _activeApplication->SetInputManager(&_inputManager);
         _activeApplication->GetSend().SetQueueWriters(*_queueWriters);
     }
 
     bool ApplicationsManager::IsPaused() const
     {
-        return _isPaused; 
+        return _isPaused;
     }
 
     void ApplicationsManager::PauseApplication()
@@ -183,12 +320,14 @@ namespace M20
         {
             _activeApplication->Pause();
             _isPaused = true;
+            ResetToMenuProfile();
         }
     }
 
     void ApplicationsManager::ResumeApplication()
     {
         _isPaused = false;
+        ResetToMenuProfile();
         if (_activeApplication)
         {
             _activeApplication->Resume();
@@ -212,7 +351,13 @@ namespace M20
 
             _activeApplication = result.application;
             _destroyFunction = result.destroyFunction;
+            if (_activeApplication)
+            {
+                _activeApplication->SetInputManager(&_inputManager);
+            }
         }
+
+        ResetToMenuProfile();
 
         if (_activeApplication)
         {
@@ -239,6 +384,7 @@ namespace M20
         }
 
         _isPaused = false;
+        ResetToMenuProfile();
 
         DisableTm1637Displays();
         ResetLeds();

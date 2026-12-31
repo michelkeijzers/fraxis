@@ -33,6 +33,7 @@ interface IEventListener
     + <<abstract>> OnJoystickButtonChanged(
         IoState:EJoystickId id, bool state)
     + <<abstract>> OnSystemButtonChanged(bool state)
+    + OnInputEvent(EInputId inputId, EInputEvent event)
     + <<abstract>> OnSdCardRead()
 }
 
@@ -48,6 +49,12 @@ class ApplicationsManager
         IoStates::EJoystickId id, \nJoystickState::EDirection direction)
     + OnJoystickButtonChanged(\n IoState:EJoystickId id, bool state)
     + OnSystemButtonChanged(bool state)
+    + OnInputEvent(EInputId inputId, EInputEvent event)
+    + HandlePhysicalInput(EInputId inputId, bool pressed, TimePoint now)
+    + UpdateInputs(TimePoint now)
+    + SetInput(EInputId inputId, InputSettings settings) : bool
+    + SetInputs(InputSettings settings) : bool
+    + ResetToMenuProfile() : bool
     + Run()
     + GetIoStates() : IoStates&
     + GetApplications() : std::vector<std::unique_ptr<Application>>&
@@ -64,6 +71,41 @@ class ApplicationsManager
 }
 
 ApplicationsManager -u-|> IEventListener
+
+package "Inputs"
+{
+    class InputManager
+    {
+        + SetInput(EInputId inputId, InputSettings settings) : bool
+        + SetInputs(InputSettings settings) : bool
+        + ResetToMenuProfile() : bool
+        + HandlePhysicalInput(EInputId inputId, bool pressed, TimePoint now)
+        + Update(TimePoint now)
+    }
+
+    class ButtonStateMachine
+    {
+        + Update(bool rawPressed, TimePoint now)
+        + GetEvents() : span<const EInputEvent>
+    }
+
+    class JoystickDirectionResolver
+    {
+        + OnInputEvent(EInputId inputId, EInputEvent event)
+        + Reset()
+    }
+
+    class InputProfiles
+    {
+        + {static} GetDefaultSettings()
+        + {static} GetMenuSettings()
+    }
+
+    InputManager *-- ButtonStateMachine : one per input
+    ApplicationsManager *-- InputManager
+    ApplicationsManager *-- JoystickDirectionResolver
+    InputManager ..> InputProfiles
+}
 
 package QueueHandlers
 {
@@ -219,6 +261,8 @@ package "Applications"
         - _name : string
         - _context : Context
         # _send : Send
+        # SetInput(EInputId inputId, InputSettings settings) : bool
+        # SetInputs(InputSettings settings) : bool
     }
 
     Application -u-|> IApplication

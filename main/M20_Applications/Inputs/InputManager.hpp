@@ -9,6 +9,7 @@
 #include "../IEventListener.hpp"
 #include <array>
 #include <cstddef>
+#include <span>
 
 namespace M20::Inputs
 {
@@ -20,7 +21,7 @@ namespace M20::Inputs
         using TimePoint = ButtonStateMachine::TimePoint;
 
         static constexpr std::size_t NUMBER_OF_INPUTS =
-            static_cast<std::size_t>(M30::Types::EInputId::Last);
+            M20::Inputs::NUMBER_OF_INPUTS;
 
         explicit InputManager(M20::IEventListener& listener);
 
@@ -39,6 +40,19 @@ namespace M20::Inputs
         bool SetSettings(
             M30::Types::EInputId id,
             const InputSettings& settings);
+
+        /// @brief Replaces the settings of one input.
+        /// @details When the input is held, its events are ignored until
+        /// the input is released.
+        bool SetInput(
+            M30::Types::EInputId id,
+            const InputSettings& settings);
+
+        /// @brief Replaces all input settings as one group.
+        bool SetInputs(std::span<const InputSettings> settings);
+
+        /// @brief Restores the menu input profile.
+        bool ResetToMenuProfile();
 
         [[nodiscard]] InputSettings GetSettings(
             M30::Types::EInputId id) const;
@@ -64,5 +78,7 @@ namespace M20::Inputs
         std::array<ButtonStateMachine, NUMBER_OF_INPUTS> _machines;
 
         std::array<bool, NUMBER_OF_INPUTS> _rawPressed{};
+
+        std::array<bool, NUMBER_OF_INPUTS> _ignoreUntilRelease{};
     };
 }

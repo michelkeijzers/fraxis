@@ -142,6 +142,12 @@
     <ClCompile Include="..\..\main\M20_Applications\Inputs\InputManager.cpp">
       <Filter>main\M20_Applications\Inputs</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\InputProfiles.cpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\JoystickDirectionResolver.cpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp">
       <Filter>main\M20_Applications\IoStates</Filter>
     </ClCompile>
@@ -778,6 +784,12 @@
       <Filter>main\M20_Applications\Inputs</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Inputs\InputManager.hpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\InputProfiles.hpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\JoystickDirectionResolver.hpp">
       <Filter>main\M20_Applications\Inputs</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\Inputs\InputTypes.hpp">

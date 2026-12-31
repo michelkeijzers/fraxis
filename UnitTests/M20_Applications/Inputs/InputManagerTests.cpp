@@ -4,8 +4,10 @@
 
 #include "TestFramework.hpp"
 #include "M20_Applications/Inputs/InputManager.hpp"
+#include "M20_Applications/Inputs/InputProfiles.hpp"
 #include "M20_Applications/Inputs/InputTypes.hpp"
 
+#include <array>
 #include <chrono>
 #include <initializer_list>
 #include <vector>
@@ -69,6 +71,14 @@ namespace
         std::initializer_list<Event> expected)
     {
         CHECK(listener.events == std::vector<Event>(expected));
+    }
+
+    InputSettings SingleSettings(uint16_t debounceMs = 5)
+    {
+        InputSettings settings;
+        settings.kind = EInputKind::SinglePress;
+        settings.debounceMs = debounceMs;
+        return settings;
     }
 
     InputSettings DoubleSettings(uint16_t debounceMs = 5, uint16_t gapMs = 200)
@@ -260,4 +270,130 @@ TEST(InputManagerTest, DisabledSettingProducesNoEvents)
     manager.HandlePhysicalInput(id, true, Ms(0));
     manager.Update(Ms(1000));
     CHECK(listener.events.empty());
+}
+
+TEST(InputManagerTest, ChangingSettingsCancelsPendingTimers)
+{
+    TestInputListener listener;
+    InputManager manager(listener);
+    const EInputId id = EInputId::Player1JoystickButton;
+    CHECK(manager.SetInput(id, DoubleSettings(5, 200)));
+
+    manager.HandlePhysicalInput(id, true, Ms(0));
+    manager.Update(Ms(5));
+    manager.HandlePhysicalInput(id, false, Ms(10));
+    manager.Update(Ms(15));
+    CHECK(listener.events.empty());
+
+    CHECK(manager.SetInput(id, SingleSettings(5)));
+    manager.Update(Ms(500));
+    CHECK(listener.events.empty());
+}
+
+TEST(InputManagerTest, ChangingSettingsWhileHeldIgnoresUntilRelease)
+{
+    TestInputListener listener;
+    InputManager manager(listener);
+    const EInputId id = EInputId::Player2JoystickUp;
+    CHECK(manager.SetInput(id, SingleSettings(5)));
+
+    manager.HandlePhysicalInput(id, true, Ms(0));
+    manager.Update(Ms(5));
+    ExpectEvents(listener, { { id, EInputEvent::Pressed } });
+    listener.events.clear();
+
+    CHECK(manager.SetInput(id, RepeatSettings(5, 1000, 200)));
+    manager.Update(Ms(1005));
+    manager.Update(Ms(1205));
+    CHECK(listener.events.empty());
+
+    manager.HandlePhysicalInput(id, false, Ms(1300));
+    manager.Update(Ms(1305));
+    CHECK(listener.events.empty());
+
+    manager.HandlePhysicalInput(id, true, Ms(2000));
+    manager.Update(Ms(2005));
+    ExpectEvents(listener, { { id, EInputEvent::Pressed } });
+    manager.Update(Ms(3005));
+    ExpectEvents(listener, {
+        { id, EInputEvent::Pressed },
+        { id, EInputEvent::LongPressStart },
+        { id, EInputEvent::Repeat }
+    });
+}
+
+TEST(InputManagerTest, Player2UpChangesBetweenSinglePressAndRepeatAtRuntime)
+{
+    TestInputListener listener;
+    InputManager manager(listener);
+    CHECK(manager.ResetToMenuProfile());
+    const EInputId id = EInputId::Player2JoystickUp;
+    CHECK(manager.GetSettings(id).kind == EInputKind::SinglePress);
+    CHECK_EQ(manager.GetSettings(id).debounceMs,
+        M20::Inputs::InputProfiles::DIRECTION_DEBOUNCE_MS);
+
+    manager.HandlePhysicalInput(id, true, Ms(0));
+    manager.Update(Ms(3));
+    manager.HandlePhysicalInput(id, false, Ms(10));
+    manager.Update(Ms(13));
+    ExpectEvents(listener, {
+        { id, EInputEvent::Pressed },
+        { id, EInputEvent::Released }
+    });
+    listener.events.clear();
+
+    CHECK(manager.SetInput(id, RepeatSettings(5, 1000, 200)));
+    manager.HandlePhysicalInput(id, true, Ms(100));
+    manager.Update(Ms(105));
+    manager.Update(Ms(1105));
+    manager.HandlePhysicalInput(id, false, Ms(1200));
+    manager.Update(Ms(1205));
+    ExpectEvents(listener, {
+        { id, EInputEvent::Pressed },
+        { id, EInputEvent::LongPressStart },
+        { id, EInputEvent::Repeat },
+        { id, EInputEvent::Released }
+    });
+    listener.events.clear();
+
+    CHECK(manager.SetInput(id, SingleSettings(3)));
+    manager.HandlePhysicalInput(id, true, Ms(1300));
+    manager.Update(Ms(1303));
+    manager.HandlePhysicalInput(id, false, Ms(1310));
+    manager.Update(Ms(1313));
+    ExpectEvents(listener, {
+        { id, EInputEvent::Pressed },
+        { id, EInputEvent::Released }
+    });
+}
+
+TEST(InputManagerTest, SetInputsValidatesGroupAndRestoresMenuProfile)
+{
+    TestInputListener listener;
+    InputManager manager(listener);
+
+    std::array<InputSettings, M20::Inputs::NUMBER_OF_INPUTS> settings =
+        M20::Inputs::InputProfiles::GetDefaultSettings();
+    settings[static_cast<std::size_t>(EInputId::SystemButton)].kind =
+        EInputKind::LongPress;
+    settings[static_cast<std::size_t>(EInputId::SystemButton)].longPressStartMs =
+        1000;
+    CHECK(manager.SetInputs(settings));
+    CHECK(manager.GetSettings(EInputId::SystemButton).kind ==
+        EInputKind::LongPress);
+
+    settings[static_cast<std::size_t>(EInputId::SystemButton)].longPressStartMs =
+        0;
+    CHECK(!manager.SetInputs(settings));
+    CHECK(manager.GetSettings(EInputId::SystemButton).kind ==
+        EInputKind::LongPress);
+
+    std::array<InputSettings, 1> shortSettings{};
+    CHECK(!manager.SetInputs(shortSettings));
+
+    CHECK(manager.ResetToMenuProfile());
+    CHECK(manager.GetSettings(EInputId::SystemButton).kind ==
+        EInputKind::SinglePress);
+    CHECK_EQ(manager.GetSettings(EInputId::SystemButton).debounceMs,
+        M20::Inputs::InputProfiles::SYSTEM_BUTTON_DEBOUNCE_MS);
 }

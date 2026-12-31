@@ -6,9 +6,11 @@
 #pragma once
 
 #include "../IEventListener.hpp"
+#include "../Inputs/InputTypes.hpp"
 #include "ApplicationIds.hpp"
 #include "IApplication.hpp"
 #include "Send.hpp"
+#include <span>
 #include <string>
 
 namespace M80::RandomService
@@ -19,6 +21,11 @@ namespace M80::RandomService
 namespace M90::String
 {
     class IStringUtilities;
+}
+
+namespace M20::Inputs
+{
+    class InputManager;
 }
 
 namespace M20::Applications
@@ -68,6 +75,15 @@ namespace M20::Applications
 
         Send& GetSend();
 
+        void SetInputManager(Inputs::InputManager* inputManager);
+
+    protected:
+        bool SetInput(
+            M30::Types::EInputId inputId,
+            const Inputs::InputSettings& settings);
+
+        bool SetInputs(std::span<const Inputs::InputSettings> settings);
+
     private:
         EApplicationId _applicationId;
 
@@ -84,6 +100,8 @@ namespace M20::Applications
         uint32_t _numberOfStarts;
 
         uint32_t _lastStartTime;
+
+        Inputs::InputManager* _inputManager{ nullptr };
 
         void DisplayName();
     };

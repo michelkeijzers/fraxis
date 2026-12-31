@@ -145,35 +145,24 @@ namespace M40::I2cQueueTests
 
         fixture.writer->SendMessages();
 
-        ASSERT_EQ(fixture.rtosQueue.sent.size(), 4U);
+        ASSERT_EQ(fixture.rtosQueue.sent.size(), 2U);
         EXPECT_EQ(fixture.rtosQueue.sent[0].type,
-            M30::I2c::I2cInputQueue::Message::EType::JoystickButton);
-        EXPECT_EQ(fixture.rtosQueue.sent[0].joystickButton.id, EJoystickId::Player1);
-        EXPECT_TRUE(fixture.rtosQueue.sent[0].joystickButton.pressed);
-        EXPECT_EQ(fixture.rtosQueue.sent[1].type,
-            M30::I2c::I2cInputQueue::Message::EType::JoystickDirection);
-        EXPECT_EQ(fixture.rtosQueue.sent[1].joystickDirection.id, EJoystickId::Player1);
-        EXPECT_EQ(fixture.rtosQueue.sent[1].joystickDirection.direction,
-            EJoystickDirection::Right);
-        EXPECT_EQ(fixture.rtosQueue.sent[2].type,
             M30::I2c::I2cInputQueue::Message::EType::PhysicalInput);
-        EXPECT_EQ(fixture.rtosQueue.sent[2].physicalInput.id,
+        EXPECT_EQ(fixture.rtosQueue.sent[0].physicalInput.id,
             EInputId::Player1JoystickRight);
-        EXPECT_TRUE(fixture.rtosQueue.sent[2].physicalInput.pressed);
-        EXPECT_EQ(fixture.rtosQueue.sent[3].type,
+        EXPECT_TRUE(fixture.rtosQueue.sent[0].physicalInput.pressed);
+        EXPECT_EQ(fixture.rtosQueue.sent[1].type,
             M30::I2c::I2cInputQueue::Message::EType::PhysicalInput);
-        EXPECT_EQ(fixture.rtosQueue.sent[3].physicalInput.id,
+        EXPECT_EQ(fixture.rtosQueue.sent[1].physicalInput.id,
             EInputId::Player1JoystickButton);
-        EXPECT_TRUE(fixture.rtosQueue.sent[3].physicalInput.pressed);
-        EXPECT_FALSE(fixture.joystickPtrs[0]->GetButtonStateDirty().IsDirty());
-        EXPECT_FALSE(fixture.joystickPtrs[0]->GetDirectionDirty().IsDirty());
+        EXPECT_TRUE(fixture.rtosQueue.sent[1].physicalInput.pressed);
         EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
             .GetStateDirty(EInputId::Player1JoystickRight).IsDirty());
         EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
             .GetStateDirty(EInputId::Player1JoystickButton).IsDirty());
 
         fixture.writer->SendMessages();
-        EXPECT_EQ(fixture.rtosQueue.sent.size(), 4U);
+        EXPECT_EQ(fixture.rtosQueue.sent.size(), 2U);
     }
 
     TEST(I2cInputQueueWriterTest, SendsPlayer2JoystickMessages)
@@ -185,21 +174,17 @@ namespace M40::I2cQueueTests
 
         fixture.writer->SendMessages();
 
-        ASSERT_EQ(fixture.rtosQueue.sent.size(), 4U);
-        EXPECT_EQ(fixture.rtosQueue.sent[0].joystickButton.id, EJoystickId::Player2);
-        EXPECT_EQ(fixture.rtosQueue.sent[1].joystickDirection.id, EJoystickId::Player2);
-        EXPECT_EQ(fixture.rtosQueue.sent[1].joystickDirection.direction,
-            EJoystickDirection::Up);
-        EXPECT_EQ(fixture.rtosQueue.sent[2].type,
+        ASSERT_EQ(fixture.rtosQueue.sent.size(), 2U);
+        EXPECT_EQ(fixture.rtosQueue.sent[0].type,
             M30::I2c::I2cInputQueue::Message::EType::PhysicalInput);
-        EXPECT_EQ(fixture.rtosQueue.sent[2].physicalInput.id,
+        EXPECT_EQ(fixture.rtosQueue.sent[0].physicalInput.id,
             EInputId::Player2JoystickUp);
-        EXPECT_TRUE(fixture.rtosQueue.sent[2].physicalInput.pressed);
-        EXPECT_EQ(fixture.rtosQueue.sent[3].type,
+        EXPECT_TRUE(fixture.rtosQueue.sent[0].physicalInput.pressed);
+        EXPECT_EQ(fixture.rtosQueue.sent[1].type,
             M30::I2c::I2cInputQueue::Message::EType::PhysicalInput);
-        EXPECT_EQ(fixture.rtosQueue.sent[3].physicalInput.id,
+        EXPECT_EQ(fixture.rtosQueue.sent[1].physicalInput.id,
             EInputId::Player2JoystickButton);
-        EXPECT_TRUE(fixture.rtosQueue.sent[3].physicalInput.pressed);
+        EXPECT_TRUE(fixture.rtosQueue.sent[1].physicalInput.pressed);
     }
 
     TEST(I2cInputQueueWriterTest, KeepsDirtyAndRetriesWhenQueueIsFull)
@@ -214,9 +199,6 @@ namespace M40::I2cQueueTests
         fixture.writer->SendMessages();
 
         EXPECT_TRUE(fixture.rtosQueue.sent.empty());
-        EXPECT_TRUE(fixture.joystickPtrs[0]->GetButtonStateDirty().IsDirty());
-        EXPECT_TRUE(fixture.joystickPtrs[0]->GetDirectionDirty().IsDirty());
-        EXPECT_TRUE(fixture.systemButtonPtr->GetStateDirty().IsDirty());
         EXPECT_TRUE(fixture.ioPins->GetPhysicalInputs()
             .GetStateDirty(EInputId::Player1JoystickButton).IsDirty());
         EXPECT_TRUE(fixture.ioPins->GetPhysicalInputs()
@@ -228,16 +210,13 @@ namespace M40::I2cQueueTests
         fixture.rtosQueue.sendResult = true;
         fixture.writer->SendMessages();
 
-        EXPECT_FALSE(fixture.joystickPtrs[0]->GetButtonStateDirty().IsDirty());
-        EXPECT_FALSE(fixture.joystickPtrs[0]->GetDirectionDirty().IsDirty());
-        EXPECT_FALSE(fixture.systemButtonPtr->GetStateDirty().IsDirty());
         EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
             .GetStateDirty(EInputId::Player1JoystickButton).IsDirty());
         EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
             .GetStateDirty(EInputId::Player1JoystickRight).IsDirty());
         EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
             .GetStateDirty(EInputId::SystemButton).IsDirty());
-        EXPECT_EQ(fixture.rtosQueue.sent.size(), 6U);
+        EXPECT_EQ(fixture.rtosQueue.sent.size(), 3U);
     }
 
     TEST(I2cInputQueueWriterTest, SendsSystemButtonMessageAndClearsDirty)
@@ -248,21 +227,17 @@ namespace M40::I2cQueueTests
 
         fixture.writer->SendMessages();
 
-        ASSERT_EQ(fixture.rtosQueue.sent.size(), 2U);
+        ASSERT_EQ(fixture.rtosQueue.sent.size(), 1U);
         EXPECT_EQ(fixture.rtosQueue.sent[0].type,
-            M30::I2c::I2cInputQueue::Message::EType::SystemButton);
-        EXPECT_TRUE(fixture.rtosQueue.sent[0].systemButton.pressed);
-        EXPECT_EQ(fixture.rtosQueue.sent[1].type,
             M30::I2c::I2cInputQueue::Message::EType::PhysicalInput);
-        EXPECT_EQ(fixture.rtosQueue.sent[1].physicalInput.id,
+        EXPECT_EQ(fixture.rtosQueue.sent[0].physicalInput.id,
             EInputId::SystemButton);
-        EXPECT_TRUE(fixture.rtosQueue.sent[1].physicalInput.pressed);
-        EXPECT_FALSE(fixture.systemButtonPtr->GetStateDirty().IsDirty());
+        EXPECT_TRUE(fixture.rtosQueue.sent[0].physicalInput.pressed);
         EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
             .GetStateDirty(EInputId::SystemButton).IsDirty());
 
         fixture.writer->SendMessages();
-        EXPECT_EQ(fixture.rtosQueue.sent.size(), 2U);
+        EXPECT_EQ(fixture.rtosQueue.sent.size(), 1U);
     }
 
     class ReaderFixture

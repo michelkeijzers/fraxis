@@ -157,11 +157,19 @@ namespace M20::UnitTests
         {
         }
 
-        void Start() override { ++startCalls; }
+        void Start() override
+        {
+            ++startCalls;
+            ApplyCustomInputs();
+        }
 
         void Pause() override { ++pauseCalls; }
 
-        void Resume() override { ++resumeCalls; }
+        void Resume() override
+        {
+            ++resumeCalls;
+            ApplyCustomInputs();
+        }
 
         void Stop() override { ++stopCalls; }
 
@@ -221,6 +229,26 @@ namespace M20::UnitTests
         M20::Inputs::EInputEvent lastInputEvent =
             M20::Inputs::EInputEvent::Pressed;
         std::vector<M20::Inputs::EInputEvent> inputEvents;
+        bool applyCustomInputs = false;
+        M30::Types::EInputId customInputId =
+            M30::Types::EInputId::Player2JoystickUp;
+        bool setCustomInputResult = false;
+
+    private:
+        void ApplyCustomInputs()
+        {
+            if (!applyCustomInputs)
+            {
+                return;
+            }
+
+            M20::Inputs::InputSettings settings;
+            settings.kind = M20::Inputs::EInputKind::RepeatLongPress;
+            settings.debounceMs = 5;
+            settings.longPressStartMs = 1000;
+            settings.repeatIntervalMs = 200;
+            setCustomInputResult = SetInput(customInputId, settings);
+        }
     };
 
     struct ApplicationsTestFixture

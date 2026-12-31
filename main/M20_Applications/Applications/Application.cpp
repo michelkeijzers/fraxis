@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Application.hpp"
+#include "../Inputs/InputManager.hpp"
 #include "../../M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../M40_DomainModels/I2c/Lcd2004/Lcd2004DomainModelConstants.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
@@ -37,6 +38,26 @@ namespace M20::Applications
     Send& Application::GetSend()
     {
         return _send;
+    }
+
+    void Application::SetInputManager(Inputs::InputManager* inputManager)
+    {
+        _inputManager = inputManager;
+    }
+
+    bool Application::SetInput(
+        M30::Types::EInputId inputId,
+        const Inputs::InputSettings& settings)
+    {
+        return (_inputManager != nullptr) &&
+            _inputManager->SetInput(inputId, settings);
+    }
+
+    bool Application::SetInputs(
+        std::span<const Inputs::InputSettings> settings)
+    {
+        return (_inputManager != nullptr) &&
+            _inputManager->SetInputs(settings);
     }
 
     bool Application::IsFavorite() const { return _isFavorite; }

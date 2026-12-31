@@ -186,6 +186,8 @@
     <ClCompile Include="..\..\main\M20_Applications\IEventListener.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Inputs\InputManager.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\InputProfiles.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\JoystickDirectionResolver.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IoStates\IoStates.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IoStates\JoystickState.cpp" />
@@ -511,7 +513,9 @@
     <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Inputs\InputManager.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\InputProfiles.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Inputs\InputTypes.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\JoystickDirectionResolver.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\IoStates.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IoStates\JoystickState.hpp" />

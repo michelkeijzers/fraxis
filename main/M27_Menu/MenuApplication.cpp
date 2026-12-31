@@ -5,6 +5,7 @@
 
 #include "MenuApplication.hpp"
 #include "Renderer/Renderer.hpp"
+#include "../M20_Applications/Inputs/InputProfiles.hpp"
 #include "../M30_Messages/Types.hpp"
 #include "../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
@@ -49,6 +50,7 @@ namespace M27
 
     void MenuApplication::Start()
     {
+        SetInputs(M20::Inputs::InputProfiles::GetMenuSettings());
         _renderer.Render();
         Render(true); // Always render
     }
@@ -60,7 +62,7 @@ namespace M27
 
     void MenuApplication::Resume()
     {
-        // TO BE IMPLEMENTED
+        SetInputs(M20::Inputs::InputProfiles::GetMenuSettings());
         Send& send = GetSend();
         send.PredefinedCharacter(
             0, 

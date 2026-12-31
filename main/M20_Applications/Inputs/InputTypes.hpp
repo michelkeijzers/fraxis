@@ -5,10 +5,15 @@
 
 #pragma once
 
+#include "../../M30_Messages/Types.hpp"
+#include <cstddef>
 #include <cstdint>
 
 namespace M20::Inputs
 {
+    inline constexpr std::size_t NUMBER_OF_INPUTS =
+        static_cast<std::size_t>(M30::Types::EInputId::Last);
+
     enum class EInputKind : uint8_t
     {
         Disabled,

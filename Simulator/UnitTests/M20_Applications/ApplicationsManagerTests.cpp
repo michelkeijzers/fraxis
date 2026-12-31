@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 #include "ApplicationsTestSupport.hpp"
 #include "../../../main/M30_Messages/Types.hpp"
+#include <chrono>
 #include <string>
 
 namespace M20::ApplicationsManagerTests
@@ -180,6 +181,96 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(application.inputEventCalls, 2);
         EXPECT_TRUE(application.lastInputEvent ==
             M20::Inputs::EInputEvent::DoublePress);
+    }
+
+    TEST(ApplicationsManagerTest, PhysicalSinglePressRoutesLegacyCallbacksAfterDebounce)
+    {
+        ApplicationsTestFixture fixture;
+
+        fixture.manager.HandlePhysicalInput(
+            M30::Types::EInputId::Player1JoystickUp,
+            true,
+            std::chrono::microseconds{ 0 });
+        fixture.time.Advance(std::chrono::milliseconds(2));
+        fixture.manager.UpdateInputs(fixture.time.GetCurrentTimeInUs());
+        EXPECT_EQ(fixture.menu.joystickDirectionCalls, 0);
+
+        fixture.time.Advance(std::chrono::milliseconds(1));
+        fixture.manager.UpdateInputs(fixture.time.GetCurrentTimeInUs());
+        EXPECT_EQ(fixture.menu.joystickDirectionCalls, 1);
+        EXPECT_TRUE(fixture.menu.lastJoystickId ==
+            M30::Types::EJoystickId::Player1);
+        EXPECT_TRUE(fixture.menu.lastJoystickDirection ==
+            M30::Types::EJoystickDirection::Up);
+        EXPECT_EQ(fixture.menu.inputEventCalls, 1);
+        EXPECT_TRUE(fixture.menu.lastInputEvent ==
+            M20::Inputs::EInputEvent::Pressed);
+
+        fixture.manager.HandlePhysicalInput(
+            M30::Types::EInputId::Player1JoystickUp,
+            false,
+            fixture.time.GetCurrentTimeInUs());
+        fixture.time.Advance(std::chrono::milliseconds(3));
+        fixture.manager.UpdateInputs(fixture.time.GetCurrentTimeInUs());
+        EXPECT_EQ(fixture.menu.joystickDirectionCalls, 2);
+        EXPECT_TRUE(fixture.menu.lastJoystickDirection ==
+            M30::Types::EJoystickDirection::Centered);
+
+        fixture.manager.HandlePhysicalInput(
+            M30::Types::EInputId::Player1JoystickButton,
+            true,
+            fixture.time.GetCurrentTimeInUs());
+        fixture.time.Advance(std::chrono::milliseconds(5));
+        fixture.manager.UpdateInputs(fixture.time.GetCurrentTimeInUs());
+        EXPECT_EQ(fixture.menu.joystickButtonCalls, 1);
+        EXPECT_TRUE(fixture.menu.lastJoystickButtonState);
+
+        fixture.manager.HandlePhysicalInput(
+            M30::Types::EInputId::SystemButton,
+            true,
+            fixture.time.GetCurrentTimeInUs());
+        fixture.time.Advance(std::chrono::milliseconds(19));
+        fixture.manager.UpdateInputs(fixture.time.GetCurrentTimeInUs());
+        EXPECT_EQ(fixture.menu.systemButtonCalls, 0);
+        fixture.time.Advance(std::chrono::milliseconds(1));
+        fixture.manager.UpdateInputs(fixture.time.GetCurrentTimeInUs());
+        EXPECT_EQ(fixture.menu.systemButtonCalls, 1);
+        EXPECT_TRUE(fixture.menu.lastSystemButtonState);
+    }
+
+    TEST(ApplicationsManagerTest, PauseResumeAndStopRestoreAndReapplyInputProfiles)
+    {
+        ApplicationsTestFixture fixture;
+        SpyApplication application{
+            fixture.sendFixture.send,
+            fixture.sendFixture.randomService,
+            fixture.sendFixture.strings };
+        application.applyCustomInputs = true;
+        const auto inputId = M30::Types::EInputId::Player2JoystickUp;
+        const auto menuSettings = fixture.manager.GetInputSettings(inputId);
+        EXPECT_TRUE(menuSettings.kind ==
+            M20::Inputs::EInputKind::SinglePress);
+
+        fixture.manager.SetActiveApplication(application);
+        application.Start();
+        EXPECT_TRUE(application.setCustomInputResult);
+        EXPECT_TRUE(fixture.manager.GetInputSettings(inputId).kind ==
+            M20::Inputs::EInputKind::RepeatLongPress);
+
+        fixture.manager.PauseApplication();
+        EXPECT_TRUE(fixture.manager.GetInputSettings(inputId).kind ==
+            M20::Inputs::EInputKind::SinglePress);
+
+        fixture.manager.ResumeApplication();
+        EXPECT_TRUE(application.setCustomInputResult);
+        EXPECT_TRUE(fixture.manager.GetInputSettings(inputId).kind ==
+            M20::Inputs::EInputKind::RepeatLongPress);
+
+        fixture.manager.StopApplication(
+            M20::Applications::EApplicationId::Pong);
+        EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
+        EXPECT_TRUE(fixture.manager.GetInputSettings(inputId).kind ==
+            M20::Inputs::EInputKind::SinglePress);
     }
 
     TEST(ApplicationsManagerTest, RunTicksMenuOrActiveApplication)

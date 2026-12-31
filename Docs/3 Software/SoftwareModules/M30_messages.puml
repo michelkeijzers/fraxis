@@ -29,6 +29,8 @@ class Types
     enum class EJoystickDirection { Centered, Up, UpRight, Right, DownRight, Down, DownLeft, Left, UpLeft }
     enum class ELedId { Player1, Player2, PlayPause, Select, Setup }
     enum class ETm1637Id { CentralPanel, Player, Player 2 }
+    enum class EInputId { Player1JoystickUp, ..., Player2JoystickButton, SystemButton }
+    enum class EInputEvent { Pressed, Released, SinglePress, DoublePress, LongPressStart, Repeat }
 }
 
 package "LedStrips" as LedStripsPackage
@@ -133,7 +135,7 @@ package "I2c" as I2cPackage
 
         struct message
         {
-            + enum class EType { JoystickDirection, JoystickButton, SystemButton }
+            + enum class EType { JoystickDirection, JoystickButton, SystemButton, PhysicalInput }
             + EType type
         }
         
@@ -154,9 +156,16 @@ package "I2c" as I2cPackage
             bool pressed
         } 
 
+        struct physicalInput
+        {
+            Types::EInputId id
+            bool pressed
+        }
+
         message *-- joystickDirection : union
         message *-- joystickButton : union
         message *-- systemButton : union
+        message *-- physicalInput : union
 
         I2cInputQueue *-- message
         ApplicationsTask <-- I2cInputQueue

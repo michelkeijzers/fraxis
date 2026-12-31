@@ -6,7 +6,7 @@
 #pragma once
 
 #include "../../M30_Messages/QueueProcessor.hpp"
-#include "../Inputs/InputManager.hpp"
+#include "../Inputs/InputTypes.hpp"
 
 namespace M30::I2c
 {
@@ -62,8 +62,6 @@ namespace M20::Queues
         M30::I2c::I2cInputQueue& GetI2cInputQueue();
 
         M20::ApplicationsManager& _applicationsManager;
-
-        M20::Inputs::InputManager _inputManager;
 
         M90::Time::ITimeUtilities& _timeUtilities;
     };

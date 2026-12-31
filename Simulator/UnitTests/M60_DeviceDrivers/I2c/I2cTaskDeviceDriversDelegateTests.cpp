@@ -319,7 +319,7 @@ namespace M60::I2cTests
             EXPECT_FALSE(mcp23017.interruptTriggered);
             EXPECT_EQ(lcd2004.updateCalls, 0);
             EXPECT_EQ(mcp23017.writeToDriverCalls, 0);
-            EXPECT_EQ(rtosQueue.sendCalls, 16);
+            EXPECT_EQ(rtosQueue.sendCalls, 11);
 
             mcp23017.interruptTriggered = true;
             mcp23017.gpioStates = 0x0000;
@@ -328,7 +328,7 @@ namespace M60::I2cTests
 
             EXPECT_EQ(mcp23017.readGpioCalls, 2);
             EXPECT_EQ(mcp23017.readInterruptCalls, 0);
-            EXPECT_EQ(rtosQueue.sendCalls, 16);
+            EXPECT_EQ(rtosQueue.sendCalls, 11);
         }
     }
 }

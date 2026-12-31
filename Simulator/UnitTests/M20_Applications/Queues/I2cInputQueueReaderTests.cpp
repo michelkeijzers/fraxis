@@ -126,6 +126,36 @@ namespace M20::QueuesTests
             .GetSystemButtonState().GetState());
     }
 
+    TEST(I2cInputQueueReaderTest, PhysicalDirectionSinglePressRoutesLegacyCallback)
+    {
+        I2cInputQueueReaderFixture fixture;
+        const M30::Types::EInputId id =
+            M30::Types::EInputId::Player1JoystickUp;
+
+        fixture.PushPhysical(id, true);
+        EXPECT_TRUE(fixture.reader.HandleMessage());
+        fixture.AdvanceMs(2);
+        fixture.reader.Update();
+        EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 0);
+
+        fixture.AdvanceMs(1);
+        fixture.reader.Update();
+        EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 1);
+        EXPECT_TRUE(fixture.applications.menu.lastJoystickDirection ==
+            M30::Types::EJoystickDirection::Up);
+        EXPECT_EQ(fixture.applications.menu.inputEventCalls, 1);
+        EXPECT_TRUE(fixture.applications.menu.lastInputEvent ==
+            M20::Inputs::EInputEvent::Pressed);
+
+        fixture.PushPhysical(id, false);
+        EXPECT_TRUE(fixture.reader.HandleMessage());
+        fixture.AdvanceMs(3);
+        fixture.reader.Update();
+        EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 2);
+        EXPECT_TRUE(fixture.applications.menu.lastJoystickDirection ==
+            M30::Types::EJoystickDirection::Centered);
+    }
+
     TEST(I2cInputQueueReaderTest, PhysicalInputDebouncesAndRoutesSingleAndDoublePress)
     {
         I2cInputQueueReaderFixture fixture;

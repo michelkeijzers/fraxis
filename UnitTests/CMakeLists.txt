@@ -58,6 +58,8 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M10_Composition/UtilitiesContext.cpp"
     "${MAIN_DIR}/M20_Applications/Inputs/ButtonStateMachine.cpp"
     "${MAIN_DIR}/M20_Applications/Inputs/InputManager.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/InputProfiles.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/JoystickDirectionResolver.cpp"
     "${MAIN_DIR}/M20_Applications/IEventListener.cpp"
     "${MAIN_DIR}/M40_DomainModels/I2c/IoPins/PhysicalInputs.cpp"
     "${MAIN_DIR}/M50_DeviceModels/DeviceModel.cpp"
@@ -88,6 +90,8 @@ set(TEST_SOURCES
     M10_Composition/UtilitiesContextTests.cpp
     M20_Applications/Inputs/ButtonStateMachineTests.cpp
     M20_Applications/Inputs/InputManagerTests.cpp
+    M20_Applications/Inputs/InputProfilesTests.cpp
+    M20_Applications/Inputs/JoystickDirectionResolverTests.cpp
     M30_Messages/ColorTests.cpp
     M30_Messages/PositionTests.cpp
     M30_Messages/QueueMessageTests.cpp
@@ -216,6 +220,8 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M20_Applications/Games/Highscore.cpp"
         "${MAIN_DIR}/M20_Applications/Games/Highscores.cpp"
         "${MAIN_DIR}/M20_Applications/IEventListener.cpp"
+        "${MAIN_DIR}/M20_Applications/Inputs/InputProfiles.cpp"
+        "${MAIN_DIR}/M20_Applications/Inputs/JoystickDirectionResolver.cpp"
         "${MAIN_DIR}/M20_Applications/IoStates/ButtonState.cpp"
         "${MAIN_DIR}/M20_Applications/IoStates/IoStates.cpp"
         "${MAIN_DIR}/M20_Applications/IoStates/JoystickState.cpp"
