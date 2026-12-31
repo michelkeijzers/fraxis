@@ -67,6 +67,7 @@ namespace M10::Diagnostics
             DiagnosticsContext& context,
             M81::RtosService::IRtosService& rtosService,
             M90::Time::ITimeUtilities& timeUtilities,
-            M90::Assert::IAssert& assert, M90::Log::ILog& log);
+            M90::Assert::IAssert& assert, M90::Log::ILog& log,
+            M80::UartService::IUartService& uart);
     };
 } // namespace M10::Diagnostics

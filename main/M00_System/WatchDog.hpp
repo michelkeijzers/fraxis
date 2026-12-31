@@ -111,9 +111,8 @@ namespace M00
             uint32_t freeBytes);
 
         static QueueData MakeQueueData(
-            const char* queueName,
-            M30::Queue& queue,
-            uint16_t capacity);
+            const TaskQueueInfo& queueInfo,
+            M30::Queue& queue);
 
         void SendQueueData(
             M30::Types::ETaskId taskId,
@@ -139,7 +138,8 @@ namespace M00
         void CheckTimeouts();
 
     private:
-        static constexpr std::size_t MAX_TASK_INFO_COUNT = 8u;
+        static constexpr std::size_t MAX_TASK_INFO_COUNT =
+            static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u;
 
         static constexpr std::size_t MAX_TASK_QUEUE_COUNT = 4u;
 

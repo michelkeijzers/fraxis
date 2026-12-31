@@ -45,5 +45,9 @@ namespace M80::UartService
         void Send(
             uint8_t port,
             std::span<const std::byte> data) override = 0;
+
+        std::size_t Receive(
+            uint8_t port,
+            std::span<std::byte> data) override = 0;
     };
 }

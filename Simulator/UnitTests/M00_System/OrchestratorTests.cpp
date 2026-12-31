@@ -158,7 +158,8 @@ namespace M00::OrchestratorTests
 
             PlatformInfo GetPlatformInfo() override
             {
-                return { "Test", "Unknown", "test", 0u };
+                return { "Test", "Unknown", "test", 0u,
+                    "Jan 1 2026", "12:00:00", "unknown", "none" };
             }
 
             std::vector<std::string> createdTaskNames;

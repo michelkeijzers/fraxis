@@ -352,8 +352,9 @@ namespace
         rawQueue.CountDroppedMessage();
         rawQueue.CountDroppedMessage();
 
+        const M00::WatchDog::TaskQueueInfo queueInfo{ "I2CI", 25 };
         const M00::WatchDog::QueueData data =
-            M00::WatchDog::MakeQueueData("I2CI", rawQueue, 25);
+            M00::WatchDog::MakeQueueData(queueInfo, rawQueue);
 
         CHECK(std::string(data.queueName) == "I2CI");
         CHECK_EQ(data.filled, 2u);
@@ -531,12 +532,50 @@ namespace
         }
     }
 
-    TEST(M00WatchDog, RegisterTaskInfoReportsErrorForNinthTask)
+    TEST(M00WatchDog, RegisterTaskInfoReportsErrorForEleventhTask)
     {
         WatchDogFixture fixture;
         const M00::WatchDog::TaskQueueInfo queues[] =
         {
             { "I2CI", 25 }
+        };
+        for (int index = 0; index < 10; ++index)
+        {
+            fixture.watchDog.RegisterTaskInfo(
+                ETaskId::I2cTask, 3, 1, 4096, queues);
+        }
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
+
+        bool failed = false;
+        try
+        {
+            fixture.watchDog.RegisterTaskInfo(
+                ETaskId::I2cTask, 3, 1, 4096, queues);
+        }
+        catch (const std::runtime_error& error)
+        {
+            failed = true;
+            CHECK(std::string(error.what()) ==
+                "Too many task info registrations (max 10)");
+        }
+        CHECK(failed);
+        CHECK_EQ(fixture.assertMock.failCalls, 1);
+        CHECK(fixture.assertMock.lastFailMessage ==
+            "Too many task info registrations (max 10)");
+
+        fixture.watchDog.SendRegisteredTaskInfo();
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 40u);
+    }
+
+    TEST(M00WatchDog, RegisterTaskInfoReportsErrorWhenInfoFactsDoNotFitQueue)
+    {
+        WatchDogFixture fixture;
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "Q1", 1 },
+            { "Q2", 2 },
+            { "Q3", 3 },
+            { "Q4", 4 }
         };
         for (int index = 0; index < 8; ++index)
         {
@@ -555,15 +594,15 @@ namespace
         {
             failed = true;
             CHECK(std::string(error.what()) ==
-                "Too many task info registrations (max 8)");
+                "Too many info facts for the diagnostics queue");
         }
         CHECK(failed);
         CHECK_EQ(fixture.assertMock.failCalls, 1);
         CHECK(fixture.assertMock.lastFailMessage ==
-            "Too many task info registrations (max 8)");
+            "Too many info facts for the diagnostics queue");
 
         fixture.watchDog.SendRegisteredTaskInfo();
-        CHECK_EQ(fixture.rtosQueue.sent.size(), 32u);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 56u);
     }
 
     TEST(M00WatchDog, RegisterTaskInfoReportsErrorForFifthQueue)

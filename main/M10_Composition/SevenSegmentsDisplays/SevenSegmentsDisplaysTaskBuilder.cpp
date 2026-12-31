@@ -112,18 +112,10 @@ namespace M10::SevenSegmentsDisplays
                                    TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
-        const M00::WatchDog::TaskQueueInfo queues[] =
-        {
-            {
-                "SEG",
-                static_cast<uint16_t>(
-                    M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::
-                        MESSAGE_QUEUE_LENGTH)
-            }
-        };
         watchDog.RegisterTaskInfo(
             M30::Types::ETaskId::SevenSegmentsDisplaysTask,
-            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE,
+            M00::Tasks::SevenSegmentsDisplaysTask::TASK_QUEUES);
     }
 
     uint8_t SevenSegmentsDisplaysTaskBuilder::GetDataPin(

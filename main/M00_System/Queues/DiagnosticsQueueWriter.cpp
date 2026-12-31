@@ -189,6 +189,25 @@ namespace M00::Queues
         std::string_view key,
         std::string_view value)
     {
+        constexpr size_t MAX_KEY_CHARACTERS =
+            static_cast<size_t>(
+                M30::Diagnostics::DiagnosticsQueue::MAX_INFO_KEY_LENGTH) - 1u;
+        constexpr size_t MAX_VALUE_CHARACTERS =
+            static_cast<size_t>(
+                M30::Diagnostics::DiagnosticsQueue::MAX_INFO_VALUE_LENGTH) - 1u;
+        if (key.size() > MAX_KEY_CHARACTERS)
+        {
+            GetAssert().Fail(
+                taskId, "Info key too long (max 15)");
+            return;
+        }
+        if (value.size() > MAX_VALUE_CHARACTERS)
+        {
+            GetAssert().Fail(
+                taskId, "Info value too long (max 64)");
+            return;
+        }
+
         using Message = M30::Diagnostics::DiagnosticsQueue::Message;
 
         Message message = {};

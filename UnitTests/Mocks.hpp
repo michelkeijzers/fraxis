@@ -564,7 +564,37 @@ namespace ut
             sentData.emplace_back(data.begin(), data.end());
         }
 
+        std::size_t Receive(uint8_t port, std::span<std::byte> data) override
+        {
+            ++receiveCalls;
+            lastReceivePort = port;
+            const std::size_t remaining =
+                receivedData.size() - receivedPosition;
+            const std::size_t count = std::min(remaining, data.size());
+            for (std::size_t index = 0u; index < count; ++index)
+            {
+                data[index] = receivedData[receivedPosition + index];
+            }
+            receivedPosition += count;
+            return count;
+        }
+
+        void SetReceivedText(std::string_view text)
+        {
+            receivedData.clear();
+            receivedPosition = 0u;
+            for (const char character : text)
+            {
+                receivedData.push_back(static_cast<std::byte>(
+                    static_cast<unsigned char>(character)));
+            }
+        }
+
         int initializeCalls = 0;
+        int receiveCalls = 0;
+        uint8_t lastReceivePort = 0;
+        std::vector<std::byte> receivedData;
+        std::size_t receivedPosition = 0u;
         uint8_t lastPort = 0;
         uint8_t lastTxPin = 0;
         uint8_t lastRxPin = 0;

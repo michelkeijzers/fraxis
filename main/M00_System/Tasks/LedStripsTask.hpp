@@ -5,7 +5,11 @@
 
 #pragma once
 
+#include "../WatchDog.hpp"
+#include "../../M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../M40_DomainModels/LedStrips/LedStripsQueueReader.hpp"
+#include <array>
+#include <cstdint>
 #include "../../M60_DeviceDrivers/Ws28xx/Ws28xxTaskDeviceDriversDelegate.hpp"
 #include "../../M90_Utilities/Task/Task.hpp"
 
@@ -43,6 +47,15 @@ namespace M00::Tasks
     class LedStripsTask : public M90::Task::Task
     {
     public:
+        static constexpr std::array<M00::WatchDog::TaskQueueInfo, 1u>
+            TASK_QUEUES{{
+                {
+                    "LED",
+                    static_cast<uint16_t>(
+                        M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH)
+                }
+            }};
+
         explicit LedStripsTask(
             M40::LedStrips::LedStripsQueueReader& ledStripsQueueReader,
             M60::Ws28xx::Ws28xxTaskDeviceDriversDelegate& ws28xxTaskDeviceDriversDelegate,

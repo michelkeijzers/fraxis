@@ -74,7 +74,8 @@ namespace
 
         PlatformInfo GetPlatformInfo() override
         {
-            return { "TestChip", "PowerOn", "1.2.3", 240u };
+            return { "TestChip", "PowerOn", "1.2.3", 240u,
+                "Jan 1 2026", "12:00:00", "abc1234", "v5.4.1" };
         }
 
         uint32_t freeHeap = 0;
@@ -118,6 +119,21 @@ namespace
         {
             if (item == nullptr || messages.empty())
             {
+                if ((item != nullptr) && !refilled &&
+                    (refillAfterReceived != 0u) &&
+                    (received >= refillAfterReceived))
+                {
+                    refilled = true;
+                    Message filler{};
+                    filler.type = Message::EType::HeartBeat;
+                    filler.heartBeat.header.taskId =
+                        M30::Types::ETaskId::ApplicationsTask;
+                    while (messages.size() <
+                        static_cast<std::size_t>(_capacity))
+                    {
+                        messages.push_back(filler);
+                    }
+                }
                 return false;
             }
             *static_cast<Message*>(item) = messages.front();
@@ -151,6 +167,8 @@ namespace
         uint32_t dropped = 0;
         uint32_t received = 0;
         int receivedAtFirstSend = -1;
+        uint32_t refillAfterReceived = 0u;
+        bool refilled = false;
 
     private:
         uint32_t _capacity;
@@ -223,6 +241,7 @@ namespace
             writer,
             rtosService,
             time,
+            uart,
             assertMock,
             logMock)
         {
@@ -254,6 +273,7 @@ namespace
             writer,
             rtosService,
             time,
+            uart,
             assertMock,
             logMock)
         {
@@ -337,11 +357,15 @@ namespace
             facts.emplace_back(
                 message.info.key.data(), message.info.value.data());
         }
-        CHECK_EQ(facts.size(), 4u);
+        CHECK_EQ(facts.size(), 8u);
         CHECK(facts[0] == std::make_pair(std::string("chip"), std::string("TestChip")));
         CHECK(facts[1] == std::make_pair(std::string("reset"), std::string("PowerOn")));
         CHECK(facts[2] == std::make_pair(std::string("version"), std::string("1.2.3")));
         CHECK(facts[3] == std::make_pair(std::string("cpuMHz"), std::string("240")));
+        CHECK(facts[4] == std::make_pair(std::string("buildDate"), std::string("Jan 1 2026")));
+        CHECK(facts[5] == std::make_pair(std::string("buildTime"), std::string("12:00:00")));
+        CHECK(facts[6] == std::make_pair(std::string("commit"), std::string("abc1234")));
+        CHECK(facts[7] == std::make_pair(std::string("idf"), std::string("v5.4.1")));
     }
 
     TEST(M00DiagnosticsTask, RunSendsRegisteredTaskInfoAtBoot)
@@ -376,6 +400,61 @@ namespace
         CHECK(facts[2].second == "4096");
         CHECK(facts[3].first == "queue");
         CHECK(facts[3].second == "I2CO,100");
+    }
+
+    TEST(M00DiagnosticsTask, RunResendsInfoFactsOnRequest)
+    {
+        DiagnosticsTaskFixture fixture;
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "I2CO", 100 }
+        };
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::I2cTask, 3, 1, 4096, queues);
+        fixture.uart.SetReceivedText("#X\n#Y\n");
+        RunTaskUntilStop(fixture, 1);
+
+        std::vector<std::string> keys;
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            if (message.type == Message::EType::Info)
+            {
+                keys.emplace_back(message.info.key.data());
+            }
+        }
+        CHECK_EQ(keys.size(), 24u);
+        CHECK(keys[0] == "chip");
+        CHECK(keys[12] == "chip");
+        CHECK(keys[23] == "queue");
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
+    }
+
+    TEST(M00DiagnosticsTask, RunDrainsQueueBeforeResendingInfoFactsOnRequest)
+    {
+        BootQueueFixture fixture;
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "I2CO", 100 }
+        };
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::I2cTask, 3, 1, 4096, queues);
+        fixture.rtosQueue.refillAfterReceived = 12u;
+        fixture.uart.SetReceivedText("#Y\n");
+
+        RunTaskUntilStop(fixture, 1);
+
+        int infoMessages = 0;
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            if (message.type == Message::EType::Info)
+            {
+                ++infoMessages;
+            }
+        }
+        CHECK_EQ(infoMessages, 24);
+        CHECK(fixture.rtosQueue.refilled);
+        CHECK_EQ(fixture.rtosQueue.dropped, 0u);
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
     }
 
     TEST(M00DiagnosticsTask, RunDrainsStartupMessagesBeforeSendingBootFacts)
@@ -455,7 +534,7 @@ namespace
                 ++infoMessages;
             }
         }
-        CHECK_EQ(infoMessages, 33);
+        CHECK_EQ(infoMessages, 37);
     }
 
     TEST(M00DiagnosticsTask, RunSendsDiagnosticsQueueDataOncePerSecond)

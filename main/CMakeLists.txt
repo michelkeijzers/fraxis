@@ -191,6 +191,21 @@ idf_component_register(
         nvs_flash
 )
 
+execute_process(
+    COMMAND git rev-parse --short HEAD
+    WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
+    OUTPUT_VARIABLE FRAXIS_GIT_COMMIT
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET
+)
+if(NOT FRAXIS_GIT_COMMIT)
+    set(FRAXIS_GIT_COMMIT "unknown")
+endif()
+
+target_compile_definitions(${COMPONENT_TARGET} PRIVATE
+    FRAXIS_GIT_COMMIT="${FRAXIS_GIT_COMMIT}"
+)
+
 target_compile_options(${COMPONENT_TARGET} PRIVATE 
     -Werror 
     -Wall 

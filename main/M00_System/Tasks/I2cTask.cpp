@@ -55,10 +55,8 @@ namespace M00::Tasks
             const M00::WatchDog::QueueData queues[] =
             {
                 M00::WatchDog::MakeQueueData(
-                    "I2CO",
-                    _i2cOutputQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH))
+                    TASK_QUEUES[0],
+                    _i2cOutputQueueReader.GetQueue())
             };
             _watchDog.SendQueueData(M30::Types::ETaskId::I2cTask, queues);
             GetRtosTask().DelayTask(1);

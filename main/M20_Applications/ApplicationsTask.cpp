@@ -219,15 +219,11 @@ namespace M20
             const M00::WatchDog::QueueData queues[] =
             {
                 M00::WatchDog::MakeQueueData(
-                    "I2CI",
-                    _i2cInputQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH)),
+                    TASK_QUEUES[0],
+                    _i2cInputQueueReader.GetQueue()),
                 M00::WatchDog::MakeQueueData(
-                    "SPII",
-                    _spiInputQueueReader.GetQueue(),
-                    static_cast<uint16_t>(
-                        M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH))
+                    TASK_QUEUES[1],
+                    _spiInputQueueReader.GetQueue())
             };
             _watchDog.SendQueueData(M30::Types::ETaskId::ApplicationsTask, queues);
             GetRtosTask().DelayTask(1);

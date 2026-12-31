@@ -116,16 +116,9 @@ namespace M10::Spi
                 TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
-        const M00::WatchDog::TaskQueueInfo queues[] =
-        {
-            {
-                "SPIO",
-                static_cast<uint16_t>(
-                    M30::Spi::SpiOutputQueue::MESSAGE_QUEUE_LENGTH)
-            }
-        };
         watchDog.RegisterTaskInfo(
             M30::Types::ETaskId::SpiTask,
-            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE,
+            M00::Tasks::SpiTask::TASK_QUEUES);
     }
 } // namespace M10::Spi

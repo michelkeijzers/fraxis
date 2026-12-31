@@ -215,17 +215,10 @@ namespace M10::I2c
                 TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
-        const M00::WatchDog::TaskQueueInfo queues[] =
-        {
-            {
-                "I2CO",
-                static_cast<uint16_t>(
-                    M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH)
-            }
-        };
         watchDog.RegisterTaskInfo(
             M30::Types::ETaskId::I2cTask,
-            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE,
+            M00::Tasks::I2cTask::TASK_QUEUES);
         context.GetLcd2004DeviceDriver().SetRtosTask(
             context.GetTask().GetRtosTask());
     }

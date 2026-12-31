@@ -34,4 +34,12 @@ namespace M80::UartService
         GetAssert().IsNotNullptr(M30::Types::ETaskId::DiagnosticsTask, (void*)data.data(), "data");
         // NOSONAR TODO UART // NOSONAR S1135: Complete TODO
     }
+
+    std::size_t WindowsUartService::Receive(
+        uint8_t /* port */,
+        std::span<std::byte> /* data */)
+    {
+        // The Windows simulator has no UART input.
+        return 0u;
+    }
 }

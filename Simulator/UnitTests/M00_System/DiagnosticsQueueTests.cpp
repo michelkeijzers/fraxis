@@ -266,23 +266,51 @@ namespace M00::DiagnosticsQueueTests
         EXPECT_EQ(fixture.assertion.failCalls, 0);
     }
 
-    TEST(DiagnosticsQueueWriterTest, SendInfoCopiesKeyAndValueAndTruncates)
+    TEST(DiagnosticsQueueWriterTest, SendInfoCopiesKeyAndValueAtMaximumLength)
     {
         DiagnosticsQueueFixture fixture;
+        const std::string key15(15, 'k');
+        const std::string value64(64, 'v');
 
         fixture.writer.SendInfo(
-            ETaskId::System, microseconds{ 0 },
-            "key_that_is_too_long", "value_that_is_longer_than_23_chars");
+            ETaskId::System, microseconds{ 0 }, key15, value64);
 
         ASSERT_EQ(fixture.rtosQueue.sent.size(), 1U);
         const Message& message = fixture.rtosQueue.sent.back();
         EXPECT_EQ(message.type, Message::EType::Info);
         EXPECT_EQ(message.info.header.taskId, ETaskId::System);
         EXPECT_EQ(message.info.header.timeStamp, microseconds{ 0 });
-        EXPECT_EQ(std::string_view(message.info.key.data()), "key_that_is_too");
-        EXPECT_EQ(std::string_view(message.info.value.data()),
-            "value_that_is_longer_th");
+        EXPECT_EQ(std::string_view(message.info.key.data()), key15);
+        EXPECT_EQ(std::string_view(message.info.value.data()), value64);
         EXPECT_EQ(fixture.assertion.failCalls, 0);
+    }
+
+    TEST(DiagnosticsQueueWriterTest, SendInfoReportsErrorForLongKeyOrValue)
+    {
+        {
+            DiagnosticsQueueFixture fixture;
+            EXPECT_THROW(
+                fixture.writer.SendInfo(
+                    ETaskId::System, microseconds{ 0 },
+                    std::string(16, 'k'), "value"),
+                std::runtime_error);
+            EXPECT_EQ(fixture.assertion.failCalls, 1);
+            EXPECT_EQ(fixture.assertion.lastFailMessage,
+                "Info key too long (max 15)");
+            EXPECT_TRUE(fixture.rtosQueue.sent.empty());
+        }
+        {
+            DiagnosticsQueueFixture fixture;
+            EXPECT_THROW(
+                fixture.writer.SendInfo(
+                    ETaskId::System, microseconds{ 0 },
+                    "key", std::string(65, 'v')),
+                std::runtime_error);
+            EXPECT_EQ(fixture.assertion.failCalls, 1);
+            EXPECT_EQ(fixture.assertion.lastFailMessage,
+                "Info value too long (max 64)");
+            EXPECT_TRUE(fixture.rtosQueue.sent.empty());
+        }
     }
 
     TEST(DiagnosticsQueueWriterTest, CountsDroppedMessagesWhenQueueIsFull)

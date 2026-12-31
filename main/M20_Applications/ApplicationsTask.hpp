@@ -5,6 +5,11 @@
 
 #pragma once
 
+#include "../M00_System/WatchDog.hpp"
+#include "../M30_Messages/I2c/I2cInputQueue.hpp"
+#include "../M30_Messages/Spi/SpiInputQueue.hpp"
+#include <array>
+#include <cstdint>
 #include "ApplicationsManager.hpp"
 #include "Nvs/NvsApplicationsInfo.hpp"
 #include "Nvs/NvsSettings.hpp"
@@ -85,6 +90,20 @@ namespace M20
     class ApplicationsTask : public M90::Task::Task
     {
     public:
+        static constexpr std::array<M00::WatchDog::TaskQueueInfo, 2u>
+            TASK_QUEUES{{
+                {
+                    "I2CI",
+                    static_cast<uint16_t>(
+                        M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH)
+                },
+                {
+                    "SPII",
+                    static_cast<uint16_t>(
+                        M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH)
+                }
+            }};
+
         ApplicationsTask(
             M20::ApplicationsManager& applicationsManager,
             M30::I2c::I2cInputQueue& i2cInputQueue,

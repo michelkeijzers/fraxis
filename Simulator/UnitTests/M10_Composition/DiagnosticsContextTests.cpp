@@ -49,7 +49,7 @@ namespace M10::CompositionTests
                 stringUtilities);
         auto task = std::make_unique<M00::Tasks::DiagnosticsTask>(
             *watchDog, *queueReader, *queueWriter, rtosService,
-            timeUtilities, assertion, log);
+            timeUtilities, uart, assertion, log);
 
         M30::Diagnostics::DiagnosticsQueue* queuePtr = queue.get();
         M00::DiagnosticsManager* diagnosticsManagerPtr =
@@ -110,7 +110,7 @@ namespace M10::CompositionTests
                 stringUtilities);
         auto task = std::make_unique<M00::Tasks::DiagnosticsTask>(
             *watchDog, *queueReader, *queueWriter, rtosService,
-            timeUtilities, assertion, log);
+            timeUtilities, uart, assertion, log);
 
         M00::WatchDog* watchDogPtr = watchDog.get();
 

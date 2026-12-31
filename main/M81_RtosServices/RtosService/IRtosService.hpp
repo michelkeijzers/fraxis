@@ -39,6 +39,10 @@ namespace M81::RtosService
             const char* resetReason;
             const char* version;
             uint32_t cpuMHz;
+            const char* buildDate;
+            const char* buildTime;
+            const char* commit;
+            const char* idfVersion;
         };
 
         virtual ~IRtosService() = default;

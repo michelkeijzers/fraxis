@@ -67,6 +67,20 @@ namespace M80::UartService
         uart_write_bytes(
             static_cast<uart_port_t>(port), data.data(), data.size());
     }
+
+    std::size_t EspUartService::Receive(
+        uint8_t port,
+        std::span<std::byte> data)
+    {
+        if (data.empty())
+        {
+            return 0u;
+        }
+        const int readCount = uart_read_bytes(
+            static_cast<uart_port_t>(port), data.data(),
+            static_cast<uint32_t>(data.size()), 0);
+        return (readCount > 0) ? static_cast<std::size_t>(readCount) : 0u;
+    }
 }
 
 #endif // ESP_PLATFORM

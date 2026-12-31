@@ -126,6 +126,15 @@ namespace M81::RtosService
         }
         const esp_app_desc_t* description = esp_app_get_description();
         info.version = (description != nullptr) ? description->version : "unknown";
+        info.buildDate = (description != nullptr) ? description->date : "unknown";
+        info.buildTime = (description != nullptr) ? description->time : "unknown";
+#ifdef FRAXIS_GIT_COMMIT
+        info.commit = FRAXIS_GIT_COMMIT;
+#else
+        info.commit = "unknown";
+#endif
+        info.idfVersion =
+            (description != nullptr) ? description->idf_ver : "unknown";
 #ifdef CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ
         info.cpuMHz = static_cast<uint32_t>(CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ);
 #else

@@ -6,6 +6,7 @@
 #include "WatchDog.hpp"
 #include "DiagnosticsManager.hpp"
 #include "Queues/DiagnosticsQueueWriter.hpp"
+#include "../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../M30_Messages/Queue.hpp"
 #include "../M81_RtosServices/RtosQueue/IRtosQueue.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp"
@@ -134,15 +135,14 @@ namespace M00
     }
 
     /* static */ WatchDog::QueueData WatchDog::MakeQueueData(
-        const char* queueName,
-        M30::Queue& queue,
-        uint16_t capacity)
+        const TaskQueueInfo& queueInfo,
+        M30::Queue& queue)
     {
         return
         {
-            queueName,
+            queueInfo.queueName,
             static_cast<uint16_t>(queue.GetRtosQueue().MessagesWaiting()),
-            capacity,
+            queueInfo.capacity,
             queue.GetDroppedMessageCount()
         };
     }
@@ -215,7 +215,7 @@ namespace M00
         {
             _assert.Fail(
                 M30::Types::ETaskId::System,
-                "Too many task info registrations (max 8)");
+                "Too many task info registrations (max 10)");
             return;
         }
         if (queues.size() > MAX_TASK_QUEUE_COUNT)
@@ -242,6 +242,25 @@ namespace M00
                     "Task queue name too long (max 4)");
                 return;
             }
+        }
+
+        constexpr std::size_t BASE_FACTS_PER_TASK = 3u;
+        std::size_t factCount =
+            M30::Diagnostics::DiagnosticsQueue::SYSTEM_INFO_FACT_COUNT;
+        for (uint8_t index = 0u; index < _registeredTaskInfoCount; ++index)
+        {
+            factCount += BASE_FACTS_PER_TASK +
+                static_cast<std::size_t>(
+                    _registeredTaskInfos[index].queueCount);
+        }
+        factCount += BASE_FACTS_PER_TASK + queues.size();
+        if (factCount > static_cast<std::size_t>(
+            M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH))
+        {
+            _assert.Fail(
+                M30::Types::ETaskId::System,
+                "Too many info facts for the diagnostics queue");
+            return;
         }
 
         RegisteredTaskInfo& info =

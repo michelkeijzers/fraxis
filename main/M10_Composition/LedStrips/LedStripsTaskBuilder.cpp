@@ -130,16 +130,9 @@ namespace M10::LedStrips
                 TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
-        const M00::WatchDog::TaskQueueInfo queues[] =
-        {
-            {
-                "LED",
-                static_cast<uint16_t>(
-                    M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH)
-            }
-        };
         watchDog.RegisterTaskInfo(
             M30::Types::ETaskId::LedStripsTask,
-            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE,
+            M00::Tasks::LedStripsTask::TASK_QUEUES);
     }
 } // namespace M10::LedStrips

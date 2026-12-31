@@ -59,6 +59,12 @@ namespace M81::RtosService
 
     IRtosService::PlatformInfo WindowsRtosService::GetPlatformInfo()
     {
-        return { "Simulator", "Unknown", "simulator", 0u };
+#ifdef FRAXIS_GIT_COMMIT
+        const char* commit = FRAXIS_GIT_COMMIT;
+#else
+        const char* commit = "unknown";
+#endif
+        return { "Simulator", "Unknown", "simulator", 0u,
+            __DATE__, __TIME__, commit, "none" };
     }
 }

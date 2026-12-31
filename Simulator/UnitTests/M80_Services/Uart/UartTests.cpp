@@ -28,5 +28,8 @@ namespace M80::UartTests
         uart.Send(0, std::span<const std::byte>{});
         EXPECT_EQ(assertion.isNotNullptrCalls, 2);
         EXPECT_EQ(assertion.lastPointer, nullptr);
+
+        std::array<std::byte, 4> received{};
+        EXPECT_EQ(uart.Receive(0, received), 0U);
     }
 }

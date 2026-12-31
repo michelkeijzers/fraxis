@@ -94,6 +94,10 @@ namespace M81::RtosServiceTests
         EXPECT_EQ(std::string(info.resetReason), "Unknown");
         EXPECT_EQ(std::string(info.version), "simulator");
         EXPECT_EQ(info.cpuMHz, 0u);
+        EXPECT_FALSE(std::string(info.buildDate).empty());
+        EXPECT_FALSE(std::string(info.buildTime).empty());
+        EXPECT_FALSE(std::string(info.commit).empty());
+        EXPECT_EQ(std::string(info.idfVersion), "none");
     }
 
     TEST_F(RtosServiceTest, CreatesQueueWithRequestedCapacityAndItemSize)
