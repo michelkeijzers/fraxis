@@ -46,7 +46,16 @@ namespace M00::Tasks
     void DiagnosticsTask::Run()
     {
         GetLog().Entry(M30::Types::ETaskId::DiagnosticsTask, "DiagnosticsTask::Run()");
+        while (_diagnosticsQueueReader.HandleMessage())
+        {
+            // Drain startup messages before sending the boot facts.
+        }
         SendBootInfo();
+        _watchDog.SendRegisteredTaskInfo();
+        while (_diagnosticsQueueReader.HandleMessage())
+        {
+            // Drain the boot facts before other messages fill the queue.
+        }
         while (true)
         {
             _watchDog.SendHeartBeat(M30::Types::ETaskId::DiagnosticsTask);

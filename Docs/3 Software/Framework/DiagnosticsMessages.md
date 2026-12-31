@@ -237,7 +237,29 @@ At boot, `DiagnosticsTask` sends these system facts with task `System` through `
 | `cpuMHz` | `240` |
 
 On the Windows simulator the values are `Simulator`, `Unknown`, `simulator` and `0`.
-Other facts can follow later, such as task facts `priority`, `core`, `stackTotal` and `queue`.
+
+Each task builder registers these task facts at boot with the task as `taskId`, through `WatchDog::RegisterTaskInfo`. The facts stay outside the queue until `DiagnosticsTask` sends them with `WatchDog::SendRegisteredTaskInfo`:
+
+| Key | Value |
+| --- | --- |
+| `priority` | Task priority |
+| `core` | Core number where the task runs |
+| `stackTotal` | Total task stack size in bytes |
+| `queue` | `<queueName>,<capacity>`, one message per queue the task owns |
+
+| Task | `taskId` context | `priority` | `core` | `stackTotal` | `queue` |
+| --- | --- | ---: | ---: | ---: | --- |
+| `ApplicationsTask` | `APP` | 3 | 1 | 16384 | `I2CI,25`, `SPII,25` |
+| `DiagnosticsTask` | `DIAG` | 3 | 1 | 4096 | `DIAG,64` |
+| `I2cTask` | `I2C` | 3 | 1 | 4096 | `I2CO,100` |
+| `LedStripsTask` | `LED` | 3 | 1 | 4096 | `LED,1000` |
+| `PassiveBuzzerTask` | `BUZ` | 3 | 1 | 4096 | `BUZ,10` |
+| `SevenSegmentsDisplaysTask` | `SEG` | 3 | 1 | 4096 | `SEG,100` |
+| `SpiTask` | `SPI` | 3 | 1 | 4096 | `SPIO,100` |
+
+`ApplicationsTask` sends one `queue` message for each input queue it owns. Values are decimal text and are cut to 23 characters if too long.
+
+At boot, `DiagnosticsTask` first drains the startup messages. Then it sends the 4 system facts and the 29 task facts (5 for `ApplicationsTask`, 4 for each other task) into the queue, and drains them at once. These 33 facts fit in the 64-entry queue. Startup logs and heartbeats are drained first, so they cannot push boot facts out of the queue.
 
 ### From internal message to PC line
 
@@ -249,7 +271,7 @@ Other facts can follow later, such as task facts `priority`, `core`, `stackTotal
 | `memoryData` | `M` | `DiagnosticsTask` | 1 per second |
 | `queueData` | `Q` | each task, for its own queues (see `queueData`) | 1 per second |
 | `applicationData` | `S` | `ApplicationsTask` | on change, then 1 per second |
-| `info` | `Y` | `DiagnosticsTask` at boot (task `System`) | at boot |
+| `info` | `Y` | `DiagnosticsTask` at boot (system facts and registered task facts) | at boot |
 
 ## Part 2: UART diagnostics monitor lines (text)
 
@@ -304,7 +326,7 @@ Rules:
 | `M` | Memory data | `memoryData` | heapFree, heapMinFree, largestFreeBlock |
 | `Q` | Queue data | `queueData` | queueName, filled, capacity, dropped |
 | `S` | Application status | `applicationData` | appName, state, timeInStateMs |
-| `Y` | System info | `info` | key=value |
+| `Y` | Info (system or task) | `info` | key=value |
 | `P` | reserved | - | performance data, not used for now |
 
 `level` is one letter: `D`, `I`, `W`, `E` or `C`, see [Log levels](#log-levels).
@@ -379,7 +401,7 @@ At 921600 baud the link carries about 92 KB/s.
 | Type `M` memory data | 33 | 1 per second |
 | Type `Q` queue data | 27 | 1 per second per queue |
 | Type `S` application status | 32 | on change, then 1 per second |
-| Type `Y` system info | 25 | at boot or on change |
+| Type `Y` info | 25 | at boot or on change |
 
 Ten tasks with stack and queue lines, memory and application status lines: about 35 lines and 1 KB per second. Log lines come on top.
 
