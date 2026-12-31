@@ -45,7 +45,7 @@ namespace
 
         explicit WatchDogFixture(
             M00::WatchDog::RecoveryAction recoveryAction = nullptr)
-            : watchDog(manager, writer, time, recoveryAction)
+            : watchDog(manager, writer, time, assertMock, recoveryAction)
         {
         }
     };
@@ -529,6 +529,103 @@ namespace
             CHECK(std::string(message.info.key.data()) == expected[index].first);
             CHECK(std::string(message.info.value.data()) == expected[index].second);
         }
+    }
+
+    TEST(M00WatchDog, RegisterTaskInfoReportsErrorForNinthTask)
+    {
+        WatchDogFixture fixture;
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "I2CI", 25 }
+        };
+        for (int index = 0; index < 8; ++index)
+        {
+            fixture.watchDog.RegisterTaskInfo(
+                ETaskId::I2cTask, 3, 1, 4096, queues);
+        }
+        CHECK_EQ(fixture.assertMock.failCalls, 0);
+
+        bool failed = false;
+        try
+        {
+            fixture.watchDog.RegisterTaskInfo(
+                ETaskId::I2cTask, 3, 1, 4096, queues);
+        }
+        catch (const std::runtime_error& error)
+        {
+            failed = true;
+            CHECK(std::string(error.what()) ==
+                "Too many task info registrations (max 8)");
+        }
+        CHECK(failed);
+        CHECK_EQ(fixture.assertMock.failCalls, 1);
+        CHECK(fixture.assertMock.lastFailMessage ==
+            "Too many task info registrations (max 8)");
+
+        fixture.watchDog.SendRegisteredTaskInfo();
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 32u);
+    }
+
+    TEST(M00WatchDog, RegisterTaskInfoReportsErrorForFifthQueue)
+    {
+        WatchDogFixture fixture;
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "Q1", 1 },
+            { "Q2", 2 },
+            { "Q3", 3 },
+            { "Q4", 4 },
+            { "Q5", 5 }
+        };
+
+        bool failed = false;
+        try
+        {
+            fixture.watchDog.RegisterTaskInfo(
+                ETaskId::ApplicationsTask, 3, 1, 16384, queues);
+        }
+        catch (const std::runtime_error& error)
+        {
+            failed = true;
+            CHECK(std::string(error.what()) ==
+                "Too many task queues (max 4)");
+        }
+        CHECK(failed);
+        CHECK_EQ(fixture.assertMock.failCalls, 1);
+        CHECK(fixture.assertMock.lastFailMessage ==
+            "Too many task queues (max 4)");
+
+        fixture.watchDog.SendRegisteredTaskInfo();
+        CHECK(fixture.rtosQueue.sent.empty());
+    }
+
+    TEST(M00WatchDog, RegisterTaskInfoReportsErrorForLongQueueName)
+    {
+        WatchDogFixture fixture;
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "TOOLONG", 10 }
+        };
+
+        bool failed = false;
+        try
+        {
+            fixture.watchDog.RegisterTaskInfo(
+                ETaskId::I2cTask, 3, 1, 4096, queues);
+        }
+        catch (const std::runtime_error& error)
+        {
+            failed = true;
+            CHECK(std::string(error.what()) ==
+                "Task queue name too long (max 4)");
+        }
+        CHECK(failed);
+        CHECK_EQ(fixture.assertMock.failCalls, 1);
+        CHECK(fixture.assertMock.lastFailMessage ==
+            "Task queue name too long (max 4)");
+
+        fixture.watchDog.SendRegisteredTaskInfo();
+        CHECK(fixture.rtosQueue.sent.empty());
     }
 
     TEST(M00WatchDog, SendStackDataReachesUartAsKLine)

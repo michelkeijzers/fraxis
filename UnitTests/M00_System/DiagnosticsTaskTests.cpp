@@ -210,7 +210,7 @@ namespace
         ut::MockTimeUtilities time;
         ut::MockUartService uart;
         M00::DiagnosticsManager manager{ assertMock, stringUtilities, uart };
-        M00::WatchDog watchDog{ manager, writer, time };
+        M00::WatchDog watchDog{ manager, writer, time, assertMock };
         M00::Queues::DiagnosticsQueueReader reader{
             queue, watchDog, manager, assertMock, logMock, stringUtilities };
         FakeRtosService rtosService;
@@ -241,7 +241,7 @@ namespace
         ut::MockTimeUtilities time;
         ut::MockUartService uart;
         M00::DiagnosticsManager manager{ assertMock, stringUtilities, uart };
-        M00::WatchDog watchDog{ manager, writer, time };
+        M00::WatchDog watchDog{ manager, writer, time, assertMock };
         M00::Queues::DiagnosticsQueueReader reader{
             queue, watchDog, manager, assertMock, logMock, stringUtilities };
         FakeRtosService rtosService;

@@ -42,7 +42,7 @@ namespace M10::CompositionTests
             std::make_unique<M00::Queues::DiagnosticsQueueWriter>(
                 *queue, assertion, log, stringUtilities);
         auto watchDog = std::make_unique<M00::WatchDog>(
-            *diagnosticsManager, *queueWriter, timeUtilities);
+            *diagnosticsManager, *queueWriter, timeUtilities, assertion);
         auto queueReader =
             std::make_unique<M00::Queues::DiagnosticsQueueReader>(
                 *queue, *watchDog, *diagnosticsManager, assertion, log,
@@ -103,7 +103,7 @@ namespace M10::CompositionTests
             std::make_unique<M00::Queues::DiagnosticsQueueWriter>(
                 *queue, assertion, log, stringUtilities);
         auto watchDog = std::make_unique<M00::WatchDog>(
-            *diagnosticsManager, *queueWriter, timeUtilities);
+            *diagnosticsManager, *queueWriter, timeUtilities, assertion);
         auto queueReader =
             std::make_unique<M00::Queues::DiagnosticsQueueReader>(
                 *queue, *watchDog, *diagnosticsManager, assertion, log,

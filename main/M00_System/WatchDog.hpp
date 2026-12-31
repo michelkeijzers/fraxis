@@ -24,6 +24,11 @@ namespace M00::Queues
     class DiagnosticsQueueWriter;
 }
 
+namespace M90::Assert
+{
+    class IAssert;
+}
+
 namespace M90::Time
 {
     class ITimeUtilities;
@@ -79,6 +84,7 @@ namespace M00
             DiagnosticsManager& diagnosticsManager,
             M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
             M90::Time::ITimeUtilities& timeUtilities,
+            M90::Assert::IAssert& assert,
             RecoveryAction recoveryAction = nullptr);
 
         WatchDog(
@@ -137,9 +143,11 @@ namespace M00
 
         static constexpr std::size_t MAX_TASK_QUEUE_COUNT = 4u;
 
+        static constexpr std::size_t MAX_QUEUE_NAME_LENGTH = 4u;
+
         struct RegisteredTaskQueue
         {
-            std::array<char, 5> queueName{};
+            std::array<char, MAX_QUEUE_NAME_LENGTH + 1u> queueName{};
             uint16_t capacity = 0;
         };
 
@@ -163,6 +171,8 @@ namespace M00
         M00::Queues::DiagnosticsQueueWriter& _diagnosticsQueueWriter;
 
         M90::Time::ITimeUtilities& _timeUtilities;
+
+        M90::Assert::IAssert& _assert;
 
         RecoveryAction _recoveryAction;
 

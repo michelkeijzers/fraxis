@@ -261,6 +261,8 @@ Each task builder registers these task facts at boot with the task as `taskId`, 
 
 At boot, `DiagnosticsTask` first drains the startup messages. Then it sends the 4 system facts and the 29 task facts (5 for `ApplicationsTask`, 4 for each other task) into the queue, and drains them at once. These 33 facts fit in the 64-entry queue. Startup logs and heartbeats are drained first, so they cannot push boot facts out of the queue.
 
+The task info storage has fixed limits. An assert error is reported when more than 8 tasks are registered, when a task has more than 4 queues, or when a queue name is longer than 4 characters. No facts are dropped or truncated without an error.
+
 ### From internal message to PC line
 
 | Internal message | PC line type | Producer | Rate |

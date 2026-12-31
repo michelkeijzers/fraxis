@@ -64,7 +64,7 @@ namespace M10::Diagnostics
         // Create the watchdog before the queue reader that references it.
         context.SetWatchDog(std::make_unique<WatchDog>(
             context.GetDiagnosticsManager(), context.GetQueueWriter(),
-            timeUtilities, recoveryAction));
+            timeUtilities, assert, recoveryAction));
 
         context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
             context.GetQueue(), context.GetWatchDog(),

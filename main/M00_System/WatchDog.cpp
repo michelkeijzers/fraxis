@@ -8,6 +8,7 @@
 #include "Queues/DiagnosticsQueueWriter.hpp"
 #include "../M30_Messages/Queue.hpp"
 #include "../M81_RtosServices/RtosQueue/IRtosQueue.hpp"
+#include "../M90_Utilities/Assert/IAssert.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
 #include <cstdio>
 
@@ -38,11 +39,13 @@ namespace M00
         DiagnosticsManager& diagnosticsManager,
         M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
         M90::Time::ITimeUtilities& timeUtilities,
+        M90::Assert::IAssert& assert,
         RecoveryAction recoveryAction)
     : 
         _diagnosticsManager(diagnosticsManager),
         _diagnosticsQueueWriter(diagnosticsQueueWriter),
         _timeUtilities(timeUtilities),
+        _assert(assert),
         _recoveryAction(recoveryAction),
         _lastApplicationsTaskHeartBeatTimeStamp(
             timeUtilities.GetCurrentTimeInUs()),
@@ -210,7 +213,35 @@ namespace M00
     {
         if (_registeredTaskInfoCount >= MAX_TASK_INFO_COUNT)
         {
+            _assert.Fail(
+                M30::Types::ETaskId::System,
+                "Too many task info registrations (max 8)");
             return;
+        }
+        if (queues.size() > MAX_TASK_QUEUE_COUNT)
+        {
+            _assert.Fail(
+                M30::Types::ETaskId::System,
+                "Too many task queues (max 4)");
+            return;
+        }
+        for (const TaskQueueInfo& queue : queues)
+        {
+            if (queue.queueName == nullptr)
+            {
+                _assert.Fail(
+                    M30::Types::ETaskId::System,
+                    "Task queue name is missing");
+                return;
+            }
+            const std::string_view queueName{ queue.queueName };
+            if (queueName.size() > MAX_QUEUE_NAME_LENGTH)
+            {
+                _assert.Fail(
+                    M30::Types::ETaskId::System,
+                    "Task queue name too long (max 4)");
+                return;
+            }
         }
 
         RegisteredTaskInfo& info =
@@ -222,16 +253,10 @@ namespace M00
         info.queueCount = 0;
         for (const TaskQueueInfo& queue : queues)
         {
-            if ((info.queueCount >= MAX_TASK_QUEUE_COUNT) ||
-                (queue.queueName == nullptr))
-            {
-                continue;
-            }
             RegisteredTaskQueue& registeredQueue =
                 info.queues[info.queueCount];
             std::size_t index = 0u;
-            while ((index + 1u < registeredQueue.queueName.size()) &&
-                (queue.queueName[index] != '\0'))
+            while (queue.queueName[index] != '\0')
             {
                 registeredQueue.queueName[index] = queue.queueName[index];
                 ++index;
