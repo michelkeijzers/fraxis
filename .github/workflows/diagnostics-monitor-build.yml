@@ -107,5 +107,17 @@ jobs:
           $testExe = Get-ChildItem -Path Simulator -Filter DiagnosticsMonitorTest.exe -Recurse | Select-Object -First 1
           if (-not $testExe) { throw "DiagnosticsMonitorTest.exe was not found" }
           Write-Host "Running $($testExe.FullName)"
-          & $testExe.FullName "Simulator\DiagnosticsMonitorTest\Data\diagnostics_stream.txt" "COM21" "COM22"
-          exit $LASTEXITCODE
+          $output = & $testExe.FullName "Simulator\DiagnosticsMonitorTest\Data\diagnostics_stream.txt" "COM21" "COM22" 2>&1
+          $code = $LASTEXITCODE
+          $output | ForEach-Object { Write-Host $_ }
+          $checks = @($output | ForEach-Object { "$_" } | Where-Object { $_ -match '^(PASS|FAIL):' })
+          $result = if ($code -eq 0) { "passed" } else { "failed (exit code $code)" }
+          $summary = @("### Diagnostics monitor test", "", "Result: $result", "")
+          if ($checks.Count -gt 0) {
+            $summary += $checks | ForEach-Object { "- ``$_``" }
+          } else {
+            $summary += "No PASS/FAIL lines were printed."
+          }
+          $summary += ""
+          $summary | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          exit $code
