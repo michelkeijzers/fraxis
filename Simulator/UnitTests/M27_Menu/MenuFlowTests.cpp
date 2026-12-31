@@ -553,4 +553,56 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(screen[2], Padded("  Settings"));
         EXPECT_EQ(screen[3], Padded("v Highscores"));
     }
+
+    TEST(MenuFlowTest, ResetHighscoresAsksConfirmationAndKeepsPresets)
+    {
+        MenuFlowFixture fixture;
+        auto& repository = fixture.sendFixture.highscoresRepository;
+        repository.Submit(
+            M20::Applications::EApplicationId::Pong, "ALICE", 100);
+        ASSERT_EQ(
+            repository.Get(M20::Applications::EApplicationId::Pong).GetCount(),
+            1U);
+        const uint8_t presetCount = static_cast<uint8_t>(
+            repository.GetPresets(
+                M20::Applications::EApplicationId::Pong).GetCount());
+
+        // Go to the Pong mode menu.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        // Select Reset Highscores.
+        for (int step = 0; step < 3; step++)
+        {
+            fixture.manager.OnJoystickDirectionChanged(
+                Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        }
+
+        // The first press asks for confirmation and does not reset.
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], "        Pong        ");
+        EXPECT_EQ(screen[1], Padded("  Reset highscores"));
+        EXPECT_EQ(screen[2], Padded("Press again: confirm"));
+        EXPECT_EQ(screen[3], Padded("Up/Down: cancel"));
+        EXPECT_EQ(
+            repository.Get(M20::Applications::EApplicationId::Pong).GetCount(),
+            1U);
+
+        // The second press clears the highscores and keeps the presets.
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        EXPECT_EQ(
+            repository.Get(M20::Applications::EApplicationId::Pong).GetCount(),
+            0U);
+        EXPECT_EQ(static_cast<uint8_t>(repository.GetPresets(
+            M20::Applications::EApplicationId::Pong).GetCount()), presetCount);
+    }
 }

@@ -310,4 +310,45 @@ namespace M27::ApplicationModesStatesTests
                 EApplicationMode::ResetNumberOfTimesStarted,
                 EApplicationMode::ResetLastStartTime }));
     }
+
+    TEST(ApplicationModesStatesTest, ResetHighscoresAsksConfirmation)
+    {
+        StatesFixture fixture;
+        fixture.GoToApplicationModes();
+        auto& modes = fixture.states.GetApplicationModesStates();
+        modes.SetSelectedApplicationMode(EApplicationMode::ResetHighscores);
+
+        // The first press only asks for confirmation.
+        fixture.states.OnJoystickButtonPressed();
+        EXPECT_TRUE(modes.IsConfirmResetHighscores());
+        EXPECT_EQ(fixture.commands.resetHighscoresCalls, 0);
+
+        // The second press resets the highscores.
+        fixture.states.OnJoystickButtonPressed();
+        EXPECT_FALSE(modes.IsConfirmResetHighscores());
+        EXPECT_EQ(fixture.commands.resetHighscoresCalls, 1);
+        EXPECT_EQ(
+            fixture.commands.lastResetHighscoresId,
+            M20::Applications::EApplicationId::Pong);
+    }
+
+    TEST(ApplicationModesStatesTest,
+         NavigatingCancelsResetHighscoresConfirmation)
+    {
+        StatesFixture fixture;
+        fixture.GoToApplicationModes();
+        auto& modes = fixture.states.GetApplicationModesStates();
+        modes.SetSelectedApplicationMode(EApplicationMode::ResetHighscores);
+        fixture.states.OnJoystickButtonPressed();
+        ASSERT_TRUE(modes.IsConfirmResetHighscores());
+
+        fixture.states.OnJoystickUp();
+        EXPECT_FALSE(modes.IsConfirmResetHighscores());
+
+        // Selecting Reset Highscores again asks for confirmation again.
+        modes.SetSelectedApplicationMode(EApplicationMode::ResetHighscores);
+        fixture.states.OnJoystickButtonPressed();
+        EXPECT_TRUE(modes.IsConfirmResetHighscores());
+        EXPECT_EQ(fixture.commands.resetHighscoresCalls, 0);
+    }
 }

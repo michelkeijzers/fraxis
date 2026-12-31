@@ -29,6 +29,7 @@ namespace M20::Games
         _readLength(0),
         _writeBuffer{},
         _dirty{},
+        _resetPending{},
         _writeApplicationId(M20::Applications::EApplicationId::Count),
         _writeLength(0),
         _writeOffset(0),
@@ -38,6 +39,7 @@ namespace M20::Games
     {
         _statuses.fill(EHighscoresStatus::NotLoaded);
         _dirty.fill(false);
+        _resetPending.fill(false);
         for (size_t index = 0; index < NUMBER_OF_APPLICATIONS; index++)
         {
             const auto applicationId =
@@ -261,6 +263,25 @@ if (!IsValidApplication(applicationId))
             EHighscoresStatus::Loaded;
     }
 
+    void HighscoresRepository::ClearHighscores(size_t index)
+    {
+        M20::Settings::Presets& presets = _presets[index];
+        for (uint8_t presetIndex = 0; presetIndex < presets.GetCount();
+             presetIndex++)
+        {
+            presets.GetPreset(presetIndex).GetHighscores().Clear();
+        }
+    }
+
+    void HighscoresRepository::CompleteReset(
+        M20::Applications::EApplicationId applicationId)
+    {
+        const size_t index = static_cast<size_t>(applicationId);
+        ClearHighscores(index);
+        _resetPending[index] = false;
+        Store(applicationId);
+    }
+
     void HighscoresRepository::Reset(
         M20::Applications::EApplicationId applicationId)
     {
@@ -270,10 +291,23 @@ if (!IsValidApplication(applicationId))
         }
 
         const size_t index = static_cast<size_t>(applicationId);
-        _presets[index] = M20::Settings::Presets(
-            M20::Settings::SettingsSchemas::Get(applicationId));
-        _statuses[index] = EHighscoresStatus::NotLoaded;
-        _dirty[index] = false;
+        _resetPending[index] = true;
+
+        const EHighscoresStatus status = _statuses[index];
+        if (status == EHighscoresStatus::Loaded)
+        {
+            CompleteReset(applicationId);
+            return;
+        }
+
+        if (status == EHighscoresStatus::Loading)
+        {
+            // The reset finishes after the file is loaded.
+            return;
+        }
+
+        // The file is not loaded. Stop an active write for this application
+        // and load the file first so the stored presets and settings stay.
         if (_writeActive && (_writeApplicationId == applicationId))
         {
             _writeActive = false;
@@ -284,7 +318,8 @@ if (!IsValidApplication(applicationId))
             _pendingRequestId = NO_REQUEST;
             _readLength = 0;
         }
-        _spiOutputQueueWriter.SendDelete(GetFilePath(applicationId));
+        _statuses[index] = EHighscoresStatus::NotLoaded;
+        RequestLoad(applicationId);
     }
 
     void HighscoresRepository::OnFileStatus(
@@ -362,8 +397,20 @@ if (_writeActive && (message.requestId == _writeRequestId))
             break;
         }
 
+        const auto applicationId = _pendingApplicationId;
         _pendingRequestId = NO_REQUEST;
         _readLength = 0;
+        if (_resetPending[index])
+        {
+            if (_statuses[index] == EHighscoresStatus::Loaded)
+            {
+                CompleteReset(applicationId);
+            }
+            else
+            {
+                _resetPending[index] = false;
+            }
+        }
     }
 
     void HighscoresRepository::OnFileDataChunk(
@@ -385,6 +432,7 @@ if ((_pendingRequestId == NO_REQUEST) ||
         if (message.bytesUsed > message.data.size())
         {
             _statuses[index] = EHighscoresStatus::Error;
+            _resetPending[index] = false;
             _pendingRequestId = NO_REQUEST;
             _readLength = 0;
             return;
@@ -403,6 +451,7 @@ if ((_pendingRequestId == NO_REQUEST) ||
             if (_readLength >= MAX_FILE_SIZE)
             {
                 _statuses[index] = EHighscoresStatus::Error;
+                _resetPending[index] = false;
                 _pendingRequestId = NO_REQUEST;
                 _readLength = 0;
                 return;
@@ -433,7 +482,19 @@ if ((_pendingRequestId == NO_REQUEST) ||
             _statuses[index] = EHighscoresStatus::Error;
         }
 
+        const auto applicationId = _pendingApplicationId;
         _pendingRequestId = NO_REQUEST;
         _readLength = 0;
+        if (_resetPending[index])
+        {
+            if (_statuses[index] == EHighscoresStatus::Loaded)
+            {
+                CompleteReset(applicationId);
+            }
+            else
+            {
+                _resetPending[index] = false;
+            }
+        }
     }
 } // namespace M20::Games

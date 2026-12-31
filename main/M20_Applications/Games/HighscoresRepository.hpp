@@ -80,7 +80,8 @@ namespace M20::Games
             std::string_view name,
             uint32_t score);
 
-        /// @brief Clears the highscores and deletes the file.
+        /// @brief Clears the highscores of all presets and stores the file.
+        /// The presets and their settings stay.
         void Reset(
             M20::Applications::EApplicationId applicationId);
 
@@ -122,6 +123,12 @@ namespace M20::Games
 
         size_t _readLength;
 
+        /// @brief Clears the highscores of all presets of an application.
+        void ClearHighscores(size_t index);
+
+        /// @brief Clears the highscores and stores the file.
+        void CompleteReset(M20::Applications::EApplicationId applicationId);
+
         void StartWrite(M20::Applications::EApplicationId applicationId);
 
         void SendNextWriteChunk();
@@ -137,6 +144,8 @@ namespace M20::Games
             _writeBuffer;
 
         std::array<bool, NUMBER_OF_APPLICATIONS> _dirty;
+
+        std::array<bool, NUMBER_OF_APPLICATIONS> _resetPending;
 
         M20::Applications::EApplicationId _writeApplicationId;
 

@@ -46,7 +46,8 @@ namespace M20
         [[nodiscard]] virtual const M20::Games::Highscores& GetHighscores(
             M20::Applications::EApplicationId applicationId) const = 0;
 
-        /// @brief Deletes the stored highscores of an application.
+        /// @brief Clears the stored highscores of all presets of an
+        /// application and stores the file. Presets and settings stay.
         virtual void ResetHighscores(
             M20::Applications::EApplicationId applicationId) = 0;
 
