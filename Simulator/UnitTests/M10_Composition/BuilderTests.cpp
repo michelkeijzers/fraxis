@@ -129,7 +129,7 @@ namespace M10::CompositionTests
 
         expectTask(
             M30::Types::ETaskId::ApplicationsTask, "16384",
-            { "I2CI,25", "SPII,25" });
+            { "I2CI,25", "SPII,4" });
         expectTask(
             M30::Types::ETaskId::DiagnosticsTask, "4096", { "DIAG,64" });
         expectTask(
@@ -142,7 +142,7 @@ namespace M10::CompositionTests
             M30::Types::ETaskId::SevenSegmentsDisplaysTask, "4096",
             { "SEG,100" });
         expectTask(
-            M30::Types::ETaskId::SpiTask, "4096", { "SPIO,100" });
+            M30::Types::ETaskId::SpiTask, "8192", { "SPIO,4" });
         EXPECT_EQ(infoCount, 29);
         EXPECT_EQ(facts.size(), 7u);
         EXPECT_EQ(
