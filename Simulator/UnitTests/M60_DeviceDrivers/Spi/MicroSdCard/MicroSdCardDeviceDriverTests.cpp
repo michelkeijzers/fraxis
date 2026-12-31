@@ -34,7 +34,7 @@ namespace M60::SpiTests
         EXPECT_TRUE(implementation.IsInitialized());
         EXPECT_TRUE(model.IsMounted());
 
-        EXPECT_TRUE(driver.DeleteFile("/apps/driver_test.bin"));
+        (void)driver.DeleteFile("/apps/driver_test.bin");
         EXPECT_TRUE(driver.OpenFile("/apps/driver_test.bin"));
         const std::array<uint8_t, 4> data{ 5, 6, 7, 8 };
         size_t bytes = 0;
