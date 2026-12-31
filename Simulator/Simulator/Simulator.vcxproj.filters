@@ -1473,6 +1473,9 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp">
       <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
@@ -1721,6 +1724,9 @@
     </Filter>
     <Filter Include="main\M70_WindowsGdi">
       <UniqueIdentifier>{bf0d244a-8f5b-4874-9c91-f4c8a54ea359}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M78_DiagnosticsMonitor">
+      <UniqueIdentifier>{8d2f6b7a-4c1e-4f5a-9b3d-2e6c7a8f1b40}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M70_WindowsGdi\Components">
       <UniqueIdentifier>{aa2bcd33-02c0-413f-8fc1-9b0c9b861703}</UniqueIdentifier>

@@ -65,6 +65,11 @@ namespace M00::OrchestratorTests
                 return 0;
             }
 
+            uint32_t GetStackFreeBytes() override
+            {
+                return 0;
+            }
+
             const std::string& GetName() const
             {
                 return _name;
@@ -283,6 +288,7 @@ namespace M00::OrchestratorTests
             RecordingLog* log = nullptr;
             TestRtosService* rtosService = nullptr;
             TestNvsService* nvsService = nullptr;
+            UnitTests::RecordingUartService* uart = nullptr;
             esp_err_t nvsInitializeResult = ESP_OK;
 
         protected:
@@ -332,6 +338,11 @@ namespace M00::OrchestratorTests
                 nvs->initializeResult = nvsInitializeResult;
                 nvsService = nvs.get();
                 services.SetNvs(std::move(nvs));
+
+                auto recordingUart =
+                    std::make_unique<UnitTests::RecordingUartService>();
+                uart = recordingUart.get();
+                services.SetUart(std::move(recordingUart));
             }
 
             M00::WatchDog::RecoveryAction GetWatchDogRecoveryAction() const override
@@ -368,9 +379,9 @@ namespace M00::OrchestratorTests
         EXPECT_EQ(builder.nvsService->initializeCalls, 1);
         EXPECT_EQ(builder.assertion->areUniqueCalls, 2);
         ASSERT_EQ(builder.assertion->uniqueSpans.size(), 2U);
-        EXPECT_EQ(builder.assertion->uniqueSpans[0].size(), 21U);
+        EXPECT_EQ(builder.assertion->uniqueSpans[0].size(), 25U);
         EXPECT_EQ(builder.assertion->uniqueSpans[1].size(), 16U);
-        EXPECT_GE(builder.assertion->isEsp32PinCalls, 21);
+        EXPECT_GE(builder.assertion->isEsp32PinCalls, 25);
         EXPECT_GE(builder.assertion->isBetweenCalls, 16);
         EXPECT_EQ(builder.rtosService->createdTaskNames.size(), 7U);
     }
@@ -397,20 +408,20 @@ namespace M00::OrchestratorTests
         ASSERT_NO_THROW(orchestrator.Initialize());
         ASSERT_NE(builder.timeUtilities, nullptr);
         ASSERT_NE(builder.log, nullptr);
-        ASSERT_NE(builder.strings, nullptr);
+        ASSERT_NE(builder.uart, nullptr);
         ASSERT_NE(builder.rtosService, nullptr);
 
         const size_t entriesBefore = builder.log->entryNames.size();
         const size_t exitsBefore = builder.log->exitNames.size();
-        builder.strings->copiedTexts.clear();
+        builder.uart->sentData.clear();
         recoveredTasks.clear();
 
         builder.timeUtilities->now = std::chrono::microseconds{ 5'000'000 };
         auto& watchDog = builder.GetContext().GetDiagnosticsContext().GetWatchDog();
         watchDog.CheckTimeouts();
-        ASSERT_EQ(builder.strings->copiedTexts.size(), 7U);
+        ASSERT_EQ(builder.uart->sentData.size(), 7U);
         EXPECT_EQ(recoveredTasks.size(), 7U);
-        builder.strings->copiedTexts.clear();
+        builder.uart->sentData.clear();
         recoveredTasks.clear();
 
         orchestrator.StartTasks();
@@ -445,9 +456,15 @@ namespace M00::OrchestratorTests
 
         builder.timeUtilities->now = std::chrono::microseconds{ 5'200'001 };
         watchDog.CheckTimeouts();
-        ASSERT_EQ(builder.strings->copiedTexts.size(), 1U);
-        EXPECT_EQ(builder.strings->copiedTexts[0],
-            "LedStripsTask heartbeat timeout");
+        ASSERT_EQ(builder.uart->sentData.size(), 1U);
+        std::string timeoutLine;
+        for (const std::byte value : builder.uart->sentData[0])
+        {
+            timeoutLine.push_back(static_cast<char>(value));
+        }
+        EXPECT_NE(
+            timeoutLine.find("LedStripsTask heartbeat timeout"),
+            std::string::npos);
         ASSERT_EQ(recoveredTasks.size(), 1U);
         EXPECT_EQ(recoveredTasks[0], M30::Types::ETaskId::LedStripsTask);
     }

@@ -6,6 +6,8 @@
 #pragma once
 
 #include "../M30_Messages/Types.hpp"
+#include <array>
+#include <cstddef>
 #include <cstdint>
 #include <chrono>
 
@@ -45,6 +47,8 @@ namespace M00
 
         const static std::chrono::microseconds SPI_TASK_HEARTBEAT_TIMEOUT_US;
 
+        const static std::chrono::microseconds STACK_DATA_INTERVAL_US;
+
         WatchDog(
             DiagnosticsManager& diagnosticsManager,
             M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
@@ -69,6 +73,10 @@ namespace M00
 
         void SendHeartBeat(
             M30::Types::ETaskId taskId);
+
+        void SendStackData(
+            M30::Types::ETaskId taskId,
+            uint32_t freeBytes);
 
         void OnHeartBeat(
             M30::Types::ETaskId taskId, 
@@ -103,6 +111,10 @@ namespace M00
         std::chrono::microseconds _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp;
 
         std::chrono::microseconds _lastSpiTaskHeartBeatTimeStamp;
+
+        std::array<std::chrono::microseconds,
+            static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u>
+            _lastStackDataTimeStamps;
 
         bool _applicationsTaskTimeoutReported;
 

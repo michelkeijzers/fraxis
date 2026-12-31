@@ -35,33 +35,71 @@ namespace M00::Queues
 
     bool DiagnosticsQueueReader::HandleMessage() 
     {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
         bool handled = false;
 
-        if (M30::Diagnostics::DiagnosticsQueue::Message message{}; 
+        if (Message message{};
             GetDiagnosticsQueue().GetRtosQueue().Receive(&message, 0))
         {
             switch (message.type)
             {
                 // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
-                case M30::Diagnostics::DiagnosticsQueue::Message::EType::HeartBeat:
+                case Message::EType::HeartBeat:
                     _watchDog.OnHeartBeat(
                         message.heartBeat.header.taskId,
                         message.heartBeat.header.timeStamp);
                     break;
 
-                case M30::Diagnostics::DiagnosticsQueue::Message::EType::TaskData:
-                    _diagnosticsManager.OnTaskData(
-                        message.taskData.header.taskId, 
-                        message.taskData.header.timeStamp, 
-                        message.taskData.stackSize);
+                case Message::EType::StackData:
+                    _diagnosticsManager.OnStackData(
+                        message.stackData.header.taskId,
+                        message.stackData.header.timeStamp,
+                        message.stackData.freeBytes);
                     break;
 
-                case M30::Diagnostics::DiagnosticsQueue::Message::EType::LogEntry:
+                case Message::EType::LogEntry:
                     _diagnosticsManager.OnLogEntry(
                         message.logEntry.header.taskId, 
                         message.logEntry.header.timeStamp,
                         message.logEntry.logLevel, 
                         message.logEntry.text.data());
+                    break;
+
+                case Message::EType::MemoryData:
+                    _diagnosticsManager.OnMemoryData(
+                        message.memoryData.header.taskId,
+                        message.memoryData.header.timeStamp,
+                        message.memoryData.heapFree,
+                        message.memoryData.heapMinFree,
+                        message.memoryData.largestFreeBlock);
+                    break;
+
+                case Message::EType::QueueData:
+                    _diagnosticsManager.OnQueueData(
+                        message.queueData.header.taskId,
+                        message.queueData.header.timeStamp,
+                        message.queueData.queueName.data(),
+                        message.queueData.filled,
+                        message.queueData.capacity,
+                        message.queueData.dropped);
+                    break;
+
+                case Message::EType::ApplicationData:
+                    _diagnosticsManager.OnApplicationData(
+                        message.applicationData.header.taskId,
+                        message.applicationData.header.timeStamp,
+                        message.applicationData.appName.data(),
+                        message.applicationData.state,
+                        message.applicationData.timeInStateMs);
+                    break;
+
+                case Message::EType::Info:
+                    _diagnosticsManager.OnInfo(
+                        message.info.header.taskId,
+                        message.info.header.timeStamp,
+                        message.info.key.data(),
+                        message.info.value.data());
                     break;
 
                 default:

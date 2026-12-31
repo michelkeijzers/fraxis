@@ -8,9 +8,11 @@
 #include "M00_System/DiagnosticsManager.hpp"
 #include "M00_System/WatchDog.hpp"
 #include "M00_System/Queues/DiagnosticsQueueWriter.hpp"
+#include "M00_System/Queues/DiagnosticsQueueReader.hpp"
 #include "M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 
 #include <chrono>
+#include <cstring>
 #include <string>
 #include <vector>
 
@@ -36,7 +38,8 @@ namespace
         M00::Queues::DiagnosticsQueueWriter writer{
             queue, assertMock, logMock, stringUtilities };
         ut::MockTimeUtilities time;
-        M00::DiagnosticsManager manager{ assertMock, stringUtilities };
+        ut::MockUartService uart;
+        M00::DiagnosticsManager manager{ assertMock, stringUtilities, uart };
         M00::WatchDog watchDog;
 
         explicit WatchDogFixture(
@@ -76,6 +79,47 @@ namespace
         };
     }
 
+    std::string LineToString(const std::vector<std::byte>& data)
+    {
+        std::string result(data.size(), '\0');
+        if (!data.empty())
+        {
+            std::memcpy(result.data(), data.data(), data.size());
+        }
+        return result;
+    }
+
+    std::vector<std::string> SentLogTexts(const ut::MockUartService& uart)
+    {
+        std::vector<std::string> texts;
+        for (const std::vector<std::byte>& data : uart.sentData)
+        {
+            const std::string line = LineToString(data);
+            if (line.rfind("#T|", 0) != 0)
+            {
+                continue;
+            }
+            bool valid = true;
+            size_t position = 0u;
+            for (int field = 0; field < 5; ++field)
+            {
+                const size_t separator = line.find('|', position);
+                if (separator == std::string::npos)
+                {
+                    valid = false;
+                    break;
+                }
+                position = separator + 1u;
+            }
+            if (!valid || (line.size() < position + 4u))
+            {
+                continue;
+            }
+            texts.push_back(line.substr(position, line.size() - position - 4u));
+        }
+        return texts;
+    }
+
     TEST(M00WatchDog, HeartbeatTimeoutConstantsMatchDesign)
     {
         CHECK_EQ(M00::WatchDog::APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US.count(), 1'000'000);
@@ -94,13 +138,13 @@ namespace
 
         fixture.time.now = microseconds{ 200'000 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 0u);
+        CHECK_EQ(SentLogTexts(fixture.uart).size(), 0u);
 
         fixture.time.now = microseconds{ 200'001 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 1u);
-        CHECK(fixture.stringUtilities.copiedTexts[0] ==
-            "LedStripsTask heartbeat timeout");
+        const std::vector<std::string> texts = SentLogTexts(fixture.uart);
+        CHECK_EQ(texts.size(), 1u);
+        CHECK(texts[0] == "LedStripsTask heartbeat timeout");
     }
 
     TEST(M00WatchDog, CheckTimeoutsReportsAllTasksOnce)
@@ -110,19 +154,19 @@ namespace
 
         fixture.time.now = microseconds{ 1'000'001 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 7u);
+        CHECK_EQ(SentLogTexts(fixture.uart).size(), 7u);
 
         std::vector<std::string> expectedMessages;
         for (const TaskTimeout& timeout : timeouts)
         {
             expectedMessages.emplace_back(timeout.message);
         }
-        CHECK(fixture.stringUtilities.copiedTexts == expectedMessages);
+        CHECK(SentLogTexts(fixture.uart) == expectedMessages);
         CHECK_EQ(fixture.assertMock.isNotNullptrCalls, 7);
 
         fixture.time.now = microseconds{ 10'000'000 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 7u);
+        CHECK_EQ(SentLogTexts(fixture.uart).size(), 7u);
     }
 
     TEST(M00WatchDog, OnHeartBeatClearsTimeoutAndUpdatesTimestampForEveryTask)
@@ -132,20 +176,21 @@ namespace
             WatchDogFixture fixture;
             fixture.time.now = microseconds{ 5'000'000 };
             fixture.watchDog.CheckTimeouts();
-            CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 7u);
-            fixture.stringUtilities.copiedTexts.clear();
+            CHECK_EQ(SentLogTexts(fixture.uart).size(), 7u);
+            fixture.uart.sentData.clear();
 
             fixture.time.now = microseconds{ 10'000'000 };
             fixture.watchDog.OnHeartBeat(timeout.taskId, fixture.time.now);
 
             fixture.time.now = microseconds{ 10'000'000 } + timeout.timeout;
             fixture.watchDog.CheckTimeouts();
-            CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 0u);
+            CHECK_EQ(SentLogTexts(fixture.uart).size(), 0u);
 
             fixture.time.now += microseconds{ 1 };
             fixture.watchDog.CheckTimeouts();
-            CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 1u);
-            CHECK(fixture.stringUtilities.copiedTexts[0] == timeout.message);
+            const std::vector<std::string> texts = SentLogTexts(fixture.uart);
+            CHECK_EQ(texts.size(), 1u);
+            CHECK(texts[0] == timeout.message);
         }
     }
 
@@ -154,21 +199,22 @@ namespace
         WatchDogFixture fixture;
         fixture.time.now = microseconds{ 5'000'000 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 7u);
-        fixture.stringUtilities.copiedTexts.clear();
+        CHECK_EQ(SentLogTexts(fixture.uart).size(), 7u);
+        fixture.uart.sentData.clear();
 
         fixture.time.now = microseconds{ 10'000'000 };
         fixture.watchDog.Reset();
 
         fixture.time.now = microseconds{ 10'200'001 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 1u);
-        CHECK(fixture.stringUtilities.copiedTexts[0] ==
-            "LedStripsTask heartbeat timeout");
+        std::vector<std::string> texts = SentLogTexts(fixture.uart);
+        CHECK_EQ(texts.size(), 1u);
+        CHECK(texts[0] == "LedStripsTask heartbeat timeout");
 
         fixture.time.now = microseconds{ 11'000'001 };
         fixture.watchDog.CheckTimeouts();
-        CHECK_EQ(fixture.stringUtilities.copiedTexts.size(), 7u);
+        texts = SentLogTexts(fixture.uart);
+        CHECK_EQ(texts.size(), 7u);
         const std::vector<std::string> expectedTail =
         {
             "ApplicationsTask heartbeat timeout",
@@ -179,8 +225,8 @@ namespace
             "SpiTask heartbeat timeout"
         };
         const std::vector<std::string> actualTail(
-            fixture.stringUtilities.copiedTexts.begin() + 1,
-            fixture.stringUtilities.copiedTexts.end());
+            texts.begin() + 1,
+            texts.end());
         CHECK(actualTail == expectedTail);
     }
 
@@ -221,5 +267,92 @@ namespace
         CHECK(message.type == M30::Diagnostics::DiagnosticsQueue::Message::EType::HeartBeat);
         CHECK(message.heartBeat.header.taskId == ETaskId::LedStripsTask);
         CHECK(message.heartBeat.header.timeStamp == microseconds{ 123'456 });
+    }
+
+    TEST(M00WatchDog, StackDataIntervalConstantMatchesDesign)
+    {
+        CHECK_EQ(M00::WatchDog::STACK_DATA_INTERVAL_US.count(), 1'000'000);
+    }
+
+    TEST(M00WatchDog, SendStackDataWritesStackDataOncePerSecond)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 1'000'000 };
+
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+        const auto& message = fixture.rtosQueue.sent.back();
+        CHECK(message.type == M30::Diagnostics::DiagnosticsQueue::Message::EType::StackData);
+        CHECK(message.stackData.header.taskId == ETaskId::I2cTask);
+        CHECK(message.stackData.header.timeStamp == microseconds{ 1'000'000 });
+        CHECK_EQ(message.stackData.freeBytes, 1536u);
+
+        fixture.time.now = microseconds{ 1'999'999 };
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 2048);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+
+        fixture.time.now = microseconds{ 2'000'000 };
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 2048);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+        const auto& second = fixture.rtosQueue.sent.back();
+        CHECK(second.stackData.header.taskId == ETaskId::I2cTask);
+        CHECK(second.stackData.header.timeStamp == microseconds{ 2'000'000 });
+        CHECK_EQ(second.stackData.freeBytes, 2048u);
+    }
+
+    TEST(M00WatchDog, SendStackDataUsesOneIntervalPerTask)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 1'000'000 };
+
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
+        fixture.watchDog.SendStackData(ETaskId::SpiTask, 2048);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+        CHECK(fixture.rtosQueue.sent[0].stackData.header.taskId == ETaskId::I2cTask);
+        CHECK(fixture.rtosQueue.sent[1].stackData.header.taskId == ETaskId::SpiTask);
+
+        fixture.time.now = microseconds{ 1'000'001 };
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
+        fixture.watchDog.SendStackData(ETaskId::SpiTask, 2048);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+    }
+
+    TEST(M00WatchDog, ResetRestartsStackDataInterval)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 1'000'000 };
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+
+        fixture.time.now = microseconds{ 1'500'000 };
+        fixture.watchDog.Reset();
+        fixture.time.now = microseconds{ 2'000'000 };
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+
+        fixture.time.now = microseconds{ 2'500'000 };
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+    }
+
+    TEST(M00WatchDog, SendStackDataReachesUartAsKLine)
+    {
+        WatchDogFixture fixture;
+        M00::Queues::DiagnosticsQueueReader reader{
+            fixture.queue, fixture.watchDog, fixture.manager,
+            fixture.assertMock, fixture.logMock, fixture.stringUtilities };
+        fixture.time.now = microseconds{ 1'000'000 };
+
+        fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+        fixture.rtosQueue.incoming.push_back(fixture.rtosQueue.sent.back());
+        while (reader.HandleMessage())
+        {
+            // Handle all messages until the queue is empty.
+        }
+
+        CHECK_EQ(fixture.uart.sentData.size(), 1u);
+        CHECK(LineToString(fixture.uart.sentData[0]) == "#K|I2C|1000|1536*1C\n");
     }
 }

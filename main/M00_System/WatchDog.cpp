@@ -24,6 +24,8 @@ namespace M00
         std::chrono::microseconds(1'000'000); // 1 second
     const std::chrono::microseconds WatchDog::SPI_TASK_HEARTBEAT_TIMEOUT_US =
         std::chrono::microseconds(1'000'000); // 1 second
+    const std::chrono::microseconds WatchDog::STACK_DATA_INTERVAL_US =
+        std::chrono::microseconds(1'000'000); // 1 second
 
     WatchDog::WatchDog(
         DiagnosticsManager& diagnosticsManager,
@@ -49,6 +51,7 @@ namespace M00
             timeUtilities.GetCurrentTimeInUs()),
         _lastSpiTaskHeartBeatTimeStamp(
             timeUtilities.GetCurrentTimeInUs()),
+        _lastStackDataTimeStamps{},
         _applicationsTaskTimeoutReported(false),
         _diagnosticsTaskTimeoutReported(false),
         _i2cTaskTimeoutReported(false),
@@ -57,7 +60,7 @@ namespace M00
         _sevenSegmentsDisplaysTaskTimeoutReported(false),
         _spiTaskTimeoutReported(false)
     {
-        // No functionality required.
+        _lastStackDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
     }
 
     void WatchDog::Reset()
@@ -71,6 +74,7 @@ namespace M00
         _lastPassiveBuzzerTaskHeartBeatTimeStamp = now;
         _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp = now;
         _lastSpiTaskHeartBeatTimeStamp = now;
+        _lastStackDataTimeStamps.fill(now);
 
         _applicationsTaskTimeoutReported = false;
         _diagnosticsTaskTimeoutReported = false;
@@ -86,6 +90,24 @@ namespace M00
     {
         _diagnosticsQueueWriter.SendHeartBeat(
             taskId, _timeUtilities.GetCurrentTimeInUs());
+    }
+
+    void WatchDog::SendStackData(
+        M30::Types::ETaskId taskId,
+        uint32_t freeBytes)
+    {
+        const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+        const std::size_t taskIndex = static_cast<std::size_t>(taskId);
+        if (taskIndex >= _lastStackDataTimeStamps.size())
+        {
+            return;
+        }
+        if (now - _lastStackDataTimeStamps[taskIndex] < STACK_DATA_INTERVAL_US)
+        {
+            return;
+        }
+        _lastStackDataTimeStamps[taskIndex] = now;
+        _diagnosticsQueueWriter.SendStackData(taskId, now, freeBytes);
     }
 
     void WatchDog::OnHeartBeat(

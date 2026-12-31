@@ -741,6 +741,7 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\IMax53987aDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

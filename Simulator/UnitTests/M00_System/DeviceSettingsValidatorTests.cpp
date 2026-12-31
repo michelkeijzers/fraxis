@@ -38,7 +38,11 @@ namespace M00::DeviceSettingsValidatorTests
                 DeviceSettings::PIN_I2S_BCLK,
                 DeviceSettings::PIN_I2S_WS,
                 DeviceSettings::PIN_I2S_DIN,
-                DeviceSettings::PIN_I2S_DOUT
+                DeviceSettings::PIN_I2S_DOUT,
+                DeviceSettings::PIN_UART_PC_TX,
+                DeviceSettings::PIN_UART_PC_RX,
+                DeviceSettings::PIN_UART_SUB_TX,
+                DeviceSettings::PIN_UART_SUB_RX
             };
         }
 
@@ -114,7 +118,7 @@ namespace M00::DeviceSettingsValidatorTests
         ASSERT_EQ(assertion.uniqueSpans.size(), 2U);
         EXPECT_EQ(assertion.uniqueSpans[0], expectedPins);
         EXPECT_EQ(assertion.uniqueSpans[1], expectedBits);
-        EXPECT_EQ(assertion.isEsp32PinCalls, 21);
+        EXPECT_EQ(assertion.isEsp32PinCalls, 25);
         EXPECT_EQ(assertion.pins, expectedPins);
         EXPECT_EQ(assertion.isBetweenCalls, 16);
         ASSERT_EQ(assertion.betweenCalls.size(), 16U);

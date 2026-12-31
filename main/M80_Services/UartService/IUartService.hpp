@@ -15,11 +15,15 @@ namespace M80::UartService
         virtual ~IUartService() = default;
 
         virtual void Initialize(
+            uint8_t port,
+            uint8_t txPin,
+            uint8_t rxPin,
             uint32_t baudRate,
             uint16_t rxBufferSize,
             uint16_t txBufferSize) = 0;
 
         virtual void Send(
+            uint8_t port,
             std::span<const std::byte> data) = 0;
     };
 }

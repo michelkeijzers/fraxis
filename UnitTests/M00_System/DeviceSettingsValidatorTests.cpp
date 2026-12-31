@@ -39,7 +39,11 @@ namespace
             DeviceSettings::PIN_I2S_BCLK,
             DeviceSettings::PIN_I2S_WS,
             DeviceSettings::PIN_I2S_DIN,
-            DeviceSettings::PIN_I2S_DOUT
+            DeviceSettings::PIN_I2S_DOUT,
+            DeviceSettings::PIN_UART_PC_TX,
+            DeviceSettings::PIN_UART_PC_RX,
+            DeviceSettings::PIN_UART_SUB_TX,
+            DeviceSettings::PIN_UART_SUB_RX
         };
     }
 
@@ -114,7 +118,7 @@ namespace
         CHECK_EQ(assertMock.uniqueSpans.size(), 2u);
         CHECK(assertMock.uniqueSpans[0] == expectedPins);
         CHECK(assertMock.uniqueSpans[1] == expectedBits);
-        CHECK_EQ(assertMock.isEsp32PinCalls, 21);
+        CHECK_EQ(assertMock.isEsp32PinCalls, 25);
         CHECK(assertMock.pins == expectedPins);
         CHECK_EQ(assertMock.isBetweenCalls, 16);
         CHECK_EQ(assertMock.betweenCalls.size(), 16u);

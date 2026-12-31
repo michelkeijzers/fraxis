@@ -58,7 +58,11 @@ namespace M00
             DeviceSettings::PIN_I2S_BCLK,
             DeviceSettings::PIN_I2S_WS,
             DeviceSettings::PIN_I2S_DIN,
-            DeviceSettings::PIN_I2S_DOUT
+            DeviceSettings::PIN_I2S_DOUT,
+            DeviceSettings::PIN_UART_PC_TX,
+            DeviceSettings::PIN_UART_PC_RX,
+            DeviceSettings::PIN_UART_SUB_TX,
+            DeviceSettings::PIN_UART_SUB_RX
         };
 
         std::vector<uint8_t> pinsAsVector(pins.begin(), pins.end());

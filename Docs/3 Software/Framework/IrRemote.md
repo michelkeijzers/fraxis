@@ -76,9 +76,9 @@ There is no free exposed GPIO on the main ESP32-S3.
 
 - [PinSelection.md](../../2%20Hardware/CorePcb/MicroController/PinSelection.md) assigns all 37 usable exposed GPIOs.
 - The other pins are USB D-/D+ (GPIO19/20), UART0 to the USB-UART bridge (GPIO43/44), and flash/PSRAM (GPIO26-37).
-- UART1 is on GPIO47 (TX) and GPIO48 (RX). They go to edge pads J49 and J48 through 150 ohm series resistors. The firmware never starts the UART service, so these pins are reserved but not active.
+- UART1 is on GPIO47 (TX) and GPIO48 (RX). They go to edge pads J49 and J48 through 150 ohm series resistors. This is the link to the Sub ESP. The firmware does not initialize UART1 yet, so these pins are reserved but not active. UART0 on GPIO43/44 is initialized for the PC diagnostics link.
 - If UART1 is not needed, GPIO48 at J48 can be used for the VSS1338B output.
-- [EspUartService.cpp](../../../main/M80_Services/UartService/EspUartService.cpp) hardcodes GPIO17 and GPIO16. Those collide with the Player 1 TM1637 clock and the I2S bit clock. UART pin setup must be fixed before UART can be used.
+- [EspUartService.cpp](../../../main/M80_Services/UartService/EspUartService.cpp) takes the UART port and the TX/RX pins as parameters. [DeviceSettings](../../../main/M00_System/DeviceSettings.hpp) assigns UART0 (GPIO43/44) to the PC link through the dev board USB-UART bridge and UART1 (GPIO47/48) to the Sub ESP link.
 
 ### 2. CPU performance
 
@@ -98,19 +98,19 @@ A local IR receiver costs about 5-7 KB:
 - 64-symbol receive buffer = 256 bytes.
 - Key table and event queue, under 1 KB.
 
-The current firmware already uses much more than [SramUsage.md](SramUsage.md) estimates:
+The current firmware uses more SRAM than [SramUsage.md](SramUsage.md) lists. After the diagnostics queue change:
 
 | Item | Approximate size |
 | --- | ---: |
-| RTOS queues | 355 KB |
+| RTOS queues | 93 KB |
 | Task stacks | 40 KB |
 | WS2812 RMT symbol buffers (872 LEDs x 24 x 4 bytes) | 82 KB |
 | Application arena | 4 KB |
-| **Total before IDF and drivers** | **~484 KB** |
+| **Total before IDF and drivers** | **~222 KB** |
 
-[DiagnosticsQueue](../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp) is 280 bytes x 1000 entries = 280 KB. The SPI queues add about 65 KB.
+[DiagnosticsQueue](../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp) is 280 bytes x 64 entries = 18 KB. The SPI queues add about 65 KB.
 
-This likely does not fit in the 512 KB internal SRAM of the ESP32-S3 unless PSRAM is enabled for large allocations. Check the build memory report and `esp_get_free_heap_size()` on the board. Shrink large queues or move them to PSRAM before adding more tasks.
+This should fit in the 512 KB internal SRAM of the ESP32-S3. Check the build memory report and `esp_get_free_heap_size()` on the board before adding more tasks.
 
 ### 4. Other points
 
@@ -183,14 +183,14 @@ The existing [UART protocol](UartProtocol.md) already defines a frame with sync 
 - A distance report can carry the four distances and their pair order. About 8 reports per second is under 1 KB/s, so 115200 baud is enough. If the Sub later renders LED panels, keep 921600 baud as set in `DeviceSettings`.
 - Use the CRC. Add a sequence number and ignore frames with a bad CRC.
 - Make the main ESP32 tolerate a missing or booting sub ESP32. It must not block at startup while it waits for the sub. If no valid frame arrives for a timeout, mark the sensors as unavailable.
-- The main ESP32 UART service needs a receive path and a parser. The current service only sends. Fix the hardcoded GPIO16/17 pins and use GPIO47/48.
+- The main ESP32 UART service needs a receive path and a parser. The current service only sends. It now takes the port and pins as parameters; use UART1 on GPIO47/48 for the Sub link.
 
 ### Performance and SRAM
 
 - The second ESP32 has its own CPU and SRAM. It removes the IR receive task (about 5-7 KB) and the future HC-SR04 task and timer work from the main ESP32.
 - UART parsing on the main ESP32 is light. Do not use two 4 KB UART buffers for this low-rate link; 256-512 bytes per direction is enough.
 - HC-SR04 distance updates arrive about every 120 ms. UART latency for a short frame is under 1 ms at 115200 baud. This is fine for distance zones and slow gestures, but not for fast swipes.
-- This option does **not** fix the existing ~484 KB SRAM budget on the main ESP32. The LED buffers, queues and large diagnostic queue are still there. Fix that separately.
+- The main ESP32 SRAM use is now about 222 KB before IDF and drivers (see section 3). Check the build memory report on the board.
 - The RMT TX block size on the main ESP32 is fixed. Each of the three LED channels reserves one block.
 
 ### Pros and cons
@@ -199,7 +199,7 @@ The existing [UART protocol](UartProtocol.md) already defines a frame with sync 
 | --- | --- |
 | Main pin shortage | Solved. IR and HC-SR04 use the second ESP32; 6 main GPIOs become free. |
 | Main CPU load | Lower. Timing-sensitive echo measurement and IR capture run on a separate CPU. |
-| Main SRAM | Slightly lower than a local IR task, but the existing memory problem remains. |
+| Main SRAM | Slightly lower than a local IR task. The main SRAM use is about 222 KB before IDF and drivers. |
 | HC-SR04 timing | Easier on a dedicated ESP32 with few tasks. |
 | IR protocol support | Isolated on the sub. Main only receives normalized key events. |
 | Hardware | Extra PCB, extra ESP32, power and flashing access. Reroute 6 HC-SR04 signals. |

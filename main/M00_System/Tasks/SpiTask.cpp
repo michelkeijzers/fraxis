@@ -42,6 +42,9 @@ namespace M00::Tasks
 
             _spiTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::SpiTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::SpiTask,
+                GetRtosTask().GetStackFreeBytes());
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::SpiTask, "SpiTask::Run()");

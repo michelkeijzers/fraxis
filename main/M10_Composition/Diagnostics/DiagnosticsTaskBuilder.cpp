@@ -5,6 +5,7 @@
 
 #include "DiagnosticsTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
+#include "../../M80_Services/UartService/IUartService.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueReader.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M00_System/Tasks/DiagnosticsTask.hpp"
@@ -34,8 +35,17 @@ namespace M10::Diagnostics
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities,
+        M80::UartService::IUartService& uart,
         M00::WatchDog::RecoveryAction recoveryAction)
     {
+        uart.Initialize(
+            M00::DeviceSettings::UART_PC_PORT,
+            M00::DeviceSettings::PIN_UART_PC_TX,
+            M00::DeviceSettings::PIN_UART_PC_RX,
+            M00::DeviceSettings::UART_BAUD_RATE,
+            M00::DeviceSettings::UART_RX_BUFFER_SIZE,
+            M00::DeviceSettings::UART_TX_BUFFER_SIZE);
+
         std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
             rtosService.CreateQueue(
                 M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
@@ -45,7 +55,8 @@ namespace M10::Diagnostics
         context.SetRtosQueue(std::move(rtosQueue));
 
         context.SetDiagnosticsManager(
-            std::make_unique<DiagnosticsManager>(assert, stringUtilities));
+            std::make_unique<DiagnosticsManager>(
+                assert, stringUtilities, uart));
 
         context.SetQueueWriter(std::make_unique<DiagnosticsQueueWriter>(
             context.GetQueue(), assert, log, stringUtilities));

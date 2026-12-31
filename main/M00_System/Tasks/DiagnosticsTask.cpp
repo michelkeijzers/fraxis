@@ -33,6 +33,9 @@ namespace M00::Tasks
         while (true)
         {
             _watchDog.SendHeartBeat(M30::Types::ETaskId::DiagnosticsTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::DiagnosticsTask,
+                GetRtosTask().GetStackFreeBytes());
 
             while (_diagnosticsQueueReader.HandleMessage())
             {

@@ -42,6 +42,9 @@ namespace M00::Tasks
 
             _ws28xxTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::LedStripsTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::LedStripsTask,
+                GetRtosTask().GetStackFreeBytes());
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::LedStripsTask, "LedStripsTask::Run()");
