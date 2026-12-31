@@ -16,6 +16,14 @@
 
 namespace M78
 {
+    /// @brief One line in a graph, with the name shown in the legend.
+    /// @details An empty name hides the entry from the legend.
+    struct GraphSeries
+    {
+        std::wstring name;
+        const History* history = nullptr;
+    };
+
     /// @brief First GDI window of the PC diagnostics monitor.
     /// @details Shows the connection controls and the latest received values.
     /// A timer reads bytes from SerialPort, feeds DiagnosticsModel and
@@ -101,7 +109,7 @@ namespace M78
             int width,
             int graphHeight,
             const std::wstring& title,
-            const std::vector<const History*>& histories,
+            const std::vector<GraphSeries>& series,
             bool percent,
             double scaleMax,
             double warningValue,

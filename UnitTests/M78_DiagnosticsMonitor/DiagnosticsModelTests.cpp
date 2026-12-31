@@ -540,19 +540,55 @@ namespace
     {
         DiagnosticsModel defaultModel;
         CHECK(defaultModel.GetThresholds().stackWarningPercent == 80.0);
+        CHECK(defaultModel.GetThresholds().stackErrorPercent == 100.0);
         CHECK(defaultModel.GetThresholds().queueWarningPercent == 80.0);
+        CHECK(defaultModel.GetThresholds().queueErrorPercent == 100.0);
         CHECK(defaultModel.GetThresholds().heapWarningFreePercent == 10.0);
+        CHECK(defaultModel.GetThresholds().heapErrorFreePercent == 0.0);
 
         M78::Thresholds thresholds;
         thresholds.stackWarningPercent = 60.0;
+        thresholds.stackErrorPercent = 90.0;
         thresholds.queueWarningPercent = 70.0;
+        thresholds.queueErrorPercent = 95.0;
         thresholds.heapWarningFreePercent = 25.0;
+        thresholds.heapErrorFreePercent = 15.0;
         DiagnosticsModel model(
             M78::History::DEFAULT_CAPACITY,
             DiagnosticsModel::DEFAULT_MAX_ENTRIES,
             thresholds);
         CHECK(model.GetThresholds().stackWarningPercent == 60.0);
+        CHECK(model.GetThresholds().stackErrorPercent == 90.0);
         CHECK(model.GetThresholds().queueWarningPercent == 70.0);
+        CHECK(model.GetThresholds().queueErrorPercent == 95.0);
         CHECK(model.GetThresholds().heapWarningFreePercent == 25.0);
+        CHECK(model.GetThresholds().heapErrorFreePercent == 15.0);
+    }
+
+    TEST(M78DiagnosticsModel, UsesConfiguredErrorThresholds)
+    {
+        M78::Thresholds thresholds;
+        thresholds.stackErrorPercent = 90.0;
+        thresholds.queueErrorPercent = 95.0;
+        thresholds.heapErrorFreePercent = 10.0;
+        DiagnosticsModel model(
+            M78::History::DEFAULT_CAPACITY,
+            DiagnosticsModel::DEFAULT_MAX_ENTRIES,
+            thresholds);
+
+        FeedBody(model, "#Y|SYS|0|heapTotal=1000");
+        FeedBody(model, "#Y|I2C|0|stackTotal=1000");
+        FeedBody(model, "#Y|DIAG|0|queue=DIAG,100");
+        FeedBody(model, "#K|I2C|100|100");
+        FeedBody(model, "#Q|DIAG|200|DIAG|95|100|0");
+        FeedBody(model, "#M|SYS|300|100|100|100");
+
+        CHECK_EQ(model.GetAlerts().size(), 3u);
+        CHECK(model.GetAlerts()[0].metric == "stack");
+        CHECK(model.GetAlerts()[0].severity == M78::EAlertSeverity::Error);
+        CHECK(model.GetAlerts()[1].metric == "queue");
+        CHECK(model.GetAlerts()[1].severity == M78::EAlertSeverity::Error);
+        CHECK(model.GetAlerts()[2].metric == "heap");
+        CHECK(model.GetAlerts()[2].severity == M78::EAlertSeverity::Error);
     }
 }

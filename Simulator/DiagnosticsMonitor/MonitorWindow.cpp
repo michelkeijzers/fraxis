@@ -32,16 +32,14 @@ namespace
     constexpr int ALERT_ROWS = 7;
     constexpr int MIN_LOG_ROWS = 1;
     constexpr size_t MAX_SYSTEM_FACTS = 8u;
-    constexpr int GRAPH_HEIGHT = 112;
-    constexpr int GRAPH_MIN_HEIGHT = 56;
+    constexpr int GRAPH_HEIGHT = 132;
+    constexpr int GRAPH_MIN_HEIGHT = 88;
     constexpr int GRAPH_GAP = 6;
     constexpr int GRAPH_TITLE_HEIGHT = 20;
+    constexpr int GRAPH_LEGEND_HEIGHT = 18;
     constexpr int GRAPH_BOTTOM_PAD = 4;
     constexpr int GRAPH_LABEL_WIDTH = 64;
     constexpr int GRAPH_COUNT = 3;
-
-    constexpr double STACK_ERROR_PERCENT = 99.999;
-    constexpr double QUEUE_ERROR_PERCENT = 99.999;
 
     const COLORREF COLOR_TEXT = RGB(20, 20, 20);
     const COLORREF COLOR_MUTED = RGB(110, 110, 110);
@@ -176,11 +174,12 @@ namespace
     }
 
     std::optional<double> LatestMaxValue(
-        const std::vector<const M78::History*>& histories)
+        const std::vector<M78::GraphSeries>& series)
     {
         std::optional<double> result;
-        for (const M78::History* history : histories)
+        for (const M78::GraphSeries& entry : series)
         {
+            const M78::History* history = entry.history;
             if ((history == nullptr) || history->Empty())
             {
                 continue;
@@ -1072,7 +1071,8 @@ namespace M78
                 COLORREF usedColor = COLOR_TEXT;
                 if (task.stackUsagePercent.has_value())
                 {
-                    if (*task.stackUsagePercent >= STACK_ERROR_PERCENT)
+                    if (*task.stackUsagePercent >=
+                        _model.GetThresholds().stackErrorPercent)
                     {
                         usedColor = COLOR_ERROR;
                     }
@@ -1216,7 +1216,8 @@ namespace M78
                     const bool full = (queue.capacity > 0u) &&
                         (queue.filled >= queue.capacity);
                     if (full || (queue.dropped > 0u) ||
-                        (queue.fillPercent >= QUEUE_ERROR_PERCENT))
+                        (queue.fillPercent >=
+                            _model.GetThresholds().queueErrorPercent))
                     {
                         fillColor = COLOR_ERROR;
                     }
@@ -1616,21 +1617,24 @@ namespace M78
         int width,
         int graphHeight) const
     {
+        const Thresholds& thresholds = _model.GetThresholds();
+
         const auto& tasks = _model.GetTasks();
-        std::vector<const History*> stackHistories;
+        std::vector<GraphSeries> stackSeries;
         for (const auto& entry : tasks)
         {
             if (!entry.second.stackUsagePercentHistory.Empty())
             {
-                stackHistories.push_back(
-                    &entry.second.stackUsagePercentHistory);
+                stackSeries.push_back(GraphSeries{
+                    ToWide(entry.first),
+                    &entry.second.stackUsagePercentHistory });
             }
         }
-        const Thresholds& thresholds = _model.GetThresholds();
         std::wstring stackTitle = L"Stack usage (%)   warn " +
-            FormatPercent(thresholds.stackWarningPercent);
+            FormatPercent(thresholds.stackWarningPercent) + L"   error " +
+            FormatPercent(thresholds.stackErrorPercent);
         const std::optional<double> stackLatest =
-            LatestMaxValue(stackHistories);
+            LatestMaxValue(stackSeries);
         stackTitle += stackLatest.has_value()
             ? (L"   latest max " + FormatPercent(stackLatest))
             : std::wstring(L"   no data yet");
@@ -1641,26 +1645,29 @@ namespace M78
             width,
             graphHeight,
             stackTitle,
-            stackHistories,
+            stackSeries,
             true,
             100.0,
             thresholds.stackWarningPercent,
-            STACK_ERROR_PERCENT);
+            thresholds.stackErrorPercent);
         int currentY = y + graphHeight + GRAPH_GAP;
 
         const auto& queues = _model.GetQueues();
-        std::vector<const History*> queueHistories;
+        std::vector<GraphSeries> queueSeries;
         for (const auto& entry : queues)
         {
             if (!entry.second.fillPercentHistory.Empty())
             {
-                queueHistories.push_back(&entry.second.fillPercentHistory);
+                queueSeries.push_back(GraphSeries{
+                    ToWide(entry.first),
+                    &entry.second.fillPercentHistory });
             }
         }
         std::wstring queueTitle = L"Queue fill (%)   warn " +
-            FormatPercent(thresholds.queueWarningPercent);
+            FormatPercent(thresholds.queueWarningPercent) + L"   error " +
+            FormatPercent(thresholds.queueErrorPercent);
         const std::optional<double> queueLatest =
-            LatestMaxValue(queueHistories);
+            LatestMaxValue(queueSeries);
         queueTitle += queueLatest.has_value()
             ? (L"   latest max " + FormatPercent(queueLatest))
             : std::wstring(L"   no data yet");
@@ -1671,25 +1678,28 @@ namespace M78
             width,
             graphHeight,
             queueTitle,
-            queueHistories,
+            queueSeries,
             true,
             100.0,
             thresholds.queueWarningPercent,
-            QUEUE_ERROR_PERCENT);
+            thresholds.queueErrorPercent);
         currentY += graphHeight + GRAPH_GAP;
 
         const MemoryState& memory = _model.GetMemory();
         if (memory.hasHeapTotal &&
             !memory.heapUsagePercentHistory.Empty())
         {
-            const std::vector<const History*> heapHistories{
-                &memory.heapUsagePercentHistory };
+            const std::vector<GraphSeries> heapSeries{
+                GraphSeries{ L"", &memory.heapUsagePercentHistory } };
             const double heapWarningPercent =
                 100.0 - thresholds.heapWarningFreePercent;
+            const double heapErrorPercent =
+                100.0 - thresholds.heapErrorFreePercent;
             std::wstring heapTitle = L"Heap usage (%)   warn " +
-                FormatPercent(heapWarningPercent);
+                FormatPercent(heapWarningPercent) + L"   error " +
+                FormatPercent(heapErrorPercent);
             heapTitle += L"   latest " +
-                FormatPercent(LatestMaxValue(heapHistories));
+                FormatPercent(LatestMaxValue(heapSeries));
             DrawGraph(
                 dc,
                 x,
@@ -1697,22 +1707,23 @@ namespace M78
                 width,
                 graphHeight,
                 heapTitle,
-                heapHistories,
+                heapSeries,
                 true,
                 100.0,
                 heapWarningPercent,
-                100.0);
+                heapErrorPercent);
         }
         else
         {
-            std::vector<const History*> heapHistories;
+            std::vector<GraphSeries> heapSeries;
             if (!memory.heapFreeHistory.Empty())
             {
-                heapHistories.push_back(&memory.heapFreeHistory);
+                heapSeries.push_back(GraphSeries{
+                    L"", &memory.heapFreeHistory });
             }
             std::wstring heapTitle = L"Heap free (bytes)";
             const std::optional<double> heapLatest =
-                LatestMaxValue(heapHistories);
+                LatestMaxValue(heapSeries);
             heapTitle += heapLatest.has_value()
                 ? (L"   latest " + FormatBytesCompact(*heapLatest))
                 : std::wstring(L"   no data yet");
@@ -1723,7 +1734,7 @@ namespace M78
                 width,
                 graphHeight,
                 heapTitle,
-                heapHistories,
+                heapSeries,
                 false,
                 0.0,
                 0.0,
@@ -1738,7 +1749,7 @@ namespace M78
         int width,
         int graphHeight,
         const std::wstring& title,
-        const std::vector<const History*>& histories,
+        const std::vector<GraphSeries>& series,
         bool percent,
         double scaleMax,
         double warningValue,
@@ -1760,8 +1771,9 @@ namespace M78
         uint64_t minTime = 0u;
         uint64_t maxTime = 0u;
         double highest = 0.0;
-        for (const History* history : histories)
+        for (const GraphSeries& entry : series)
         {
+            const History* history = entry.history;
             if ((history == nullptr) || history->Empty())
             {
                 continue;
@@ -1800,8 +1812,8 @@ namespace M78
         {
             plotWidth = 40;
         }
-        const int plotHeight = (graphHeight - GRAPH_TITLE_HEIGHT) -
-            GRAPH_BOTTOM_PAD;
+        const int plotHeight = (graphHeight - GRAPH_TITLE_HEIGHT -
+            GRAPH_LEGEND_HEIGHT) - GRAPH_BOTTOM_PAD;
         const int plotX = x + 6;
         const int plotY = y + GRAPH_TITLE_HEIGHT;
 
@@ -1890,16 +1902,29 @@ namespace M78
         drawThreshold(warningValue, _graphWarningLinePen);
         drawThreshold(errorValue, _graphErrorLinePen);
 
+        const auto valueColor = [&](double value) -> COLORREF
+        {
+            if ((errorValue > 0.0) && (value >= errorValue))
+            {
+                return COLOR_ERROR;
+            }
+            if ((warningValue > 0.0) && (value >= warningValue))
+            {
+                return COLOR_WARNING;
+            }
+            return COLOR_GRAPH_NORMAL;
+        };
+
         HPEN selectedPen = nullptr;
         const auto selectGraphPen = [&](double value)
         {
             HPEN wanted = _graphNormalPen;
-            if ((errorValue > 0.0) && (value >= errorValue) &&
-                (_graphErrorPen != nullptr))
+            const COLORREF color = valueColor(value);
+            if ((color == COLOR_ERROR) && (_graphErrorPen != nullptr))
             {
                 wanted = _graphErrorPen;
             }
-            else if ((warningValue > 0.0) && (value >= warningValue) &&
+            else if ((color == COLOR_WARNING) &&
                 (_graphWarningPen != nullptr))
             {
                 wanted = _graphWarningPen;
@@ -1911,8 +1936,9 @@ namespace M78
             }
         };
 
-        for (const History* history : histories)
+        for (const GraphSeries& entry : series)
         {
+            const History* history = entry.history;
             if ((history == nullptr) || history->Empty())
             {
                 continue;
@@ -1954,6 +1980,48 @@ namespace M78
         DrawCell(dc, labelX, plotY - 8, labelWidth, 16, topLabel, COLOR_MUTED);
         DrawCell(dc, labelX, plotY + plotHeight - 8, labelWidth, 16,
             bottomLabel, COLOR_MUTED);
+
+        const int legendY = plotY + plotHeight + 2;
+        const int legendRight = x + width - 6;
+        const int legendMidY = legendY + (GRAPH_LEGEND_HEIGHT / 2) - 2;
+        int legendX = plotX;
+        for (const GraphSeries& entry : series)
+        {
+            if (entry.name.empty() || (entry.history == nullptr) ||
+                entry.history->Empty())
+            {
+                continue;
+            }
+            const double latestValue = entry.history->Latest().value;
+            const std::wstring text = entry.name + L" " +
+                (percent ? FormatPercent(latestValue)
+                    : FormatBytesCompact(latestValue));
+            SIZE extent{};
+            if (!GetTextExtentPoint32W(
+                dc,
+                text.c_str(),
+                static_cast<int>(text.size()),
+                &extent))
+            {
+                extent.cx = static_cast<LONG>(text.size()) * 9;
+            }
+            if ((legendX + 14 + extent.cx) > legendRight)
+            {
+                break;
+            }
+            selectGraphPen(latestValue);
+            MoveToEx(dc, legendX, legendMidY, nullptr);
+            LineTo(dc, legendX + 10, legendMidY);
+            DrawCell(
+                dc,
+                legendX + 14,
+                legendY,
+                static_cast<int>(extent.cx) + 4,
+                GRAPH_LEGEND_HEIGHT - 2,
+                text,
+                valueColor(latestValue));
+            legendX += 14 + static_cast<int>(extent.cx) + 14;
+        }
         SelectObject(dc, previousLabelFont);
     }
 

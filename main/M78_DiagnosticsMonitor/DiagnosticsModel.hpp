@@ -20,11 +20,16 @@
 namespace M78
 {
     /// @brief Editable alert thresholds. Set in percent of the total.
+    /// @details Stack and queue limits are usage percentages. Heap limits
+    /// are free percentages of heapTotal.
     struct Thresholds
     {
         double stackWarningPercent = 80.0;
+        double stackErrorPercent = 100.0;
         double queueWarningPercent = 80.0;
+        double queueErrorPercent = 100.0;
         double heapWarningFreePercent = 10.0;
+        double heapErrorFreePercent = 0.0;
     };
 
     struct HistorySample

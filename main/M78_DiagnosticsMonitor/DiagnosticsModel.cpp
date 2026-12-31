@@ -618,8 +618,9 @@ namespace M78
             else if (task.hasStackTotal && (task.stackTotal > 0u) &&
                 task.stackUsagePercent.has_value())
             {
-                errorMessage = "Stack usage is 100%";
-                if (*task.stackUsagePercent >= 100.0)
+                errorMessage = "Stack usage at error threshold";
+                if (*task.stackUsagePercent >=
+                    _thresholds.stackErrorPercent)
                 {
                     level = EAlertLevel::Error;
                 }
@@ -657,7 +658,8 @@ namespace M78
                 level = EAlertLevel::Error;
             }
         }
-        else if (queue.filled >= queue.capacity)
+        else if ((queue.filled >= queue.capacity) ||
+            (queue.fillPercent >= _thresholds.queueErrorPercent))
         {
             level = EAlertLevel::Error;
         }
@@ -685,7 +687,11 @@ namespace M78
                 const double freePercent =
                     static_cast<double>(_memory.heapFree) * 100.0 /
                     static_cast<double>(_memory.heapTotal);
-                if (freePercent < _thresholds.heapWarningFreePercent)
+                if (freePercent <= _thresholds.heapErrorFreePercent)
+                {
+                    level = EAlertLevel::Error;
+                }
+                else if (freePercent < _thresholds.heapWarningFreePercent)
                 {
                     level = EAlertLevel::Warning;
                 }
@@ -708,7 +714,7 @@ namespace M78
         {
             AddAlert(
                 EAlertSeverity::Error, timeMs, "heap", "heap",
-                "Heap free is 0");
+                "Heap free below error threshold");
         }
     }
 
