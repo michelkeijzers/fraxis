@@ -6,6 +6,8 @@
 #include "WatchDog.hpp"
 #include "DiagnosticsManager.hpp"
 #include "Queues/DiagnosticsQueueWriter.hpp"
+#include "../M30_Messages/Queue.hpp"
+#include "../M81_RtosServices/RtosQueue/IRtosQueue.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
 
 namespace M00
@@ -25,6 +27,10 @@ namespace M00
     const std::chrono::microseconds WatchDog::SPI_TASK_HEARTBEAT_TIMEOUT_US =
         std::chrono::microseconds(1'000'000); // 1 second
     const std::chrono::microseconds WatchDog::STACK_DATA_INTERVAL_US =
+        std::chrono::microseconds(1'000'000); // 1 second
+    const std::chrono::microseconds WatchDog::QUEUE_DATA_INTERVAL_US =
+        std::chrono::microseconds(1'000'000); // 1 second
+    const std::chrono::microseconds WatchDog::APPLICATION_DATA_INTERVAL_US =
         std::chrono::microseconds(1'000'000); // 1 second
 
     WatchDog::WatchDog(
@@ -52,6 +58,12 @@ namespace M00
         _lastSpiTaskHeartBeatTimeStamp(
             timeUtilities.GetCurrentTimeInUs()),
         _lastStackDataTimeStamps{},
+        _lastQueueDataTimeStamps{},
+        _lastApplicationName(),
+        _lastApplicationState(M30::Types::EApplicationState::Idle),
+        _applicationStateSince(timeUtilities.GetCurrentTimeInUs()),
+        _lastApplicationDataTimeStamp(timeUtilities.GetCurrentTimeInUs()),
+        _hasApplicationData(false),
         _applicationsTaskTimeoutReported(false),
         _diagnosticsTaskTimeoutReported(false),
         _i2cTaskTimeoutReported(false),
@@ -61,6 +73,7 @@ namespace M00
         _spiTaskTimeoutReported(false)
     {
         _lastStackDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
+        _lastQueueDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
     }
 
     void WatchDog::Reset()
@@ -75,6 +88,12 @@ namespace M00
         _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp = now;
         _lastSpiTaskHeartBeatTimeStamp = now;
         _lastStackDataTimeStamps.fill(now);
+        _lastQueueDataTimeStamps.fill(now);
+        _lastApplicationName.clear();
+        _lastApplicationState = M30::Types::EApplicationState::Idle;
+        _applicationStateSince = now;
+        _lastApplicationDataTimeStamp = now;
+        _hasApplicationData = false;
 
         _applicationsTaskTimeoutReported = false;
         _diagnosticsTaskTimeoutReported = false;
@@ -108,6 +127,77 @@ namespace M00
         }
         _lastStackDataTimeStamps[taskIndex] = now;
         _diagnosticsQueueWriter.SendStackData(taskId, now, freeBytes);
+    }
+
+    /* static */ WatchDog::QueueData WatchDog::MakeQueueData(
+        const char* queueName,
+        M30::Queue& queue,
+        uint16_t capacity)
+    {
+        return
+        {
+            queueName,
+            static_cast<uint16_t>(queue.GetRtosQueue().MessagesWaiting()),
+            capacity,
+            queue.GetDroppedMessageCount()
+        };
+    }
+
+    void WatchDog::SendQueueData(
+        M30::Types::ETaskId taskId,
+        std::span<const QueueData> queues)
+    {
+        const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+        const std::size_t taskIndex = static_cast<std::size_t>(taskId);
+        if (taskIndex >= _lastQueueDataTimeStamps.size())
+        {
+            return;
+        }
+        if (now - _lastQueueDataTimeStamps[taskIndex] < QUEUE_DATA_INTERVAL_US)
+        {
+            return;
+        }
+        _lastQueueDataTimeStamps[taskIndex] = now;
+        for (const QueueData& queue : queues)
+        {
+            _diagnosticsQueueWriter.SendQueueData(
+                taskId, now, queue.queueName, queue.filled, queue.capacity,
+                queue.dropped);
+        }
+    }
+
+    void WatchDog::SendApplicationData(
+        std::string_view appName,
+        M30::Types::EApplicationState state)
+    {
+        const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+        const bool changed = !_hasApplicationData ||
+            (appName != _lastApplicationName) ||
+            (state != _lastApplicationState);
+        if (changed)
+        {
+            _lastApplicationName = std::string(appName);
+            _lastApplicationState = state;
+            _applicationStateSince = now;
+            _hasApplicationData = true;
+        }
+        if (!changed &&
+            (now - _lastApplicationDataTimeStamp <
+                APPLICATION_DATA_INTERVAL_US))
+        {
+            return;
+        }
+        _lastApplicationDataTimeStamp = now;
+        const auto elapsedUs =
+            (now - _applicationStateSince).count();
+        const uint32_t timeInStateMs =
+            static_cast<uint32_t>(elapsedUs / 1000);
+        _diagnosticsQueueWriter.SendApplicationData(
+            M30::Types::ETaskId::ApplicationsTask,
+            now,
+            appName,
+            state,
+            timeInStateMs);
     }
 
     void WatchDog::OnHeartBeat(

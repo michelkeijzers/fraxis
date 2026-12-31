@@ -4,7 +4,7 @@ Status: implemented.
 
 - Internal binary queue: types 0 to 6 are in the code: `HeartBeat`, `StackData`, `LogEntry`, `MemoryData`, `QueueData`, `ApplicationData` and `Info`.
 - UART monitor text lines: implemented in `DiagnosticsManager`. Types `T`, `U`, `K`, `M`, `Q`, `S` and `Y` are sent on UART0.
-- Producers in the tasks for memory, queue, application and info data are not added yet.
+- All producers are added: each task sends its data as described below.
 
 ## Goal
 
@@ -177,6 +177,8 @@ The text stays complete in the queue (up to 254 characters). The split into 64-c
 | 24 | 4 | `largestFreeBlock` | Largest free heap block in bytes |
 | 28 | 4 | padding | |
 
+`DiagnosticsTask` sends memory data once per second through `DiagnosticsQueueWriter::SendMemoryData`. On the Windows simulator the three fields are 0 because there is no heap to measure.
+
 #### `queueData` (EType 4, 32 bytes, implemented)
 
 | Offset | Size | Field | Notes |
@@ -188,6 +190,22 @@ The text stays complete in the queue (up to 254 characters). The split into 64-c
 | 24 | 5 | `queueName` | Short code, max 4 characters plus `'\0'` |
 | 29 | 3 | padding | |
 
+Each task sends queue data once per second through `WatchDog::SendQueueData`. It samples the queues it owns:
+
+| Task | Queue | Code |
+| --- | --- | --- |
+| `ApplicationsTask` | I2c input | `I2CI` |
+| `ApplicationsTask` | Spi input | `SPII` |
+| `I2cTask` | I2c output | `I2CO` |
+| `LedStripsTask` | Led strips | `LED` |
+| `PassiveBuzzerTask` | Passive buzzer | `BUZ` |
+| `SevenSegmentsDisplaysTask` | Seven segments displays | `SEG` |
+| `SpiTask` | Spi output | `SPIO` |
+| `DiagnosticsTask` | Diagnostics | `DIAG` |
+
+The `dropped` value is kept on `M30::Queue`. It counts every message that a writer could not send because the queue was full.
+The I2S queues (`I2SI`, `I2SO`) are not reported yet because there is no I2S task.
+
 #### `applicationData` (EType 5, 32 bytes, implemented)
 
 | Offset | Size | Field | Notes |
@@ -198,6 +216,8 @@ The text stays complete in the queue (up to 254 characters). The split into 64-c
 | 28 | 1 | `state` | `EApplicationState` value |
 | 29 | 3 | padding | |
 
+`ApplicationsTask` sends application data through `WatchDog::SendApplicationData`. It sends the current application name and state, and the time in that state. When no application is active it sends the menu application. It sends on change and then once per second while the name and state stay the same.
+
 #### `info` (EType 6, 56 bytes, implemented)
 
 | Offset | Size | Field | Notes |
@@ -206,18 +226,18 @@ The text stays complete in the queue (up to 254 characters). The split into 64-c
 | 16 | 16 | `key` | Max 15 characters plus `'\0'` |
 | 32 | 24 | `value` | Max 23 characters plus `'\0'` |
 
-One key and one value per message. Send at boot or when the value changes. Examples:
+One key and one value per message. Send at boot or when the value changes.
+At boot, `DiagnosticsTask` sends these system facts with task `System` through `DiagnosticsQueueWriter::SendInfo`:
 
 | Key | Value |
 | --- | --- |
 | `chip` | `ESP32-S3` |
 | `reset` | `PowerOn` |
-| `version` | `0.1.0` |
+| `version` | ESP application version |
 | `cpuMHz` | `240` |
-| `priority` | `3` (task fact, in context of the task) |
-| `core` | `0` |
-| `stackTotal` | `4096` |
-| `queue` | `DIAG,64` |
+
+On the Windows simulator the values are `Simulator`, `Unknown`, `simulator` and `0`.
+Other facts can follow later, such as task facts `priority`, `core`, `stackTotal` and `queue`.
 
 ### From internal message to PC line
 
@@ -227,9 +247,9 @@ One key and one value per message. Send at boot or when the value changes. Examp
 | `logEntry` | `T`, `U` | `Log` in any task; `WatchDog` for timeouts | when logged |
 | `stackData` | `K` | each task | 1 per second |
 | `memoryData` | `M` | `DiagnosticsTask` | 1 per second |
-| `queueData` | `Q` | each task, per queue it owns | 1 per second |
+| `queueData` | `Q` | each task, for its own queues (see `queueData`) | 1 per second |
 | `applicationData` | `S` | `ApplicationsTask` | on change, then 1 per second |
-| `info` | `Y` | any task or `System` | at boot and on change |
+| `info` | `Y` | `DiagnosticsTask` at boot (task `System`) | at boot |
 
 ## Part 2: UART diagnostics monitor lines (text)
 

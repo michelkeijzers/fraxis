@@ -197,6 +197,8 @@ class DiagnosticsQueueWriter #lightgrey
         Types::ETaskId taskId, \n uint64_t timeStamp)
     + void SendStackData(
         Types::ETaskId taskId, \n uint64_t timeStamp, \n uint32_t freeBytes)
+    + void SendQueueData(
+        Types::ETaskId taskId, \n uint64_t timeStamp, \n string queueName, \n uint16_t filled, \n uint16_t capacity, \n uint32_t dropped)
     + void SendLogEntry(
         Types::ETaskId taskId, \n uint64_t timeStamp, \n Types::ELogLevel logLevel, \n const char* text)
     - DiagnosticsQueue& GetDiagnosticsQueue()
@@ -222,10 +224,14 @@ class WatchDog #lightgrey
     + <<static>> const uint16_t I2C_TASK_HEARTBEAT_TIMEOUT_MS
     + <<static>> const uint16_t LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_MS
     + <<static>> const std::chrono::microseconds STACK_DATA_INTERVAL_US
+    + <<static>> const std::chrono::microseconds QUEUE_DATA_INTERVAL_US
+    + <<static>> const std::chrono::microseconds APPLICATION_DATA_INTERVAL_US
     + Watchdog(DiagnostDiagnosticsManager& diagnosticsManager);
     + ~WatchDog()
     + void OnHeartBeat(Types::ETaskId taskId, uint64_t timeStamp)
     + void SendStackData(Types::ETaskId taskId, uint32_t freeBytes)
+    + void SendQueueData(Types::ETaskId taskId, span<const QueueData> queues)
+    + void SendApplicationData(string appName, EApplicationState state)
     + void CheckTimeouts()
     - uint64_t _lastApplicationsTaskHeartBeatTimeStamp
     - uint64_t _lastI2cTaskHeartBeatTimeStamp

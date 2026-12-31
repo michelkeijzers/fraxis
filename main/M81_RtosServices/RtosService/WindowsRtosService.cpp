@@ -38,4 +38,27 @@ namespace M81::RtosService
         return std::make_unique<RtosQueue::WindowsRtosQueue>(
             GetAssert(), queueLength, itemSize);
     }
+
+    uint32_t WindowsRtosService::GetFreeHeapBytes()
+    {
+        // The Windows simulator has no heap to measure.
+        return 0;
+    }
+
+    uint32_t WindowsRtosService::GetMinimumFreeHeapBytes()
+    {
+        // The Windows simulator has no heap to measure.
+        return 0;
+    }
+
+    uint32_t WindowsRtosService::GetLargestFreeBlockBytes()
+    {
+        // The Windows simulator has no heap to measure.
+        return 0;
+    }
+
+    IRtosService::PlatformInfo WindowsRtosService::GetPlatformInfo()
+    {
+        return { "Simulator", "Unknown", "simulator", 0u };
+    }
 }

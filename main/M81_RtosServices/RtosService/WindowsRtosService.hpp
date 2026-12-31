@@ -56,6 +56,14 @@ namespace M81::RtosService
         std::unique_ptr<M81::RtosQueue::RtosQueue> CreateQueue(
             uint32_t queueLength,
             uint32_t itemSize) override;
+
+        uint32_t GetFreeHeapBytes() override;
+
+        uint32_t GetMinimumFreeHeapBytes() override;
+
+        uint32_t GetLargestFreeBlockBytes() override;
+
+        PlatformInfo GetPlatformInfo() override;
     };
 }
 

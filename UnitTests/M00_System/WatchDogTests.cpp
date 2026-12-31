@@ -14,6 +14,7 @@
 #include <chrono>
 #include <cstring>
 #include <string>
+#include <string>
 #include <vector>
 
 namespace
@@ -334,6 +335,165 @@ namespace
         fixture.time.now = microseconds{ 2'500'000 };
         fixture.watchDog.SendStackData(ETaskId::I2cTask, 1536);
         CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+    }
+
+    TEST(M00WatchDog, QueueDataIntervalConstantMatchesDesign)
+    {
+        CHECK_EQ(M00::WatchDog::QUEUE_DATA_INTERVAL_US.count(), 1'000'000);
+    }
+
+    TEST(M00WatchDog, MakeQueueDataReadsFilledAndDroppedFromQueue)
+    {
+        ut::CapturingDiagnosticsRtosQueue queueRtos;
+        M30::Queue rawQueue{ queueRtos };
+        queueRtos.incoming.push_back({});
+        queueRtos.incoming.push_back({});
+        rawQueue.CountDroppedMessage();
+        rawQueue.CountDroppedMessage();
+        rawQueue.CountDroppedMessage();
+
+        const M00::WatchDog::QueueData data =
+            M00::WatchDog::MakeQueueData("I2CI", rawQueue, 25);
+
+        CHECK(std::string(data.queueName) == "I2CI");
+        CHECK_EQ(data.filled, 2u);
+        CHECK_EQ(data.capacity, 25u);
+        CHECK_EQ(data.dropped, 3u);
+    }
+
+    TEST(M00WatchDog, SendQueueDataWritesOncePerSecondForEachQueue)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 1'000'000 };
+        const M00::WatchDog::QueueData queues[] =
+        {
+            { "I2CI", 2, 25, 1 },
+            { "SPII", 3, 25, 4 }
+        };
+
+        fixture.watchDog.SendQueueData(ETaskId::ApplicationsTask, queues);
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+        const auto& first = fixture.rtosQueue.sent[0];
+        CHECK(first.type == M30::Diagnostics::DiagnosticsQueue::Message::EType::QueueData);
+        CHECK(first.queueData.header.taskId == ETaskId::ApplicationsTask);
+        CHECK(first.queueData.header.timeStamp == microseconds{ 1'000'000 });
+        CHECK(std::string(first.queueData.queueName.data()) == "I2CI");
+        CHECK_EQ(first.queueData.filled, 2u);
+        CHECK_EQ(first.queueData.capacity, 25u);
+        CHECK_EQ(first.queueData.dropped, 1u);
+        const auto& second = fixture.rtosQueue.sent[1];
+        CHECK(std::string(second.queueData.queueName.data()) == "SPII");
+        CHECK_EQ(second.queueData.filled, 3u);
+        CHECK_EQ(second.queueData.capacity, 25u);
+        CHECK_EQ(second.queueData.dropped, 4u);
+
+        fixture.time.now = microseconds{ 1'999'999 };
+        fixture.watchDog.SendQueueData(ETaskId::ApplicationsTask, queues);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+
+        fixture.time.now = microseconds{ 2'000'000 };
+        fixture.watchDog.SendQueueData(ETaskId::ApplicationsTask, queues);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 4u);
+    }
+
+    TEST(M00WatchDog, ResetRestartsQueueDataInterval)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 1'000'000 };
+        const M00::WatchDog::QueueData queues[] = { { "DIAG", 0, 64, 0 } };
+        fixture.watchDog.SendQueueData(ETaskId::DiagnosticsTask, queues);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+
+        fixture.time.now = microseconds{ 1'500'000 };
+        fixture.watchDog.Reset();
+        fixture.time.now = microseconds{ 2'000'000 };
+        fixture.watchDog.SendQueueData(ETaskId::DiagnosticsTask, queues);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+
+        fixture.time.now = microseconds{ 2'500'000 };
+        fixture.watchDog.SendQueueData(ETaskId::DiagnosticsTask, queues);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+    }
+
+    TEST(M00WatchDog, ApplicationDataIntervalConstantMatchesDesign)
+    {
+        CHECK_EQ(M00::WatchDog::APPLICATION_DATA_INTERVAL_US.count(), 1'000'000);
+    }
+
+    TEST(M00WatchDog, SendApplicationDataSendsOnChangeThenOncePerSecond)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 0 };
+        fixture.watchDog.SendApplicationData(
+            "Pong", M30::Types::EApplicationState::Running);
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+        const auto& first = fixture.rtosQueue.sent[0];
+        CHECK(first.type == M30::Diagnostics::DiagnosticsQueue::Message::EType::ApplicationData);
+        CHECK(first.applicationData.header.taskId == ETaskId::ApplicationsTask);
+        CHECK(first.applicationData.header.timeStamp == microseconds{ 0 });
+        CHECK(std::string(first.applicationData.appName.data()) == "Pong");
+        CHECK(first.applicationData.state == M30::Types::EApplicationState::Running);
+        CHECK_EQ(first.applicationData.timeInStateMs, 0u);
+
+        fixture.time.now = microseconds{ 999'999 };
+        fixture.watchDog.SendApplicationData(
+            "Pong", M30::Types::EApplicationState::Running);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+
+        fixture.time.now = microseconds{ 1'000'000 };
+        fixture.watchDog.SendApplicationData(
+            "Pong", M30::Types::EApplicationState::Running);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+        const auto& second = fixture.rtosQueue.sent[1];
+        CHECK(second.applicationData.header.timeStamp == microseconds{ 1'000'000 });
+        CHECK_EQ(second.applicationData.timeInStateMs, 1000u);
+
+        fixture.time.now = microseconds{ 1'500'000 };
+        fixture.watchDog.SendApplicationData(
+            "Pong", M30::Types::EApplicationState::Paused);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 3u);
+        const auto& third = fixture.rtosQueue.sent[2];
+        CHECK(third.applicationData.state == M30::Types::EApplicationState::Paused);
+        CHECK_EQ(third.applicationData.timeInStateMs, 0u);
+
+        fixture.time.now = microseconds{ 2'000'000 };
+        fixture.watchDog.SendApplicationData(
+            "Pong", M30::Types::EApplicationState::Paused);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 3u);
+
+        fixture.time.now = microseconds{ 2'500'000 };
+        fixture.watchDog.SendApplicationData(
+            "Pong", M30::Types::EApplicationState::Paused);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 4u);
+        CHECK_EQ(fixture.rtosQueue.sent.back().applicationData.timeInStateMs, 1000u);
+
+        fixture.time.now = microseconds{ 2'600'000 };
+        fixture.watchDog.SendApplicationData(
+            "AutoRun", M30::Types::EApplicationState::Running);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 5u);
+        const auto& last = fixture.rtosQueue.sent.back();
+        CHECK(std::string(last.applicationData.appName.data()) == "AutoRun");
+        CHECK(last.applicationData.state == M30::Types::EApplicationState::Running);
+        CHECK_EQ(last.applicationData.timeInStateMs, 0u);
+    }
+
+    TEST(M00WatchDog, ResetRestartsApplicationData)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 0 };
+        fixture.watchDog.SendApplicationData(
+            "Menu", M30::Types::EApplicationState::Running);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 1u);
+
+        fixture.time.now = microseconds{ 500'000 };
+        fixture.watchDog.Reset();
+        fixture.time.now = microseconds{ 1'000'000 };
+        fixture.watchDog.SendApplicationData(
+            "Menu", M30::Types::EApplicationState::Running);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 2u);
+        CHECK_EQ(fixture.rtosQueue.sent.back().applicationData.timeInStateMs, 0u);
     }
 
     TEST(M00WatchDog, SendStackDataReachesUartAsKLine)

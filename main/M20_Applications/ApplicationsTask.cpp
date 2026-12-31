@@ -7,6 +7,8 @@
 #include "Applications/IApplication.hpp"
 #include "ApplicationsTask.hpp"
 #include "../M00_System/WatchDog.hpp"
+#include "../M30_Messages/I2c/I2cInputQueue.hpp"
+#include "../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "ApplicationsManager.hpp"
 #include "../M80_Services/RandomService/IRandomService.hpp"
 #include "../M81_RtosServices/RtosQueue/RtosQueue.hpp"
@@ -193,10 +195,41 @@ namespace M20
 
             _i2cInputQueueReader.Update();
             _applicationsManager.Run();
+            Application* activeApplication =
+                _applicationsManager.GetActiveApplication();
+            Application& currentApplication = (activeApplication != nullptr)
+                ? *activeApplication
+                : _applicationsManager.GetMenuApplication();
+            const IApplication::EState currentState =
+                currentApplication.GetState();
+            const M30::Types::EApplicationState applicationState =
+                (currentState == IApplication::EState::Running)
+                    ? M30::Types::EApplicationState::Running
+                    : ((currentState == IApplication::EState::Paused)
+                        ? M30::Types::EApplicationState::Paused
+                        : M30::Types::EApplicationState::Idle);
+            _watchDog.SendApplicationData(
+                M20::Applications::ApplicationsInfo::GetNameById(
+                    currentApplication.GetApplicationId()),
+                applicationState);
             _watchDog.SendHeartBeat(M30::Types::ETaskId::ApplicationsTask);
             _watchDog.SendStackData(
                 M30::Types::ETaskId::ApplicationsTask,
                 GetRtosTask().GetStackFreeBytes());
+            const M00::WatchDog::QueueData queues[] =
+            {
+                M00::WatchDog::MakeQueueData(
+                    "I2CI",
+                    _i2cInputQueueReader.GetQueue(),
+                    static_cast<uint16_t>(
+                        M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH)),
+                M00::WatchDog::MakeQueueData(
+                    "SPII",
+                    _spiInputQueueReader.GetQueue(),
+                    static_cast<uint16_t>(
+                        M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH))
+            };
+            _watchDog.SendQueueData(M30::Types::ETaskId::ApplicationsTask, queues);
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::ApplicationsTask,

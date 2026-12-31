@@ -187,6 +187,7 @@ idf_component_register(
     INCLUDE_DIRS "."
     REQUIRES
         driver
+        esp_app_format
         nvs_flash
 )
 

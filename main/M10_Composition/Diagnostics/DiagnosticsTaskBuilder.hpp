@@ -66,6 +66,7 @@ namespace M10::Diagnostics
         void CreateTask(
             DiagnosticsContext& context,
             M81::RtosService::IRtosService& rtosService,
+            M90::Time::ITimeUtilities& timeUtilities,
             M90::Assert::IAssert& assert, M90::Log::ILog& log);
     };
 } // namespace M10::Diagnostics
