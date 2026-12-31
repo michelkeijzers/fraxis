@@ -533,10 +533,12 @@ namespace M78
 
     void MonitorWindow::OnTimer()
     {
+        bool needsRedraw = false;
         const std::string received = _serialPort.TakeReceived();
         if (!received.empty())
         {
             _model.Feed(received);
+            needsRedraw = true;
         }
 
         const uint64_t resetCount = _model.GetResetCount();
@@ -546,6 +548,7 @@ namespace M78
             if (_connected)
             {
                 SendBootFactsRequest();
+                needsRedraw = true;
                 if (!_statusIsError)
                 {
                     _statusMessage =
@@ -562,16 +565,21 @@ namespace M78
                 CloseConnection();
                 _statusMessage = L"Connection error: " + error;
                 _statusIsError = true;
+                needsRedraw = true;
             }
             else if (!_serialPort.IsOpen())
             {
                 CloseConnection();
                 _statusMessage = L"Connection closed.";
                 _statusIsError = true;
+                needsRedraw = true;
             }
         }
 
-        InvalidateRect(_hwnd, nullptr, FALSE);
+        if (needsRedraw)
+        {
+            InvalidateRect(_hwnd, nullptr, FALSE);
+        }
     }
 
     void MonitorWindow::OnCommand(WPARAM wParam)
