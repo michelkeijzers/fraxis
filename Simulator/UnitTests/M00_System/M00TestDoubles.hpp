@@ -15,6 +15,7 @@
 #include <string_view>
 #include <vector>
 #include "../../../main/M00_System/DiagnosticsManager.hpp"
+#include "../../../main/M80_Services/UartService/IUartService.hpp"
 #include "../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp"
 #include "../../../main/M90_Utilities/Assert/IAssert.hpp"
@@ -162,6 +163,43 @@ namespace M00::UnitTests
         int copyToBufferCalls = 0;
         std::vector<std::string> copiedTexts;
         std::vector<size_t> copiedBufferSizes;
+    };
+
+    class RecordingUartService final : public M80::UartService::IUartService
+    {
+    public:
+        void Initialize(
+            uint8_t port,
+            uint8_t txPin,
+            uint8_t rxPin,
+            uint32_t baudRate,
+            uint16_t rxBufferSize,
+            uint16_t txBufferSize) override
+        {
+            ++initializeCalls;
+            lastPort = port;
+            lastTxPin = txPin;
+            lastRxPin = rxPin;
+            lastBaudRate = baudRate;
+            lastRxBufferSize = rxBufferSize;
+            lastTxBufferSize = txBufferSize;
+        }
+
+        void Send(uint8_t port, std::span<const std::byte> data) override
+        {
+            sentPorts.push_back(port);
+            sentData.emplace_back(data.begin(), data.end());
+        }
+
+        int initializeCalls = 0;
+        uint8_t lastPort = 0;
+        uint8_t lastTxPin = 0;
+        uint8_t lastRxPin = 0;
+        uint32_t lastBaudRate = 0;
+        uint16_t lastRxBufferSize = 0;
+        uint16_t lastTxBufferSize = 0;
+        std::vector<uint8_t> sentPorts;
+        std::vector<std::vector<std::byte>> sentData;
     };
 
     class CapturingDiagnosticsRtosQueue final

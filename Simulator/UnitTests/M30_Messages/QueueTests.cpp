@@ -109,7 +109,7 @@ namespace M30::QueueTests
     TEST(QueueTest, QueueLengthsMatchConfiguredCapacity)
     {
         EXPECT_EQ(M30::LedStrips::LedStripsQueue::MESSAGE_QUEUE_LENGTH, 1000u);
-        EXPECT_EQ(M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH, 1000u);
+        EXPECT_EQ(M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH, 64u);
         EXPECT_EQ(M30::I2c::I2cInputQueue::MESSAGE_QUEUE_LENGTH, 25u);
         EXPECT_EQ(M30::I2c::I2cOutputQueue::MESSAGE_QUEUE_LENGTH, 100u);
         EXPECT_EQ(I2sInputQueue::MESSAGE_QUEUE_LENGTH, 100u);

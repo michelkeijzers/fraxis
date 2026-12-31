@@ -101,4 +101,14 @@ namespace M81::RtosTaskTests
 
         EXPECT_GT(second, first);
     }
+
+    TEST_F(RtosTaskTest, GetStackFreeBytesReturnsZeroOnWindows)
+    {
+        TaskProbe probe;
+        M81::RtosTask::WindowsRtosTask task(assertion, &StoreValue, &probe);
+        M81::RtosTask::IRtosTask& interface = task;
+
+        EXPECT_EQ(task.GetStackFreeBytes(), 0u);
+        EXPECT_EQ(interface.GetStackFreeBytes(), 0u);
+    }
 }

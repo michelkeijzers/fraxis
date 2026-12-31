@@ -47,6 +47,9 @@ namespace M00::Tasks
 
             _sevenSegmentsDisplaysTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::SevenSegmentsDisplaysTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::SevenSegmentsDisplaysTask,
+                GetRtosTask().GetStackFreeBytes());
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(

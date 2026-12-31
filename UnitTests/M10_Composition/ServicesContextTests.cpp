@@ -239,11 +239,12 @@ namespace
     class FakeUartService final : public M80::UartService::IUartService
     {
     public:
-        void Initialize(uint32_t, uint16_t, uint16_t) override
+        void Initialize(
+            uint8_t, uint8_t, uint8_t, uint32_t, uint16_t, uint16_t) override
         {
         }
 
-        void Send(std::span<const std::byte>) override
+        void Send(uint8_t, std::span<const std::byte>) override
         {
         }
     };

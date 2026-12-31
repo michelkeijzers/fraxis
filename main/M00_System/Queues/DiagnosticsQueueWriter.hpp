@@ -10,7 +10,7 @@
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M90_Utilities/String/IStringUtilities.hpp"
 #include <cstdint>
-#include <string>
+#include <string_view>
 #include <chrono>
 
 namespace M30::Diagnostics { class DiagnosticsQueue; }
@@ -54,16 +54,44 @@ namespace M00::Queues
             M30::Types::ETaskId taskId, 
             std::chrono::microseconds timeStamp);
 
-        void SendTaskData(
+        void SendStackData(
             M30::Types::ETaskId taskId, 
             std::chrono::microseconds timeStamp,
-            uint32_t stackSize);
+            uint32_t freeBytes);
     
         void SendLogEntry(
             M30::Types::ETaskId taskId, 
             std::chrono::microseconds timeStamp,
             M30::Types::ELogLevel logLevel,
             std::string_view text);
+
+        void SendMemoryData(
+            M30::Types::ETaskId taskId,
+            std::chrono::microseconds timeStamp,
+            uint32_t heapFree,
+            uint32_t heapMinFree,
+            uint32_t largestFreeBlock);
+
+        void SendQueueData(
+            M30::Types::ETaskId taskId,
+            std::chrono::microseconds timeStamp,
+            std::string_view queueName,
+            uint16_t filled,
+            uint16_t capacity,
+            uint32_t dropped);
+
+        void SendApplicationData(
+            M30::Types::ETaskId taskId,
+            std::chrono::microseconds timeStamp,
+            std::string_view appName,
+            M30::Types::EApplicationState state,
+            uint32_t timeInStateMs);
+
+        void SendInfo(
+            M30::Types::ETaskId taskId,
+            std::chrono::microseconds timeStamp,
+            std::string_view key,
+            std::string_view value);
 
     private:
         M30::Diagnostics::DiagnosticsQueue& GetDiagnosticsQueue();

@@ -331,13 +331,13 @@ package "Diagnostics" as DiagnosticsPackage
     {
         + DiagnosticsQueue()
         + ~DiagnosticsQueue()
-        + MESSAGE_QUEUE_LENGTH {static} : const uint32_t = 1000
+        + MESSAGE_QUEUE_LENGTH {static} : const uint32_t = 64
         + MESSAGE_QUEUE_ITEM_SIZE {static} : const uint32_t = sizeof_Message
     }
 
     struct message
     {
-        + Type { HeartBeat, TaskData, LogEntry } : enum class
+        + EType { HeartBeat, StackData, LogEntry, MemoryData, QueueData, ApplicationData, Info } : enum class
         + type : EType
     }
 
@@ -353,12 +353,12 @@ package "Diagnostics" as DiagnosticsPackage
 
     heartBeat *-- header
 
-    struct taskData
+    struct stackData
     {
-        + uint32_t stackSize
+        + uint32_t freeBytes
     }
 
-    taskData *-- header
+    stackData *-- header
 
     struct logEntry
     {
@@ -372,7 +372,7 @@ package "Diagnostics" as DiagnosticsPackage
     DiagnosticsQueue --> DiagnosticsTask
 
     message o-- heartBeat : union
-    message o-- taskData : union
+    message o-- stackData : union
     message o-- logEntry : union
 }
 

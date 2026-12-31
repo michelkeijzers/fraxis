@@ -1,0 +1,7 @@
+# Keep the ESP-IDF console (including stdout and ESP_LOG) on UART0, so one
+# USB cable on the dev board USB-UART bridge carries both the console text
+# and the framed binary diagnostics messages.
+# The console baud rate matches DeviceSettings::UART_BAUD_RATE (921600),
+# so the console and the UART driver use the same rate on UART0.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600

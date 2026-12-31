@@ -13,6 +13,7 @@
 #include "M50_DeviceModels/Ws28xx/IWs28xxDeviceModel.hpp"
 #include "M50_DeviceModels/SevenSegmentsDisplays/Tm1637/ITm1637DeviceModel.hpp"
 #include "M90_Utilities/String/IStringUtilities.hpp"
+#include "M80_Services/UartService/IUartService.hpp"
 #include "M90_Utilities/Time/ITimeUtilities.hpp"
 
 #include <algorithm>
@@ -535,5 +536,42 @@ namespace ut
         }
 
         std::chrono::microseconds now{ 0 };
+    };
+
+    class MockUartService final : public M80::UartService::IUartService
+    {
+    public:
+        void Initialize(
+            uint8_t port,
+            uint8_t txPin,
+            uint8_t rxPin,
+            uint32_t baudRate,
+            uint16_t rxBufferSize,
+            uint16_t txBufferSize) override
+        {
+            ++initializeCalls;
+            lastPort = port;
+            lastTxPin = txPin;
+            lastRxPin = rxPin;
+            lastBaudRate = baudRate;
+            lastRxBufferSize = rxBufferSize;
+            lastTxBufferSize = txBufferSize;
+        }
+
+        void Send(uint8_t port, std::span<const std::byte> data) override
+        {
+            sentPorts.push_back(port);
+            sentData.emplace_back(data.begin(), data.end());
+        }
+
+        int initializeCalls = 0;
+        uint8_t lastPort = 0;
+        uint8_t lastTxPin = 0;
+        uint8_t lastRxPin = 0;
+        uint32_t lastBaudRate = 0;
+        uint16_t lastRxBufferSize = 0;
+        uint16_t lastTxBufferSize = 0;
+        std::vector<uint8_t> sentPorts;
+        std::vector<std::vector<std::byte>> sentData;
     };
 }

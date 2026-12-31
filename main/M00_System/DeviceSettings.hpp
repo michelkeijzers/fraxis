@@ -10,6 +10,7 @@
 
 #ifdef ESP_PLATFORM
 #include "driver/i2c.h"
+#include "driver/uart.h"
 #include "hal/spi_types.h"
 #endif // ESP_PLATFORM
 
@@ -34,6 +35,21 @@ namespace M00
         static constexpr uint8_t  NVS_LED_STRIPS_BRIGHTNESS_DEFAULT = 100; // Percentage (0-100)
 
         // UART
+
+        // Only the Sub ESP link uses pins on the core board (edge pads J49/J48).
+        // UART0 goes to the dev board USB-UART bridge (PC link).
+#ifdef ESP_PLATFORM
+        static constexpr uint8_t  UART_PC_PORT  = UART_NUM_0;
+        static constexpr uint8_t  UART_SUB_PORT = UART_NUM_1;
+#else
+        static constexpr uint8_t  UART_PC_PORT  = 0;
+        static constexpr uint8_t  UART_SUB_PORT = 1;
+#endif
+
+        static constexpr uint8_t  PIN_UART_PC_TX  = 43;
+        static constexpr uint8_t  PIN_UART_PC_RX  = 44;
+        static constexpr uint8_t  PIN_UART_SUB_TX = 47;
+        static constexpr uint8_t  PIN_UART_SUB_RX = 48;
 
         static constexpr uint32_t UART_BAUD_RATE       = 921600; // bps
         static constexpr uint16_t UART_RX_BUFFER_SIZE  = 4096;   // bytes

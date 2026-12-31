@@ -5,11 +5,8 @@
 
 #pragma once
 
-#include "../LedStrips/Color.hpp"
-#include "../LedStrips/Position.hpp"
 #include "../Types.hpp"
 #include "../Queue.hpp"
-#include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include <chrono>
 #include <array>
 
@@ -24,6 +21,15 @@ namespace M30::Diagnostics
     {
     public:
         const static uint8_t MAX_LOG_ENTRY_TEXT_LENGTH = 255;
+
+        /// @brief Buffer sizes include the end marker '\0'.
+        const static uint8_t MAX_QUEUE_NAME_LENGTH = 5;
+
+        const static uint8_t MAX_APP_NAME_LENGTH = 8;
+
+        const static uint8_t MAX_INFO_KEY_LENGTH = 16;
+
+        const static uint8_t MAX_INFO_VALUE_LENGTH = 24;
 
         DiagnosticsQueue(
             M81::RtosQueue::IRtosQueue& rtosQueue);
@@ -47,8 +53,12 @@ namespace M30::Diagnostics
             enum class EType : uint8_t
             {
                 HeartBeat,
-                TaskData,
-                LogEntry
+                StackData,
+                LogEntry,
+                MemoryData,
+                QueueData,
+                ApplicationData,
+                Info
             };
 
             EType type = EType::HeartBeat;
@@ -69,8 +79,8 @@ namespace M30::Diagnostics
                 struct
                 {
                     Header header = {};
-                    uint32_t stackSize = 0;
-                } taskData;
+                    uint32_t freeBytes = 0;
+                } stackData;
 
                 struct 
                 {
@@ -78,10 +88,48 @@ namespace M30::Diagnostics
                     Types::ELogLevel logLevel = Types::ELogLevel::Debug;
                     std::array<char, DiagnosticsQueue::MAX_LOG_ENTRY_TEXT_LENGTH> text = {};
                 } logEntry;
+
+                struct
+                {
+                    Header header = {};
+                    uint32_t heapFree = 0;
+                    uint32_t heapMinFree = 0;
+                    uint32_t largestFreeBlock = 0;
+                } memoryData;
+
+                struct
+                {
+                    Header header = {};
+                    uint16_t filled = 0;
+                    uint16_t capacity = 0;
+                    uint32_t dropped = 0;
+                    std::array<char, DiagnosticsQueue::MAX_QUEUE_NAME_LENGTH> queueName = {};
+                } queueData;
+
+                struct
+                {
+                    Header header = {};
+                    std::array<char, DiagnosticsQueue::MAX_APP_NAME_LENGTH> appName = {};
+                    uint32_t timeInStateMs = 0;
+                    Types::EApplicationState state = Types::EApplicationState::Idle;
+                } applicationData;
+
+                struct
+                {
+                    Header header = {};
+                    std::array<char, DiagnosticsQueue::MAX_INFO_KEY_LENGTH> key = {};
+                    std::array<char, DiagnosticsQueue::MAX_INFO_VALUE_LENGTH> value = {};
+                } info;
             };
         };
 
-        constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 1000;
+        /// @brief Covers the heartbeats between two DiagnosticsTask drains.
+        /// @details The DiagnosticsTask drains the queue in each loop. 64 entries
+        /// of 280 bytes save about 262 KB SRAM compared to 1000 entries.
+        constexpr static uint32_t MESSAGE_QUEUE_LENGTH = 64;
         constexpr static uint32_t MESSAGE_QUEUE_ITEM_SIZE = sizeof(Message);    
     };
+
+    static_assert(sizeof(DiagnosticsQueue::Message) == 280u,
+        "DiagnosticsQueue Message must stay 280 bytes");
 }

@@ -194,6 +194,9 @@ namespace M20
             _i2cInputQueueReader.Update();
             _applicationsManager.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::ApplicationsTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::ApplicationsTask,
+                GetRtosTask().GetStackFreeBytes());
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::ApplicationsTask,

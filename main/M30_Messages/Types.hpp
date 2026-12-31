@@ -42,6 +42,13 @@ namespace M30
             Critical = 1 << 4
         };
 
+        enum class EApplicationState : uint8_t
+        {
+            Idle,
+            Running,
+            Paused
+        };
+
         enum class ELedId : uint8_t
         {
             Player1 = 0,
@@ -76,7 +83,7 @@ namespace M30
         enum class EJoystickDirection : uint8_t
         {
             Centered = 0,
-            Up = 1, 
+            Up = 1,
             UpRight = 2,
             Right = 3,
             DownRight = 4,

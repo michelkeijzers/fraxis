@@ -23,5 +23,7 @@ namespace M81::RtosTask
             uint32_t microSeconds) = 0;
 
         virtual uint32_t GetTaskTickCount() = 0;
+
+        virtual uint32_t GetStackFreeBytes() = 0;
     };
 }

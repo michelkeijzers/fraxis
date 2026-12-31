@@ -21,6 +21,7 @@
 #include "../../../main/M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../../main/M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../../main/M81_RtosServices/RtosTask/IRtosTask.hpp"
+#include "../M00_System/M00TestDoubles.hpp"
 #include <chrono>
 #include <memory>
 
@@ -45,6 +46,7 @@ namespace M20::ApplicationsTaskTests
         }
 
         uint32_t GetTaskTickCount() override { return 0; }
+        uint32_t GetStackFreeBytes() override { return 0; }
 
         int startCalls = 0;
         int delayCalls = 0;
@@ -75,6 +77,7 @@ namespace M20::ApplicationsTaskTests
         }
 
         uint32_t GetTaskTickCount() override { return 0; }
+        uint32_t GetStackFreeBytes() override { return 0; }
 
         int startCalls = 0;
         int delayCalls = 0;
@@ -89,7 +92,8 @@ namespace M20::ApplicationsTaskTests
         :
             diagnosticsManager(
                 applications.sendFixture.assertion,
-                applications.sendFixture.strings),
+                applications.sendFixture.strings,
+                diagnosticsUart),
             diagnosticsWriter(
                 diagnosticsQueue,
                 applications.sendFixture.assertion,
@@ -143,6 +147,7 @@ namespace M20::ApplicationsTaskTests
             diagnosticsMessages;
         M30::Diagnostics::DiagnosticsQueue diagnosticsQueue{
             diagnosticsMessages };
+        M00::UnitTests::RecordingUartService diagnosticsUart;
         M00::DiagnosticsManager diagnosticsManager;
         M00::Queues::DiagnosticsQueueWriter diagnosticsWriter;
         M00::WatchDog watchDog;

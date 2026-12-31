@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include "../M00_System/M00TestDoubles.hpp"
 #include "../M90_Utilities/TestDoubles.hpp"
 #include "../../../main/M00_System/DiagnosticsManager.hpp"
 #include "../../../main/M00_System/Queues/DiagnosticsQueueWriter.hpp"
@@ -43,8 +44,9 @@ namespace M10::UnitTests
         M81::RtosQueue::WindowsRtosQueue rtosQueue{
             assertion, 8, sizeof(uint32_t) };
         M30::Diagnostics::DiagnosticsQueue diagnosticsQueue{ rtosQueue };
+        M00::UnitTests::RecordingUartService uart;
         M00::DiagnosticsManager diagnosticsManager{
-            assertion, stringUtilities };
+            assertion, stringUtilities, uart };
         M00::Queues::DiagnosticsQueueWriter diagnosticsQueueWriter{
             diagnosticsQueue, assertion, log, stringUtilities };
         M00::WatchDog watchDog{

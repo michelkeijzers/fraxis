@@ -47,8 +47,9 @@ The following pins need to be allocated:
     - HC_SR04_ECHO_P2_RIGHT
 
 - UART
-    - UART_RX
-    - UART_TX
+    - UART_SUB_TX (Sub ESP, GPIO47, edge pad J49)
+    - UART_SUB_RX (Sub ESP, GPIO48, edge pad J48)
+    - UART0 on GPIO43/44 goes to the dev board USB-UART bridge (PC link)
 
 ## PINOUT 
 
@@ -78,8 +79,8 @@ The following pins need to be allocated:
 | 25 | GPIO19 | USB D- | Used for USB-JTAG/Serial debugging and downloading
 | 26 | GPIO20 | USB D+ | Used for USB-JTAG/Serial debugging and downloading
 | 27 | GPIO21 | LED_STRIP_DATA_P1_3V3 | -
-| 28 | GPIO47 | UART_TX | - 
-| 29 | GPIO48 | UART_RX | -
+| 28 | GPIO47 | UART_SUB_TX | -
+| 29 | GPIO48 | UART_SUB_RX | -
 | 30 | GPIO45 | HC_SR04_ECHO_P2_LEFT | VDD_SPI strapping pin | The divider and idle-low HC-SR04 echo hold the pin low during boot, which selects 3.3 V flash (EFUSE_VDD_SPI_FORCE = 0). |
 | 31 | GPIO0 | I2S_WS_LRCLK | Boot strapping pin | R17 (10 kΩ) pulls the pin to 3V3 so it is high during boot (SPI boot). The chip also has a weak internal pull-up. |
 | 32, 33, 34 | GPIO35, GPIO36, GPIO37 | Octal PSRAM | Octal PSRAM | Do not use

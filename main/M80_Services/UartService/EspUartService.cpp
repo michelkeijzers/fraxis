@@ -24,10 +24,14 @@ namespace M80::UartService
     EspUartService::~EspUartService() = default;
 
     void EspUartService::Initialize(
+        uint8_t port,
+        uint8_t txPin,
+        uint8_t rxPin,
         uint32_t baudRate,
         uint16_t rxBufferSize,
         uint16_t txBufferSize)
     {
+        const auto uartPort = static_cast<uart_port_t>(port);
         uart_config_t cfg;
         cfg.baud_rate = static_cast<int>(baudRate);
         cfg.data_bits = UART_DATA_8_BITS;
@@ -36,17 +40,17 @@ namespace M80::UartService
         cfg.flow_ctrl = UART_HW_FLOWCTRL_DISABLE;
         cfg.source_clk = UART_SCLK_APB;
 
-        uart_param_config(UART_NUM_1,& cfg);
+        uart_param_config(uartPort, &cfg);
 
         uart_set_pin(
-            UART_NUM_1,
-            GPIO_NUM_17,   // TX
-            GPIO_NUM_16,   // RX
+            uartPort,
+            static_cast<gpio_num_t>(txPin),
+            static_cast<gpio_num_t>(rxPin),
             UART_PIN_NO_CHANGE,
             UART_PIN_NO_CHANGE);
 
         uart_driver_install(
-            UART_NUM_1,
+            uartPort,
             rxBufferSize,   // RX buffer
             txBufferSize,   // TX buffer (software buffer)
             0,
@@ -56,10 +60,12 @@ namespace M80::UartService
     }
 
     void EspUartService::Send(
+        uint8_t port,
         std::span<const std::byte> data)
     {
         GetAssert().IsNotNullptr(M30::Types::ETaskId::DiagnosticsTask, data.data(), "data");
-        uart_write_bytes(UART_NUM_1, data.data(), data.size());
+        uart_write_bytes(
+            static_cast<uart_port_t>(port), data.data(), data.size());
     }
 }
 

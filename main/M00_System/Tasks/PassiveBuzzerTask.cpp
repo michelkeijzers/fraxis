@@ -45,6 +45,9 @@ namespace M00::Tasks
 
             _passiveBuzzerTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::PassiveBuzzerTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::PassiveBuzzerTask,
+                GetRtosTask().GetStackFreeBytes());
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::PassiveBuzzerTask, "PassiveBuzzerTask::Run()");

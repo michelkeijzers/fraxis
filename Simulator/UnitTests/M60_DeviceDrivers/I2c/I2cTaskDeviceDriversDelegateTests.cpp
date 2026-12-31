@@ -84,6 +84,7 @@ namespace M60::I2cTests
             void Start() override {}
             bool DelayTask(uint32_t) override { return true; }
             uint32_t GetTaskTickCount() override { return 0; }
+            uint32_t GetStackFreeBytes() override { return 0; }
         };
 
         class TestTimeUtilities final : public M90::Time::ITimeUtilities

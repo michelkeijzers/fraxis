@@ -84,6 +84,12 @@ namespace M81::RtosTask
     {
         return static_cast<uint32_t>(xTaskGetTickCount() * portTICK_PERIOD_MS);
     }
+
+    uint32_t EspRtosTask::GetStackFreeBytes()
+    {
+        // ESP-IDF returns the minimum free stack bytes of the current task.
+        return static_cast<uint32_t>(uxTaskGetStackHighWaterMark(nullptr));
+    }
 }
 
 #endif // ESP_PLATFORM

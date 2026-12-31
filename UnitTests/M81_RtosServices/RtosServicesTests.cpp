@@ -88,6 +88,11 @@ namespace
         {
             return 0;
         }
+
+        [[nodiscard]] uint32_t GetStackFreeBytes() override
+        {
+            return 0;
+        }
     };
 
     TEST(M81RtosQueue, GetAssertReturnsConstructorArgument)

@@ -65,6 +65,11 @@ namespace M00::OrchestratorTests
                 return 0;
             }
 
+            uint32_t GetStackFreeBytes() override
+            {
+                return 0;
+            }
+
             const std::string& GetName() const
             {
                 return _name;
@@ -368,9 +373,9 @@ namespace M00::OrchestratorTests
         EXPECT_EQ(builder.nvsService->initializeCalls, 1);
         EXPECT_EQ(builder.assertion->areUniqueCalls, 2);
         ASSERT_EQ(builder.assertion->uniqueSpans.size(), 2U);
-        EXPECT_EQ(builder.assertion->uniqueSpans[0].size(), 21U);
+        EXPECT_EQ(builder.assertion->uniqueSpans[0].size(), 25U);
         EXPECT_EQ(builder.assertion->uniqueSpans[1].size(), 16U);
-        EXPECT_GE(builder.assertion->isEsp32PinCalls, 21);
+        EXPECT_GE(builder.assertion->isEsp32PinCalls, 25);
         EXPECT_GE(builder.assertion->isBetweenCalls, 16);
         EXPECT_EQ(builder.rtosService->createdTaskNames.size(), 7U);
     }

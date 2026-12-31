@@ -17,6 +17,9 @@ namespace M80::UartService
     }
 
     void WindowsUartService::Initialize(
+        uint8_t /* port */,
+        uint8_t /* txPin */,
+        uint8_t /* rxPin */,
         uint32_t /* baudRate */,
         uint16_t /* rxBufferSize */,
         uint16_t /* txBufferSize */)
@@ -25,6 +28,7 @@ namespace M80::UartService
     }
 
     void WindowsUartService::Send(
+        uint8_t /* port */,
         std::span<const std::byte> data)
     {
         GetAssert().IsNotNullptr(M30::Types::ETaskId::DiagnosticsTask, (void*)data.data(), "data");

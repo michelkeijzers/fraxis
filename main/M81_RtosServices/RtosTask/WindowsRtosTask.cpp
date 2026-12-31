@@ -76,4 +76,10 @@ namespace M81::RtosTask
         using namespace std::chrono;
         return (uint32_t)duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count();
     }
+
+    uint32_t WindowsRtosTask::GetStackFreeBytes()
+    {
+        // The Windows simulator has no task stack to measure.
+        return 0;
+    }
 }

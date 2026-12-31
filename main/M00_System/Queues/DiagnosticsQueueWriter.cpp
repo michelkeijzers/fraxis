@@ -12,6 +12,20 @@
 #include "../../M90_Utilities/String/StringUtilities.hpp"
 #include <cstring>
 
+namespace
+{
+    void CopyBounded(
+        M90::String::IStringUtilities& stringUtilities,
+        std::string_view text,
+        char* buffer,
+        size_t bufferSize)
+    {
+        const size_t maxLength = bufferSize - 1u;
+        stringUtilities.CopyToBuffer(
+            text.substr(0, maxLength), buffer, bufferSize);
+    }
+}
+
 namespace M00::Queues
 {
     DiagnosticsQueueWriter::DiagnosticsQueueWriter(
@@ -36,8 +50,10 @@ namespace M00::Queues
         M30::Types::ETaskId taskId, 
         std::chrono::microseconds timeStamp)
     {
-        M30::Diagnostics::DiagnosticsQueue::Message message = {};
-        message.type = M30::Diagnostics::DiagnosticsQueue::Message::EType::HeartBeat;
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        Message message = {};
+        message.type = Message::EType::HeartBeat;
         // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
         message.heartBeat.header.taskId = taskId;
         message.heartBeat.header.timeStamp = timeStamp;
@@ -45,17 +61,19 @@ namespace M00::Queues
         SendMessageOrCountDrop(&message);
     }
 
-    void DiagnosticsQueueWriter::SendTaskData(
+    void DiagnosticsQueueWriter::SendStackData(
         M30::Types::ETaskId taskId, 
         std::chrono::microseconds timeStamp,
-        uint32_t stackSize)
+        uint32_t freeBytes)
     {
-        M30::Diagnostics::DiagnosticsQueue::Message message = {};
-        message.type = M30::Diagnostics::DiagnosticsQueue::Message::EType::TaskData;
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        Message message = {};
+        message.type = Message::EType::StackData;
         // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
-        message.taskData.header.taskId = taskId;
-        message.taskData.header.timeStamp = timeStamp;
-        message.taskData.stackSize = stackSize;
+        message.stackData.header.taskId = taskId;
+        message.stackData.header.timeStamp = timeStamp;
+        message.stackData.freeBytes = freeBytes;
         // NOLINTEND(cppcoreguidelines-pro-type-union-access)
         SendMessageOrCountDrop(&message);
     }
@@ -66,8 +84,10 @@ namespace M00::Queues
         M30::Types::ELogLevel logLevel,
         std::string_view text)
     {
-        M30::Diagnostics::DiagnosticsQueue::Message message = {};
-        message.type = M30::Diagnostics::DiagnosticsQueue::Message::EType::LogEntry;
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        Message message = {};
+        message.type = Message::EType::LogEntry;
         // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
         message.logEntry.header.taskId = taskId;
         message.logEntry.header.timeStamp = timeStamp;
@@ -86,6 +106,106 @@ namespace M00::Queues
 
         message.logEntry.text[MAX_TEXT_LENGTH] = '\0';
 
+        // NOLINTEND(cppcoreguidelines-pro-type-union-access)
+        SendMessageOrCountDrop(&message);
+    }
+
+    void DiagnosticsQueueWriter::SendMemoryData(
+        M30::Types::ETaskId taskId,
+        std::chrono::microseconds timeStamp,
+        uint32_t heapFree,
+        uint32_t heapMinFree,
+        uint32_t largestFreeBlock)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        Message message = {};
+        message.type = Message::EType::MemoryData;
+        // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
+        message.memoryData.header.taskId = taskId;
+        message.memoryData.header.timeStamp = timeStamp;
+        message.memoryData.heapFree = heapFree;
+        message.memoryData.heapMinFree = heapMinFree;
+        message.memoryData.largestFreeBlock = largestFreeBlock;
+        // NOLINTEND(cppcoreguidelines-pro-type-union-access)
+        SendMessageOrCountDrop(&message);
+    }
+
+    void DiagnosticsQueueWriter::SendQueueData(
+        M30::Types::ETaskId taskId,
+        std::chrono::microseconds timeStamp,
+        std::string_view queueName,
+        uint16_t filled,
+        uint16_t capacity,
+        uint32_t dropped)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        Message message = {};
+        message.type = Message::EType::QueueData;
+        // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
+        message.queueData.header.taskId = taskId;
+        message.queueData.header.timeStamp = timeStamp;
+        message.queueData.filled = filled;
+        message.queueData.capacity = capacity;
+        message.queueData.dropped = dropped;
+        CopyBounded(
+            _stringUtilities,
+            queueName,
+            message.queueData.queueName.data(),
+            message.queueData.queueName.size());
+        // NOLINTEND(cppcoreguidelines-pro-type-union-access)
+        SendMessageOrCountDrop(&message);
+    }
+
+    void DiagnosticsQueueWriter::SendApplicationData(
+        M30::Types::ETaskId taskId,
+        std::chrono::microseconds timeStamp,
+        std::string_view appName,
+        M30::Types::EApplicationState state,
+        uint32_t timeInStateMs)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        Message message = {};
+        message.type = Message::EType::ApplicationData;
+        // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
+        message.applicationData.header.taskId = taskId;
+        message.applicationData.header.timeStamp = timeStamp;
+        CopyBounded(
+            _stringUtilities,
+            appName,
+            message.applicationData.appName.data(),
+            message.applicationData.appName.size());
+        message.applicationData.timeInStateMs = timeInStateMs;
+        message.applicationData.state = state;
+        // NOLINTEND(cppcoreguidelines-pro-type-union-access)
+        SendMessageOrCountDrop(&message);
+    }
+
+    void DiagnosticsQueueWriter::SendInfo(
+        M30::Types::ETaskId taskId,
+        std::chrono::microseconds timeStamp,
+        std::string_view key,
+        std::string_view value)
+    {
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        Message message = {};
+        message.type = Message::EType::Info;
+        // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
+        message.info.header.taskId = taskId;
+        message.info.header.timeStamp = timeStamp;
+        CopyBounded(
+            _stringUtilities,
+            key,
+            message.info.key.data(),
+            message.info.key.size());
+        CopyBounded(
+            _stringUtilities,
+            value,
+            message.info.value.data(),
+            message.info.value.size());
         // NOLINTEND(cppcoreguidelines-pro-type-union-access)
         SendMessageOrCountDrop(&message);
     }

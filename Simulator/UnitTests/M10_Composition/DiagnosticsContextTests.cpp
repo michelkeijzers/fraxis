@@ -13,6 +13,7 @@
 #include "../../../main/M81_RtosServices/RtosQueue/WindowsRtosQueue.hpp"
 #include "../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../../main/M90_Utilities/Time/TimeUtilities.hpp"
+#include "../M00_System/M00TestDoubles.hpp"
 #include "../M90_Utilities/TestDoubles.hpp"
 #include <memory>
 #include <utility>
@@ -31,9 +32,10 @@ namespace M10::CompositionTests
 
         auto queue = std::make_unique<M30::Diagnostics::DiagnosticsQueue>(
             rtosQueue);
+        M00::UnitTests::RecordingUartService uart;
         auto diagnosticsManager =
             std::make_unique<M00::DiagnosticsManager>(
-                assertion, stringUtilities);
+                assertion, stringUtilities, uart);
         auto queueWriter =
             std::make_unique<M00::Queues::DiagnosticsQueueWriter>(
                 *queue, assertion, log, stringUtilities);
@@ -89,9 +91,10 @@ namespace M10::CompositionTests
 
         auto queue = std::make_unique<M30::Diagnostics::DiagnosticsQueue>(
             rtosQueue);
+        M00::UnitTests::RecordingUartService uart;
         auto diagnosticsManager =
             std::make_unique<M00::DiagnosticsManager>(
-                assertion, stringUtilities);
+                assertion, stringUtilities, uart);
         auto queueWriter =
             std::make_unique<M00::Queues::DiagnosticsQueueWriter>(
                 *queue, assertion, log, stringUtilities);

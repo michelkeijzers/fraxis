@@ -48,6 +48,9 @@ namespace M00::Tasks
 
             _i2cTaskDeviceDriversDelegate.Run();
             _watchDog.SendHeartBeat(M30::Types::ETaskId::I2cTask);
+            _watchDog.SendStackData(
+                M30::Types::ETaskId::I2cTask,
+                GetRtosTask().GetStackFreeBytes());
             GetRtosTask().DelayTask(1);
         }
         GetLog().Exit(M30::Types::ETaskId::I2cTask, "I2cTask::Run()");

@@ -48,6 +48,7 @@ namespace M60::Lcd2004Tests
             return true;
         }
         uint32_t GetTaskTickCount() override { return 0; }
+        uint32_t GetStackFreeBytes() override { return 0; }
         std::vector<uint32_t> delays;
     };
 
