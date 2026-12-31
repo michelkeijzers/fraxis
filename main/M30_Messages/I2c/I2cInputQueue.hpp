@@ -42,7 +42,8 @@ namespace M30::I2c
             {
                 JoystickDirection,
                 JoystickButton,
-                SystemButton
+                SystemButton,
+                PhysicalInput
             };
 
             EType type;
@@ -64,6 +65,12 @@ namespace M30::I2c
                 {
                     bool pressed;
                 } systemButton;
+
+                struct
+                {
+                    Types::EInputId id;
+                    bool pressed;
+                } physicalInput;
             };
         };
 

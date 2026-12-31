@@ -136,7 +136,14 @@ namespace
         {
             if (byteToRead != nullptr)
             {
-                *byteToRead = MockReadReturnValue;
+                if (ReadByteValueIndex < ReadByteValues.size())
+                {
+                    *byteToRead = ReadByteValues[ReadByteValueIndex++];
+                }
+                else
+                {
+                    *byteToRead = MockReadReturnValue;
+                }
             }
             MasterReadByteCallCount++;
             return ESP_OK;
@@ -194,6 +201,8 @@ namespace
         std::vector<uint8_t> LastWrittenBytes;
         std::vector<uint8_t> RegisterAddresses;
         uint8_t MockReadReturnValue = 0xAA;
+        std::vector<uint8_t> ReadByteValues;
+        size_t ReadByteValueIndex = 0;
 
         size_t IsValidPortCallCount = 0;
         size_t ParamConfigCallCount = 0;
@@ -299,6 +308,22 @@ namespace M60::I2c::Tests
         EXPECT_EQ(i2c.RegisterAddresses, (std::vector<uint8_t>{
             MCP23017_IODIRA, MCP23017_IODIRB, MCP23017_GPINTENA, MCP23017_GPINTENB,
             MCP23017_INTCONA, MCP23017_INTCONB, MCP23017_INTCAPA, MCP23017_INTCAPB }));
+    }
+
+    TEST_F(Mcp23017DeviceDriverTest, ReadsLiveGpioStatesAndClearsInterruptFlag)
+    {
+        M60::I2c::Mcp23017InterruptHandler(nullptr);
+        EXPECT_TRUE(driver.HasInterruptTriggered());
+        const size_t registerCountBefore = i2c.RegisterAddresses.size();
+        i2c.ReadByteValues = { 0x12, 0x34 };
+
+        EXPECT_EQ(driver.ReadGpioStates(), 0x1234);
+
+        EXPECT_FALSE(driver.HasInterruptTriggered());
+        EXPECT_EQ(i2c.MasterReadByteCallCount, 2U);
+        ASSERT_EQ(i2c.RegisterAddresses.size(), registerCountBefore + 2);
+        EXPECT_EQ(i2c.RegisterAddresses[registerCountBefore], MCP23017_GPIOA);
+        EXPECT_EQ(i2c.RegisterAddresses[registerCountBefore + 1], MCP23017_GPIOB);
     }
 
     TEST_F(Mcp23017DeviceDriverTest, WritesOutputLatchRegistersAndClearsDirty)

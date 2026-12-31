@@ -122,6 +122,20 @@ namespace
         CHECK(message.systemButton.pressed);
     }
 
+    TEST(M30QueueMessages, I2cInputQueuePhysicalInputMessageRoundTrip)
+    {
+        using Message = M30::I2c::I2cInputQueue::Message;
+        Message message;
+        message.type = Message::EType::PhysicalInput;
+        message.physicalInput.id = M30::Types::EInputId::Player2JoystickButton;
+        message.physicalInput.pressed = true;
+
+        CHECK(message.type == Message::EType::PhysicalInput);
+        CHECK(message.physicalInput.id ==
+            M30::Types::EInputId::Player2JoystickButton);
+        CHECK(message.physicalInput.pressed);
+    }
+
     TEST(M30QueueMessages, I2cOutputQueueLedMessageRoundTrip)
     {
         using Message = M30::I2c::I2cOutputQueue::Message;

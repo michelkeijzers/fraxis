@@ -66,6 +66,39 @@ namespace M00::DeviceSettingsValidatorTests
         }
     }
 
+    TEST(DeviceSettingsValidatorTest, UsesOnlySafeMcp23017InputPins)
+    {
+        const std::vector<uint8_t> inputBits =
+        {
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT,
+            DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT,
+            DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON,
+            DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON
+        };
+
+        EXPECT_EQ(inputBits.size(), 11U);
+        for (const uint8_t bit : inputBits)
+        {
+            EXPECT_NE(bit, 7);
+            EXPECT_NE(bit, 15);
+            EXPECT_NE(
+                DeviceSettings::MCP23017_SAFE_INPUT_MASK & (1u << bit), 0U);
+        }
+
+        EXPECT_EQ(DeviceSettings::MCP23017_SAFE_INPUT_MASK, 0x7F7F);
+        EXPECT_EQ(DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON, 13);
+        EXPECT_EQ(DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON, 6);
+        EXPECT_EQ(DeviceSettings::MCP23017_BIT_PAUSE_LED, 7);
+        EXPECT_EQ(DeviceSettings::MCP23017_BIT_SETUP_LED, 15);
+    }
+
     TEST(DeviceSettingsValidatorTest, ValidateChecksPinsAndMcp23017Bits)
     {
         UnitTests::RecordingAssert assertion;
@@ -76,6 +109,7 @@ namespace M00::DeviceSettingsValidatorTests
         validator.Validate();
 
         EXPECT_EQ(assertion.failCalls, 0);
+        EXPECT_EQ(assertion.isTrueCalls, 11);
         EXPECT_EQ(assertion.areUniqueCalls, 2);
         ASSERT_EQ(assertion.uniqueSpans.size(), 2U);
         EXPECT_EQ(assertion.uniqueSpans[0], expectedPins);

@@ -7,6 +7,7 @@
 #include "IoPins/IoPinsDomainModel.hpp"
 #include "IoPins/IJoystick.hpp"
 #include "IoPins/SystemButton.hpp"
+#include "IoPins/PhysicalInputs.hpp"
 #include "../../M30_Messages/I2c/I2cInputQueue.hpp"   
 #include "../../M90_Utilities/Log/Log.hpp" 
 
@@ -35,6 +36,7 @@ namespace M40::I2c
         SendJoystickMessages(_ioPins.GetJoystick(M30::Types::EJoystickId::Player1));
         SendJoystickMessages(_ioPins.GetJoystick(M30::Types::EJoystickId::Player2));
         SendSystemButtonMessage(_ioPins.GetSystemButton());
+        SendPhysicalInputMessages();
     }
 
     void I2cInputQueueWriter::SendJoystickMessages(IJoystick& joystick)
@@ -73,6 +75,29 @@ namespace M40::I2c
             M30::I2c::I2cInputQueue::Message message{};
             message.type = M30::I2c::I2cInputQueue::Message::EType::SystemButton;
             message.systemButton.pressed = systemButton.GetState();
+            if (SendMessage(&message))
+            {
+                dirty.ClearDirty();
+            }
+        }
+    }
+    void I2cInputQueueWriter::SendPhysicalInputMessages()
+    {
+        PhysicalInputs& inputs = _ioPins.GetPhysicalInputs();
+        for (std::size_t index = 0; index < PhysicalInputs::NUMBER_OF_INPUTS;
+            ++index)
+        {
+            const auto id = static_cast<M30::Types::EInputId>(index);
+            M90::Dirty::Dirty& dirty = inputs.GetStateDirty(id);
+            if (!dirty.IsDirty())
+            {
+                continue;
+            }
+
+            M30::I2c::I2cInputQueue::Message message{};
+            message.type = M30::I2c::I2cInputQueue::Message::EType::PhysicalInput;
+            message.physicalInput.id = id;
+            message.physicalInput.pressed = inputs.GetState(id);
             if (SendMessage(&message))
             {
                 dirty.ClearDirty();

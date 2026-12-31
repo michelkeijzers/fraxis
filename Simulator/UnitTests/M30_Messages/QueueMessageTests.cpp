@@ -186,6 +186,20 @@ namespace M30::QueueMessageTests
         EXPECT_TRUE(systemMessage.systemButton.pressed);
     }
 
+    TEST(QueueMessageTest, I2cInputQueuePhysicalInputMessageRoundTrip)
+    {
+        using Message = M30::I2c::I2cInputQueue::Message;
+        Message message;
+        message.type = Message::EType::PhysicalInput;
+        message.physicalInput.id = M30::Types::EInputId::Player2JoystickButton;
+        message.physicalInput.pressed = true;
+
+        EXPECT_TRUE(message.type == Message::EType::PhysicalInput);
+        EXPECT_TRUE(message.physicalInput.id ==
+            M30::Types::EInputId::Player2JoystickButton);
+        EXPECT_TRUE(message.physicalInput.pressed);
+    }
+
     TEST(QueueMessageTest, I2cOutputQueueLedMessageRoundTrip)
     {
         using Message = M30::I2c::I2cOutputQueue::Message;

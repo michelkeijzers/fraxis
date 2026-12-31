@@ -10,6 +10,7 @@
 #include "../../../../../main/M40_DomainModels/I2c/IoPins/Joystick.hpp"
 #include "../../../../../main/M40_DomainModels/I2c/IoPins/Led.hpp"
 #include "../../../../../main/M40_DomainModels/I2c/IoPins/SystemButton.hpp"
+#include "../../../../../main/M40_DomainModels/I2c/IoPins/PhysicalInputs.hpp"
 #include "../../../../../main/M40_DomainModels/I2c/IoPins/IJoystick.hpp"
 #include "../../../../../main/M40_DomainModels/I2c/IoPins/ILed.hpp"
 #include "../../../../../main/M40_DomainModels/I2c/IoPins/ISystemButton.hpp"
@@ -22,6 +23,7 @@ namespace M40::IoPinsTests
     using ELedId = M30::Types::ELedId;
     using EJoystickId = M30::Types::EJoystickId;
     using EJoystickDirection = M30::Types::EJoystickDirection;
+    using EInputId = M30::Types::EInputId;
 
     static void SetInvalidLedState(
         M90::UnitTests::TestAssert& assertion,
@@ -204,6 +206,64 @@ namespace M40::IoPinsTests
         EXPECT_TRUE(button.GetStateDirty().IsDirty());
     }
 
+    TEST(PhysicalInputsTest, MapsEveryInputIdToItsSafePinAndTracksDirtyState)
+    {
+        M40::UnitTests::TestMcp23017DeviceModel mcp;
+        M40::I2c::PhysicalInputs inputs;
+        const std::array<std::pair<EInputId, uint8_t>, 11> mappings {{
+            { EInputId::Player1JoystickUp,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_UP },
+            { EInputId::Player1JoystickDown,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_DOWN },
+            { EInputId::Player1JoystickLeft,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_LEFT },
+            { EInputId::Player1JoystickRight,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_RIGHT },
+            { EInputId::Player1JoystickButton,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_1_JOYSTICK_BUTTON },
+            { EInputId::Player2JoystickUp,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_UP },
+            { EInputId::Player2JoystickDown,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_DOWN },
+            { EInputId::Player2JoystickLeft,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_LEFT },
+            { EInputId::Player2JoystickRight,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_RIGHT },
+            { EInputId::Player2JoystickButton,
+                M00::DeviceSettings::MCP23017_BIT_PLAYER_2_JOYSTICK_BUTTON },
+            { EInputId::SystemButton,
+                M00::DeviceSettings::MCP23017_BIT_SYSTEM_BUTTON }
+        }};
+
+        CHECK_EQ(M40::I2c::PhysicalInputs::NUMBER_OF_INPUTS, 11u);
+        inputs.UpdateInputs(mcp);
+        for (const auto& mapping : mappings)
+        {
+            const auto id = mapping.first;
+            CHECK(!inputs.GetState(id));
+            CHECK(!inputs.GetStateDirty(id).IsDirty());
+        }
+
+        for (const auto& [id, bit] : mappings)
+        {
+            mcp.PressBit(bit);
+            inputs.UpdateInputs(mcp);
+            CHECK(inputs.GetState(id));
+            CHECK(inputs.GetStateDirty(id).IsDirty());
+
+            inputs.GetStateDirty(id).ClearDirty();
+            inputs.UpdateInputs(mcp);
+            CHECK(inputs.GetState(id));
+            CHECK(!inputs.GetStateDirty(id).IsDirty());
+
+            mcp.ReleaseBit(bit);
+            inputs.UpdateInputs(mcp);
+            CHECK(!inputs.GetState(id));
+            CHECK(inputs.GetStateDirty(id).IsDirty());
+            inputs.GetStateDirty(id).ClearDirty();
+        }
+    }
+
     class IoPinsFixture
     {
     public:
@@ -263,6 +323,8 @@ namespace M40::IoPinsTests
                 fixture.ledPtrs[index]);
         }
         EXPECT_EQ(&fixture.ioPins->GetSystemButton(), fixture.systemButtonPtr);
+        EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
+            .GetState(EInputId::SystemButton));
         EXPECT_EQ(&fixture.ioPins->GetMcp23017DeviceModel(), &fixture.mcp);
         EXPECT_EQ(&fixture.ioPins->GetDeviceModel(), &fixture.deviceModel);
         EXPECT_EQ(&fixture.ioPins->GetAssert(), &fixture.assertion);
@@ -283,5 +345,13 @@ namespace M40::IoPinsTests
         EXPECT_TRUE(fixture.joystickPtrs[0]->GetButtonState());
         EXPECT_EQ(fixture.joystickPtrs[1]->GetDirection(),
             EJoystickDirection::Up);
+        EXPECT_TRUE(fixture.ioPins->GetPhysicalInputs()
+            .GetState(EInputId::SystemButton));
+        EXPECT_TRUE(fixture.ioPins->GetPhysicalInputs()
+            .GetState(EInputId::Player1JoystickButton));
+        EXPECT_TRUE(fixture.ioPins->GetPhysicalInputs()
+            .GetState(EInputId::Player2JoystickUp));
+        EXPECT_FALSE(fixture.ioPins->GetPhysicalInputs()
+            .GetState(EInputId::Player2JoystickDown));
     }
 }

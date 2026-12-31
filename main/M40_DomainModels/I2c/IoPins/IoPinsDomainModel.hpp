@@ -9,6 +9,7 @@
 #include "../../../M00_System/DeviceSettings.hpp"
 #include "../../../M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../../M30_Messages/Types.hpp"
+#include "PhysicalInputs.hpp"
 #include <memory>
 #include <array>
 
@@ -67,6 +68,8 @@ namespace M40::I2c
     
         ISystemButton& GetSystemButton();
 
+        PhysicalInputs& GetPhysicalInputs();
+
         void UpdateInputs();
 
         M50::I2c::IMcp23017DeviceModel& GetMcp23017DeviceModel();
@@ -77,6 +80,8 @@ namespace M40::I2c
         LedArray _leds;
 
         std::unique_ptr<ISystemButton> _systemButton;
+
+        PhysicalInputs _physicalInputs;
 
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
     };

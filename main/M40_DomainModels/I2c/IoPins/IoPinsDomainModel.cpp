@@ -51,8 +51,14 @@ namespace M40::I2c
         return *_systemButton;
     }
 
+    PhysicalInputs& IoPinsDomainModel::GetPhysicalInputs()
+    {
+        return _physicalInputs;
+    }
+
     void IoPinsDomainModel::UpdateInputs()
     {
+        _physicalInputs.UpdateInputs(_mcp23017DeviceModel);
         _systemButton->UpdateInput();
         _joysticks[0]->UpdateInputs();
         _joysticks[1]->UpdateInputs();

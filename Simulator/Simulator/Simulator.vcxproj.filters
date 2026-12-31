@@ -136,6 +136,9 @@
     <ClCompile Include="..\..\main\M20_Applications\IEventListener.cpp">
       <Filter>main\M20_Applications</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.cpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\IoStates\ButtonState.cpp">
       <Filter>main\M20_Applications\IoStates</Filter>
     </ClCompile>
@@ -257,6 +260,9 @@
       <Filter>main\M40_DomainModels\I2c</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.cpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\PhysicalInputs.cpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M40_DomainModels\I2c\IoPins\Joystick.cpp">
@@ -765,6 +771,12 @@
     <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp">
       <Filter>main\M20_Applications</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.hpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Inputs\InputTypes.hpp">
+      <Filter>main\M20_Applications\Inputs</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M20_Applications\IoStates\ButtonState.hpp">
       <Filter>main\M20_Applications\IoStates</Filter>
     </ClInclude>
@@ -916,6 +928,9 @@
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IoPinsDomainModel.hpp">
+      <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\PhysicalInputs.hpp">
       <Filter>main\M40_DomainModels\I2c\IoPins</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\ISystemButton.hpp">
@@ -1505,6 +1520,9 @@
     </Filter>
     <Filter Include="main\M20_Applications\Games">
       <UniqueIdentifier>{0d7ccd31-1f5d-4758-af9b-9b0713fd0c42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M20_Applications\Inputs">
+      <UniqueIdentifier>{7c3e1a52-9d4b-4f8e-a1c6-2b5d7e9f0a31}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M20_Applications\IoStates">
       <UniqueIdentifier>{64ece6b0-7cf7-42f6-9fe2-e440685187cd}</UniqueIdentifier>

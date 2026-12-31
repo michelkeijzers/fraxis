@@ -142,6 +142,19 @@ namespace M60::I2c
         return combined;
     }
 
+    /// @brief Reads the current GPIO levels and clears the interrupt flag.
+    uint16_t Mcp23017DeviceDriver::ReadGpioStates()
+    {
+        g_mcpInterruptTriggered = false;
+
+        auto& deviceDriver = GetI2cDeviceDriver();
+        uint8_t i2cAddress = GetI2cAddress();
+        uint8_t gpioA = deviceDriver.ReadRegister(i2cAddress, MCP23017_GPIOA);
+        uint8_t gpioB = deviceDriver.ReadRegister(i2cAddress, MCP23017_GPIOB);
+        return static_cast<uint16_t>(
+            (static_cast<uint16_t>(gpioA) << 8) | static_cast<uint16_t>(gpioB));
+    }
+
     bool Mcp23017DeviceDriver::HasInterruptTriggered() const
     {
         return g_mcpInterruptTriggered;

@@ -106,6 +106,24 @@ namespace M20::QueuesTests
             .GetSystemButtonState().GetState());
     }
 
+    TEST(I2cInputQueueReaderTest, IgnoresPhysicalInputMessage)
+    {
+        I2cInputQueueReaderFixture fixture;
+        Message message{};
+        message.type = Message::EType::PhysicalInput;
+        message.physicalInput.id = M30::Types::EInputId::Player1JoystickButton;
+        message.physicalInput.pressed = true;
+        fixture.inputMessages.PushReceived(message);
+
+        EXPECT_TRUE(fixture.reader.HandleMessage());
+
+        EXPECT_EQ(fixture.inputMessages.receiveCalls, 1);
+        EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 0);
+        EXPECT_EQ(fixture.applications.menu.joystickButtonCalls, 0);
+        EXPECT_EQ(fixture.applications.menu.systemButtonCalls, 0);
+        EXPECT_FALSE(fixture.reader.HandleMessage());
+    }
+
     TEST(I2cInputQueueReaderTest, DrainsAllQueuedMessages)
     {
         I2cInputQueueReaderFixture fixture;

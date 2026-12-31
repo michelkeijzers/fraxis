@@ -47,6 +47,10 @@ namespace M20::Queues
                     message.joystickButton.id, message.joystickButton.pressed);
                 break;
 
+            case M30::I2c::I2cInputQueue::Message::EType::PhysicalInput:
+                // Raw inputs are consumed until the gesture engine is connected.
+                break;
+
             case M30::I2c::I2cInputQueue::Message::EType::SystemButton:
                 _applicationsManager.OnSystemButtonChanged(message.systemButton.pressed);
                 break;

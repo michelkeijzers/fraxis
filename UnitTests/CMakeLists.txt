@@ -56,6 +56,8 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M40_DomainModels/SevenSegmentsDisplays/Tm1637DomainModel.cpp"
     "${MAIN_DIR}/M10_Composition/ServicesContext.cpp"
     "${MAIN_DIR}/M10_Composition/UtilitiesContext.cpp"
+    "${MAIN_DIR}/M20_Applications/Inputs/ButtonStateMachine.cpp"
+    "${MAIN_DIR}/M40_DomainModels/I2c/IoPins/PhysicalInputs.cpp"
     "${MAIN_DIR}/M50_DeviceModels/DeviceModel.cpp"
     "${MAIN_DIR}/M50_DeviceModels/Ws28xx/GrbBufferFiller.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/DeviceDriver.cpp"
@@ -82,6 +84,7 @@ set(TEST_SOURCES
     M00_System/WatchDogTests.cpp
     M10_Composition/ServicesContextTests.cpp
     M10_Composition/UtilitiesContextTests.cpp
+    M20_Applications/Inputs/ButtonStateMachineTests.cpp
     M30_Messages/ColorTests.cpp
     M30_Messages/PositionTests.cpp
     M30_Messages/QueueMessageTests.cpp

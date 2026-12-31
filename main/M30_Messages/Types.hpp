@@ -57,6 +57,22 @@ namespace M30
             Player2 = 1
         };
 
+        enum class EInputId : uint8_t
+        {
+            Player1JoystickUp = 0,
+            Player1JoystickDown = 1,
+            Player1JoystickLeft = 2,
+            Player1JoystickRight = 3,
+            Player1JoystickButton = 4,
+            Player2JoystickUp = 5,
+            Player2JoystickDown = 6,
+            Player2JoystickLeft = 7,
+            Player2JoystickRight = 8,
+            Player2JoystickButton = 9,
+            SystemButton = 10,
+            Last
+        };
+
         enum class EJoystickDirection : uint8_t
         {
             Centered = 0,

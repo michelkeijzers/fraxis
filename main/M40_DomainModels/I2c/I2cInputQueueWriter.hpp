@@ -54,6 +54,8 @@ namespace M40::I2c
         void SendSystemButtonMessage(
             ISystemButton& systemButton);
 
+        void SendPhysicalInputMessages();
+
         IoPinsDomainModel& _ioPins;
     };
 }

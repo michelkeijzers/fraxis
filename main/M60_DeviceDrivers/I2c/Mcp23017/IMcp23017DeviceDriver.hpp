@@ -29,6 +29,8 @@ namespace M60::I2c
         
         virtual uint16_t ReadLastInterrupGpioStates() = 0;
 
+        virtual uint16_t ReadGpioStates() = 0;
+
         virtual void WriteToDriver() = 0;
     };
 }
