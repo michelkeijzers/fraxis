@@ -16,6 +16,9 @@
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsFilter.cpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.cpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClCompile>
@@ -31,6 +34,9 @@
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsFilter.hpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.hpp">

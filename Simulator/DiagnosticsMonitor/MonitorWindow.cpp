@@ -31,12 +31,16 @@ namespace
     constexpr int IDC_REQUEST_BUTTON = 1003;
     constexpr int IDC_RECORD_BUTTON = 1004;
     constexpr int IDC_EXPORT_BUTTON = 1005;
+    constexpr int IDC_LEVEL_COMBO = 1006;
+    constexpr int IDC_SOURCE_EDIT = 1007;
+    constexpr int IDC_SEARCH_EDIT = 1008;
+    constexpr int IDC_CLEAR_FILTER_BUTTON = 1009;
     constexpr wchar_t TEXT_FILE_FILTER[] =
         L"Diagnostics stream (*.txt)\0*.txt\0All files (*.*)\0*.*\0";
     constexpr wchar_t CSV_FILE_FILTER[] =
         L"CSV files (*.csv)\0*.csv\0All files (*.*)\0*.*\0";
 
-    constexpr int TOOLBAR_HEIGHT = 44;
+    constexpr int TOOLBAR_HEIGHT = 74;
     constexpr int MARGIN = 12;
     constexpr int ROW_HEIGHT = 19;
     constexpr int HEADER_HEIGHT = 24;
@@ -111,6 +115,41 @@ namespace
             sourceLength,
             result.data(),
             length);
+        return result;
+    }
+
+    std::string ToUtf8(const std::wstring& text)
+    {
+        if (text.empty())
+        {
+            return {};
+        }
+
+        const int sourceLength = static_cast<int>(text.size());
+        const int length = WideCharToMultiByte(
+            CP_UTF8,
+            0u,
+            text.data(),
+            sourceLength,
+            nullptr,
+            0,
+            nullptr,
+            nullptr);
+        if (length <= 0)
+        {
+            return {};
+        }
+
+        std::string result(static_cast<size_t>(length), '\0');
+        WideCharToMultiByte(
+            CP_UTF8,
+            0u,
+            text.data(),
+            sourceLength,
+            result.data(),
+            length,
+            nullptr,
+            nullptr);
         return result;
     }
 
@@ -558,11 +597,106 @@ namespace M78
             _instance,
             nullptr);
 
+        _levelCombo = CreateWindowExW(
+            0u,
+            L"COMBOBOX",
+            L"",
+            WS_CHILD | WS_VISIBLE | CBS_DROPDOWNLIST | WS_VSCROLL |
+                WS_TABSTOP,
+            62,
+            38,
+            96,
+            140,
+            _hwnd,
+            reinterpret_cast<HMENU>(static_cast<INT_PTR>(IDC_LEVEL_COMBO)),
+            _instance,
+            nullptr);
+
+        _sourceEdit = CreateWindowExW(
+            WS_EX_CLIENTEDGE,
+            L"EDIT",
+            L"",
+            WS_CHILD | WS_VISIBLE | ES_LEFT | ES_AUTOHSCROLL | WS_TABSTOP,
+            230,
+            38,
+            130,
+            24,
+            _hwnd,
+            reinterpret_cast<HMENU>(static_cast<INT_PTR>(IDC_SOURCE_EDIT)),
+            _instance,
+            nullptr);
+
+        _searchEdit = CreateWindowExW(
+            WS_EX_CLIENTEDGE,
+            L"EDIT",
+            L"",
+            WS_CHILD | WS_VISIBLE | ES_LEFT | ES_AUTOHSCROLL | WS_TABSTOP,
+            434,
+            38,
+            220,
+            24,
+            _hwnd,
+            reinterpret_cast<HMENU>(static_cast<INT_PTR>(IDC_SEARCH_EDIT)),
+            _instance,
+            nullptr);
+
+        _clearFilterButton = CreateWindowExW(
+            0u,
+            L"BUTTON",
+            L"Clear filters",
+            WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | WS_TABSTOP,
+            664,
+            37,
+            100,
+            26,
+            _hwnd,
+            reinterpret_cast<HMENU>(
+                static_cast<INT_PTR>(IDC_CLEAR_FILTER_BUTTON)),
+            _instance,
+            nullptr);
+
         if ((_portEdit == nullptr) || (_connectButton == nullptr) ||
             (_requestButton == nullptr) || (_recordButton == nullptr) ||
-            (_exportButton == nullptr))
+            (_exportButton == nullptr) || (_levelCombo == nullptr) ||
+            (_sourceEdit == nullptr) || (_searchEdit == nullptr) ||
+            (_clearFilterButton == nullptr))
         {
             return false;
+        }
+
+        if (_levelCombo != nullptr)
+        {
+            SendMessageW(
+                _levelCombo,
+                CB_ADDSTRING,
+                0u,
+                reinterpret_cast<LPARAM>(L"All"));
+            SendMessageW(
+                _levelCombo,
+                CB_ADDSTRING,
+                0u,
+                reinterpret_cast<LPARAM>(L"Debug"));
+            SendMessageW(
+                _levelCombo,
+                CB_ADDSTRING,
+                0u,
+                reinterpret_cast<LPARAM>(L"Info"));
+            SendMessageW(
+                _levelCombo,
+                CB_ADDSTRING,
+                0u,
+                reinterpret_cast<LPARAM>(L"Warning"));
+            SendMessageW(
+                _levelCombo,
+                CB_ADDSTRING,
+                0u,
+                reinterpret_cast<LPARAM>(L"Error"));
+            SendMessageW(
+                _levelCombo,
+                CB_ADDSTRING,
+                0u,
+                reinterpret_cast<LPARAM>(L"Critical"));
+            SendMessageW(_levelCombo, CB_SETCURSEL, 0u, 0);
         }
 
         if (_bodyFont != nullptr)
@@ -589,6 +723,26 @@ namespace M78
                 TRUE);
             SendMessageW(
                 _exportButton,
+                WM_SETFONT,
+                reinterpret_cast<WPARAM>(_bodyFont),
+                TRUE);
+            SendMessageW(
+                _levelCombo,
+                WM_SETFONT,
+                reinterpret_cast<WPARAM>(_bodyFont),
+                TRUE);
+            SendMessageW(
+                _sourceEdit,
+                WM_SETFONT,
+                reinterpret_cast<WPARAM>(_bodyFont),
+                TRUE);
+            SendMessageW(
+                _searchEdit,
+                WM_SETFONT,
+                reinterpret_cast<WPARAM>(_bodyFont),
+                TRUE);
+            SendMessageW(
+                _clearFilterButton,
                 WM_SETFONT,
                 reinterpret_cast<WPARAM>(_bodyFont),
                 TRUE);
@@ -693,26 +847,114 @@ namespace M78
     {
         const int id = LOWORD(wParam);
         const int notification = HIWORD(wParam);
-        if (notification != BN_CLICKED)
-        {
-            return;
-        }
-        if (id == IDC_CONNECT_BUTTON)
+        if ((notification == BN_CLICKED) && (id == IDC_CONNECT_BUTTON))
         {
             ToggleConnection();
         }
-        else if (id == IDC_REQUEST_BUTTON)
+        else if ((notification == BN_CLICKED) && (id == IDC_REQUEST_BUTTON))
         {
             SendBootFactsRequest();
         }
-        else if (id == IDC_RECORD_BUTTON)
+        else if ((notification == BN_CLICKED) && (id == IDC_RECORD_BUTTON))
         {
             ToggleRecording();
         }
-        else if (id == IDC_EXPORT_BUTTON)
+        else if ((notification == BN_CLICKED) && (id == IDC_EXPORT_BUTTON))
         {
             ExportCsvWithDialog();
         }
+        else if ((notification == BN_CLICKED) &&
+            (id == IDC_CLEAR_FILTER_BUTTON))
+        {
+            ResetFilters();
+        }
+        else if (((notification == EN_CHANGE) &&
+            ((id == IDC_SOURCE_EDIT) || (id == IDC_SEARCH_EDIT))) ||
+            ((notification == CBN_SELCHANGE) && (id == IDC_LEVEL_COMBO)))
+        {
+            InvalidateRect(_hwnd, nullptr, FALSE);
+        }
+    }
+
+    void MonitorWindow::ResetFilters()
+    {
+        if (_levelCombo != nullptr)
+        {
+            SendMessageW(_levelCombo, CB_SETCURSEL, 0u, 0);
+        }
+        if (_sourceEdit != nullptr)
+        {
+            SetWindowTextW(_sourceEdit, L"");
+        }
+        if (_searchEdit != nullptr)
+        {
+            SetWindowTextW(_searchEdit, L"");
+        }
+        InvalidateRect(_hwnd, nullptr, FALSE);
+    }
+
+    DiagnosticsFilter MonitorWindow::GetFilter() const
+    {
+        DiagnosticsFilter filter;
+        if (_levelCombo != nullptr)
+        {
+            const LRESULT selection =
+                SendMessageW(_levelCombo, CB_GETCURSEL, 0u, 0);
+            switch (selection)
+            {
+            case 1:
+                filter.minimumLevel =
+                    DiagnosticsFilter::EMinimumLevel::Debug;
+                break;
+            case 2:
+                filter.minimumLevel =
+                    DiagnosticsFilter::EMinimumLevel::Info;
+                break;
+            case 3:
+                filter.minimumLevel =
+                    DiagnosticsFilter::EMinimumLevel::Warning;
+                break;
+            case 4:
+                filter.minimumLevel =
+                    DiagnosticsFilter::EMinimumLevel::Error;
+                break;
+            case 5:
+                filter.minimumLevel =
+                    DiagnosticsFilter::EMinimumLevel::Critical;
+                break;
+            default:
+                filter.minimumLevel = DiagnosticsFilter::EMinimumLevel::All;
+                break;
+            }
+        }
+
+        wchar_t buffer[256] = {};
+        if (_sourceEdit != nullptr)
+        {
+            const int length = GetWindowTextW(
+                _sourceEdit,
+                buffer,
+                static_cast<int>(sizeof(buffer) / sizeof(buffer[0])));
+            if (length > 0)
+            {
+                filter.source = ToUtf8(
+                    std::wstring(buffer, static_cast<size_t>(length)));
+            }
+        }
+        if (_searchEdit != nullptr)
+        {
+            buffer[0] = L'\0';
+            const int length = GetWindowTextW(
+                _searchEdit,
+                buffer,
+                static_cast<int>(sizeof(buffer) / sizeof(buffer[0])));
+            if (length > 0)
+            {
+                filter.text = ToUtf8(
+                    std::wstring(buffer, static_cast<size_t>(length)));
+            }
+        }
+        return filter;
     }
 
     void MonitorWindow::ToggleConnection()
@@ -1130,6 +1372,9 @@ namespace M78
         const HFONT previousFont =
             static_cast<HFONT>(SelectObject(dc, _bodyFont));
         DrawCell(dc, 12, 12, 72, 20, L"COM port:", COLOR_TEXT);
+        DrawCell(dc, 12, 38, 48, 24, L"Level:", COLOR_TEXT);
+        DrawCell(dc, 174, 38, 54, 24, L"Source:", COLOR_TEXT);
+        DrawCell(dc, 380, 38, 54, 24, L"Search:", COLOR_TEXT);
 
         COLORREF statusColor = COLOR_MUTED;
         if (_statusIsError)
@@ -1713,8 +1958,20 @@ namespace M78
         int maxRows) const
     {
         const auto& alerts = _model.GetAlerts();
-        const std::wstring title =
-            L"Alerts (" + std::to_wstring(alerts.size()) + L")";
+        const DiagnosticsFilter filter = GetFilter();
+        const bool filterActive = filter.IsActive();
+        size_t matchingAlerts = 0u;
+        for (const Alert& alert : alerts)
+        {
+            if (filter.MatchesAlert(alert))
+            {
+                ++matchingAlerts;
+            }
+        }
+        const std::wstring title = filterActive
+            ? (L"Alerts (" + std::to_wstring(matchingAlerts) + L" of " +
+                std::to_wstring(alerts.size()) + L")")
+            : (L"Alerts (" + std::to_wstring(alerts.size()) + L")");
         y = DrawSectionHeader(dc, x, y, width, title);
         const HFONT previousFont =
             static_cast<HFONT>(SelectObject(dc, _monoFont));
@@ -1753,7 +2010,7 @@ namespace M78
         {
             return;
         }
-        if (alerts.empty())
+        if (matchingAlerts == 0u)
         {
             DrawCell(
                 dc,
@@ -1761,7 +2018,7 @@ namespace M78
                 y,
                 width - 12,
                 ROW_HEIGHT,
-                L"No alerts.",
+                filterActive ? L"No matching alerts." : L"No alerts.",
                 COLOR_MUTED);
             y += ROW_HEIGHT;
         }
@@ -1770,9 +2027,14 @@ namespace M78
             int shown = 0;
             for (auto it = alerts.rbegin();
                 (it != alerts.rend()) && (shown < maxRows);
-                ++it, ++shown)
+                ++it)
             {
                 const Alert& alert = *it;
+                if (!filter.MatchesAlert(alert))
+                {
+                    continue;
+                }
+                ++shown;
                 const bool isError =
                     alert.severity == EAlertSeverity::Error;
                 const COLORREF color = isError ? COLOR_ERROR : COLOR_WARNING;
@@ -1830,8 +2092,20 @@ namespace M78
         int bottom) const
     {
         const auto& logs = _model.GetLogs();
-        const std::wstring title =
-            L"Log (" + std::to_wstring(logs.size()) + L")";
+        const DiagnosticsFilter filter = GetFilter();
+        const bool filterActive = filter.IsActive();
+        size_t matchingLogs = 0u;
+        for (const LogEntry& log : logs)
+        {
+            if (filter.MatchesLog(log))
+            {
+                ++matchingLogs;
+            }
+        }
+        const std::wstring title = filterActive
+            ? (L"Log (" + std::to_wstring(matchingLogs) + L" of " +
+                std::to_wstring(logs.size()) + L")")
+            : (L"Log (" + std::to_wstring(logs.size()) + L")");
         y = DrawSectionHeader(dc, x, y, width, title);
         const HFONT previousFont =
             static_cast<HFONT>(SelectObject(dc, _monoFont));
@@ -1854,7 +2128,7 @@ namespace M78
         const int maxRows = (availableHeight > 0)
             ? (availableHeight / ROW_HEIGHT)
             : 0;
-        if (logs.empty())
+        if (matchingLogs == 0u)
         {
             if (maxRows > 0)
             {
@@ -1864,7 +2138,8 @@ namespace M78
                     y,
                     width - 12,
                     ROW_HEIGHT,
-                    L"No log entries yet.",
+                    filterActive ? L"No matching log entries."
+                        : L"No log entries yet.",
                     COLOR_MUTED);
                 y += ROW_HEIGHT;
             }
@@ -1874,9 +2149,14 @@ namespace M78
             int shown = 0;
             for (auto it = logs.rbegin();
                 (it != logs.rend()) && (shown < maxRows);
-                ++it, ++shown)
+                ++it)
             {
                 const LogEntry& log = *it;
+                if (!filter.MatchesLog(log))
+                {
+                    continue;
+                }
+                ++shown;
                 DrawCell(
                     dc,
                     colTime,

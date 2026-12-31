@@ -17,6 +17,10 @@ namespace
     constexpr int IDC_REQUEST_BUTTON = 1003;
     constexpr int IDC_RECORD_BUTTON = 1004;
     constexpr int IDC_EXPORT_BUTTON = 1005;
+    constexpr int IDC_LEVEL_COMBO = 1006;
+    constexpr int IDC_SOURCE_EDIT = 1007;
+    constexpr int IDC_SEARCH_EDIT = 1008;
+    constexpr int IDC_CLEAR_FILTER_BUTTON = 1009;
     constexpr DWORD WAIT_TIMEOUT_MS = 5000u;
     constexpr DWORD FEED_TIME_MS = 1200u;
 
@@ -321,9 +325,15 @@ int wmain(int argc, wchar_t** argv)
     HWND requestButton = GetDlgItem(hwnd, IDC_REQUEST_BUTTON);
     HWND recordButton = GetDlgItem(hwnd, IDC_RECORD_BUTTON);
     HWND exportButton = GetDlgItem(hwnd, IDC_EXPORT_BUTTON);
+    HWND levelCombo = GetDlgItem(hwnd, IDC_LEVEL_COMBO);
+    HWND sourceEdit = GetDlgItem(hwnd, IDC_SOURCE_EDIT);
+    HWND searchEdit = GetDlgItem(hwnd, IDC_SEARCH_EDIT);
+    HWND clearFilterButton = GetDlgItem(hwnd, IDC_CLEAR_FILTER_BUTTON);
     if ((portEdit == nullptr) || (connectButton == nullptr) ||
         (requestButton == nullptr) || (recordButton == nullptr) ||
-        (exportButton == nullptr))
+        (exportButton == nullptr) || (levelCombo == nullptr) ||
+        (sourceEdit == nullptr) || (searchEdit == nullptr) ||
+        (clearFilterButton == nullptr))
     {
         fwprintf(stderr, L"FAIL: monitor window controls not found\n");
         DestroyWindow(hwnd);
@@ -340,6 +350,23 @@ int wmain(int argc, wchar_t** argv)
     ok &= Check(
         IsWindowEnabled(exportButton) != FALSE,
         L"Export CSV button is enabled before Connect");
+    ok &= Check(
+        SendMessageW(levelCombo, CB_GETCURSEL, 0u, 0) == 0,
+        L"Level filter starts at All");
+    SetWindowTextW(sourceEdit, L"I2C");
+    SetWindowTextW(searchEdit, L"timeout");
+    SendMessageW(clearFilterButton, BM_CLICK, 0u, 0);
+    wchar_t filterText[32] = {};
+    const int sourceLength = GetWindowTextW(
+        sourceEdit,
+        filterText,
+        static_cast<int>(sizeof(filterText) / sizeof(filterText[0])));
+    ok &= Check(sourceLength == 0, L"Clear filters empties the source field");
+    const int searchLength = GetWindowTextW(
+        searchEdit,
+        filterText,
+        static_cast<int>(sizeof(filterText) / sizeof(filterText[0])));
+    ok &= Check(searchLength == 0, L"Clear filters empties the search field");
 
     SetWindowTextW(portEdit, argv[2]);
     SendMessageW(connectButton, BM_CLICK, 0u, 0);

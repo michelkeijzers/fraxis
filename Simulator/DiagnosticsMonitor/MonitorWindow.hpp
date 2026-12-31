@@ -6,6 +6,7 @@
 #pragma once
 
 #include "SerialPort.hpp"
+#include "M78_DiagnosticsMonitor/DiagnosticsFilter.hpp"
 #include "M78_DiagnosticsMonitor/DiagnosticsModel.hpp"
 
 #include <Windows.h>
@@ -85,6 +86,8 @@ namespace M78
         void SendBootFactsRequest();
         void ToggleRecording();
         void ExportCsvWithDialog();
+        void ResetFilters();
+        DiagnosticsFilter GetFilter() const;
         void CloseConnection();
         void UpdateConnectionUi();
         void CloseRecording();
@@ -159,6 +162,10 @@ namespace M78
         HWND _requestButton = nullptr;
         HWND _recordButton = nullptr;
         HWND _exportButton = nullptr;
+        HWND _levelCombo = nullptr;
+        HWND _sourceEdit = nullptr;
+        HWND _searchEdit = nullptr;
+        HWND _clearFilterButton = nullptr;
 
         HFONT _headingFont = nullptr;
         HFONT _bodyFont = nullptr;

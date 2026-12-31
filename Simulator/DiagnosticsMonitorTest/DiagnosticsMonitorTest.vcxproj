@@ -140,6 +140,7 @@
     <ClCompile Include="..\DiagnosticsMonitor\SerialPort.cpp" />
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.cpp" />
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp" />
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsFilter.cpp" />
     <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -147,6 +148,7 @@
     <ClInclude Include="..\DiagnosticsMonitor\SerialPort.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsFilter.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsCsvExporter.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp" />
   </ItemGroup>
