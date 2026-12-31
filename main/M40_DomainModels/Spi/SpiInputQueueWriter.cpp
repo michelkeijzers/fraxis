@@ -31,19 +31,6 @@ namespace M40::SpiService
 
     void SpiInputQueueWriter::SendWrite()
     {
-        /* NOSONAR TODO SPI
-         if (joystick.GetButtonStateDirty().IsDirty())
-         {
-             M30::I2c::I2cInputQueue::Message message;
-             message.type = M30::I2c::I2cInputQueue::Message::EType::JoystickButton;
-             message.joystickButton.id = joystick.GetId();
-             message.joystickButton.pressed = joystick.GetButtonState();
-             GetI2cInputQueue().GetRtosQueue().Send(&message, 0);
-             Log::Text(M30::Types::ETaskId::I2cTask, "JS Button sent");
-             joystick.GetButtonStateDirty().ClearDirty();
-         }
-         */
-
         if (_microSdCard.GetDirty().IsDirty())
         {
             // NOSONAR TODO SPI

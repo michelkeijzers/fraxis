@@ -173,7 +173,7 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(fixture.applications.menu.startCalls, 1);
     }
 
-    TEST(ApplicationsTaskTest, RunRestoresNvsHandlesInputAndSendsHeartBeat)
+    TEST(ApplicationsTaskTest, RunRestoresNvsHandlesPhysicalInputAndSendsHeartBeat)
     {
         using M20::Nvs::NvsApplicationsInfo;
         using M20::Nvs::NvsSettings;
@@ -188,10 +188,10 @@ namespace M20::ApplicationsTaskTests
 
         M30::I2c::I2cInputQueue::Message inputMessage{};
         inputMessage.type =
-            M30::I2c::I2cInputQueue::Message::EType::JoystickDirection;
-        inputMessage.joystickDirection.id = M30::Types::EJoystickId::Player1;
-        inputMessage.joystickDirection.direction =
-            M30::Types::EJoystickDirection::Up;
+            M30::I2c::I2cInputQueue::Message::EType::PhysicalInput;
+        inputMessage.physicalInput.id =
+            M30::Types::EInputId::Player1JoystickUp;
+        inputMessage.physicalInput.pressed = true;
         fixture.i2cInputMessages.PushReceived(inputMessage);
 
         auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
@@ -220,9 +220,6 @@ namespace M20::ApplicationsTaskTests
 
         EXPECT_EQ(fixture.i2cInputMessages.receiveCalls, 2);
         EXPECT_EQ(fixture.spiInputMessages.receiveCalls, 1);
-        EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 1);
-        EXPECT_TRUE(fixture.applications.menu.lastJoystickDirection ==
-            M30::Types::EJoystickDirection::Up);
         EXPECT_EQ(fixture.applications.menu.tickCalls, 1);
 
         ASSERT_EQ(fixture.diagnosticsMessages.sent.size(), 1U);

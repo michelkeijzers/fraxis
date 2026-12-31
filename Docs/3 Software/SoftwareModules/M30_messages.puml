@@ -135,26 +135,9 @@ package "I2c" as I2cPackage
 
         struct message
         {
-            + enum class EType { JoystickDirection, JoystickButton, SystemButton, PhysicalInput }
+            + enum class EType { PhysicalInput }
             + EType type
         }
-        
-        struct joystickDirection
-        {
-            EJoystickId joystickId
-            EJoystickDirection direction
-        }
-
-        struct joystickButton
-        {
-            EJoystickId id
-            bool pressed
-        } 
-
-        struct systemButton
-        {
-            bool pressed
-        } 
 
         struct physicalInput
         {
@@ -162,9 +145,6 @@ package "I2c" as I2cPackage
             bool pressed
         }
 
-        message *-- joystickDirection : union
-        message *-- joystickButton : union
-        message *-- systemButton : union
         message *-- physicalInput : union
 
         I2cInputQueue *-- message

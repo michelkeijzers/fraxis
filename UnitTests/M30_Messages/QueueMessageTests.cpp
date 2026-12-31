@@ -100,28 +100,6 @@ namespace
         CHECK_EQ(message.tm1637Time.second, 34);
     }
 
-    TEST(M30QueueMessages, I2cInputQueueJoystickDirectionMessageRoundTrip)
-    {
-        using Message = M30::I2c::I2cInputQueue::Message;
-        Message message;
-        message.type = Message::EType::JoystickDirection;
-        message.joystickDirection.id = M30::Types::EJoystickId::Player1;
-        message.joystickDirection.direction = M30::Types::EJoystickDirection::UpLeft;
-
-        CHECK(message.joystickDirection.id == M30::Types::EJoystickId::Player1);
-        CHECK(message.joystickDirection.direction ==
-            M30::Types::EJoystickDirection::UpLeft);
-    }
-
-    TEST(M30QueueMessages, I2cInputQueueSystemButtonMessageRoundTrip)
-    {
-        using Message = M30::I2c::I2cInputQueue::Message;
-        Message message;
-        message.type = Message::EType::SystemButton;
-        message.systemButton.pressed = true;
-        CHECK(message.systemButton.pressed);
-    }
-
     TEST(M30QueueMessages, I2cInputQueuePhysicalInputMessageRoundTrip)
     {
         using Message = M30::I2c::I2cInputQueue::Message;

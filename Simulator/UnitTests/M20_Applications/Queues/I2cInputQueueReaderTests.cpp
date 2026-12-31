@@ -65,67 +65,6 @@ namespace M20::QueuesTests
         EXPECT_EQ(fixture.applications.menu.systemButtonCalls, 0);
     }
 
-    TEST(I2cInputQueueReaderTest, HandlesJoystickDirectionMessage)
-    {
-        I2cInputQueueReaderFixture fixture;
-        Message message{};
-        message.type = Message::EType::JoystickDirection;
-        message.joystickDirection.id = M30::Types::EJoystickId::Player2;
-        message.joystickDirection.direction =
-            M30::Types::EJoystickDirection::Right;
-        fixture.inputMessages.PushReceived(message);
-
-        EXPECT_TRUE(fixture.reader.HandleMessage());
-
-        EXPECT_EQ(fixture.inputMessages.receiveCalls, 1);
-        EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 1);
-        EXPECT_TRUE(fixture.applications.menu.lastJoystickId ==
-            M30::Types::EJoystickId::Player2);
-        EXPECT_TRUE(fixture.applications.menu.lastJoystickDirection ==
-            M30::Types::EJoystickDirection::Right);
-        EXPECT_TRUE(fixture.applications.manager.GetIoStates()
-            .GetJoystickState(M30::Types::EJoystickId::Player2)
-            .GetDirection() == M30::Types::EJoystickDirection::Right);
-    }
-
-    TEST(I2cInputQueueReaderTest, HandlesJoystickButtonMessage)
-    {
-        I2cInputQueueReaderFixture fixture;
-        Message message{};
-        message.type = Message::EType::JoystickButton;
-        message.joystickButton.id = M30::Types::EJoystickId::Player1;
-        message.joystickButton.pressed = true;
-        fixture.inputMessages.PushReceived(message);
-
-        EXPECT_TRUE(fixture.reader.HandleMessage());
-
-        EXPECT_EQ(fixture.inputMessages.receiveCalls, 1);
-        EXPECT_EQ(fixture.applications.menu.joystickButtonCalls, 1);
-        EXPECT_TRUE(fixture.applications.menu.lastJoystickId ==
-            M30::Types::EJoystickId::Player1);
-        EXPECT_TRUE(fixture.applications.menu.lastJoystickButtonState);
-        EXPECT_TRUE(fixture.applications.manager.GetIoStates()
-            .GetJoystickState(M30::Types::EJoystickId::Player1)
-            .GetButtonState());
-    }
-
-    TEST(I2cInputQueueReaderTest, HandlesSystemButtonMessage)
-    {
-        I2cInputQueueReaderFixture fixture;
-        Message message{};
-        message.type = Message::EType::SystemButton;
-        message.systemButton.pressed = true;
-        fixture.inputMessages.PushReceived(message);
-
-        EXPECT_TRUE(fixture.reader.HandleMessage());
-
-        EXPECT_EQ(fixture.inputMessages.receiveCalls, 1);
-        EXPECT_EQ(fixture.applications.menu.systemButtonCalls, 1);
-        EXPECT_TRUE(fixture.applications.menu.lastSystemButtonState);
-        EXPECT_TRUE(fixture.applications.manager.GetIoStates()
-            .GetSystemButtonState().GetState());
-    }
-
     TEST(I2cInputQueueReaderTest, PhysicalDirectionSinglePressRoutesLegacyCallback)
     {
         I2cInputQueueReaderFixture fixture;
@@ -284,25 +223,23 @@ namespace M20::QueuesTests
     TEST(I2cInputQueueReaderTest, DrainsAllQueuedMessages)
     {
         I2cInputQueueReaderFixture fixture;
-        Message direction{};
-        direction.type = Message::EType::JoystickDirection;
-        direction.joystickDirection.id = M30::Types::EJoystickId::Player1;
-        direction.joystickDirection.direction =
-            M30::Types::EJoystickDirection::Up;
-        fixture.inputMessages.PushReceived(direction);
-
-        Message button{};
-        button.type = Message::EType::JoystickButton;
-        button.joystickButton.id = M30::Types::EJoystickId::Player1;
-        button.joystickButton.pressed = true;
-        fixture.inputMessages.PushReceived(button);
+        fixture.PushPhysical(
+            M30::Types::EInputId::Player1JoystickUp, true);
+        fixture.PushPhysical(
+            M30::Types::EInputId::Player1JoystickButton, true);
 
         EXPECT_TRUE(fixture.reader.HandleMessage());
         EXPECT_TRUE(fixture.reader.HandleMessage());
         EXPECT_FALSE(fixture.reader.HandleMessage());
 
+        fixture.AdvanceMs(5);
+        fixture.reader.Update();
+
         EXPECT_EQ(fixture.applications.menu.joystickDirectionCalls, 1);
+        EXPECT_TRUE(fixture.applications.menu.lastJoystickDirection ==
+            M30::Types::EJoystickDirection::Up);
         EXPECT_EQ(fixture.applications.menu.joystickButtonCalls, 1);
+        EXPECT_TRUE(fixture.applications.menu.lastJoystickButtonState);
     }
 
     TEST(I2cInputQueueReaderTest, UnknownMessageTypeFailsAssertion)

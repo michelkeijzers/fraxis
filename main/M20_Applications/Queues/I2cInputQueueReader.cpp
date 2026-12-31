@@ -39,26 +39,11 @@ namespace M20::Queues
         {
             switch (message.type)
             {
-            case M30::I2c::I2cInputQueue::Message::EType::JoystickDirection:
-                _applicationsManager.OnJoystickDirectionChanged(
-                    message.joystickDirection.id,
-                    message.joystickDirection.direction);
-                break;
-
-            case M30::I2c::I2cInputQueue::Message::EType::JoystickButton:
-                _applicationsManager.OnJoystickButtonChanged(
-                    message.joystickButton.id, message.joystickButton.pressed);
-                break;
-
             case M30::I2c::I2cInputQueue::Message::EType::PhysicalInput:
                 _applicationsManager.HandlePhysicalInput(
                     message.physicalInput.id,
                     message.physicalInput.pressed,
                     _timeUtilities.GetCurrentTimeInUs());
-                break;
-
-            case M30::I2c::I2cInputQueue::Message::EType::SystemButton:
-                _applicationsManager.OnSystemButtonChanged(message.systemButton.pressed);
                 break;
 
             default:

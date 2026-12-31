@@ -222,8 +222,7 @@ package "I2c" as I2cPackage
     {
         + I2cInputQueueWriter(I2cInputQueue& i2cInputQueue, IoPins& ioPins);
         + SendMessages()
-        - SendJoystickMessages(Joystick& joystick)
-        - SendSystemButtonMessage(SystemButton& systemButton)
+        - SendPhysicalInputMessages()
     }
 
     I2cInputQueueWriter -u-|> QueueProcessor

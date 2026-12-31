@@ -40,32 +40,12 @@ namespace M30::I2c
         {
             enum class EType : uint8_t
             {
-                JoystickDirection,
-                JoystickButton,
-                SystemButton,
                 PhysicalInput
             };
 
             EType type;
             union 
             {
-                struct
-                {
-                    Types::EJoystickId id;
-                    Types::EJoystickDirection direction;
-                } joystickDirection;
-
-                struct
-                {
-                    Types::EJoystickId id;
-                    bool pressed;
-                } joystickButton;
-
-                struct
-                {
-                    bool pressed;
-                } systemButton;
-
                 struct
                 {
                     Types::EInputId id;

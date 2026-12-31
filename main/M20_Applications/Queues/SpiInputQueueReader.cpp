@@ -33,19 +33,6 @@ namespace M20::Queues
         if (M30::Spi::SpiInputQueue::Message message{};
             GetSpiInputQueue().GetRtosQueue().Receive(&message, 0))
         {
-            // switch (message.type) // NOSONAR: S125 Remove commented out code
-            //{
-            //     case
-            //     M30::Spi::SpiInputQueue::Message::EType::JoystickDirection:
-            //          _applicationsManager.OnJoystickDirectionChanged(
-            //              message.joystickDirection.id,
-            //              message.joystickDirection.direction);
-            //          break;
-            //     default:
-            //         Assert::Fail(M30::Types::ETaskId::ApplicationsTask,
-            //         "Unknown message type"); break;
-            // }
-            // handled = true;
         }
         return handled;
     }

@@ -153,39 +153,6 @@ namespace M30::QueueMessageTests
         EXPECT_EQ(brightnessMessage.tm1637Brightness.brightness, 7);
     }
 
-    TEST(QueueMessageTest, I2cInputQueueJoystickDirectionMessageRoundTrip)
-    {
-        using Message = M30::I2c::I2cInputQueue::Message;
-        Message message;
-        message.type = Message::EType::JoystickDirection;
-        message.joystickDirection.id = M30::Types::EJoystickId::Player1;
-        message.joystickDirection.direction = M30::Types::EJoystickDirection::UpLeft;
-
-        EXPECT_TRUE(message.type == Message::EType::JoystickDirection);
-        EXPECT_TRUE(message.joystickDirection.id == M30::Types::EJoystickId::Player1);
-        EXPECT_TRUE(message.joystickDirection.direction ==
-            M30::Types::EJoystickDirection::UpLeft);
-    }
-
-    TEST(QueueMessageTest, I2cInputQueueJoystickAndSystemButtonMessages)
-    {
-        using Message = M30::I2c::I2cInputQueue::Message;
-
-        Message joystickMessage;
-        joystickMessage.type = Message::EType::JoystickButton;
-        joystickMessage.joystickButton.id = M30::Types::EJoystickId::Player2;
-        joystickMessage.joystickButton.pressed = true;
-        EXPECT_TRUE(joystickMessage.type == Message::EType::JoystickButton);
-        EXPECT_TRUE(joystickMessage.joystickButton.id == M30::Types::EJoystickId::Player2);
-        EXPECT_TRUE(joystickMessage.joystickButton.pressed);
-
-        Message systemMessage;
-        systemMessage.type = Message::EType::SystemButton;
-        systemMessage.systemButton.pressed = true;
-        EXPECT_TRUE(systemMessage.type == Message::EType::SystemButton);
-        EXPECT_TRUE(systemMessage.systemButton.pressed);
-    }
-
     TEST(QueueMessageTest, I2cInputQueuePhysicalInputMessageRoundTrip)
     {
         using Message = M30::I2c::I2cInputQueue::Message;
