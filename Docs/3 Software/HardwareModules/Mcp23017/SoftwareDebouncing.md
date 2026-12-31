@@ -11,6 +11,7 @@ Each input can be `Disabled`, `SinglePress`, `DoublePress`, `LongPress`, or `Rep
 Single press events keep the existing joystick direction, joystick button, and system button callbacks working.
 Other gesture events go to `OnInputEvent`.
 
+The I2C input queue carries only physical input messages with the input ID and pressed state.
 The menu profile uses single press on all inputs.
 When an application starts, resumes, pauses, or stops, the input manager restores the menu profile and lets the active application apply its own settings.
 An application can change one input at runtime with `SetInput`.

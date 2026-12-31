@@ -256,7 +256,6 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\DateTime\IDateTimeDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp" />
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IIoPinsDomainModel.hpp" />
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\IoPins\IJoystick.hpp" />

@@ -930,9 +930,6 @@
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\I2cOutputQueueReader.hpp">
       <Filter>main\M40_DomainModels\I2c</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cInputQueueWriter.hpp">
-      <Filter>main\M40_DomainModels\I2c</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M40_DomainModels\I2c\II2cOutputQueueReader.hpp">
       <Filter>main\M40_DomainModels\I2c</Filter>
     </ClInclude>
