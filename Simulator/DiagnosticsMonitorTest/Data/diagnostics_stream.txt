@@ -1,0 +1,20 @@
+// Recorded diagnostics stream for the Windows test.
+// Part 1: boot facts and samples with increasing device time.
+#Y|SYS|0|chip=ESP32-S3*02
+#Y|SYS|0|heapTotal=200000*89
+#Y|I2C|0|priority=3*35
+#Y|I2C|0|core=1*F8
+#Y|I2C|0|stackTotal=4096*30
+#Y|DIAG|0|queue=DIAG,64*D3
+#K|I2C|1000|1536*1C
+#K|I2C|2000|1024*4C
+#Q|DIAG|2000|DIAG|16|64|0*C7
+#M|SYS|2000|100000|90000|50000*9F
+#S|APP|2000|Pong|Running|5600*5B
+#T|DIAG|3000|I|9|test boot*9F
+#K|I2C|5000|1536*FF
+// Part 2: device time drops by more than 1000 ms, so the app must detect a reset.
+--RESET--
+#K|I2C|500|1536*8B
+#Q|DIAG|500|DIAG|3|64|0*23
+#M|SYS|600|190000|180000|90000*97

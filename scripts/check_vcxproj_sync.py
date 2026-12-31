@@ -17,6 +17,12 @@ UNITTESTS_PROJECT = ROOT / "Simulator" / "UnitTests" / "UnitTests.vcxproj"
 DIAGNOSTICS_MONITOR_PROJECT = (
     ROOT / "Simulator" / "DiagnosticsMonitor" / "DiagnosticsMonitor.vcxproj"
 )
+DIAGNOSTICS_MONITOR_TEST_PROJECT = (
+    ROOT
+    / "Simulator"
+    / "DiagnosticsMonitorTest"
+    / "DiagnosticsMonitorTest.vcxproj"
+)
 
 
 def rel(path: Path) -> str:
@@ -211,6 +217,13 @@ def main() -> int:
         check_unit_tests=False,
         errors=errors,
         source_dir=DIAGNOSTICS_MONITOR_PROJECT.parent,
+        production_subdir="M78_DiagnosticsMonitor",
+    )
+    check_project(
+        DIAGNOSTICS_MONITOR_TEST_PROJECT,
+        check_unit_tests=False,
+        errors=errors,
+        source_dir=DIAGNOSTICS_MONITOR_TEST_PROJECT.parent,
         production_subdir="M78_DiagnosticsMonitor",
     )
 

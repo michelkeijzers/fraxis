@@ -29,3 +29,34 @@ jobs:
 
       - name: Build diagnostics monitor
         run: msbuild Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj /t:Build /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /m
+
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Install com0com virtual serial ports
+        shell: pwsh
+        run: |
+          choco install com0com --yes --no-progress
+          $setup = "C:\Program Files (x86)\com0com\setupc.exe"
+          if (-not (Test-Path $setup)) { throw "setupc.exe was not found" }
+          & $setup install PortName=COM21 PortName=COM22
+          if ($LASTEXITCODE -ne 0) { throw "com0com pair creation failed" }
+          & $setup list
+
+      - name: Build diagnostics monitor test
+        run: msbuild Simulator\DiagnosticsMonitorTest\DiagnosticsMonitorTest.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m
+
+      - name: Run diagnostics monitor test
+        shell: pwsh
+        run: |
+          $testExe = Get-ChildItem -Path Simulator -Filter DiagnosticsMonitorTest.exe -Recurse | Select-Object -First 1
+          if (-not $testExe) { throw "DiagnosticsMonitorTest.exe was not found" }
+          Write-Host "Running $($testExe.FullName)"
+          & $testExe.FullName "Simulator\DiagnosticsMonitorTest\Data\diagnostics_stream.txt" "COM21" "COM22"
+          exit $LASTEXITCODE
