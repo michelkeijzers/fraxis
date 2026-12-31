@@ -254,9 +254,10 @@ namespace M40::SpiService
             return;
         }
 
-        if (_microSdCard.FileExists(filePath))
+        if ((message.offset == 0U) && _microSdCard.FileExists(filePath))
         {
             // Delete first so the new contents replace the old file completely.
+            // Later chunks keep the data of the earlier chunks.
             (void)_microSdCard.DeleteFile(filePath);
         }
 
@@ -271,9 +272,13 @@ namespace M40::SpiService
             return;
         }
 
+        bool written = _microSdCard.SeekFile(message.offset, 0);
         size_t bytesWritten = 0;
-        const bool written = _microSdCard.WriteFile(
-            message.data.data(), message.dataLength, &bytesWritten);
+        if (written)
+        {
+            written = _microSdCard.WriteFile(
+                message.data.data(), message.dataLength, &bytesWritten);
+        }
         (void)_microSdCard.CloseFile();
 
         if (!written)

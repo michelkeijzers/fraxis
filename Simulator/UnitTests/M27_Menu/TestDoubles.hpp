@@ -8,6 +8,7 @@
 
 #include "../../../main/M20_Applications/ApplicationCommandsResolver.hpp"
 #include "../../../main/M20_Applications/IApplicationCommands.hpp"
+#include "../../../main/M20_Applications/Settings/SettingsSchemas.hpp"
 #include "../../../main/M20_Applications/Applications/ApplicationsInfo.hpp"
 #include "../../../main/M20_Applications/Nvs/INvsMenu.hpp"
 #include "../../../main/M20_Applications/Nvs/NvsApplicationsInfo.hpp"
@@ -189,6 +190,37 @@ namespace M27::MenuTests
             lastSubmittedHighscoreValue = score;
         }
 
+        [[nodiscard]] const M20::Settings::Presets& GetPresets(
+            M20::Applications::EApplicationId applicationId) const override
+        {
+            auto it = presets.find(applicationId);
+            if (it == presets.end())
+            {
+                it = presets.emplace(applicationId, M20::Settings::Presets(
+                    M20::Settings::SettingsSchemas::Get(applicationId))).first;
+            }
+            return it->second;
+        }
+
+        [[nodiscard]] M20::Settings::Presets& EditPresets(
+            M20::Applications::EApplicationId applicationId) override
+        {
+            auto it = presets.find(applicationId);
+            if (it == presets.end())
+            {
+                it = presets.emplace(applicationId, M20::Settings::Presets(
+                    M20::Settings::SettingsSchemas::Get(applicationId))).first;
+            }
+            return it->second;
+        }
+
+        void StorePresets(
+            M20::Applications::EApplicationId applicationId) override
+        {
+            ++storePresetsCalls;
+            lastStoredPresetsId = applicationId;
+        }
+
         void SetHighscoresStatus(
             M20::Applications::EApplicationId applicationId,
             M20::Games::EHighscoresStatus status)
@@ -231,6 +263,12 @@ namespace M27::MenuTests
         std::map<M20::Applications::EApplicationId,
             M20::Games::Highscores> highscores;
         M20::Games::Highscores defaultHighscores;
+        int storePresetsCalls = 0;
+        M20::Applications::EApplicationId lastStoredPresetsId =
+            M20::Applications::EApplicationId::Menu;
+        mutable std::map<M20::Applications::EApplicationId,
+            M20::Settings::Presets> presets;
+        M20::Settings::Presets defaultPresets{};
     };
 
     class TestTimeUtilities final : public M90::Time::ITimeUtilities

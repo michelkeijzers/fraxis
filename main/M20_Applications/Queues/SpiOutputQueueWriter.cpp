@@ -82,39 +82,30 @@ namespace M20::Queues
         return requestId;
     }
 
-    uint8_t SpiOutputQueueWriter::SendWrite(
+    uint8_t SpiOutputQueueWriter::SendWriteChunk(
         std::string_view filePath,
+        uint32_t offset,
         const uint8_t* data,
         size_t length,
         bool lastChunk)
     {
-        constexpr size_t CHUNK_SIZE =
-            M30::Spi::SpiOutputQueue::SPI_BUFFER_SIZE;
         const uint8_t requestId = NextRequestId();
-
-        size_t sent = 0;
-        do
+        const size_t chunkLength = std::min<size_t>(
+            length, M30::Spi::SpiOutputQueue::SPI_BUFFER_SIZE);
+        M30::Spi::SpiOutputQueue::Message message = MakeMessage(
+            M30::Spi::SpiOutputQueue::Message::EType::Write,
+            requestId, filePath);
+        message.offset = offset;
+        message.dataLength = static_cast<uint16_t>(chunkLength);
+        message.lastChunk = lastChunk;
+        if (data != nullptr)
         {
-            const size_t chunkLength =
-                std::min(length - sent, CHUNK_SIZE);
-            M30::Spi::SpiOutputQueue::Message message = MakeMessage(
-                M30::Spi::SpiOutputQueue::Message::EType::Write,
-                requestId, filePath);
-            message.offset = static_cast<uint32_t>(static_cast<uint32_t>(sent));
-            message.dataLength = static_cast<uint16_t>(chunkLength);
-            message.lastChunk = lastChunk && ((sent + chunkLength) >= length);
-            if (data != nullptr)
+            for (size_t index = 0; index < chunkLength; index++)
             {
-                for (size_t index = 0; index < chunkLength; index++)
-                {
-                    message.data[index] = data[sent + index];
-                }
+                message.data[index] = data[index];
             }
-            SendMessageOrCountDrop(&message);
-            sent += chunkLength;
         }
-        while (sent < length);
-
+        SendMessageOrCountDrop(&message);
         return requestId;
     }
 

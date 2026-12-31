@@ -38,6 +38,11 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M00_System/Queues/DiagnosticsQueueWriter.cpp"
     "${MAIN_DIR}/M00_System/Tasks/DiagnosticsTask.cpp"
     "${MAIN_DIR}/M00_System/WatchDog.cpp"
+    "${MAIN_DIR}/M20_Applications/Games/Highscore.cpp"
+    "${MAIN_DIR}/M20_Applications/Games/Highscores.cpp"
+    "${MAIN_DIR}/M20_Applications/Settings/Presets.cpp"
+    "${MAIN_DIR}/M20_Applications/Settings/ApplicationFileSerializer.cpp"
+    "${MAIN_DIR}/M20_Applications/Settings/SettingsSchemas.cpp"
     "${MAIN_DIR}/M30_Messages/Queue.cpp"
     "${MAIN_DIR}/M30_Messages/QueueProcessor.cpp"
     "${MAIN_DIR}/M30_Messages/Diagnostics/DiagnosticsQueue.cpp"
@@ -95,6 +100,7 @@ set(TEST_SOURCES
     M20_Applications/Inputs/InputManagerTests.cpp
     M20_Applications/Inputs/InputProfilesTests.cpp
     M20_Applications/Inputs/JoystickDirectionResolverTests.cpp
+    M20_Applications/SettingsTests.cpp
     M30_Messages/ColorTests.cpp
     M30_Messages/PositionTests.cpp
     M30_Messages/QueueMessageTests.cpp
@@ -220,10 +226,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M20_Applications/Applications/IApplication.cpp"
         "${MAIN_DIR}/M20_Applications/Applications/Send.cpp"
         "${MAIN_DIR}/M20_Applications/Games/Game.cpp"
-        "${MAIN_DIR}/M20_Applications/Games/Highscore.cpp"
-        "${MAIN_DIR}/M20_Applications/Games/Highscores.cpp"
         "${MAIN_DIR}/M20_Applications/Games/HighscoresRepository.cpp"
-        "${MAIN_DIR}/M20_Applications/Games/HighscoresSerializer.cpp"
         "${MAIN_DIR}/M20_Applications/IEventListener.cpp"
         "${MAIN_DIR}/M20_Applications/Inputs/InputProfiles.cpp"
         "${MAIN_DIR}/M20_Applications/Inputs/JoystickDirectionResolver.cpp"
@@ -250,6 +253,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M27_Menu/States/ApplicationSelectionStates.cpp"
         "${MAIN_DIR}/M27_Menu/States/HighscoresStates.cpp"
         "${MAIN_DIR}/M27_Menu/States/PlayerIdStates.cpp"
+        "${MAIN_DIR}/M27_Menu/States/SettingsMenuStates.cpp"
         "${MAIN_DIR}/M27_Menu/States/SettingsStates.cpp"
         "${MAIN_DIR}/M27_Menu/States/States.cpp"
         "${MAIN_DIR}/M80_Services/RandomService/RandomService.cpp"
@@ -276,6 +280,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/StatesRendererTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/ApplicationModesStatesTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/ApplicationSelectionStatesTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/SettingsMenuStatesTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/SettingsStatesTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/States/StatesTests.cpp"
     )

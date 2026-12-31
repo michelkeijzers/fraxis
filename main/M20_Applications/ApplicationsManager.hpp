@@ -148,6 +148,15 @@ namespace M20
             std::string_view name,
             uint32_t score) override;
 
+        [[nodiscard]] const M20::Settings::Presets& GetPresets(
+            M20::Applications::EApplicationId applicationId) const override;
+
+        [[nodiscard]] M20::Settings::Presets& EditPresets(
+            M20::Applications::EApplicationId applicationId) override;
+
+        void StorePresets(
+            M20::Applications::EApplicationId applicationId) override;
+
         void OnJoystickDirectionChanged(
             M30::Types::EJoystickId joystickId,
             M30::Types::EJoystickDirection direction) override;

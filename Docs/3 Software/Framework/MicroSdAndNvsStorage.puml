@@ -2,6 +2,14 @@
 
 title MicroSD and NVS Storage
 
+note as FileLayoutNote
+    Application file format version 2.
+    Offsets in PresetChunk and HighscoreChunk are relative to the start of the chunk.
+    File size = 12 + number of presets * 388 bytes (max 3116 bytes).
+    The file is read and written in chunks of at most 512 bytes.
+    Format version 1 held one preset in 398 bytes; it is converted on the next write.
+end note
+
 class MetaFileChunk <<MicroSdCard>> #yellow 
 {
     0000_Crc : uint16_t
@@ -38,7 +46,8 @@ class ApplicationFile <<MicroSdCard>> <</apps/app_XX.bin>> #yellow
     0006_ApplicationId : uint16_t
     0008_NrOfPresets : uint8_t
     0009_LastSelectedPresetIndex : uint8_t
-    000A_Presets : PresetChunk[]
+    000A_Reserved : uint16_t
+    000C_Presets : PresetChunk[]
 }
 
 ApplicationFile *-u- MetaFileChunk
@@ -47,23 +56,37 @@ ApplicationFile -> UsageFile : via XX in file
 
 class PresetChunk <<MicroSdCard>> #yellow
 {
-    000A_ApplicationVersion : uint8_t
-    000B_Reserved : uint8_t
-    000C_Name : char[8]  
-    0014_Settings : SettingsUnion
-    0114_NrOfHighscores : uint8_t
-    0115_Reserved : uint8_t
-    0116_Highscores : HighscoreChunk[]
+    0000_ApplicationVersion : uint8_t
+    0001_Reserved : uint8_t
+    0002_Name : char[8]  
+    000A_Settings : SettingsBlock
+    010A_NrOfHighscores : uint8_t
+    010B_Reserved : uint8_t
+    010C_Highscores : HighscoreChunk[]
 }
 
-ApplicationFile *-- "1..*" PresetChunk : PresetsData
+class SettingsBlock <<MicroSdCard>> #yellow
+{
+    Size : 256 bytes
+    Values : application specific, in schema order
+}
+
+note right of SettingsBlock
+    Only the values are stored, not the schema.
+    The schema (name, type, limits, enum names and values) is in firmware.
+    An enum value is stored as one byte: the index in the enum list.
+    Types: Int, Float, String, Bool, Enum.
+end note
+
+ApplicationFile *-- "1..8" PresetChunk : PresetsData
+PresetChunk *-- SettingsBlock : Settings
 
 ApplicationUsageChunk --> Application : ApplicationId
 
 class HighscoreChunk <<MicroSdCard>> #yellow 
 {
-    0116_Initials : char[8]
-    011E_Score : uint32_t
+    0000_Initials : char[8]
+    0008_Score : uint32_t
 }
 
 note left of HighscoreChunk 
@@ -91,6 +114,7 @@ class Application <<SRAM>> #orange
     + GetTags() const : List<Tag>
     + GetReleaseTime() const : uint32_t
     + GetDefaultPresetIndex() const : uint8_t
+    + GetSettingsSchema() const : SettingsSchema
 }
 
 @enduml

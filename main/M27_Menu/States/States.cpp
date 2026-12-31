@@ -35,6 +35,7 @@ namespace M27::States
         _highscoresStates(*this, applicationCommandsResolver),
         _playerIdStates(*this, applicationCommandsResolver),
         _settingsStates(applicationCommandsResolver, timeUtilities),
+        _settingsMenuStates(*this, applicationCommandsResolver, timeUtilities),
         _currentState(EState::S000_Welcome),
         _previousState(EState::S900_SettingInteger),
         _timeInCurrentState(timeUtilities.GetCurrentTimeInUs()),
@@ -103,6 +104,29 @@ namespace M27::States
     PlayerIdStates& States::GetPlayerIdStates()
     {
         return _playerIdStates;
+    }
+
+    SettingsMenuStates& States::GetSettingsMenuStates()
+    {
+        return _settingsMenuStates;
+    }
+
+    const SettingsMenuStates& States::GetSettingsMenuStates() const
+    {
+        return _settingsMenuStates;
+    }
+
+    void States::ShowSettings()
+    {
+        const M20::Applications::EApplicationId applicationId =
+            GetSelectedApplicationId();
+        SetState(EState::S060_SelectPreset);
+        _settingsMenuStates.Enter(applicationId);
+    }
+
+    void States::OnJoystickCentered()
+    {
+        _settingsMenuStates.OnJoystickCentered();
     }
 
     uint8_t States::GetSelectedHighscoreIndex() const
@@ -188,6 +212,14 @@ namespace M27::States
             changed = true;
         }
 
+        if (((_currentState == EState::S060_SelectPreset) ||
+             (_currentState == EState::S061_SelectSetting) ||
+             (_currentState == EState::S062_EditSetting)) &&
+            _settingsMenuStates.OnTimePassed())
+        {
+            changed = true;
+        }
+
         _settingsStates.CheckSyncNvsSettings();
 
         return changed;
@@ -199,6 +231,12 @@ namespace M27::States
         {
         case EState::S903_EnterPlayerId:
             _playerIdStates.Cancel();
+            break;
+
+        case EState::S060_SelectPreset:
+        case EState::S061_SelectSetting:
+        case EState::S062_EditSetting:
+            _settingsMenuStates.OnSystemButtonPressed();
             break;
 
         case EState::S040_ApplicationMode:
@@ -274,6 +312,12 @@ namespace M27::States
             SetState(S040_ApplicationMode);
             break;
 
+        case S060_SelectPreset:
+        case S061_SelectSetting:
+        case S062_EditSetting:
+            _settingsMenuStates.OnJoystickLeft();
+            break;
+
         case S903_EnterPlayerId:
             _playerIdStates.OnJoystickLeft();
             break;
@@ -346,6 +390,12 @@ namespace M27::States
             _highscoresStates.OnJoystickUp();
             break;
 
+        case S060_SelectPreset:
+        case S061_SelectSetting:
+        case S062_EditSetting:
+            _settingsMenuStates.OnJoystickUp();
+            break;
+
         case S903_EnterPlayerId:
             _playerIdStates.OnJoystickUp();
             break;
@@ -406,6 +456,12 @@ namespace M27::States
             _highscoresStates.OnJoystickDown();
             break;
 
+        case S060_SelectPreset:
+        case S061_SelectSetting:
+        case S062_EditSetting:
+            _settingsMenuStates.OnJoystickDown();
+            break;
+
         case S903_EnterPlayerId:
             _playerIdStates.OnJoystickDown();
             break;
@@ -421,6 +477,13 @@ namespace M27::States
         if (_currentState == EState::S903_EnterPlayerId)
         {
             _playerIdStates.OnJoystickRight();
+            return;
+        }
+        if ((_currentState == EState::S060_SelectPreset) ||
+            (_currentState == EState::S061_SelectSetting) ||
+            (_currentState == EState::S062_EditSetting))
+        {
+            _settingsMenuStates.OnJoystickRight();
             return;
         }
         OnJoystickButtonPressed();
@@ -462,6 +525,12 @@ namespace M27::States
 
         case S040_ApplicationMode: 
             _applicationModesStates.ProcessApplicationMode();
+            break;
+
+        case S060_SelectPreset:
+        case S061_SelectSetting:
+        case S062_EditSetting:
+            _settingsMenuStates.OnJoystickButtonPressed();
             break;
 
         case S903_EnterPlayerId:

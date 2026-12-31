@@ -169,7 +169,7 @@ namespace M27::MenuFlowTests
 
         screen = fixture.CurrentScreen();
         EXPECT_EQ(screen[0], Padded("Pong"));
-        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[1], Padded("PLAYER"));
         EXPECT_EQ(screen[2], Padded(""));
         EXPECT_EQ(screen[3], Padded(""));
         EXPECT_EQ(
@@ -201,7 +201,7 @@ namespace M27::MenuFlowTests
 
         screen = fixture.CurrentScreen();
         EXPECT_EQ(screen[0], Padded("Pong"));
-        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[1], Padded("PLAYER"));
         EXPECT_EQ(screen[2], Padded(""));
         EXPECT_EQ(screen[3], Padded(""));
         EXPECT_EQ(
@@ -304,7 +304,7 @@ namespace M27::MenuFlowTests
 
         screen = fixture.CurrentScreen();
         EXPECT_EQ(screen[0], Padded("AutoRun"));
-        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[1], Padded("AUTORUN"));
         EXPECT_EQ(screen[2], Padded(""));
         EXPECT_EQ(screen[3], Padded(""));
         EXPECT_EQ(
@@ -334,7 +334,7 @@ namespace M27::MenuFlowTests
 
         screen = fixture.CurrentScreen();
         EXPECT_EQ(screen[0], Padded("AutoRun"));
-        EXPECT_EQ(screen[1], Padded(""));
+        EXPECT_EQ(screen[1], Padded("AUTORUN"));
         EXPECT_EQ(screen[2], Padded(""));
         EXPECT_EQ(screen[3], Padded(""));
         EXPECT_EQ(

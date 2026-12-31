@@ -92,7 +92,11 @@ namespace M27
         M30::Types::EJoystickId,
         M30::Types::EJoystickDirection direction)
     {
-        if (direction != M30::Types::EJoystickDirection::Centered)
+        if (direction == M30::Types::EJoystickDirection::Centered)
+        {
+            _states.OnJoystickCentered();
+        }
+        else
         {
             _states.OnJoystickDirectionChanged(direction);
             Render();

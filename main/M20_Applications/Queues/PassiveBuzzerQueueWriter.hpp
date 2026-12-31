@@ -59,6 +59,14 @@ namespace M20::Queues
 
         ~PassiveBuzzerQueueWriter() override = default;
 
+        void SendPlay(M30::Types::EPassiveBuzzerId passiveBuzzerId);
+
+        void SendStop(M30::Types::EPassiveBuzzerId passiveBuzzerId);
+
+        void SendFrequency(
+            M30::Types::EPassiveBuzzerId passiveBuzzerId,
+            uint32_t frequency);
+
     private:
         M30::PassiveBuzzer::PassiveBuzzerQueue& GetPassiveBuzzerQueue();
 

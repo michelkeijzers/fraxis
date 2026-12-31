@@ -39,7 +39,8 @@ namespace M20
 
         case EApplicationId::AutoRun:
             return {new (arena.GetMemory().data()) M24::AutoRun::AutoRun(
-                        send, randomService, stringUtilities),
+                        send, randomService, stringUtilities,
+                        highscoresRepository),
 
                    & DestroyApplication<M24::AutoRun::AutoRun>};
 

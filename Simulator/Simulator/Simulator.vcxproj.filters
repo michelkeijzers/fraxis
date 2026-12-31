@@ -131,7 +131,9 @@
       <Filter>main\M20_Applications\Games</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M20_Applications\Games\HighscoresRepository.cpp" />
-    <ClCompile Include="..\..\main\M20_Applications\Games\HighscoresSerializer.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Settings\ApplicationFileSerializer.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Settings\Presets.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Settings\SettingsSchemas.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp">
       <Filter>main\M20_Applications\Games</Filter>
     </ClCompile>
@@ -776,9 +778,12 @@
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp">
       <Filter>main\M20_Applications\Games</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresFormat.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresRepository.hpp" />
-    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresSerializer.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Settings\ApplicationFileFormat.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Settings\ApplicationFileSerializer.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Settings\Presets.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Settings\SettingsModel.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Settings\SettingsSchemas.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\Spi\SpiFileStatus.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp">
       <Filter>main\M20_Applications\Games</Filter>

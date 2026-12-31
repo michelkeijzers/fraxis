@@ -10,6 +10,7 @@
 #include "HighscoresStates.hpp"
 #include "PlayerIdStates.hpp"
 #include "SettingsStates.hpp"
+#include "SettingsMenuStates.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
 #include "../../M20_Applications/ApplicationCommandsResolver.hpp"
 #include "../../M20_Applications/IoStates/JoystickState.hpp"
@@ -66,6 +67,9 @@ namespace M27::States
             S030_SelectApplication = 30,
             S040_ApplicationMode = 40,
             S050_Highscores = 50,
+            S060_SelectPreset = 60,
+            S061_SelectSetting = 61,
+            S062_EditSetting = 62,
             S900_SettingInteger = 900,
             S902_SettingEnum = 902,
             S903_EnterPlayerId = 903
@@ -101,7 +105,19 @@ namespace M27::States
 
         [[nodiscard]] PlayerIdStates& GetPlayerIdStates();
 
+        [[nodiscard]] SettingsMenuStates& GetSettingsMenuStates();
+
+        [[nodiscard]] const SettingsMenuStates& GetSettingsMenuStates() const;
+
         [[nodiscard]] EState GetCurrentState() const;
+
+        /// @brief Opens the presets and settings of the selected application.
+        void ShowSettings();
+
+        void SetState(EState newState);
+
+        /// @brief Called when the joystick returns to the center.
+        void OnJoystickCentered();
 
         /// @brief Shows the highscores of the selected application.
         void ShowHighscores();
@@ -152,6 +168,8 @@ namespace M27::States
     
         SettingsStates _settingsStates;
 
+        SettingsMenuStates _settingsMenuStates;
+
         EState _currentState;
     
         EState _previousState;
@@ -164,9 +182,6 @@ namespace M27::States
 
         void SetStateIf(
             bool condition, 
-            EState newState);
-
-        void SetState(
             EState newState);
 
         void ExecuteCurrentState();

@@ -325,6 +325,187 @@ namespace M27::Renderer
         _renderItems = true;
     }
 
+    /// @brief Preset list of S060.
+    /// Format: line 0 application name, lines 1..3 preset names.
+    void StatesRenderer::RenderS060()
+    {
+        auto& settingsStates = _states.GetSettingsMenuStates();
+        _renderedLines[0] = "";
+        _renderedLines[1] = "";
+        _renderedLines[2] = "";
+        _renderedLines[3] = "";
+        _itemsToRender.clear();
+        _formattedItems.clear();
+        _renderedSelectedIndex = settingsStates.GetSelectedPresetIndex();
+        _renderItems = false;
+        _substituteLine0WithApplicationName = true;
+
+        if (settingsStates.IsRenaming())
+        {
+            _substituteLine0WithApplicationName = false;
+            _renderedLines[0] = "Rename preset";
+            std::string name(
+                M20::Settings::Presets::MAX_NAME_LENGTH, ' ');
+            const std::string_view current = settingsStates.GetRenameName();
+            for (size_t index = 0;
+                 (index < current.size()) && (index < name.size()); index++)
+            {
+                name[index] = current[index];
+            }
+            _renderedLines[1] = name;
+            std::string cursor(name.size(), ' ');
+            const uint8_t position = settingsStates.GetRenameCursor();
+            if (static_cast<size_t>(position) < cursor.size())
+            {
+                cursor[position] = '^';
+            }
+            _renderedLines[2] = cursor;
+            _renderedLines[3] = "Btn:Save Sys:Cancel";
+            return;
+        }
+
+        if (settingsStates.GetStatus() == M20::Games::EHighscoresStatus::NoCard)
+        {
+            _renderedLines[1] = "No SD card";
+            return;
+        }
+
+        const std::string_view message = settingsStates.GetMessage();
+        if (!message.empty())
+        {
+            _renderedLines[1] = std::string(message);
+            _renderedLines[2] = "Up/Down: select";
+            _renderedLines[3] = "Left: back";
+            return;
+        }
+
+        const M20::Settings::Presets* presets = settingsStates.GetPresets();
+        if ((presets == nullptr) || (presets->GetCount() == 0U))
+        {
+            _renderedLines[1] = "No presets";
+            return;
+        }
+
+        const uint8_t lastSelected = presets->GetLastSelectedIndex();
+        _formattedItems.reserve(presets->GetCount());
+        for (uint8_t index = 0; index < presets->GetCount(); index++)
+        {
+            std::string text(presets->GetPreset(index).GetName());
+            if (index == lastSelected)
+            {
+                text += " *";
+            }
+            _formattedItems.push_back(std::move(text));
+        }
+        for (const std::string& item : _formattedItems)
+        {
+            _itemsToRender.push_back(std::string_view(item));
+        }
+        _renderItems = true;
+    }
+
+    /// @brief Setting list of S061.
+    /// Format: line 0 preset name, items "Name: value".
+    void StatesRenderer::RenderS061()
+    {
+        auto& settingsStates = _states.GetSettingsMenuStates();
+        _renderedLines[0] = "Settings";
+        _renderedLines[1] = "";
+        _renderedLines[2] = "";
+        _renderedLines[3] = "";
+        _itemsToRender.clear();
+        _formattedItems.clear();
+        _renderedSelectedIndex = settingsStates.GetSelectedSettingIndex();
+        _renderItems = false;
+        _substituteLine0WithApplicationName = false;
+
+        const M20::Settings::Presets* presets = settingsStates.GetPresets();
+        const uint8_t presetIndex = settingsStates.GetSelectedPresetIndex();
+        if ((presets == nullptr) || !presets->IsValidIndex(presetIndex))
+        {
+            _renderedLines[1] = "No presets";
+            return;
+        }
+
+        const M20::Settings::Preset& preset = presets->GetPreset(presetIndex);
+        _renderedLines[0] = std::string(preset.GetName());
+
+        const M20::Settings::Settings& settings = preset.GetSettings();
+        if (settings.GetCount() == 0U)
+        {
+            _renderedLines[1] = "No settings";
+            return;
+        }
+
+        _formattedItems.reserve(settings.GetCount());
+        for (uint8_t index = 0; index < settings.GetCount(); index++)
+        {
+            const M20::Settings::SettingValue* value = settings.GetValue(index);
+            if (value == nullptr)
+            {
+                continue;
+            }
+            const M20::Settings::SettingDefinition* definition =
+                value->GetDefinition();
+            std::string text = (definition != nullptr)
+                ? std::string(definition->name)
+                : std::string("?");
+            text += ": ";
+            text += M27::States::SettingsMenuStates::FormatValue(*value);
+            _formattedItems.push_back(std::move(text));
+        }
+        for (const std::string& item : _formattedItems)
+        {
+            _itemsToRender.push_back(std::string_view(item));
+        }
+        _renderItems = true;
+    }
+
+    /// @brief Edit screen of S062.
+    /// Format: line 0 setting name, line 1 value, line 2 limits,
+    /// line 3 cursor marker for Int, Float and String.
+    void StatesRenderer::RenderS062()
+    {
+        auto& settingsStates = _states.GetSettingsMenuStates();
+        _renderedLines[0] = "Edit setting";
+        _renderedLines[1] = "";
+        _renderedLines[2] = "";
+        _renderedLines[3] = "";
+        _itemsToRender.clear();
+        _formattedItems.clear();
+        _renderedSelectedIndex = 0;
+        _renderItems = false;
+        _substituteLine0WithApplicationName = false;
+
+        const M20::Settings::SettingValue* value = settingsStates.GetEditValue();
+        if ((value == nullptr) || !value->IsValid())
+        {
+            _renderedLines[0] = "No setting";
+            return;
+        }
+
+        const M20::Settings::SettingDefinition* definition =
+            value->GetDefinition();
+        if (definition != nullptr)
+        {
+            _renderedLines[0] = std::string(definition->name);
+        }
+
+        const std::string valueText = settingsStates.FormatEditValue();
+        _renderedLines[1] = "  " + valueText;
+        _renderedLines[2] = "  " + settingsStates.FormatEditLimit();
+
+        using M20::Settings::ESettingType;
+        if ((value->GetType() == ESettingType::String) ||
+            (value->GetType() == ESettingType::Int) ||
+            (value->GetType() == ESettingType::Float))
+        {
+            std::string cursor(2U + settingsStates.GetEditCursor(), ' ');
+            cursor += '^';
+            _renderedLines[3] = cursor;
+        }
+    }
+
     void StatesRenderer::RenderS903()
     {
         auto& playerIdStates = _states.GetPlayerIdStates();
