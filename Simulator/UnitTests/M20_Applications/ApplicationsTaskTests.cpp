@@ -103,7 +103,8 @@ namespace M20::ApplicationsTaskTests
             watchDog(
                 diagnosticsManager,
                 diagnosticsWriter,
-                applications.time),
+                applications.time,
+                applications.sendFixture.assertion),
             task(
                 applications.manager,
                 i2cInputQueue,

@@ -50,7 +50,8 @@ namespace M10::UnitTests
         M00::Queues::DiagnosticsQueueWriter diagnosticsQueueWriter{
             diagnosticsQueue, assertion, log, stringUtilities };
         M00::WatchDog watchDog{
-            diagnosticsManager, diagnosticsQueueWriter, timeUtilities };
+            diagnosticsManager, diagnosticsQueueWriter, timeUtilities,
+            assertion };
 
         M80::GpioService::WindowsGpioService gpio{ assertion };
         M80::I2cService::WindowsI2cService i2c{ assertion };

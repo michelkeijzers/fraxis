@@ -45,7 +45,7 @@ namespace M00::WatchDogTests
 
             explicit WatchDogFixture(
                 M00::WatchDog::RecoveryAction recoveryAction = nullptr)
-                : watchDog(manager, writer, time, recoveryAction)
+                : watchDog(manager, writer, time, assertion, recoveryAction)
             {
             }
         };

@@ -39,7 +39,7 @@ namespace M00::DiagnosticsQueueTests
             UnitTests::TestTimeUtilities time;
             UnitTests::RecordingUartService uart;
             M00::DiagnosticsManager manager{ assertion, strings, uart };
-            M00::WatchDog watchDog{ manager, writer, time };
+            M00::WatchDog watchDog{ manager, writer, time, assertion };
             Queues::DiagnosticsQueueReader reader{
                 queue, watchDog, manager, assertion, log, strings };
         };
