@@ -146,6 +146,7 @@
     <ClInclude Include="SerialPort.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

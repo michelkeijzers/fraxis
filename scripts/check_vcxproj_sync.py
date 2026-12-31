@@ -14,6 +14,9 @@ IGNORED_ITEM_TAGS = {"Filter", "ProjectConfiguration"}
 
 SIMULATOR_PROJECT = ROOT / "Simulator" / "Simulator" / "Simulator.vcxproj"
 UNITTESTS_PROJECT = ROOT / "Simulator" / "UnitTests" / "UnitTests.vcxproj"
+DIAGNOSTICS_MONITOR_PROJECT = (
+    ROOT / "Simulator" / "DiagnosticsMonitor" / "DiagnosticsMonitor.vcxproj"
+)
 
 
 def rel(path: Path) -> str:
@@ -46,6 +49,8 @@ def check_project(
     *,
     check_unit_tests: bool,
     errors: list[str],
+    source_dir: Path | None = None,
+    production_subdir: str | None = None,
 ) -> None:
     project_items = parse_items(project_path)
     project_name = rel(project_path)
@@ -71,15 +76,22 @@ def check_project(
                     f"points to a missing file: {rel(resolved)}"
                 )
 
-    # All production sources and headers must be listed.
+    # All production sources and headers must be listed. Projects that use
+    # only part of main/ pass a subdirectory.
+    production_root = ROOT / "main"
+    if production_subdir is not None:
+        production_root = production_root / production_subdir
     expected = {
-        "ClCompile": {rel(path) for path in ROOT.glob("main/**/*.cpp")},
-        "ClInclude": {rel(path) for path in ROOT.glob("main/**/*.hpp")},
+        "ClCompile": {rel(path) for path in production_root.glob("**/*.cpp")},
+        "ClInclude": {rel(path) for path in production_root.glob("**/*.hpp")},
     }
     if check_unit_tests:
         expected["ClCompile"] |= {
             rel(path) for path in (ROOT / "Simulator" / "UnitTests").glob("**/*Tests.cpp")
         }
+    if source_dir is not None:
+        expected["ClCompile"] |= {rel(path) for path in source_dir.glob("*.cpp")}
+        expected["ClInclude"] |= {rel(path) for path in source_dir.glob("*.hpp")}
 
     for item_type, expected_paths in expected.items():
         missing = sorted(expected_paths - resolved_items[item_type])
@@ -194,6 +206,13 @@ def main() -> int:
     errors: list[str] = []
     check_project(SIMULATOR_PROJECT, check_unit_tests=False, errors=errors)
     check_project(UNITTESTS_PROJECT, check_unit_tests=True, errors=errors)
+    check_project(
+        DIAGNOSTICS_MONITOR_PROJECT,
+        check_unit_tests=False,
+        errors=errors,
+        source_dir=DIAGNOSTICS_MONITOR_PROJECT.parent,
+        production_subdir="M78_DiagnosticsMonitor",
+    )
 
     if errors:
         for error in errors:

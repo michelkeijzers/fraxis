@@ -30,6 +30,9 @@
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source Files">
