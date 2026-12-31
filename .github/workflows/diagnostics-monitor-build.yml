@@ -44,22 +44,59 @@ jobs:
         shell: pwsh
         timeout-minutes: 8
         run: |
-          $zip = Join-Path $env:RUNNER_TEMP "com0com.zip"
-          $url = "https://sourceforge.net/projects/com0com/files/com0com/3.0.0.0/com0com-3.0.0.0-i386-and-x64-signed.zip/download"
-          curl.exe -sSL --retry 3 -A "Mozilla/5.0" -o $zip $url
-          $file = Get-Item $zip -ErrorAction SilentlyContinue
-          if (($null -eq $file) -or ($file.Length -lt 10000)) { throw "com0com download failed" }
-          $dir = Join-Path $env:RUNNER_TEMP "com0com"
-          Expand-Archive -Path $zip -DestinationPath $dir -Force
-          $setup = Get-ChildItem -Path $dir -Filter setupc.exe -Recurse | Select-Object -First 1
-          if (-not $setup) { throw "setupc.exe was not found in the com0com archive" }
-          Write-Host "Using $($setup.FullName)"
-          Push-Location $setup.DirectoryName
-          & $setup.FullName install PortName=COM21 PortName=COM22
-          $code = $LASTEXITCODE
-          Pop-Location
-          if ($code -ne 0) { throw "com0com pair creation failed with exit code $code" }
-          & $setup.FullName list
+          $ErrorActionPreference = "Stop"
+          $portA = "COM21"
+          $portB = "COM22"
+          $url = "https://downloads.sourceforge.net/project/com0com/com0com/2.2.2.0/com0com-2.2.2.0-x64-fre-signed.zip"
+          $sha256 = "3BC7313E8577774CE78CFF4D1C816FAF96CFA48C485BBCC5527D4569F7D5E373"
+          $installDir = Join-Path $env:ProgramFiles "com0com"
+          $workDir = Join-Path $env:RUNNER_TEMP "com0com"
+          New-Item -ItemType Directory $workDir -Force | Out-Null
+          $zip = Join-Path $workDir "com0com.zip"
+          Write-Host "Downloading $url"
+          for ($attempt = 1; ; $attempt++) {
+            try {
+              Invoke-WebRequest -UseBasicParsing -UserAgent "Wget" -Uri $url -OutFile $zip
+              break
+            } catch {
+              if ($attempt -ge 3) { throw }
+              Write-Host "Download failed ($($_.Exception.Message)); retrying"
+              Start-Sleep -Seconds (5 * $attempt)
+            }
+          }
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash
+          if ($actual -ne $sha256) { throw "com0com archive hash mismatch: expected $sha256, got $actual" }
+          Expand-Archive -Path $zip -DestinationPath $workDir -Force
+          $setup = Get-ChildItem -Path $workDir -Recurse -Filter setup.exe | Select-Object -First 1
+          Write-Host "Installing com0com to $installDir"
+          $process = Start-Process -FilePath $setup.FullName -ArgumentList "/S", "/D=$installDir" -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw "com0com setup.exe failed with exit code $($process.ExitCode)" }
+          $catalog = Join-Path $installDir "com0com.cat"
+          $signature = Get-AuthenticodeSignature $catalog
+          if ($signature.Status -ne "Valid") { throw "com0com.cat signature is $($signature.Status)" }
+          $store = New-Object System.Security.Cryptography.X509Certificates.X509Store("TrustedPublisher", "LocalMachine")
+          $store.Open("ReadWrite")
+          $store.Add($signature.SignerCertificate)
+          $store.Close()
+          Push-Location $installDir
+          try {
+            & .\setupc.exe --silent install "PortName=$portA" "PortName=$portB"
+            if ($LASTEXITCODE) { throw "setupc.exe install failed with exit code $LASTEXITCODE" }
+            & .\setupc.exe list
+          } finally {
+            Pop-Location
+          }
+          $deadline = (Get-Date).AddSeconds(60)
+          while ($true) {
+            $ports = [System.IO.Ports.SerialPort]::GetPortNames()
+            $missing = @($portA, $portB | Where-Object { $ports -notcontains $_ })
+            if (-not $missing) { break }
+            if ((Get-Date) -gt $deadline) {
+              throw "$($missing -join ', ') did not appear within 60 s; ports present: $($ports -join ', ')"
+            }
+            Start-Sleep -Milliseconds 500
+          }
+          Write-Host "Serial ports present: $($ports -join ', ')"
 
       - name: Build diagnostics monitor test
         run: msbuild Simulator\DiagnosticsMonitorTest\DiagnosticsMonitorTest.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m
