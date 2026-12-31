@@ -6,6 +6,7 @@
 
 #include "EspRmtService.hpp"
 #include "freertos/FreeRTOS.h"
+#include "soc/soc_caps.h"
 #include <limits>
 
 namespace M80::RmtService
@@ -77,7 +78,9 @@ namespace M80::RmtService
         rmt_tx_channel_config_t tx_config = {};
         tx_config.gpio_num = static_cast<gpio_num_t>(pin);
         tx_config.clk_src = RMT_CLK_SRC_DEFAULT;
-        tx_config.mem_block_symbols = 64;
+        // One hardware memory block per channel. On ESP32-S3 a block has 48
+        // symbols; 64 would reserve two blocks and block the third channel.
+        tx_config.mem_block_symbols = SOC_RMT_MEM_WORDS_PER_CHANNEL;
         tx_config.resolution_hz = 10'000'000;   // 10 MHz
         tx_config.trans_queue_depth = 4;
 
