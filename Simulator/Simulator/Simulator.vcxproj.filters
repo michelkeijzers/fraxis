@@ -130,6 +130,8 @@
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscore.cpp">
       <Filter>main\M20_Applications\Games</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M20_Applications\Games\HighscoresRepository.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Games\HighscoresSerializer.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp">
       <Filter>main\M20_Applications\Games</Filter>
     </ClCompile>
@@ -212,6 +214,9 @@
       <Filter>main\M27_Menu\States</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\PlayerIdStates.cpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp">
@@ -771,6 +776,10 @@
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp">
       <Filter>main\M20_Applications\Games</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresFormat.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresRepository.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresSerializer.hpp" />
+    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiFileStatus.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp">
       <Filter>main\M20_Applications\Games</Filter>
     </ClInclude>
@@ -868,6 +877,9 @@
       <Filter>main\M27_Menu\States</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M27_Menu\States\HighscoresStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\PlayerIdStates.hpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M27_Menu\States\SettingsStates.hpp">

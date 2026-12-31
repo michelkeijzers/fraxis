@@ -20,6 +20,7 @@
 #include "../M90_Utilities/String/IStringUtilities.hpp"
 #include "ApplicationArena.hpp"
 #include "Applications/ApplicationIds.hpp"
+#include "Games/HighscoresRepository.hpp"
 #include "Applications/Send.hpp"
 #include "ApplicationsFactory.hpp"
 #include "ApplicationsTask.hpp"
@@ -67,6 +68,7 @@ namespace M20
         _queueWriters(nullptr),
         _nvsSettings(nvsSettings),
         _nvsApplicationsInfo(nullptr),
+        _highscoresRepository(nullptr),
         _ioStates(),
         _inputManager(*this),
         _directionResolver(),
@@ -104,7 +106,8 @@ namespace M20
         M20::Applications::EApplicationId applicationId)
     {
         return ApplicationsFactory::Create(
-            applicationId, _send, _applicationArena, _randomService, _assert, _stringUtilities);
+            applicationId, _send, _applicationArena, _randomService, _assert,
+            _stringUtilities, GetHighscoresRepository());
     }
 
     void ApplicationsManager::SetQueueWriters(M20::Queues::QueueWriters& queueWriters)
@@ -484,6 +487,66 @@ namespace M20
         M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo)
     {
         _nvsApplicationsInfo = &nvsApplicationsInfo;
+    }
+
+    void ApplicationsManager::SetHighscoresRepository(
+        M20::Games::HighscoresRepository& highscoresRepository)
+    {
+        _highscoresRepository = &highscoresRepository;
+    }
+
+    M20::Games::HighscoresRepository& ApplicationsManager::GetHighscoresRepository()
+    {
+        _assert.IsNotNullptr(
+            M30::Types::ETaskId::ApplicationsTask,
+            _highscoresRepository, "_highscoresRepository");
+        return *_highscoresRepository;
+    }
+
+    void ApplicationsManager::RequestHighscores(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().RequestLoad(applicationId);
+    }
+
+    M20::Games::EHighscoresStatus ApplicationsManager::GetHighscoresStatus(
+        M20::Applications::EApplicationId applicationId) const
+    {
+        if (_highscoresRepository == nullptr)
+        {
+            return M20::Games::EHighscoresStatus::NotLoaded;
+        }
+        return _highscoresRepository->GetStatus(applicationId);
+    }
+
+    const M20::Games::Highscores& ApplicationsManager::GetHighscores(
+        M20::Applications::EApplicationId applicationId) const
+    {
+        _assert.IsNotNullptr(
+            M30::Types::ETaskId::ApplicationsTask,
+            _highscoresRepository, "_highscoresRepository");
+        return _highscoresRepository->Get(applicationId);
+    }
+
+    void ApplicationsManager::ResetHighscores(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().Reset(applicationId);
+    }
+
+    std::optional<uint32_t> ApplicationsManager::GetPendingHighscore() const
+    {
+        return (_activeApplication != nullptr)
+            ? _activeApplication->GetPendingHighscore()
+            : std::nullopt;
+    }
+
+    void ApplicationsManager::SubmitHighscore(
+        M20::Applications::EApplicationId applicationId,
+        std::string_view name,
+        uint32_t score)
+    {
+        GetHighscoresRepository().Submit(applicationId, name, score);
     }
 
     M27::MenuApplication& ApplicationsManager::GetMenuApplication()

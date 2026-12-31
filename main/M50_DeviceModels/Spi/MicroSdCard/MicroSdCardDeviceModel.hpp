@@ -6,8 +6,12 @@
 #pragma once
 
 #include "IMicroSdCardDeviceModel.hpp"
-#include "../../../M60_DeviceDrivers/Spi/MicroSdCard/MicroSdCardDeviceDriver.hpp"
 #include "../../DeviceModel.hpp"
+#include <cstdint>
+#include <cstdio>
+#include <string>
+#include <string_view>
+#include <vector>
 
 namespace M90::Assert
 {
@@ -50,7 +54,11 @@ namespace M50::SpiService
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         ~MicroSdCardDeviceModel() override;
 
+        /// @brief Mounts the card (ESP) or creates the storage folder (host),
+        /// then configures the file system.
         void Initialize() override;
+
+        [[nodiscard]] bool IsMounted() const override;
 
         [[nodiscard]] uint8_t GetSpiPort() const override;
 
@@ -61,6 +69,31 @@ namespace M50::SpiService
 
         void SetCsPin(
             uint8_t csPin) override;
+
+        [[nodiscard]] uint8_t GetMosiPin() const override;
+
+        void SetMosiPin(
+            uint8_t mosiPin) override;
+
+        [[nodiscard]] uint8_t GetMisoPin() const override;
+
+        void SetMisoPin(
+            uint8_t misoPin) override;
+
+        [[nodiscard]] uint8_t GetSclkPin() const override;
+
+        void SetSclkPin(
+            uint8_t sclkPin) override;
+
+        [[nodiscard]] uint32_t GetFrequency() const override;
+
+        void SetFrequency(
+            uint32_t frequency) override;
+
+        /// @brief Overrides the root folder used to map logical paths.
+        /// @details Must be called before Initialize.
+        void SetRootPath(
+            std::string_view rootPath);
 
         bool OpenFile(
             std::string_view filePath) override;
@@ -93,12 +126,33 @@ namespace M50::SpiService
             std::vector<std::string>& fileList) override;
 
     private:
+        [[nodiscard]] std::string GetFullPath(
+            std::string_view filePath) const;
+
+        bool MountCard();
+
+        bool CreateAppsFolder() const;
+
         uint8_t _spiPort;
 
         uint8_t _csPin;
 
+        uint8_t _mosiPin;
+
+        uint8_t _misoPin;
+
+        uint8_t _sclkPin;
+
+        uint32_t _frequency;
+
+        std::string _rootPath;
+
         std::string _currentFilePath;
 
+        std::FILE* _file;
+
         bool _isFileOpen;
+
+        bool _isMounted;
     };
 }

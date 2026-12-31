@@ -54,6 +54,8 @@ namespace M27::Renderer
         //virtual void RenderS045() = 0;
     
         virtual void RenderS050() = 0;
+
+        virtual void RenderS903() = 0;
     
         //virtual void RenderS060() = 0; // NOSONAR VCR001 TODO menu
     

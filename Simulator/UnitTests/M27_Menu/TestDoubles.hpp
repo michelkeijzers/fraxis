@@ -20,7 +20,9 @@
 
 #include <chrono>
 #include <cstddef>
+#include <map>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -126,6 +128,80 @@ namespace M27::MenuTests
             ++syncNvsApplicationsInfoCalls;
         }
 
+        void RequestHighscores(
+            M20::Applications::EApplicationId applicationId) override
+        {
+            ++requestHighscoresCalls;
+            lastRequestedHighscoresId = applicationId;
+            const auto it = highscoresStatuses.find(applicationId);
+            if (it == highscoresStatuses.end())
+            {
+                highscoresStatuses[applicationId] =
+                    M20::Games::EHighscoresStatus::Loading;
+            }
+        }
+
+        [[nodiscard]] M20::Games::EHighscoresStatus GetHighscoresStatus(
+            M20::Applications::EApplicationId applicationId) const override
+        {
+            const auto it = highscoresStatuses.find(applicationId);
+            if (it == highscoresStatuses.end())
+            {
+                return M20::Games::EHighscoresStatus::NotLoaded;
+            }
+            return it->second;
+        }
+
+        [[nodiscard]] const M20::Games::Highscores& GetHighscores(
+            M20::Applications::EApplicationId applicationId) const override
+        {
+            const auto it = highscores.find(applicationId);
+            if (it == highscores.end())
+            {
+                return defaultHighscores;
+            }
+            return it->second;
+        }
+
+        void ResetHighscores(
+            M20::Applications::EApplicationId applicationId) override
+        {
+            ++resetHighscoresCalls;
+            lastResetHighscoresId = applicationId;
+            highscoresStatuses[applicationId] =
+                M20::Games::EHighscoresStatus::NotLoaded;
+            highscores[applicationId].Clear();
+        }
+
+        [[nodiscard]] std::optional<uint32_t> GetPendingHighscore() const override
+        {
+            return pendingHighscore;
+        }
+
+        void SubmitHighscore(
+            M20::Applications::EApplicationId applicationId,
+            std::string_view name,
+            uint32_t score) override
+        {
+            ++submitHighscoreCalls;
+            lastSubmittedHighscoreId = applicationId;
+            lastSubmittedHighscoreName = std::string(name);
+            lastSubmittedHighscoreValue = score;
+        }
+
+        void SetHighscoresStatus(
+            M20::Applications::EApplicationId applicationId,
+            M20::Games::EHighscoresStatus status)
+        {
+            highscoresStatuses[applicationId] = status;
+        }
+
+        M20::Games::Highscores& Highscores(
+            M20::Applications::EApplicationId applicationId)
+        {
+            return highscores[applicationId];
+        }
+
         M20::Applications::Application* activeApplication = nullptr;
         bool paused = false;
         int startApplicationCalls = 0;
@@ -138,6 +214,23 @@ namespace M27::MenuTests
             M20::Applications::EApplicationId::Menu;
         M20::Applications::EApplicationId lastStoppedApplicationId =
             M20::Applications::EApplicationId::Menu;
+        int requestHighscoresCalls = 0;
+        int resetHighscoresCalls = 0;
+        M20::Applications::EApplicationId lastRequestedHighscoresId =
+            M20::Applications::EApplicationId::Menu;
+        M20::Applications::EApplicationId lastResetHighscoresId =
+            M20::Applications::EApplicationId::Menu;
+        std::optional<uint32_t> pendingHighscore;
+        int submitHighscoreCalls = 0;
+        M20::Applications::EApplicationId lastSubmittedHighscoreId =
+            M20::Applications::EApplicationId::Menu;
+        std::string lastSubmittedHighscoreName;
+        uint32_t lastSubmittedHighscoreValue = 0;
+        std::map<M20::Applications::EApplicationId,
+            M20::Games::EHighscoresStatus> highscoresStatuses;
+        std::map<M20::Applications::EApplicationId,
+            M20::Games::Highscores> highscores;
+        M20::Games::Highscores defaultHighscores;
     };
 
     class TestTimeUtilities final : public M90::Time::ITimeUtilities

@@ -8,6 +8,11 @@
 
 #include <string>
 
+namespace M20::Games
+{
+    class HighscoresRepository;
+}
+
 namespace M80::RandomService
 {
     class IRandomService;
@@ -21,7 +26,8 @@ namespace M21::Pong
         Pong(
             M20::Applications::Send& send,
             M80::RandomService::IRandomService& randomService,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::String::IStringUtilities& stringUtilities,
+            M20::Games::HighscoresRepository& highscoresRepository);
 
         void Tick() override;
 

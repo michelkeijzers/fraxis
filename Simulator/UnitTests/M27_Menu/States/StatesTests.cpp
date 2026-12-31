@@ -214,6 +214,69 @@ namespace M27::StatesTests
             M20::Applications::EApplicationId::Pong);
     }
 
+    TEST(StatesTest, QuitWithPendingScoreEntersPlayerIdState)
+    {
+        StatesFixture fixture;
+        fixture.commands.pendingHighscore = 4321U;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            M27::States::ApplicationModesStates::EApplicationMode::Quit);
+        fixture.states.OnJoystickButtonPressed();
+
+        EXPECT_EQ(fixture.commands.stopApplicationCalls, 1);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S903_EnterPlayerId);
+        auto& playerId = fixture.states.GetPlayerIdStates();
+        EXPECT_EQ(playerId.GetApplicationId(),
+            M20::Applications::EApplicationId::Pong);
+        EXPECT_EQ(playerId.GetScore(), 4321U);
+        EXPECT_EQ(playerId.GetName(), "AAA");
+    }
+
+    TEST(StatesTest, PlayerIdNavigationEditsAndConfirmsInitials)
+    {
+        StatesFixture fixture;
+        fixture.commands.pendingHighscore = 4321U;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            M27::States::ApplicationModesStates::EApplicationMode::Quit);
+        fixture.states.OnJoystickButtonPressed();
+
+        fixture.states.OnJoystickDown();
+        fixture.states.OnJoystickRight();
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(
+            fixture.states.GetPlayerIdStates().GetName(), "B A");
+
+        fixture.states.OnJoystickButtonPressed();
+        EXPECT_EQ(fixture.commands.submitHighscoreCalls, 1);
+        EXPECT_EQ(fixture.commands.lastSubmittedHighscoreId,
+            M20::Applications::EApplicationId::Pong);
+        EXPECT_EQ(fixture.commands.lastSubmittedHighscoreName, "B A");
+        EXPECT_EQ(fixture.commands.lastSubmittedHighscoreValue, 4321U);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+    }
+
+    TEST(StatesTest, SystemButtonCancelsPlayerIdWithoutSubmit)
+    {
+        StatesFixture fixture;
+        fixture.commands.pendingHighscore = 4321U;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            M27::States::ApplicationModesStates::EApplicationMode::Quit);
+        fixture.states.OnJoystickButtonPressed();
+
+        fixture.states.OnSystemButtonPressed();
+
+        EXPECT_EQ(fixture.commands.submitHighscoreCalls, 0);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+    }
+
     TEST(StatesTest, ApplicationSelectionIndexStaysClampedWithOneApplication)
     {
         StatesFixture fixture;

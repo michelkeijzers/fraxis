@@ -63,12 +63,6 @@ namespace M27::Renderer
 
         // void Cls(std::array<std::string, NUMBER_OF_LINES>& result); // NOSONAR TODO Menu (?)
 
-        [[nodiscard]] std::string GetHighscoreName(
-            uint8_t index) const;
-
-        [[nodiscard]] uint32_t GetHighscoreValue(
-            uint8_t index) const;
-
         IStatesRenderer& _statesRenderer;
 
         std::array<std::string, NUMBER_OF_LINES> _lines;

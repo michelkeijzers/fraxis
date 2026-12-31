@@ -6,6 +6,9 @@
 #pragma once
 
 #include "Applications/Application.hpp"
+#include "Games/Highscores.hpp"
+#include <optional>
+#include <string_view>
 
 namespace M20
 {
@@ -31,5 +34,28 @@ namespace M20
         virtual void SyncNvsSettings() = 0;
 
         virtual void SyncNvsApplicationsInfo() = 0;
+
+        /// @brief Starts loading the highscores of an application.
+        virtual void RequestHighscores(
+            M20::Applications::EApplicationId applicationId) = 0;
+
+        [[nodiscard]] virtual M20::Games::EHighscoresStatus GetHighscoresStatus(
+            M20::Applications::EApplicationId applicationId) const = 0;
+
+        [[nodiscard]] virtual const M20::Games::Highscores& GetHighscores(
+            M20::Applications::EApplicationId applicationId) const = 0;
+
+        /// @brief Deletes the stored highscores of an application.
+        virtual void ResetHighscores(
+            M20::Applications::EApplicationId applicationId) = 0;
+
+        /// @brief Score handed over by the active game, if any.
+        [[nodiscard]] virtual std::optional<uint32_t> GetPendingHighscore() const = 0;
+
+        /// @brief Adds a score for an application and stores it on the SD card.
+        virtual void SubmitHighscore(
+            M20::Applications::EApplicationId applicationId,
+            std::string_view name,
+            uint32_t score) = 0;
     };
 } // namespace M20

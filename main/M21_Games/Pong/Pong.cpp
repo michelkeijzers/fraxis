@@ -27,9 +27,11 @@ namespace M21::Pong
     Pong::Pong(
         M20::Applications::Send& send,
         M80::RandomService::IRandomService& randomService,
-        M90::String::IStringUtilities& stringUtilities)
+        M90::String::IStringUtilities& stringUtilities,
+        M20::Games::HighscoresRepository& highscoresRepository)
     :
-        Game(EApplicationId::Pong, send, randomService, stringUtilities),
+        Game(EApplicationId::Pong, send, randomService, stringUtilities,
+            highscoresRepository),
         _step(0),
         _cpTime(0),
         _player1(0),

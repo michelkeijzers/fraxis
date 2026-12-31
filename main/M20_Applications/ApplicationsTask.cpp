@@ -84,17 +84,19 @@ namespace M20
             sevenSegmentsDisplaysQueue),
         _spiInputQueue(
             spiInputQueue),
-        _spiInputQueueReader(
-            assert, 
-            log, 
-            stringUtilities, 
-            spiInputQueue),
         _spiOutputQueue(spiOutputQueue),
         _spiOutputQueueWriter(
             assert, 
             log, 
             stringUtilities, 
             spiOutputQueue),
+        _highscoresRepository(_spiOutputQueueWriter),
+        _spiInputQueueReader(
+            assert,
+            log,
+            stringUtilities,
+            spiInputQueue,
+            _highscoresRepository),
         _ledStripsQueue(
             ledStripsQueue),
         _ledStripsQueueWriter(
@@ -121,6 +123,7 @@ namespace M20
     {
         _applicationsManager.SetQueueWriters(_queueWriters); // TODO: HANDLE BETTER
         _applicationsManager.SetNvsApplicationsInfo(_nvsApplicationsInfo); // TODO: HANDLE BETTER
+        _applicationsManager.SetHighscoresRepository(_highscoresRepository);
         M20::Applications::ApplicationsInfo::SetAssert(assert);
         M20::Applications::ApplicationsInfo::SetNvsApplicationsInfo(_nvsApplicationsInfo);
     }

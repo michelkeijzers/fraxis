@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "MicroSdCardDeviceDriver.hpp"
+#include "../../../M50_DeviceModels/Spi/MicroSdCard/IMicroSdCardDeviceModel.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 
 namespace M60::SpiService
@@ -31,77 +32,59 @@ namespace M60::SpiService
     }
 
     bool MicroSdCardDeviceDriver::OpenFile( // NOSONAR S5817: const
-        std::string_view /* filePath */)
+        std::string_view filePath)
     {
-        // NOSONAR TODO SD
-        return true;
+        return _microSdCardDeviceModel.OpenFile(filePath);
     }
 
     bool MicroSdCardDeviceDriver::CloseFile() // NOSONAR S5817: const
     {
-        // NOSONAR TODO SD
-        return true;
+        return _microSdCardDeviceModel.CloseFile();
     }
 
     bool MicroSdCardDeviceDriver::ReadFile( // NOSONAR S5817: const
-        uint8_t* /* buffer */,
-        size_t /* length */,
+        uint8_t* buffer,
+        size_t length,
         size_t* bytesRead)
     {
-        // NOSONAR TODO SD
-        if (bytesRead != nullptr)
-        {
-            *bytesRead = 0;
-        }
-        return false;
+        return _microSdCardDeviceModel.ReadFile(buffer, length, bytesRead);
     }
 
     bool MicroSdCardDeviceDriver::WriteFile( // NOSONAR const TODO
-        const uint8_t* /* buffer */,
+        const uint8_t* buffer,
         size_t length,
         size_t* bytesWritten)
     {
-        // NOSONAR TODO SD
-        if (bytesWritten != nullptr)
-        {
-            *bytesWritten = length;
-        }
-        return true;
+        return _microSdCardDeviceModel.WriteFile(buffer, length, bytesWritten);
     }
 
     bool MicroSdCardDeviceDriver::SeekFile( // NOSONAR const TODO
-        size_t /* offset */,
-        uint8_t /* origin */)
+        size_t offset,
+        uint8_t origin)
     {
-        // NOSONAR TODO SD
-        return true;
+        return _microSdCardDeviceModel.SeekFile(offset, origin);
     }
 
     size_t MicroSdCardDeviceDriver::GetFileSize() const
     {
-        // NOSONAR TODO SD
-        return 0;
+        return _microSdCardDeviceModel.GetFileSize();
     }
 
     bool MicroSdCardDeviceDriver::FileExists(
-        std::string_view /* filePath */) const
+        std::string_view filePath) const
     {
-        // NOSONAR TODO SD
-        return false;
+        return _microSdCardDeviceModel.FileExists(filePath);
     }
 
     bool MicroSdCardDeviceDriver::DeleteFile( // NOSONAR S5817 const
-        std::string_view /* filePath */)
+        std::string_view filePath)
     {
-        // NOSONAR TODO SD
-        return false;
+        return _microSdCardDeviceModel.DeleteFile(filePath);
     }
 
     bool MicroSdCardDeviceDriver::ListFiles(// NOSONAR S5817 const
         std::vector<std::string>& fileList)
     {
-        // NOSONAR TODO SD
-        fileList.clear();
-        return true;
+        return _microSdCardDeviceModel.ListFiles(fileList);
     }
 }

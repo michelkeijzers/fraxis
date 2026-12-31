@@ -17,6 +17,7 @@
 #include "../../M90_Utilities/Math/MathUtilities.hpp"
 #include "../../M90_Utilities/Time/TimeUtilities.hpp"
 #include <algorithm>
+#include <optional>
 
 namespace M27::States
 {
@@ -31,12 +32,12 @@ namespace M27::States
         _applicationCommandsResolver(applicationCommandsResolver),
         _applicationModesStates(*this, applicationCommandsResolver),
         _applicationSelectionStates(*this, nvsMenu, randomService, assert),
-        _highscoresStates(*this),
+        _highscoresStates(*this, applicationCommandsResolver),
+        _playerIdStates(*this, applicationCommandsResolver),
         _settingsStates(applicationCommandsResolver, timeUtilities),
         _currentState(EState::S000_Welcome),
         _previousState(EState::S900_SettingInteger),
         _timeInCurrentState(timeUtilities.GetCurrentTimeInUs()),
-        _selectedHighscoreIndex(0),
         _swapFavoriteStatus(false),
         _mathUtilities(mathUtilities),
         _timeUtilities(timeUtilities)
@@ -94,9 +95,68 @@ namespace M27::States
         }
     }
 
+    HighscoresStates& States::GetHighscoresStates()
+    {
+        return _highscoresStates;
+    }
+
+    PlayerIdStates& States::GetPlayerIdStates()
+    {
+        return _playerIdStates;
+    }
+
     uint8_t States::GetSelectedHighscoreIndex() const
     {
-        return _selectedHighscoreIndex;
+        return _highscoresStates.GetSelectedIndex();
+    }
+
+    M20::Applications::EApplicationId States::GetSelectedApplicationId() const
+    {
+        const std::vector<uint16_t> selectableApplicationIndices =
+            _applicationSelectionStates.GetSelectableApplicationIndices();
+        const uint16_t selectedApplicationIndex =
+            _applicationSelectionStates.GetSelectedApplicationIndex();
+        if (static_cast<size_t>(selectedApplicationIndex) >=
+            selectableApplicationIndices.size())
+        {
+            return M20::Applications::EApplicationId::Menu;
+        }
+
+        const uint16_t applicationIndex =
+            selectableApplicationIndices[selectedApplicationIndex];
+        if (applicationIndex >=
+            M20::Applications::ApplicationsInfo::GetNumberOfApplications())
+        {
+            return M20::Applications::EApplicationId::Menu;
+        }
+
+        return M20::Applications::ApplicationsInfo::GetIdByIndex(
+            applicationIndex);
+    }
+
+    void States::ShowHighscores()
+    {
+        const M20::Applications::EApplicationId applicationId =
+            GetSelectedApplicationId();
+        SetState(EState::S050_Highscores);
+        _highscoresStates.Enter(applicationId);
+    }
+
+    void States::ResetHighscores()
+    {
+        if (!_applicationCommandsResolver)
+        {
+            return;
+        }
+
+        const M20::Applications::EApplicationId applicationId =
+            GetSelectedApplicationId();
+        _applicationCommandsResolver().ResetHighscores(applicationId);
+    }
+
+    void States::ReturnFromPlayerId()
+    {
+        SetState(EState::S040_ApplicationMode);
     }
 
     bool States::GetSwapFavoriteStatus() const
@@ -122,6 +182,12 @@ namespace M27::States
             changed = true;
         }
 
+        if ((_currentState == EState::S050_Highscores) &&
+            _highscoresStates.HasStateChanged())
+        {
+            changed = true;
+        }
+
         _settingsStates.CheckSyncNvsSettings();
 
         return changed;
@@ -131,6 +197,10 @@ namespace M27::States
     {
         switch (_currentState) // NOSONAR: S1301 keep switch instead of if
         {
+        case EState::S903_EnterPlayerId:
+            _playerIdStates.Cancel();
+            break;
+
         case EState::S040_ApplicationMode:
             if (_applicationModesStates.GetSelectedApplicationMode() == 
                 ApplicationModesStates::EApplicationMode::Running)
@@ -200,6 +270,14 @@ namespace M27::States
             SetState(S020_SelectViewMode);
             break;
 
+        case S050_Highscores:
+            SetState(S040_ApplicationMode);
+            break;
+
+        case S903_EnterPlayerId:
+            _playerIdStates.OnJoystickLeft();
+            break;
+
         case S040_ApplicationMode:
             if (ApplicationModesStates::EApplicationMode selectedApplicationMode =
                 _applicationModesStates.GetSelectedApplicationMode(); 
@@ -264,6 +342,14 @@ namespace M27::States
             _applicationModesStates.OnJoystickUp();
             break;
 
+        case S050_Highscores:
+            _highscoresStates.OnJoystickUp();
+            break;
+
+        case S903_EnterPlayerId:
+            _playerIdStates.OnJoystickUp();
+            break;
+
         default:
             // Ignore all others
             break;
@@ -316,6 +402,14 @@ namespace M27::States
             _applicationModesStates.OnJoystickDown();
             break;
 
+        case S050_Highscores:
+            _highscoresStates.OnJoystickDown();
+            break;
+
+        case S903_EnterPlayerId:
+            _playerIdStates.OnJoystickDown();
+            break;
+
         default: 
             // Ignore others
             break;
@@ -324,6 +418,11 @@ namespace M27::States
 
     void States::OnJoystickRight()
     {
+        if (_currentState == EState::S903_EnterPlayerId)
+        {
+            _playerIdStates.OnJoystickRight();
+            return;
+        }
         OnJoystickButtonPressed();
     }
 
@@ -363,6 +462,10 @@ namespace M27::States
 
         case S040_ApplicationMode: 
             _applicationModesStates.ProcessApplicationMode();
+            break;
+
+        case S903_EnterPlayerId:
+            _playerIdStates.Confirm();
             break;
 
         default: 
@@ -423,6 +526,15 @@ namespace M27::States
 
         M20::Applications::EApplicationId applicationIdToQuit =
             M20::Applications::ApplicationsInfo::GetIdByIndex(applicationIndex);
+        const std::optional<uint32_t> pendingHighscore =
+            _applicationCommandsResolver
+                ? _applicationCommandsResolver().GetPendingHighscore()
+                : std::nullopt;
         _applicationCommandsResolver().StopApplication(applicationIdToQuit);
+        if (pendingHighscore.has_value())
+        {
+            _playerIdStates.Enter(applicationIdToQuit, *pendingHighscore);
+            SetState(EState::S903_EnterPlayerId);
+        }
     }
 }

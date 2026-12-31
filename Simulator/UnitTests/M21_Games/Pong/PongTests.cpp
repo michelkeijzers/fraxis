@@ -26,7 +26,8 @@ namespace M21::PongTests
         M21::Pong::Pong pong(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         EXPECT_EQ(
             pong.GetState(),
@@ -70,7 +71,8 @@ namespace M21::PongTests
         M21::Pong::Pong pong(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
 
@@ -117,7 +119,8 @@ namespace M21::PongTests
         M21::Pong::Pong pong(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         pong.Tick();
         EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
@@ -170,7 +173,8 @@ namespace M21::PongTests
         M21::Pong::Pong pong(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         pong.Start();
         fixture.i2cOutputMessages.Clear();

@@ -10,6 +10,7 @@
 namespace M40::SpiService
 {
     class SpiInputQueueWriter;
+    class SpiOutputQueueReader;
 }
 
 namespace M60::SpiService
@@ -32,7 +33,8 @@ namespace M60::SpiService
     class SpiTaskDeviceDriversDelegate : public TaskDeviceDriversDelegate
     {
     public:
-        explicit SpiTaskDeviceDriversDelegate(
+        SpiTaskDeviceDriversDelegate(
+            M40::SpiService::SpiOutputQueueReader& spiOutputQueueReader,
             M40::SpiService::SpiInputQueueWriter& spiInputQueueWriter,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log);
@@ -56,6 +58,8 @@ namespace M60::SpiService
         void Run();
 
     private:
+        M40::SpiService::SpiOutputQueueReader& _spiOutputQueueReader;
+
         M40::SpiService::SpiInputQueueWriter& _spiInputQueueWriter;
     };
 }

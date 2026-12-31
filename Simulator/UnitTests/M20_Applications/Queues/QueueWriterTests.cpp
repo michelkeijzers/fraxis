@@ -117,22 +117,23 @@ namespace M20::QueuesTests
         M20::UnitTests::RecordingRtosQueue<
             M30::Spi::SpiInputQueue::Message> messages;
         M30::Spi::SpiInputQueue queue{ messages };
+        M20::UnitTests::SendFixture fixture;
         M20::Queues::SpiInputQueueReader reader{
-            assertion, log, strings, queue };
+            assertion, log, strings, queue,
+            fixture.highscoresRepository };
 
         EXPECT_EQ(&reader.GetQueue(), &queue);
 
         M30::Spi::SpiInputQueue::Message message{};
         message.type =
-            M30::Spi::SpiInputQueue::Message::EType::MicroSdCardRead;
-        message.microSdCardRead.length = 4;
+            M30::Spi::SpiInputQueue::Message::EType::FileStatus;
+        message.requestId = 1;
+        message.status = M30::Spi::EFileStatus::Ok;
         messages.PushReceived(message);
 
-        // Current implementation consumes the message and returns false.
-        EXPECT_FALSE(reader.HandleMessage());
+        // A response without pending loader data is consumed.
+        reader.HandleMessage();
         EXPECT_EQ(messages.receiveCalls, 1);
-        EXPECT_FALSE(reader.HandleMessage());
-        EXPECT_EQ(messages.receiveCalls, 2);
     }
 
 }

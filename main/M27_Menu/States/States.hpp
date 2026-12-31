@@ -8,6 +8,7 @@
 #include "ApplicationModesStates.hpp"
 #include "ApplicationSelectionStates.hpp"
 #include "HighscoresStates.hpp"
+#include "PlayerIdStates.hpp"
 #include "SettingsStates.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
 #include "../../M20_Applications/ApplicationCommandsResolver.hpp"
@@ -96,9 +97,20 @@ namespace M27::States
     
         [[nodiscard]] ApplicationSelectionStates& GetApplicationSelectionStates();
     
-        // [[nodiscard]] HighscoresStates& GetHighscoresStates(); // NOSONAR VCR001 TODO highscores
+        [[nodiscard]] HighscoresStates& GetHighscoresStates();
+
+        [[nodiscard]] PlayerIdStates& GetPlayerIdStates();
 
         [[nodiscard]] EState GetCurrentState() const;
+
+        /// @brief Shows the highscores of the selected application.
+        void ShowHighscores();
+
+        /// @brief Deletes the stored highscores of the selected application.
+        void ResetHighscores();
+
+        /// @brief Returns from the initials entry to the application mode list.
+        void ReturnFromPlayerId();
 
         [[nodiscard]] bool GetSwapFavoriteStatus() const;
     
@@ -128,8 +140,6 @@ namespace M27::States
         void StopApplication();
     
     private:
-        static constexpr uint8_t MAX_HIGH_SCORES_ENTRIES = 10;
-
         M20::ApplicationCommandsResolver _applicationCommandsResolver;
 
         ApplicationModesStates _applicationModesStates;
@@ -137,6 +147,8 @@ namespace M27::States
         ApplicationSelectionStates _applicationSelectionStates;
     
         HighscoresStates _highscoresStates;
+
+        PlayerIdStates _playerIdStates;
     
         SettingsStates _settingsStates;
 
@@ -145,10 +157,6 @@ namespace M27::States
         EState _previousState;
     
         std::chrono::microseconds _timeInCurrentState;
-
-        /// @details although std::set is a better type functionally, it can cause heap 
-        /// fragmentation.
-        uint8_t _selectedHighscoreIndex;
 
         bool _swapFavoriteStatus;
 
@@ -162,6 +170,8 @@ namespace M27::States
             EState newState);
 
         void ExecuteCurrentState();
+
+        [[nodiscard]] M20::Applications::EApplicationId GetSelectedApplicationId() const;
 
         M90::Time::ITimeUtilities& _timeUtilities;
     };

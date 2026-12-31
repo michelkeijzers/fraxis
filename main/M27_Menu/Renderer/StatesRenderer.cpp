@@ -9,9 +9,38 @@
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Container/ContainerUtilities.hpp"
 #include <cstdint>
+#include <string>
 
 namespace M27::Renderer
 {
+    namespace
+    {
+        constexpr uint32_t MAX_DISPLAYED_SCORE = 999'999'999U;
+        constexpr size_t SCORE_DIGITS = 9U;
+
+        std::string FormatScore(uint32_t score)
+        {
+            if (score > MAX_DISPLAYED_SCORE)
+            {
+                score = MAX_DISPLAYED_SCORE;
+            }
+            std::string text = std::to_string(score);
+            if (text.size() < SCORE_DIGITS)
+            {
+                text.insert(0, SCORE_DIGITS - text.size(), ' ');
+            }
+            return text;
+        }
+
+        std::string FormatHighscore(
+            const M20::Games::Highscore& highscore)
+        {
+            std::string name(highscore.GetName());
+            name.resize(M20::Games::Highscore::MAX_NAME_LENGTH, ' ');
+            return name + ":" + FormatScore(highscore.GetScore());
+        }
+    }
+
     using M20::Applications::Application;
     using M20::Applications::ApplicationsInfo;
 
@@ -23,6 +52,7 @@ namespace M27::Renderer
         _states(states),
         _renderedLines({}),
         _itemsToRender({}),
+        _formattedItems({}),
         _renderedSelectedIndex(0),
         _renderItems(false),
         _substituteLine0WithApplicationName(false),
@@ -240,29 +270,83 @@ namespace M27::Renderer
     void StatesRenderer::RenderS050()
     {
         _renderedLines[0] = "Highscores";
-        // NOSONAR TODO highscores
-        //std::vector<std::string> lookupTable; // NOSONAR S125 Commented code
-        //lookupTable.reserve(Highscores::MAX_NUMBER_OF_ENTRIES);
-        //uint16_t applicationIndex = 
-        // _states.GetApplicationSelectionStates().GetSelectableApplicationIndices()
-        //     [_states.GetApplicationSelectionStates().GetSelectedApplicationIndex()];
-        // const Game* game = static_cast<const Game*>(application);
-        //Assert::IsNotNullptr(M30::Types::ETaskId::ApplicationsTask, static_cast<const void*>(game), "game");
-        //
-        // for (uint8_t entryIndex = 0; entryIndex < game->GetHighscores().GetEntries().size(); entryIndex++)
-        //{
-            //HS: use new application / load highscores
-            //Highscore highscore = game->GetHighscores().GetEntries()[entryIndex];
-            //std::string line;
-            //line.reserve(Lcd2004::LINE_WIDTH);
-            //line.append(highscore.GetName()); // NOSONAR TODO: -> pad left
-            //line.append(":");
-            //line.append(std::to_string(highscore.GetScore())); // NOSONAR TODO: -> pad right
-            //lookupTable.push_back(std::move(line));
-         //};
-        //RenderItems(lookupTable, _states.GetSelectedHighscoreIndex());
+        _renderedLines[1] = "";
+        _renderedLines[2] = "";
+        _renderedLines[3] = "";
+        _itemsToRender.clear();
+        _formattedItems.clear();
+        _renderedSelectedIndex = 0;
+        _renderItems = false;
+
+        auto& highscoresStates = _states.GetHighscoresStates();
+        _renderedSelectedIndex = highscoresStates.GetSelectedIndex();
+
+        using M20::Games::EHighscoresStatus;
+        switch (highscoresStates.GetStatus())
+        {
+        case EHighscoresStatus::NotLoaded:
+        case EHighscoresStatus::Loading:
+            _renderedLines[1] = "Loading...";
+            return;
+
+        case EHighscoresStatus::NoCard:
+            _renderedLines[1] = "No SD card";
+            return;
+
+        case EHighscoresStatus::Error:
+            _renderedLines[1] = "Read error";
+            return;
+
+        case EHighscoresStatus::Loaded:
+        default:
+            break;
+        }
+
+        const M20::Games::Highscores& highscores =
+            highscoresStates.GetHighscores();
+        const uint8_t count = highscores.GetCount();
+        if (count == 0U)
+        {
+            _renderedLines[1] = "No highscores";
+            return;
+        }
+
+        _formattedItems.reserve(M20::Games::Highscores::MAX_NUMBER_OF_ENTRIES);
+        for (uint8_t index = 0; index < count; index++)
+        {
+            _formattedItems.push_back(
+                FormatHighscore(highscores.GetEntries()[index]));
+        }
+        for (const std::string& item : _formattedItems)
+        {
+            _itemsToRender.push_back(std::string_view(item));
+        }
 
         _renderItems = true;
+    }
+
+    void StatesRenderer::RenderS903()
+    {
+        auto& playerIdStates = _states.GetPlayerIdStates();
+        _renderedLines[0] = "Enter initials";
+        _renderedLines[1] = std::string(playerIdStates.GetName());
+
+        std::string cursor(
+            M27::States::PlayerIdStates::NAME_LENGTH, ' ');
+        const uint8_t cursorPosition = playerIdStates.GetCursorPosition();
+        if (cursorPosition < cursor.size())
+        {
+            cursor[cursorPosition] = '^';
+        }
+        _renderedLines[2] = cursor;
+        _renderedLines[3] = "Score: " +
+            std::to_string(playerIdStates.GetScore());
+
+        _itemsToRender.clear();
+        _formattedItems.clear();
+        _renderedSelectedIndex = 0;
+        _renderItems = false;
+        _substituteLine0WithApplicationName = false;
     }
 
     void StatesRenderer::RenderDefault()

@@ -21,7 +21,8 @@ namespace M20
         ApplicationArena& arena,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
+        M90::String::IStringUtilities& stringUtilities,
+        M20::Games::HighscoresRepository& highscoresRepository)
     {
         switch (id)
         {
@@ -31,7 +32,8 @@ namespace M20
 
         case EApplicationId::Pong:
             return {new (arena.GetMemory().data()) M21::Pong::Pong(
-                        send, randomService, stringUtilities),
+                        send, randomService, stringUtilities,
+                        highscoresRepository),
 
                    & DestroyApplication<M21::Pong::Pong>};
 

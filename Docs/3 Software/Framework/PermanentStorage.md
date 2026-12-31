@@ -83,8 +83,19 @@ For Windows, NVS is simulated by storing every key in its own file.
 The MicroSDCard stores all application data (see ApplicationData.md).
 
 The usage data will be written in NVS.
-For each application, an /apps/app_X.bin file is written, storing the data for that application, the presets and highscores.
-For Windows, the above files also are written in JSON format.
+For each application, an /apps/app_XX.bin file is written (XX = two digit application id, e.g. /apps/app_01.bin for Pong), storing the data for that application, the presets and highscores.
+
+Highscore file layout (little-endian, version 1):
+
+* 0x000: checksum CRC-16/CCITT-FALSE over bytes 2..end.
+* 0x002: format version, versions, application id, preset count, last preset, application version, reserved bytes.
+* 0x00C: preset name `Default` (8 bytes).
+* 0x014: settings block of 256 bytes.
+* 0x114: number of highscores (1 byte), reserved (1 byte).
+* 0x116: up to 10 entries of 12 bytes: name (8 bytes, zero padded) + score (uint32).
+* Total file size: 398 bytes (read in one 512-byte SPI chunk).
+
+On Windows the files are stored under `sdcard/apps`.
 
 ### Messages (M30)
 
@@ -96,8 +107,8 @@ For Windows, the above files also are written in JSON format.
   * ReadFile: Used for streaming (samples in future) or reading a complete file. The file is opened, but closed only when reaching the end of the file.
   * ReadFileChunk: Used for reading a portion of a file. The file is expected to be open, and must be closed manually.
 * Assuming automatic overwrites for writing.
-* bytesUsed is bytes filled, 100 (MAX_DATA_LENGTH) bytes maximum to prevent large RTOS messages.
-* Enum Status is shared between all commands (open, read write, close, file exists, delete)
+* bytesUsed is bytes filled, 512 (SPI_BUFFER_SIZE) bytes maximum; queue length is 4 messages.
+* Enum EFileStatus (SpiFileStatus.hpp) is shared between all commands; NoCard means no micro SD card is mounted.
 * A file can be read fully or by chunk/position (using a file seek).
 
 

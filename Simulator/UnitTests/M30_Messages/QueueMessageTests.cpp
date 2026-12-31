@@ -224,7 +224,7 @@ namespace M30::QueueMessageTests
         EXPECT_EQ(customMessage.lcd2004CustomCharacter.data[7], 0x11);
     }
 
-    TEST(QueueMessageTest, SpiInputQueueMicroSdCardReadMessageRoundTrip)
+    TEST(QueueMessageTest, SpiInputQueueFileDataChunkMessageRoundTrip)
     {
         using Message = M30::Spi::SpiInputQueue::Message;
         EXPECT_EQ(M30::Spi::SpiInputQueue::SPI_BUFFER_SIZE, 512);
@@ -232,18 +232,24 @@ namespace M30::QueueMessageTests
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::MicroSdCardRead;
-        message.microSdCardRead.length = 512;
-        message.microSdCardRead.data[0] = 0xAB;
-        message.microSdCardRead.data[511] = 0xCD;
+        message.type = Message::EType::FileDataChunk;
+        message.requestId = 7;
+        message.status = M30::Spi::EFileStatus::Ok;
+        message.lastChunk = true;
+        message.bytesUsed = 398;
+        message.data[0] = 0xAB;
+        message.data[511] = 0xCD;
 
-        EXPECT_TRUE(message.type == Message::EType::MicroSdCardRead);
-        EXPECT_EQ(message.microSdCardRead.length, 512);
-        EXPECT_EQ(message.microSdCardRead.data[0], 0xAB);
-        EXPECT_EQ(message.microSdCardRead.data[511], 0xCD);
+        EXPECT_TRUE(message.type == Message::EType::FileDataChunk);
+        EXPECT_EQ(message.requestId, 7);
+        EXPECT_TRUE(message.status == M30::Spi::EFileStatus::Ok);
+        EXPECT_TRUE(message.lastChunk);
+        EXPECT_EQ(message.bytesUsed, 398);
+        EXPECT_EQ(message.data[0], 0xAB);
+        EXPECT_EQ(message.data[511], 0xCD);
     }
 
-    TEST(QueueMessageTest, SpiOutputQueueMicroSdCardWriteMessageRoundTrip)
+    TEST(QueueMessageTest, SpiOutputQueueWriteMessageRoundTrip)
     {
         using Message = M30::Spi::SpiOutputQueue::Message;
         EXPECT_EQ(M30::Spi::SpiOutputQueue::SPI_BUFFER_SIZE, 512);
@@ -251,13 +257,20 @@ namespace M30::QueueMessageTests
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::MicroSdCardWrite;
-        message.microSdCardWrite.length = 10;
-        message.microSdCardWrite.data[9] = 0x42;
+        message.type = Message::EType::Write;
+        message.requestId = 3;
+        message.offset = 0;
+        message.length = 10;
+        message.dataLength = 10;
+        message.lastChunk = true;
+        message.fileName[0] = 'a';
+        message.data[9] = 0x42;
 
-        EXPECT_TRUE(message.type == Message::EType::MicroSdCardWrite);
-        EXPECT_EQ(message.microSdCardWrite.length, 10);
-        EXPECT_EQ(message.microSdCardWrite.data[9], 0x42);
+        EXPECT_TRUE(message.type == Message::EType::Write);
+        EXPECT_EQ(message.requestId, 3);
+        EXPECT_EQ(message.length, 10);
+        EXPECT_EQ(message.fileName[0], 'a');
+        EXPECT_EQ(message.data[9], 0x42);
     }
 
     TEST(QueueMessageTest, DiagnosticsQueueStackDataMessageRoundTrip)

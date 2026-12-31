@@ -117,8 +117,8 @@ namespace M30::QueueTests
         EXPECT_EQ(M30::PassiveBuzzer::PassiveBuzzerQueue::MESSAGE_QUEUE_LENGTH, 10u);
         EXPECT_EQ(M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::MESSAGE_QUEUE_LENGTH,
             100u);
-        EXPECT_EQ(M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH, 25u);
-        EXPECT_EQ(M30::Spi::SpiOutputQueue::MESSAGE_QUEUE_LENGTH, 100u);
+        EXPECT_EQ(M30::Spi::SpiInputQueue::MESSAGE_QUEUE_LENGTH, 4u);
+        EXPECT_EQ(M30::Spi::SpiOutputQueue::MESSAGE_QUEUE_LENGTH, 4u);
     }
 
     TEST(QueueProcessorTest, SetQueueAndGetQueueReturnSameQueue)

@@ -19,6 +19,7 @@
 #include "Inputs/JoystickDirectionResolver.hpp"
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <vector>
 
@@ -67,6 +68,11 @@ namespace M20::Nvs
     class NvsSettings;
     class NvsApplicationsInfo;
 } // namespace M20::Nvs
+
+namespace M20::Games
+{
+    class HighscoresRepository;
+}
 
 namespace M20
 {
@@ -117,6 +123,30 @@ namespace M20
 
         void SetNvsApplicationsInfo(
             M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo);
+
+        void SetHighscoresRepository(
+            M20::Games::HighscoresRepository& highscoresRepository);
+
+        M20::Games::HighscoresRepository& GetHighscoresRepository();
+
+        void RequestHighscores(
+            M20::Applications::EApplicationId applicationId) override;
+
+        [[nodiscard]] M20::Games::EHighscoresStatus GetHighscoresStatus(
+            M20::Applications::EApplicationId applicationId) const override;
+
+        [[nodiscard]] const M20::Games::Highscores& GetHighscores(
+            M20::Applications::EApplicationId applicationId) const override;
+
+        void ResetHighscores(
+            M20::Applications::EApplicationId applicationId) override;
+
+        [[nodiscard]] std::optional<uint32_t> GetPendingHighscore() const override;
+
+        void SubmitHighscore(
+            M20::Applications::EApplicationId applicationId,
+            std::string_view name,
+            uint32_t score) override;
 
         void OnJoystickDirectionChanged(
             M30::Types::EJoystickId joystickId,
@@ -196,6 +226,8 @@ namespace M20
         M20::Nvs::NvsSettings& _nvsSettings;
 
         M20::Nvs::NvsApplicationsInfo *_nvsApplicationsInfo = nullptr;
+
+        M20::Games::HighscoresRepository *_highscoresRepository = nullptr;
 
         M20::IoStates::IoStates _ioStates;
 

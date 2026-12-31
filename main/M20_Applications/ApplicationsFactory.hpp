@@ -20,6 +20,11 @@ namespace M90::Assert
     class IAssert;
 }
 
+namespace M20::Games
+{
+    class HighscoresRepository;
+}
+
 namespace M20
 {
     class ApplicationArena;
@@ -39,7 +44,8 @@ namespace M20
             ApplicationArena& arena,
             M80::RandomService::IRandomService& randomService,
             M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::String::IStringUtilities& stringUtilities,
+            M20::Games::HighscoresRepository& highscoresRepository);
 
         template <typename T>
         static void DestroyApplication(M20::Applications::Application *application)

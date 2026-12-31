@@ -10,6 +10,7 @@
 #include "ApplicationIds.hpp"
 #include "IApplication.hpp"
 #include "Send.hpp"
+#include <optional>
 #include <span>
 #include <string>
 
@@ -50,6 +51,9 @@ namespace M20::Applications
         ~Application() override = default;
 
         M80::RandomService::IRandomService& GetRandom();
+
+        /// @brief Score handed over to the menu when the application quits.
+        [[nodiscard]] virtual std::optional<uint32_t> GetPendingHighscore() const;
 
         [[nodiscard]] bool IsFavorite() const;
 

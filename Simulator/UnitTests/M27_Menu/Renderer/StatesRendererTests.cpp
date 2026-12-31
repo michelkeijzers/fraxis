@@ -206,14 +206,96 @@ namespace M27::StatesRendererTests
         EXPECT_EQ(items[7], "Reset Start Time");
     }
 
-    TEST(StatesRendererTest, RenderS050RendersHighscoresHeader)
+    TEST(StatesRendererTest, RenderS050RendersHighscoresHeaderAndLoading)
     {
         StatesRendererFixture fixture;
         fixture.renderer.RenderS050();
 
         EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Highscores");
-        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "Loading...");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
         EXPECT_TRUE(fixture.renderer.GetItemsToRender().empty());
+    }
+
+    TEST(StatesRendererTest, RenderS050RendersNoSdCard)
+    {
+        StatesRendererFixture fixture;
+        fixture.commands.SetHighscoresStatus(
+            M20::Applications::EApplicationId::Pong,
+            M20::Games::EHighscoresStatus::NoCard);
+        fixture.states.GetHighscoresStates().Enter(
+            M20::Applications::EApplicationId::Pong);
+        fixture.renderer.RenderS050();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "No SD card");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+    }
+
+    TEST(StatesRendererTest, RenderS050RendersReadError)
+    {
+        StatesRendererFixture fixture;
+        fixture.commands.SetHighscoresStatus(
+            M20::Applications::EApplicationId::Pong,
+            M20::Games::EHighscoresStatus::Error);
+        fixture.states.GetHighscoresStates().Enter(
+            M20::Applications::EApplicationId::Pong);
+        fixture.renderer.RenderS050();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "Read error");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+    }
+
+    TEST(StatesRendererTest, RenderS050RendersNoHighscores)
+    {
+        StatesRendererFixture fixture;
+        fixture.commands.SetHighscoresStatus(
+            M20::Applications::EApplicationId::Pong,
+            M20::Games::EHighscoresStatus::Loaded);
+        fixture.states.GetHighscoresStates().Enter(
+            M20::Applications::EApplicationId::Pong);
+        fixture.renderer.RenderS050();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "No highscores");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+    }
+
+    TEST(StatesRendererTest, RenderS050FormatsNamesAndScores)
+    {
+        StatesRendererFixture fixture;
+        auto& highscores = fixture.commands.Highscores(
+            M20::Applications::EApplicationId::Pong);
+        highscores.Insert("ABC", 12345);
+        highscores.Insert("LONGNAME", 999'999'999);
+        fixture.commands.SetHighscoresStatus(
+            M20::Applications::EApplicationId::Pong,
+            M20::Games::EHighscoresStatus::Loaded);
+        fixture.states.GetHighscoresStates().Enter(
+            M20::Applications::EApplicationId::Pong);
+        fixture.renderer.RenderS050();
+
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 2U);
+        EXPECT_EQ(items[0], "LONGNAME:999999999");
+        EXPECT_EQ(items[1], "ABC     :    12345");
+    }
+
+    TEST(StatesRendererTest, RenderS903ShowsInitialsCursorAndScore)
+    {
+        StatesRendererFixture fixture;
+        fixture.states.GetPlayerIdStates().Enter(
+            M20::Applications::EApplicationId::Pong, 12345);
+        fixture.renderer.RenderS903();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Enter initials");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "AAA");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "^  ");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(3), "Score: 12345");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+
+        fixture.states.GetPlayerIdStates().OnJoystickRight();
+        fixture.renderer.RenderS903();
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(2), " ^ ");
     }
 
     TEST(StatesRendererTest, RenderDefaultRendersNotImplemented)

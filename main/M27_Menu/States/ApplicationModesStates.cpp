@@ -267,9 +267,11 @@ namespace M27::States
         break;
 
         case EApplicationMode::Highscores:
-            // NOSONAR TODO highscores
-            // _selectedHighscoreIndex = 0;
-            // SetState(States::EState::S050_Highscores);
+            _states.ShowHighscores();
+            break;
+
+        case EApplicationMode::ResetHighscores:
+            _states.ResetHighscores();
             break;
 
         default:

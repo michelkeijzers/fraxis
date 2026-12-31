@@ -18,11 +18,19 @@ namespace M20::Games
 
         Highscore();
 
+        Highscore(
+            std::string_view name,
+            uint32_t score);
+
         ~Highscore() = default;
 
-        std::string_view GetName() const;
+        void Set(
+            std::string_view name,
+            uint32_t score);
 
-        uint32_t GetScore() const;
+        [[nodiscard]] std::string_view GetName() const;
+
+        [[nodiscard]] uint32_t GetScore() const;
 
     private:
         std::array<char, MAX_NAME_LENGTH> _name;
@@ -30,13 +38,3 @@ namespace M20::Games
         uint32_t _score;
     };
 } // namespace M20::Games
-
-// TODO
-// void Highscore::Set(
-//    std::string_view name,
-//    uint32_t score)
-//{
-//    _stringUtilities.CopyToBuffer(name, _name.data(), MAX_NAME_LENGTH);
-//    _score = score;
-//}
-//

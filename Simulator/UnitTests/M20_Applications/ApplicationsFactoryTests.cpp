@@ -27,7 +27,8 @@ namespace M20::ApplicationsFactoryTests
             arena,
             fixture.randomService,
             fixture.assertion,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         EXPECT_EQ(result.application, nullptr);
         EXPECT_EQ(result.destroyFunction, nullptr);
@@ -44,7 +45,8 @@ namespace M20::ApplicationsFactoryTests
             arena,
             fixture.randomService,
             fixture.assertion,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         ASSERT_NE(result.application, nullptr);
         EXPECT_NE(dynamic_cast<M21::Pong::Pong*>(result.application), nullptr);
@@ -69,7 +71,8 @@ namespace M20::ApplicationsFactoryTests
             arena,
             fixture.randomService,
             fixture.assertion,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         ASSERT_NE(result.application, nullptr);
         EXPECT_NE(
@@ -98,7 +101,8 @@ namespace M20::ApplicationsFactoryTests
                 arena,
                 fixture.randomService,
                 assertion,
-                fixture.strings)),
+                fixture.strings,
+                fixture.highscoresRepository)),
             std::runtime_error);
         EXPECT_EQ(assertion.failCalls, 1);
     }

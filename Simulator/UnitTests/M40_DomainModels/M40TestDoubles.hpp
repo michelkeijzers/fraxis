@@ -260,6 +260,8 @@ namespace M40::UnitTests
     class TestMicroSdCardDeviceModel : public M50::SpiService::IMicroSdCardDeviceModel
     {
     public:
+        [[nodiscard]] bool IsMounted() const override { return mounted; }
+
         [[nodiscard]] uint8_t GetSpiPort() const override { return spiPort; }
 
         void SetSpiPort(uint8_t value) override { spiPort = value; }
@@ -267,6 +269,22 @@ namespace M40::UnitTests
         [[nodiscard]] uint8_t GetCsPin() const override { return csPin; }
 
         void SetCsPin(uint8_t value) override { csPin = value; }
+
+        [[nodiscard]] uint8_t GetMosiPin() const override { return mosiPin; }
+
+        void SetMosiPin(uint8_t value) override { mosiPin = value; }
+
+        [[nodiscard]] uint8_t GetMisoPin() const override { return misoPin; }
+
+        void SetMisoPin(uint8_t value) override { misoPin = value; }
+
+        [[nodiscard]] uint8_t GetSclkPin() const override { return sclkPin; }
+
+        void SetSclkPin(uint8_t value) override { sclkPin = value; }
+
+        [[nodiscard]] uint32_t GetFrequency() const override { return frequency; }
+
+        void SetFrequency(uint32_t value) override { frequency = value; }
 
         bool OpenFile(std::string_view filePath) override
         {
@@ -329,8 +347,13 @@ namespace M40::UnitTests
             return listFilesResult;
         }
 
+        bool mounted = true;
         uint8_t spiPort = 0;
         uint8_t csPin = 0;
+        uint8_t mosiPin = 0;
+        uint8_t misoPin = 0;
+        uint8_t sclkPin = 0;
+        uint32_t frequency = 0;
         bool openFileResult = false;
         bool closeFileResult = false;
         bool readFileResult = false;

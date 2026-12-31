@@ -58,6 +58,11 @@ namespace M27::RendererTests
             ++renderS050Calls;
         }
 
+        void RenderS903() override
+        {
+            ++renderS903Calls;
+        }
+
         void RenderDefault() override
         {
             ++renderDefaultCalls;
@@ -107,6 +112,7 @@ namespace M27::RendererTests
         int renderS030Calls = 0;
         int renderS040Calls = 0;
         int renderS050Calls = 0;
+        int renderS903Calls = 0;
         int renderDefaultCalls = 0;
     };
 

@@ -6,6 +6,7 @@
 #pragma once
 
 #include "ApplicationsManager.hpp"
+#include "Games/HighscoresRepository.hpp"
 #include "Nvs/NvsApplicationsInfo.hpp"
 #include "Nvs/NvsSettings.hpp"
 #include "Queues/I2cInputQueueReader.hpp"
@@ -148,11 +149,13 @@ namespace M20
 
         M30::Spi::SpiInputQueue& _spiInputQueue;
 
-        M20::Queues::SpiInputQueueReader _spiInputQueueReader;
-
         M30::Spi::SpiOutputQueue& _spiOutputQueue;
 
         M20::Queues::SpiOutputQueueWriter _spiOutputQueueWriter;
+
+        M20::Games::HighscoresRepository _highscoresRepository;
+
+        M20::Queues::SpiInputQueueReader _spiInputQueueReader;
 
         M30::LedStrips::LedStripsQueue& _ledStripsQueue;
 

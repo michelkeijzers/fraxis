@@ -35,6 +35,11 @@ namespace M20::Applications
         return _randomService;
     }
 
+    std::optional<uint32_t> Application::GetPendingHighscore() const
+    {
+        return std::nullopt;
+    }
+
     Send& Application::GetSend()
     {
         return _send;

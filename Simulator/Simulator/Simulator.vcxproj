@@ -204,6 +204,10 @@
     <ClInclude Include="..\..\main\M20_Applications\Games\Game.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscore.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Games\Highscores.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresFormat.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresRepository.hpp" />
+    <ClInclude Include="..\..\main\M20_Applications\Games\HighscoresSerializer.hpp" />
+    <ClInclude Include="..\..\main\M30_Messages\Spi\SpiFileStatus.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IApplicationCommands.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\IEventListener.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.hpp" />
@@ -236,6 +240,7 @@
     <ClInclude Include="..\..\main\M27_Menu\States\ApplicationModesStates.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\States\HighscoresStates.hpp" />
+    <ClInclude Include="..\..\main\M27_Menu\States\PlayerIdStates.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\States\SettingsStates.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\States\States.hpp" />
     <ClInclude Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.hpp" />
@@ -485,6 +490,8 @@
     <ClCompile Include="..\..\main\M20_Applications\Games\Game.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscore.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Games\Highscores.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Games\HighscoresRepository.cpp" />
+    <ClCompile Include="..\..\main\M20_Applications\Games\HighscoresSerializer.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\IEventListener.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Inputs\ButtonStateMachine.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Inputs\InputManager.cpp" />
@@ -512,6 +519,7 @@
     <ClCompile Include="..\..\main\M27_Menu\States\ApplicationModesStates.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp" />
+    <ClCompile Include="..\..\main\M27_Menu\States\PlayerIdStates.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\States\States.cpp" />
     <ClCompile Include="..\..\main\M30_Messages\Diagnostics\DiagnosticsQueue.cpp" />

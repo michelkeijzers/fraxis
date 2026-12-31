@@ -14,7 +14,7 @@
 
 namespace M50::MicroSdCardTests
 {
-    TEST(MicroSdCardDeviceModelTest, StoresConfigurationAndModelsFileOperations)
+    TEST(MicroSdCardDeviceModelTest, StoresConfigurationAndPins)
     {
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
@@ -24,32 +24,102 @@ namespace M50::MicroSdCardTests
 
         EXPECT_EQ(model.GetSpiPort(), 0);
         EXPECT_EQ(model.GetCsPin(), 0);
+        EXPECT_EQ(model.GetMosiPin(), 0);
+        EXPECT_EQ(model.GetMisoPin(), 0);
+        EXPECT_EQ(model.GetSclkPin(), 0);
+        EXPECT_EQ(model.GetFrequency(), 0U);
         model.SetSpiPort(2);
         model.SetCsPin(15);
-        implementation.Initialize();
+        model.SetMosiPin(11);
+        model.SetMisoPin(13);
+        model.SetSclkPin(12);
+        model.SetFrequency(1'000'000);
         EXPECT_EQ(model.GetSpiPort(), 2);
         EXPECT_EQ(model.GetCsPin(), 15);
+        EXPECT_EQ(model.GetMosiPin(), 11);
+        EXPECT_EQ(model.GetMisoPin(), 13);
+        EXPECT_EQ(model.GetSclkPin(), 12);
+        EXPECT_EQ(model.GetFrequency(), 1'000'000U);
+    }
 
-        EXPECT_TRUE(model.OpenFile("/logs/session.bin"));
-        std::array<uint8_t, 4> buffer{ 1, 2, 3, 4 };
-        size_t bytesRead = 42;
-        EXPECT_FALSE(model.ReadFile(buffer.data(), buffer.size(), &bytesRead));
-        EXPECT_EQ(bytesRead, 0U);
-        EXPECT_FALSE(model.ReadFile(buffer.data(), buffer.size(), nullptr));
+    TEST(MicroSdCardDeviceModelTest, WritesReadsSeeksAndDeletesFiles)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::SpiService::MicroSdCardDeviceModel implementation{ assertion, log, strings };
+        M50::SpiService::IMicroSdCardDeviceModel& model = implementation;
 
+        implementation.Initialize();
+        EXPECT_TRUE(model.IsMounted());
+        (void)model.DeleteFile("/apps/unit_test.bin");
+
+        EXPECT_TRUE(model.OpenFile("/apps/unit_test.bin"));
+        const std::array<uint8_t, 4> writtenData{ 1, 2, 3, 4 };
         size_t bytesWritten = 0;
-        EXPECT_TRUE(model.WriteFile(buffer.data(), buffer.size(), &bytesWritten));
-        EXPECT_EQ(bytesWritten, buffer.size());
-        EXPECT_TRUE(model.WriteFile(buffer.data(), 3, nullptr));
-        EXPECT_TRUE(model.SeekFile(12, 0));
-        EXPECT_EQ(model.GetFileSize(), 0U);
-        EXPECT_FALSE(model.FileExists("/logs/session.bin"));
-        EXPECT_FALSE(model.DeleteFile("/logs/session.bin"));
-
-        std::vector<std::string> paths{ "stale entry" };
-        EXPECT_TRUE(model.ListFiles(paths));
-        EXPECT_TRUE(paths.empty());
+        EXPECT_TRUE(model.WriteFile(writtenData.data(), writtenData.size(), &bytesWritten));
+        EXPECT_EQ(bytesWritten, writtenData.size());
+        EXPECT_EQ(model.GetFileSize(), writtenData.size());
         EXPECT_TRUE(model.CloseFile());
+
+        EXPECT_TRUE(model.FileExists("/apps/unit_test.bin"));
+
+        EXPECT_TRUE(model.OpenFile("/apps/unit_test.bin"));
+        std::array<uint8_t, 4> readData{};
+        size_t bytesRead = 0;
+        EXPECT_TRUE(model.ReadFile(readData.data(), readData.size(), &bytesRead));
+        EXPECT_EQ(bytesRead, readData.size());
+        EXPECT_EQ(readData, writtenData);
+
+        EXPECT_TRUE(model.SeekFile(2, 0));
+        std::array<uint8_t, 2> tail{};
+        EXPECT_TRUE(model.ReadFile(tail.data(), tail.size(), &bytesRead));
+        EXPECT_EQ(bytesRead, 2U);
+        EXPECT_EQ(tail[0], 3);
+        EXPECT_EQ(tail[1], 4);
+        EXPECT_TRUE(model.CloseFile());
+
+        EXPECT_TRUE(model.DeleteFile("/apps/unit_test.bin"));
+        EXPECT_FALSE(model.FileExists("/apps/unit_test.bin"));
+    }
+
+    TEST(MicroSdCardDeviceModelTest, OpenCreatesMissingFileAndDeleteFailsWhenMissing)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::SpiService::MicroSdCardDeviceModel implementation{ assertion, log, strings };
+        M50::SpiService::IMicroSdCardDeviceModel& model = implementation;
+        implementation.Initialize();
+        (void)model.DeleteFile("/apps/unit_created.bin");
+
+        EXPECT_TRUE(model.OpenFile("/apps/unit_created.bin"));
+        EXPECT_TRUE(model.CloseFile());
+        EXPECT_TRUE(model.FileExists("/apps/unit_created.bin"));
+        EXPECT_TRUE(model.DeleteFile("/apps/unit_created.bin"));
+        EXPECT_FALSE(model.DeleteFile("/apps/unit_created.bin"));
+        EXPECT_FALSE(model.FileExists("/apps/unit_created.bin"));
+    }
+
+    TEST(MicroSdCardDeviceModelTest, ReadWriteAndSeekFailWithoutOpenFile)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::SpiService::MicroSdCardDeviceModel implementation{ assertion, log, strings };
+        M50::SpiService::IMicroSdCardDeviceModel& model = implementation;
+        implementation.Initialize();
+
+        std::array<uint8_t, 2> buffer{};
+        size_t bytes = 42;
+        EXPECT_FALSE(model.ReadFile(buffer.data(), buffer.size(), &bytes));
+        EXPECT_EQ(bytes, 0U);
+        EXPECT_FALSE(model.ReadFile(buffer.data(), buffer.size(), nullptr));
+        bytes = 42;
+        EXPECT_FALSE(model.WriteFile(buffer.data(), buffer.size(), &bytes));
+        EXPECT_EQ(bytes, 0U);
+        EXPECT_FALSE(model.SeekFile(0, 0));
+        EXPECT_EQ(model.GetFileSize(), 0U);
     }
 
     TEST(MicroSdCardDeviceModelTest, RejectsFileChangesBeforeInitialization)
@@ -65,7 +135,7 @@ namespace M50::MicroSdCardTests
         EXPECT_DEATH(model.CloseFile(), ".*");
     }
 
-    TEST(MicroSdCardDeviceModelTest, InitializeMarksInitialized)
+    TEST(MicroSdCardDeviceModelTest, InitializeMarksInitializedAndMounted)
     {
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
@@ -74,7 +144,9 @@ namespace M50::MicroSdCardTests
             assertion, log, strings };
 
         EXPECT_FALSE(implementation.IsInitialized());
+        EXPECT_FALSE(implementation.IsMounted());
         implementation.Initialize();
         EXPECT_TRUE(implementation.IsInitialized());
+        EXPECT_TRUE(implementation.IsMounted());
     }
 }

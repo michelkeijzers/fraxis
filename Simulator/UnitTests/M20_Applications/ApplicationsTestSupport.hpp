@@ -295,6 +295,7 @@ namespace M20::UnitTests
                 applicationsInfo);
             manager.SetQueueWriters(sendFixture.queueWriters);
             manager.SetNvsApplicationsInfo(applicationsInfo);
+            manager.SetHighscoresRepository(sendFixture.highscoresRepository);
         }
 
         SendFixture sendFixture;
