@@ -211,6 +211,8 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Inmp1441\Inmp1441DeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp" />
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.cpp" />
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp" />
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp" />
     <ClCompile Include="M20_Applications\ApplicationArenaTests.cpp" />
     <ClCompile Include="M20_Applications\ApplicationsManagerTests.cpp" />
@@ -786,6 +788,8 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp" />
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.hpp" />
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="M10_Composition">

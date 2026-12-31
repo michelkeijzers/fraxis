@@ -301,7 +301,7 @@ The task info storage is sized from `ETaskId` (10 entries). An assert error is r
 | `#` | 1 | Start marker, 0x23 |
 | `<type>` | 1 | One letter: `T`, `U`, `K`, `M`, `Q`, `S` or `Y`, see below |
 | `|` | 1 | Separator |
-| `<context>` | 3 | Short task name, or `SYS` / `APP`, see below |
+| `<context>` | 3 or 4 | Short task name, or `SYS` / `APP`, see below |
 | `|` | 1 | Separator |
 | `<timeMs>` | 1 to 10 | Decimal milliseconds since boot, no leading zeros |
 | `|` | 1 | Separator |

@@ -178,6 +178,31 @@ The script [scripts/start_diagnostics_split.ps1](../../../scripts/start_diagnost
 
 com0com and hub4com are Windows tools. On other systems, use another serial port splitter.
 
+## PC monitor core (M78)
+
+The PC monitor core is in `main/M78_DiagnosticsMonitor` and is pure C++, so it runs in the host unit tests.
+
+- `DiagnosticsLineParser` checks the line prefix, type letter, context length (3 or 4 characters), CRC and field count. Lines without `#` are console text. Lines that start with `#` but fail the check are counted as invalid and do not change the model.
+- `DiagnosticsModel` reads bytes with `Feed`, splits on `\n` and handles `T`, `U`, `K`, `M`, `Q`, `S` and `Y` lines. It keeps the system facts, task facts, current values and bounded histories for graphs.
+- `T` and `U` lines become one log entry when the text is complete. Console text between the parts does not drop an open text. Another valid diagnostics line drops it.
+- Stack usage is `(stackTotal - freeBytes) / stackTotal`. The `K` line sends the lowest free stack since boot, so the graph shows the worst case. Queue fill is `filled / capacity`. Heap data is kept in bytes. A heap percentage is calculated when the system fact `heapTotal` is present.
+- Default warnings: stack usage at or above 80%, queue fill at or above 80%, and free heap below 10% of `heapTotal`. Errors: stack free bytes 0 or stack usage 100%, queue full or dropped messages, heap free 0, and log entries with level error or critical. An alert is added when a level changes to warning or error.
+- A reset clears system facts, tasks, queues, memory, application data and histories. It is detected when the device time drops more than 1000 ms. Logs and alerts stay. A resend of `Y` facts with a current time keeps the histories.
+- Thresholds, history length and the maximum number of log and alert entries can be set when the model is created. `GetThresholds` returns the thresholds that the model uses.
+
+The parser and model have host unit tests in `UnitTests/M78_DiagnosticsMonitor`.
+
+## PC monitor application
+
+The first PC monitor application is the Win32/GDI project `Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj` in `Simulator/Simulator.slnx`. Build and start the `DiagnosticsMonitor` project from Visual Studio.
+
+- Enter a COM port name, for example `COM5` or the own-app virtual port from the splitter example (`COM13`), and click **Connect**. The app opens the port with 921600 baud, 8 data bits, no parity, 1 stop bit and no flow control. DTR and RTS are off.
+- A background thread reads bytes from the port. The window timer (10 Hz) feeds the bytes to `DiagnosticsModel` and draws the latest values from a memory bitmap.
+- The window shows system facts, tasks, queues, memory, the active application, alerts and log entries. Log and alert lists show the newest entries first. Warning and error values use an orange or red color.
+- When a connection is opened, the app sends `#Y` followed by a newline to ask for the boot facts again. This also works when the ESP32 already runs. Use the **Send #Y** button to ask again. After a detected device reset, the app sends `#Y` again automatically. Without boot facts, stack percentages, queue capacities and heap percentage show `--` or `n/a`. Without the system fact `heapTotal`, heap usage shows `n/a` and heap values stay in bytes.
+- Three line graphs show the latest histories over time in the right column: stack usage per task, queue fill per queue, and heap usage (or free heap bytes without the `heapTotal` fact). All series of one metric share one time axis. The line is blue below the warning level, orange from the warning level and red from the error level. Dotted lines mark the warning and error levels.
+- Recording, CSV export and filters come in later steps.
+
 ## See also
 
 - [RTOS](Rtos.md)

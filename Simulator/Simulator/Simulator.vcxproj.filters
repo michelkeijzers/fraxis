@@ -631,6 +631,12 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp">
       <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.cpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp">
       <Filter>main\M90_Utilities\Math</Filter>
     </ClCompile>
@@ -1474,6 +1480,12 @@
       <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h" />

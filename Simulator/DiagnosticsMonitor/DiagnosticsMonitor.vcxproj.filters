@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MonitorWindow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SerialPort.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.cpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.cpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MonitorWindow.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SerialPort.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsLineParser.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsModel.hpp">
+      <Filter>main\M78_DiagnosticsMonitor</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{a1c3e5f7-2b4d-4f6a-8c0e-1d3b5a7c9e2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{b2d4f6a8-3c5e-4a7b-9d1f-2e4c6b8d0a3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M78_DiagnosticsMonitor">
+      <UniqueIdentifier>{8d2f6b7a-4c1e-4f5a-9b3d-2e6c7a8f1b40}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
