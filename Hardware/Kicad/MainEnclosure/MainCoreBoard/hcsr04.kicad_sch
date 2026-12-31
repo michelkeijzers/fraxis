@@ -1268,24 +1268,6 @@
 			)
 			(symbol "10k_4x0603_Array_3_1"
 				(pin passive line
-					(at -2.54 0 0)
-					(length 1.016)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
 					(at 2.54 0 180)
 					(length 1.016)
 					(name ""
@@ -1303,8 +1285,6 @@
 						)
 					)
 				)
-			)
-			(symbol "10k_4x0603_Array_4_1"
 				(pin passive line
 					(at -2.54 0 0)
 					(length 1.016)
@@ -1315,7 +1295,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1323,6 +1303,8 @@
 						)
 					)
 				)
+			)
+			(symbol "10k_4x0603_Array_4_1"
 				(pin passive line
 					(at 2.54 0 180)
 					(length 1.016)
@@ -1334,6 +1316,24 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)

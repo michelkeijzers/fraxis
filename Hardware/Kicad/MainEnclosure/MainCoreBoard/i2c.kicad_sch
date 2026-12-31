@@ -1676,7 +1676,7 @@
 	)
 	(hierarchical_label "P2_JOYSTICK_LEFT_MCP"
 		(shape input)
-		(at 83.82 48.26 0)
+		(at 83.82 45.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1687,7 +1687,7 @@
 	)
 	(hierarchical_label "P2_JOYSTICK_RIGHT_MCP"
 		(shape input)
-		(at 71.12 45.72 180)
+		(at 71.12 48.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1709,12 +1709,12 @@
 	)
 	(hierarchical_label "P2_JOYSTICK_BUTTON_MCP"
 		(shape input)
-		(at 71.12 55.88 180)
+		(at 83.82 48.26 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "2d5103f9-87d9-48d2-8dac-3f09ab5c9462")
 	)
@@ -1742,7 +1742,7 @@
 	)
 	(hierarchical_label "PLAY_PAUSE_LED"
 		(shape input)
-		(at 71.12 50.8 180)
+		(at 71.12 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1753,7 +1753,7 @@
 	)
 	(hierarchical_label "P1_JOYSTICK_BUTTON_MCP"
 		(shape input)
-		(at 83.82 63.5 0)
+		(at 83.82 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1764,23 +1764,23 @@
 	)
 	(hierarchical_label "SETTINGS_LED"
 		(shape input)
-		(at 83.82 50.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5824366a-a315-499a-9a9d-05b4021474f3")
-	)
-	(hierarchical_label "SELECT_LED"
-		(shape input)
 		(at 71.12 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
+		)
+		(uuid "5824366a-a315-499a-9a9d-05b4021474f3")
+	)
+	(hierarchical_label "SELECT_LED"
+		(shape input)
+		(at 83.82 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
 		)
 		(uuid "5e988ddd-2ea9-458c-8b5d-88fb74af9592")
 	)
@@ -1808,18 +1808,18 @@
 	)
 	(hierarchical_label "P2_JOYSTICK_DOWN_MCP"
 		(shape input)
-		(at 83.82 45.72 0)
+		(at 71.12 45.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "70800bff-fb8f-48bc-aaa2-3abff246aca4")
 	)
 	(hierarchical_label "P2_LED"
 		(shape input)
-		(at 71.12 53.34 180)
+		(at 71.12 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1830,7 +1830,7 @@
 	)
 	(hierarchical_label "P1_JOYSTICK_UP_MCP"
 		(shape input)
-		(at 83.82 53.34 0)
+		(at 83.82 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1863,7 +1863,7 @@
 	)
 	(hierarchical_label "P1_JOYSTICK_LEFT_MCP"
 		(shape input)
-		(at 83.82 60.96 0)
+		(at 83.82 58.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1918,7 +1918,7 @@
 	)
 	(hierarchical_label "P1_JOYSTICK_RIGHT_MCP"
 		(shape input)
-		(at 83.82 55.88 0)
+		(at 83.82 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1929,7 +1929,7 @@
 	)
 	(hierarchical_label "P1_JOYSTICK_DOWN_MCP"
 		(shape input)
-		(at 83.82 58.42 0)
+		(at 83.82 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1940,7 +1940,7 @@
 	)
 	(hierarchical_label "P2_JOYSTICK_UP_MCP"
 		(shape input)
-		(at 71.12 48.26 180)
+		(at 71.12 50.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1962,7 +1962,7 @@
 	)
 	(hierarchical_label "SYSTEM_BUTTON_MCP"
 		(shape input)
-		(at 71.12 58.42 180)
+		(at 71.12 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
