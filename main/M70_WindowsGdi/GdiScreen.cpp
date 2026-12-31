@@ -57,10 +57,10 @@ namespace M70
     const int LED_STRIPS_X = DEVICE_X + 20;
     const int LED_STRIPS_Y = DEVICE_Y + 70;
 
-    const int LED_MATRIX_PLAYER_1_X = DEVICE_X + 110;
-    const int LED_MATRIX_PLAYER_1_Y = DEVICE_Y + 180;
-    const int LED_MATRIX_PLAYER_2_X = DEVICE_X + 300;
-    const int LED_MATRIX_PLAYER_2_Y = DEVICE_Y + 180;
+    const int LED_MATRIX_PLAYER_1_X = DEVICE_X + 160;
+    const int LED_MATRIX_PLAYER_1_Y = DEVICE_Y + 190;
+    const int LED_MATRIX_PLAYER_2_X = DEVICE_X + 340;
+    const int LED_MATRIX_PLAYER_2_Y = DEVICE_Y + 190;
 
     GdiScreen::GdiScreen(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
