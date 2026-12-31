@@ -79,7 +79,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(property "ki_fp_filters" "Connector*:*_1x??_* EdgePad*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -455,7 +455,7 @@
 					)
 				)
 			)
-			(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
+			(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 				(at 2.54 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2514,7 +2514,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 72.39 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -4633,7 +4633,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 71.12 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -5115,7 +5115,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 161.29 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -6084,7 +6084,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 161.29 203.2 0)
 			(hide yes)
 			(show_name no)
