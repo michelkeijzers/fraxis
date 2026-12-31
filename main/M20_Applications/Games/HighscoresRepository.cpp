@@ -382,6 +382,14 @@ if ((_pendingRequestId == NO_REQUEST) ||
             return;
         }
 
+        if (message.bytesUsed > message.data.size())
+        {
+            _statuses[index] = EHighscoresStatus::Error;
+            _pendingRequestId = NO_REQUEST;
+            _readLength = 0;
+            return;
+        }
+
         const size_t available = _readBuffer.size() - _readLength;
         const size_t copyLength = std::min<size_t>(message.bytesUsed, available);
         for (size_t dataIndex = 0; dataIndex < copyLength; dataIndex++)

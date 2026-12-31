@@ -113,7 +113,7 @@ namespace M20::Settings
         definition.name = name;
         definition.type = ESettingType::String;
         definition.defaultString = defaultValue;
-        definition.maxLength = std::min(maximumLength, MAX_STRING_LENGTH);
+        definition.maxLength = (std::min)(maximumLength, MAX_STRING_LENGTH);
         return definition;
     }
 
@@ -279,7 +279,7 @@ namespace M20::Settings
         void SetString(std::string_view value)
         {
             const size_t maximum = GetMaximumStringLength();
-            const size_t length = std::min(value.size(), maximum);
+            const size_t length = (std::min)(value.size(), maximum);
             _string.fill(0);
             for (size_t index = 0; index < length; index++)
             {

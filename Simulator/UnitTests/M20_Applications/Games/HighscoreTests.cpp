@@ -1055,8 +1055,34 @@ namespace M20::GamesTests
         status.requestId = requestId;
         status.status = M30::Spi::EFileStatus::Ok;
         repository.OnFileStatus(status);
-        repository.OnFileDataChunk(
-            MakeChunk(requestId, buffer.data(), length, true));
+
+        size_t readOffset = 0;
+        size_t sentIndex = 1;
+        uint8_t currentRequestId = requestId;
+        while (readOffset < length)
+        {
+            const size_t chunkLength = std::min<size_t>(
+                length - readOffset,
+                M20::Settings::ApplicationFileFormat::SPI_CHUNK_SIZE);
+            const bool lastChunk = (readOffset + chunkLength) >= length;
+            repository.OnFileDataChunk(MakeChunk(currentRequestId,
+                buffer.data() + readOffset,
+                static_cast<uint16_t>(chunkLength),
+                lastChunk));
+            readOffset += chunkLength;
+            if (!lastChunk)
+            {
+                ASSERT_LT(sentIndex, fixture.spiOutputMessages.sent.size());
+                const auto& request =
+                    fixture.spiOutputMessages.sent[sentIndex];
+                EXPECT_TRUE(request.type ==
+                    M30::Spi::SpiOutputQueue::Message::EType::Read);
+                currentRequestId = request.requestId;
+                ++sentIndex;
+                status.requestId = currentRequestId;
+                repository.OnFileStatus(status);
+            }
+        }
 
         EXPECT_TRUE(repository.GetStatus(EApplicationId::Pong) ==
             M20::Games::EHighscoresStatus::Loaded);

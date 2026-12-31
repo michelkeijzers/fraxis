@@ -221,6 +221,9 @@
     <ClCompile Include="..\..\main\M27_Menu\States\PlayerIdStates.cpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M27_Menu\States\SettingsMenuStates.cpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M27_Menu\States\SettingsStates.cpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClCompile>
@@ -885,6 +888,9 @@
       <Filter>main\M27_Menu\States</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M27_Menu\States\PlayerIdStates.hpp">
+      <Filter>main\M27_Menu\States</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M27_Menu\States\SettingsMenuStates.hpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M27_Menu\States\SettingsStates.hpp">
