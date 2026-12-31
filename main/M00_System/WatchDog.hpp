@@ -69,6 +69,12 @@ namespace M00
             uint32_t dropped;
         };
 
+        struct TaskQueueInfo
+        {
+            const char* queueName;
+            uint16_t capacity;
+        };
+
         WatchDog(
             DiagnosticsManager& diagnosticsManager,
             M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
@@ -111,6 +117,15 @@ namespace M00
             std::string_view appName,
             M30::Types::EApplicationState state);
 
+        void RegisterTaskInfo(
+            M30::Types::ETaskId taskId,
+            uint8_t priority,
+            uint8_t core,
+            uint16_t stackTotal,
+            std::span<const TaskQueueInfo> queues);
+
+        void SendRegisteredTaskInfo();
+
         void OnHeartBeat(
             M30::Types::ETaskId taskId, 
             std::chrono::microseconds timeStamp);
@@ -118,6 +133,26 @@ namespace M00
         void CheckTimeouts();
 
     private:
+        static constexpr std::size_t MAX_TASK_INFO_COUNT = 8u;
+
+        static constexpr std::size_t MAX_TASK_QUEUE_COUNT = 4u;
+
+        struct RegisteredTaskQueue
+        {
+            std::array<char, 5> queueName{};
+            uint16_t capacity = 0;
+        };
+
+        struct RegisteredTaskInfo
+        {
+            M30::Types::ETaskId taskId = M30::Types::ETaskId::System;
+            uint8_t priority = 0;
+            uint8_t core = 0;
+            uint16_t stackTotal = 0;
+            uint8_t queueCount = 0;
+            std::array<RegisteredTaskQueue, MAX_TASK_QUEUE_COUNT> queues{};
+        };
+
         void ReportTimeout(
             M30::Types::ETaskId taskId,
             std::chrono::microseconds currentTime,
@@ -176,5 +211,9 @@ namespace M00
         bool _sevenSegmentsDisplaysTaskTimeoutReported;
 
         bool _spiTaskTimeoutReported;
+
+        std::array<RegisteredTaskInfo, MAX_TASK_INFO_COUNT> _registeredTaskInfos{};
+
+        uint8_t _registeredTaskInfoCount = 0;
     };
 }

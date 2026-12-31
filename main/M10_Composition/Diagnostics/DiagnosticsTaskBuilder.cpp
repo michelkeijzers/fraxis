@@ -97,5 +97,16 @@ namespace M10::Diagnostics
                 TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            {
+                "DIAG",
+                static_cast<uint16_t>(
+                    M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH)
+            }
+        };
+        context.GetWatchDog().RegisterTaskInfo(
+            M30::Types::ETaskId::DiagnosticsTask,
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
     }
 } // namespace M10::Diagnostics

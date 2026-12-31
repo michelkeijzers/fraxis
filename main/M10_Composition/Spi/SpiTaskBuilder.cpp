@@ -7,6 +7,7 @@
 #include "../../M00_System/DeviceSettings.hpp"
 using M00::DeviceSettings;
 #include "../../M00_System/Tasks/SpiTask.hpp"
+#include "../../M00_System/WatchDog.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
@@ -115,5 +116,16 @@ namespace M10::Spi
                 TASK_CORE, &(context.GetTask()));
 
         context.GetTask().SetRtosTask(std::move(rtosTask));
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            {
+                "SPIO",
+                static_cast<uint16_t>(
+                    M30::Spi::SpiOutputQueue::MESSAGE_QUEUE_LENGTH)
+            }
+        };
+        watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::SpiTask,
+            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE, queues);
     }
 } // namespace M10::Spi

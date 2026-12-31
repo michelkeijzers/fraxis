@@ -496,6 +496,41 @@ namespace
         CHECK_EQ(fixture.rtosQueue.sent.back().applicationData.timeInStateMs, 0u);
     }
 
+    TEST(M00WatchDog, SendRegisteredTaskInfoWritesTaskFactsWithCurrentTime)
+    {
+        WatchDogFixture fixture;
+        fixture.time.now = microseconds{ 123'000 };
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "I2CI", 25 },
+            { "SPII", 25 }
+        };
+
+        fixture.watchDog.RegisterTaskInfo(
+            ETaskId::ApplicationsTask, 3, 1, 16384, queues);
+        CHECK(fixture.rtosQueue.sent.empty());
+        fixture.watchDog.SendRegisteredTaskInfo();
+
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 5u);
+        const std::pair<std::string, std::string> expected[] =
+        {
+            { "priority", "3" },
+            { "core", "1" },
+            { "stackTotal", "16384" },
+            { "queue", "I2CI,25" },
+            { "queue", "SPII,25" }
+        };
+        for (std::size_t index = 0u; index < 5u; ++index)
+        {
+            const auto& message = fixture.rtosQueue.sent[index];
+            CHECK(message.type == M30::Diagnostics::DiagnosticsQueue::Message::EType::Info);
+            CHECK(message.info.header.taskId == ETaskId::ApplicationsTask);
+            CHECK(message.info.header.timeStamp == microseconds{ 123'000 });
+            CHECK(std::string(message.info.key.data()) == expected[index].first);
+            CHECK(std::string(message.info.value.data()) == expected[index].second);
+        }
+    }
+
     TEST(M00WatchDog, SendStackDataReachesUartAsKLine)
     {
         WatchDogFixture fixture;

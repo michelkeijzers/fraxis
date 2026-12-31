@@ -84,8 +84,8 @@ Each diagnostics message is one printable text line. Console text and diagnostic
 #<type>|<context>|<timeMs>|<fields>*<CRC>\n
 ```
 
-- `<type>` is one letter: `T` text (whole text or first part), `U` text continued, `K` stack data, `M` memory data, `Q` queue data, `S` application status, `Y` system info.
-- `<context>` is the short name of the source: `SYS`, `WIN`, `APP`, `DIAG`, `I2C`, `LED`, `BUZ`, `SEG`, `SPI` or `I2S`. Memory data and system info use `SYS`. Application status uses `APP`.
+- `<type>` is one letter: `T` text (whole text or first part), `U` text continued, `K` stack data, `M` memory data, `Q` queue data, `S` application status, `Y` info (system or task).
+- `<context>` is the short name of the source: `SYS`, `WIN`, `APP`, `DIAG`, `I2C`, `LED`, `BUZ`, `SEG`, `SPI` or `I2S`. Memory data and system info use `SYS`. Application status uses `APP`. Task info uses the short task name.
 - `<timeMs>` is decimal milliseconds since boot.
 - `*<CRC>` is `*` plus 2 uppercase hex digits: CRC-8, polynomial 0x07, start value 0x00, over all bytes from `#` up to before `*`.
 - The line ends with `\n`. All bytes are printable ASCII.
@@ -98,7 +98,7 @@ Each diagnostics message is one printable text line. Console text and diagnostic
 | `M` | Memory data | heapFree, heapMinFree, largestFreeBlock |
 | `Q` | Queue data | queueName, filled, capacity, dropped |
 | `S` | Application status | appName, state, timeInStateMs |
-| `Y` | System info | key=value |
+| `Y` | Info (system or task) | key=value |
 
 Rules:
 

@@ -201,6 +201,8 @@ class DiagnosticsQueueWriter #lightgrey
         Types::ETaskId taskId, \n uint64_t timeStamp, \n string queueName, \n uint16_t filled, \n uint16_t capacity, \n uint32_t dropped)
     + void SendLogEntry(
         Types::ETaskId taskId, \n uint64_t timeStamp, \n Types::ELogLevel logLevel, \n const char* text)
+    + void SendInfo(
+        Types::ETaskId taskId, \n uint64_t timeStamp, \n string key, \n string value)
     - DiagnosticsQueue& GetDiagnosticsQueue()
 }
 
@@ -232,6 +234,8 @@ class WatchDog #lightgrey
     + void SendStackData(Types::ETaskId taskId, uint32_t freeBytes)
     + void SendQueueData(Types::ETaskId taskId, span<const QueueData> queues)
     + void SendApplicationData(string appName, EApplicationState state)
+    + void RegisterTaskInfo(Types::ETaskId taskId, uint8_t priority, uint8_t core, uint16_t stackTotal, span<const TaskQueueInfo> queues)
+    + void SendRegisteredTaskInfo()
     + void CheckTimeouts()
     - uint64_t _lastApplicationsTaskHeartBeatTimeStamp
     - uint64_t _lastI2cTaskHeartBeatTimeStamp

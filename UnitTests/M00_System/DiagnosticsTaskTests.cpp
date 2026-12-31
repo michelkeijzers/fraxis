@@ -17,6 +17,8 @@
 
 #include <chrono>
 #include <cstdint>
+#include <cstdio>
+#include <deque>
 #include <memory>
 #include <string>
 #include <utility>
@@ -83,6 +85,77 @@ namespace
         int largestFreeBlockCalls = 0;
     };
 
+    class BoundedCapturingDiagnosticsRtosQueue final
+        : public M81::RtosQueue::IRtosQueue
+    {
+    public:
+        using Message = M30::Diagnostics::DiagnosticsQueue::Message;
+
+        explicit BoundedCapturingDiagnosticsRtosQueue(uint32_t capacity)
+        : _capacity(capacity)
+        {
+        }
+
+        bool Send(const void* itemToQueue, uint32_t) override
+        {
+            if (itemToQueue == nullptr || messages.size() >= _capacity)
+            {
+                ++dropped;
+                return false;
+            }
+            const Message& message =
+                *static_cast<const Message*>(itemToQueue);
+            if (receivedAtFirstSend < 0)
+            {
+                receivedAtFirstSend = static_cast<int>(received);
+            }
+            messages.push_back(message);
+            sent.push_back(message);
+            return true;
+        }
+
+        bool Receive(void* item, uint32_t) override
+        {
+            if (item == nullptr || messages.empty())
+            {
+                return false;
+            }
+            *static_cast<Message*>(item) = messages.front();
+            messages.pop_front();
+            ++received;
+            return true;
+        }
+
+        bool Peek(void* item, uint32_t) override
+        {
+            if (item == nullptr || messages.empty())
+            {
+                return false;
+            }
+            *static_cast<Message*>(item) = messages.front();
+            return true;
+        }
+
+        [[nodiscard]] uint32_t MessagesWaiting() const override
+        {
+            return static_cast<uint32_t>(messages.size());
+        }
+
+        [[nodiscard]] uint32_t SpacesAvailable() const override
+        {
+            return _capacity - MessagesWaiting();
+        }
+
+        std::deque<Message> messages;
+        std::deque<Message> sent;
+        uint32_t dropped = 0;
+        uint32_t received = 0;
+        int receivedAtFirstSend = -1;
+
+    private:
+        uint32_t _capacity;
+    };
+
     class AdvancingRtosTask final : public M81::RtosTask::IRtosTask
     {
     public:
@@ -125,6 +198,37 @@ namespace
         int delayCalls = 0;
     };
 
+    struct BootQueueFixture
+    {
+        ut::MockAssert assertMock;
+        ut::MockLog logMock;
+        ut::MockStringUtilities stringUtilities;
+        BoundedCapturingDiagnosticsRtosQueue rtosQueue{ 64u };
+        M30::Diagnostics::DiagnosticsQueue queue{ rtosQueue };
+        M00::Queues::DiagnosticsQueueWriter writer{
+            queue, assertMock, logMock, stringUtilities };
+        ut::MockTimeUtilities time;
+        ut::MockUartService uart;
+        M00::DiagnosticsManager manager{ assertMock, stringUtilities, uart };
+        M00::WatchDog watchDog{ manager, writer, time };
+        M00::Queues::DiagnosticsQueueReader reader{
+            queue, watchDog, manager, assertMock, logMock, stringUtilities };
+        FakeRtosService rtosService;
+        M00::Tasks::DiagnosticsTask task;
+
+        BootQueueFixture()
+        : task(
+            watchDog,
+            reader,
+            writer,
+            rtosService,
+            time,
+            assertMock,
+            logMock)
+        {
+        }
+    };
+
     struct DiagnosticsTaskFixture
     {
         ut::MockAssert assertMock;
@@ -156,8 +260,9 @@ namespace
         }
     };
 
+    template <typename Fixture>
     void RunTaskUntilStop(
-        DiagnosticsTaskFixture& fixture,
+        Fixture& fixture,
         int stopAtDelayCall)
     {
         auto rtosTask = std::make_unique<AdvancingRtosTask>(
@@ -237,6 +342,120 @@ namespace
         CHECK(facts[1] == std::make_pair(std::string("reset"), std::string("PowerOn")));
         CHECK(facts[2] == std::make_pair(std::string("version"), std::string("1.2.3")));
         CHECK(facts[3] == std::make_pair(std::string("cpuMHz"), std::string("240")));
+    }
+
+    TEST(M00DiagnosticsTask, RunSendsRegisteredTaskInfoAtBoot)
+    {
+        DiagnosticsTaskFixture fixture;
+        const M00::WatchDog::TaskQueueInfo queues[] =
+        {
+            { "I2CO", 100 }
+        };
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::I2cTask, 3, 1, 4096, queues);
+        RunTaskUntilStop(fixture, 1);
+
+        std::vector<std::pair<std::string, std::string>> facts;
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            if ((message.type != Message::EType::Info) ||
+                (message.info.header.taskId != M30::Types::ETaskId::I2cTask))
+            {
+                continue;
+            }
+            CHECK(message.info.header.timeStamp == microseconds{ 0 });
+            facts.emplace_back(
+                message.info.key.data(), message.info.value.data());
+        }
+        CHECK_EQ(facts.size(), 4u);
+        CHECK(facts[0].first == "priority");
+        CHECK(facts[0].second == "3");
+        CHECK(facts[1].first == "core");
+        CHECK(facts[1].second == "1");
+        CHECK(facts[2].first == "stackTotal");
+        CHECK(facts[2].second == "4096");
+        CHECK(facts[3].first == "queue");
+        CHECK(facts[3].second == "I2CO,100");
+    }
+
+    TEST(M00DiagnosticsTask, RunDrainsStartupMessagesBeforeSendingBootFacts)
+    {
+        BootQueueFixture fixture;
+        const M00::WatchDog::TaskQueueInfo applicationsQueues[] =
+        {
+            { "I2CI", 25 },
+            { "SPII", 25 }
+        };
+        const M00::WatchDog::TaskQueueInfo diagnosticsQueues[] =
+        {
+            { "DIAG", 64 }
+        };
+        const M00::WatchDog::TaskQueueInfo i2cQueues[] =
+        {
+            { "I2CO", 100 }
+        };
+        const M00::WatchDog::TaskQueueInfo ledStripsQueues[] =
+        {
+            { "LED", 1000 }
+        };
+        const M00::WatchDog::TaskQueueInfo passiveBuzzerQueues[] =
+        {
+            { "BUZ", 10 }
+        };
+        const M00::WatchDog::TaskQueueInfo sevenSegmentsQueues[] =
+        {
+            { "SEG", 100 }
+        };
+        const M00::WatchDog::TaskQueueInfo spiQueues[] =
+        {
+            { "SPIO", 100 }
+        };
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::ApplicationsTask, 3, 1, 16384,
+            applicationsQueues);
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::DiagnosticsTask, 3, 1, 4096,
+            diagnosticsQueues);
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::I2cTask, 3, 1, 4096, i2cQueues);
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::LedStripsTask, 3, 1, 4096,
+            ledStripsQueues);
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::PassiveBuzzerTask, 3, 1, 4096,
+            passiveBuzzerQueues);
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::SevenSegmentsDisplaysTask, 3, 1, 4096,
+            sevenSegmentsQueues);
+        fixture.watchDog.RegisterTaskInfo(
+            M30::Types::ETaskId::SpiTask, 3, 1, 4096, spiQueues);
+
+        for (int index = 0; index < 64; ++index)
+        {
+            Message startup{};
+            startup.type = Message::EType::LogEntry;
+            startup.logEntry.header.taskId = M30::Types::ETaskId::System;
+            startup.logEntry.header.timeStamp = microseconds{ 0 };
+            startup.logEntry.logLevel = M30::Types::ELogLevel::Info;
+            std::snprintf(
+                startup.logEntry.text.data(), startup.logEntry.text.size(),
+                "startup %d", index);
+            fixture.rtosQueue.messages.push_back(startup);
+        }
+
+        RunTaskUntilStop(fixture, 1);
+
+        CHECK_EQ(fixture.rtosQueue.dropped, 0u);
+        CHECK_EQ(fixture.rtosQueue.receivedAtFirstSend, 64);
+        int infoMessages = 0;
+        for (const Message& message : fixture.rtosQueue.sent)
+        {
+            if (message.type == Message::EType::Info)
+            {
+                ++infoMessages;
+            }
+        }
+        CHECK_EQ(infoMessages, 33);
     }
 
     TEST(M00DiagnosticsTask, RunSendsDiagnosticsQueueDataOncePerSecond)
