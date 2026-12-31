@@ -1707,7 +1707,7 @@
 		)
 		(uuid "292a41d5-5dde-430f-a0fa-4823a8d3103d")
 	)
-	(hierarchical_label "PLAY_PAUSE_LED"
+	(hierarchical_label "P2_JOYSTICK_BUTTON_MCP"
 		(shape input)
 		(at 71.12 55.88 180)
 		(effects
@@ -1740,7 +1740,7 @@
 		)
 		(uuid "2e452293-34ff-400c-ba26-51c46dc6c4ac")
 	)
-	(hierarchical_label "SYSTEM_BUTTON_MCP"
+	(hierarchical_label "PLAY_PAUSE_LED"
 		(shape input)
 		(at 71.12 50.8 180)
 		(effects
@@ -1762,7 +1762,7 @@
 		)
 		(uuid "3ace5f09-8c38-4438-a6c6-115178f70de9")
 	)
-	(hierarchical_label "P2_JOYSTICK_BUTTON_MCP"
+	(hierarchical_label "SETTINGS_LED"
 		(shape input)
 		(at 83.82 50.8 0)
 		(effects
@@ -1960,7 +1960,7 @@
 		)
 		(uuid "ea4919f2-6718-470c-9dec-16f180306e6a")
 	)
-	(hierarchical_label "SETTINGS_LED"
+	(hierarchical_label "SYSTEM_BUTTON_MCP"
 		(shape input)
 		(at 71.12 58.42 180)
 		(effects
