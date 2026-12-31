@@ -270,6 +270,10 @@ namespace M27::States
             _states.ShowHighscores();
             break;
 
+        case EApplicationMode::Settings:
+            _states.ShowSettings();
+            break;
+
         case EApplicationMode::ResetHighscores:
             _states.ResetHighscores();
             break;

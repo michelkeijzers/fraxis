@@ -49,10 +49,12 @@ namespace M20::Queues
             uint32_t offset,
             uint32_t length);
 
-        /// @brief Sends a complete file image as one or more chunks.
-        /// @return Request id used in the response.
-        uint8_t SendWrite(
+        /// @brief Sends one chunk of a file write at a byte offset.
+        /// The data length must be at most SPI_BUFFER_SIZE.
+        /// @return Request id used in the status response.
+        uint8_t SendWriteChunk(
             std::string_view filePath,
+            uint32_t offset,
             const uint8_t* data,
             size_t length,
             bool lastChunk);

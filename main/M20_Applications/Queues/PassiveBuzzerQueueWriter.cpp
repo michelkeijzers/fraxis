@@ -29,4 +29,34 @@ namespace M20::Queues
     {
         return static_cast<M30::PassiveBuzzer::PassiveBuzzerQueue& >(GetQueue());
     }
+
+    void PassiveBuzzerQueueWriter::SendPlay(
+        M30::Types::EPassiveBuzzerId passiveBuzzerId)
+    {
+        M30::PassiveBuzzer::PassiveBuzzerQueue::Message message{};
+        message.type = M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::Play;
+        message.play.passiveBuzzerId = passiveBuzzerId;
+        SendMessageOrCountDrop(&message);
+    }
+
+    void PassiveBuzzerQueueWriter::SendStop(
+        M30::Types::EPassiveBuzzerId passiveBuzzerId)
+    {
+        M30::PassiveBuzzer::PassiveBuzzerQueue::Message message{};
+        message.type = M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::Stop;
+        message.stop.passiveBuzzerId = passiveBuzzerId;
+        SendMessageOrCountDrop(&message);
+    }
+
+    void PassiveBuzzerQueueWriter::SendFrequency(
+        M30::Types::EPassiveBuzzerId passiveBuzzerId,
+        uint32_t frequency)
+    {
+        M30::PassiveBuzzer::PassiveBuzzerQueue::Message message{};
+        message.type =
+            M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::SetFrequency;
+        message.setFrequency.passiveBuzzerId = passiveBuzzerId;
+        message.setFrequency.frequency = frequency;
+        SendMessageOrCountDrop(&message);
+    }
 } // namespace M20::Queues

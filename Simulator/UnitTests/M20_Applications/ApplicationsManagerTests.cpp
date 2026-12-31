@@ -329,7 +329,7 @@ namespace M20::ApplicationsManagerTests
             M20::Applications::IApplication::EState::Running);
         EXPECT_FALSE(fixture.manager.IsPaused());
         EXPECT_FALSE(fixture.manager.IsMenuApplicationActive());
-        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 4U);
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 5U);
         EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[0].type ==
             M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line);
         EXPECT_EQ(
@@ -346,7 +346,7 @@ namespace M20::ApplicationsManagerTests
         ASSERT_NE(autoRun, nullptr);
         EXPECT_TRUE(autoRun->GetState() ==
             M20::Applications::IApplication::EState::Running);
-        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 8U);
+        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 10U);
 
         fixture.manager.StopApplication(
             M20::Applications::EApplicationId::AutoRun);
@@ -354,9 +354,9 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
         EXPECT_FALSE(fixture.manager.IsPaused());
         EXPECT_EQ(fixture.menu.startCalls, 0);
-        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 18U);
-        EXPECT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 12U);
-        EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1744U);
+        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 20U);
+        EXPECT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 15U);
+        EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1745U);
     }
 
     TEST(ApplicationsManagerTest, SetActiveApplicationToMenuMakesMenuActive)

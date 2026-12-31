@@ -7,6 +7,7 @@
 
 #include "Applications/Application.hpp"
 #include "Games/Highscores.hpp"
+#include "Settings/Presets.hpp"
 #include <optional>
 #include <string_view>
 
@@ -57,5 +58,17 @@ namespace M20
             M20::Applications::EApplicationId applicationId,
             std::string_view name,
             uint32_t score) = 0;
+
+        /// @brief The presets of an application as loaded in memory.
+        [[nodiscard]] virtual const M20::Settings::Presets& GetPresets(
+            M20::Applications::EApplicationId applicationId) const = 0;
+
+        /// @brief The presets of an application, for editing in the menu.
+        [[nodiscard]] virtual M20::Settings::Presets& EditPresets(
+            M20::Applications::EApplicationId applicationId) = 0;
+
+        /// @brief Writes all presets, settings and highscores to the SD card.
+        virtual void StorePresets(
+            M20::Applications::EApplicationId applicationId) = 0;
     };
 } // namespace M20

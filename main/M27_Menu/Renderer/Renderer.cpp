@@ -74,6 +74,18 @@ namespace M27::Renderer
             _statesRenderer.RenderS050(); 
             break;
 
+        case S060_SelectPreset:
+            _statesRenderer.RenderS060();
+            break;
+
+        case S061_SelectSetting:
+            _statesRenderer.RenderS061();
+            break;
+
+        case S062_EditSetting:
+            _statesRenderer.RenderS062();
+            break;
+
         case S903_EnterPlayerId:
             _statesRenderer.RenderS903();
             break;

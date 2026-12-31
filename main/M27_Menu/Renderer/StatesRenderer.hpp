@@ -77,9 +77,11 @@ namespace M27::Renderer
 
         void RenderS903() override;
     
-        //void RenderS060() override; // NOSONAR VCR001 TODO menu
-    
-        //void RenderS061() override;
+        void RenderS060() override;
+
+        void RenderS061() override;
+
+        void RenderS062() override;
     
         //void RenderS070() override;
     

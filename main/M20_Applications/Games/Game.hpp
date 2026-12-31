@@ -50,6 +50,12 @@ namespace M20::Games
 
         [[nodiscard]] std::optional<uint32_t> GetPendingHighscore() const override;
 
+    protected:
+        [[nodiscard]] HighscoresRepository& GetHighscoresRepository() const
+        {
+            return _highscoresRepository;
+        }
+
     private:
         HighscoresRepository& _highscoresRepository;
 

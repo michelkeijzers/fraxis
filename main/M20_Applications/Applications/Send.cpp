@@ -128,4 +128,30 @@ namespace M20::Applications
                              _queueWriters, "_queueWriters");
         _queueWriters->GetLedStripsQueueWriter().SendFrameReady(panelId);
     }
+
+    void Send::BuzzerPlay(M30::Types::EPassiveBuzzerId passiveBuzzerId)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetPassiveBuzzerQueueWriter().SendPlay(
+            passiveBuzzerId);
+    }
+
+    void Send::BuzzerStop(M30::Types::EPassiveBuzzerId passiveBuzzerId)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetPassiveBuzzerQueueWriter().SendStop(
+            passiveBuzzerId);
+    }
+
+    void Send::BuzzerFrequency(
+        M30::Types::EPassiveBuzzerId passiveBuzzerId,
+        uint32_t frequency)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetPassiveBuzzerQueueWriter().SendFrequency(
+            passiveBuzzerId, frequency);
+    }
 } // namespace M20::Applications

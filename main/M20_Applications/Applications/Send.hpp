@@ -91,6 +91,18 @@ namespace M20::Applications
 
         /// @} LedStrips
 
+        /// @defgroup PassiveBuzzer @{
+
+        void BuzzerPlay(M30::Types::EPassiveBuzzerId passiveBuzzerId);
+
+        void BuzzerStop(M30::Types::EPassiveBuzzerId passiveBuzzerId);
+
+        void BuzzerFrequency(
+            M30::Types::EPassiveBuzzerId passiveBuzzerId,
+            uint32_t frequency);
+
+        /// @} PassiveBuzzer
+
         /// @defgroup MicroSdCard @{
 
         // NOSONAR TODO SPI

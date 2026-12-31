@@ -83,17 +83,41 @@ For Windows, NVS is simulated by storing every key in its own file.
 The MicroSDCard stores all application data (see ApplicationData.md).
 
 The usage data will be written in NVS.
-For each application, an /apps/app_XX.bin file is written (XX = two digit application id, e.g. /apps/app_01.bin for Pong), storing the data for that application, the presets and highscores.
+For each application, an /apps/app_XX.bin file is written (XX = two digit application id, e.g. /apps/app_01.bin for Pong), storing the data for that application, the presets, settings and highscores.
 
-Highscore file layout (little-endian, version 1):
+Application file layout (little-endian, format version 2):
 
 * 0x000: checksum CRC-16/CCITT-FALSE over bytes 2..end.
-* 0x002: format version, versions, application id, preset count, last preset, application version, reserved bytes.
-* 0x00C: preset name `Default` (8 bytes).
-* 0x014: settings block of 256 bytes.
-* 0x114: number of highscores (1 byte), reserved (1 byte).
-* 0x116: up to 10 entries of 12 bytes: name (8 bytes, zero padded) + score (uint32).
-* Total file size: 398 bytes (read in one 512-byte SPI chunk).
+* 0x002: format version (2).
+* 0x003: reserved.
+* 0x004: number of application versions (1..255).
+* 0x005: reserved.
+* 0x006: application id (uint16).
+* 0x008: number of presets (1..8).
+* 0x009: index of the last selected preset (0..number of presets - 1).
+* 0x00A: reserved (2 bytes).
+* 0x00C: first preset record. The other preset records follow directly.
+
+Preset record (388 bytes):
+
+* +0 (1 byte): application version.
+* +1 (1 byte): reserved.
+* +2 (8 bytes): preset name, zero padded.
+* +10 (256 bytes): settings block.
+* +266 (1 byte): number of highscores (0..10).
+* +267 (1 byte): reserved.
+* +268 (120 bytes): up to 10 entries of 12 bytes: name (8 bytes, zero padded) + score (uint32).
+
+Notes:
+
+* Format version 1 held exactly one preset and one highscore list in a fixed layout of 398 bytes. A version 1 file is read with the defaults and converted to version 2 on the next write.
+* The maximum file size is 12 + 8 * 388 = 3116 bytes. The file is read and written in chunks of at most 512 bytes.
+The highscores are part of each preset record.
+* The settings block holds the values of one preset, in the order of the application settings schema. It is serialized and deserialized per application. The schema itself is in firmware; see [Presets and Settings](PresetsAndSettings.md).
+* An enum value is stored as one byte, the index in the enum list of the application.
+* A changed setting is written directly when the user accepts it in `S062`. The last selected preset index is written when a preset is selected, added, renamed or deleted, and when the application starts. Values are not written on every joystick repeat.
+* A file write uses one chunk at a time: the next chunk of at most 512 bytes is sent only after the `Ok` status of the previous chunk. A store during an active write is kept pending; stores for other applications run after the current write completes.
+* Ownership rule: `HighscoresRepository` is used only by `ApplicationsTask`. `SpiTask` does not access the repository; it only reads the SPI output queue and writes answers to the SPI input queue. `ApplicationsTask` handles those answers in the same task. The RTOS queues make the communication between the tasks safe, so the repository needs no mutex. Keep this rule when you add new code that uses the repository.
 
 On Windows the files are stored under `sdcard/apps`.
 
@@ -126,6 +150,8 @@ M40 -> M20 : FileDataChunk(uint8_t data[MAX_DATA_LENGTH], uint16_t bytesUsed), a
 M20 -> M40 : Write(string fileName, uint16_t bytesToSend, uint8[t] data, bool lastChunk), empty file -> use previous
 M40 -> M20 : FileStatus(enum status) 
 ```
+
+A file write of more than 512 bytes sends one chunk per Write message with its byte offset. M20 sends the next chunk only after M40 returns `FileStatus(Ok)` for the previous chunk. The last chunk has `lastChunk` set to true.
 
 #### Check file existence
 ```

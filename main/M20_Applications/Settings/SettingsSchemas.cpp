@@ -1,0 +1,111 @@
+// @file SettingsSchemas.cpp
+// @author Michel Keijzers
+// @copyright 2026
+// SPDX-License-Identifier: GPL-3.0-only
+
+#include "SettingsSchemas.hpp"
+#include <array>
+
+namespace M20::Settings::SettingsSchemas
+{
+    namespace
+    {
+        // Pong settings.
+        constexpr std::array<EnumOption, 3> BALL_SPEED_OPTIONS{ {
+            { "Slow", 0 },
+            { "Normal", 1 },
+            { "Fast", 2 }
+        } };
+
+        const std::array<SettingDefinition, 5> PONG_DEFINITIONS{ {
+            MakeEnumSetting("Ball Speed", 1, BALL_SPEED_OPTIONS),
+            MakeIntSetting("Max Score", 5, 1, 20, 1),
+            MakeIntSetting("Paddle Size", 5, 1, 10, 1),
+            MakeBoolSetting("Sound", true),
+            MakeStringSetting("Player Name", "PLAYER", 8)
+        } };
+
+        // AutoRun settings.
+        constexpr std::array<EnumOption, 3> DEMO_MODE_OPTIONS{ {
+            { "Random", 0 },
+            { "Sequenced", 1 },
+            { "Clock", 2 }
+        } };
+
+        const std::array<SettingDefinition, 5> AUTO_RUN_DEFINITIONS{ {
+            MakeIntSetting("Brightness", 50, 0, 100, 5),
+            MakeFloatSetting("Speed", 1.0F, 0.5F, 10.0F, 0.5F),
+            MakeEnumSetting("Demo Mode", 0, DEMO_MODE_OPTIONS),
+            MakeBoolSetting("Show Clock", true),
+            MakeStringSetting("Label", "AUTORUN", 16)
+        } };
+
+        // Fixed Pong presets.
+        const std::array<FixedSettingValue, 5> PONG_CLASSIC_VALUES{{
+            MakeFixedEnumValue("Ball Speed", 1),
+            MakeFixedIntValue("Max Score", 5),
+            MakeFixedIntValue("Paddle Size", 5),
+            MakeFixedBoolValue("Sound", true),
+            MakeFixedStringValue("Player Name", "PLAYER")
+        } };
+
+        const std::array<FixedSettingValue, 5> PONG_TURBO_VALUES{{
+            MakeFixedEnumValue("Ball Speed", 2),
+            MakeFixedIntValue("Max Score", 10),
+            MakeFixedIntValue("Paddle Size", 3),
+            MakeFixedBoolValue("Sound", false),
+            MakeFixedStringValue("Player Name", "TURBO")
+        } };
+
+        const std::array<FixedPresetDefinition, 2> PONG_FIXED_PRESETS{{
+            { "Classic", PONG_CLASSIC_VALUES },
+            { "Turbo", PONG_TURBO_VALUES }
+        } };
+
+        // Fixed AutoRun presets.
+        const std::array<FixedSettingValue, 5> AUTO_RUN_STANDARD_VALUES{{
+            MakeFixedIntValue("Brightness", 50),
+            MakeFixedFloatValue("Speed", 1.0F),
+            MakeFixedEnumValue("Demo Mode", 0),
+            MakeFixedBoolValue("Show Clock", true),
+            MakeFixedStringValue("Label", "AUTORUN")
+        } };
+
+        const std::array<FixedSettingValue, 5> AUTO_RUN_CLOCK_VALUES{{
+            MakeFixedIntValue("Brightness", 75),
+            MakeFixedFloatValue("Speed", 1.0F),
+            MakeFixedEnumValue("Demo Mode", 2),
+            MakeFixedBoolValue("Show Clock", true),
+            MakeFixedStringValue("Label", "CLOCK")
+        } };
+
+        const std::array<FixedPresetDefinition, 2> AUTO_RUN_FIXED_PRESETS{{
+            { "Standard", AUTO_RUN_STANDARD_VALUES },
+            { "Clock", AUTO_RUN_CLOCK_VALUES }
+        } };
+
+        const std::array<SettingDefinition, 0> EMPTY_DEFINITIONS{};
+    }
+
+    /* static */ const SettingsSchema& Get(
+        M20::Applications::EApplicationId applicationId)
+    {
+        static const SettingsSchema pongSchema{
+            PONG_DEFINITIONS, PONG_FIXED_PRESETS };
+        static const SettingsSchema autoRunSchema{
+            AUTO_RUN_DEFINITIONS, AUTO_RUN_FIXED_PRESETS };
+        static const SettingsSchema emptySchema{ EMPTY_DEFINITIONS };
+
+        switch (applicationId)
+        {
+        case M20::Applications::EApplicationId::Pong:
+            return pongSchema;
+
+        case M20::Applications::EApplicationId::AutoRun:
+            return autoRunSchema;
+
+        default:
+            return emptySchema;
+        }
+    }
+} // namespace M20::Settings::SettingsSchemas

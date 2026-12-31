@@ -549,6 +549,29 @@ namespace M20
         GetHighscoresRepository().Submit(applicationId, name, score);
     }
 
+    const M20::Settings::Presets& ApplicationsManager::GetPresets(
+        M20::Applications::EApplicationId applicationId) const
+    {
+        static const M20::Settings::Presets emptyPresets{};
+        if (_highscoresRepository == nullptr)
+        {
+            return emptyPresets;
+        }
+        return _highscoresRepository->GetPresets(applicationId);
+    }
+
+    M20::Settings::Presets& ApplicationsManager::EditPresets(
+        M20::Applications::EApplicationId applicationId)
+    {
+        return GetHighscoresRepository().EditPresets(applicationId);
+    }
+
+    void ApplicationsManager::StorePresets(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().Store(applicationId);
+    }
+
     M27::MenuApplication& ApplicationsManager::GetMenuApplication()
     {
         return _menuApplication;
