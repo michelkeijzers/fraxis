@@ -32,6 +32,7 @@ jobs:
 
   test:
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -41,13 +42,24 @@ jobs:
 
       - name: Install com0com virtual serial ports
         shell: pwsh
+        timeout-minutes: 8
         run: |
-          choco install com0com --yes --no-progress
-          $setup = "C:\Program Files (x86)\com0com\setupc.exe"
-          if (-not (Test-Path $setup)) { throw "setupc.exe was not found" }
-          & $setup install PortName=COM21 PortName=COM22
-          if ($LASTEXITCODE -ne 0) { throw "com0com pair creation failed" }
-          & $setup list
+          $zip = Join-Path $env:RUNNER_TEMP "com0com.zip"
+          $url = "https://sourceforge.net/projects/com0com/files/com0com/3.0.0.0/com0com-3.0.0.0-i386-and-x64-signed.zip/download"
+          curl.exe -sSL --retry 3 -A "Mozilla/5.0" -o $zip $url
+          $file = Get-Item $zip -ErrorAction SilentlyContinue
+          if (($null -eq $file) -or ($file.Length -lt 10000)) { throw "com0com download failed" }
+          $dir = Join-Path $env:RUNNER_TEMP "com0com"
+          Expand-Archive -Path $zip -DestinationPath $dir -Force
+          $setup = Get-ChildItem -Path $dir -Filter setupc.exe -Recurse | Select-Object -First 1
+          if (-not $setup) { throw "setupc.exe was not found in the com0com archive" }
+          Write-Host "Using $($setup.FullName)"
+          Push-Location $setup.DirectoryName
+          & $setup.FullName install PortName=COM21 PortName=COM22
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { throw "com0com pair creation failed with exit code $code" }
+          & $setup.FullName list
 
       - name: Build diagnostics monitor test
         run: msbuild Simulator\DiagnosticsMonitorTest\DiagnosticsMonitorTest.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m
