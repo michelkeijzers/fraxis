@@ -32,7 +32,7 @@ The button input map is:
 | GPB2 | 2 | Player 2 down |
 | GPB6 | 6 | System button |
 
-Required board change: swap the system button with the pause LED on GPB6/GPB7, and swap the player 2 button with the setup LED on GPA5/GPA7. Until this swap is done, the board wiring does not match this map.
+The board wiring matches this map. The system button is on GPB6, the pause LED is on GPB7, the player 2 button is on GPA5, and the setup LED is on GPA7.
 
 
 | Item | Trace length | Inside wire length | Cable length
