@@ -118,7 +118,65 @@ Example lines:
 #M|SYS|1234|123456|98765|65536*21
 ```
 
-To use a terminal (for the console text) and a parser program at the same time, split the COM port with com0com and hub4com: one real COM port, two virtual COM ports.
+## Split the COM port with com0com and hub4com
+
+The PC link is one COM port on the USB-UART bridge. Windows lets only one program open a COM port at a time. To let the VS Code monitor and your own PC app read the same text at the same time, split the COM port with com0com and hub4com. This only changes the PC side. The USB cable and the firmware stay the same.
+
+### Setup
+
+The port numbers below are an example. Pick free numbers above COM9. Check the port number of the USB-UART bridge in Device Manager.
+
+| Port | Used by | Purpose |
+| --- | --- | --- |
+| COM5 | hub4com | Real COM port of the ESP32 USB-UART bridge |
+| COM10 <-> COM11 | com0com pair 1 | hub4com opens COM10; the monitor opens COM11 |
+| COM12 <-> COM13 | com0com pair 2 | hub4com opens COM12; the own app opens COM13 |
+
+Settings:
+
+- **COM5 (ESP32):** 921600 baud, 8 data bits, no parity, 1 stop bit, no flow control.
+- **com0com:** create two pairs as in the table. Keep the default settings. Turn baud rate emulation (`EmuBR`) off.
+- **hub4com:** start it with this command:
+
+  ```
+  hub4com --route=All:All --baud=921600 --no-ctrl-c \\.\COM5 \\.\COM10 \\.\COM12
+  ```
+
+  `--route=All:All` sends the data from each port to all other ports. Check the option names with `hub4com --help`; they can differ per version. If you use the com0com port names (`CNCA0` and `CNCB0`), add `--use-driver=com0com`.
+- **Monitor (COM11):** 921600 baud, 8N1. Set the port of the VS Code ESP-IDF extension to COM11 for the monitor.
+- **Own app (COM13):** 921600 baud, 8N1. Read lines up to `\n`. Keep only lines that start with `#` and have a valid CRC. Send `#Y\n` to ask for the boot facts again.
+
+The script [scripts/start_diagnostics_split.ps1](../../../scripts/start_diagnostics_split.ps1) creates the two com0com pairs when they do not exist and then starts hub4com with the ports and settings above. Run it from an elevated PowerShell window the first time, when the pairs must be created. Use `powershell -ExecutionPolicy Bypass -File .\scripts\start_diagnostics_split.ps1` if PowerShell blocks scripts. The parameters `-EspPort`, `-MonitorPort`, `-AppPort`, `-MonitorPairPort`, `-AppPairPort`, `-SetupcPath` and `-Hub4ComPath` change the defaults.
+
+### Order for flashing, monitoring and the own app
+
+1. **Flash.**
+   - Close the monitor and the own app.
+   - Stop hub4com (Ctrl+C in its window). COM5 must be free.
+   - Set the port in VS Code to COM5.
+   - Flash with `idf.py -p COM5 flash` or the Flash button of the ESP-IDF extension. Do not use `flash monitor` here; it keeps the port open.
+2. **Start the splitter.**
+   - Start hub4com with the command above and keep it open.
+   - Opening COM5 can reset the ESP32 once. This is normal.
+3. **Start the monitor.**
+   - Start `idf.py -p COM11 monitor` or the Monitor button with port COM11.
+   - The monitor shows console text and `#` lines.
+   - If the monitor cannot reset the ESP32 through the virtual port, use `--no-reset` or a normal terminal.
+4. **Start the own app.**
+   - Open COM13.
+   - Wait for the lines, or send `#Y\n` to get the boot facts.
+   - Data written by the own app also shows in the monitor, because hub4com copies both directions. Do not type in the monitor during use.
+5. **Stop.**
+   - Close the own app and the monitor first. Then stop hub4com.
+
+### Problems
+
+- **"Access denied" or port in use:** another program holds the port. Close it, or stop hub4com before flashing.
+- **No lines in the own app:** check COM13, 921600 baud and 8N1. Test first with a terminal on COM13.
+- **Flashing fails:** hub4com is still running, or the monitor or own app holds a port open.
+- **No boot facts after a reset:** send `#Y\n`.
+
+com0com and hub4com are Windows tools. On other systems, use another serial port splitter.
 
 ## See also
 
