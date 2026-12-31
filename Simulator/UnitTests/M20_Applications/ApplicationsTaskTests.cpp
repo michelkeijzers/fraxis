@@ -238,7 +238,7 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(std::string(applicationData.applicationData.appName.data()),
             "Menu");
         EXPECT_TRUE(applicationData.applicationData.state ==
-            M30::Types::EApplicationState::Running);
+            M30::Types::EApplicationState::Idle);
         EXPECT_EQ(applicationData.applicationData.timeInStateMs, 0U);
 
         const auto& heartbeat = fixture.diagnosticsMessages.sent[1];

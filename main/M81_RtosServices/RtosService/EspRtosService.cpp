@@ -13,7 +13,6 @@
 #include "freertos/task.h"
 #include "freertos/queue.h"
 #include "esp_app_desc.h"
-#include "esp_clk.h"
 #include "esp_heap_caps.h"
 #include "esp_system.h"
 #include "sdkconfig.h"
@@ -127,7 +126,11 @@ namespace M81::RtosService
         }
         const esp_app_desc_t* description = esp_app_get_description();
         info.version = (description != nullptr) ? description->version : "unknown";
-        info.cpuMHz = static_cast<uint32_t>(esp_clk_cpu_freq()) / 1'000'000u;
+#ifdef CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ
+        info.cpuMHz = static_cast<uint32_t>(CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ);
+#else
+        info.cpuMHz = 0u;
+#endif
         return info;
     }
 }
