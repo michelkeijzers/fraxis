@@ -257,6 +257,8 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
     find_package(GTest REQUIRED)
 
     set(M20_M27_PRODUCTION_SOURCES
+        "${MAIN_DIR}/M00_System/Tasks/PassiveBuzzerTask.cpp"
+        "${MAIN_DIR}/M10_Composition/PassiveBuzzer/PassiveBuzzerContext.cpp"
         "${MAIN_DIR}/M20_Applications/ApplicationArena.cpp"
         "${MAIN_DIR}/M20_Applications/ApplicationsFactory.cpp"
         "${MAIN_DIR}/M20_Applications/ApplicationsManager.cpp"
@@ -287,6 +289,8 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M21_Games/Pong/Pong.cpp"
         "${MAIN_DIR}/M24_Utilities/AutoRun/AutoRun.cpp"
         "${MAIN_DIR}/M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.cpp"
+        "${MAIN_DIR}/M40_DomainModels/PassiveBuzzer/PassiveBuzzerQueueReader.cpp"
+        "${MAIN_DIR}/M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.cpp"
         "${MAIN_DIR}/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.cpp"
         "${MAIN_DIR}/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.cpp"
         "${MAIN_DIR}/M27_Menu/MenuApplication.cpp"
@@ -303,6 +307,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
     )
 
     set(M20_M27_TEST_SOURCES
+        "${SIMULATOR_UNIT_TESTS_DIR}/M10_Composition/PassiveBuzzer/PassiveBuzzerContextTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationArenaTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationsManagerTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationsFactoryTests.cpp"
