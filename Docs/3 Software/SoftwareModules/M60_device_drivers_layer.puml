@@ -152,6 +152,9 @@ class Lcd2004DeviceDriver #yellow
     - PrintChar(char c) 
     - PrintLine(std::string_view line)
     - SetCursor(uint8_t row, uint8_t column)
+    - SendDisplayControl()
+    - SendBacklight()
+    - UpdateCustomCharacters() : bool
     - Command(uint8_t cmd)
     - Data(uint8_t data)
     - WriteNibble(uint8_t nibble, uint8_t registerSelect)
@@ -159,6 +162,9 @@ class Lcd2004DeviceDriver #yellow
     - RtosTask* _rtosTask
     - I2cDeviceDriver* _i2cDeviceDriver
     - uint8_t _i2cAddress
+    - bool _displayEnabled
+    - bool _cursorEnabled
+    - bool _backlightEnabled
 }
 
 Lcd2004DeviceDriver -u-|> DeviceDriver

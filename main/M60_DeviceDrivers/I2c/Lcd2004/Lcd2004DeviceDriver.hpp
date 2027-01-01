@@ -63,10 +63,14 @@ namespace M60::I2c
         void Update() override;
 
     private:
-        void UpdateCustomCharacters();
+        bool UpdateCustomCharacters();
 
         void UpdateCustomCharacter(
             uint8_t slotIndex);
+
+        void SendDisplayControl();
+
+        void SendBacklight();
 
         I2c::II2cDeviceDriver& GetI2cDeviceDriver();
         
@@ -113,6 +117,12 @@ namespace M60::I2c
         M81::RtosTask::IRtosTask* _rtosTask;
 
         I2c::II2cDeviceDriver& _i2cDeviceDriver;
+
+        bool _displayEnabled;
+
+        bool _cursorEnabled;
+
+        bool _backlightEnabled;
 
         static std::array<std::array<uint8_t, 
             LCD2004_CUSTOM_CHARACTER_DATA_LENGTH>,

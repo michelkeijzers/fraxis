@@ -234,6 +234,47 @@ namespace M30::QueueMessageTests
         EXPECT_EQ(customMessage.lcd2004CustomCharacter.data[7], 0x11);
     }
 
+    TEST(QueueMessageTest, I2cOutputQueueLcd2004ControlMessages)
+    {
+        using Message = M30::I2c::I2cOutputQueue::Message;
+        std::vector<uint8_t> storage;
+
+        Message& clearScreen = MakeMessage<Message>(storage);
+        clearScreen.type = Message::EType::Lcd2004ClearScreen;
+        EXPECT_TRUE(clearScreen.type == Message::EType::Lcd2004ClearScreen);
+
+        Message& returnHome = MakeMessage<Message>(storage);
+        returnHome.type = Message::EType::Lcd2004ReturnHome;
+        EXPECT_TRUE(returnHome.type == Message::EType::Lcd2004ReturnHome);
+
+        Message& displayEnabled = MakeMessage<Message>(storage);
+        displayEnabled.type = Message::EType::Lcd2004DisplayEnabled;
+        displayEnabled.lcd2004DisplayEnabled.enabled = false;
+        EXPECT_TRUE(displayEnabled.type == Message::EType::Lcd2004DisplayEnabled);
+        EXPECT_FALSE(displayEnabled.lcd2004DisplayEnabled.enabled);
+
+        Message& backlightEnabled = MakeMessage<Message>(storage);
+        backlightEnabled.type = Message::EType::Lcd2004BacklightEnabled;
+        backlightEnabled.lcd2004BacklightEnabled.enabled = false;
+        EXPECT_TRUE(backlightEnabled.type ==
+            Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_FALSE(backlightEnabled.lcd2004BacklightEnabled.enabled);
+
+        Message& cursorPosition = MakeMessage<Message>(storage);
+        cursorPosition.type = Message::EType::Lcd2004CursorPosition;
+        cursorPosition.lcd2004CursorPosition.row = 2;
+        cursorPosition.lcd2004CursorPosition.column = 7;
+        EXPECT_TRUE(cursorPosition.type == Message::EType::Lcd2004CursorPosition);
+        EXPECT_EQ(cursorPosition.lcd2004CursorPosition.row, 2);
+        EXPECT_EQ(cursorPosition.lcd2004CursorPosition.column, 7);
+
+        Message& cursorEnabled = MakeMessage<Message>(storage);
+        cursorEnabled.type = Message::EType::Lcd2004CursorEnabled;
+        cursorEnabled.lcd2004CursorEnabled.enabled = true;
+        EXPECT_TRUE(cursorEnabled.type == Message::EType::Lcd2004CursorEnabled);
+        EXPECT_TRUE(cursorEnabled.lcd2004CursorEnabled.enabled);
+    }
+
     TEST(QueueMessageTest, SpiInputQueueFileDataChunkMessageRoundTrip)
     {
         using Message = M30::Spi::SpiInputQueue::Message;

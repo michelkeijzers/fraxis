@@ -61,6 +61,18 @@ namespace M20::Applications
 
         void Line(uint8_t lineNumber, std::string_view line);
 
+        void ClearScreen();
+
+        void ReturnHome();
+
+        void DisplayEnabled(bool enabled);
+
+        void BacklightEnabled(bool enabled);
+
+        void CursorPosition(uint8_t row, uint8_t column);
+
+        void CursorEnabled(bool enabled);
+
         ///   @} LCD2004
         /// @} I2C
 
