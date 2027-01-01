@@ -4,6 +4,7 @@
 
 package com.fraxis.simulator
 
+import android.content.res.AssetManager
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -17,7 +18,7 @@ import kotlin.math.min
 /// @brief Draws the simulator on an Android Canvas.
 /// @details AndroidCanvas calls these methods through JNI during nativeRender().
 /// Calls must happen on the UI thread between beginFrame() and endFrame().
-class SimulatorRenderer
+class SimulatorRenderer(assets: AssetManager)
 {
     companion object
     {
@@ -27,13 +28,29 @@ class SimulatorRenderer
 
     private data class FontSpec(
         val typeface: Typeface,
-        val textSize: Float)
+        val textSize: Float,
+        val textScaleX: Float = 1.0f)
+
+    private val monospaceBold = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
 
     private val fonts = arrayOf(
         FontSpec(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL), 12.0f),
-        FontSpec(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD), 20.0f),
-        FontSpec(Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL), 24.0f),
-        FontSpec(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD), 28.0f)
+        FontSpec(monospaceBold, 20.0f),
+        FontSpec(monospaceBold, 14.0f),
+        FontSpec(
+            loadFont(
+                assets,
+                "fonts/DSEG7Classic-Regular.ttf",
+                Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)),
+            24.0f,
+            0.68f),
+        FontSpec(
+            loadFont(
+                assets,
+                "fonts/DSEG7Classic-Bold.ttf",
+                monospaceBold),
+            28.0f,
+            0.74f)
     )
 
     private val fillPaint = Paint().apply {
@@ -291,6 +308,22 @@ class SimulatorRenderer
         val spec = fonts[fontIndex]
         textPaint.typeface = spec.typeface
         textPaint.textSize = spec.textSize
+        textPaint.textScaleX = spec.textScaleX
         textPaint.color = color
+    }
+
+    private fun loadFont(
+        assets: AssetManager,
+        assetPath: String,
+        fallback: Typeface): Typeface
+    {
+        return try
+        {
+            Typeface.createFromAsset(assets, assetPath)
+        }
+        catch (exception: RuntimeException)
+        {
+            fallback
+        }
     }
 }

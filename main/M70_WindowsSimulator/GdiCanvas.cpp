@@ -24,6 +24,11 @@ namespace M70
                 20, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, ANSI_CHARSET,
                 OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
                 FIXED_PITCH | FF_MODERN, L"Consolas");
+        _fonts[static_cast<size_t>(ESimulatorFont::Monospace14Bold)] =
+            CreateFontW(
+                14, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE, ANSI_CHARSET,
+                OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY,
+                FIXED_PITCH | FF_MODERN, L"Consolas");
         _fonts[static_cast<size_t>(ESimulatorFont::SevenSegment24)] =
             CreateFontA(
                 24, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, ANSI_CHARSET,

@@ -15,7 +15,7 @@ import android.view.SurfaceView
 class SimulatorView(
     context: Context) : SurfaceView(context), SurfaceHolder.Callback
 {
-    val renderer = SimulatorRenderer()
+    val renderer = SimulatorRenderer(context.assets)
 
     private val choreographer = Choreographer.getInstance()
 

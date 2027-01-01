@@ -74,9 +74,9 @@ namespace M70::Components
             }
             canvas.DrawText(
                 _x + D(3),
-                _y + D(4 + lineIndex * 7),
+                _y + D(4 + lineIndex * 8),
                 lineContent,
-                ESimulatorFont::Monospace20Bold,
+                ESimulatorFont::Monospace14Bold,
                 MakeColor(0, 255, 0));
         }
     }

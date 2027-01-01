@@ -43,6 +43,9 @@ You can also run `./gradlew installDebug` with a connected device.
 Gradle runs the NDK build through
 `app/src/main/cpp/CMakeLists.txt`. This builds `libfraxis_simulator.so`
 with C++20 for `arm64-v8a`, `armeabi-v7a` and `x86_64`.
+The app bundles the DSEG7 Classic Regular and Bold fonts for the
+seven-segment displays (SIL OFL 1.1; see
+`app/src/main/assets/fonts/DSEG-LICENSE.txt`).
 
 The native library includes the Android simulator (`main/M71_AndroidSimulator`),
 the shared simulator (`main/M72_SharedSimulator`), the Host services

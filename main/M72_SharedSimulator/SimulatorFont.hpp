@@ -16,7 +16,8 @@ namespace M70
     {
         Default = 0,
         Monospace20Bold = 1,
-        SevenSegment24 = 2,
-        SevenSegment28Bold = 3
+        Monospace14Bold = 2,
+        SevenSegment24 = 3,
+        SevenSegment28Bold = 4
     };
 }
