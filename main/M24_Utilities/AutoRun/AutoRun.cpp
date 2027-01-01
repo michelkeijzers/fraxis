@@ -16,11 +16,6 @@ using M20::Applications::EApplicationId;
 using M20::Applications::IApplication;
 using M20::Applications::Send;
 
-namespace
-{
-    constexpr uint8_t DISPLAY_MAX_BRIGHTNESS = 7U;
-}
-
 namespace M24::AutoRun
 {
     AutoRun::AutoRun(
@@ -35,7 +30,6 @@ namespace M24::AutoRun
         _cpTime(0),
         _player1(0),
         _player2(100000),
-        _brightness(50),
         _speedTenths(10),
         _demoMode(0),
         _showClock(true),
@@ -48,46 +42,24 @@ namespace M24::AutoRun
     {
         Application::Start();
         ApplySettings();
-        ApplyBrightness();
     }
 
     void AutoRun::Resume()
     {
         Application::Resume();
         ApplySettings();
-        ApplyBrightness();
-    }
-
-    void AutoRun::ApplyBrightness()
-    {
-        Send& send = GetSend();
-        send.LedStripsBrightness(_brightness);
-        const uint8_t displayBrightness = static_cast<uint8_t>(
-            (static_cast<uint16_t>(_brightness) * DISPLAY_MAX_BRIGHTNESS +
-                50U) / 100U);
-        using enum M30::Types::ETm1637Id;
-        send.Tm1637Brightness(CentralPanel, displayBrightness);
-        send.Tm1637Brightness(Player1, displayBrightness);
-        send.Tm1637Brightness(Player2, displayBrightness);
     }
 
     void AutoRun::ApplySettings()
     {
-        _brightness = 50;
         _speedTenths = 10;
         _demoMode = 0;
         _showClock = true;
+        SetSoundEnabled(true);
+        SetVolumeFactorPercentage(100);
+        SetBrightnessFactorPercentage(100);
 
         const auto applicationId = GetApplicationId();
-        if (const auto value =
-                _highscoresRepository.GetSetting(applicationId, "Brightness");
-            value.has_value())
-        {
-            _brightness = static_cast<uint8_t>(std::clamp<int32_t>(
-                value->GetInt(),
-                static_cast<int32_t>(0),
-                static_cast<int32_t>(100)));
-        }
         if (const auto value =
                 _highscoresRepository.GetSetting(applicationId, "Speed");
             value.has_value())
@@ -111,6 +83,26 @@ namespace M24::AutoRun
             value.has_value())
         {
             _showClock = value->GetBool();
+        }
+        if (const auto value =
+                _highscoresRepository.GetSetting(applicationId, "Sound Enabled");
+            value.has_value())
+        {
+            SetSoundEnabled(value->GetBool());
+        }
+        if (const auto value =
+                _highscoresRepository.GetSetting(applicationId, "Volume");
+            value.has_value())
+        {
+            SetVolumeFactorPercentage(static_cast<uint8_t>(
+                std::clamp<int32_t>(value->GetInt(), 0, 200)));
+        }
+        if (const auto value =
+                _highscoresRepository.GetSetting(applicationId, "Brightness");
+            value.has_value())
+        {
+            SetBrightnessFactorPercentage(static_cast<uint8_t>(
+                std::clamp<int32_t>(value->GetInt(), 0, 200)));
         }
     }
 

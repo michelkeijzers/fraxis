@@ -42,11 +42,17 @@ The game ends when a player reaches the Target Score, when the timer reaches zer
 | Timed | Off, 10-300 s | Ends the game when the match timer expires. 0 shows `Off`. |
 | Ball Speed | Low, Medium, High, Dynamic | Base speed of the ball. |
 | Paddle Size | Small (1 px), Medium (2 px), Large (3 px) | Height of both paddles in pixels. |
-| Sound | Off, On | Buzzer sound on bounces and points. |
-| Volume | Low, Medium, High | Buzzer volume: Low 10%, Medium 25%, High 50% duty cycle. |
+| Sound Enabled | Off, On | Buzzer sound on bounces and points. |
+| Volume | 0-200% (step 10%) | Volume factor as percentage of the system Buzzer Volume. 0 shows `Off`. |
+| Brightness | 0-200% (step 10%) | Brightness factor as percentage of the system display brightness. 0 shows `Off`. |
 
 The default values are: Target Score 11, Max Lives Unlimited, Timed Off, Ball Speed Medium,
-Paddle Size Medium, Sound On and Volume High.
+Paddle Size Medium, Sound Enabled On, Volume 100% and Brightness 100%.
+The system settings `Buzzer Volume`, `7Seg Bright`, `Led Bright` and `Sound Enabled`
+are scaled by the Pong factors. Volume 100% uses the system buzzer volume, 200%
+doubles it up to the hardware maximum, and 0% is silent. Brightness works the same
+way for both TM1637 and LED strips brightness. Sound is off when either system or
+Pong `Sound Enabled` is Off.
 
 ### Target Score
 
@@ -81,18 +87,11 @@ Values 0 (Off) and 10 to 300 seconds in steps of 10 seconds.
 
 Both players use the same paddle size.
 
-### Sound
+### Sound Enabled
 
 When On, the buzzer gives a short beep when the game opens, and on wall bounces, paddle hits and points. When Off, the game is silent.
 
-### Volume
-
-* Low: 10% duty cycle.
-* Medium: 25% duty cycle.
-* High: 50% duty cycle.
-
-The duty cycle controls the buzzer volume. A square wave is loudest at 50%. Low is the quietest and High is the loudest.
-Volume has no effect when Sound is Off.
+The buzzer duty cycle is calculated by `ApplicationsManager` from the system `Buzzer Volume` and the Pong `Volume` factor. Pong does not send its own duty cycle.
 
 ## FIXED PRESETS
 
@@ -105,8 +104,9 @@ Pong has two fixed presets. The user cannot edit, rename or delete them. Hold Ri
 | `Timed` | Off | Off |
 | `Ball Speed` | Medium | High |
 | `Paddle Size` | Medium (2 px) | Small (1 px) |
-| `Sound` | On | Off |
-| `Volume` | High | High |
+| `Sound Enabled` | On | Off |
+| `Volume` | 100% | 100% |
+| `Brightness` | 100% | 100% |
 
 ## DISPLAY
 

@@ -657,7 +657,7 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(presets.GetLastSelectedIndex(), 2U);
     }
 
-    TEST(MenuFlowTest, GeneralSettingsEditsApplyAndSaveToNvs)
+    TEST(MenuFlowTest, SystemSettingsEditsApplyAndSaveToNvs)
     {
         MenuFlowFixture fixture;
 
@@ -670,10 +670,10 @@ namespace M27::MenuFlowTests
             Types::EJoystickId::Player1, true);
 
         auto screen = fixture.CurrentScreen();
-        EXPECT_EQ(screen[0], Padded("General settings"));
+        EXPECT_EQ(screen[0], Padded("System settings"));
         EXPECT_EQ(screen[1], Padded("> 7Seg Bright: 7"));
         EXPECT_EQ(screen[2], Padded("  Led Bright: 100%"));
-        EXPECT_EQ(screen[3], Padded("_ Buzzer Volume: 50%"));
+        EXPECT_EQ(screen[3], Padded("v Buzzer Volume: 50%"));
 
         // Select Led Bright, edit, decrease by one step.
         fixture.manager.OnJoystickDirectionChanged(
@@ -707,7 +707,7 @@ namespace M27::MenuFlowTests
             95);
     }
 
-    TEST(MenuFlowTest, GeneralSettingsBuzzerEditRestoresOnCancel)
+    TEST(MenuFlowTest, SystemSettingsBuzzerEditRestoresOnCancel)
     {
         MenuFlowFixture fixture;
 
@@ -733,6 +733,6 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(fixture.nvsSettings.GetBuzzerVolume(), 50);
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
     }
 }

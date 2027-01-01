@@ -34,6 +34,7 @@ namespace M00
         static constexpr uint8_t  NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT =   7; 
         static constexpr uint8_t  NVS_LED_STRIPS_BRIGHTNESS_DEFAULT = 100; // Percentage (0-100)
         static constexpr uint8_t  NVS_BUZZER_VOLUME_DEFAULT = 50; // PWM duty cycle percentage (0-50)
+        static constexpr uint8_t  NVS_SOUND_ENABLED_DEFAULT = 1; // 0 = off, 1 = on
 
         // UART
 

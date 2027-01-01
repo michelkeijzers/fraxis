@@ -75,7 +75,7 @@ namespace M27::Renderer
     {
         Clear();
         _renderedLines[0] = "Select Type";
-        _renderedSelectedIndex = _states.IsGeneralSettingsSelected()
+        _renderedSelectedIndex = _states.IsSystemSettingsSelected()
             ? static_cast<uint8_t>(Application::EType::Last)
             : static_cast<uint8_t>(
                 _states.GetApplicationSelectionStates().GetSelectedApplicationType());
@@ -526,31 +526,31 @@ namespace M27::Renderer
         }
     }
 
-    /// @brief General settings list of S070.
+    /// @brief System settings list of S070.
     /// Format: line 0 title, items "Name: value".
     void StatesRenderer::RenderS070()
     {
-        const auto& generalStates = _states.GetGeneralSettingsStates();
-        _renderedLines[0] = "General settings";
+        const auto& systemStates = _states.GetSystemSettingsStates();
+        _renderedLines[0] = "System settings";
         _renderedLines[1] = "";
         _renderedLines[2] = "";
         _renderedLines[3] = "";
         _itemsToRender.clear();
         _formattedItems.clear();
-        _renderedSelectedIndex = generalStates.GetSelectedSettingIndex();
+        _renderedSelectedIndex = systemStates.GetSelectedSettingIndex();
         _renderItems = false;
         _substituteLine0WithApplicationName = false;
 
         _formattedItems.reserve(
-            M27::States::GeneralSettingsStates::NUMBER_OF_SETTINGS);
+            M27::States::SystemSettingsStates::NUMBER_OF_SETTINGS);
         for (uint8_t index = 0;
-            index < M27::States::GeneralSettingsStates::NUMBER_OF_SETTINGS; index++)
+            index < M27::States::SystemSettingsStates::NUMBER_OF_SETTINGS; index++)
         {
             std::string text(
-                M27::States::GeneralSettingsStates::GetSettingName(index));
+                M27::States::SystemSettingsStates::GetSettingName(index));
             text += ": ";
-            text += M27::States::GeneralSettingsStates::FormatValue(
-                index, generalStates.GetSettingValue(index));
+            text += M27::States::SystemSettingsStates::FormatValue(
+                index, systemStates.GetSettingValue(index));
             _formattedItems.push_back(std::move(text));
         }
         for (const std::string& item : _formattedItems)
@@ -564,12 +564,12 @@ namespace M27::Renderer
     /// Format: line 0 setting name, line 1 value, line 2 limits.
     void StatesRenderer::RenderS071()
     {
-        const auto& generalStates = _states.GetGeneralSettingsStates();
-        const uint8_t settingIndex = generalStates.GetEditSettingIndex();
+        const auto& systemStates = _states.GetSystemSettingsStates();
+        const uint8_t settingIndex = systemStates.GetEditSettingIndex();
         _renderedLines[0] = std::string(
-            M27::States::GeneralSettingsStates::GetSettingName(settingIndex));
-        _renderedLines[1] = "  " + generalStates.FormatEditValue();
-        _renderedLines[2] = "  " + generalStates.FormatEditLimit();
+            M27::States::SystemSettingsStates::GetSettingName(settingIndex));
+        _renderedLines[1] = "  " + systemStates.FormatEditValue();
+        _renderedLines[2] = "  " + systemStates.FormatEditLimit();
         _renderedLines[3] = "";
         _itemsToRender.clear();
         _formattedItems.clear();

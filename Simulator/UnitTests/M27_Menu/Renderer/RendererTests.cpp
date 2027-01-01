@@ -405,7 +405,7 @@ namespace M27::RendererTests
         EXPECT_EQ(result[3], Padded("v Tool"));
     }
 
-    TEST(RendererTest, RenderDispatchesGeneralSettingsStates)
+    TEST(RendererTest, RenderDispatchesSystemSettingsStates)
     {
         RendererFixture fixture;
         fixture.states.OnJoystickUp();
@@ -413,12 +413,12 @@ namespace M27::RendererTests
         fixture.states.OnJoystickButtonPressed();
         ASSERT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
 
-        fixture.statesRenderer.lines[0] = "General settings";
+        fixture.statesRenderer.lines[0] = "System settings";
         auto result = fixture.renderer.Render();
         EXPECT_EQ(fixture.statesRenderer.renderS070Calls, 1);
-        EXPECT_EQ(result[0], Padded("General settings"));
+        EXPECT_EQ(result[0], Padded("System settings"));
 
         fixture.states.OnJoystickButtonPressed();
         fixture.statesRenderer.lines[0] = "7Seg Bright";

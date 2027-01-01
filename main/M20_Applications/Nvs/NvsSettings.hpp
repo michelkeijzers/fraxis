@@ -52,6 +52,8 @@ namespace M20::Nvs
 
         static const std::string BUZZER_VOLUME_KEY;
 
+        static const std::string SOUND_ENABLED_KEY;
+
         static const std::string LAST_SELECTED_APPLICATION_INDEX_KEY;
 
         static const std::string LAST_SELECTED_VIEW_MODE_INDEX_KEY;
@@ -104,6 +106,10 @@ namespace M20::Nvs
 
         void SetBuzzerVolume(uint8_t volume);
 
+        [[nodiscard]] bool GetSoundEnabled() const;
+
+        void SetSoundEnabled(bool enabled);
+
         [[nodiscard]] uint16_t GetLastSelectedApplicationIndex() const override;
 
         void SetLastSelectedApplicationIndex(
@@ -138,6 +144,8 @@ namespace M20::Nvs
 
         void ReadBuzzerVolume();
 
+        void ReadSoundEnabled();
+
         void ReadApplicationSettings();
 
         void ReadLastSelectedApplicationIndex();
@@ -155,6 +163,8 @@ namespace M20::Nvs
         void SyncLedStripsBrightnessToNvs();
 
         void SyncBuzzerVolumeToNvs();
+
+        void SyncSoundEnabledToNvs();
 
         void SyncApplicationSettingsToNvs();
 
@@ -189,6 +199,8 @@ namespace M20::Nvs
         uint8_t _ledStripsBrightness;
 
         uint8_t _buzzerVolume;
+
+        bool _soundEnabled;
 
         uint16_t _lastSelectedApplicationIndex;
 

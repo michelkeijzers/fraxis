@@ -1,83 +1,88 @@
-// @file GeneralSettingsStatesTests.cpp
+// @file SystemSettingsStatesTests.cpp
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
 #include "../TestDoubles.hpp"
-#include "../../../../main/M27_Menu/States/GeneralSettingsStates.hpp"
+#include "../../../../main/M27_Menu/States/SystemSettingsStates.hpp"
 #include "../../../../main/M27_Menu/States/States.hpp"
 #include <chrono>
 
-namespace M27::GeneralSettingsStatesTests
+namespace M27::SystemSettingsStatesTests
 {
     using namespace M27::MenuTests;
     using namespace std::chrono;
-    using GeneralSettings = M27::States::GeneralSettingsStates;
+    using SystemSettings = M27::States::SystemSettingsStates;
 
-    TEST(GeneralSettingsStatesTest, EnterSelectsFirstSetting)
+    TEST(SystemSettingsStatesTest, EnterSelectsFirstSetting)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
 
-        auto& general = fixture.states.GetGeneralSettingsStates();
-        EXPECT_EQ(general.GetSelectedSettingIndex(), 0);
-        EXPECT_EQ(general.GetEditSettingIndex(), 0);
-        EXPECT_FALSE(general.IsEditing());
-        EXPECT_EQ(GeneralSettings::GetSettingName(0), "7Seg Bright");
-        EXPECT_EQ(GeneralSettings::GetSettingName(1), "Led Bright");
-        EXPECT_EQ(GeneralSettings::GetSettingName(2), "Buzzer Volume");
+        auto& system = fixture.states.GetSystemSettingsStates();
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 0);
+        EXPECT_EQ(system.GetEditSettingIndex(), 0);
+        EXPECT_FALSE(system.IsEditing());
+        EXPECT_EQ(SystemSettings::GetSettingName(0), "7Seg Bright");
+        EXPECT_EQ(SystemSettings::GetSettingName(1), "Led Bright");
+        EXPECT_EQ(SystemSettings::GetSettingName(2), "Buzzer Volume");
+        EXPECT_EQ(SystemSettings::GetSettingName(3), "Sound Enabled");
     }
 
-    TEST(GeneralSettingsStatesTest, SelectionWrapsThroughSettings)
+    TEST(SystemSettingsStatesTest, SelectionWrapsThroughSettings)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
-        auto& general = fixture.states.GetGeneralSettingsStates();
+        fixture.GoToSystemSettings();
+        auto& system = fixture.states.GetSystemSettingsStates();
 
         fixture.states.OnJoystickDown();
-        EXPECT_EQ(general.GetSelectedSettingIndex(), 1);
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 1);
         fixture.states.OnJoystickDown();
-        EXPECT_EQ(general.GetSelectedSettingIndex(), 2);
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 2);
         fixture.states.OnJoystickDown();
-        EXPECT_EQ(general.GetSelectedSettingIndex(), 0);
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 3);
+        fixture.states.OnJoystickDown();
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 0);
         fixture.states.OnJoystickUp();
-        EXPECT_EQ(general.GetSelectedSettingIndex(), 2);
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 3);
     }
 
-    TEST(GeneralSettingsStatesTest, FormatsValuesAndLimits)
+    TEST(SystemSettingsStatesTest, FormatsValuesAndLimits)
     {
-        EXPECT_EQ(GeneralSettings::FormatValue(0, 7), "7");
-        EXPECT_EQ(GeneralSettings::FormatValue(1, 100), "100%");
-        EXPECT_EQ(GeneralSettings::FormatValue(2, 50), "50%");
-        EXPECT_EQ(GeneralSettings::FormatValue(2, 0), "Off");
+        EXPECT_EQ(SystemSettings::FormatValue(0, 7), "7");
+        EXPECT_EQ(SystemSettings::FormatValue(1, 100), "100%");
+        EXPECT_EQ(SystemSettings::FormatValue(2, 50), "50%");
+        EXPECT_EQ(SystemSettings::FormatValue(2, 0), "Off");
+        EXPECT_EQ(SystemSettings::FormatValue(3, 1), "On");
+        EXPECT_EQ(SystemSettings::FormatValue(3, 0), "Off");
 
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickButtonPressed();
 
-        auto& general = fixture.states.GetGeneralSettingsStates();
-        EXPECT_EQ(general.FormatEditValue(), "50%");
-        EXPECT_EQ(general.FormatEditLimit(), "(0..50%)");
+        auto& system = fixture.states.GetSystemSettingsStates();
+        EXPECT_EQ(system.FormatEditValue(), "50%");
+        EXPECT_EQ(system.FormatEditLimit(), "(0..50%)");
     }
 
-    TEST(GeneralSettingsStatesTest, BuzzerEditClampsAndPlaysPreview)
+    TEST(SystemSettingsStatesTest, BuzzerEditClampsAndPlaysPreview)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickButtonPressed();
-        auto& general = fixture.states.GetGeneralSettingsStates();
-        ASSERT_EQ(general.GetEditSettingIndex(), 2);
+        auto& system = fixture.states.GetSystemSettingsStates();
+        ASSERT_EQ(system.GetEditSettingIndex(), 2);
 
         fixture.states.OnJoystickUp();
         EXPECT_EQ(fixture.commands.buzzerVolume, 50);
         EXPECT_EQ(fixture.commands.playBuzzerPreviewCalls, 0);
 
         fixture.states.OnJoystickDown();
-        EXPECT_EQ(general.GetEditValue(), 45);
+        EXPECT_EQ(system.GetEditValue(), 45);
         EXPECT_EQ(fixture.commands.buzzerVolume, 45);
         EXPECT_EQ(fixture.commands.setBuzzerVolumeCalls, 1);
         EXPECT_EQ(fixture.commands.playBuzzerPreviewCalls, 1);
@@ -92,34 +97,34 @@ namespace M27::GeneralSettingsStatesTests
         EXPECT_EQ(fixture.commands.stopBuzzerPreviewCalls, 1);
     }
 
-    TEST(GeneralSettingsStatesTest, BuzzerZeroShowsOffAndStepsUpToFive)
+    TEST(SystemSettingsStatesTest, BuzzerZeroShowsOffAndStepsUpToFive)
     {
         StatesFixture fixture;
         fixture.commands.buzzerVolume = 5;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickButtonPressed();
 
         fixture.states.OnJoystickDown();
-        auto& general = fixture.states.GetGeneralSettingsStates();
-        EXPECT_EQ(general.GetEditValue(), 0);
-        EXPECT_EQ(general.FormatEditValue(), "Off");
+        auto& system = fixture.states.GetSystemSettingsStates();
+        EXPECT_EQ(system.GetEditValue(), 0);
+        EXPECT_EQ(system.FormatEditValue(), "Off");
         EXPECT_EQ(fixture.commands.buzzerVolume, 0);
 
         fixture.states.OnJoystickDown();
-        EXPECT_EQ(general.GetEditValue(), 0);
+        EXPECT_EQ(system.GetEditValue(), 0);
         EXPECT_EQ(fixture.commands.buzzerVolume, 0);
 
         fixture.states.OnJoystickUp();
-        EXPECT_EQ(general.GetEditValue(), 5);
+        EXPECT_EQ(system.GetEditValue(), 5);
         EXPECT_EQ(fixture.commands.buzzerVolume, 5);
     }
 
-    TEST(GeneralSettingsStatesTest, LedBrightnessStepsByFiveAndClamps)
+    TEST(SystemSettingsStatesTest, LedBrightnessStepsByFiveAndClamps)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickButtonPressed();
 
@@ -134,10 +139,10 @@ namespace M27::GeneralSettingsStatesTests
         EXPECT_EQ(fixture.commands.setLedStripsBrightnessCalls, 2);
     }
 
-    TEST(GeneralSettingsStatesTest, AcceptKeepsValueAndCancelRestoresIt)
+    TEST(SystemSettingsStatesTest, AcceptKeepsValueAndCancelRestoresIt)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickButtonPressed();
@@ -149,7 +154,7 @@ namespace M27::GeneralSettingsStatesTests
 
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
         EXPECT_EQ(fixture.commands.buzzerVolume, 45);
         EXPECT_EQ(fixture.commands.stopBuzzerPreviewCalls, 1);
 
@@ -160,15 +165,15 @@ namespace M27::GeneralSettingsStatesTests
 
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
         EXPECT_EQ(fixture.commands.buzzerVolume, 45);
         EXPECT_GE(fixture.commands.stopBuzzerPreviewCalls, 2);
     }
 
-    TEST(GeneralSettingsStatesTest, SystemButtonOnListLeavesAndSaves)
+    TEST(SystemSettingsStatesTest, SystemButtonOnListLeavesAndSaves)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
 
         fixture.states.OnSystemButtonPressed();
 
@@ -178,32 +183,57 @@ namespace M27::GeneralSettingsStatesTests
         EXPECT_EQ(fixture.commands.syncNvsSettingsCalls, 1);
     }
 
-    TEST(GeneralSettingsStatesTest, HoldingUpRepeatsSelectionMove)
+    TEST(SystemSettingsStatesTest, SoundEnabledTogglesAndFormats)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickButtonPressed();
+        auto& system = fixture.states.GetSystemSettingsStates();
+        ASSERT_EQ(system.GetEditSettingIndex(), 3);
+        EXPECT_EQ(system.GetEditValue(), 1);
+        EXPECT_EQ(system.FormatEditValue(), "On");
+        EXPECT_EQ(system.FormatEditLimit(), "(Off/On)");
+
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(system.GetEditValue(), 1);
+        fixture.states.OnJoystickDown();
+        EXPECT_EQ(system.GetEditValue(), 0);
+        EXPECT_EQ(fixture.commands.soundEnabled, false);
+        EXPECT_EQ(fixture.commands.setSoundEnabledCalls, 1);
+        EXPECT_EQ(fixture.commands.playBuzzerPreviewCalls, 0);
+
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(fixture.commands.soundEnabled, true);
+        EXPECT_EQ(fixture.commands.setSoundEnabledCalls, 2);
+    }
+
+    TEST(SystemSettingsStatesTest, HoldingUpRepeatsSelectionMove)
+    {
+        StatesFixture fixture;
+        fixture.GoToSystemSettings();
 
         fixture.states.OnJoystickUp();
         EXPECT_EQ(
-            fixture.states.GetGeneralSettingsStates().GetSelectedSettingIndex(),
-            2);
+            fixture.states.GetSystemSettingsStates().GetSelectedSettingIndex(),
+            3);
         fixture.time.Advance(milliseconds(499));
         EXPECT_FALSE(fixture.states.OnTimePassed());
         fixture.time.Advance(milliseconds(1));
         EXPECT_TRUE(fixture.states.OnTimePassed());
         EXPECT_EQ(
-            fixture.states.GetGeneralSettingsStates().GetSelectedSettingIndex(),
-            1);
+            fixture.states.GetSystemSettingsStates().GetSelectedSettingIndex(),
+            2);
 
         fixture.states.OnJoystickCentered();
         fixture.time.Advance(milliseconds(500));
         EXPECT_FALSE(fixture.states.OnTimePassed());
     }
 
-    TEST(GeneralSettingsStatesTest, HoldingDownRepeatsLedStep)
+    TEST(SystemSettingsStatesTest, HoldingDownRepeatsLedStep)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
         fixture.states.OnJoystickDown();
         fixture.states.OnJoystickButtonPressed();
 
@@ -213,4 +243,4 @@ namespace M27::GeneralSettingsStatesTests
         EXPECT_TRUE(fixture.states.OnTimePassed());
         EXPECT_EQ(fixture.commands.ledStripsBrightness, 90);
     }
-} // namespace M27::GeneralSettingsStatesTests
+} // namespace M27::SystemSettingsStatesTests

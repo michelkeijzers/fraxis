@@ -86,7 +86,7 @@ namespace M27::Renderer
             _statesRenderer.RenderS062();
             break;
 
-        case S070_GeneralSettings:
+        case S070_SystemSettings:
             _statesRenderer.RenderS070();
             break;
 

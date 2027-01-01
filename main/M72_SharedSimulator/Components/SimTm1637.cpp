@@ -60,7 +60,8 @@ namespace M70::Components
             bottom,
             MakeColor(0, 0, 0));
 
-        if (GetDeviceModel().IsEnabled())
+        if (GetDeviceModel().IsEnabled() &&
+            (GetDeviceModel().GetBrightness() > 0U))
         {
             std::string outputStr = GetStringRepresentation();
             const int textWidth = canvas.MeasureTextWidth(

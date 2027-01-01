@@ -74,7 +74,8 @@ namespace M60::SevenSegmentsDisplays
         }
 
         Start();
-        if (tm1637DeviceModel.IsEnabled())
+        if (tm1637DeviceModel.IsEnabled() &&
+            (tm1637DeviceModel.GetBrightness() > 0U))
         {
             WriteByte(0x88 | tm1637DeviceModel.GetBrightness());
         }
