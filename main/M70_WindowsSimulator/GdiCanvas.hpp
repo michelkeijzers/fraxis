@@ -5,6 +5,7 @@
 
 #pragma once
 
+#undef DrawText
 #include "../M72_SharedSimulator/ISimulatorCanvas.hpp"
 #include <Windows.h>
 #undef DrawText
