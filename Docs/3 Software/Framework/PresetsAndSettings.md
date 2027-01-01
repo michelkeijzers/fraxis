@@ -148,7 +148,7 @@ The selected preset is marked. The preset marked as last used has a suffix.
 Rules:
 
 * **Add**: creates a copy of the selected preset. The name is `Preset N`, where N is the first free number.
-  The maximum number of presets is 8. If the list is full, the menu shows `Presets full`.
+  The name editor opens directly for the new preset. The maximum number of presets is 8. If the list is full, the menu shows `Presets full`.
 * **Rename**: opens a name editor for the selected preset. The name has 1 to 8 characters.
   The characters are A-Z, a-z, 0-9, space and `-`. The name must be unique within the application.
   A fixed preset cannot be renamed.

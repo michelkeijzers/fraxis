@@ -416,6 +416,9 @@ namespace M27::States
         {
             _applicationCommandsResolver().StorePresets(GetActiveApplicationId());
         }
+        // Open the name editor directly for the new preset.
+        StartRename();
+        ResetHolds();
     }
 
     void SettingsMenuStates::StartRename()

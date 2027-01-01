@@ -94,6 +94,70 @@ namespace
         CHECK_EQ(presets.GetSelectedPreset().GetSettings().GetCount(), 5);
     }
 
+    TEST(FixedPresetsTest, ApplicationFixedPresetsAreValid)
+    {
+        using M20::Applications::EApplicationId;
+        for (uint8_t index = 0;
+             index < static_cast<uint8_t>(EApplicationId::Count);
+             index++)
+        {
+            const SettingsSchema& schema =
+                SettingsSchemas::Get(static_cast<EApplicationId>(index));
+            CHECK(Presets::IsValidFixedPresets(schema));
+        }
+    }
+
+    TEST(FixedPresetsTest, ValidationRejectsInvalidFixedPresets)
+    {
+        const std::array<SettingDefinition, 2> definitions{{
+            MakeIntSetting("Level", 5, 1, 10, 1),
+            MakeEnumSetting("Colour", 0, COLOUR_OPTIONS) }};
+        const std::array<FixedSettingValue, 1> validValues{{
+            MakeFixedIntValue("Level", 9) }};
+        const std::array<FixedPresetDefinition, 1> validPresets{{
+            { "Fast", validValues } }};
+        CHECK(Presets::IsValidFixedPresets(
+            SettingsSchema{ definitions, validPresets }));
+
+        const std::array<FixedSettingValue, 1> wrongType{{
+            MakeFixedBoolValue("Level", true) }};
+        const std::array<FixedPresetDefinition, 1> wrongTypePresets{{
+            { "Fast", wrongType } }};
+        CHECK(!Presets::IsValidFixedPresets(
+            SettingsSchema{ definitions, wrongTypePresets }));
+
+        const std::array<FixedSettingValue, 1> outOfRange{{
+            MakeFixedIntValue("Level", 11) }};
+        const std::array<FixedPresetDefinition, 1> outOfRangePresets{{
+            { "Fast", outOfRange } }};
+        CHECK(!Presets::IsValidFixedPresets(
+            SettingsSchema{ definitions, outOfRangePresets }));
+
+        const std::array<FixedSettingValue, 1> unknown{{
+            MakeFixedIntValue("Missing", 3) }};
+        const std::array<FixedPresetDefinition, 1> unknownPresets{{
+            { "Fast", unknown } }};
+        CHECK(!Presets::IsValidFixedPresets(
+            SettingsSchema{ definitions, unknownPresets }));
+
+        const std::array<FixedSettingValue, 1> badEnum{{
+            MakeFixedEnumValue("Colour", 3) }};
+        const std::array<FixedPresetDefinition, 1> badEnumPresets{{
+            { "Fast", badEnum } }};
+        CHECK(!Presets::IsValidFixedPresets(
+            SettingsSchema{ definitions, badEnumPresets }));
+
+        const std::array<FixedPresetDefinition, 2> duplicatePresets{{
+            { "Fast", validValues }, { "Fast", validValues } }};
+        CHECK(!Presets::IsValidFixedPresets(
+            SettingsSchema{ definitions, duplicatePresets }));
+
+        const std::array<FixedPresetDefinition, 1> badNamePresets{{
+            { "BAD!", validValues } }};
+        CHECK(!Presets::IsValidFixedPresets(
+            SettingsSchema{ definitions, badNamePresets }));
+    }
+
     TEST(PresetsTest, AddCopiesSelectedPresetAndUsesNextName)
     {
         Presets presets{ ALL_TYPES_SCHEMA };

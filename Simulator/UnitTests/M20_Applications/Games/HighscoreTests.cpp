@@ -1524,4 +1524,28 @@ namespace M20::GamesTests
         EXPECT_EQ(loaded.GetPreset(3).GetHighscores().GetCount(), 1U);
         EXPECT_EQ(loaded.GetLastSelectedIndex(), 3U);
     }
+
+    TEST(FixedPresetsTest, PongAndAutoRunFixedPresetsMatchTheirSchemas)
+    {
+        const auto& pong =
+            M20::Settings::SettingsSchemas::Get(EApplicationId::Pong);
+        EXPECT_TRUE(M20::Settings::Presets::IsValidFixedPresets(pong));
+        const auto& autoRun =
+            M20::Settings::SettingsSchemas::Get(EApplicationId::AutoRun);
+        EXPECT_TRUE(M20::Settings::Presets::IsValidFixedPresets(autoRun));
+
+        const M20::Settings::Presets pongPresets{ pong };
+        EXPECT_EQ(pongPresets.GetFixedCount(), 2U);
+        EXPECT_EQ(pongPresets.GetPreset(0).GetName(), "Classic");
+        EXPECT_EQ(pongPresets.GetPreset(1).GetName(), "Turbo");
+        EXPECT_EQ(pongPresets.GetPreset(1).GetSettings()
+            .GetValue("Max Score")->GetInt(), 10);
+
+        const M20::Settings::Presets autoRunPresets{ autoRun };
+        EXPECT_EQ(autoRunPresets.GetFixedCount(), 2U);
+        EXPECT_EQ(autoRunPresets.GetPreset(0).GetName(), "Standard");
+        EXPECT_EQ(autoRunPresets.GetPreset(1).GetName(), "Clock");
+        EXPECT_EQ(autoRunPresets.GetPreset(1).GetSettings()
+            .GetValue("Demo Mode")->GetEnumIndex(), 2U);
+    }
 }

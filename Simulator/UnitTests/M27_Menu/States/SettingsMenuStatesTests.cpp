@@ -45,6 +45,8 @@ namespace M27::SettingsMenuStatesTests
                 time.Advance(milliseconds(600));
                 states.OnTimePassed();
                 states.OnJoystickCentered();
+                // Adding opens the name editor; save the default name.
+                states.OnJoystickButtonPressed();
             }
 
             /// @brief Adds a preset, opens it (becomes last used), returns to
@@ -122,6 +124,43 @@ namespace M27::SettingsMenuStatesTests
         fixture.HoldLeft();
         EXPECT_TRUE(fixture.menu().IsConfirmDelete());
         EXPECT_EQ(fixture.menu().GetPresets()->GetCount(), countBefore);
+    }
+
+    TEST(SettingsMenuStatesTest, AddOpensNameEditorImmediately)
+    {
+        SettingsMenuFixture fixture;
+        const uint8_t countBefore =
+            static_cast<uint8_t>(fixture.menu().GetPresets()->GetCount());
+
+        fixture.states.OnJoystickDirectionChanged(RIGHT);
+        fixture.time.Advance(milliseconds(600));
+        fixture.states.OnTimePassed();
+        fixture.states.OnJoystickCentered();
+
+        EXPECT_TRUE(fixture.menu().IsRenaming());
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            States::EState::S060_SelectPreset);
+        EXPECT_EQ(
+            fixture.menu().GetSelectedPresetIndex(), countBefore);
+        EXPECT_EQ(fixture.menu().GetRenameName(), "Preset 1");
+
+        // Holding Right while the editor is open does not add another preset.
+        fixture.states.OnJoystickDirectionChanged(RIGHT);
+        fixture.time.Advance(milliseconds(600));
+        fixture.states.OnTimePassed();
+        fixture.states.OnJoystickCentered();
+        EXPECT_TRUE(fixture.menu().IsRenaming());
+        EXPECT_EQ(
+            fixture.menu().GetPresets()->GetCount(),
+            static_cast<uint8_t>(countBefore + 1U));
+
+        // Confirming keeps the default name and closes the editor.
+        fixture.states.OnJoystickButtonPressed();
+        EXPECT_FALSE(fixture.menu().IsRenaming());
+        EXPECT_EQ(
+            fixture.menu().GetPresets()->GetPreset(countBefore).GetName(),
+            "Preset 1");
     }
 
     TEST(SettingsMenuStatesTest, RenameCancelsDeleteConfirmation)

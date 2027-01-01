@@ -244,6 +244,97 @@ namespace M20::Settings
         return true;
     }
 
+    /* static */ bool Presets::IsValidFixedPresets(
+        const SettingsSchema& schema)
+    {
+        const auto fixedPresets = schema.GetFixedPresets();
+        if (fixedPresets.size() > MAX_NUMBER_OF_PRESETS)
+        {
+            return false;
+        }
+
+        for (size_t presetIndex = 0; presetIndex < fixedPresets.size();
+             presetIndex++)
+        {
+            const FixedPresetDefinition& preset = fixedPresets[presetIndex];
+            if (!IsValidName(preset.name))
+            {
+                return false;
+            }
+            for (size_t other = 0; other < presetIndex; other++)
+            {
+                if (fixedPresets[other].name == preset.name)
+                {
+                    return false;
+                }
+            }
+
+            for (size_t valueIndex = 0; valueIndex < preset.values.size();
+                 valueIndex++)
+            {
+                const FixedSettingValue& fixed = preset.values[valueIndex];
+                for (size_t earlier = 0; earlier < valueIndex; earlier++)
+                {
+                    if (preset.values[earlier].settingName == fixed.settingName)
+                    {
+                        return false;
+                    }
+                }
+
+                const SettingDefinition* definition =
+                    schema.Find(fixed.settingName);
+                if ((definition == nullptr) ||
+                    (definition->type != fixed.type))
+                {
+                    return false;
+                }
+
+                switch (fixed.type)
+                {
+                case ESettingType::Int:
+                    if ((fixed.intValue < definition->minInt) ||
+                        (fixed.intValue > definition->maxInt))
+                    {
+                        return false;
+                    }
+                    break;
+
+                case ESettingType::Float:
+                    if (!(fixed.floatValue >= definition->minFloat) ||
+                        !(fixed.floatValue <= definition->maxFloat))
+                    {
+                        return false;
+                    }
+                    break;
+
+                case ESettingType::String:
+                    if (fixed.stringValue.size() >
+                        std::min<size_t>(definition->maxLength,
+                            MAX_STRING_LENGTH))
+                    {
+                        return false;
+                    }
+                    break;
+
+                case ESettingType::Bool:
+                    break;
+
+                case ESettingType::Enum:
+                    if (definition->enumOptions.empty() ||
+                        (fixed.enumIndex >= definition->enumOptions.size()))
+                    {
+                        return false;
+                    }
+                    break;
+
+                default:
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     bool Presets::Add()
     {
         if (_schema == nullptr)
