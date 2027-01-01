@@ -88,7 +88,6 @@ namespace M10::CompositionTests
     TEST(PassiveBuzzerContextTest, InitializeKeepsTask)
     {
         M10::UnitTests::TestEnvironment env;
-        M10::PassiveBuzzer::PassiveBuzzerContext context;
 
         auto queue =
             std::make_unique<M30::PassiveBuzzer::PassiveBuzzerQueue>(
@@ -100,6 +99,7 @@ namespace M10::CompositionTests
             std::make_unique<M40::PassiveBuzzer::PassiveBuzzerDomainModel>(
                 *deviceModel, *deviceModel, env.assertion, env.log);
         M80::PwmService::HostPwmService pwm{ env.assertion };
+        M10::PassiveBuzzer::PassiveBuzzerContext context;
         auto deviceDriver = std::make_unique<
             M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
             M00::DeviceSettings::PIN_PASSIVE_BUZZER, pwm, *deviceModel,
