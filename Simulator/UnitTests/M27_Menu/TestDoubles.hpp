@@ -124,6 +124,16 @@ namespace M27::MenuTests
             ++syncNvsSettingsCalls;
         }
 
+        void ResetSystemSettings() override
+        {
+            ++resetSystemSettingsCalls;
+            sevenSegmentBrightness = 7;
+            ledStripsBrightness = 100;
+            buzzerVolume = 50;
+            soundEnabled = true;
+            lcdBacklightEnabled = true;
+        }
+
         void SyncNvsApplicationsInfo() override
         {
             ++syncNvsApplicationsInfoCalls;
@@ -315,6 +325,7 @@ namespace M27::MenuTests
         int resumeApplicationCalls = 0;
         int stopApplicationCalls = 0;
         int syncNvsSettingsCalls = 0;
+        int resetSystemSettingsCalls = 0;
         int syncNvsApplicationsInfoCalls = 0;
         M20::Applications::EApplicationId lastStartedApplicationId =
             M20::Applications::EApplicationId::Menu;

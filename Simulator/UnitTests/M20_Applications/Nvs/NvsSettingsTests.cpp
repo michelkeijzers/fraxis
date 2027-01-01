@@ -241,6 +241,38 @@ namespace M20::NvsTests
         EXPECT_TRUE(assertion.lastEqualsPassed);
     }
 
+    TEST_F(NvsSettingsTest, ResetSystemSettingsRestoresDefaultsAndKeepsOtherValues)
+    {
+        settings.SetLogLevels(0x12345678);
+        settings.Set7SegmentsBrightness(3);
+        settings.SetLedStripsBrightness(40);
+        settings.SetBuzzerVolume(20);
+        settings.SetSoundEnabled(false);
+        settings.SetLcdBacklightEnabled(false);
+        settings.SetLastSelectedApplicationIndex(2);
+        settings.SetLastSelectedViewModeIndex(1);
+        settings.SetLastSelectedApplicationTypeIndex(3);
+        settings.SetLastSelectedTagIndex(4);
+
+        settings.ResetSystemSettings();
+
+        EXPECT_EQ(settings.Get7SegmentsBrightness(),
+            M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(settings.GetLedStripsBrightness(),
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(settings.GetBuzzerVolume(),
+            M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
+        EXPECT_TRUE(settings.GetSoundEnabled());
+        EXPECT_TRUE(settings.GetLcdBacklightEnabled());
+        EXPECT_EQ(settings.GetLogLevels(), 0x12345678U);
+        EXPECT_EQ(settings.GetLastSelectedApplicationIndex(), 2);
+        EXPECT_EQ(settings.GetLastSelectedViewModeIndex(), 1);
+        EXPECT_EQ(settings.GetLastSelectedApplicationTypeIndex(), 3);
+        EXPECT_EQ(settings.GetLastSelectedTagIndex(), 4);
+        EXPECT_EQ(nvs.writeUint8Calls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 0);
+    }
+
     TEST_F(NvsSettingsTest, SyncWritesOnlyDifferencesAndCommits)
     {
         using NvsSettings = M20::Nvs::NvsSettings;

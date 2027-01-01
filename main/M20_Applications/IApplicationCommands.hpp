@@ -35,6 +35,10 @@ namespace M20
 
         virtual void SyncNvsSettings() = 0;
 
+        /// @brief Resets all system settings to defaults, applies them and
+        /// stores them in NVS.
+        virtual void ResetSystemSettings() = 0;
+
         virtual void SyncNvsApplicationsInfo() = 0;
 
         /// @brief Starts loading the highscores of an application.

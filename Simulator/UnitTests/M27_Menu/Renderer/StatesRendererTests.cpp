@@ -328,12 +328,13 @@ namespace M27::StatesRendererTests
         EXPECT_TRUE(fixture.renderer.GetRenderItems());
         EXPECT_FALSE(fixture.renderer.GetSubstituteLine0WithApplicationName());
         const auto items = fixture.renderer.GetItemsToRender();
-        ASSERT_EQ(items.size(), 5U);
+        ASSERT_EQ(items.size(), 6U);
         EXPECT_EQ(items[0], "7Seg Bright: 3");
         EXPECT_EQ(items[1], "Led Bright: 45%");
         EXPECT_EQ(items[2], "Buzzer Volume: 25%");
         EXPECT_EQ(items[3], "Sound Enabled: On");
         EXPECT_EQ(items[4], "Lcd Backlight: On");
+        EXPECT_EQ(items[5], "Reset Defaults");
     }
 
     TEST(StatesRendererTest, RenderS070ShowsOffForZeroBuzzerVolume)
@@ -344,7 +345,7 @@ namespace M27::StatesRendererTests
         fixture.renderer.RenderS070();
 
         const auto items = fixture.renderer.GetItemsToRender();
-        ASSERT_EQ(items.size(), 5U);
+        ASSERT_EQ(items.size(), 6U);
         EXPECT_EQ(items[2], "Buzzer Volume: Off");
     }
 
@@ -353,6 +354,7 @@ namespace M27::StatesRendererTests
         StatesRendererFixture fixture;
         fixture.commands.soundEnabled = false;
         fixture.GoToSystemSettings();
+        fixture.states.OnJoystickUp();
         fixture.states.OnJoystickUp();
         fixture.states.OnJoystickUp();
         fixture.states.OnJoystickButtonPressed();
@@ -369,12 +371,29 @@ namespace M27::StatesRendererTests
         fixture.commands.lcdBacklightEnabled = false;
         fixture.GoToSystemSettings();
         fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickUp();
         fixture.states.OnJoystickButtonPressed();
         fixture.renderer.RenderS071();
 
         EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Lcd Backlight");
         EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "  Off");
         EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "  (Off/On)");
+    }
+
+    TEST(StatesRendererTest, RenderS070ShowsResetConfirmation)
+    {
+        StatesRendererFixture fixture;
+        fixture.GoToSystemSettings();
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickButtonPressed();
+        fixture.renderer.RenderS070();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "System settings");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "  Reset Defaults");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "Press again: confirm");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(3), "Up/Down: cancel");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
+        EXPECT_TRUE(fixture.renderer.GetItemsToRender().empty());
     }
 
     TEST(StatesRendererTest, RenderS071ShowsNameValueAndLimits)

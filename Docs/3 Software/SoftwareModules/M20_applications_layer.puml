@@ -75,6 +75,7 @@ class ApplicationsManager
     + GetNvsSettings() : NvsSettings&
     + GetNvsApplicationsInfo() : NvsApplicationsInfo&
     + SyncNvsSettings()
+    + ResetSystemSettings()
     + SyncNvsApplicationsInfo()
     + GetMenuApplication() : MenuApplication&
     + IsMenuApplicationActive() : bool
@@ -492,6 +493,7 @@ class NvsSettings
     + SetSoundEnabled(bool enabled)
     + GetLcdBacklightEnabled() const : bool
     + SetLcdBacklightEnabled(bool enabled)
+    + ResetSystemSettings()
     + GetLastSelectedApplicationIndex() const : uint16_t
     + SetLastSelectedApplicationIndex(
         uint16_t lastSelectedApplicationIndex)

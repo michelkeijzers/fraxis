@@ -377,6 +377,18 @@ namespace M20::Nvs
         _lcdBacklightEnabled = enabled;
     }
 
+    void NvsSettings::ResetSystemSettings()
+    {
+        _sevenSegmentsBrightness =
+            DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT;
+        _ledStripsBrightness =
+            DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT;
+        _buzzerVolume = DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT;
+        _soundEnabled = (DeviceSettings::NVS_SOUND_ENABLED_DEFAULT != 0);
+        _lcdBacklightEnabled =
+            (DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT != 0);
+    }
+
     uint16_t NvsSettings::GetLastSelectedApplicationIndex() const
     {
         return _lastSelectedApplicationIndex;
