@@ -117,6 +117,7 @@
 | **Pac Man Dots Chase** | *See Ideas below* |
 | **Particle Physics Simulator** | *See Ideas below* |
 | **Patrol Guard Stealth** | *See Ideas below* |
+| **Pattern Generator** | Color Patterns |
 | **Pente** | *See Ideas below* |
 | **Pinball Bouncer** | *See Ideas below* |
 | **Pipe Connect Water** | *See Ideas below* |

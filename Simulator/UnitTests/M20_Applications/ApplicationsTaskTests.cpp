@@ -439,7 +439,7 @@ namespace M20::ApplicationsTaskTests
                 ApplicationSelectionStates::EViewMode::All);
         nvs.uint8Values[
             NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
-            static_cast<uint8_t>(Application::EType::Demo);
+            static_cast<uint8_t>(Application::EType::Tool);
         nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 1;
 
         auto rtosTask = std::make_unique<StopOnDelayRtosTask>();

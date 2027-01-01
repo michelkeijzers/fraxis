@@ -5,6 +5,7 @@
 
 #include "ApplicationsInfo.hpp"
 #include "../../M21_Games/Pong/Pong.hpp"
+#include "../../M22_Demos/ColorPatterns/ColorPatterns.hpp"
 #include "../../M24_Utilities/AutoRun/AutoRun.hpp"
 #include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M30_Messages/Types.hpp"
@@ -29,6 +30,11 @@ namespace M20::Applications
     static constexpr std::array<IApplication::ETag, 2> AutoRunTags{
         IApplication::ETag::LedStrips, IApplication::ETag::Continuous};
 
+    static constexpr std::array<IApplication::ETag, 3> ColorPatternsTags{
+        IApplication::ETag::LedStrips,
+        IApplication::ETag::Displays,
+        IApplication::ETag::Interactive};
+
     /* static */ const std::array<
         ApplicationsInfo::ApplicationsInfoStruct, ApplicationsInfo::NUMBER_OF_APPLICATIONS>
         ApplicationsInfo::_applicationsInfo{
@@ -50,6 +56,12 @@ namespace M20::Applications
                 IApplication::EType::Utility,
                 std::span<const IApplication::ETag>{AutoRunTags},
                 13424 // TODO: Replace by DS3231 date/time, e.g. Jan 1, 2025
+            },
+            {
+                EApplicationId::ColorPatterns, "Color Patterns",
+                IApplication::EType::Demo,
+                std::span<const IApplication::ETag>{ColorPatternsTags},
+                10127 // TODO: Replace by DS3231 date/time, e.g. Jan 1, 2027
             }
         }
     };

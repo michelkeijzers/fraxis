@@ -51,6 +51,68 @@ namespace M20::Settings::SettingsSchemas
             MakeIntSetting("Brightness", 100, 0, 200, 10, "Off")
         } };
 
+        // Color Patterns settings.
+        constexpr std::array<EnumOption, 11> COLOR_PATTERN_TYPE_OPTIONS{ {
+            { "Rainbow", 0 },
+            { "Plasma", 1 },
+            { "Ripple", 2 },
+            { "Fire", 3 },
+            { "Matrix Rain", 4 },
+            { "Snake Race", 5 },
+            { "Galaxy", 6 },
+            { "Knight Rider", 7 },
+            { "Stroboscope", 8 },
+            { "Starfield", 9 },
+            { "Bouncing Balls", 10 }
+        } };
+
+        constexpr std::array<EnumOption, 7> COLOR_PATTERN_PALETTE_OPTIONS{ {
+            { "Spectrum", 0 },
+            { "Fire", 1 },
+            { "Ocean", 2 },
+            { "Neon", 3 },
+            { "Pastel", 4 },
+            { "Monochrome", 5 },
+            { "Cyberpunk", 6 }
+        } };
+
+        constexpr std::array<EnumOption, 4> COLOR_PATTERN_DENSITY_OPTIONS{ {
+            { "Low", 0 },
+            { "Medium", 1 },
+            { "High", 2 },
+            { "Ultra", 3 }
+        } };
+
+        constexpr std::array<EnumOption, 4> COLOR_PATTERN_DIRECTION_OPTIONS{ {
+            { "Forward", 0 },
+            { "Reverse", 1 },
+            { "Bounce", 2 },
+            { "Radial", 3 }
+        } };
+
+        constexpr std::array<EnumOption, 5> COLOR_PATTERN_AUTO_CYCLE_OPTIONS{ {
+            { "Off", 0 },
+            { "5s", 5 },
+            { "10s", 10 },
+            { "30s", 30 },
+            { "60s", 60 }
+        } };
+
+        const std::array<SettingDefinition, 7> COLOR_PATTERNS_DEFINITIONS{ {
+            MakeEnumSetting(
+                "Pattern Type", 0, COLOR_PATTERN_TYPE_OPTIONS),
+            MakeEnumSetting(
+                "Color Palette", 0, COLOR_PATTERN_PALETTE_OPTIONS),
+            MakeIntSetting("Animation Speed", 100, 10, 200, 10),
+            MakeEnumSetting(
+                "Pattern Density", 1, COLOR_PATTERN_DENSITY_OPTIONS),
+            MakeEnumSetting(
+                "Direction", 0, COLOR_PATTERN_DIRECTION_OPTIONS),
+            MakeIntSetting("Brightness", 100, 10, 100, 10),
+            MakeEnumSetting(
+                "Auto-Cycle", 0, COLOR_PATTERN_AUTO_CYCLE_OPTIONS)
+        } };
+
         // Fixed Pong presets.
         const std::array<FixedSettingValue, 8> PONG_CLASSIC_VALUES{{
             MakeFixedIntValue("Target Score", 11),
@@ -113,6 +175,8 @@ namespace M20::Settings::SettingsSchemas
             PONG_DEFINITIONS, PONG_FIXED_PRESETS };
         static const SettingsSchema autoRunSchema{
             AUTO_RUN_DEFINITIONS, AUTO_RUN_FIXED_PRESETS };
+        static const SettingsSchema colorPatternsSchema{
+            COLOR_PATTERNS_DEFINITIONS };
         static const SettingsSchema emptySchema{ EMPTY_DEFINITIONS };
 
         switch (applicationId)
@@ -122,6 +186,9 @@ namespace M20::Settings::SettingsSchemas
 
         case M20::Applications::EApplicationId::AutoRun:
             return autoRunSchema;
+
+        case M20::Applications::EApplicationId::ColorPatterns:
+            return colorPatternsSchema;
 
         default:
             return emptySchema;

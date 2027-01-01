@@ -197,6 +197,9 @@
     <ClCompile Include="..\..\main\M21_Games\Pong\Pong.cpp">
       <Filter>main\M21_Games\Pong</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M22_Demos\ColorPatterns\ColorPatterns.cpp">
+      <Filter>main\M22_Demos\ColorPatterns</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M24_Utilities\AutoRun\AutoRun.cpp">
       <Filter>main\M24_Utilities\AutoRun</Filter>
     </ClCompile>
@@ -835,6 +838,9 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp">
       <Filter>main\M21_Games\Pong</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M22_Demos\ColorPatterns\ColorPatterns.hpp">
+      <Filter>main\M22_Demos\ColorPatterns</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M24_Utilities\AutoRun\AutoRun.hpp">
       <Filter>main\M24_Utilities\AutoRun</Filter>
@@ -1528,6 +1534,12 @@
     </Filter>
     <Filter Include="main\M21_Games\Pong">
       <UniqueIdentifier>{3e37532e-6c0f-4f8e-a3ad-b6b7f3d2bf21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M22_Demos">
+      <UniqueIdentifier>{b7d1e0aa-5b5a-4c5e-9f0a-1a2b3c4d5e6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M22_Demos\ColorPatterns">
+      <UniqueIdentifier>{c8e2f1bb-6c6b-4d6f-a01b-2b3c4d5e6f70}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M24_Utilities">
       <UniqueIdentifier>{a383dbcd-f690-42e0-acc5-7a42faaa1f7f}</UniqueIdentifier>

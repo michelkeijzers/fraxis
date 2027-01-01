@@ -168,7 +168,7 @@ namespace M27::StatesTests
     {
         StatesFixture fixture;
         fixture.nvsMenu.lastSelectedApplicationTypeIndex = static_cast<uint8_t>(
-            M20::Applications::Application::EType::Demo);
+            M20::Applications::Application::EType::Tool);
 
         fixture.GoToTypeSelection();
         fixture.GoToViewModeSelection();

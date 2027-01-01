@@ -234,6 +234,7 @@
     <ClInclude Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.hpp" />
     <ClInclude Include="..\..\main\M20_Applications\Utilities\Utility.hpp" />
     <ClInclude Include="..\..\main\M21_Games\Pong\Pong.hpp" />
+    <ClInclude Include="..\..\main\M22_Demos\ColorPatterns\ColorPatterns.hpp" />
     <ClInclude Include="..\..\main\M24_Utilities\AutoRun\AutoRun.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\MenuApplication.hpp" />
     <ClInclude Include="..\..\main\M27_Menu\Renderer\IRenderer.hpp" />
@@ -509,6 +510,7 @@
     <ClCompile Include="..\..\main\M20_Applications\Queues\SpiOutputQueueWriter.cpp" />
     <ClCompile Include="..\..\main\M20_Applications\Utilities\Utility.cpp" />
     <ClCompile Include="..\..\main\M21_Games\Pong\Pong.cpp" />
+    <ClCompile Include="..\..\main\M22_Demos\ColorPatterns\ColorPatterns.cpp" />
     <ClCompile Include="..\..\main\M24_Utilities\AutoRun\AutoRun.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\MenuApplication.cpp" />
     <ClCompile Include="..\..\main\M27_Menu\Renderer\Renderer.cpp" />

@@ -224,16 +224,83 @@ namespace
             SettingsSchemas::Get(EApplicationId::Pong);
         const SettingsSchema& autoRun =
             SettingsSchemas::Get(EApplicationId::AutoRun);
+        const SettingsSchema& colorPatterns =
+            SettingsSchemas::Get(EApplicationId::ColorPatterns);
         const SettingsSchema& menu =
             SettingsSchemas::Get(EApplicationId::Menu);
 
         CHECK(!pong.IsEmpty());
         CHECK(!autoRun.IsEmpty());
+        CHECK(!colorPatterns.IsEmpty());
         CHECK(menu.IsEmpty());
         CHECK(pong.Find("Ball Speed") != nullptr);
         CHECK_EQ(pong.Find("Ball Speed")->type, ESettingType::Enum);
         CHECK(autoRun.Find("Speed") != nullptr);
         CHECK_EQ(autoRun.Find("Speed")->type, ESettingType::Float);
+
+        const SettingDefinition* patternType =
+            colorPatterns.Find("Pattern Type");
+        CHECK(patternType != nullptr);
+        CHECK_EQ(patternType->type, ESettingType::Enum);
+        CHECK_EQ(patternType->defaultEnumIndex, 0);
+        CHECK_EQ(patternType->enumOptions.size(), 11U);
+        CHECK(patternType->enumOptions[0].name == "Rainbow");
+        CHECK(patternType->enumOptions[4].name == "Matrix Rain");
+        CHECK(patternType->enumOptions[10].name == "Bouncing Balls");
+
+        const SettingDefinition* palette =
+            colorPatterns.Find("Color Palette");
+        CHECK(palette != nullptr);
+        CHECK_EQ(palette->type, ESettingType::Enum);
+        CHECK_EQ(palette->enumOptions.size(), 7U);
+        CHECK(palette->enumOptions[0].name == "Spectrum");
+        CHECK(palette->enumOptions[3].name == "Neon");
+        CHECK(palette->enumOptions[6].name == "Cyberpunk");
+
+        const SettingDefinition* speed =
+            colorPatterns.Find("Animation Speed");
+        CHECK(speed != nullptr);
+        CHECK_EQ(speed->type, ESettingType::Int);
+        CHECK_EQ(speed->defaultInt, 100);
+        CHECK_EQ(speed->minInt, 10);
+        CHECK_EQ(speed->maxInt, 200);
+        CHECK_EQ(speed->stepInt, 10);
+
+        const SettingDefinition* density =
+            colorPatterns.Find("Pattern Density");
+        CHECK(density != nullptr);
+        CHECK_EQ(density->type, ESettingType::Enum);
+        CHECK_EQ(density->defaultEnumIndex, 1);
+        CHECK_EQ(density->enumOptions.size(), 4U);
+        CHECK(density->enumOptions[0].name == "Low");
+        CHECK(density->enumOptions[3].name == "Ultra");
+
+        const SettingDefinition* direction =
+            colorPatterns.Find("Direction");
+        CHECK(direction != nullptr);
+        CHECK_EQ(direction->type, ESettingType::Enum);
+        CHECK_EQ(direction->enumOptions.size(), 4U);
+        CHECK(direction->enumOptions[0].name == "Forward");
+        CHECK(direction->enumOptions[1].name == "Reverse");
+        CHECK(direction->enumOptions[2].name == "Bounce");
+        CHECK(direction->enumOptions[3].name == "Radial");
+
+        const SettingDefinition* brightness =
+            colorPatterns.Find("Brightness");
+        CHECK(brightness != nullptr);
+        CHECK_EQ(brightness->type, ESettingType::Int);
+        CHECK_EQ(brightness->defaultInt, 100);
+        CHECK_EQ(brightness->minInt, 10);
+        CHECK_EQ(brightness->maxInt, 100);
+
+        const SettingDefinition* autoCycle =
+            colorPatterns.Find("Auto-Cycle");
+        CHECK(autoCycle != nullptr);
+        CHECK_EQ(autoCycle->type, ESettingType::Enum);
+        CHECK_EQ(autoCycle->enumOptions.size(), 5U);
+        CHECK(autoCycle->enumOptions[0].name == "Off");
+        CHECK_EQ(autoCycle->enumOptions[1].value, 5);
+        CHECK_EQ(autoCycle->enumOptions[4].value, 60);
 
         const SettingDefinition* pongSpeed = pong.Find("Ball Speed");
         CHECK(pongSpeed->enumOptions.size() == 4U);
@@ -339,6 +406,9 @@ namespace
             "/apps/app_01.bin");
         CHECK(GetFilePath(M20::Applications::EApplicationId::AutoRun) ==
             "/apps/app_02.bin");
+        CHECK(GetFilePath(
+            M20::Applications::EApplicationId::ColorPatterns) ==
+            "/apps/app_03.bin");
     }
 
     TEST(ApplicationFileTest, RoundTripAllTypesAndTwoPresets)
