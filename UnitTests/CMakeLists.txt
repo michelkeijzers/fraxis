@@ -70,6 +70,7 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M40_DomainModels/I2c/IoPins/PhysicalInputs.cpp"
     "${MAIN_DIR}/M50_DeviceModels/DeviceModel.cpp"
     "${MAIN_DIR}/M50_DeviceModels/Ws28xx/GrbBufferFiller.cpp"
+    "${MAIN_DIR}/M70_WindowsGdi/Components/PassiveBuzzerWaveform.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/DeviceDriver.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/TaskDeviceDriversDelegate.cpp"
     "${MAIN_DIR}/M80_Services/Service.cpp"
@@ -111,6 +112,7 @@ set(TEST_SOURCES
     M50_DeviceModels/DeviceModelTests.cpp
     M50_DeviceModels/GrbBufferFillerTests.cpp
     M60_DeviceDrivers/DeviceDriverTests.cpp
+    M70_WindowsGdi/PassiveBuzzerWaveformTests.cpp
     M80_Services/ServiceTests.cpp
     M80_Services/NvsServiceTests.cpp
     M81_RtosServices/RtosServicesTests.cpp

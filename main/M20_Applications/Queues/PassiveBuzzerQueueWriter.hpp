@@ -67,6 +67,10 @@ namespace M20::Queues
             M30::Types::EPassiveBuzzerId passiveBuzzerId,
             uint32_t frequency);
 
+        void SendDutyCycle(
+            M30::Types::EPassiveBuzzerId passiveBuzzerId,
+            uint8_t dutyCyclePercentage);
+
     private:
         M30::PassiveBuzzer::PassiveBuzzerQueue& GetPassiveBuzzerQueue();
 

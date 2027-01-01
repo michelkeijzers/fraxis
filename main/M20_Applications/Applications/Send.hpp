@@ -101,6 +101,10 @@ namespace M20::Applications
             M30::Types::EPassiveBuzzerId passiveBuzzerId,
             uint32_t frequency);
 
+        void BuzzerDutyCycle(
+            M30::Types::EPassiveBuzzerId passiveBuzzerId,
+            uint8_t dutyCyclePercentage);
+
         /// @} PassiveBuzzer
 
         /// @defgroup MicroSdCard @{

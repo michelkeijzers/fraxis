@@ -65,8 +65,14 @@ namespace M80::PwmService
 
     esp_err_t EspPwmService::AdjustDutyCycle()
     {
-        return ledc_set_duty(
-            LEDC_LOW_SPEED_MODE, _channel, static_cast<uint32_t>((1 << 13) * GetDutyCycle()));
+        esp_err_t result = ledc_set_duty(
+            LEDC_LOW_SPEED_MODE, _channel,
+            static_cast<uint32_t>((1 << 13) * GetDutyCycle()));
+        if (result == ESP_OK)
+        {
+            result = ledc_update_duty(LEDC_LOW_SPEED_MODE, _channel);
+        }
+        return result;
     }
 }
 

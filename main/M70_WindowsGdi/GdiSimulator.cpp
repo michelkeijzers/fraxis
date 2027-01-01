@@ -14,6 +14,7 @@
 #include "../M10_Composition/WindowsBuilder.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
 #include "../M00_System/DeviceSettings.hpp"
+#include "../M80_Services/PwmService/IPwmService.hpp"
 #include "../M90_Utilities/Log/Log.hpp"
 #include "../M90_Utilities/Time/TimeUtilities.hpp"
 #include "../M90_Utilities/Time/WindowsHighResolutionTimer.hpp"
@@ -82,6 +83,7 @@ int APIENTRY wWinMain(
             M00::DeviceSettings::LED_PANEL_MATRIX_PLAYER_2),
         context.GetSevenSegmentsDisplaysContext().GetTm1637DeviceModels());
     _gdiScreen->SetDeviceDrivers(context.GetI2cContext().GetMcp23017DeviceDriver());
+    _gdiScreen->SetPwmService(context.GetServices().GetPwm());
 
     if (!InitInstance(hInstance, nCmdShow, *_gdiScreen, assert))
     {

@@ -46,6 +46,14 @@ namespace M60::PassiveBuzzer
             }
         }
 
+        const uint8_t dutyCyclePercentage =
+            _domainModel.GetDutyCyclePercentage();
+        if (dutyCyclePercentage != _deviceModel.GetDutyCyclePercentage())
+        {
+            _deviceModel.SetDutyCyclePercentage(dutyCyclePercentage);
+            _deviceDriver.SetDutyCyclePercentage(dutyCyclePercentage);
+        }
+
         const bool shouldPlay =
             _domainModel.IsPlaying() && (frequency > 0U);
         if (shouldPlay != _deviceModel.IsPlaying())

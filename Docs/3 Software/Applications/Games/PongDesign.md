@@ -117,6 +117,7 @@ Defaults:
 - Ball Speed: 1 (Medium)
 - Paddle Size: 2 (Medium, 2 pixels)
 - Sound: true
+- Volume: High (50% duty cycle)
 - Player Name: `PLAYER`
 
 Value 0 for Target Score, Max Lives and Timed means Unlimited or Off.
@@ -155,10 +156,15 @@ Player score is on TM1637 Player1 and Player2. Time is on the central TM1637 as 
 ## Sound
 
 `PlayTone()` does nothing when the Sound setting is off.
-When Sound is on, it sends two messages to the passive buzzer queue:
+When Sound is on, it sends three messages to the passive buzzer queue:
 
-1. `BuzzerFrequency(SystemPassiveBuzzer, frequency)`
-2. `BuzzerPlay(SystemPassiveBuzzer)`
+1. `BuzzerDutyCycle(SystemPassiveBuzzer, _volumePercentage)`
+2. `BuzzerFrequency(SystemPassiveBuzzer, frequency)`
+3. `BuzzerPlay(SystemPassiveBuzzer)`
+
+`ApplySettings()` reads the Volume setting and stores its duty cycle percentage
+in `_volumePercentage`. The Volume values are Low (10%), Medium (25%) and High
+(50%). The duty cycle sets the buzzer volume; 50% is the loudest.
 
 When no tone is playing, `PlayTone()` sets `_toneTicksRemaining` to `TONE_DURATION_TICKS` (150 ticks, about 150 ms).
 Each running `Tick()` decreases this counter.
@@ -174,9 +180,9 @@ How the buzzer chain works:
 
 - `PassiveBuzzerTaskBuilder` gives the shared PWM service to `PassiveBuzzerDeviceDriver` and connects the domain model, device model and driver to `PassiveBuzzerTaskDeviceDriversDelegate`.
 - `PassiveBuzzerContext::Initialize()` initializes the device model, the driver and the delegate. This happens before the Passive Buzzer task starts.
-- `PassiveBuzzerDeviceDriver::Initialize()` configures the PWM service on pin 4 (`DeviceSettings::PIN_PASSIVE_BUZZER`) with a 50% duty cycle.
-- The queue reader updates the domain model with the requested frequency and play state.
-- `PassiveBuzzerTaskDeviceDriversDelegate::Run()` compares the domain model with the device model. It calls the driver to set the frequency, start or stop the tone, and then updates the device model.
+- `PassiveBuzzerDeviceDriver::Initialize()` configures the PWM service on pin 4 (`DeviceSettings::PIN_PASSIVE_BUZZER`) with the default 50% duty cycle.
+- The queue reader updates the domain model with the requested frequency, duty cycle and play state.
+- `PassiveBuzzerTaskDeviceDriversDelegate::Run()` compares the domain model with the device model. It calls the driver to set the frequency and duty cycle, start or stop the tone, and then updates the device model.
 - Frequency 0 stops a playing tone and sets the play state to false.
 
 So Pong sends the buzzer messages on the queue, and the Passive Buzzer task applies them to the PWM output on the ESP32.
@@ -190,7 +196,7 @@ So Pong sends the buzzer messages on the queue, and the Passive Buzzer task appl
 - Ball speed for Low, Medium, High and Dynamic.
 - Score, time and lives end conditions, winner text and highscore.
 - Unlimited and Off behavior.
-- Buzzer messages for hits, points and the Sound setting.
+- Buzzer messages for hits, points, the Sound setting and the Volume duty cycle.
 - The opening beep starts at game open and stops after a short time.
 - Pause and Stop end a running tone right away.
 - Input is ignored after the game ends.

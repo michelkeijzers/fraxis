@@ -87,6 +87,8 @@ namespace M21::Pong
         _remainingSeconds(0),
         _paddleSize(2),
         _sound(true),
+        _volumePercentage(
+            M30::Types::PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE),
         _toneTicksRemaining(0),
         _gameOver(false),
         _winner(0),
@@ -129,6 +131,8 @@ namespace M21::Pong
 
     bool Pong::IsSoundEnabled() const { return _sound; }
 
+    uint8_t Pong::GetVolumePercentage() const { return _volumePercentage; }
+
     void Pong::ApplySettings()
     {
         auto& repository = GetHighscoresRepository();
@@ -140,6 +144,8 @@ namespace M21::Pong
         _maxLives = 0;
         _timedSeconds = 0;
         _sound = true;
+        _volumePercentage =
+            M30::Types::PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE;
         _playerName = "PLAYER";
 
         if (const auto value =
@@ -185,6 +191,13 @@ namespace M21::Pong
             value.has_value())
         {
             _sound = value->GetBool();
+        }
+        if (const auto value =
+                repository.GetSetting(applicationId, "Volume");
+            value.has_value())
+        {
+            _volumePercentage =
+                static_cast<uint8_t>(value->GetEnumValue());
         }
         if (const auto value =
                 repository.GetSetting(applicationId, "Player Name");
@@ -349,6 +362,7 @@ namespace M21::Pong
         }
         using enum M30::Types::EPassiveBuzzerId;
         Send& send = GetSend();
+        send.BuzzerDutyCycle(SystemPassiveBuzzer, _volumePercentage);
         send.BuzzerFrequency(SystemPassiveBuzzer, frequency);
         send.BuzzerPlay(SystemPassiveBuzzer);
         if (_toneTicksRemaining == 0U)

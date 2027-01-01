@@ -113,6 +113,22 @@ namespace M20::ApplicationsTests
         EXPECT_EQ(time.tm1637Time.second, 34);
     }
 
+    TEST(SendTest, SendsBuzzerDutyCycleToPassiveBuzzerQueue)
+    {
+        M20::UnitTests::SendFixture fixture;
+
+        fixture.send.BuzzerDutyCycle(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer, 25);
+
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 1U);
+        const auto& message = fixture.passiveBuzzerMessages.sent[0];
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        EXPECT_TRUE(message.type == Message::EType::SetDutyCycle);
+        EXPECT_TRUE(message.setDutyCycle.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        EXPECT_EQ(message.setDutyCycle.dutyCyclePercentage, 25);
+    }
+
     TEST(SendTest, SendsLedStripMessages)
     {
         M20::UnitTests::SendFixture fixture;
