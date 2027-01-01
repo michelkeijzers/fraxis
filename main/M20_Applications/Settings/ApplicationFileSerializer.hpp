@@ -13,7 +13,7 @@
 namespace M20::Settings
 {
     /// @brief Converts presets, settings and highscores to and from the
-    /// /apps/app_XX.bin file (format version 2).
+    /// /apps/app_XX.bin file (format version 3).
     class ApplicationFileSerializer
     {
     public:
@@ -29,7 +29,8 @@ namespace M20::Settings
             size_t capacity);
 
         /// @brief Decodes a file image into presets.
-        /// Accepts format version 2 and converts a version 1 file.
+        /// Accepts format version 3, converts a version 2 file and a
+        /// version 1 file.
         /// @return True when the checksum, version, id and length are valid.
         static bool Decode(
             const uint8_t* buffer,
@@ -43,6 +44,12 @@ namespace M20::Settings
             size_t length);
 
     private:
+        static bool DecodeVersion3(
+            const uint8_t* buffer,
+            size_t length,
+            const SettingsSchema& schema,
+            Presets& presets);
+
         static bool DecodeVersion2(
             const uint8_t* buffer,
             size_t length,
@@ -54,11 +61,19 @@ namespace M20::Settings
             const SettingsSchema& schema,
             Presets& presets);
 
+        /// @brief Decodes settings stored by name into settings.
         static bool DecodeSettings(
             const uint8_t* block,
             size_t blockLength,
             Settings& settings);
 
+        /// @brief Decodes version 2 settings stored by schema position.
+        static bool DecodeSettingsByPosition(
+            const uint8_t* block,
+            size_t blockLength,
+            Settings& settings);
+
+        /// @brief Encodes settings with their setting names.
         static bool EncodeSettings(
             const Settings& settings,
             uint8_t* block,

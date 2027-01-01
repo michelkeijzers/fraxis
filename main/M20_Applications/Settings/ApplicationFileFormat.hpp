@@ -12,8 +12,13 @@
 
 namespace M20::Settings::ApplicationFileFormat
 {
-    /// @brief Current file format version (preset list).
-    inline constexpr uint8_t FORMAT_VERSION = 2;
+    /// @brief Current file format version (preset list, settings stored by
+    /// name).
+    inline constexpr uint8_t FORMAT_VERSION = 3;
+
+    /// @brief Older file format version 2 (preset list, settings stored by
+    /// position).
+    inline constexpr uint8_t LEGACY_FORMAT_VERSION_2 = 2;
 
     /// @brief Legacy file format version (one preset, fixed size).
     inline constexpr uint8_t LEGACY_FORMAT_VERSION = 1;

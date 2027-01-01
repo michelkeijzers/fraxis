@@ -60,7 +60,9 @@ The application defines the following for each setting:
 Enum names have a maximum length of 16 characters. An enum has at most 255 values.
 
 The settings schema is part of the application in firmware. It is not stored on the SD card.
-Only the setting values are stored, in the order of the schema.
+Each stored setting value is stored with its name and type. Loading matches values by name,
+so the order of the schema does not matter. A stored value without a matching setting is skipped.
+A setting without a stored value keeps its default value.
 
 ### Fixed presets in firmware
 
@@ -255,7 +257,7 @@ The preset data is stored on the MicroSD card in `/apps/app_XX.bin`. See
 * The application file layout changes to format version 2. It holds a list of preset records instead of one preset.
 * The file can be larger than one 512-byte SPI chunk and is read and written in chunks.
 * Writes use flow control: one chunk is sent at a time and the next chunk follows after the `Ok` status of the previous chunk.
-* The settings block is serialized per application in the order of the settings schema.
+* The settings block stores each setting value with its name and type, so values are matched by name instead of by schema position.
 
 ### Menu.md
 
@@ -266,7 +268,7 @@ The preset data is stored on the MicroSD card in `/apps/app_XX.bin`. See
 
 * The class layout matches format version 2: an application file has a list of 1 to 8 preset records.
 * The preset and highscore offsets are relative to the start of the record.
-* A `SettingsBlock` holds the values only. The schema is in firmware.
+* A `SettingsBlock` holds the setting values with their names and types. The schema is in firmware.
 
 ## See also
 

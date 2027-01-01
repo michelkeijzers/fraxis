@@ -168,7 +168,15 @@ namespace M20::Settings
         std::memset(block, 0, blockLength);
         size_t offset = 0;
 
-        for (uint8_t index = 0; index < settings.GetCount(); index++)
+        const uint8_t count = settings.GetCount();
+        if (blockLength < 1U)
+        {
+            return false;
+        }
+        block[offset] = count;
+        ++offset;
+
+        for (uint8_t index = 0; index < count; index++)
         {
             const SettingValue* value = settings.GetValue(index);
             if ((value == nullptr) || !value->IsValid())
@@ -176,7 +184,28 @@ namespace M20::Settings
                 return false;
             }
 
-            switch (value->GetType())
+            const SettingDefinition* definition = value->GetDefinition();
+            if ((definition == nullptr) || definition->name.empty() ||
+                (definition->name.size() > MAX_SETTING_NAME_LENGTH))
+            {
+                return false;
+            }
+            if ((offset + 1U + definition->name.size() + 1U) > blockLength)
+            {
+                return false;
+            }
+            block[offset] = static_cast<uint8_t>(definition->name.size());
+            ++offset;
+            for (const char character : definition->name)
+            {
+                block[offset] = static_cast<uint8_t>(character);
+                ++offset;
+            }
+            const ESettingType type = value->GetType();
+            block[offset] = static_cast<uint8_t>(type);
+            ++offset;
+
+            switch (type)
             {
             case ESettingType::Int:
                 if ((offset + sizeof(int32_t)) > blockLength)
@@ -225,7 +254,6 @@ namespace M20::Settings
 
             case ESettingType::Enum:
             {
-                const SettingDefinition* definition = value->GetDefinition();
                 if ((definition == nullptr) ||
                     (value->GetEnumIndex() >= definition->enumOptions.size()))
                 {
@@ -248,6 +276,145 @@ namespace M20::Settings
     }
 
     /* static */ bool ApplicationFileSerializer::DecodeSettings(
+        const uint8_t* block,
+        size_t blockLength,
+        Settings& settings)
+    {
+        size_t offset = 0;
+        if (blockLength < 1U)
+        {
+            return false;
+        }
+
+        const uint8_t count = block[offset];
+        ++offset;
+        if (count > MAX_NUMBER_OF_SETTINGS)
+        {
+            return false;
+        }
+
+        for (uint8_t entry = 0; entry < count; entry++)
+        {
+            if ((offset + 1U) > blockLength)
+            {
+                return false;
+            }
+            const size_t nameLength = block[offset];
+            ++offset;
+            if ((nameLength == 0U) ||
+                (nameLength > MAX_SETTING_NAME_LENGTH) ||
+                ((offset + nameLength + 1U) > blockLength))
+            {
+                return false;
+            }
+            const std::string_view name(
+                reinterpret_cast<const char*>(block + offset), nameLength);
+            offset += nameLength;
+            const uint8_t storedType = block[offset];
+            ++offset;
+            if (storedType > static_cast<uint8_t>(ESettingType::Enum))
+            {
+                return false;
+            }
+            const auto type = static_cast<ESettingType>(storedType);
+
+            SettingValue* value = settings.GetValue(name);
+            const bool apply = (value != nullptr) && value->IsValid() &&
+                (value->GetType() == type);
+
+            switch (type)
+            {
+            case ESettingType::Int:
+                if ((offset + sizeof(int32_t)) > blockLength)
+                {
+                    return false;
+                }
+                if (apply)
+                {
+                    value->SetInt(static_cast<int32_t>(
+                        ReadUint32(block + offset)));
+                }
+                offset += sizeof(int32_t);
+                break;
+
+            case ESettingType::Float:
+                if ((offset + sizeof(float)) > blockLength)
+                {
+                    return false;
+                }
+                if (apply)
+                {
+                    value->SetFloat(ReadFloat(block + offset));
+                }
+                offset += sizeof(float);
+                break;
+
+            case ESettingType::String:
+            {
+                if ((offset + 1U) > blockLength)
+                {
+                    return false;
+                }
+                const size_t length = block[offset];
+                ++offset;
+                if ((offset + length) > blockLength)
+                {
+                    return false;
+                }
+                if (apply)
+                {
+                    const std::string_view text(
+                        reinterpret_cast<const char*>(block + offset),
+                        length);
+                    value->SetString(text);
+                }
+                offset += length;
+                break;
+            }
+
+            case ESettingType::Bool:
+                if ((offset + 1U) > blockLength)
+                {
+                    return false;
+                }
+                if (apply)
+                {
+                    value->SetBool(block[offset] != 0U);
+                }
+                ++offset;
+                break;
+
+            case ESettingType::Enum:
+            {
+                if ((offset + 1U) > blockLength)
+                {
+                    return false;
+                }
+                if (apply)
+                {
+                    const SettingDefinition* definition =
+                        value->GetDefinition();
+                    if ((definition == nullptr) ||
+                        definition->enumOptions.empty() ||
+                        (block[offset] >= definition->enumOptions.size()))
+                    {
+                        return false;
+                    }
+                    value->SetEnumIndex(block[offset]);
+                }
+                ++offset;
+                break;
+            }
+
+            default:
+                return false;
+            }
+        }
+
+        return offset <= blockLength;
+    }
+
+    /* static */ bool ApplicationFileSerializer::DecodeSettingsByPosition(
         const uint8_t* block,
         size_t blockLength,
         Settings& settings)
@@ -441,7 +608,7 @@ namespace M20::Settings
         return true;
     }
 
-    /* static */ bool ApplicationFileSerializer::DecodeVersion2(
+    /* static */ bool ApplicationFileSerializer::DecodeVersion3(
         const uint8_t* buffer,
         size_t length,
         const SettingsSchema& schema,
@@ -506,6 +673,71 @@ namespace M20::Settings
         return true;
     }
 
+    /* static */ bool ApplicationFileSerializer::DecodeVersion2(
+        const uint8_t* buffer,
+        size_t length,
+        const SettingsSchema& schema,
+        Presets& presets)
+    {
+        if (length < SINGLE_PRESET_FILE_SIZE)
+        {
+            return false;
+        }
+
+        const uint8_t count = buffer[NUMBER_OF_PRESETS_OFFSET];
+        if ((count < MIN_NUMBER_OF_PRESETS) ||
+            (count > MAX_NUMBER_OF_PRESETS))
+        {
+            return false;
+        }
+
+        const size_t expectedLength =
+            PRESETS_OFFSET + (static_cast<size_t>(count) * PRESET_RECORD_SIZE);
+        if (length != expectedLength)
+        {
+            return false;
+        }
+
+        if (buffer[LAST_SELECTED_PRESET_OFFSET] >= count)
+        {
+            return false;
+        }
+
+        presets.SetLoaded(schema, count, buffer[LAST_SELECTED_PRESET_OFFSET]);
+        for (uint8_t index = 0; index < count; index++)
+        {
+            Preset& preset = presets.GetPreset(index);
+            const uint8_t* record = buffer + PRESETS_OFFSET +
+                (static_cast<size_t>(index) * PRESET_RECORD_SIZE);
+
+            preset.SetApplicationVersion(
+                record[PRESET_APPLICATION_VERSION_OFFSET]);
+            std::string name = ReadFixedName(
+                record + PRESET_NAME_OFFSET, PRESET_NAME_LENGTH);
+            if (name.empty())
+            {
+                name = Presets::DEFAULT_NAME;
+            }
+            preset.SetName(name);
+
+            if (!DecodeSettingsByPosition(
+                    record + PRESET_SETTINGS_OFFSET,
+                    SETTINGS_BLOCK_LENGTH,
+                    preset.GetSettings()))
+            {
+                return false;
+            }
+
+            if (!ReadHighscores(record, PRESET_RECORD_SIZE,
+                    preset.GetHighscores()))
+            {
+                return false;
+            }
+        }
+        presets.MergeFixedPresets();
+        return true;
+    }
+
     /* static */ bool ApplicationFileSerializer::Decode(
         const uint8_t* buffer,
         size_t length,
@@ -541,6 +773,9 @@ namespace M20::Settings
         switch (version)
         {
         case FORMAT_VERSION:
+            return DecodeVersion3(buffer, length, schema, presets);
+
+        case LEGACY_FORMAT_VERSION_2:
             return DecodeVersion2(buffer, length, schema, presets);
 
         case LEGACY_FORMAT_VERSION:

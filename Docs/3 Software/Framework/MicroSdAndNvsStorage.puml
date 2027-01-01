@@ -3,11 +3,12 @@
 title MicroSD and NVS Storage
 
 note as FileLayoutNote
-    Application file format version 2.
+    Application file format version 3.
     Offsets in PresetChunk and HighscoreChunk are relative to the start of the chunk.
     File size = 12 + number of presets * 388 bytes (max 3116 bytes).
     The file is read and written in chunks of at most 512 bytes.
-    Format version 1 held one preset in 398 bytes; it is converted on the next write.
+    Format version 1 held one preset in 398 bytes. Format version 2 stored settings by position.
+    Older files are converted on the next write.
 end note
 
 class MetaFileChunk <<MicroSdCard>> #yellow 
@@ -68,12 +69,13 @@ class PresetChunk <<MicroSdCard>> #yellow
 class SettingsBlock <<MicroSdCard>> #yellow
 {
     Size : 256 bytes
-    Values : application specific, in schema order
+    Settings : setting name + type + value
 }
 
 note right of SettingsBlock
-    Only the values are stored, not the schema.
-    The schema (name, type, limits, enum names and values) is in firmware.
+    Starts with a count byte. Each setting has a name length, a name, a type and a value.
+    Loading matches each value to the schema by setting name, not by position.
+    The schema (limits, enum names and values) is in firmware.
     An enum value is stored as one byte: the index in the enum list.
     Types: Int, Float, String, Bool, Enum.
 end note

@@ -33,6 +33,16 @@ namespace
 
     const SettingsSchema ALL_TYPES_SCHEMA{ ALL_TYPES };
 
+    const std::array<SettingDefinition, 5> REORDERED_TYPES{ {
+        MakeEnumSetting("Colour", 0, COLOUR_OPTIONS),
+        MakeBoolSetting("Enabled", false),
+        MakeStringSetting("Name", "OTHER", 6),
+        MakeFloatSetting("Factor", 2.0F, 0.5F, 5.0F, 0.5F),
+        MakeIntSetting("Count", 1, 1, 10, 1)
+    } };
+
+    const SettingsSchema REORDERED_SCHEMA{ REORDERED_TYPES };
+
     TEST(SettingsModelTest, DefaultValuesComeFromSchema)
     {
         Settings settings{ ALL_TYPES_SCHEMA };
@@ -192,11 +202,12 @@ namespace
         CHECK(autoRunPresets.GetPreset(2).GetName() == "Default");
     }
 
-    TEST(ApplicationFileTest, FormatConstantsMatchVersion2)
+    TEST(ApplicationFileTest, FormatConstantsMatchVersion3)
     {
         using namespace ApplicationFileFormat;
 
-        CHECK_EQ(FORMAT_VERSION, 2);
+        CHECK_EQ(FORMAT_VERSION, 3);
+        CHECK_EQ(LEGACY_FORMAT_VERSION_2, 2);
         CHECK_EQ(HEADER_SIZE, 12);
         CHECK_EQ(PRESET_RECORD_SIZE, 388);
         CHECK_EQ(SINGLE_PRESET_FILE_SIZE, 400);
@@ -232,7 +243,7 @@ namespace
             buffer.data(), buffer.size());
 
         CHECK_EQ(length, 12 + 2 * 388);
-        CHECK_EQ(buffer[ApplicationFileFormat::FORMAT_VERSION_OFFSET], 2);
+        CHECK_EQ(buffer[ApplicationFileFormat::FORMAT_VERSION_OFFSET], 3);
         CHECK_EQ(buffer[ApplicationFileFormat::NUMBER_OF_PRESETS_OFFSET], 2);
         CHECK_EQ(buffer[ApplicationFileFormat::LAST_SELECTED_PRESET_OFFSET], 1);
 
@@ -343,5 +354,100 @@ namespace
         CHECK_EQ(decoded.GetPreset(0).GetHighscores().GetCount(), 1);
         CHECK(decoded.GetPreset(0).GetHighscores().GetEntries()[0].GetName() == "ALICE");
         CHECK_EQ(decoded.GetPreset(0).GetHighscores().GetEntries()[0].GetScore(), 5000);
+    }
+
+    TEST(ApplicationFileTest, SettingsAreDecodedByNameAfterSchemaReorder)
+    {
+        using namespace M20::Settings;
+        Presets presets{ ALL_TYPES_SCHEMA };
+        presets.GetPreset(0).GetSettings().GetValue("Count")->SetInt(9);
+        presets.GetPreset(0).GetSettings().GetValue("Factor")->SetFloat(4.5F);
+        presets.GetPreset(0).GetSettings().GetValue("Name")->SetString("ABC");
+        presets.GetPreset(0).GetSettings().GetValue("Enabled")->SetBool(false);
+        presets.GetPreset(0).GetSettings().GetValue("Colour")->SetEnumIndex(0);
+
+        std::array<uint8_t, ApplicationFileFormat::MAX_FILE_SIZE> buffer{};
+        const uint16_t length = ApplicationFileSerializer::Encode(
+            presets, M20::Applications::EApplicationId::Pong,
+            buffer.data(), buffer.size());
+        CHECK(length > 0);
+
+        // The same settings in another order must keep their values.
+        Presets decoded{ REORDERED_SCHEMA };
+        CHECK(ApplicationFileSerializer::Decode(
+            buffer.data(), length, M20::Applications::EApplicationId::Pong,
+            REORDERED_SCHEMA, decoded));
+        const Settings& loaded = decoded.GetPreset(0).GetSettings();
+        CHECK_EQ(loaded.GetValue("Count")->GetInt(), 9);
+        CHECK(std::fabs(loaded.GetValue("Factor")->GetFloat() - 4.5F) < 0.001F);
+        CHECK(loaded.GetValue("Name")->GetString() == "ABC");
+        CHECK(!loaded.GetValue("Enabled")->GetBool());
+        CHECK_EQ(loaded.GetValue("Colour")->GetEnumIndex(), 0);
+    }
+
+    TEST(ApplicationFileTest, RemovedSettingIsSkippedAndNewSettingUsesDefault)
+    {
+        using namespace M20::Settings;
+        const std::array<SettingDefinition, 2> OLD_DEFINITIONS{{
+            MakeIntSetting("Count", 5, 1, 10, 1),
+            MakeIntSetting("Removed", 2, 0, 10, 1) }};
+        const std::array<SettingDefinition, 2> NEW_DEFINITIONS{{
+            MakeIntSetting("Added", 3, 0, 10, 1),
+            MakeIntSetting("Count", 1, 1, 10, 1) }};
+        const SettingsSchema OLD_SCHEMA{ OLD_DEFINITIONS };
+        const SettingsSchema NEW_SCHEMA{ NEW_DEFINITIONS };
+
+        Presets presets{ OLD_SCHEMA };
+        presets.GetPreset(0).GetSettings().GetValue("Count")->SetInt(9);
+        presets.GetPreset(0).GetSettings().GetValue("Removed")->SetInt(7);
+
+        std::array<uint8_t, ApplicationFileFormat::MAX_FILE_SIZE> buffer{};
+        const uint16_t length = ApplicationFileSerializer::Encode(
+            presets, M20::Applications::EApplicationId::Pong,
+            buffer.data(), buffer.size());
+        CHECK(length > 0);
+
+        Presets decoded{ NEW_SCHEMA };
+        CHECK(ApplicationFileSerializer::Decode(
+            buffer.data(), length, M20::Applications::EApplicationId::Pong,
+            NEW_SCHEMA, decoded));
+        const Settings& loaded = decoded.GetPreset(0).GetSettings();
+        CHECK_EQ(loaded.GetValue("Count")->GetInt(), 9);
+        CHECK_EQ(loaded.GetValue("Added")->GetInt(), 3);
+    }
+
+    TEST(ApplicationFileTest, DecodesVersion2SettingsByPosition)
+    {
+        using namespace M20::Settings;
+        using namespace M20::Settings::ApplicationFileFormat;
+        const std::array<SettingDefinition, 1> ONE_DEFINITION{{
+            MakeIntSetting("Count", 5, 1, 10, 1) }};
+        const SettingsSchema ONE_SCHEMA{ ONE_DEFINITION };
+
+        std::array<uint8_t, SINGLE_PRESET_FILE_SIZE> file{};
+        file[FORMAT_VERSION_OFFSET] = LEGACY_FORMAT_VERSION_2;
+        file[NUMBER_OF_VERSIONS_OFFSET] = 1;
+        file[APPLICATION_ID_OFFSET] = static_cast<uint8_t>(
+            M20::Applications::EApplicationId::Pong);
+        file[NUMBER_OF_PRESETS_OFFSET] = 1;
+        file[LAST_SELECTED_PRESET_OFFSET] = 0;
+        std::memcpy(file.data() + PRESETS_OFFSET + PRESET_NAME_OFFSET,
+            "Default", 7);
+        file[PRESETS_OFFSET + PRESET_SETTINGS_OFFSET] = 9;
+
+        const uint16_t crc = ApplicationFileSerializer::CalculateCrc16(
+            file.data() + FORMAT_VERSION_OFFSET,
+            SINGLE_PRESET_FILE_SIZE - FORMAT_VERSION_OFFSET);
+        file[CHECKSUM_OFFSET] = static_cast<uint8_t>(crc & 0xFFU);
+        file[CHECKSUM_OFFSET + 1] =
+            static_cast<uint8_t>((crc >> 8U) & 0xFFU);
+
+        Presets decoded{ ONE_SCHEMA };
+        CHECK(ApplicationFileSerializer::Decode(
+            file.data(), file.size(),
+            M20::Applications::EApplicationId::Pong,
+            ONE_SCHEMA, decoded));
+        CHECK(decoded.GetPreset(0).GetName() == "Default");
+        CHECK_EQ(decoded.GetPreset(0).GetSettings().GetValue("Count")->GetInt(), 9);
     }
 } // namespace
