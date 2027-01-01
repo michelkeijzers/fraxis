@@ -278,6 +278,8 @@ namespace M27::MenuFlowTests
             Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
         fixture.manager.OnJoystickDirectionChanged(
             Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
         fixture.manager.OnJoystickButtonChanged(
             Types::EJoystickId::Player1, true);
         fixture.manager.OnJoystickButtonChanged(
@@ -653,5 +655,84 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(repository.Get(applicationId).GetCount(), 1U);
         EXPECT_EQ(presets.GetCount(), presetCount);
         EXPECT_EQ(presets.GetLastSelectedIndex(), 2U);
+    }
+
+    TEST(MenuFlowTest, GeneralSettingsEditsApplyAndSaveToNvs)
+    {
+        MenuFlowFixture fixture;
+
+        // S000 -> S010, select the Settings row, open S070.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("General settings"));
+        EXPECT_EQ(screen[1], Padded("> 7Seg Bright: 7"));
+        EXPECT_EQ(screen[2], Padded("  Led Bright: 100%"));
+        EXPECT_EQ(screen[3], Padded("_ Buzzer Volume: 50%"));
+
+        // Select Led Bright, edit, decrease by one step.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Right);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+
+        screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("Led Bright"));
+        EXPECT_EQ(screen[1], Padded("  95%"));
+        EXPECT_EQ(screen[2], Padded("  (0..100%)"));
+        EXPECT_EQ(fixture.nvsSettings.GetLedStripsBrightness(), 95);
+        ASSERT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.ledStripsMessages.sent[0].brightness.percentage,
+            95);
+
+        // Accept and leave the menu: value is written to NVS.
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Left);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S010_SelectApplicationType);
+        EXPECT_EQ(
+            fixture.nvsService.uint8Values[
+                M20::Nvs::NvsSettings::LED_STRIPS_BRIGHTNESS_KEY],
+            95);
+    }
+
+    TEST(MenuFlowTest, GeneralSettingsBuzzerEditRestoresOnCancel)
+    {
+        MenuFlowFixture fixture;
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Right);
+
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+        EXPECT_EQ(fixture.nvsSettings.GetBuzzerVolume(), 45);
+
+        fixture.manager.OnSystemButtonChanged(true);
+
+        EXPECT_EQ(fixture.nvsSettings.GetBuzzerVolume(), 50);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S070_GeneralSettings);
     }
 }

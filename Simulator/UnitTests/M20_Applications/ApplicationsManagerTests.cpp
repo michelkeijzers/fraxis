@@ -329,7 +329,7 @@ namespace M20::ApplicationsManagerTests
             M20::Applications::IApplication::EState::Running);
         EXPECT_FALSE(fixture.manager.IsPaused());
         EXPECT_FALSE(fixture.manager.IsMenuApplicationActive());
-        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 5U);
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 4U);
         EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[0].type ==
             M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line);
         EXPECT_EQ(
@@ -346,7 +346,7 @@ namespace M20::ApplicationsManagerTests
         ASSERT_NE(autoRun, nullptr);
         EXPECT_TRUE(autoRun->GetState() ==
             M20::Applications::IApplication::EState::Running);
-        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 10U);
+        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 8U);
 
         fixture.manager.StopApplication(
             M20::Applications::EApplicationId::AutoRun);
@@ -354,7 +354,7 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
         EXPECT_FALSE(fixture.manager.IsPaused());
         EXPECT_EQ(fixture.menu.startCalls, 0);
-        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 20U);
+        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 18U);
         EXPECT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 15U);
         EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 2259U);
     }
@@ -391,6 +391,8 @@ namespace M20::ApplicationsManagerTests
             fixture.nvsSettings.Get7SegmentsBrightness();
         nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] =
             fixture.nvsSettings.GetLedStripsBrightness();
+        nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] =
+            fixture.nvsSettings.GetBuzzerVolume();
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] =
             fixture.nvsSettings.GetLastSelectedApplicationIndex();
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] =
@@ -414,5 +416,81 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(nvs.commitAndCloseCalls, 2);
         EXPECT_EQ(nvs.currentNamespace, NvsApplicationsInfo::NAMESPACE);
         EXPECT_EQ(nvs.writeBlobCalls, 0);
+    }
+
+    TEST(ApplicationsManagerTest, GeneralSettingsSettersStoreAndApply)
+    {
+        ApplicationsTestFixture fixture;
+
+        fixture.manager.Set7SegmentsBrightness(3);
+        EXPECT_EQ(fixture.manager.Get7SegmentsBrightness(), 3);
+        EXPECT_EQ(fixture.nvsSettings.Get7SegmentsBrightness(), 3);
+        ASSERT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 1U);
+        const auto& brightness =
+            fixture.sendFixture.sevenSegmentsMessages.sent[0];
+        EXPECT_TRUE(brightness.type ==
+            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::
+                EType::Tm1637Brightness);
+        EXPECT_EQ(brightness.tm1637Brightness.brightness, 3);
+
+        fixture.manager.SetLedStripsBrightness(45);
+        EXPECT_EQ(fixture.manager.GetLedStripsBrightness(), 45);
+        EXPECT_EQ(fixture.nvsSettings.GetLedStripsBrightness(), 45);
+        ASSERT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.ledStripsMessages.sent[0].brightness.percentage,
+            45);
+
+        fixture.manager.SetBuzzerVolume(25);
+        EXPECT_EQ(fixture.manager.GetBuzzerVolume(), 25);
+        EXPECT_EQ(fixture.nvsSettings.GetBuzzerVolume(), 25);
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 1U);
+        EXPECT_TRUE(fixture.sendFixture.passiveBuzzerMessages.sent[0].type ==
+            M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::SetDutyCycle);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[0]
+                .setDutyCycle.dutyCyclePercentage,
+            25);
+    }
+
+    TEST(ApplicationsManagerTest, BuzzerVolumeIsClampedToFifty)
+    {
+        ApplicationsTestFixture fixture;
+
+        fixture.manager.SetBuzzerVolume(80);
+
+        EXPECT_EQ(fixture.manager.GetBuzzerVolume(), 50);
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[0]
+                .setDutyCycle.dutyCyclePercentage,
+            50);
+    }
+
+    TEST(ApplicationsManagerTest, BuzzerPreviewSendsToneAndStop)
+    {
+        ApplicationsTestFixture fixture;
+
+        fixture.manager.PlayBuzzerPreview(30);
+
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 3U);
+        using Message =
+            M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        const auto& sent = fixture.sendFixture.passiveBuzzerMessages.sent;
+        EXPECT_TRUE(sent[0].type == Message::EType::SetFrequency);
+        EXPECT_EQ(sent[0].setFrequency.frequency, 1000U);
+        EXPECT_TRUE(sent[1].type == Message::EType::SetDutyCycle);
+        EXPECT_EQ(sent[1].setDutyCycle.dutyCyclePercentage, 30);
+        EXPECT_TRUE(sent[2].type == Message::EType::Play);
+
+        fixture.manager.StopBuzzerPreview();
+
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 4U);
+        EXPECT_TRUE(fixture.sendFixture.passiveBuzzerMessages.sent[3].type ==
+            Message::EType::Stop);
     }
 }

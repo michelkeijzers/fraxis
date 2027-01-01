@@ -48,11 +48,27 @@ namespace M27::StatesRendererTests
         EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 3);
         EXPECT_TRUE(fixture.renderer.GetRenderItems());
         const auto items = fixture.renderer.GetItemsToRender();
-        ASSERT_EQ(items.size(), 4U);
+        ASSERT_EQ(items.size(), 5U);
         EXPECT_EQ(items[0], "Game");
         EXPECT_EQ(items[1], "Demo");
         EXPECT_EQ(items[2], "Tool");
         EXPECT_EQ(items[3], "Utility");
+        EXPECT_EQ(items[4], "Settings");
+    }
+
+    TEST(StatesRendererTest, RenderS010MarksGeneralSettingsRow)
+    {
+        StatesRendererFixture fixture;
+        fixture.GoToTypeSelection();
+        fixture.states.OnJoystickUp();
+        ASSERT_TRUE(fixture.states.IsGeneralSettingsSelected());
+
+        fixture.renderer.RenderS010();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 4);
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 5U);
+        EXPECT_EQ(items[4], "Settings");
     }
 
     TEST(StatesRendererTest, RenderS020RendersViewModes)
@@ -296,6 +312,54 @@ namespace M27::StatesRendererTests
         fixture.states.GetPlayerIdStates().OnJoystickRight();
         fixture.renderer.RenderS903();
         EXPECT_EQ(fixture.renderer.GetRenderedLine(2), " ^ ");
+    }
+
+    TEST(StatesRendererTest, RenderS070RendersGeneralSettingsList)
+    {
+        StatesRendererFixture fixture;
+        fixture.commands.sevenSegmentBrightness = 3;
+        fixture.commands.ledStripsBrightness = 45;
+        fixture.commands.buzzerVolume = 25;
+        fixture.GoToGeneralSettings();
+        fixture.renderer.RenderS070();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "General settings");
+        EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 0);
+        EXPECT_TRUE(fixture.renderer.GetRenderItems());
+        EXPECT_FALSE(fixture.renderer.GetSubstituteLine0WithApplicationName());
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 3U);
+        EXPECT_EQ(items[0], "7Seg Bright: 3");
+        EXPECT_EQ(items[1], "Led Bright: 45%");
+        EXPECT_EQ(items[2], "Buzzer Volume: 25%");
+    }
+
+    TEST(StatesRendererTest, RenderS070ShowsOffForZeroBuzzerVolume)
+    {
+        StatesRendererFixture fixture;
+        fixture.commands.buzzerVolume = 0;
+        fixture.GoToGeneralSettings();
+        fixture.renderer.RenderS070();
+
+        const auto items = fixture.renderer.GetItemsToRender();
+        ASSERT_EQ(items.size(), 3U);
+        EXPECT_EQ(items[2], "Buzzer Volume: Off");
+    }
+
+    TEST(StatesRendererTest, RenderS071ShowsNameValueAndLimits)
+    {
+        StatesRendererFixture fixture;
+        fixture.GoToGeneralSettings();
+        fixture.states.OnJoystickDown();
+        fixture.states.OnJoystickDown();
+        fixture.states.OnJoystickButtonPressed();
+        fixture.renderer.RenderS071();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Buzzer Volume");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "  50%");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "  (0..50%)");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(3), "");
+        EXPECT_FALSE(fixture.renderer.GetRenderItems());
     }
 
     TEST(StatesRendererTest, RenderDefaultRendersNotImplemented)

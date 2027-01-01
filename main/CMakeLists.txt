@@ -79,6 +79,7 @@ set(COMPONENT_SRCS
 
     "M27_Menu/MenuApplication.cpp"
     "M27_Menu/States/States.cpp"
+    "M27_Menu/States/GeneralSettingsStates.cpp"
     "M27_Menu/States/ApplicationModesStates.cpp"
     "M27_Menu/States/ApplicationSelectionStates.cpp"
     "M27_Menu/States/HighscoresStates.cpp"

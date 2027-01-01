@@ -63,9 +63,9 @@ namespace M27::Renderer
 
         virtual void RenderS062() = 0;
     
-        //virtual void RenderS070() = 0;
-    
-        //virtual void RenderS071() = 0;
+        virtual void RenderS070() = 0;
+
+        virtual void RenderS071() = 0;
     
         //virtual void RenderS072() = 0;
     

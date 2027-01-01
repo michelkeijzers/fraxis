@@ -8,6 +8,7 @@
 #include "Applications/Application.hpp"
 #include "Games/Highscores.hpp"
 #include "Settings/Presets.hpp"
+#include <cstdint>
 #include <optional>
 #include <string_view>
 
@@ -76,5 +77,22 @@ namespace M20
         /// @brief Writes all presets, settings and highscores to the SD card.
         virtual void StorePresets(
             M20::Applications::EApplicationId applicationId) = 0;
+
+        /// @brief General (device) settings from NVS, not per application.
+        [[nodiscard]] virtual uint8_t Get7SegmentsBrightness() const = 0;
+
+        virtual void Set7SegmentsBrightness(uint8_t brightness) = 0;
+
+        [[nodiscard]] virtual uint8_t GetLedStripsBrightness() const = 0;
+
+        virtual void SetLedStripsBrightness(uint8_t brightness) = 0;
+
+        [[nodiscard]] virtual uint8_t GetBuzzerVolume() const = 0;
+
+        virtual void SetBuzzerVolume(uint8_t volume) = 0;
+
+        virtual void PlayBuzzerPreview(uint8_t volume) = 0;
+
+        virtual void StopBuzzerPreview() = 0;
     };
 } // namespace M20

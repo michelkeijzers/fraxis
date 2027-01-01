@@ -33,6 +33,7 @@ namespace M00
         // TM1637 brightness levels: 0-7
         static constexpr uint8_t  NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT =   7; 
         static constexpr uint8_t  NVS_LED_STRIPS_BRIGHTNESS_DEFAULT = 100; // Percentage (0-100)
+        static constexpr uint8_t  NVS_BUZZER_VOLUME_DEFAULT = 50; // PWM duty cycle percentage (0-50)
 
         // UART
 
