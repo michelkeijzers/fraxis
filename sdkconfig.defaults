@@ -5,3 +5,8 @@
 # so the console and the UART driver use the same rate on UART0.
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600
+
+# Run FreeRTOS at 1000 Hz so a 1 ms task delay waits one tick.
+# ApplicationsTask and the other tasks rely on about 1 ms loops; Pong timing
+# counts application ticks as milliseconds.
+CONFIG_FREERTOS_HZ=1000
