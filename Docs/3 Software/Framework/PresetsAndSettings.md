@@ -239,7 +239,7 @@ The preset data is stored on the MicroSD card in `/apps/app_XX.bin`. See
 * If new data for the same application arrives during a write, the latest data is written again after the last chunk.
 * A store for another application is kept pending and starts when the current write is complete. Pending applications are written one after the other.
 * A write error is retried two times. If it still fails, the application stays marked as not saved, and other pending applications continue.
-* Resetting the presets of an application stops an active write for that application.
+* Resetting the highscores of an application clears the highscores of all its presets. Presets, names and settings stay. The file is written again. When the file is not loaded yet, it is loaded first.
 * If no SD card is present, the menu shows `No SD card`. The settings stay at their default values for this session.
 
 ## Changes to other documents

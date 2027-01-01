@@ -219,6 +219,17 @@ namespace M27::Renderer
     {
         _substituteLine0WithApplicationName = true;
 
+        if (_states.GetApplicationModesStates().IsConfirmResetHighscores())
+        {
+            _renderedLines[0] = "";
+            _renderedLines[1] = "  Reset highscores";
+            _renderedLines[2] = "Press again: confirm";
+            _renderedLines[3] = "Up/Down: cancel";
+            _itemsToRender.clear();
+            _renderItems = false;
+            return;
+        }
+
         std::array<
             std::string_view, M27::States::ApplicationModesStates::NUMBER_OF_APPLICATION_MODES>
                 applicationModesToStrings =

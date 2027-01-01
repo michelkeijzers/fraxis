@@ -122,7 +122,8 @@ namespace M27::States
         /// @brief Shows the highscores of the selected application.
         void ShowHighscores();
 
-        /// @brief Deletes the stored highscores of the selected application.
+        /// @brief Clears the stored highscores of all presets of the selected
+        /// application. Presets and settings stay.
         void ResetHighscores();
 
         /// @brief Returns from the initials entry to the application mode list.
