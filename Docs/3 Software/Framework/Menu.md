@@ -20,7 +20,7 @@ Settings S060, S061, S062
 
 * S060 Select preset: the list of presets of the selected application. Up/down selects a preset. Short Right opens the settings (S061) and marks the preset as last used. Left returns to S040. Hold Right 0.5 s adds a copy of the selected preset and opens the name editor for it directly. System opens the name editor: up/down changes a character, left/right moves the cursor, the joystick button saves, System cancels. Hold Left 0.5 s deletes the selected preset; hold Left again to confirm. The last used preset cannot be deleted.
 * S061 Select setting: the setting names and current values of the selected preset. Right edits the setting (S062). Left or System stores the values and returns to S060.
-* S062 Edit setting: line 1 shows the value, line 2 shows the limits or the enum position. Up/down changes the value, left/right moves the cursor for Int, Float and String, the joystick button accepts, the System button cancels.
+* S062 Edit setting: line 1 shows the value, line 2 shows the limits or the enum position. Up/down changes the value, left/right moves the cursor for Int, Float and String, the joystick button accepts, the System button cancels. An Int setting can show a text for value 0, for example Unlimited or Off. Up/down then changes 0 to the first allowed value.
 * Holding Up or Down repeats the change. With less than 10 possible values the value changes by one step. With 10 or more values the step grows when the joystick is held longer: one step for the first 1.5 s, then 2 steps, then 10 steps per 0.2 s.
 * Settings have a type: Int, Float, String, Bool or Enum. Enum names and values are defined per application. See [Presets and Settings](PresetsAndSettings.md).
 

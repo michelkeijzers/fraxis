@@ -38,7 +38,7 @@ There are five setting types. Every setting in every application uses one of the
 
 | Type | Value | Display | Stored as |
 | ---- | ----- | ------- | --------- |
-| `Int` | Whole number. Optional minimum, maximum and step. | Decimal text | Signed 32-bit integer |
+| `Int` | Whole number. Optional minimum, maximum, step and text for 0. | Decimal text, or the text for 0 | Signed 32-bit integer |
 | `Float` | Number with decimals. Optional minimum, maximum and step. | Text with a fixed number of decimals | 32-bit float |
 | `String` | Text with a maximum length. | Text | Length byte + characters |
 | `Bool` | `Off` or `On`. | `Off` or `On` | One byte (0 or 1) |
@@ -52,6 +52,7 @@ The application defines the following for each setting:
 * The type.
 * The default value.
 * For `Int` and `Float`: the minimum, the maximum and the step.
+  An `Int` setting can also define `intZeroText`. When the value is 0, the menu shows this text instead of `0`, for example `Unlimited` or `Off`.
 * For `String`: the maximum length.
 * For `Bool`: the text for the two values. The default texts are `Off` and `On`.
 * For `Enum`: the number of values, and for each value the name shown in the menu and the value used by the application.
@@ -75,7 +76,7 @@ Define fixed presets in the schema of the application, for example:
 
 ```cpp
 const std::array<M20::Settings::FixedSettingValue, 2> FAST_VALUES{{
-    M20::Settings::MakeFixedIntValue("Max Score", 10),
+    M20::Settings::MakeFixedIntValue("Target Score", 10),
     M20::Settings::MakeFixedEnumValue("Ball Speed", 2) }};
 
 const std::array<M20::Settings::FixedPresetDefinition, 1> FIXED_PRESETS{{
@@ -97,9 +98,11 @@ Pong has two fixed presets: `Classic` and `Turbo`.
 
 | Setting | Classic | Turbo |
 | ------- | ------- | ----- |
-| `Ball Speed` | Normal | Fast |
-| `Max Score` | 5 | 10 |
-| `Paddle Size` | 5 | 3 |
+| `Target Score` | 11 | 10 |
+| `Max Lives` | Unlimited | Unlimited |
+| `Timed` | Off | Off |
+| `Ball Speed` | Medium | High |
+| `Paddle Size` | Medium (2 px) | Small (1 px) |
 | `Sound` | On | Off |
 | `Player Name` | PLAYER | TURBO |
 
@@ -201,6 +204,8 @@ Max Lives
 
 The System button cancels the edit and restores the old value.
 When the user accepts a value outside the minimum or maximum, the value is clamped to the nearest limit.
+For an `Int` setting with `intZeroText`, value 0 shows that text, for example `Unlimited` or `Off`.
+Up or Down then changes 0 to the first value allowed by the step.
 
 ## Changing a value by holding the joystick
 

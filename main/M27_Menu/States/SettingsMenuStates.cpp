@@ -248,7 +248,15 @@ namespace M27::States
         switch (value.GetType())
         {
         case ESettingType::Int:
+        {
+            const auto* definition = value.GetDefinition();
+            if ((definition != nullptr) && (value.GetInt() == 0) &&
+                !definition->intZeroText.empty())
+            {
+                return std::string(definition->intZeroText);
+            }
             return std::to_string(value.GetInt());
+        }
 
         case ESettingType::Float:
         {

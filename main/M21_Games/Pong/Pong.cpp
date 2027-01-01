@@ -20,8 +20,6 @@ using M20::Games::Game;
 
 namespace
 {
-    constexpr int8_t FIELD_WIDTH = 10;
-    constexpr int8_t FIELD_HEIGHT = 8;
     constexpr size_t LINE_WIDTH = 20U;
 
     std::string MakeDisplayLine(std::string_view text)
@@ -29,6 +27,21 @@ namespace
         std::string line(text.substr(0U, LINE_WIDTH));
         line.append(LINE_WIDTH - line.size(), ' ');
         return line;
+    }
+
+    uint8_t InitialMoveInterval(uint8_t ballSpeedIndex)
+    {
+        switch (ballSpeedIndex)
+        {
+        case 0U:
+            return 4U;
+        case 2U:
+            return 1U;
+        case 3U:
+            return 2U;
+        default:
+            return 2U;
+        }
     }
 }
 
@@ -41,6 +54,9 @@ static constexpr std::array<IApplication::ETag, 3> TAGS =
 
 namespace M21::Pong
 {
+    using PanelId = M30::Types::ELedPanelId;
+    using ETm1637Id = M30::Types::ETm1637Id;
+
     Pong::Pong(
         M20::Applications::Send& send,
         M80::RandomService::IRandomService& randomService,
@@ -52,16 +68,27 @@ namespace M21::Pong
         _tickCount(0),
         _player1Score(0),
         _player2Score(0),
-        _ballX(5),
-        _ballY(3),
+        _player1Lives(0),
+        _player2Lives(0),
+        _ballX(8),
+        _ballY(8),
         _ballDx(-1),
         _ballDy(1),
-        _paddle1Top(1),
-        _paddle2Top(1),
+        _paddle1Top(7),
+        _paddle2Top(7),
         _moveInterval(2),
-        _maxScore(5),
-        _paddleSize(5),
+        _ballSpeedIndex(1),
+        _maxScore(11),
+        _maxLives(0),
+        _timedSeconds(0),
+        _elapsedMs(0),
+        _remainingSeconds(0),
+        _paddleSize(2),
         _sound(true),
+        _gameOver(false),
+        _winner(0),
+        _frameValid(false),
+        _frame{},
         _playerName("PLAYER")
     {}
 
@@ -77,6 +104,26 @@ namespace M21::Pong
 
     uint8_t Pong::GetPaddleSize() const { return _paddleSize; }
 
+    uint8_t Pong::GetPaddle1Top() const
+    {
+        return static_cast<uint8_t>(_paddle1Top);
+    }
+
+    uint8_t Pong::GetPaddle2Top() const
+    {
+        return static_cast<uint8_t>(_paddle2Top);
+    }
+
+    uint8_t Pong::GetPlayer1Lives() const { return _player1Lives; }
+
+    uint8_t Pong::GetPlayer2Lives() const { return _player2Lives; }
+
+    uint8_t Pong::GetRemainingSeconds() const { return _remainingSeconds; }
+
+    uint8_t Pong::GetWinner() const { return _winner; }
+
+    bool Pong::IsGameOver() const { return _gameOver; }
+
     bool Pong::IsSoundEnabled() const { return _sound; }
 
     void Pong::ApplySettings()
@@ -84,44 +131,51 @@ namespace M21::Pong
         auto& repository = GetHighscoresRepository();
         const auto applicationId = GetApplicationId();
 
-        _moveInterval = 2;
-        _maxScore = 5;
-        _paddleSize = 5;
+        _ballSpeedIndex = 1;
+        _paddleSize = 2;
+        _maxScore = 11;
+        _maxLives = 0;
+        _timedSeconds = 0;
         _sound = true;
         _playerName = "PLAYER";
 
         if (const auto value =
-                repository.GetSetting(applicationId, "Ball Speed");
-            value.has_value())
-        {
-            switch (value->GetEnumIndex())
-            {
-            case 0:
-                _moveInterval = 4;
-                break;
-            case 2:
-                _moveInterval = 1;
-                break;
-            default:
-                _moveInterval = 2;
-                break;
-            }
-        }
-        if (const auto value =
-                repository.GetSetting(applicationId, "Max Score");
+                repository.GetSetting(applicationId, "Target Score");
             value.has_value())
         {
             _maxScore = std::clamp<int32_t>(
                 value->GetInt(),
-                static_cast<int32_t>(1),
-                static_cast<int32_t>(20));
+                static_cast<int32_t>(0),
+                static_cast<int32_t>(99));
+        }
+        if (const auto value =
+                repository.GetSetting(applicationId, "Max Lives");
+            value.has_value())
+        {
+            _maxLives = static_cast<uint8_t>(std::clamp<int32_t>(
+                value->GetInt(), 0, 10));
+        }
+        if (const auto value =
+                repository.GetSetting(applicationId, "Timed");
+            value.has_value())
+        {
+            _timedSeconds = static_cast<uint16_t>(std::clamp<int32_t>(
+                value->GetInt(), 0, 300));
+        }
+        if (const auto value =
+                repository.GetSetting(applicationId, "Ball Speed");
+            value.has_value())
+        {
+            _ballSpeedIndex = static_cast<uint8_t>(std::clamp<int32_t>(
+                value->GetEnumIndex(), 0, 3));
         }
         if (const auto value =
                 repository.GetSetting(applicationId, "Paddle Size");
             value.has_value())
         {
-            _paddleSize = static_cast<uint8_t>(std::clamp<int32_t>(
-                value->GetInt(), 1, static_cast<int32_t>(FIELD_HEIGHT)));
+            const int32_t sizeIndex = std::clamp<int32_t>(
+                value->GetEnumIndex(), 0, 2);
+            _paddleSize = static_cast<uint8_t>(sizeIndex + 1);
         }
         if (const auto value =
                 repository.GetSetting(applicationId, "Sound");
@@ -135,6 +189,16 @@ namespace M21::Pong
         {
             _playerName.assign(value->GetString());
         }
+        _moveInterval = InitialMoveInterval(_ballSpeedIndex);
+    }
+
+    void Pong::ResetBall()
+    {
+        _ballX = 8;
+        _ballY = 8;
+        _ballDx = -1;
+        _ballDy = 1;
+        _moveInterval = InitialMoveInterval(_ballSpeedIndex);
     }
 
     void Pong::ResetRound()
@@ -142,19 +206,89 @@ namespace M21::Pong
         _tickCount = 0;
         _player1Score = 0;
         _player2Score = 0;
-        _ballX = 5;
-        _ballY = 3;
-        _ballDx = -1;
-        _ballDy = 1;
+        _player1Lives = _maxLives;
+        _player2Lives = _maxLives;
+        _elapsedMs = 0;
+        _remainingSeconds = static_cast<uint8_t>(_timedSeconds);
+        _gameOver = false;
+        _winner = 0;
         const int8_t center = static_cast<int8_t>(
-            (FIELD_HEIGHT - _paddleSize) / 2);
+            (FIELD_SIZE - _paddleSize) / 2);
         _paddle1Top = center;
         _paddle2Top = center;
+        ResetBall();
+        _frameValid = false;
     }
 
     void Pong::DisplayPlayerName()
     {
         GetSend().Line(1, MakeDisplayLine(_playerName));
+    }
+
+    void Pong::RenderFrame()
+    {
+        std::array<Rgb, FIELD_SIZE * FIELD_SIZE> frame{};
+        const Rgb paddle1Color{ 0U, 255U, 0U };
+        const Rgb paddle2Color{ 0U, 128U, 255U };
+        const Rgb ballColor{ 255U, 255U, 255U };
+
+        for (int8_t y = _paddle1Top;
+             y < static_cast<int8_t>(_paddle1Top + _paddleSize);
+             y++)
+        {
+            if ((y >= 0) && (y < static_cast<int8_t>(FIELD_SIZE)))
+            {
+                frame[static_cast<size_t>(y) * FIELD_SIZE] = paddle1Color;
+            }
+        }
+        for (int8_t y = _paddle2Top;
+             y < static_cast<int8_t>(_paddle2Top + _paddleSize);
+             y++)
+        {
+            if ((y >= 0) && (y < static_cast<int8_t>(FIELD_SIZE)))
+            {
+                frame[(static_cast<size_t>(y) * FIELD_SIZE) +
+                    (FIELD_SIZE - 1U)] = paddle2Color;
+            }
+        }
+        if ((_ballX >= 0) && (_ballX < static_cast<int8_t>(FIELD_SIZE)) &&
+            (_ballY >= 0) && (_ballY < static_cast<int8_t>(FIELD_SIZE)))
+        {
+            frame[(static_cast<size_t>(_ballY) * FIELD_SIZE) +
+                static_cast<size_t>(_ballX)] = ballColor;
+        }
+
+        Send& send = GetSend();
+        bool changed = !_frameValid;
+        for (uint8_t y = 0; y < FIELD_SIZE; y++)
+        {
+            for (uint8_t x = 0; x < FIELD_SIZE; x++)
+            {
+                const size_t index =
+                    (static_cast<size_t>(y) * FIELD_SIZE) + x;
+                const Rgb& pixel = frame[index];
+                const Rgb& previous = _frame[index];
+                if (_frameValid &&
+                    (pixel.red == previous.red) &&
+                    (pixel.green == previous.green) &&
+                    (pixel.blue == previous.blue))
+                {
+                    continue;
+                }
+                _frame[index] = pixel;
+                changed = true;
+                send.Pixel(PanelId::MatrixPlayer1, x, y,
+                    pixel.red, pixel.green, pixel.blue);
+                send.Pixel(PanelId::MatrixPlayer2, x, y,
+                    pixel.red, pixel.green, pixel.blue);
+            }
+        }
+        if (changed)
+        {
+            send.FrameReady(PanelId::MatrixPlayer1);
+            send.FrameReady(PanelId::MatrixPlayer2);
+        }
+        _frameValid = true;
     }
 
     void Pong::Start()
@@ -163,6 +297,7 @@ namespace M21::Pong
         ApplySettings();
         ResetRound();
         DisplayPlayerName();
+        RenderFrame();
     }
 
     void Pong::Resume()
@@ -170,6 +305,8 @@ namespace M21::Pong
         Game::Resume();
         ApplySettings();
         DisplayPlayerName();
+        _frameValid = false;
+        RenderFrame();
     }
 
     bool Pong::IsBallOnPaddle(int8_t paddleTop) const
@@ -190,6 +327,36 @@ namespace M21::Pong
         send.BuzzerPlay(SystemPassiveBuzzer);
     }
 
+    void Pong::FinishGame(uint8_t winner)
+    {
+        if (_gameOver)
+        {
+            return;
+        }
+        _gameOver = true;
+        _winner = winner;
+        if (winner == 1U)
+        {
+            ReportHighscore(_player1Score);
+        }
+        else if (winner == 2U)
+        {
+            ReportHighscore(_player2Score);
+        }
+
+        std::string_view text = "DRAW";
+        if (winner == 1U)
+        {
+            text = "PLAYER 1 WINS";
+        }
+        else if (winner == 2U)
+        {
+            text = "PLAYER 2 WINS";
+        }
+        GetSend().Line(2, MakeDisplayLine(text));
+        PlayTone(440);
+    }
+
     void Pong::MoveBall()
     {
         _ballX = static_cast<int8_t>(_ballX + _ballDx);
@@ -201,59 +368,73 @@ namespace M21::Pong
             _ballDy = 1;
             PlayTone(880);
         }
-        else if (_ballY >= FIELD_HEIGHT)
+        else if (_ballY >= static_cast<int8_t>(FIELD_SIZE))
         {
-            _ballY = static_cast<int8_t>(FIELD_HEIGHT - 2);
+            _ballY = static_cast<int8_t>(FIELD_SIZE - 2U);
             _ballDy = -1;
             PlayTone(880);
         }
 
-        bool scored = false;
         if (_ballX < 0)
         {
             if (IsBallOnPaddle(_paddle1Top))
             {
                 _ballX = 0;
                 _ballDx = 1;
+                if ((_ballSpeedIndex == 3U) && (_moveInterval > 1U))
+                {
+                    --_moveInterval;
+                }
                 PlayTone(880);
+                return;
             }
-            else
-            {
-                _player2Score++;
-                scored = true;
-            }
-        }
-        else if (_ballX >= FIELD_WIDTH)
-        {
-            if (IsBallOnPaddle(_paddle2Top))
-            {
-                _ballX = static_cast<int8_t>(FIELD_WIDTH - 1);
-                _ballDx = -1;
-                PlayTone(880);
-            }
-            else
-            {
-                _player1Score++;
-                scored = true;
-            }
-        }
 
-        if (!scored)
-        {
+            _player2Score++;
+            if ((_maxLives > 0U) && (_player1Lives > 0U))
+            {
+                --_player1Lives;
+            }
+            PlayTone(440);
+            if (((_maxScore > 0) &&
+                    (_player2Score >= static_cast<uint32_t>(_maxScore))) ||
+                ((_maxLives > 0U) && (_player1Lives == 0U)))
+            {
+                FinishGame(2);
+                return;
+            }
+            ResetBall();
             return;
         }
 
-        PlayTone(440);
-        if ((_player1Score >= static_cast<uint32_t>(_maxScore)) ||
-            (_player2Score >= static_cast<uint32_t>(_maxScore)))
+        if (_ballX >= static_cast<int8_t>(FIELD_SIZE))
         {
-            _player1Score = 0;
-            _player2Score = 0;
+            if (IsBallOnPaddle(_paddle2Top))
+            {
+                _ballX = static_cast<int8_t>(FIELD_SIZE - 1U);
+                _ballDx = -1;
+                if ((_ballSpeedIndex == 3U) && (_moveInterval > 1U))
+                {
+                    --_moveInterval;
+                }
+                PlayTone(880);
+                return;
+            }
+
+            _player1Score++;
+            if ((_maxLives > 0U) && (_player2Lives > 0U))
+            {
+                --_player2Lives;
+            }
+            PlayTone(440);
+            if (((_maxScore > 0) &&
+                    (_player1Score >= static_cast<uint32_t>(_maxScore))) ||
+                ((_maxLives > 0U) && (_player2Lives == 0U)))
+            {
+                FinishGame(1);
+                return;
+            }
+            ResetBall();
         }
-        _ballX = 5;
-        _ballY = 3;
-        _ballDx = -1;
-        _ballDy = 1;
     }
 
     void Pong::Tick()
@@ -264,18 +445,60 @@ namespace M21::Pong
         }
 
         Send& send = GetSend();
-        using enum M30::Types::ETm1637Id;
-        send.Tm1637Enable(CentralPanel, true);
-        send.Tm1637Enable(Player1, true);
-        send.Tm1637Enable(Player2, true);
+        send.Tm1637Enable(ETm1637Id::CentralPanel, true);
+        send.Tm1637Enable(ETm1637Id::Player1, true);
+        send.Tm1637Enable(ETm1637Id::Player2, true);
 
-        send.Value(Player1, _player1Score);
-        send.Value(Player2, _player2Score);
+        send.Value(ETm1637Id::Player1, _player1Score);
+        send.Value(ETm1637Id::Player2, _player2Score);
+        if (_timedSeconds > 0U)
+        {
+            send.Time(
+                ETm1637Id::CentralPanel,
+                static_cast<uint8_t>(_remainingSeconds / 60U),
+                static_cast<uint8_t>(_remainingSeconds % 60U));
+        }
+
+        if (_gameOver)
+        {
+            return;
+        }
+
+        if (_timedSeconds > 0U)
+        {
+            _elapsedMs++;
+            if (_elapsedMs >= 1000U)
+            {
+                _elapsedMs = 0;
+                if (_remainingSeconds > 0U)
+                {
+                    --_remainingSeconds;
+                }
+                if (_remainingSeconds == 0U)
+                {
+                    uint8_t winner = 3U;
+                    if (_player1Score > _player2Score)
+                    {
+                        winner = 1U;
+                    }
+                    else if (_player2Score > _player1Score)
+                    {
+                        winner = 2U;
+                    }
+                    FinishGame(winner);
+                    return;
+                }
+            }
+        }
 
         _tickCount++;
         if ((_tickCount % _moveInterval) == 0U)
         {
             MoveBall();
+        }
+        if (!_gameOver)
+        {
+            RenderFrame();
         }
     }
 
@@ -283,11 +506,15 @@ namespace M21::Pong
         M30::Types::EJoystickId id,
         M30::Types::EJoystickDirection direction)
     {
+        if (_gameOver)
+        {
+            return;
+        }
         int8_t& paddleTop = (id == M30::Types::EJoystickId::Player1)
             ? _paddle1Top
             : _paddle2Top;
         const int8_t maximumTop = static_cast<int8_t>(
-            FIELD_HEIGHT - _paddleSize);
+            FIELD_SIZE - _paddleSize);
         if (direction == M30::Types::EJoystickDirection::Up)
         {
             paddleTop = static_cast<int8_t>(
