@@ -93,8 +93,15 @@ jobs:
           $testExe = Get-ChildItem -Path Simulator\UnitTests -Filter UnitTests.exe -Recurse | Select-Object -First 1
           if (-not $testExe) { throw "UnitTests.exe was not found" }
           Write-Host "Running $($testExe.FullName)"
-          & $testExe.FullName
-          exit $LASTEXITCODE
+          $testOutput = & $testExe.FullName 2>&1
+          $code = $LASTEXITCODE
+          $testOutput | ForEach-Object { Write-Host $_ }
+          if ($code -ne 0) {
+            $testOutput | Select-String -Pattern '\[\s*FAILED\s*\]|Failure|Expected|Actual|Which is|error:' | ForEach-Object {
+              Write-Host "::error::$($_.Line.Trim())"
+            }
+            exit $code
+          }
 
       - name: Run simulator unit tests in shuffled order
         shell: pwsh
