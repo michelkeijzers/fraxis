@@ -64,6 +64,7 @@ namespace M27::Renderer
 
     void StatesRenderer::RenderS000()
     {
+        Clear();
         _renderedLines[0] = "--------------------";
         _renderedLines[1] = "Welcome to";
         _renderedLines[2] = "FRAXIS v0.1";
@@ -72,6 +73,7 @@ namespace M27::Renderer
 
     void StatesRenderer::RenderS010()
     {
+        Clear();
         _renderedLines[0] = "Select Type";
         _renderedSelectedIndex = static_cast<uint8_t>(
             _states.GetApplicationSelectionStates().GetSelectedApplicationType());
@@ -92,6 +94,7 @@ namespace M27::Renderer
 
     void StatesRenderer::RenderS020()
     {
+        Clear();
         _renderedLines[0] = "Select View Mode";
         _renderedSelectedIndex = static_cast<uint8_t>(
             _states.GetApplicationSelectionStates().GetSelectedViewMode());
@@ -112,6 +115,7 @@ namespace M27::Renderer
 
     void StatesRenderer::RenderS021()
     {
+        Clear();
         _renderedLines[0] = "Select Tag";
         
         _renderedSelectedIndex = _states.GetApplicationSelectionStates().GetSelectedTagIndex();
@@ -159,6 +163,7 @@ namespace M27::Renderer
 
     void StatesRenderer::RenderS030()
     {
+        Clear();
         _renderedLines[0] = "Select ";
 
         std::string applicationType = "";
@@ -543,6 +548,7 @@ namespace M27::Renderer
 
     void StatesRenderer::RenderDefault()
     {
+        Clear();
         _renderedLines[0] = "NOT IMPLEMENTED";
         _renderedLines[1] = "YET";
     }
