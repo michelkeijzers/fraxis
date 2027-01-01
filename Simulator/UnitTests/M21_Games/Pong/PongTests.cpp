@@ -70,18 +70,6 @@ namespace M21::PongTests
             setting->SetBool(value);
         }
 
-        void SetStringSetting(
-            M20::UnitTests::SendFixture& fixture,
-            const char* name,
-            std::string_view value)
-        {
-            auto* setting = fixture.highscoresRepository
-                .EditPresets(M20::Applications::EApplicationId::Pong)
-                .GetSelectedPreset().GetSettings().GetValue(name);
-            ASSERT_NE(setting, nullptr) << name;
-            setting->SetString(value);
-        }
-
         std::string LastLcdLine(
             const M20::UnitTests::SendFixture& fixture,
             uint8_t lineNumber)
@@ -263,7 +251,7 @@ namespace M21::PongTests
         EXPECT_EQ(
             pong.GetState(),
             M20::Applications::IApplication::EState::Running);
-        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 5U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 4U);
         for (uint8_t index = 0; index < 4; ++index)
         {
             const auto& message = fixture.i2cOutputMessages.sent[index];
@@ -277,11 +265,6 @@ namespace M21::PongTests
                 std::string(message.lcd2004Line.content.data()),
                 expected);
         }
-        EXPECT_EQ(fixture.i2cOutputMessages.sent[4].lcd2004Line.number, 1U);
-        EXPECT_EQ(
-            std::string(fixture.i2cOutputMessages.sent[4]
-                .lcd2004Line.content.data()),
-            PaddedName("PLAYER"));
 
         // A full 16x16 frame is sent to both matrices.
         EXPECT_EQ(fixture.ledStripsMessages.sent.size(), 514U);
@@ -296,7 +279,7 @@ namespace M21::PongTests
         EXPECT_EQ(
             pong.GetState(),
             M20::Applications::IApplication::EState::Running);
-        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 10U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 8U);
 
         pong.Stop();
         EXPECT_EQ(
@@ -364,26 +347,6 @@ namespace M21::PongTests
         fixture.sevenSegmentsMessages.Clear();
         pong.Tick();
         EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
-    }
-
-    TEST(PongTest, PlayerNameAppearsOnLcdAtStart)
-    {
-        SendFixture fixture;
-        SetStringSetting(fixture, "Player Name", "ACE");
-        M21::Pong::Pong pong(
-            fixture.send,
-            fixture.randomService,
-            fixture.strings,
-            fixture.highscoresRepository);
-
-        pong.Start();
-
-        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 5U);
-        EXPECT_EQ(fixture.i2cOutputMessages.sent[4].lcd2004Line.number, 1U);
-        EXPECT_EQ(
-            std::string(fixture.i2cOutputMessages.sent[4]
-                .lcd2004Line.content.data()),
-            PaddedName("ACE"));
     }
 
     TEST(PongTest, BothMatricesShowTheSameFrame)

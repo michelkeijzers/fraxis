@@ -43,11 +43,10 @@ Each direction value is -1 or 1. The ball starts at (8, 8) with direction (-1, 1
 1. Calls `Game::Start()`.
 2. Reads the settings with `ApplySettings()`.
 3. Sets up the match with `ResetRound()`.
-4. Shows the player name on LCD line 1.
-5. Draws the first frame with `RenderFrame()`.
-6. Plays a short opening beep with `PlayTone(880)`.
+4. Draws the first frame with `RenderFrame()`.
+5. Plays a short opening beep with `PlayTone(880)`.
 
-`Resume()` reads the settings again, shows the player name and forces a full redraw.
+`Resume()` reads the settings again and forces a full redraw.
 `Pause()` and `Stop()` call `StopTone()` first when a tone is still running.
 `StopTone()` sends `BuzzerStop(SystemPassiveBuzzer)` and clears the tone counter.
 When no tone is running, `StopTone()` sends nothing.
@@ -122,7 +121,6 @@ Defaults:
 - Paddle Size: 2 (Medium, 2 pixels)
 - Sound: true
 - Volume: High (50% duty cycle)
-- Player Name: `PLAYER`
 
 Value 0 for Target Score, Max Lives and Timed means Unlimited or Off.
 The settings schema sets `intZeroText` for these settings.

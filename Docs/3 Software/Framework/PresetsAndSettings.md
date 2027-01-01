@@ -105,7 +105,6 @@ Pong has two fixed presets: `Classic` and `Turbo`.
 | `Paddle Size` | Medium (2 px) | Small (1 px) |
 | `Sound` | On | Off |
 | `Volume` | High | High |
-| `Player Name` | PLAYER | TURBO |
 
 #### Fixed presets of AutoRun
 
@@ -117,7 +116,6 @@ AutoRun has two fixed presets: `Standard` and `Clock`.
 | `Speed` | 1.0 | 1.0 |
 | `Demo Mode` | Random | Clock |
 | `Show Clock` | On | On |
-| `Label` | AUTORUN | CLOCK |
 
 In both applications the fixed presets come first in the preset list.
 A user preset named `Default` follows them.

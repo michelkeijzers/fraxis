@@ -69,7 +69,7 @@ namespace M24::AutoRunTests
         EXPECT_EQ(
             autoRun.GetState(),
             M20::Applications::IApplication::EState::Running);
-        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 5U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 4U);
 
         autoRun.Pause();
         EXPECT_EQ(
@@ -80,7 +80,7 @@ namespace M24::AutoRunTests
         EXPECT_EQ(
             autoRun.GetState(),
             M20::Applications::IApplication::EState::Running);
-        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 10U);
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 8U);
 
         autoRun.Stop();
         EXPECT_EQ(
@@ -388,14 +388,13 @@ namespace M24::AutoRunTests
         EXPECT_EQ(displayMessages[5].tm1637Time.second, 1);
     }
 
-    TEST(AutoRunTest, AppliesBrightnessAndLabelFromSelectedPreset)
+    TEST(AutoRunTest, AppliesBrightnessFromSelectedPreset)
     {
         SendFixture fixture;
         auto& presets = fixture.highscoresRepository.EditPresets(
             M20::Applications::EApplicationId::AutoRun);
         auto& settings = presets.GetSelectedPreset().GetSettings();
         settings.GetValue("Brightness")->SetInt(25);
-        settings.GetValue("Label")->SetString("DEMO");
 
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
@@ -420,11 +419,7 @@ namespace M24::AutoRunTests
         }
 
         const auto& lcdMessages = fixture.i2cOutputMessages.sent;
-        ASSERT_EQ(lcdMessages.size(), 5U);
-        EXPECT_EQ(lcdMessages[4].type, I2cMessage::EType::Lcd2004Line);
-        EXPECT_EQ(lcdMessages[4].lcd2004Line.number, 1U);
-        EXPECT_EQ(std::string(lcdMessages[4].lcd2004Line.content.data()),
-            "DEMO                ");
+        ASSERT_EQ(lcdMessages.size(), 4U);
     }
 
     TEST(AutoRunTest, SpeedChangesSimulationRate)
