@@ -7,6 +7,7 @@
 
 #include "../M72_SharedSimulator/ISimulatorCanvas.hpp"
 #include <Windows.h>
+#undef DrawText
 #include <array>
 #include <cstdint>
 #include <string_view>

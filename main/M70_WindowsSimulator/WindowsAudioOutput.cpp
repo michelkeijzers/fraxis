@@ -110,7 +110,7 @@ namespace M70
         size_t written = 0;
         while (written < sampleCount)
         {
-            const size_t chunkCount = std::min(
+            const size_t chunkCount = (std::min)(
                 sampleCount - written, BUFFER_SAMPLE_COUNT);
 
             while (!IsBufferFree(_nextBuffer))

@@ -306,7 +306,7 @@ namespace M70
         const auto oldFont = SelectObject(_memoryDc, GetFont(font));
         SetBkMode(_memoryDc, TRANSPARENT);
         SetTextColor(_memoryDc, RGB(color.red, color.green, color.blue));
-        DrawTextA(
+        ::DrawTextA(
             _memoryDc,
             text.data(),
             static_cast<int>(text.size()),
