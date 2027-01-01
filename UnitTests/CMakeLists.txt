@@ -274,6 +274,8 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Nvs/NvsSettingsTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/I2cInputQueueReaderTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/Queues/QueueWriterTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M21_Games/Pong/PongTests.cpp"
+        "${SIMULATOR_UNIT_TESTS_DIR}/M24_Utilities/AutoRun/AutoRunTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/MenuApplicationTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/MenuFlowTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M27_Menu/Renderer/RendererTests.cpp"

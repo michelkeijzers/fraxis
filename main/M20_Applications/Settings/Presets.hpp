@@ -172,6 +172,12 @@ namespace M20::Settings
         /// A-Z, 0-9, space and '-'.
         [[nodiscard]] static bool IsValidName(std::string_view name);
 
+        /// @brief Checks the fixed presets of a schema. Names must be valid
+        /// and unique. Every fixed value must refer to a schema setting of
+        /// the same type, with a value inside the limits of that setting.
+        [[nodiscard]] static bool IsValidFixedPresets(
+            const SettingsSchema& schema);
+
         /// @brief Renames a preset.
         /// @return True when the name is valid and not used by another preset.
         bool Rename(uint8_t index, std::string_view name);
