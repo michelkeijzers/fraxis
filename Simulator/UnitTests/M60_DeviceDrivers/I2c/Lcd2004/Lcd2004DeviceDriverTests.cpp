@@ -74,6 +74,38 @@ namespace M60::Lcd2004Tests
         std::vector<std::vector<uint8_t>> writes;
     };
 
+    struct DecodedLcdByte
+    {
+        bool registerSelect;
+        uint8_t value;
+    };
+
+    static std::vector<DecodedLcdByte> DecodeLcdBytes(
+        const MockI2cDeviceDriver& i2cDriver,
+        size_t firstWriteIndex = 0)
+    {
+        std::vector<DecodedLcdByte> result;
+        const auto& writes = i2cDriver.writes;
+        size_t index = firstWriteIndex;
+        while (index + 1 < writes.size())
+        {
+            const auto& highNibbleWrite = writes[index];
+            const auto& lowNibbleWrite = writes[index + 1];
+            if (highNibbleWrite.size() != 3 || lowNibbleWrite.size() != 3)
+            {
+                break;
+            }
+            result.push_back(
+            {
+                (highNibbleWrite[0] & 0x01) != 0,
+                static_cast<uint8_t>(
+                    (highNibbleWrite[0] & 0xF0) | (lowNibbleWrite[0] >> 4))
+            });
+            index += 2;
+        }
+        return result;
+    }
+
     TEST(Lcd2004DeviceDriverTest, InitializesAndUsesInjectedInterfaces)
     {
         M90::UnitTests::TestAssert assertion;
@@ -99,6 +131,19 @@ namespace M60::Lcd2004Tests
         ASSERT_EQ(i2cDriver.writes.size(), 11U);
         EXPECT_EQ(i2cDriver.addresses.front(), 0x27);
         EXPECT_EQ(rtosTask.delays, (std::vector<uint32_t>{ 50, 5, 1, 2 }));
+
+        for (const auto& write : i2cDriver.writes)
+        {
+            ASSERT_FALSE(write.empty());
+            EXPECT_NE(static_cast<uint8_t>(write[0] & 0x08), 0);
+        }
+        const auto initBytes = DecodeLcdBytes(i2cDriver, 3);
+        ASSERT_EQ(initBytes.size(), 4U);
+        EXPECT_FALSE(initBytes[0].registerSelect);
+        EXPECT_EQ(initBytes[0].value, 0x28);
+        EXPECT_EQ(initBytes[1].value, 0x0C);
+        EXPECT_EQ(initBytes[2].value, 0x06);
+        EXPECT_EQ(initBytes[3].value, 0x01);
     }
 
     TEST(Lcd2004DeviceDriverTest, UpdatesCustomCharactersAndBothLineStrategies)
@@ -143,4 +188,168 @@ namespace M60::Lcd2004Tests
         EXPECT_EQ(model.GetDirtyLineNumber(), -1);
         EXPECT_GT(i2cDriver.writes.size(), 100U);
     }
+
+    TEST(Lcd2004DeviceDriverTest, UpdatesDisplayCursorAndBacklightControls)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities stringUtilities{ assertion };
+        M90::Container::ContainerUtilities containerUtilities;
+        M50::I2c::Lcd2004DeviceModel model{
+            0x27, assertion, log, containerUtilities, stringUtilities };
+        model.Initialize();
+
+        MockI2cService i2cService;
+        MockI2cDeviceDriver i2cDriver{ i2cService };
+        MockRtosTask rtosTask;
+        M60::I2c::Lcd2004DeviceDriver implementation{
+            model, model, i2cDriver, assertion, stringUtilities };
+        M60::I2c::ILcd2004DeviceDriver& display = implementation;
+        M60::IDeviceDriver& deviceDriver = implementation;
+        display.SetRtosTask(rtosTask);
+        deviceDriver.Initialize();
+        i2cDriver.writes.clear();
+
+        model.SetDisplayEnabled(false);
+        model.SetCursorEnabled(true);
+        display.Update();
+        auto bytes = DecodeLcdBytes(i2cDriver);
+        ASSERT_EQ(bytes.size(), 1U);
+        EXPECT_FALSE(bytes[0].registerSelect);
+        EXPECT_EQ(bytes[0].value, 0x0A);
+        EXPECT_FALSE(model.IsDirty());
+
+        i2cDriver.writes.clear();
+        model.SetDisplayEnabled(true);
+        model.SetCursorEnabled(false);
+        display.Update();
+        bytes = DecodeLcdBytes(i2cDriver);
+        ASSERT_EQ(bytes.size(), 1U);
+        EXPECT_EQ(bytes[0].value, 0x0C);
+        EXPECT_FALSE(model.IsDirty());
+
+        i2cDriver.writes.clear();
+        model.SetBacklightEnabled(false);
+        display.Update();
+        ASSERT_EQ(i2cDriver.writes.size(), 1U);
+        ASSERT_EQ(i2cDriver.writes[0].size(), 1U);
+        EXPECT_EQ(i2cDriver.writes[0][0], 0x00);
+        EXPECT_FALSE(model.IsDirty());
+
+        i2cDriver.writes.clear();
+        model.SetCursorPosition(2, 5);
+        display.Update();
+        ASSERT_FALSE(i2cDriver.writes.empty());
+        for (const auto& write : i2cDriver.writes)
+        {
+            ASSERT_FALSE(write.empty());
+            EXPECT_EQ(static_cast<uint8_t>(write[0] & 0x08), 0);
+        }
+        bytes = DecodeLcdBytes(i2cDriver);
+        ASSERT_EQ(bytes.size(), 1U);
+        EXPECT_EQ(bytes[0].value, 0x99);
+        EXPECT_FALSE(model.IsCursorPositionDirty());
+        EXPECT_FALSE(model.IsDirty());
+
+        i2cDriver.writes.clear();
+        model.SetBacklightEnabled(true);
+        display.Update();
+        ASSERT_EQ(i2cDriver.writes.size(), 1U);
+        ASSERT_EQ(i2cDriver.writes[0].size(), 1U);
+        EXPECT_EQ(i2cDriver.writes[0][0], 0x08);
+        EXPECT_FALSE(model.IsDirty());
+
+        i2cDriver.writes.clear();
+        model.SetCursorPosition(0, 0);
+        display.Update();
+        ASSERT_FALSE(i2cDriver.writes.empty());
+        for (const auto& write : i2cDriver.writes)
+        {
+            ASSERT_FALSE(write.empty());
+            EXPECT_NE(static_cast<uint8_t>(write[0] & 0x08), 0);
+        }
+        bytes = DecodeLcdBytes(i2cDriver);
+        ASSERT_EQ(bytes.size(), 1U);
+        EXPECT_EQ(bytes[0].value, 0x80);
+        EXPECT_FALSE(model.IsDirty());
+    }
+
+    TEST(Lcd2004DeviceDriverTest, UpdatesClearScreenAndReturnHome)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities stringUtilities{ assertion };
+        M90::Container::ContainerUtilities containerUtilities;
+        M50::I2c::Lcd2004DeviceModel model{
+            0x27, assertion, log, containerUtilities, stringUtilities };
+        model.Initialize();
+
+        MockI2cService i2cService;
+        MockI2cDeviceDriver i2cDriver{ i2cService };
+        MockRtosTask rtosTask;
+        M60::I2c::Lcd2004DeviceDriver implementation{
+            model, model, i2cDriver, assertion, stringUtilities };
+        M60::I2c::ILcd2004DeviceDriver& display = implementation;
+        M60::IDeviceDriver& deviceDriver = implementation;
+        display.SetRtosTask(rtosTask);
+        deviceDriver.Initialize();
+        i2cDriver.writes.clear();
+        const size_t initialDelayCount = rtosTask.delays.size();
+
+        model.SetLine(0, std::string(20, 'A'));
+        model.ClearScreen();
+        display.Update();
+        auto bytes = DecodeLcdBytes(i2cDriver);
+        ASSERT_EQ(bytes.size(), 1U);
+        EXPECT_FALSE(bytes[0].registerSelect);
+        EXPECT_EQ(bytes[0].value, 0x01);
+        ASSERT_EQ(rtosTask.delays.size(), initialDelayCount + 1);
+        EXPECT_EQ(rtosTask.delays.back(), 2U);
+        EXPECT_FALSE(model.IsClearScreenDirty());
+        EXPECT_FALSE(model.IsDirty());
+
+        i2cDriver.writes.clear();
+        model.ReturnHome();
+        display.Update();
+        bytes = DecodeLcdBytes(i2cDriver);
+        ASSERT_EQ(bytes.size(), 1U);
+        EXPECT_EQ(bytes[0].value, 0x02);
+        ASSERT_EQ(rtosTask.delays.size(), initialDelayCount + 2);
+        EXPECT_EQ(rtosTask.delays.back(), 2U);
+        EXPECT_FALSE(model.IsReturnHomeDirty());
+        EXPECT_FALSE(model.IsDirty());
+    }
+
+    TEST(Lcd2004DeviceDriverTest, AppliesCursorPositionAfterLineWrite)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities stringUtilities{ assertion };
+        M90::Container::ContainerUtilities containerUtilities;
+        M50::I2c::Lcd2004DeviceModel model{
+            0x27, assertion, log, containerUtilities, stringUtilities };
+        model.Initialize();
+
+        MockI2cService i2cService;
+        MockI2cDeviceDriver i2cDriver{ i2cService };
+        MockRtosTask rtosTask;
+        M60::I2c::Lcd2004DeviceDriver implementation{
+            model, model, i2cDriver, assertion, stringUtilities };
+        M60::I2c::ILcd2004DeviceDriver& display = implementation;
+        display.SetRtosTask(rtosTask);
+        implementation.Initialize();
+        i2cDriver.writes.clear();
+
+        model.SetCursorPosition(2, 5);
+        model.SetLine(0, std::string(20, 'Z'));
+        display.Update();
+
+        const auto bytes = DecodeLcdBytes(i2cDriver);
+        ASSERT_EQ(bytes.size(), 22U);
+        EXPECT_EQ(bytes.front().value, 0x80);
+        EXPECT_EQ(bytes.back().value, 0x99);
+        EXPECT_FALSE(model.IsCursorPositionDirty());
+        EXPECT_FALSE(model.IsDirty());
+    }
 }
+

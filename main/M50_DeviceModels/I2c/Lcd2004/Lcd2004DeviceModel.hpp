@@ -114,6 +114,52 @@ namespace M50::I2c
         
         void ClearCursorDirty() override;
 
+        void ClearScreen() override;
+
+        [[nodiscard]] bool IsClearScreenDirty() const override;
+
+        void ClearClearScreenDirty() override;
+
+        void ReturnHome() override;
+
+        [[nodiscard]] bool IsReturnHomeDirty() const override;
+
+        void ClearReturnHomeDirty() override;
+
+        [[nodiscard]] bool IsDisplayEnabled() const override;
+
+        void SetDisplayEnabled(bool enabled) override;
+
+        [[nodiscard]] bool IsDisplayEnabledDirty() const override;
+
+        void ClearDisplayEnabledDirty() override;
+
+        [[nodiscard]] bool IsBacklightEnabled() const override;
+
+        void SetBacklightEnabled(bool enabled) override;
+
+        [[nodiscard]] bool IsBacklightEnabledDirty() const override;
+
+        void ClearBacklightEnabledDirty() override;
+
+        [[nodiscard]] uint8_t GetCursorRow() const override;
+
+        [[nodiscard]] uint8_t GetCursorColumn() const override;
+
+        void SetCursorPosition(uint8_t row, uint8_t column) override;
+
+        [[nodiscard]] bool IsCursorPositionDirty() const override;
+
+        void ClearCursorPositionDirty() override;
+
+        [[nodiscard]] bool IsCursorEnabled() const override;
+
+        void SetCursorEnabled(bool enabled) override;
+
+        [[nodiscard]] bool IsCursorEnabledDirty() const override;
+
+        void ClearCursorEnabledDirty() override;
+
         [[nodiscard]] int8_t GetDirtyLineNumber() const override;
 
         void UpdateLine(
@@ -124,6 +170,8 @@ namespace M50::I2c
 
     private:
         static constexpr uint8_t FULL_LINE_STRATEGY_CHARACTERS = 17; // See @details above
+
+        void ClearDirtyIfNoPendingUpdates();
         
         uint8_t _i2cAddress;
 
@@ -136,6 +184,22 @@ namespace M50::I2c
         uint8_t _cursorPositionY;
 
         bool _cursorEnabled;
+
+        bool _displayEnabled;
+
+        bool _backlightEnabled;
+
+        bool _isClearScreenDirty;
+
+        bool _isReturnHomeDirty;
+
+        bool _isDisplayEnabledDirty;
+
+        bool _isBacklightEnabledDirty;
+
+        bool _isCursorPositionDirty;
+
+        bool _isCursorEnabledDirty;
 
         /// @brief if true, _predefinedCharacterIndices[x] holds the index, otherwise 
         /// _customCharacterData holds the data.
@@ -152,8 +216,6 @@ namespace M50::I2c
 
         std::array<bool, M60::I2c::LCD2004_NUMBER_OF_CUSTOM_CHARACTERS>
             _isCharacterDirty;
-
-        bool _isCursorDirty; /// Or any other trivial command
 
         M90::Container::IContainerUtilities& _containerUtilities;
     };

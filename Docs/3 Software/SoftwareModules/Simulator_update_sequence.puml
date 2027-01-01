@@ -17,9 +17,15 @@ participant "GdiCanvas /\nAndroidCanvas" as Canvas
 group Update LCD2004 model
     M60_I2cTaskDeviceDriversDelegate --> M60_Lcd2004DeviceDriver : SendToDisplay()
     M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : GetDirtyLineNumber()
+    alt Control command is dirty
+        M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : Get control state and clear dirty
+        M60_Lcd2004DeviceDriver --> M60_I2cDeviceDriver : Write(address, data)
+        M60_I2cDeviceDriver --> M80_HostI2cService : MasterWriteToDevice(...)
+    end
     alt Dirty line exists
         M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : SendFullLine(line)
-        M50_Lcd2004DeviceModel --> M60_I2cDeviceDriver : Write(address, data)
+        M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : GetCursorRow/GetCursorColumn()
+        M60_Lcd2004DeviceDriver --> M60_I2cDeviceDriver : Write(address, data)
         M60_I2cDeviceDriver --> M80_HostI2cService : MasterWriteToDevice(...)
     end
 end
@@ -32,6 +38,8 @@ group Redraw screen
     Simulator --> M72_SimulatorScreen : Update(canvas)
     M72_SimulatorScreen --> M72_SimLcd2004 : Update(canvas)
     M72_SimLcd2004 --> M50_Lcd2004DeviceModel : GetLine()
+    M72_SimLcd2004 --> M50_Lcd2004DeviceModel : IsDisplayEnabled/IsBacklightEnabled/IsCursorEnabled()
+    M72_SimLcd2004 --> M50_Lcd2004DeviceModel : GetCursorRow/GetCursorColumn()
     M72_SimLcd2004 --> Canvas : DrawText(...)
     Canvas --> Simulator : present frame
 end

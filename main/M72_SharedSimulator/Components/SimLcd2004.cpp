@@ -58,12 +58,22 @@ namespace M70::Components
             _y + D(WIDTH),
             MakeColor(0, 0, 0));
 
+        const SimulatorColor backgroundColor =
+            GetDeviceModel().IsBacklightEnabled()
+                ? MakeColor(0, 96, 0)
+                : MakeColor(8, 16, 8);
+
         canvas.FillRect(
             _x + D(2),
             _y + D(3),
             _x + D(LENGTH - 2),
             _y + D(WIDTH - 3),
-            MakeColor(0, 96, 0));
+            backgroundColor);
+
+        if (!GetDeviceModel().IsDisplayEnabled())
+        {
+            return;
+        }
 
         for (uint8_t lineIndex = 0; lineIndex < 4; ++lineIndex)
         {
@@ -78,6 +88,26 @@ namespace M70::Components
                 lineContent,
                 ESimulatorFont::Monospace14Bold,
                 MakeColor(0, 255, 0));
+        }
+
+        if (GetDeviceModel().IsCursorEnabled())
+        {
+            const uint8_t cursorRow = GetDeviceModel().GetCursorRow();
+            const uint8_t cursorColumn = GetDeviceModel().GetCursorColumn();
+            if (cursorRow < 4 && cursorColumn < 20)
+            {
+                const int characterWidth = canvas.MeasureTextWidth(
+                    "M", ESimulatorFont::Monospace14Bold);
+                const int left =
+                    _x + D(3) + cursorColumn * characterWidth;
+                const int top = _y + D(4 + cursorRow * 8);
+                canvas.FillRect(
+                    left,
+                    top + D(7),
+                    left + characterWidth - 1,
+                    top + D(8),
+                    MakeColor(0, 255, 0));
+            }
         }
     }
 }

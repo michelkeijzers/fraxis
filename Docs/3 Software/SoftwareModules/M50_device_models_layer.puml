@@ -122,7 +122,30 @@ class Lcd2004DeviceModel <<I2cTask>> #yellow
     + GetLine(uint8_t lineNumber): string
     + SetLine(uint8_t lineNumber, std::string lineContent)
     + IsCursorDirty() : bool
-    + ClearCursorDirty();
+    + ClearCursorDirty()
+    + ClearScreen()
+    + IsClearScreenDirty() : bool
+    + ClearClearScreenDirty()
+    + ReturnHome()
+    + IsReturnHomeDirty() : bool
+    + ClearReturnHomeDirty()
+    + IsDisplayEnabled() : bool
+    + SetDisplayEnabled(bool enabled)
+    + IsDisplayEnabledDirty() : bool
+    + ClearDisplayEnabledDirty()
+    + IsBacklightEnabled() : bool
+    + SetBacklightEnabled(bool enabled)
+    + IsBacklightEnabledDirty() : bool
+    + ClearBacklightEnabledDirty()
+    + GetCursorRow() : uint8_t
+    + GetCursorColumn() : uint8_t
+    + SetCursorPosition(uint8_t row, uint8_t column)
+    + IsCursorPositionDirty() : bool
+    + ClearCursorPositionDirty()
+    + IsCursorEnabled() : bool
+    + SetCursorEnabled(bool enabled)
+    + IsCursorEnabledDirty() : bool
+    + ClearCursorEnabledDirty()
     + GetDirtyLineNumber() : uint8_t
     + UpdateLine(uint8_t lineIndex)
     + PerCharacterStrategy(uint8_t lineIndex) : bool
@@ -134,7 +157,14 @@ class Lcd2004DeviceModel <<I2cTask>> #yellow
     - uint8_t _cursorPositionX
     - uint8_t _cursorPositionY
     - bool _cursorEnabled
-    - bool _isCursorDirty
+    - bool _displayEnabled
+    - bool _backlightEnabled
+    - bool _isClearScreenDirty
+    - bool _isReturnHomeDirty
+    - bool _isDisplayEnabledDirty
+    - bool _isBacklightEnabledDirty
+    - bool _isCursorPositionDirty
+    - bool _isCursorEnabledDirty
 }
 
 Lcd2004DeviceModel -u-|> DeviceModel

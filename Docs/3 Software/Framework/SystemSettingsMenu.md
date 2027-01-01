@@ -174,7 +174,7 @@ cycle, not by an analog level.
 
 | Setting | Reason |
 | ------- | ------ |
-| LCD brightness | The LCD2004 hardware does not support dimming yet. |
+| LCD brightness | The LCD2004 supports backlight on/off only. Brightness dimming is not supported yet. |
 | Speaker volume (`AmpVolume`) | The I2S speaker is not implemented yet. |
 | Microphone volume (`MicVolume`) | The I2S microphone is not implemented yet. |
 | WiFi SSID and password | No WiFi feature is implemented yet. |

@@ -53,3 +53,4 @@ See [Simulator/Android/README.md](../../../Simulator/Android/README.md). The NDK
 
 - [Modules](../Framework/Modules.md)
 - [Passive Buzzer](PassiveBuzzer.md)
+- [LCD2004](Lcd2004.md)
