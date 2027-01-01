@@ -83,7 +83,7 @@ Both players use the same paddle size.
 
 ### Sound
 
-When On, the buzzer sounds on wall bounces, paddle hits and points. When Off, the game is silent.
+When On, the buzzer gives a short beep when the game opens, and on wall bounces, paddle hits and points. When Off, the game is silent.
 
 ### Player Name
 

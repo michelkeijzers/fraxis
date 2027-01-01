@@ -39,6 +39,10 @@ namespace M21::Pong
 
         void Resume() override;
 
+        void Pause() override;
+
+        void Stop() override;
+
         void Tick() override;
 
         void OnJoystickDirectionChanged(
@@ -105,6 +109,8 @@ namespace M21::Pong
 
         void PlayTone(uint32_t frequency);
 
+        void StopTone();
+
         [[nodiscard]] bool IsBallOnPaddle(int8_t paddleTop) const;
 
         uint32_t _tickCount;
@@ -146,6 +152,8 @@ namespace M21::Pong
         uint8_t _paddleSize;
 
         bool _sound;
+
+        uint16_t _toneTicksRemaining;
 
         bool _gameOver;
 

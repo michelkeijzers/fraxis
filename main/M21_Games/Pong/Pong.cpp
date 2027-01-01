@@ -43,6 +43,8 @@ namespace
             return 2U;
         }
     }
+
+    constexpr uint16_t TONE_DURATION_TICKS = 150U;
 }
 
 static constexpr std::array<IApplication::ETag, 3> TAGS =
@@ -85,6 +87,7 @@ namespace M21::Pong
         _remainingSeconds(0),
         _paddleSize(2),
         _sound(true),
+        _toneTicksRemaining(0),
         _gameOver(false),
         _winner(0),
         _frameValid(false),
@@ -298,6 +301,19 @@ namespace M21::Pong
         ResetRound();
         DisplayPlayerName();
         RenderFrame();
+        PlayTone(880);
+    }
+
+    void Pong::Pause()
+    {
+        Game::Pause();
+        StopTone();
+    }
+
+    void Pong::Stop()
+    {
+        StopTone();
+        Game::Stop();
     }
 
     void Pong::Resume()
@@ -315,6 +331,16 @@ namespace M21::Pong
             (_ballY < static_cast<int8_t>(paddleTop + _paddleSize));
     }
 
+    void Pong::StopTone()
+    {
+        if (_toneTicksRemaining > 0U)
+        {
+            _toneTicksRemaining = 0U;
+            using enum M30::Types::EPassiveBuzzerId;
+            GetSend().BuzzerStop(SystemPassiveBuzzer);
+        }
+    }
+
     void Pong::PlayTone(uint32_t frequency)
     {
         if (!_sound)
@@ -325,6 +351,10 @@ namespace M21::Pong
         Send& send = GetSend();
         send.BuzzerFrequency(SystemPassiveBuzzer, frequency);
         send.BuzzerPlay(SystemPassiveBuzzer);
+        if (_toneTicksRemaining == 0U)
+        {
+            _toneTicksRemaining = TONE_DURATION_TICKS;
+        }
     }
 
     void Pong::FinishGame(uint8_t winner)
@@ -442,6 +472,16 @@ namespace M21::Pong
         if (GetState() != IApplication::EState::Running)
         {
             return;
+        }
+
+        if (_toneTicksRemaining > 0U)
+        {
+            --_toneTicksRemaining;
+            if (_toneTicksRemaining == 0U)
+            {
+                using enum M30::Types::EPassiveBuzzerId;
+                GetSend().BuzzerStop(SystemPassiveBuzzer);
+            }
         }
 
         Send& send = GetSend();

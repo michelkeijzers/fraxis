@@ -8,8 +8,15 @@
 
 namespace M60::PassiveBuzzer
 {
+    namespace
+    {
+        // A 50% duty cycle gives the loudest square wave for a passive buzzer.
+        constexpr float DUTY_CYCLE = 0.5f;
+    }
+
     PassiveBuzzerDeviceDriver::PassiveBuzzerDeviceDriver(
         uint8_t pwmPin,
+        M80::PwmService::IPwmService& pwmService,
         M50::IDeviceModel& deviceModel,
         M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
         M90::Assert::IAssert& assert,
@@ -19,30 +26,36 @@ namespace M60::PassiveBuzzer
         _passiveBuzzerDeviceModel(passiveBuzzerDeviceModel),
         _pwmPin(pwmPin),
         _frequency(0),
-        _pwmService(nullptr),
-        _rtosTask(nullptr)
+        _pwmService(pwmService),
+        _rtosTask(nullptr),
+        _initialized(false)
     {
         // No functionality required.
     }
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
-    PassiveBuzzerDeviceDriver::~PassiveBuzzerDeviceDriver() = default;
+    PassiveBuzzerDeviceDriver::~PassiveBuzzerDeviceDriver()
+    {
+        if (IsInitialized())
+        {
+            Stop();
+        }
+    }
 
     bool PassiveBuzzerDeviceDriver::IsInitialized() const
     {
-        return _pwmService != nullptr;
+        return _initialized;
     }
 
     void PassiveBuzzerDeviceDriver::Initialize()
     {
-        // TODO _pwmService = new M80::PwmService::Pwm(_pwmPin, _rtosTask);  // NOSONAR TODO: no new, as member
-        /// _pwmService->Config()
-        // _pwmService->setPin(_pin)
+        _pwmService.Config(_pwmPin, _frequency, DUTY_CYCLE);
+        _initialized = true;
     }
 
     M80::PwmService::IPwmService& PassiveBuzzerDeviceDriver::GetPwm()
     {
-        return *_pwmService;
+        return _pwmService;
     }
 
     void PassiveBuzzerDeviceDriver::SetConfiguration(
@@ -69,7 +82,7 @@ namespace M60::PassiveBuzzer
 
     void PassiveBuzzerDeviceDriver::Start()
     {
-        if (_frequency > 0)
+        if (IsInitialized() && (_frequency > 0))
         {
             GetPwm().SetFrequency(_frequency);
             GetPwm().Start();
@@ -78,6 +91,9 @@ namespace M60::PassiveBuzzer
 
     void PassiveBuzzerDeviceDriver::Stop()
     {
-        GetPwm().Stop();
+        if (IsInitialized())
+        {
+            GetPwm().Stop();
+        }
     }
 }

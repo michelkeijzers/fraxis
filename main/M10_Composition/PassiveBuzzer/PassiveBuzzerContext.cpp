@@ -28,6 +28,8 @@ namespace M10::PassiveBuzzer
     void PassiveBuzzerContext::Initialize()
     {
         GetDeviceModel().Initialize();
+        GetDeviceDriver().Initialize();
+        GetTaskDeviceDriversDelegate().Initialize();
     }
 
     PassiveBuzzerContext::~PassiveBuzzerContext() = default;

@@ -23,6 +23,7 @@ namespace M10::PassiveBuzzer
 {
     void PassiveBuzzerTaskBuilder::Build(
         M81::RtosService::IRtosService& rtosService,
+        M80::PwmService::IPwmService& pwmService,
         PassiveBuzzerContext& context, 
         WatchDog& watchDog,
         M90::Assert::IAssert& assert, 
@@ -50,7 +51,8 @@ namespace M10::PassiveBuzzer
 
         context.SetDeviceDriver(
             std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
-                DeviceSettings::PIN_PASSIVE_BUZZER, context.GetDeviceModel(),
+                DeviceSettings::PIN_PASSIVE_BUZZER, pwmService,
+                context.GetDeviceModel(),
                 context.GetPassiveBuzzerDeviceModel(), assert,
                 stringUtilities));
 
@@ -62,7 +64,9 @@ namespace M10::PassiveBuzzer
         context.SetTaskDeviceDriversDelegate(
             std::make_unique<
                 M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>(
-                assert, log));
+                assert, log, context.GetModel(),
+                context.GetPassiveBuzzerDeviceModel(),
+                context.GetDeviceDriver()));
 
         CreateTask(context, watchDog, rtosService, assert, log);
     }
