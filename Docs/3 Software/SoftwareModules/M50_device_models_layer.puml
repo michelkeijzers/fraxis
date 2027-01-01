@@ -169,6 +169,34 @@ class Lcd2004DeviceModel <<I2cTask>> #yellow
 
 Lcd2004DeviceModel -u-|> DeviceModel
 
+interface IPassiveBuzzerDeviceModel
+{
+    + GetFrequency() const : uint32_t
+    + SetFrequency(uint32_t frequency)
+    + IsPlaying() const : bool
+    + SetPlaying(bool playing)
+    + GetDutyCyclePercentage() const : uint8_t
+    + SetDutyCyclePercentage(uint8_t dutyCyclePercentage)
+}
+
+class PassiveBuzzerDeviceModel
+{
+    + PassiveBuzzerDeviceModel(\n IAssert& assert,\n ILog& log,\n IStringUtilities& stringUtilities)
+    + Initialize()
+    + GetFrequency() const : uint32_t
+    + SetFrequency(uint32_t frequency)
+    + IsPlaying() const : bool
+    + SetPlaying(bool playing)
+    + GetDutyCyclePercentage() const : uint8_t
+    + SetDutyCyclePercentage(uint8_t dutyCyclePercentage)
+    - _frequency : uint32_t
+    - _isPlaying : bool
+    - _dutyCyclePercentage : uint8_t
+}
+
+PassiveBuzzerDeviceModel -u-|> DeviceModel
+PassiveBuzzerDeviceModel -u-|> IPassiveBuzzerDeviceModel
+
 DeviceModelsContext *-- Ws28xxDeviceModel
 DeviceModelsContext *-- Mcp23017DeviceModel
 DeviceModelsContext *-- Tm1637DeviceModel
