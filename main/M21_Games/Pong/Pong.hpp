@@ -82,10 +82,6 @@ namespace M21::Pong
 
         [[nodiscard]] bool IsGameOver() const;
 
-        [[nodiscard]] bool IsSoundEnabled() const;
-
-        [[nodiscard]] uint8_t GetVolumePercentage() const;
-
     private:
         struct Rgb
         {
@@ -149,10 +145,6 @@ namespace M21::Pong
         uint8_t _remainingSeconds;
 
         uint8_t _paddleSize;
-
-        bool _sound;
-
-        uint8_t _volumePercentage;
 
         uint16_t _toneTicksRemaining;
 

@@ -24,9 +24,9 @@ The system has a passive buzzer for simple beeps, in addition to the I2S speaker
 
 ## Implementation
 
-- An application sends `SetFrequency`, `SetDutyCycle`, `Play` or `Stop` messages to the passive buzzer queue. For example, Pong uses 880 Hz for bounces and hits and 440 Hz for points and the end of a game. Pong sets the duty cycle from its Volume setting (Low 10%, Medium 25%, High 50%).
+- An application sends `SetFrequency`, `Play` or `Stop` messages to the passive buzzer queue. For example, Pong uses 880 Hz for bounces and hits and 440 Hz for points and the end of a game. The system setting `Buzzer Volume` and the active application `Volume` factor set the duty cycle for all buzzer sounds. An application does not send its own duty cycle.
 - `PassiveBuzzerQueueReader` reads the queue and updates `PassiveBuzzerDomainModel`.
-- `PassiveBuzzerQueueWriter::SendDutyCycle()` and `Send::BuzzerDutyCycle()` send a `SetDutyCycle` message. The default duty cycle is 50%.
+- `PassiveBuzzerQueueWriter::SendDutyCycle()` and `Send::BuzzerDutyCycle()` send a `SetDutyCycle` message. `ApplicationsManager` applies it at start-up, when a system setting changes, when an application starts or resumes, and when it stops (back to the system value). The effective duty cycle is `round(Buzzer Volume * Volume factor / 100)`, clamped to 0..50%. It is 0 when system `Sound Enabled` or application `Sound Enabled` is Off. The default system duty cycle is 50%.
 - `PassiveBuzzerTaskBuilder` connects the shared PWM service, device model, domain model, device driver and task delegate. The driver uses pin 4 (`DeviceSettings::PIN_PASSIVE_BUZZER`).
 - `PassiveBuzzerContext::Initialize()` initializes the device model, the driver and the delegate. This runs before the task starts.
 - `PassiveBuzzerDeviceDriver::Initialize()` configures the PWM service with the buzzer pin and the default duty cycle. The driver starts and stops the PWM output and changes its frequency and duty cycle.

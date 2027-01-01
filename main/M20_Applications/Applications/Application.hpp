@@ -83,7 +83,19 @@ namespace M20::Applications
 
         void SetInputManager(Inputs::InputManager* inputManager);
 
+        [[nodiscard]] uint8_t GetVolumeFactorPercentage() const;
+
+        [[nodiscard]] uint8_t GetBrightnessFactorPercentage() const;
+
+        [[nodiscard]] bool IsSoundEnabled() const;
+
     protected:
+        void SetVolumeFactorPercentage(uint8_t percentage);
+
+        void SetBrightnessFactorPercentage(uint8_t percentage);
+
+        void SetSoundEnabled(bool enabled);
+
         bool SetInput(
             M30::Types::EInputId inputId,
             const Inputs::InputSettings& settings);
@@ -108,6 +120,12 @@ namespace M20::Applications
         uint32_t _lastStartTime;
 
         Inputs::InputManager* _inputManager{ nullptr };
+
+        uint8_t _volumeFactorPercentage;
+
+        uint8_t _brightnessFactorPercentage;
+
+        bool _soundEnabled;
 
         void DisplayName();
     };

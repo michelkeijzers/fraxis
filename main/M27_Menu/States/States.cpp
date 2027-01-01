@@ -36,8 +36,8 @@ namespace M27::States
         _playerIdStates(*this, applicationCommandsResolver),
         _settingsStates(applicationCommandsResolver, timeUtilities),
         _settingsMenuStates(*this, applicationCommandsResolver, timeUtilities),
-        _generalSettingsStates(*this, applicationCommandsResolver, timeUtilities),
-        _generalSettingsSelected(false),
+        _systemSettingsStates(*this, applicationCommandsResolver, timeUtilities),
+        _systemSettingsSelected(false),
         _currentState(EState::S000_Welcome),
         _previousState(EState::S900_SettingInteger),
         _timeInCurrentState(timeUtilities.GetCurrentTimeInUs()),
@@ -85,7 +85,7 @@ namespace M27::States
             break;
 
         case S010_SelectApplicationType:
-            _generalSettingsSelected = false;
+            _systemSettingsSelected = false;
             break;
 
         case S030_SelectApplication:
@@ -122,19 +122,19 @@ namespace M27::States
         return _settingsMenuStates;
     }
 
-    GeneralSettingsStates& States::GetGeneralSettingsStates()
+    SystemSettingsStates& States::GetSystemSettingsStates()
     {
-        return _generalSettingsStates;
+        return _systemSettingsStates;
     }
 
-    const GeneralSettingsStates& States::GetGeneralSettingsStates() const
+    const SystemSettingsStates& States::GetSystemSettingsStates() const
     {
-        return _generalSettingsStates;
+        return _systemSettingsStates;
     }
 
-    bool States::IsGeneralSettingsSelected() const
+    bool States::IsSystemSettingsSelected() const
     {
-        return _generalSettingsSelected;
+        return _systemSettingsSelected;
     }
 
     void States::ShowSettings()
@@ -148,7 +148,7 @@ namespace M27::States
     void States::OnJoystickCentered()
     {
         _settingsMenuStates.OnJoystickCentered();
-        _generalSettingsStates.OnJoystickCentered();
+        _systemSettingsStates.OnJoystickCentered();
     }
 
     uint8_t States::GetSelectedHighscoreIndex() const
@@ -254,9 +254,9 @@ namespace M27::States
             changed = true;
         }
 
-        if (((_currentState == EState::S070_GeneralSettings) ||
+        if (((_currentState == EState::S070_SystemSettings) ||
              (_currentState == EState::S071_EditGeneralSetting)) &&
-            _generalSettingsStates.OnTimePassed())
+            _systemSettingsStates.OnTimePassed())
         {
             changed = true;
         }
@@ -280,9 +280,9 @@ namespace M27::States
             _settingsMenuStates.OnSystemButtonPressed();
             break;
 
-        case EState::S070_GeneralSettings:
+        case EState::S070_SystemSettings:
         case EState::S071_EditGeneralSetting:
-            _generalSettingsStates.OnSystemButtonPressed();
+            _systemSettingsStates.OnSystemButtonPressed();
             break;
 
         case EState::S040_ApplicationMode:
@@ -364,9 +364,9 @@ namespace M27::States
             _settingsMenuStates.OnJoystickLeft();
             break;
 
-        case S070_GeneralSettings:
+        case S070_SystemSettings:
         case S071_EditGeneralSetting:
-            _generalSettingsStates.OnJoystickLeft();
+            _systemSettingsStates.OnJoystickLeft();
             break;
 
         case S903_EnterPlayerId:
@@ -400,16 +400,16 @@ namespace M27::States
             break;
         
         case S010_SelectApplicationType: 
-            if (_generalSettingsSelected)
+            if (_systemSettingsSelected)
             {
-                _generalSettingsSelected = false;
+                _systemSettingsSelected = false;
                 _applicationSelectionStates.SetSelectedApplicationType(
                     Application::EType::Utility);
             }
             else if (_applicationSelectionStates.GetSelectedApplicationType() ==
                 Application::EType::Game)
             {
-                _generalSettingsSelected = true;
+                _systemSettingsSelected = true;
             }
             else
             {
@@ -461,9 +461,9 @@ namespace M27::States
             _settingsMenuStates.OnJoystickUp();
             break;
 
-        case S070_GeneralSettings:
+        case S070_SystemSettings:
         case S071_EditGeneralSetting:
-            _generalSettingsStates.OnJoystickUp();
+            _systemSettingsStates.OnJoystickUp();
             break;
 
         case S903_EnterPlayerId:
@@ -486,16 +486,16 @@ namespace M27::States
             break;
 
         case S010_SelectApplicationType: 
-            if (_generalSettingsSelected)
+            if (_systemSettingsSelected)
             {
-                _generalSettingsSelected = false;
+                _systemSettingsSelected = false;
                 _applicationSelectionStates.SetSelectedApplicationType(
                     Application::EType::Game);
             }
             else if (_applicationSelectionStates.GetSelectedApplicationType() ==
                 Application::EType::Utility)
             {
-                _generalSettingsSelected = true;
+                _systemSettingsSelected = true;
             }
             else
             {
@@ -546,9 +546,9 @@ namespace M27::States
             _settingsMenuStates.OnJoystickDown();
             break;
 
-        case S070_GeneralSettings:
+        case S070_SystemSettings:
         case S071_EditGeneralSetting:
-            _generalSettingsStates.OnJoystickDown();
+            _systemSettingsStates.OnJoystickDown();
             break;
 
         case S903_EnterPlayerId:
@@ -575,10 +575,10 @@ namespace M27::States
             _settingsMenuStates.OnJoystickRight();
             return;
         }
-        if ((_currentState == EState::S070_GeneralSettings) ||
+        if ((_currentState == EState::S070_SystemSettings) ||
             (_currentState == EState::S071_EditGeneralSetting))
         {
-            _generalSettingsStates.OnJoystickRight();
+            _systemSettingsStates.OnJoystickRight();
             return;
         }
         OnJoystickButtonPressed();
@@ -594,10 +594,10 @@ namespace M27::States
             break;
 
         case S010_SelectApplicationType:
-            if (_generalSettingsSelected)
+            if (_systemSettingsSelected)
             {
-                _generalSettingsStates.Enter();
-                SetState(S070_GeneralSettings);
+                _systemSettingsStates.Enter();
+                SetState(S070_SystemSettings);
             }
             else
             {
@@ -636,9 +636,9 @@ namespace M27::States
             _settingsMenuStates.OnJoystickButtonPressed();
             break;
 
-        case S070_GeneralSettings:
+        case S070_SystemSettings:
         case S071_EditGeneralSetting:
-            _generalSettingsStates.OnJoystickButtonPressed();
+            _systemSettingsStates.OnJoystickButtonPressed();
             break;
 
         case S903_EnterPlayerId:

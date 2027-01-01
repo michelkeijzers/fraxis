@@ -388,38 +388,47 @@ namespace M24::AutoRunTests
         EXPECT_EQ(displayMessages[5].tm1637Time.second, 1);
     }
 
-    TEST(AutoRunTest, AppliesBrightnessFromSelectedPreset)
+    TEST(AutoRunTest, StartAndResumeKeepDeviceBrightness)
     {
         SendFixture fixture;
-        auto& presets = fixture.highscoresRepository.EditPresets(
-            M20::Applications::EApplicationId::AutoRun);
-        auto& settings = presets.GetSelectedPreset().GetSettings();
-        settings.GetValue("Brightness")->SetInt(25);
-
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
             fixture.strings,
             fixture.highscoresRepository);
+
+        autoRun.Start();
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+
+        autoRun.Pause();
+        autoRun.Resume();
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+    }
+
+    TEST(AutoRunTest, AppliesOutputFactorSettings)
+    {
+        SendFixture fixture;
+        auto& presets = fixture.highscoresRepository.EditPresets(
+            M20::Applications::EApplicationId::AutoRun);
+        auto& settings = presets.GetSelectedPreset().GetSettings();
+        settings.GetValue("Sound Enabled")->SetBool(false);
+        settings.GetValue("Volume")->SetInt(150);
+        settings.GetValue("Brightness")->SetInt(50);
+        M24::AutoRun::AutoRun autoRun(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
         autoRun.Start();
 
-        const auto& ledStripMessages = fixture.ledStripsMessages.sent;
-        ASSERT_FALSE(ledStripMessages.empty());
-        EXPECT_EQ(ledStripMessages[0].type, LedStripsMessage::EType::Brightness);
-        EXPECT_EQ(ledStripMessages[0].brightness.percentage, 25U);
-
-        const auto& displayMessages = fixture.sevenSegmentsMessages.sent;
-        ASSERT_EQ(displayMessages.size(), 3U);
-        for (const auto& message : displayMessages)
-        {
-            EXPECT_EQ(message.type,
-                SevenSegmentsMessage::EType::Tm1637Brightness);
-            // 25% of 7 rounded is 2.
-            EXPECT_EQ(message.tm1637Brightness.brightness, 2U);
-        }
-
-        const auto& lcdMessages = fixture.i2cOutputMessages.sent;
-        ASSERT_EQ(lcdMessages.size(), 4U);
+        EXPECT_FALSE(autoRun.IsSoundEnabled());
+        EXPECT_EQ(autoRun.GetVolumeFactorPercentage(), 150);
+        EXPECT_EQ(autoRun.GetBrightnessFactorPercentage(), 50);
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
     }
 
     TEST(AutoRunTest, SpeedChangesSimulationRate)

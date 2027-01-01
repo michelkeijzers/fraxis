@@ -1,9 +1,9 @@
-# General Settings Menu
+# System Settings Menu
 
 ## Purpose
 
-This document describes the menu in M27 for the general settings.
-General settings belong to the device, not to one application.
+This document describes the menu in M27 for the system settings.
+System settings belong to the device, not to one application.
 They are stored in NVS by `M20::Nvs::NvsSettings`, not on the MicroSD card.
 
 Application settings stay in `S060_SelectPreset`, `S061_SelectSetting` and
@@ -11,7 +11,7 @@ Application settings stay in `S060_SelectPreset`, `S061_SelectSetting` and
 
 ## Where the menu starts
 
-The general settings menu is reached from `S010_SelectApplicationType`.
+The system settings menu is reached from `S010_SelectApplicationType`.
 The list gets one extra row at the end:
 
 ```
@@ -32,25 +32,28 @@ Two states are added in `M27::States::States::EState`:
 
 | State | Name | Shows |
 | ----- | ---- | ----- |
-| `S070` | `S070_GeneralSettings` | The list of general settings. |
-| `S071` | `S071_EditGeneralSetting` | The name, value and limits of one setting. |
+| `S070` | `S070_SystemSettings` | The list of system settings. |
+| `S071` | `S071_EditSystemSetting` | The name, value and limits of one setting. |
 
 The names fit the `RenderS070` and `RenderS071` placeholders in the renderer.
 
-### S070_GeneralSettings (select setting)
+### S070_SystemSettings (select setting)
 
-Line 0 shows the title `General settings`.
+Line 0 shows the title `System settings`.
 Lines 1..3 show up to three settings as `Name : Value`.
 The selected row is marked. When the list is longer, it scrolls.
 
 Example:
 
 ```
-General settings
+System settings
 > 7Seg Bright: 7
   Led Bright: 100%
-  Buzzer Volume: 50%
+v Buzzer Volume: 50%
 ```
+
+The fourth setting, `Sound Enabled`, scrolls into view when the selection moves
+down. The scroll marker follows the position in the list.
 
 | Input | Action |
 | ----- | ------ |
@@ -66,7 +69,7 @@ A change made in `S071` takes effect at once on the device.
 The value is written to NVS when the user leaves `S070`.
 The existing periodic NVS sync in `SettingsStates` still runs.
 
-### S071_EditGeneralSetting (edit setting)
+### S071_EditSystemSetting (edit setting)
 
 Line 0 shows the setting name.
 Line 1 shows the value.
@@ -93,19 +96,51 @@ Holding Up or Down repeats the change with the same rules as `S062`
 (see [Presets and Settings](PresetsAndSettings.md)).
 
 The new value is sent to the hardware while the user changes it, so the
-user sees or hears the result directly. When the user cancels, the old
+user sees or hears the result directly. The 7-segment brightness is sent to
+all three TM1637 displays. The LED brightness is sent to all LED panels.
+The buzzer volume is sent to the passive buzzer. When the user cancels, the old
 value is sent again. A value that is not accepted is not stored.
 
-## Settings in the first version
-
-These settings are in the menu first. They all exist in NVS or are ready
-to add to `NvsSettings`.
+## Settings in the menu
 
 | Order | Menu name | NVS key | Type | Range | Step | Default | Apply |
 | ----- | --------- | ------- | ---- | ----- | ---- | ------- | ----- |
-| 1 | `7Seg Bright` | `7_segments_bri` | `Int` | 0..7 | 1 | 7 | Send the TM1637 brightness to the central panel. |
-| 2 | `Led Bright` | `led_strips_bri` | `Int` | 0..100 % | 5 | 100 % | Send the LED strips brightness. |
-| 3 | `Buzzer Volume` | `buzzer_volume` | `Int` | 0..50 % | 5 | 50 % | Send the duty cycle to the passive buzzer. |
+| 1 | `7Seg Bright` | `7_segments_bri` | `Int` | 0..7 | 1 | 7 | Send the effective TM1637 brightness to all three displays. 0 turns them off. |
+| 2 | `Led Bright` | `led_strips_bri` | `Int` | 0..100 % | 5 | 100 % | Send the effective LED brightness to all LED panels. |
+| 3 | `Buzzer Volume` | `buzzer_volume` | `Int` | 0..50 % | 5 | 50 % | Send the effective duty cycle to the passive buzzer. |
+| 4 | `Sound Enabled` | `sound_enabled` | `On`/`Off` | Off or On | 1 | On | When Off, the effective buzzer duty cycle is 0 and previews are silent. |
+
+These settings are device-wide. They apply at start-up, also when the stored
+key is missing and the default is used, and directly when the user changes
+them. The values are clamped to their range when they are read from NVS or set.
+
+### Application factors
+
+An application preset can set three output factors:
+
+| App setting | Range | Step | Default | Meaning |
+| ----------- | ----- | ---- | ------- | ------- |
+| `Volume` | 0..200 % | 10 | 100 % | Percentage of the system `Buzzer Volume`. |
+| `Brightness` | 0..200 % | 10 | 100 % | Percentage of the system `7Seg Bright` and `Led Bright`. |
+| `Sound Enabled` | Off or On | 1 | On | Per-application sound switch. |
+
+For an active application, `ApplicationsManager` calculates the effective
+value:
+
+```
+effective = round(system value * app factor / 100)
+```
+
+The result is clamped to the hardware maximum: TM1637 brightness 0..7,
+LED brightness 0..100% and passive buzzer duty cycle 0..50%. A factor of 0%
+means off (TM1637 brightness 0 sends the display-off command), 100% uses the
+system value and 200% doubles it up to the maximum.
+The buzzer duty cycle is 0 when either system `Sound Enabled` or the
+application `Sound Enabled` is Off. Applications do not send their own
+brightness or buzzer duty cycle; the manager applies the effective values at
+NVS read, system setting changes, application start and resume. When no
+application is active (the menu), the factors are 100% and sound is enabled.
+This also restores the system values when an application stops.
 
 ### Passive buzzer volume
 
@@ -125,11 +160,15 @@ cycle, not by an analog level.
 - While the user changes the value in `S071`, play a short preview tone
   (about 100 ms, about 1 kHz) at the new duty cycle. Stop it when the user
   accepts or cancels.
-- Applications that have their own `Volume` setting (for example Pong)
-  keep that preset setting for their own tones. The general buzzer volume
-  applies to system sounds such as start-up feedback and menu feedback,
-  and is the default for an application that has no volume setting of its
-  own.
+- The system buzzer volume applies to all buzzer sounds in the device, scaled
+  by the active application `Volume` factor. Pong has a `Volume` factor of
+  0..200% and a `Sound Enabled` setting. When Pong sound is Off, the manager
+  sets the buzzer duty cycle to 0. A volume factor of 0% is also off.
+- AutoRun has `Volume`, `Brightness` and `Sound Enabled` factors in its
+  preset. Its display output uses the effective brightness; the sound and
+  volume factors are ready for audio output such as I2S.
+- The buzzer preview in `S071` is silent when system `Sound Enabled` is Off.
+  Sound Enabled is also the master switch for later I2S audio.
 
 ## Settings not in the first version
 
@@ -142,38 +181,41 @@ cycle, not by an analog level.
 | Debug flags / log levels | Technical setting, not for normal users. Can go in a service submenu later. |
 | Last selected application, view mode, type and tag | Internal menu state, not a user setting. Keep it out of the menu. |
 
-Bluetooth settings are removed from the general settings. Bluetooth does
+Bluetooth settings are removed from the system settings. Bluetooth does
 not work well on the ESP32-S3 for this use. Do not add Bluetooth keys to
 `NvsSettings` or to this menu.
 
 ## Storage
 
 Keep the existing NVS namespace and keys in `NvsSettings`.
-Add one key for the passive buzzer volume:
+Use these keys:
 
 | Data | Key | Type | Size (bytes) | Default |
 | ---- | --- | ---- | ------------ | ------- |
 | Passive Buzzer Volume | `buzzer_volume` | `uint8_t` | 1 | 50 |
+| Sound Enabled | `sound_enabled` | `uint8_t` | 1 | 1 (On) |
 
-- `NvsSettings::Read()` reads the key and keeps the default when the key
-  is missing. `Sync()` writes the key when the value differs.
+- `NvsSettings::Read()` reads the keys and keeps the default when a key
+  is missing. `Sync()` writes a key when the value differs.
 - Use `INvsService::ReadUint8` and `WriteUint8`.
-- A value above 50 read from NVS is clamped to 50.
-- General settings are written when the user leaves `S070`, not on each
+- A passive buzzer volume above 50 read from NVS is clamped to 50.
+  Sound Enabled is stored as 0 (Off) or 1 (On).
+- System settings are written when the user leaves `S070`, not on each
   joystick repeat. This limits wear on the NVS flash.
 
 ## M27 changes (implemented)
 
-- `States::EState`: `S070_GeneralSettings = 70` and
-  `S071_EditGeneralSetting = 71`.
-- `M27::States::GeneralSettingsStates` holds the selected setting index,
+- `States::EState`: `S070_SystemSettings = 70` and
+  `S071_EditSystemSetting = 71`.
+- `M27::States::SystemSettingsStates` holds the selected setting index,
   the value being edited and the old value for cancel. It uses
   `IApplicationCommands` to read and apply the settings.
-- `ApplicationsManager` implements the general settings commands. The
-  setters update `NvsSettings` and send the new value to the hardware.
+- `ApplicationsManager` implements the system settings commands. The
+  setters update `NvsSettings` and send the effective value to the hardware,
+  using the active application factors.
 - `States` sends the joystick and System button events for `S070` and
-  `S071` to `GeneralSettingsStates`, the same way it does for `S060` to
-  `S062`. `States::IsGeneralSettingsSelected()` reports the Settings row
+  `S071` to `SystemSettingsStates`, the same way it does for `S060` to
+  `S062`. `States::IsSystemSettingsSelected()` reports the Settings row
   in `S010`.
 - `States::OnJoystickLeft()` and the System button in `S070` save to NVS
   and return to `S010`.

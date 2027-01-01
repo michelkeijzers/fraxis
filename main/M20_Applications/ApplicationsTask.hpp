@@ -182,8 +182,6 @@ namespace M20
 
         M20::Queues::QueueWriters _queueWriters;
 
-        M20::Nvs::NvsSettings _nvsSettings;
-
         M20::Nvs::NvsApplicationsInfo _nvsApplicationsInfo;
     };
 } // namespace M20

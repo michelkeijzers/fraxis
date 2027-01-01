@@ -24,21 +24,15 @@ namespace M20::Settings::SettingsSchemas
             { "Large", 3 }
         } };
 
-        // Values are passive buzzer duty cycle percentages.
-        constexpr std::array<EnumOption, 3> VOLUME_OPTIONS{ {
-            { "Low", 10 },
-            { "Medium", 25 },
-            { "High", 50 }
-        } };
-
-        const std::array<SettingDefinition, 7> PONG_DEFINITIONS{ {
+        const std::array<SettingDefinition, 8> PONG_DEFINITIONS{ {
             MakeIntSetting("Target Score", 11, 0, 99, 1, "Unlimited"),
             MakeIntSetting("Max Lives", 0, 0, 10, 1, "Unlimited"),
             MakeIntSetting("Timed", 0, 0, 300, 10, "Off"),
             MakeEnumSetting("Ball Speed", 1, BALL_SPEED_OPTIONS),
             MakeEnumSetting("Paddle Size", 1, PADDLE_SIZE_OPTIONS),
-            MakeBoolSetting("Sound", true),
-            MakeEnumSetting("Volume", 2, VOLUME_OPTIONS)
+            MakeBoolSetting("Sound Enabled", true),
+            MakeIntSetting("Volume", 100, 0, 200, 10, "Off"),
+            MakeIntSetting("Brightness", 100, 0, 200, 10, "Off")
         } };
 
         // AutoRun settings.
@@ -48,32 +42,36 @@ namespace M20::Settings::SettingsSchemas
             { "Clock", 2 }
         } };
 
-        const std::array<SettingDefinition, 4> AUTO_RUN_DEFINITIONS{ {
-            MakeIntSetting("Brightness", 50, 0, 100, 5),
+        const std::array<SettingDefinition, 6> AUTO_RUN_DEFINITIONS{ {
             MakeFloatSetting("Speed", 1.0F, 0.5F, 10.0F, 0.5F),
             MakeEnumSetting("Demo Mode", 0, DEMO_MODE_OPTIONS),
-            MakeBoolSetting("Show Clock", true)
+            MakeBoolSetting("Show Clock", true),
+            MakeBoolSetting("Sound Enabled", true),
+            MakeIntSetting("Volume", 100, 0, 200, 10, "Off"),
+            MakeIntSetting("Brightness", 100, 0, 200, 10, "Off")
         } };
 
         // Fixed Pong presets.
-        const std::array<FixedSettingValue, 7> PONG_CLASSIC_VALUES{{
+        const std::array<FixedSettingValue, 8> PONG_CLASSIC_VALUES{{
             MakeFixedIntValue("Target Score", 11),
             MakeFixedIntValue("Max Lives", 0),
             MakeFixedIntValue("Timed", 0),
             MakeFixedEnumValue("Ball Speed", 1),
             MakeFixedEnumValue("Paddle Size", 1),
-            MakeFixedBoolValue("Sound", true),
-            MakeFixedEnumValue("Volume", 2)
+            MakeFixedBoolValue("Sound Enabled", true),
+            MakeFixedIntValue("Volume", 100),
+            MakeFixedIntValue("Brightness", 100)
         } };
 
-        const std::array<FixedSettingValue, 7> PONG_TURBO_VALUES{{
+        const std::array<FixedSettingValue, 8> PONG_TURBO_VALUES{{
             MakeFixedIntValue("Target Score", 10),
             MakeFixedIntValue("Max Lives", 0),
             MakeFixedIntValue("Timed", 0),
             MakeFixedEnumValue("Ball Speed", 2),
             MakeFixedEnumValue("Paddle Size", 0),
-            MakeFixedBoolValue("Sound", false),
-            MakeFixedEnumValue("Volume", 2)
+            MakeFixedBoolValue("Sound Enabled", false),
+            MakeFixedIntValue("Volume", 100),
+            MakeFixedIntValue("Brightness", 100)
         } };
 
         const std::array<FixedPresetDefinition, 2> PONG_FIXED_PRESETS{{
@@ -82,18 +80,22 @@ namespace M20::Settings::SettingsSchemas
         } };
 
         // Fixed AutoRun presets.
-        const std::array<FixedSettingValue, 4> AUTO_RUN_STANDARD_VALUES{{
-            MakeFixedIntValue("Brightness", 50),
+        const std::array<FixedSettingValue, 6> AUTO_RUN_STANDARD_VALUES{{
             MakeFixedFloatValue("Speed", 1.0F),
             MakeFixedEnumValue("Demo Mode", 0),
-            MakeFixedBoolValue("Show Clock", true)
+            MakeFixedBoolValue("Show Clock", true),
+            MakeFixedBoolValue("Sound Enabled", true),
+            MakeFixedIntValue("Volume", 100),
+            MakeFixedIntValue("Brightness", 100)
         } };
 
-        const std::array<FixedSettingValue, 4> AUTO_RUN_CLOCK_VALUES{{
-            MakeFixedIntValue("Brightness", 75),
+        const std::array<FixedSettingValue, 6> AUTO_RUN_CLOCK_VALUES{{
             MakeFixedFloatValue("Speed", 1.0F),
             MakeFixedEnumValue("Demo Mode", 2),
-            MakeFixedBoolValue("Show Clock", true)
+            MakeFixedBoolValue("Show Clock", true),
+            MakeFixedBoolValue("Sound Enabled", true),
+            MakeFixedIntValue("Volume", 100),
+            MakeFixedIntValue("Brightness", 100)
         } };
 
         const std::array<FixedPresetDefinition, 2> AUTO_RUN_FIXED_PRESETS{{

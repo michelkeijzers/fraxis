@@ -460,6 +460,7 @@ class NvsSettings
     + LOG_LEVELS_KEY {static} : const string
     + SEVEN_SEGMENT_BRIGHTNESS_KEY {static} : const string
     + LED_STRIPS_BRIGHTNESS_KEY {static} : const string
+    + SOUND_ENABLED_KEY {static} : const string
     + LAST_SELECTED_APPLIATION_INDEX_KEY {static} : const string
     + LAST_SELECTED_VIEW_MODE_INDEX_KEY {static} : const string
     + LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY {static} : const string
@@ -474,6 +475,8 @@ class NvsSettings
     + Set7SegmentsBrightness(uint8_t brightness)
     + GetLedStripsBrightness() const : uint8_t
     + SetLedStripsBrightness(uint8_t brightness)
+    + GetSoundEnabled() const : bool
+    + SetSoundEnabled(bool enabled)
     + GetLastSelectedApplicationIndex() const : uint16_t
     + SetLastSelectedApplicationIndex(
         uint16_t lastSelectedApplicationIndex)
@@ -491,6 +494,7 @@ class NvsSettings
     - ReadLogLevels();
     void Read7SegmentsBrightness();
     void ReadLedStripsBrightness();
+    void ReadSoundEnabled();
     void ReadApplicationSettings();
     void ReadLastSelectedApplicationIndex();
     void ReadLastSelectedViewModeIndex();
@@ -499,6 +503,7 @@ class NvsSettings
     void SyncLogLevelsToNvs();
     void Sync7SegmentsBrightnessToNvs();
     void SyncLedStripsBrightnessToNvs();
+    void SyncSoundEnabledToNvs();
     void SyncApplicationSettingsToNvs();
     void SyncLastSelectedApplicationIndexToNvs();
     void SyncLastSelectedViewModeIndexToNvs();
@@ -508,6 +513,7 @@ class NvsSettings
     uint32_t _logLevels;
     uint8_t _sevenSegmentsBrightness;
     uint8_t _ledStripsBrightness;
+    bool _soundEnabled;
     uint16_t _lastSelectedApplicationIndex;
     uint8_t _lastSelectedViewModeIndex;
     uint8_t _lastSelectedApplicationTypeIndex;

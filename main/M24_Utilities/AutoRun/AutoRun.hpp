@@ -52,8 +52,6 @@ namespace M24::AutoRun
 
         void AdvanceSimulation();
 
-        void ApplyBrightness();
-
         M20::Games::HighscoresRepository& _highscoresRepository;
 
         uint32_t _step;
@@ -63,8 +61,6 @@ namespace M24::AutoRun
         uint32_t _player1;
 
         uint32_t _player2;
-
-        uint8_t _brightness;
 
         uint8_t _speedTenths;
 
