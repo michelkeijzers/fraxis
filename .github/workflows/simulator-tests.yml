@@ -1,0 +1,43 @@
+name: Simulator tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simulator-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GoogleTest
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends libgtest-dev
+
+      - name: Configure simulator tests
+        run: >-
+          cmake -S UnitTests -B UnitTests/build-simulator
+          -DCMAKE_BUILD_TYPE=Release
+          -DFRAXIS_BUILD_SIMULATOR_TESTS=ON
+
+      - name: Build simulator tests
+        run: >-
+          cmake --build UnitTests/build-simulator
+          --target fraxis_simulator_tests
+          --parallel 2
+
+      - name: Run simulator tests
+        run: >-
+          ctest --test-dir UnitTests/build-simulator
+          --label-regex simulator
+          --output-on-failure
+          -j 2
