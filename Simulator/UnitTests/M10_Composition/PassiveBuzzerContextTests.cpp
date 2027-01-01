@@ -99,7 +99,6 @@ namespace M10::CompositionTests
             std::make_unique<M40::PassiveBuzzer::PassiveBuzzerDomainModel>(
                 *deviceModel, *deviceModel, env.assertion, env.log);
         M80::PwmService::HostPwmService pwm{ env.assertion };
-        M10::PassiveBuzzer::PassiveBuzzerContext context;
         auto deviceDriver = std::make_unique<
             M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
             M00::DeviceSettings::PIN_PASSIVE_BUZZER, pwm, *deviceModel,
@@ -114,6 +113,8 @@ namespace M10::CompositionTests
             *queueReader, *delegate, env.watchDog, env.assertion, env.log);
         M00::Tasks::PassiveBuzzerTask* taskPtr = task.get();
 
+        // Declared after the dependencies so the context is destroyed first.
+        M10::PassiveBuzzer::PassiveBuzzerContext context;
         context.SetQueue(std::move(queue));
         context.SetDeviceModel(std::move(deviceModel));
         context.SetModel(std::move(model));

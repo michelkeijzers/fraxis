@@ -20,8 +20,11 @@ namespace M20::Applications
 
     M90::Assert::IAssert *ApplicationsInfo::_assert = nullptr;
 
-    static constexpr std::array<IApplication::ETag, 2> PongTags{
-        IApplication::ETag::Arcade, IApplication::ETag::Continuous};
+    static constexpr std::array<IApplication::ETag, 8> PongTags{
+        IApplication::ETag::Arcade, IApplication::ETag::Interactive,
+        IApplication::ETag::TimeBased, IApplication::ETag::TwoPlayers,
+        IApplication::ETag::DualMatrix, IApplication::ETag::Ball,
+        IApplication::ETag::Bounce, IApplication::ETag::Famous};
 
     static constexpr std::array<IApplication::ETag, 2> AutoRunTags{
         IApplication::ETag::LedStrips, IApplication::ETag::Continuous};

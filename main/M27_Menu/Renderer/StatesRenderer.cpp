@@ -149,7 +149,11 @@ namespace M27::Renderer
             "TimeBased", 
             "TurnBased", 
             "TwoPlayers", 
-            "Vertical"
+            "Vertical",
+            "Ball",
+            "Bounce",
+            "DualMatrix",
+            "Famous"
         };
 
         _itemsToRender.clear();

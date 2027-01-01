@@ -101,9 +101,11 @@ namespace M27::StatesRendererTests
         EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 1);
         EXPECT_TRUE(fixture.renderer.GetRenderItems());
         const auto items = fixture.renderer.GetItemsToRender();
-        ASSERT_EQ(items.size(), 2U);
+        ASSERT_EQ(items.size(), 8U);
         EXPECT_EQ(items[0], "Arcade");
-        EXPECT_EQ(items[1], "Continuous");
+        EXPECT_EQ(items[1], "Interactive");
+        EXPECT_EQ(items[4], "DualMatrix");
+        EXPECT_EQ(items[7], "Famous");
     }
 
     TEST(StatesRendererTest, RenderS030RendersApplicationSelection)
@@ -202,9 +204,11 @@ namespace M27::StatesRendererTests
         EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Select Tag");
         EXPECT_EQ(fixture.renderer.GetRenderedSelectedIndex(), 255);
         const auto items = fixture.renderer.GetItemsToRender();
-        ASSERT_EQ(items.size(), 2U);
+        ASSERT_EQ(items.size(), 8U);
         EXPECT_EQ(items[0], "Arcade");
-        EXPECT_EQ(items[1], "Continuous");
+        EXPECT_EQ(items[1], "Interactive");
+        EXPECT_EQ(items[4], "DualMatrix");
+        EXPECT_EQ(items[7], "Famous");
     }
 
     TEST(StatesRendererTest, RenderS040KeepsModesWhenSelectedModeIsOutOfRange)
