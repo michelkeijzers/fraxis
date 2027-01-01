@@ -68,9 +68,9 @@ Values 0 (Off) and 10 to 300 seconds in steps of 10 seconds.
 
 ### Ball Speed
 
-* Low: one move every four ticks.
-* Medium: one move every two ticks.
-* High: one move every tick.
+* Low: one move every 200 ms.
+* Medium: one move every 100 ms.
+* High: one move every 50 ms.
 * Dynamic: starts at Medium and goes to High after a successful paddle hit in the rally.
   The speed resets at the start of each rally.
 

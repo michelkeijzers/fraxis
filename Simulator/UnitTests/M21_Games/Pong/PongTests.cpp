@@ -15,6 +15,20 @@ namespace M21::PongTests
 {
     namespace
     {
+        constexpr uint32_t LOW_MOVE_INTERVAL = 200U;
+        constexpr uint32_t MEDIUM_MOVE_INTERVAL = 100U;
+        constexpr uint32_t HIGH_MOVE_INTERVAL = 50U;
+
+        void TickTimes(
+            M21::Pong::Pong& pong,
+            uint32_t numberOfTicks)
+        {
+            for (uint32_t tick = 0; tick < numberOfTicks; ++tick)
+            {
+                pong.Tick();
+            }
+        }
+
         std::string PaddedName(const std::string& name)
         {
             return name + std::string(20 - name.size(), ' ');
@@ -306,7 +320,7 @@ namespace M21::PongTests
         fixture.sevenSegmentsMessages.Clear();
         fixture.ledStripsMessages.Clear();
 
-        // Default Medium speed moves every second tick.
+        // Default Medium speed moves every 100 ms.
         pong.Tick();
 
         using EType =
@@ -409,7 +423,7 @@ namespace M21::PongTests
 
         // After a ball move, both matrices still receive the same changes.
         fixture.ledStripsMessages.Clear();
-        pong.Tick();
+        TickTimes(pong, MEDIUM_MOVE_INTERVAL - 1U);
         EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
         pong.Tick();
         EXPECT_EQ(pong.GetBallX(), 7);
@@ -436,10 +450,7 @@ namespace M21::PongTests
             slowFixture.strings,
             slowFixture.highscoresRepository);
         slow.Start();
-        for (int tick = 0; tick < 3; tick++)
-        {
-            slow.Tick();
-        }
+        TickTimes(slow, LOW_MOVE_INTERVAL - 1U);
         EXPECT_EQ(slow.GetBallX(), 8);
         slow.Tick();
         EXPECT_EQ(slow.GetBallX(), 7);
@@ -451,7 +462,7 @@ namespace M21::PongTests
             normalFixture.strings,
             normalFixture.highscoresRepository);
         normal.Start();
-        normal.Tick();
+        TickTimes(normal, MEDIUM_MOVE_INTERVAL - 1U);
         EXPECT_EQ(normal.GetBallX(), 8);
         normal.Tick();
         EXPECT_EQ(normal.GetBallX(), 7);
@@ -464,6 +475,8 @@ namespace M21::PongTests
             fastFixture.strings,
             fastFixture.highscoresRepository);
         fast.Start();
+        TickTimes(fast, HIGH_MOVE_INTERVAL - 1U);
+        EXPECT_EQ(fast.GetBallX(), 8);
         fast.Tick();
         EXPECT_EQ(fast.GetBallX(), 7);
     }
@@ -491,17 +504,14 @@ namespace M21::PongTests
         }
         ASSERT_EQ(pong.GetPaddle1Top(), 13U);
 
-        // Dynamic starts at Medium speed (one move every two ticks).
-        pong.Tick();
-        EXPECT_EQ(pong.GetBallX(), 8);
-        for (int tick = 0; tick < 17; tick++)
-        {
-            pong.Tick();
-        }
+        // Dynamic starts at Medium speed (one move every 100 ms).
+        TickTimes(pong, 9U * MEDIUM_MOVE_INTERVAL);
         // Move 9 hits the paddle at (0, 13).
         EXPECT_EQ(pong.GetBallX(), 0);
         EXPECT_EQ(pong.GetBallY(), 13);
-        // The next tick moves immediately because speed became High.
+        // High speed moves the ball every 50 ms after the hit.
+        TickTimes(pong, HIGH_MOVE_INTERVAL - 1U);
+        EXPECT_EQ(pong.GetBallX(), 0);
         pong.Tick();
         EXPECT_EQ(pong.GetBallX(), 1);
         EXPECT_EQ(pong.GetBallY(), 12);
@@ -580,10 +590,7 @@ namespace M21::PongTests
         pong.Start();
 
         // The default paddle misses the ball at the left edge.
-        for (int tick = 0; tick < 9; tick++)
-        {
-            pong.Tick();
-        }
+        TickTimes(pong, 9U * HIGH_MOVE_INTERVAL);
 
         EXPECT_TRUE(pong.IsGameOver());
         EXPECT_EQ(pong.GetWinner(), 2U);
@@ -619,18 +626,12 @@ namespace M21::PongTests
         ASSERT_EQ(pong.GetPlayer1Lives(), 2U);
         ASSERT_EQ(pong.GetPlayer2Lives(), 2U);
 
-        for (int tick = 0; tick < 9; tick++)
-        {
-            pong.Tick();
-        }
+        TickTimes(pong, 9U * HIGH_MOVE_INTERVAL);
         EXPECT_EQ(pong.GetPlayer1Lives(), 1U);
         EXPECT_FALSE(pong.IsGameOver());
         EXPECT_EQ(pong.GetPlayer2Score(), 1U);
 
-        for (int tick = 0; tick < 9; tick++)
-        {
-            pong.Tick();
-        }
+        TickTimes(pong, 9U * HIGH_MOVE_INTERVAL);
         EXPECT_EQ(pong.GetPlayer1Lives(), 0U);
         EXPECT_TRUE(pong.IsGameOver());
         EXPECT_EQ(pong.GetWinner(), 2U);
@@ -654,10 +655,7 @@ namespace M21::PongTests
             fixture.highscoresRepository);
         pong.Start();
 
-        for (int tick = 0; tick < 100; tick++)
-        {
-            pong.Tick();
-        }
+        TickTimes(pong, 1000U);
         EXPECT_FALSE(pong.IsGameOver());
         EXPECT_EQ(pong.GetWinner(), 0U);
         EXPECT_GT(pong.GetPlayer2Score(), 1U);
@@ -842,10 +840,7 @@ namespace M21::PongTests
             mutedFixture.highscoresRepository);
         muted.Start();
         mutedFixture.passiveBuzzerMessages.Clear();
-        for (int tick = 0; tick < 20; tick++)
-        {
-            muted.Tick();
-        }
+        TickTimes(muted, 8U * HIGH_MOVE_INTERVAL);
         EXPECT_TRUE(mutedFixture.passiveBuzzerMessages.sent.empty());
 
         SendFixture soundFixture;
@@ -857,10 +852,7 @@ namespace M21::PongTests
             soundFixture.highscoresRepository);
         sound.Start();
         soundFixture.passiveBuzzerMessages.Clear();
-        for (int tick = 0; tick < 20; tick++)
-        {
-            sound.Tick();
-        }
+        TickTimes(sound, 8U * HIGH_MOVE_INTERVAL);
         EXPECT_FALSE(soundFixture.passiveBuzzerMessages.sent.empty());
     }
 

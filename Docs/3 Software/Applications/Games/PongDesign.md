@@ -92,16 +92,17 @@ After a point, the ball goes back to the center with `ResetBall()`.
 
 ## Speed
 
-`InitialMoveInterval()` maps the Ball Speed index to a move interval in ticks:
+`InitialMoveInterval()` maps the Ball Speed index to a move interval in ticks.
+One ball step lasts 50 ms (50 ticks).
 
 | Index | Name | Move interval |
 | ----- | ---- | ------------- |
-| 0 | Low | 4 ticks |
-| 1 | Medium | 2 ticks |
-| 2 | High | 1 tick |
-| 3 | Dynamic | Starts at 2 ticks |
+| 0 | Low | 4 steps (200 ticks) |
+| 1 | Medium | 2 steps (100 ticks) |
+| 2 | High | 1 step (50 ticks) |
+| 3 | Dynamic | Starts at 2 steps (100 ticks) |
 
-For Dynamic, a successful paddle hit decreases `_moveInterval` to 1 when it is still 2.
+For Dynamic, a successful paddle hit sets `_moveInterval` to 1 step (50 ticks).
 The rally then moves at High speed until the next point.
 
 ## Settings
