@@ -75,17 +75,7 @@ jobs:
           nuget restore Simulator\UnitTests\packages.config -PackagesDirectory "$env:GITHUB_WORKSPACE\Simulator\packages" -NonInteractive
 
       - name: Build simulator unit tests
-        shell: pwsh
-        run: |
-          $log = Join-Path $env:RUNNER_TEMP 'msbuild-unit.log'
-          & msbuild Simulator\UnitTests\UnitTests.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m 2>&1 | Tee-Object -FilePath $log
-          $code = $LASTEXITCODE
-          if ($code -ne 0) {
-            Get-Content $log | Select-String -Pattern 'error [A-Z]+\d+' | ForEach-Object {
-              Write-Host "::error::$($_.Line.Trim())"
-            }
-            exit $code
-          }
+        run: msbuild Simulator\UnitTests\UnitTests.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m
 
       - name: Run simulator unit tests
         shell: pwsh
@@ -93,15 +83,8 @@ jobs:
           $testExe = Get-ChildItem -Path Simulator\UnitTests -Filter UnitTests.exe -Recurse | Select-Object -First 1
           if (-not $testExe) { throw "UnitTests.exe was not found" }
           Write-Host "Running $($testExe.FullName)"
-          $testOutput = & $testExe.FullName 2>&1
-          $code = $LASTEXITCODE
-          $testOutput | ForEach-Object { Write-Host $_ }
-          if ($code -ne 0) {
-            $testOutput | Select-String -Pattern '\[\s*FAILED\s*\]|Failure|Expected|Actual|Which is|error:' | ForEach-Object {
-              Write-Host "::error::$($_.Line.Trim())"
-            }
-            exit $code
-          }
+          & $testExe.FullName
+          exit $LASTEXITCODE
 
       - name: Run simulator unit tests in shuffled order
         shell: pwsh
