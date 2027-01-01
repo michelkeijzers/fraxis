@@ -18,15 +18,7 @@ using M20::Applications::Send;
 
 namespace
 {
-    constexpr size_t LINE_WIDTH = 20U;
     constexpr uint8_t DISPLAY_MAX_BRIGHTNESS = 7U;
-
-    std::string MakeDisplayLine(std::string_view text)
-    {
-        std::string line(text.substr(0U, LINE_WIDTH));
-        line.append(LINE_WIDTH - line.size(), ' ');
-        return line;
-    }
 }
 
 namespace M24::AutoRun
@@ -47,7 +39,6 @@ namespace M24::AutoRun
         _speedTenths(10),
         _demoMode(0),
         _showClock(true),
-        _label("AUTORUN"),
         _speedAccumulator(0)
     {
         // No function
@@ -57,8 +48,6 @@ namespace M24::AutoRun
     {
         Application::Start();
         ApplySettings();
-        Send& send = GetSend();
-        send.Line(1, MakeDisplayLine(_label));
         ApplyBrightness();
     }
 
@@ -66,8 +55,6 @@ namespace M24::AutoRun
     {
         Application::Resume();
         ApplySettings();
-        Send& send = GetSend();
-        send.Line(1, MakeDisplayLine(_label));
         ApplyBrightness();
     }
 
@@ -90,7 +77,6 @@ namespace M24::AutoRun
         _speedTenths = 10;
         _demoMode = 0;
         _showClock = true;
-        _label = "AUTORUN";
 
         const auto applicationId = GetApplicationId();
         if (const auto value =
@@ -125,12 +111,6 @@ namespace M24::AutoRun
             value.has_value())
         {
             _showClock = value->GetBool();
-        }
-        if (const auto value =
-                _highscoresRepository.GetSetting(applicationId, "Label");
-            value.has_value())
-        {
-            _label.assign(value->GetString());
         }
     }
 

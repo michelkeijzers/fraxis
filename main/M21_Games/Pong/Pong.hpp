@@ -10,7 +10,6 @@
 
 #include <array>
 #include <cstdint>
-#include <string>
 
 namespace M20::Games
 {
@@ -101,8 +100,6 @@ namespace M21::Pong
 
         void ResetBall();
 
-        void DisplayPlayerName();
-
         void RenderFrame();
 
         void MoveBall();
@@ -166,7 +163,5 @@ namespace M21::Pong
         bool _frameValid;
 
         std::array<Rgb, FIELD_SIZE * FIELD_SIZE> _frame;
-
-        std::string _playerName;
     };
 }

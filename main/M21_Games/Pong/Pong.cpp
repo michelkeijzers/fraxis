@@ -97,8 +97,7 @@ namespace M21::Pong
         _gameOver(false),
         _winner(0),
         _frameValid(false),
-        _frame{},
-        _playerName("PLAYER")
+        _frame{}
     {}
 
     uint32_t Pong::GetPlayer1Score() const { return _player1Score; }
@@ -150,7 +149,6 @@ namespace M21::Pong
         _sound = true;
         _volumePercentage =
             M30::Types::PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE;
-        _playerName = "PLAYER";
 
         if (const auto value =
                 repository.GetSetting(applicationId, "Target Score");
@@ -203,12 +201,6 @@ namespace M21::Pong
             _volumePercentage =
                 static_cast<uint8_t>(value->GetEnumValue());
         }
-        if (const auto value =
-                repository.GetSetting(applicationId, "Player Name");
-            value.has_value())
-        {
-            _playerName.assign(value->GetString());
-        }
         _moveInterval = InitialMoveInterval(_ballSpeedIndex);
     }
 
@@ -238,11 +230,6 @@ namespace M21::Pong
         _paddle2Top = center;
         ResetBall();
         _frameValid = false;
-    }
-
-    void Pong::DisplayPlayerName()
-    {
-        GetSend().Line(1, MakeDisplayLine(_playerName));
     }
 
     void Pong::RenderFrame()
@@ -319,7 +306,6 @@ namespace M21::Pong
         Game::Start();
         ApplySettings();
         ResetRound();
-        DisplayPlayerName();
         RenderFrame();
         PlayTone(880);
     }
@@ -340,7 +326,6 @@ namespace M21::Pong
     {
         Game::Resume();
         ApplySettings();
-        DisplayPlayerName();
         _frameValid = false;
         RenderFrame();
     }

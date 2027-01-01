@@ -8,7 +8,6 @@
 #include "../../M20_Applications/Applications/Application.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include <cstdint>
-#include <string>
 
 namespace M20::Games
 {
@@ -72,8 +71,6 @@ namespace M24::AutoRun
         uint8_t _demoMode;
 
         bool _showClock;
-
-        std::string _label;
 
         uint16_t _speedAccumulator;
     };
