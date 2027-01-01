@@ -29,10 +29,19 @@ package "Builder" as Builder_Package
 
     class WindowsBuilder
     {
-        + WindowsBuilder(Context& context)
-        # BuildServicesContext(Context& context) 
+        + WindowsBuilder()
+        # BuildServicesContext()
     }
+
+    class AndroidBuilder
+    {
+        + AndroidBuilder(std::filesystem::path storagePath)
+        # BuildServicesContext()
+        - std::filesystem::path _storagePath
+    }
+
     WindowsBuilder -u-|> Builder
+    AndroidBuilder -u-|> Builder
 }
 
 package "Context" as ContextPackage
@@ -218,5 +227,6 @@ package "Context" as ContextPackage
 Builder o-- Context
 EspBuilder ..-> Context : fills
 WindowsBuilder ..-> Context : fills
+AndroidBuilder ..-> Context : fills
 
 @enduml

@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../../../main/M81_RtosServices/RtosService/RtosService.hpp"
-#include "../../../../main/M81_RtosServices/RtosService/WindowsRtosService.hpp"
+#include "../../../../main/M81_RtosServices/RtosService/HostRtosService.hpp"
 #include "../../../../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp"
 #include "../../../../main/M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../../../main/M81_RtosServices/RtosTask/IRtosTask.hpp"
@@ -49,7 +49,7 @@ namespace M81::RtosServiceTests
     {
     protected:
         M90::UnitTests::TestAssert assertion;
-        M81::RtosService::WindowsRtosService implementation{ assertion };
+        M81::RtosService::HostRtosService implementation{ assertion };
         M81::RtosService::IRtosService& service = implementation;
     };
 

@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../../../../main/M81_RtosServices/RtosTask/RtosTask.hpp"
-#include "../../../../main/M81_RtosServices/RtosTask/WindowsRtosTask.hpp"
+#include "../../../../main/M81_RtosServices/RtosTask/HostRtosTask.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <atomic>
 #include <chrono>
@@ -48,7 +48,7 @@ namespace M81::RtosTaskTests
     TEST_F(RtosTaskTest, ExposesAssertThroughService)
     {
         TaskProbe probe;
-        M81::RtosTask::WindowsRtosTask task(assertion, &StoreValue, &probe);
+        M81::RtosTask::HostRtosTask task(assertion, &StoreValue, &probe);
         M80::Service& service = task;
         EXPECT_EQ(&service.GetAssert(), &assertion);
 
@@ -59,7 +59,7 @@ namespace M81::RtosTaskTests
     TEST_F(RtosTaskTest, StartsTaskFunctionWithParameter)
     {
         TaskProbe probe;
-        M81::RtosTask::WindowsRtosTask task(assertion, &StoreValue, &probe);
+        M81::RtosTask::HostRtosTask task(assertion, &StoreValue, &probe);
         M81::RtosTask::IRtosTask& interface = task;
 
         interface.Start();
@@ -72,7 +72,7 @@ namespace M81::RtosTaskTests
     TEST_F(RtosTaskTest, StartOnlyRunsTaskOnce)
     {
         TaskProbe probe;
-        M81::RtosTask::WindowsRtosTask task(assertion, &StoreValue, &probe);
+        M81::RtosTask::HostRtosTask task(assertion, &StoreValue, &probe);
 
         task.Start();
         task.Start();
@@ -85,7 +85,7 @@ namespace M81::RtosTaskTests
     TEST_F(RtosTaskTest, DelayTaskReturnsTrue)
     {
         TaskProbe probe;
-        M81::RtosTask::WindowsRtosTask task(assertion, &StoreValue, &probe);
+        M81::RtosTask::HostRtosTask task(assertion, &StoreValue, &probe);
 
         EXPECT_TRUE(task.DelayTask(1));
     }
@@ -93,7 +93,7 @@ namespace M81::RtosTaskTests
     TEST_F(RtosTaskTest, GetTaskTickCountIncreases)
     {
         TaskProbe probe;
-        M81::RtosTask::WindowsRtosTask task(assertion, &StoreValue, &probe);
+        M81::RtosTask::HostRtosTask task(assertion, &StoreValue, &probe);
 
         const uint32_t first = task.GetTaskTickCount();
         std::this_thread::sleep_for(std::chrono::milliseconds(5));
@@ -105,7 +105,7 @@ namespace M81::RtosTaskTests
     TEST_F(RtosTaskTest, GetStackFreeBytesReturnsZeroOnWindows)
     {
         TaskProbe probe;
-        M81::RtosTask::WindowsRtosTask task(assertion, &StoreValue, &probe);
+        M81::RtosTask::HostRtosTask task(assertion, &StoreValue, &probe);
         M81::RtosTask::IRtosTask& interface = task;
 
         EXPECT_EQ(task.GetStackFreeBytes(), 0u);

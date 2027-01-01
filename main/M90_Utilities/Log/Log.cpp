@@ -8,7 +8,7 @@
 #include "../../M90_Utilities/Time/TimeUtilities.hpp"
 #include <cstdio>
 #include <array>
-#ifndef ESP_PLATFORM
+#ifdef _MSC_VER
 #include <Windows.h>
 #endif
 

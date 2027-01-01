@@ -4,15 +4,15 @@
 
 #include <gtest/gtest.h>
 #include "../../../main/M10_Composition/ServicesContext.hpp"
-#include "../../../main/M80_Services/GpioService/WindowsGpioService.hpp"
-#include "../../../main/M80_Services/I2cService/WindowsI2cService.hpp"
-#include "../../../main/M80_Services/NvsService/WindowsNvsService.hpp"
-#include "../../../main/M80_Services/PwmService/WindowsPwmService.hpp"
-#include "../../../main/M80_Services/RandomService/WindowsRandomService.hpp"
-#include "../../../main/M80_Services/RmtService/WindowsRmtService.hpp"
-#include "../../../main/M80_Services/SpiService/WindowsSpiService.hpp"
-#include "../../../main/M80_Services/UartService/WindowsUartService.hpp"
-#include "../../../main/M81_RtosServices/RtosService/WindowsRtosService.hpp"
+#include "../../../main/M80_Services/GpioService/HostGpioService.hpp"
+#include "../../../main/M80_Services/I2cService/HostI2cService.hpp"
+#include "../../../main/M80_Services/NvsService/HostNvsService.hpp"
+#include "../../../main/M80_Services/PwmService/HostPwmService.hpp"
+#include "../../../main/M80_Services/RandomService/HostRandomService.hpp"
+#include "../../../main/M80_Services/RmtService/HostRmtService.hpp"
+#include "../../../main/M80_Services/SpiService/HostSpiService.hpp"
+#include "../../../main/M80_Services/UartService/HostUartService.hpp"
+#include "../../../main/M81_RtosServices/RtosService/HostRtosService.hpp"
 #include "../M90_Utilities/TestDoubles.hpp"
 #include <memory>
 #include <set>
@@ -26,24 +26,24 @@ namespace M10::CompositionTests
         M10::ServicesContext context;
 
         auto rtos =
-            std::make_unique<M81::RtosService::WindowsRtosService>(assertion);
+            std::make_unique<M81::RtosService::HostRtosService>(assertion);
         auto gpio =
-            std::make_unique<M80::GpioService::WindowsGpioService>(assertion);
+            std::make_unique<M80::GpioService::HostGpioService>(assertion);
         auto i2c =
-            std::make_unique<M80::I2cService::WindowsI2cService>(assertion);
+            std::make_unique<M80::I2cService::HostI2cService>(assertion);
         auto spi =
-            std::make_unique<M80::SpiService::WindowsSpiService>(assertion);
+            std::make_unique<M80::SpiService::HostSpiService>(assertion);
         auto rmt =
-            std::make_unique<M80::RmtService::WindowsRmtService>(assertion);
+            std::make_unique<M80::RmtService::HostRmtService>(assertion);
         auto random =
-            std::make_unique<M80::RandomService::WindowsRandomService>(
+            std::make_unique<M80::RandomService::HostRandomService>(
                 assertion);
         auto uart =
-            std::make_unique<M80::UartService::WindowsUartService>(assertion);
+            std::make_unique<M80::UartService::HostUartService>(assertion);
         auto nvs =
-            std::make_unique<M80::NvsService::WindowsNvsService>(assertion);
+            std::make_unique<M80::NvsService::HostNvsService>(assertion);
         auto pwm =
-            std::make_unique<M80::PwmService::WindowsPwmService>(assertion);
+            std::make_unique<M80::PwmService::HostPwmService>(assertion);
 
         M81::RtosService::IRtosService* rtosPtr = rtos.get();
         M80::GpioService::IGpioService* gpioPtr = gpio.get();
@@ -88,9 +88,9 @@ namespace M10::CompositionTests
         M10::ServicesContext context;
 
         auto first =
-            std::make_unique<M80::GpioService::WindowsGpioService>(assertion);
+            std::make_unique<M80::GpioService::HostGpioService>(assertion);
         auto second =
-            std::make_unique<M80::GpioService::WindowsGpioService>(assertion);
+            std::make_unique<M80::GpioService::HostGpioService>(assertion);
         M80::GpioService::IGpioService* secondPtr = second.get();
 
         context.SetGpio(std::move(first));

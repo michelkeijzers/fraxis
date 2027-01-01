@@ -26,6 +26,9 @@ Coordinates use origin (0, 0) at the top left:
 - X runs from 0 (left) to 15 (right).
 - Y runs from 0 (top) to 15 (bottom).
 
+The LED matrix panels use (0, 0) at the left bottom.
+`RenderFrame()` sends row `15 - y` to the panels, so Pong's row 0 appears at the top.
+
 The left paddle of player 1 is on column 0. The right paddle of player 2 is on column 15.
 A paddle has a height of `_paddleSize` pixels (1, 2 or 3) and a top row `_paddle1Top` or `_paddle2Top`.
 The top row stays between 0 and `16 - _paddleSize`.
@@ -92,16 +95,17 @@ After a point, the ball goes back to the center with `ResetBall()`.
 
 ## Speed
 
-`InitialMoveInterval()` maps the Ball Speed index to a move interval in ticks:
+`InitialMoveInterval()` maps the Ball Speed index to a move interval in ticks.
+One ball step lasts 50 ms (50 ticks).
 
 | Index | Name | Move interval |
 | ----- | ---- | ------------- |
-| 0 | Low | 4 ticks |
-| 1 | Medium | 2 ticks |
-| 2 | High | 1 tick |
-| 3 | Dynamic | Starts at 2 ticks |
+| 0 | Low | 4 steps (200 ticks) |
+| 1 | Medium | 2 steps (100 ticks) |
+| 2 | High | 1 step (50 ticks) |
+| 3 | Dynamic | Starts at 2 steps (100 ticks) |
 
-For Dynamic, a successful paddle hit decreases `_moveInterval` to 1 when it is still 2.
+For Dynamic, a successful paddle hit sets `_moveInterval` to 1 step (50 ticks).
 The rally then moves at High speed until the next point.
 
 ## Settings

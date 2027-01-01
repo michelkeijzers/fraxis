@@ -371,6 +371,28 @@ namespace M27::RendererTests
         EXPECT_EQ(result[1].size(), 20U);
     }
 
+    TEST(RendererTest, RenderResetsLine0SubstitutionAfterApplicationModes)
+    {
+        StatesFixture baseFixture;
+        M90::Container::ContainerUtilities containerUtilities;
+        M27::Renderer::StatesRenderer statesRenderer{
+            baseFixture.states, baseFixture.assertion, containerUtilities };
+        M90::String::StringUtilities stringUtilities{ baseFixture.assertion };
+        M27::Renderer::Renderer renderer{
+            statesRenderer, baseFixture.assertion, stringUtilities, baseFixture.states };
+
+        baseFixture.GoToApplicationModes();
+        auto result = renderer.Render();
+        EXPECT_EQ(result[0], "        Pong        ");
+
+        baseFixture.states.OnSystemButtonPressed();
+        result = renderer.Render();
+        EXPECT_EQ(result[0], Padded("Select Type"));
+        EXPECT_EQ(result[1], Padded("> Game"));
+        EXPECT_EQ(result[2], Padded("  Demo"));
+        EXPECT_EQ(result[3], Padded("v Tool"));
+    }
+
     TEST(RendererTest, IsDirtyTracksChangesInRenderedOutput)
     {
         RendererFixture fixture;

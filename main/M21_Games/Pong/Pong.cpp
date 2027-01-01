@@ -21,6 +21,12 @@ using M20::Games::Game;
 namespace
 {
     constexpr size_t LINE_WIDTH = 20U;
+    constexpr uint8_t BALL_STEP_DURATION_TICKS = 50U;
+    constexpr uint8_t LOW_MOVE_INTERVAL =
+        static_cast<uint8_t>(4U * BALL_STEP_DURATION_TICKS);
+    constexpr uint8_t MEDIUM_MOVE_INTERVAL =
+        static_cast<uint8_t>(2U * BALL_STEP_DURATION_TICKS);
+    constexpr uint8_t HIGH_MOVE_INTERVAL = BALL_STEP_DURATION_TICKS;
 
     std::string MakeDisplayLine(std::string_view text)
     {
@@ -34,13 +40,11 @@ namespace
         switch (ballSpeedIndex)
         {
         case 0U:
-            return 4U;
+            return LOW_MOVE_INTERVAL;
         case 2U:
-            return 1U;
-        case 3U:
-            return 2U;
+            return HIGH_MOVE_INTERVAL;
         default:
-            return 2U;
+            return MEDIUM_MOVE_INTERVAL;
         }
     }
 
@@ -78,7 +82,7 @@ namespace M21::Pong
         _ballDy(1),
         _paddle1Top(7),
         _paddle2Top(7),
-        _moveInterval(2),
+        _moveInterval(MEDIUM_MOVE_INTERVAL),
         _ballSpeedIndex(1),
         _maxScore(11),
         _maxLives(0),
@@ -293,9 +297,12 @@ namespace M21::Pong
                 }
                 _frame[index] = pixel;
                 changed = true;
-                send.Pixel(PanelId::MatrixPlayer1, x, y,
+                // Matrix panels use (0, 0) at the left bottom.
+                const uint8_t matrixY =
+                    static_cast<uint8_t>((FIELD_SIZE - 1U) - y);
+                send.Pixel(PanelId::MatrixPlayer1, x, matrixY,
                     pixel.red, pixel.green, pixel.blue);
-                send.Pixel(PanelId::MatrixPlayer2, x, y,
+                send.Pixel(PanelId::MatrixPlayer2, x, matrixY,
                     pixel.red, pixel.green, pixel.blue);
             }
         }
@@ -425,9 +432,9 @@ namespace M21::Pong
             {
                 _ballX = 0;
                 _ballDx = 1;
-                if ((_ballSpeedIndex == 3U) && (_moveInterval > 1U))
+                if (_ballSpeedIndex == 3U)
                 {
-                    --_moveInterval;
+                    _moveInterval = HIGH_MOVE_INTERVAL;
                 }
                 PlayTone(880);
                 return;
@@ -456,9 +463,9 @@ namespace M21::Pong
             {
                 _ballX = static_cast<int8_t>(FIELD_SIZE - 1U);
                 _ballDx = -1;
-                if ((_ballSpeedIndex == 3U) && (_moveInterval > 1U))
+                if (_ballSpeedIndex == 3U)
                 {
-                    --_moveInterval;
+                    _moveInterval = HIGH_MOVE_INTERVAL;
                 }
                 PlayTone(880);
                 return;

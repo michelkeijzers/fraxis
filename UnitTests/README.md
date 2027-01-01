@@ -36,7 +36,7 @@ Hardware or OS bound code is not unit tested on the host:
 
 - Esp* service/driver implementations (ESP-IDF peripherals, FreeRTOS).
 - `M90_Utilities/Log` and `M90_Utilities/Task` (Windows.h / FreeRTOS bound).
-- `M70_WindowsGdi` (Windows GDI simulator only; the pure waveform generator is also covered by the host tests).
+- `M72_SharedSimulator` (shared simulator components; the pure waveform generator is covered by the host tests).
 - M10 composition (except the utilities and services context tests) and
   M20-M27 applications are excluded on purpose; the orchestrator and
   composition are covered by the simulator unit tests.

@@ -12,13 +12,13 @@
 #include "../../../main/M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../../main/M00_System/WatchDog.hpp"
 #include "../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
-#include "../../../main/M80_Services/GpioService/WindowsGpioService.hpp"
-#include "../../../main/M80_Services/I2cService/WindowsI2cService.hpp"
-#include "../../../main/M80_Services/NvsService/WindowsNvsService.hpp"
-#include "../../../main/M80_Services/RandomService/WindowsRandomService.hpp"
-#include "../../../main/M80_Services/RmtService/WindowsRmtService.hpp"
-#include "../../../main/M80_Services/SpiService/WindowsSpiService.hpp"
-#include "../../../main/M81_RtosServices/RtosQueue/WindowsRtosQueue.hpp"
+#include "../../../main/M80_Services/GpioService/HostGpioService.hpp"
+#include "../../../main/M80_Services/I2cService/HostI2cService.hpp"
+#include "../../../main/M80_Services/NvsService/HostNvsService.hpp"
+#include "../../../main/M80_Services/RandomService/HostRandomService.hpp"
+#include "../../../main/M80_Services/RmtService/HostRmtService.hpp"
+#include "../../../main/M80_Services/SpiService/HostSpiService.hpp"
+#include "../../../main/M81_RtosServices/RtosQueue/HostRtosQueue.hpp"
 #include "../../../main/M90_Utilities/Algorithm/Algorithm.hpp"
 #include "../../../main/M90_Utilities/Container/ContainerUtilities.hpp"
 #include "../../../main/M90_Utilities/Math/MathUtilities.hpp"
@@ -41,7 +41,7 @@ namespace M10::UnitTests
         M90::Container::ContainerUtilities containerUtilities;
         M90::Math::MathUtilities mathUtilities;
 
-        M81::RtosQueue::WindowsRtosQueue rtosQueue{
+        M81::RtosQueue::HostRtosQueue rtosQueue{
             assertion, 8, sizeof(uint32_t) };
         M30::Diagnostics::DiagnosticsQueue diagnosticsQueue{ rtosQueue };
         M00::UnitTests::RecordingUartService uart;
@@ -53,11 +53,11 @@ namespace M10::UnitTests
             diagnosticsManager, diagnosticsQueueWriter, timeUtilities,
             assertion };
 
-        M80::GpioService::WindowsGpioService gpio{ assertion };
-        M80::I2cService::WindowsI2cService i2c{ assertion };
-        M80::SpiService::WindowsSpiService spi{ assertion };
-        M80::RmtService::WindowsRmtService rmt{ assertion };
-        M80::RandomService::WindowsRandomService random{ assertion };
-        M80::NvsService::WindowsNvsService nvs{ assertion };
+        M80::GpioService::HostGpioService gpio{ assertion };
+        M80::I2cService::HostI2cService i2c{ assertion };
+        M80::SpiService::HostSpiService spi{ assertion };
+        M80::RmtService::HostRmtService rmt{ assertion };
+        M80::RandomService::HostRandomService random{ assertion };
+        M80::NvsService::HostNvsService nvs{ assertion };
     };
 }

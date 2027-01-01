@@ -12,7 +12,8 @@ Messages | M30 | M35 | M39
 Domain Models | M40 | M45 | M49
 Device Models | - | - | M50
 Device Drivers | - | - | M60
-Windows GDI | M70 | M75 | M79
+Windows Simulator | M70 | - | M72
+Android Simulator | M71 | - | M72
 Diagnostics Monitor | M78 | - | -
 Services | - | - | M80
 RTos Services | - | - | M81
@@ -24,6 +25,7 @@ Comments:
 
 - M21 Menu is a special application that belongs to the framework to control the LCD to select applications etc.
 - M50 Device Models, M60 Device Drivers, M80 Services, M81 RTos Services and M90 Helpers are 100% equal between Main and Sub.
+- M70 is the Windows simulator, M71 is the Android simulator and M72 contains the shared simulator screen and components. The Host* services in M80 and M81 are used by both simulators.
 
 ## Application Modules 
 
@@ -48,4 +50,5 @@ Comments:
 - [Application Data](ApplicationData.md)
 - [Permanent Storage](PermanentStorage.md)
 - [UART PROTOCOL](UartProtocol.md)
+- [SIMULATOR](Simulator.md)
 - [Project Sizes](../../4%20ProjectAdministration/ProjectHistory.md)

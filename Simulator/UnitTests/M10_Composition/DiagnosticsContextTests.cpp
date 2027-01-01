@@ -10,8 +10,8 @@
 #include "../../../main/M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../../main/M00_System/WatchDog.hpp"
 #include "../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
-#include "../../../main/M81_RtosServices/RtosQueue/WindowsRtosQueue.hpp"
-#include "../../../main/M81_RtosServices/RtosService/WindowsRtosService.hpp"
+#include "../../../main/M81_RtosServices/RtosQueue/HostRtosQueue.hpp"
+#include "../../../main/M81_RtosServices/RtosService/HostRtosService.hpp"
 #include "../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../../main/M90_Utilities/Time/TimeUtilities.hpp"
 #include "../M00_System/M00TestDoubles.hpp"
@@ -27,9 +27,9 @@ namespace M10::CompositionTests
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities stringUtilities(assertion);
         M90::Time::TimeUtilities timeUtilities;
-        M81::RtosService::WindowsRtosService rtosService(assertion);
+        M81::RtosService::HostRtosService rtosService(assertion);
 
-        M81::RtosQueue::WindowsRtosQueue rtosQueue(
+        M81::RtosQueue::HostRtosQueue rtosQueue(
             assertion, 4, sizeof(uint32_t));
 
         auto queue = std::make_unique<M30::Diagnostics::DiagnosticsQueue>(
@@ -70,7 +70,7 @@ namespace M10::CompositionTests
         context.SetTask(std::move(task));
 
         context.SetRtosQueue(
-            std::make_unique<M81::RtosQueue::WindowsRtosQueue>(
+            std::make_unique<M81::RtosQueue::HostRtosQueue>(
                 assertion, 2, sizeof(uint32_t)));
 
         EXPECT_EQ(&context.GetQueue(), queuePtr);
@@ -88,9 +88,9 @@ namespace M10::CompositionTests
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities stringUtilities(assertion);
         M90::Time::TimeUtilities timeUtilities;
-        M81::RtosService::WindowsRtosService rtosService(assertion);
+        M81::RtosService::HostRtosService rtosService(assertion);
 
-        M81::RtosQueue::WindowsRtosQueue rtosQueue(
+        M81::RtosQueue::HostRtosQueue rtosQueue(
             assertion, 4, sizeof(uint32_t));
 
         auto queue = std::make_unique<M30::Diagnostics::DiagnosticsQueue>(

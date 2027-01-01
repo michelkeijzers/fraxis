@@ -374,7 +374,7 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\Mcp23017DeviceDriver.cpp">
       <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\WindowsInterruptHandler.cpp">
+    <ClCompile Include="..\..\main\M60_DeviceDrivers\I2c\Mcp23017\HostInterruptHandler.cpp">
       <Filter>main\M60_DeviceDrivers\I2c\Mcp23017</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M60_DeviceDrivers\PassiveBuzzer\PassiveBuzzerDeviceDriver.cpp">
@@ -410,46 +410,13 @@
     <ClCompile Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.cpp">
       <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiButton.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLed.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzerAudio.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\PassiveBuzzerWaveform.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzer.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\GdiScreen.cpp">
-      <Filter>main\M70_WindowsGdi</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp">
-      <Filter>main\M70_WindowsGdi</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\GpioService\EspGpioService.cpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\GpioService\GpioService.cpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\GpioService\WindowsGpioService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\GpioService\HostGpioService.cpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\I2cService\EspI2cService.cpp">
@@ -458,7 +425,7 @@
     <ClCompile Include="..\..\main\M80_Services\I2cService\I2cService.cpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2cService\WindowsI2cService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\I2cService\HostI2cService.cpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\I2sService\EspI2sService.cpp">
@@ -467,7 +434,7 @@
     <ClCompile Include="..\..\main\M80_Services\I2sService\I2sService.cpp">
       <Filter>main\M80_Services\I2sService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\I2sService\WindowsI2sService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\I2sService\HostI2sService.cpp">
       <Filter>main\M80_Services\I2sService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\NvsService\EspNvsService.cpp">
@@ -476,7 +443,7 @@
     <ClCompile Include="..\..\main\M80_Services\NvsService\NvsService.cpp">
       <Filter>main\M80_Services\NvsService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\NvsService\WindowsNvsService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\NvsService\HostNvsService.cpp">
       <Filter>main\M80_Services\NvsService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\PwmService\EspPwmService.cpp">
@@ -485,7 +452,7 @@
     <ClCompile Include="..\..\main\M80_Services\PwmService\PwmService.cpp">
       <Filter>main\M80_Services\PwmService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\PwmService\WindowsPwmService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\PwmService\HostPwmService.cpp">
       <Filter>main\M80_Services\PwmService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\RandomService\EspRandomService.cpp">
@@ -494,7 +461,7 @@
     <ClCompile Include="..\..\main\M80_Services\RandomService\RandomService.cpp">
       <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\RandomService\WindowsRandomService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\RandomService\HostRandomService.cpp">
       <Filter>main\M80_Services\RandomService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\RmtService\EspRmtService.cpp">
@@ -503,7 +470,7 @@
     <ClCompile Include="..\..\main\M80_Services\RmtService\RmtService.cpp">
       <Filter>main\M80_Services\RmtService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\RmtService\WindowsRmtService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\RmtService\HostRmtService.cpp">
       <Filter>main\M80_Services\RmtService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\Service.cpp">
@@ -515,7 +482,7 @@
     <ClCompile Include="..\..\main\M80_Services\SpiService\SpiService.cpp">
       <Filter>main\M80_Services\SpiService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\SpiService\WindowsSpiService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\SpiService\HostSpiService.cpp">
       <Filter>main\M80_Services\SpiService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M80_Services\UartService\EspUartService.cpp">
@@ -524,7 +491,7 @@
     <ClCompile Include="..\..\main\M80_Services\UartService\UartService.cpp">
       <Filter>main\M80_Services\UartService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M80_Services\UartService\WindowsUartService.cpp">
+    <ClCompile Include="..\..\main\M80_Services\UartService\HostUartService.cpp">
       <Filter>main\M80_Services\UartService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\EspRtosQueue.cpp">
@@ -533,7 +500,7 @@
     <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.cpp">
       <Filter>main\M81_RtosServices\RtosQueue</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.cpp">
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosQueue\HostRtosQueue.cpp">
       <Filter>main\M81_RtosServices\RtosQueue</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.cpp">
@@ -542,7 +509,7 @@
     <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.cpp">
       <Filter>main\M81_RtosServices\RtosTask</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.cpp">
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosTask\HostRtosTask.cpp">
       <Filter>main\M81_RtosServices\RtosTask</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.cpp">
@@ -551,7 +518,7 @@
     <ClCompile Include="..\..\main\M81_RtosServices\RtosService\RtosService.cpp">
       <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.cpp">
+    <ClCompile Include="..\..\main\M81_RtosServices\RtosService\HostRtosService.cpp">
       <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Algorithm\Algorithm.cpp">
@@ -646,9 +613,6 @@
     </ClCompile>
     <ClCompile Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.cpp">
       <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.cpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M90_Utilities\Math\BitUtilities.cpp">
       <Filter>main\M90_Utilities\Math</Filter>
@@ -1178,42 +1142,6 @@
     <ClInclude Include="..\..\main\M60_DeviceDrivers\Ws28xx\Ws28xxTaskDeviceDriversDelegate.hpp">
       <Filter>main\M60_DeviceDrivers\Ws28xx</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAtariJoystick.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiButton.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLed.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzerAudio.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\PassiveBuzzerWaveform.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzer.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\GdiScreen.hpp">
-      <Filter>main\M70_WindowsGdi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\GdiSimulator.hpp">
-      <Filter>main\M70_WindowsGdi</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\IGdiMouseInput.hpp">
-      <Filter>main\M70_WindowsGdi</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\GpioService\EspGpioService.hpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClInclude>
@@ -1223,7 +1151,7 @@
     <ClInclude Include="..\..\main\M80_Services\GpioService\IGpioService.hpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\GpioService\WindowsGpioService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\GpioService\HostGpioService.hpp">
       <Filter>main\M80_Services\GpioService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2cService\EspI2cService.hpp">
@@ -1235,7 +1163,7 @@
     <ClInclude Include="..\..\main\M80_Services\I2cService\II2cService.hpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2cService\WindowsI2cService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\I2cService\HostI2cService.hpp">
       <Filter>main\M80_Services\I2cService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\I2sService\EspI2sService.hpp">
@@ -1247,7 +1175,7 @@
     <ClInclude Include="..\..\main\M80_Services\I2sService\II2sService.hpp">
       <Filter>main\M80_Services\I2sService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\I2sService\WindowsI2sService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\I2sService\HostI2sService.hpp">
       <Filter>main\M80_Services\I2sService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\IService.hpp">
@@ -1262,7 +1190,7 @@
     <ClInclude Include="..\..\main\M80_Services\NvsService\NvsService.hpp">
       <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\NvsService\WindowsNvsService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\NvsService\HostNvsService.hpp">
       <Filter>main\M80_Services\NvsService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\Intellisense\Bypass.hpp">
@@ -1280,7 +1208,7 @@
     <ClInclude Include="..\..\main\M80_Services\PwmService\PwmService.hpp">
       <Filter>main\M80_Services\PwmService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\PwmService\WindowsPwmService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\PwmService\HostPwmService.hpp">
       <Filter>main\M80_Services\PwmService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\RandomService\EspRandomService.hpp">
@@ -1292,7 +1220,7 @@
     <ClInclude Include="..\..\main\M80_Services\RandomService\RandomService.hpp">
       <Filter>main\M80_Services\RandomService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RandomService\WindowsRandomService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\RandomService\HostRandomService.hpp">
       <Filter>main\M80_Services\RandomService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\RmtService\EspRmtService.hpp">
@@ -1304,7 +1232,7 @@
     <ClInclude Include="..\..\main\M80_Services\RmtService\RmtService.hpp">
       <Filter>main\M80_Services\RmtService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\RmtService\WindowsRmtService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\RmtService\HostRmtService.hpp">
       <Filter>main\M80_Services\RmtService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\Service.hpp">
@@ -1319,7 +1247,7 @@
     <ClInclude Include="..\..\main\M80_Services\SpiService\SpiService.hpp">
       <Filter>main\M80_Services\SpiService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\SpiService\WindowsSpiService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\SpiService\HostSpiService.hpp">
       <Filter>main\M80_Services\SpiService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\UartService\EspUartService.hpp">
@@ -1331,7 +1259,7 @@
     <ClInclude Include="..\..\main\M80_Services\UartService\UartService.hpp">
       <Filter>main\M80_Services\UartService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M80_Services\UartService\WindowsUartService.hpp">
+    <ClInclude Include="..\..\main\M80_Services\UartService\HostUartService.hpp">
       <Filter>main\M80_Services\UartService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M80_Services\WindowsEspErr.hpp">
@@ -1346,7 +1274,7 @@
     <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\RtosQueue.hpp">
       <Filter>main\M81_RtosServices\RtosQueue</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\WindowsRtosQueue.hpp">
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosQueue\HostRtosQueue.hpp">
       <Filter>main\M81_RtosServices\RtosQueue</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\EspRtosTask.hpp">
@@ -1358,7 +1286,7 @@
     <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\RtosTask.hpp">
       <Filter>main\M81_RtosServices\RtosTask</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\WindowsRtosTask.hpp">
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosTask\HostRtosTask.hpp">
       <Filter>main\M81_RtosServices\RtosTask</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M81_RtosServices\RtosService\EspRtosService.hpp">
@@ -1370,7 +1298,7 @@
     <ClInclude Include="..\..\main\M81_RtosServices\RtosService\RtosService.hpp">
       <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\WindowsRtosService.hpp">
+    <ClInclude Include="..\..\main\M81_RtosServices\RtosService\HostRtosService.hpp">
       <Filter>main\M81_RtosServices\RtosService</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M90_Utilities\Algorithm\Algorithm.hpp">
@@ -1510,9 +1438,6 @@
     </ClInclude>
     <ClInclude Include="..\..\main\M60_DeviceDrivers\I2s\Max53987a\Max53987aDeviceDriver.hpp">
       <Filter>main\M60_DeviceDrivers\I2s\Max53987a</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiAudio.hpp">
-      <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M78_DiagnosticsMonitor\DiagnosticsMonitor.hpp">
       <Filter>main\M78_DiagnosticsMonitor</Filter>
@@ -1763,14 +1688,8 @@
     <Filter Include="main\M60_DeviceDrivers\Ws28xx">
       <UniqueIdentifier>{826dfdb1-8da8-43ef-8a99-b7f230e18bd7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="main\M70_WindowsGdi">
-      <UniqueIdentifier>{bf0d244a-8f5b-4874-9c91-f4c8a54ea359}</UniqueIdentifier>
-    </Filter>
     <Filter Include="main\M78_DiagnosticsMonitor">
       <UniqueIdentifier>{8d2f6b7a-4c1e-4f5a-9b3d-2e6c7a8f1b40}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="main\M70_WindowsGdi\Components">
-      <UniqueIdentifier>{aa2bcd33-02c0-413f-8fc1-9b0c9b861703}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M80_Services">
       <UniqueIdentifier>{dd25776c-a91d-47ca-b572-de5daff4f665}</UniqueIdentifier>
@@ -1850,5 +1769,142 @@
     <Filter Include="main\M90_Utilities\Time">
       <UniqueIdentifier>{6391f63c-73ae-42b8-9d90-e46e2e80a34e}</UniqueIdentifier>
     </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\main\M70_WindowsSimulator\Components\GdiAudio.cpp">
+      <Filter>main\M70_WindowsSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M70_WindowsSimulator\GdiCanvas.cpp">
+      <Filter>main\M70_WindowsSimulator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M70_WindowsSimulator\GdiSimulator.cpp">
+      <Filter>main\M70_WindowsSimulator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M70_WindowsSimulator\WindowsAudioOutput.cpp">
+      <Filter>main\M70_WindowsSimulator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\PassiveBuzzerWaveform.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimAtariJoystick.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimButton.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimBuzzerAudio.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimLcd2004.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimLed.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimLedStrips.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimPassiveBuzzer.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\Components\SimTm1637.cpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\SimulatorScreen.cpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M72_SharedSimulator\SimulatorTouchRouter.cpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\main\M70_WindowsSimulator\Components\GdiAudio.hpp">
+      <Filter>main\M70_WindowsSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M70_WindowsSimulator\GdiCanvas.hpp">
+      <Filter>main\M70_WindowsSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M70_WindowsSimulator\GdiSimulator.hpp">
+      <Filter>main\M70_WindowsSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M70_WindowsSimulator\WindowsAudioOutput.hpp">
+      <Filter>main\M70_WindowsSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\PassiveBuzzerWaveform.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimAtariJoystick.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimButton.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimBuzzerAudio.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimLcd2004.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimLed.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimLedStrips.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimPassiveBuzzer.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\Components\SimTm1637.hpp">
+      <Filter>main\M72_SharedSimulator\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\IAudioOutput.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\ISimulatorCanvas.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\ISimulatorMcp23017Injector.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\ISimulatorMouseInput.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\SimulatorColor.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\SimulatorFont.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\SimulatorScreen.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\SimulatorTouchRouter.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="main\M70_WindowsSimulator">
+      <UniqueIdentifier>{9bb192ab-d27e-5026-ab6a-2eca13dcb813}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M70_WindowsSimulator\Components">
+      <UniqueIdentifier>{91eda028-f5f3-5b1f-890f-975264a4e649}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M72_SharedSimulator">
+      <UniqueIdentifier>{4a13a111-5d3b-5255-9dbf-53e0727f17bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M72_SharedSimulator\Components">
+      <UniqueIdentifier>{c4e82397-9809-512f-a18e-0924a4e77bb7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\main\M10_Composition\AndroidBuilder.cpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\main\M10_Composition\AndroidBuilder.hpp">
+      <Filter>main\M10_Composition</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\main\M72_SharedSimulator\SimulatorDimensions.hpp">
+      <Filter>main\M72_SharedSimulator</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

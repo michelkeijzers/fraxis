@@ -10,7 +10,11 @@ class main
 {
 }
 
-class WindowsSimulator 
+class GdiSimulator 
+{
+}
+
+class AndroidSimulator 
 {
 }
 
@@ -29,8 +33,10 @@ class Orchestrator
 
 main *-- Orchestrator
 main *-- Context
-WindowsSimulator *-- Orchestrator
-WindowsSimulator *-- Context 
+GdiSimulator *-- Orchestrator
+GdiSimulator *-- Context 
+AndroidSimulator *-- Orchestrator
+AndroidSimulator *-- Context 
 
 class DeviceSettingsValidator
 {
@@ -46,13 +52,16 @@ Orchestrator *-- DeviceSettingsValidator
 class Builder <<M10 Compositions Layer>> {}
 class EspBuilder  <<M10 Compositions Layer>> {}
 class WindowsBuilder  <<M10 Compositions Layer>> {}
+class AndroidBuilder  <<M10 Compositions Layer>> {}
 class Context <<M10 Compositions Layer>> {}
 
 EspBuilder -|> Builder
 WindowsBuilder -|> Builder
+AndroidBuilder -|> Builder
 
 main --> EspBuilder
-WindowsSimulator --> WindowsBuilder
+GdiSimulator --> WindowsBuilder
+AndroidSimulator --> AndroidBuilder
 
 Orchestrator o-- Builder
 Orchestrator o-- Context

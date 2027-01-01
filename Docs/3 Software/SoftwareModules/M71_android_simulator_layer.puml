@@ -1,0 +1,69 @@
+@startuml
+
+title M71 ANDROID SIMULATOR LAYER
+
+skinparam packageStyle rectangle
+skinparam lineThickness 2
+
+package "M71 Android Simulator (C++)" #pink
+{
+    class AndroidSimulator
+    {
+        + Initialize(JavaVM*, jobject, path)
+        + Start()
+        + Shutdown()
+        + Render()
+        + SetViewport(int width, int height)
+        + OnTouchDown/OnTouchMove/OnTouchUp()
+        + OnKeyDown/OnKeyUp()
+    }
+
+    class AndroidCanvas
+    {
+    }
+
+    class AndroidAudioOutput
+    {
+    }
+
+    class AndroidInputMapper
+    {
+    }
+
+    class JniBridge
+    {
+    }
+}
+
+package "Kotlin UI" #LightSkyBlue
+{
+    class SimulatorNative
+    class SimulatorActivity
+    class SimulatorView
+    class SimulatorRenderer
+}
+
+interface ISimulatorCanvas <<M72 Shared Simulator>>
+interface IAudioOutput <<M72 Shared Simulator>>
+class SimulatorScreen <<M72 Shared Simulator>>
+
+JniBridge --> AndroidSimulator
+AndroidSimulator *-- AndroidCanvas
+AndroidSimulator *-- AndroidAudioOutput
+AndroidSimulator *-- AndroidInputMapper
+AndroidSimulator *-- SimulatorScreen
+AndroidCanvas ..|> ISimulatorCanvas
+AndroidAudioOutput ..|> IAudioOutput
+AndroidCanvas --> SimulatorRenderer : JNI calls
+SimulatorNative ..> JniBridge : JNI
+SimulatorActivity --> SimulatorView
+SimulatorActivity --> SimulatorNative
+SimulatorView --> SimulatorRenderer
+SimulatorView --> SimulatorNative
+
+note bottom of AndroidSimulator
+  The view calls Render every frame through Choreographer.
+  The activity passes filesDir as the NVS base path.
+end note
+
+@enduml

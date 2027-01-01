@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/I2sService/WindowsI2sService.hpp"
+#include "../../../../main/M80_Services/I2sService/HostI2sService.hpp"
 #include "../../../../main/M80_Services/I2sService/II2sService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <array>
@@ -12,7 +12,7 @@ namespace M80::I2sTests
     TEST(I2sServiceTest, ConfiguresAndReadsSamplesThroughInterface)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::HostI2sService implementation{ assertion };
         M80::I2sService::II2sService& i2s = implementation;
 
         EXPECT_TRUE(i2s.ParamConfig(0, 1, 2, 3, 4, 16'000, 16, 1));
@@ -37,7 +37,7 @@ namespace M80::I2sTests
     TEST(I2sServiceTest, EmptyInputZeroLengthAndRestartAreHandled)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::HostI2sService implementation{ assertion };
         M80::I2sService::II2sService& i2s = implementation;
         std::array<int16_t, 2> samples{ 7, 9 };
 
@@ -60,7 +60,7 @@ namespace M80::I2sTests
     TEST(I2sServiceTest, ReadBeforeStartAndAfterStopReturnsNoSamples)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::HostI2sService implementation{ assertion };
         M80::I2sService::II2sService& i2s = implementation;
         implementation.SetInputData({ 1, 2 });
         std::array<int16_t, 2> samples{ 7, 9 };
@@ -84,7 +84,7 @@ namespace M80::I2sTests
     TEST(I2sServiceTest, WriteReturnsRequestedLengthAndClockCanBeChanged)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2sService::WindowsI2sService implementation{ assertion };
+        M80::I2sService::HostI2sService implementation{ assertion };
         M80::I2sService::II2sService& i2s = implementation;
         const std::array<int16_t, 3> samples{ 1, 2, 3 };
 

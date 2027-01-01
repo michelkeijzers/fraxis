@@ -75,6 +75,6 @@ If one panel is used alone and the players are not blinded, its limit can be rai
 - The Pixel and FrameReady messages carry a panel ID (`ELedPanelId`: strips, matrix player 1, matrix player 2). Brightness applies to all panels.
 - One full frame is 872 pixel messages plus 3 FrameReady messages. This fits the queue of 1000, but only one frame fits. Increase the queue length or use one queue per panel.
 - SRAM use grows: the RMT symbol buffer is 256 x 24 + 1 = 6145 symbols (~24.6 KB) per matrix, so ~49 KB more than today. Check the free heap.
-- The simulator (M70) keeps the 5x72 drawing and adds two 16x16 matrix drawings, one per player.
+- The shared simulator (M72) keeps the 5x72 drawing and adds two 16x16 matrix drawings, one per player. Both simulator backends (M70 and M71) show them.
 - The application send API (`Send::Pixel`, `Send::FrameReady`) has a panel ID parameter.
 - The hardware power budget does not change: 5.232 A at 10% brightness for all LEDs, as written in `CurrentConsumptionDD.md`.

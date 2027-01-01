@@ -7,7 +7,7 @@
 #include "../../../../../main/M60_DeviceDrivers/Spi/MicroSdCard/IMicroSdCardDeviceDriver.hpp"
 #include "../../../../../main/M60_DeviceDrivers/Spi/SpiDeviceDriver.hpp"
 #include "../../../../../main/M50_DeviceModels/Spi/MicroSdCard/MicroSdCardDeviceModel.hpp"
-#include "../../../../../main/M80_Services/SpiService/WindowsSpiService.hpp"
+#include "../../../../../main/M80_Services/SpiService/HostSpiService.hpp"
 #include "../../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../../M90_Utilities/TestDoubles.hpp"
 #include <array>
@@ -21,7 +21,7 @@ namespace M60::SpiTests
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
         M90::String::StringUtilities stringUtilities{ assertion };
-        M80::SpiService::WindowsSpiService spi{ assertion };
+        M80::SpiService::HostSpiService spi{ assertion };
         M60::SpiService::SpiDeviceDriver spiDriver{
             0, 23, 19, 18, 10, 1'000'000, spi, assertion };
         M50::SpiService::MicroSdCardDeviceModel model{ assertion, log, stringUtilities };
