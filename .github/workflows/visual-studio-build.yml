@@ -23,4 +23,14 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Build simulator
-        run: msbuild Simulator/Simulator/Simulator.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP 'msbuild.log'
+          & msbuild Simulator/Simulator/Simulator.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m 2>&1 | Tee-Object -FilePath $log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            Get-Content $log | Select-String -Pattern 'error [A-Z]+\d+' | ForEach-Object {
+              Write-Host "::error::$($_.Line.Trim())"
+            }
+            exit $code
+          }
