@@ -108,14 +108,13 @@ namespace M80::I2cService
     {
         if (_deviceAddress == DeviceSettings::I2C_ADDRESS_MCP23017)
         {
-            if (_registerAddress == M60::I2c::MCP23017_INTCAPA)
-            {
-                *byteToRead = _mcp23017_intcap >> 8;
-            }
-            else
-            {
-                *byteToRead = _mcp23017_intcap&  0xff;
-            }
+            // INTCAPA and GPIOA hold bits 8..15; INTCAPB and GPIOB hold bits 0..7.
+            const bool highByteRegister =
+                (_registerAddress == M60::I2c::MCP23017_INTCAPA) ||
+                (_registerAddress == M60::I2c::MCP23017_GPIOA);
+            *byteToRead = highByteRegister
+                ? static_cast<uint8_t>(_mcp23017_intcap >> 8)
+                : static_cast<uint8_t>(_mcp23017_intcap & 0xFF);
         }
         return ESP_OK;
     }
@@ -150,8 +149,8 @@ namespace M80::I2cService
         return ESP_OK;
     }
 
-    /// @brief Sets MCP23017 INTCAP_A/INTCAP_B values to return for MasterReadByte
-    /// @param mcp23017_intcap 
+    /// @brief Sets the MCP23017 GPIO and interrupt capture state returned by MasterReadByte.
+    /// @param mcp23017_intcap GPIO state with bits 8..15 for port A and bits 0..7 for port B.
     void HostI2cService::SetMcp23017IntCapReturn(
         uint16_t mcp23017_intcap)
     {

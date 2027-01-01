@@ -42,7 +42,7 @@ namespace M80::I2cTests
         i2c.CmdLinkDelete(command);
     }
 
-    TEST(I2cServiceTest, Mcp23017IntCapReturnsHighAndLowBytesByRegister)
+    TEST(I2cServiceTest, Mcp23017RegistersReturnHighAndLowBytes)
     {
         M90::UnitTests::TestAssert assertion;
         M80::I2cService::HostI2cService implementation{ assertion };
@@ -69,9 +69,15 @@ namespace M80::I2cTests
 
         EXPECT_EQ(i2c.MasterWriteRegisterAddress(
             command, M60::I2c::MCP23017_GPIOA), ESP_OK);
-        uint8_t otherRegister = 0;
-        EXPECT_EQ(i2c.MasterReadByte(command, &otherRegister), ESP_OK);
-        EXPECT_EQ(otherRegister, 0xC3);
+        uint8_t gpioHigh = 0;
+        EXPECT_EQ(i2c.MasterReadByte(command, &gpioHigh), ESP_OK);
+        EXPECT_EQ(gpioHigh, 0xA5);
+
+        EXPECT_EQ(i2c.MasterWriteRegisterAddress(
+            command, M60::I2c::MCP23017_GPIOB), ESP_OK);
+        uint8_t gpioLow = 0;
+        EXPECT_EQ(i2c.MasterReadByte(command, &gpioLow), ESP_OK);
+        EXPECT_EQ(gpioLow, 0xC3);
 
         EXPECT_EQ(i2c.MasterWriteDeviceAddress(
             command, M00::DeviceSettings::I2C_ADDRESS_DS3231), ESP_OK);
