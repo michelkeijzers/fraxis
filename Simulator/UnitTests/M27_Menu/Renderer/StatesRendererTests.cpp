@@ -328,11 +328,12 @@ namespace M27::StatesRendererTests
         EXPECT_TRUE(fixture.renderer.GetRenderItems());
         EXPECT_FALSE(fixture.renderer.GetSubstituteLine0WithApplicationName());
         const auto items = fixture.renderer.GetItemsToRender();
-        ASSERT_EQ(items.size(), 4U);
+        ASSERT_EQ(items.size(), 5U);
         EXPECT_EQ(items[0], "7Seg Bright: 3");
         EXPECT_EQ(items[1], "Led Bright: 45%");
         EXPECT_EQ(items[2], "Buzzer Volume: 25%");
         EXPECT_EQ(items[3], "Sound Enabled: On");
+        EXPECT_EQ(items[4], "Lcd Backlight: On");
     }
 
     TEST(StatesRendererTest, RenderS070ShowsOffForZeroBuzzerVolume)
@@ -343,7 +344,7 @@ namespace M27::StatesRendererTests
         fixture.renderer.RenderS070();
 
         const auto items = fixture.renderer.GetItemsToRender();
-        ASSERT_EQ(items.size(), 4U);
+        ASSERT_EQ(items.size(), 5U);
         EXPECT_EQ(items[2], "Buzzer Volume: Off");
     }
 
@@ -353,10 +354,25 @@ namespace M27::StatesRendererTests
         fixture.commands.soundEnabled = false;
         fixture.GoToSystemSettings();
         fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickUp();
         fixture.states.OnJoystickButtonPressed();
         fixture.renderer.RenderS071();
 
         EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Sound Enabled");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "  Off");
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "  (Off/On)");
+    }
+
+    TEST(StatesRendererTest, RenderS071ShowsLcdBacklight)
+    {
+        StatesRendererFixture fixture;
+        fixture.commands.lcdBacklightEnabled = false;
+        fixture.GoToSystemSettings();
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickButtonPressed();
+        fixture.renderer.RenderS071();
+
+        EXPECT_EQ(fixture.renderer.GetRenderedLine(0), "Lcd Backlight");
         EXPECT_EQ(fixture.renderer.GetRenderedLine(1), "  Off");
         EXPECT_EQ(fixture.renderer.GetRenderedLine(2), "  (Off/On)");
     }

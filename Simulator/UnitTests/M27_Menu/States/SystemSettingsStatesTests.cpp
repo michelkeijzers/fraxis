@@ -27,6 +27,8 @@ namespace M27::SystemSettingsStatesTests
         EXPECT_EQ(SystemSettings::GetSettingName(1), "Led Bright");
         EXPECT_EQ(SystemSettings::GetSettingName(2), "Buzzer Volume");
         EXPECT_EQ(SystemSettings::GetSettingName(3), "Sound Enabled");
+        EXPECT_EQ(SystemSettings::GetSettingName(4), "Lcd Backlight");
+        EXPECT_EQ(SystemSettings::NUMBER_OF_SETTINGS, 5);
     }
 
     TEST(SystemSettingsStatesTest, SelectionWrapsThroughSettings)
@@ -42,9 +44,11 @@ namespace M27::SystemSettingsStatesTests
         fixture.states.OnJoystickDown();
         EXPECT_EQ(system.GetSelectedSettingIndex(), 3);
         fixture.states.OnJoystickDown();
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 4);
+        fixture.states.OnJoystickDown();
         EXPECT_EQ(system.GetSelectedSettingIndex(), 0);
         fixture.states.OnJoystickUp();
-        EXPECT_EQ(system.GetSelectedSettingIndex(), 3);
+        EXPECT_EQ(system.GetSelectedSettingIndex(), 4);
     }
 
     TEST(SystemSettingsStatesTest, FormatsValuesAndLimits)
@@ -55,6 +59,8 @@ namespace M27::SystemSettingsStatesTests
         EXPECT_EQ(SystemSettings::FormatValue(2, 0), "Off");
         EXPECT_EQ(SystemSettings::FormatValue(3, 1), "On");
         EXPECT_EQ(SystemSettings::FormatValue(3, 0), "Off");
+        EXPECT_EQ(SystemSettings::FormatValue(4, 1), "On");
+        EXPECT_EQ(SystemSettings::FormatValue(4, 0), "Off");
 
         StatesFixture fixture;
         fixture.GoToSystemSettings();
@@ -188,6 +194,7 @@ namespace M27::SystemSettingsStatesTests
         StatesFixture fixture;
         fixture.GoToSystemSettings();
         fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickUp();
         fixture.states.OnJoystickButtonPressed();
         auto& system = fixture.states.GetSystemSettingsStates();
         ASSERT_EQ(system.GetEditSettingIndex(), 3);
@@ -208,6 +215,31 @@ namespace M27::SystemSettingsStatesTests
         EXPECT_EQ(fixture.commands.setSoundEnabledCalls, 2);
     }
 
+    TEST(SystemSettingsStatesTest, LcdBacklightTogglesAndFormats)
+    {
+        StatesFixture fixture;
+        fixture.GoToSystemSettings();
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickButtonPressed();
+        auto& system = fixture.states.GetSystemSettingsStates();
+        ASSERT_EQ(system.GetEditSettingIndex(), 4);
+        EXPECT_EQ(system.GetEditValue(), 1);
+        EXPECT_EQ(system.FormatEditValue(), "On");
+        EXPECT_EQ(system.FormatEditLimit(), "(Off/On)");
+
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(system.GetEditValue(), 1);
+        fixture.states.OnJoystickDown();
+        EXPECT_EQ(system.GetEditValue(), 0);
+        EXPECT_FALSE(fixture.commands.lcdBacklightEnabled);
+        EXPECT_EQ(fixture.commands.setLcdBacklightEnabledCalls, 1);
+        EXPECT_EQ(fixture.commands.playBuzzerPreviewCalls, 0);
+
+        fixture.states.OnJoystickUp();
+        EXPECT_TRUE(fixture.commands.lcdBacklightEnabled);
+        EXPECT_EQ(fixture.commands.setLcdBacklightEnabledCalls, 2);
+    }
+
     TEST(SystemSettingsStatesTest, HoldingUpRepeatsSelectionMove)
     {
         StatesFixture fixture;
@@ -216,14 +248,14 @@ namespace M27::SystemSettingsStatesTests
         fixture.states.OnJoystickUp();
         EXPECT_EQ(
             fixture.states.GetSystemSettingsStates().GetSelectedSettingIndex(),
-            3);
+            4);
         fixture.time.Advance(milliseconds(499));
         EXPECT_FALSE(fixture.states.OnTimePassed());
         fixture.time.Advance(milliseconds(1));
         EXPECT_TRUE(fixture.states.OnTimePassed());
         EXPECT_EQ(
             fixture.states.GetSystemSettingsStates().GetSelectedSettingIndex(),
-            2);
+            3);
 
         fixture.states.OnJoystickCentered();
         fixture.time.Advance(milliseconds(500));

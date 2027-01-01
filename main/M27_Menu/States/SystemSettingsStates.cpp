@@ -71,6 +71,9 @@ namespace M27::States
         case ESetting::SoundEnabled:
             return "Sound Enabled";
 
+        case ESetting::LcdBacklight:
+            return "Lcd Backlight";
+
         default:
             return "?";
         }
@@ -97,6 +100,10 @@ namespace M27::States
 
         case ESetting::SoundEnabled:
             return _applicationCommandsResolver().GetSoundEnabled() ? 1U : 0U;
+
+        case ESetting::LcdBacklight:
+            return _applicationCommandsResolver().GetLcdBacklightEnabled()
+                ? 1U : 0U;
 
         default:
             return GetMinimum(index);
@@ -152,6 +159,9 @@ namespace M27::States
         case ESetting::SoundEnabled:
             return 1;
 
+        case ESetting::LcdBacklight:
+            return 1;
+
         default:
             return 0;
         }
@@ -172,6 +182,9 @@ namespace M27::States
             return 5;
 
         case ESetting::SoundEnabled:
+            return 1;
+
+        case ESetting::LcdBacklight:
             return 1;
 
         default:
@@ -208,6 +221,7 @@ namespace M27::States
                 : std::to_string(value) + "%";
 
         case ESetting::SoundEnabled:
+        case ESetting::LcdBacklight:
             return (value == 0U) ? std::string("Off") : std::string("On");
 
         default:
@@ -234,6 +248,7 @@ namespace M27::States
             return "(0..50%)";
 
         case ESetting::SoundEnabled:
+        case ESetting::LcdBacklight:
             return "(Off/On)";
 
         default:
@@ -265,6 +280,11 @@ namespace M27::States
 
         case ESetting::SoundEnabled:
             _applicationCommandsResolver().SetSoundEnabled(value != 0U);
+            break;
+
+        case ESetting::LcdBacklight:
+            _applicationCommandsResolver().SetLcdBacklightEnabled(
+                value != 0U);
             break;
 
         default:
