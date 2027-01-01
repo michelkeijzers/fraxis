@@ -86,7 +86,5 @@ namespace M60::PassiveBuzzer
         M80::PwmService::IPwmService& _pwmService;
 
         M81::RtosTask::IRtosTask* _rtosTask;
-
-        bool _initialized;
     };
 }

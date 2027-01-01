@@ -91,6 +91,14 @@ namespace M20
 
         virtual void SetBuzzerVolume(uint8_t volume) = 0;
 
+        [[nodiscard]] virtual bool GetSoundEnabled() const = 0;
+
+        virtual void SetSoundEnabled(bool enabled) = 0;
+
+        [[nodiscard]] virtual bool GetLcdBacklightEnabled() const = 0;
+
+        virtual void SetLcdBacklightEnabled(bool enabled) = 0;
+
         virtual void PlayBuzzerPreview(uint8_t volume) = 0;
 
         virtual void StopBuzzerPreview() = 0;

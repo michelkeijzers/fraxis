@@ -70,6 +70,62 @@ namespace M20::Applications
                                                                  line);
     }
 
+    void Send::ClearScreen()
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004ClearScreen();
+    }
+
+    void Send::ReturnHome()
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004ReturnHome();
+    }
+
+    void Send::DisplayEnabled(bool enabled)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004DisplayEnabled(
+            enabled);
+    }
+
+    void Send::BacklightEnabled(bool enabled)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004BacklightEnabled(
+            enabled);
+    }
+
+    void Send::CursorPosition(uint8_t row, uint8_t column)
+    {
+        _assert.IsBetween(M30::Types::ETaskId::ApplicationsTask,
+                          row,
+                          0,
+                          M40::I2c::Lcd2004DomainModelConstants::NUMBER_OF_LINES,
+                          "Cursor row must be between 0 and 3");
+        _assert.IsBetween(M30::Types::ETaskId::ApplicationsTask,
+                          column,
+                          0,
+                          M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH,
+                          "Cursor column must be between 0 and 19");
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004CursorPosition(
+            row, column);
+    }
+
+    void Send::CursorEnabled(bool enabled)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetI2cOutputQueueWriter().SendLcd2004CursorEnabled(
+            enabled);
+    }
+
     void Send::Tm1637Enable(M30::Types::ETm1637Id tm1637Id, bool on)
     {
         _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,

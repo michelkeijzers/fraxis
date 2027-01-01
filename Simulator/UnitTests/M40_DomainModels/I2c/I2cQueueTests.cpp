@@ -368,6 +368,59 @@ namespace M40::I2cQueueTests
         EXPECT_EQ(fixture.lcdDeviceModel.lastLine, line);
     }
 
+    TEST(I2cOutputQueueReaderTest, HandlesLcdControlMessages)
+    {
+        ReaderFixture fixture;
+
+        fixture.rtosQueue.message = {};
+        fixture.rtosQueue.message.type =
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004ClearScreen;
+        fixture.rtosQueue.hasMessage = true;
+        EXPECT_TRUE(fixture.reader->HandleMessage());
+        EXPECT_EQ(fixture.lcdDeviceModel.clearScreenCalls, 1);
+
+        fixture.rtosQueue.message = {};
+        fixture.rtosQueue.message.type =
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004ReturnHome;
+        fixture.rtosQueue.hasMessage = true;
+        EXPECT_TRUE(fixture.reader->HandleMessage());
+        EXPECT_EQ(fixture.lcdDeviceModel.returnHomeCalls, 1);
+
+        fixture.rtosQueue.message = {};
+        fixture.rtosQueue.message.type =
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004DisplayEnabled;
+        fixture.rtosQueue.message.lcd2004DisplayEnabled.enabled = false;
+        fixture.rtosQueue.hasMessage = true;
+        EXPECT_TRUE(fixture.reader->HandleMessage());
+        EXPECT_FALSE(fixture.lcdDeviceModel.displayEnabled);
+
+        fixture.rtosQueue.message = {};
+        fixture.rtosQueue.message.type =
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled;
+        fixture.rtosQueue.message.lcd2004BacklightEnabled.enabled = false;
+        fixture.rtosQueue.hasMessage = true;
+        EXPECT_TRUE(fixture.reader->HandleMessage());
+        EXPECT_FALSE(fixture.lcdDeviceModel.backlightEnabled);
+
+        fixture.rtosQueue.message = {};
+        fixture.rtosQueue.message.type =
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CursorPosition;
+        fixture.rtosQueue.message.lcd2004CursorPosition.row = 2;
+        fixture.rtosQueue.message.lcd2004CursorPosition.column = 7;
+        fixture.rtosQueue.hasMessage = true;
+        EXPECT_TRUE(fixture.reader->HandleMessage());
+        EXPECT_EQ(fixture.lcdDeviceModel.cursorRow, 2);
+        EXPECT_EQ(fixture.lcdDeviceModel.cursorColumn, 7);
+
+        fixture.rtosQueue.message = {};
+        fixture.rtosQueue.message.type =
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CursorEnabled;
+        fixture.rtosQueue.message.lcd2004CursorEnabled.enabled = true;
+        fixture.rtosQueue.hasMessage = true;
+        EXPECT_TRUE(fixture.reader->HandleMessage());
+        EXPECT_TRUE(fixture.lcdDeviceModel.cursorEnabled);
+    }
+
     TEST(I2cOutputQueueReaderTest, FailsOnUnknownMessageType)
     {
         ReaderFixture fixture;

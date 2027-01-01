@@ -218,7 +218,7 @@
     <ClCompile Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.cpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\main\M27_Menu\States\GeneralSettingsStates.cpp">
+    <ClCompile Include="..\..\main\M27_Menu\States\SystemSettingsStates.cpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClCompile>
     <ClCompile Include="..\..\main\M27_Menu\States\HighscoresStates.cpp">
@@ -866,7 +866,7 @@
     <ClInclude Include="..\..\main\M27_Menu\States\ApplicationSelectionStates.hpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\main\M27_Menu\States\GeneralSettingsStates.hpp">
+    <ClInclude Include="..\..\main\M27_Menu\States\SystemSettingsStates.hpp">
       <Filter>main\M27_Menu\States</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M27_Menu\States\HighscoresStates.hpp">

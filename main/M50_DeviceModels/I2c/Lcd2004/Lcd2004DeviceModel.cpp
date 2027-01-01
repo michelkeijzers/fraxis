@@ -24,11 +24,18 @@ namespace M50::I2c
         _cursorPositionX(0),
         _cursorPositionY(0),
         _cursorEnabled(false),
+        _displayEnabled(true),
+        _backlightEnabled(true),
+        _isClearScreenDirty(false),
+        _isReturnHomeDirty(false),
+        _isDisplayEnabledDirty(false),
+        _isBacklightEnabledDirty(false),
+        _isCursorPositionDirty(false),
+        _isCursorEnabledDirty(false),
         _isPredefinedCharacter({}),
         _customCharacterData({}),
         _predefinedCharacterIndices({}),
         _isCharacterDirty({}),
-        _isCursorDirty(false),
         _containerUtilities(containerUtilities)
     {
         for (uint8_t lineIndex = 0; lineIndex < 4; lineIndex++)
@@ -51,6 +58,187 @@ namespace M50::I2c
     void Lcd2004DeviceModel::Initialize()
     {
         MarkInitialized();
+    }
+
+    void Lcd2004DeviceModel::ClearScreen()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        const std::string blankLine(
+            M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
+        for (uint8_t lineIndex = 0;
+            lineIndex < M40::I2c::Lcd2004DomainModelConstants::NUMBER_OF_LINES;
+            ++lineIndex)
+        {
+            _previousLines[lineIndex] = blankLine;
+            _lines[lineIndex] = blankLine;
+        }
+        _cursorPositionX = 0;
+        _cursorPositionY = 0;
+        _isCursorPositionDirty = false;
+        _isReturnHomeDirty = false;
+        _isClearScreenDirty = true;
+        MarkDirty();
+    }
+
+    bool Lcd2004DeviceModel::IsClearScreenDirty() const
+    {
+        return _isClearScreenDirty;
+    }
+
+    void Lcd2004DeviceModel::ClearClearScreenDirty()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        _isClearScreenDirty = false;
+        ClearDirtyIfNoPendingUpdates();
+    }
+
+    void Lcd2004DeviceModel::ReturnHome()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        _cursorPositionX = 0;
+        _cursorPositionY = 0;
+        _isCursorPositionDirty = false;
+        _isReturnHomeDirty = true;
+        MarkDirty();
+    }
+
+    bool Lcd2004DeviceModel::IsReturnHomeDirty() const
+    {
+        return _isReturnHomeDirty;
+    }
+
+    void Lcd2004DeviceModel::ClearReturnHomeDirty()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        _isReturnHomeDirty = false;
+        ClearDirtyIfNoPendingUpdates();
+    }
+
+    bool Lcd2004DeviceModel::IsDisplayEnabled() const
+    {
+        return _displayEnabled;
+    }
+
+    void Lcd2004DeviceModel::SetDisplayEnabled(bool enabled)
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        if (_displayEnabled != enabled)
+        {
+            _displayEnabled = enabled;
+            _isDisplayEnabledDirty = true;
+            MarkDirty();
+        }
+    }
+
+    bool Lcd2004DeviceModel::IsDisplayEnabledDirty() const
+    {
+        return _isDisplayEnabledDirty;
+    }
+
+    void Lcd2004DeviceModel::ClearDisplayEnabledDirty()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        _isDisplayEnabledDirty = false;
+        ClearDirtyIfNoPendingUpdates();
+    }
+
+    bool Lcd2004DeviceModel::IsBacklightEnabled() const
+    {
+        return _backlightEnabled;
+    }
+
+    void Lcd2004DeviceModel::SetBacklightEnabled(bool enabled)
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        if (_backlightEnabled != enabled)
+        {
+            _backlightEnabled = enabled;
+            _isBacklightEnabledDirty = true;
+            MarkDirty();
+        }
+    }
+
+    bool Lcd2004DeviceModel::IsBacklightEnabledDirty() const
+    {
+        return _isBacklightEnabledDirty;
+    }
+
+    void Lcd2004DeviceModel::ClearBacklightEnabledDirty()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        _isBacklightEnabledDirty = false;
+        ClearDirtyIfNoPendingUpdates();
+    }
+
+    uint8_t Lcd2004DeviceModel::GetCursorRow() const
+    {
+        return _cursorPositionY;
+    }
+
+    uint8_t Lcd2004DeviceModel::GetCursorColumn() const
+    {
+        return _cursorPositionX;
+    }
+
+    void Lcd2004DeviceModel::SetCursorPosition(uint8_t row, uint8_t column)
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        GetAssert().IsBetween(
+            M30::Types::ETaskId::I2cTask,
+            row,
+            0,
+            M40::I2c::Lcd2004DomainModelConstants::NUMBER_OF_LINES,
+            "cursor row");
+        GetAssert().IsBetween(
+            M30::Types::ETaskId::I2cTask,
+            column,
+            0,
+            M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH,
+            "cursor column");
+        _cursorPositionY = row;
+        _cursorPositionX = column;
+        _isCursorPositionDirty = true;
+        MarkDirty();
+    }
+
+    bool Lcd2004DeviceModel::IsCursorPositionDirty() const
+    {
+        return _isCursorPositionDirty;
+    }
+
+    void Lcd2004DeviceModel::ClearCursorPositionDirty()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        _isCursorPositionDirty = false;
+        ClearDirtyIfNoPendingUpdates();
+    }
+
+    bool Lcd2004DeviceModel::IsCursorEnabled() const
+    {
+        return _cursorEnabled;
+    }
+
+    void Lcd2004DeviceModel::SetCursorEnabled(bool enabled)
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        if (_cursorEnabled != enabled)
+        {
+            _cursorEnabled = enabled;
+            _isCursorEnabledDirty = true;
+            MarkDirty();
+        }
+    }
+
+    bool Lcd2004DeviceModel::IsCursorEnabledDirty() const
+    {
+        return _isCursorEnabledDirty;
+    }
+
+    void Lcd2004DeviceModel::ClearCursorEnabledDirty()
+    {
+        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        _isCursorEnabledDirty = false;
+        ClearDirtyIfNoPendingUpdates();
     }
 
     bool Lcd2004DeviceModel::IsPredefinedCharacter(
@@ -137,17 +325,20 @@ namespace M50::I2c
     {
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _isCharacterDirty[slotIndex] = false;
+        ClearDirtyIfNoPendingUpdates();
     }
 
     bool Lcd2004DeviceModel::IsCursorDirty() const
     {
-        return _isCursorDirty;
+        return _isCursorPositionDirty || _isCursorEnabledDirty;
     }
 
     void Lcd2004DeviceModel::ClearCursorDirty()
     {
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
-        _isCursorDirty = false;
+        _isCursorPositionDirty = false;
+        _isCursorEnabledDirty = false;
+        ClearDirtyIfNoPendingUpdates();
     }
 
     int8_t Lcd2004DeviceModel::GetDirtyLineNumber() const
@@ -162,10 +353,28 @@ namespace M50::I2c
     {
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
         _previousLines[lineIndex] = _lines[lineIndex];
-        if (GetDirtyLineNumber() == -1)
+        ClearDirtyIfNoPendingUpdates();
+    }
+
+    void Lcd2004DeviceModel::ClearDirtyIfNoPendingUpdates()
+    {
+        if (_isClearScreenDirty || _isReturnHomeDirty ||
+            _isDisplayEnabledDirty || _isBacklightEnabledDirty ||
+            _isCursorPositionDirty || _isCursorEnabledDirty ||
+            (GetDirtyLineNumber() != -1))
         {
-            ClearDirty();
+            return;
         }
+        for (uint8_t slotIndex = 0;
+            slotIndex < M60::I2c::LCD2004_NUMBER_OF_CUSTOM_CHARACTERS;
+            ++slotIndex)
+        {
+            if (_isCharacterDirty[slotIndex])
+            {
+                return;
+            }
+        }
+        ClearDirty();
     }
 
     bool Lcd2004DeviceModel::PerCharacterStrategy(

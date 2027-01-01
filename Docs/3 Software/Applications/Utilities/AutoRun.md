@@ -42,7 +42,20 @@ Operates fully autonomously without needing joystick inputs, button presses, or 
 
 ## SETTINGS
 
-AutoRun does not feature configurable settings.
+| Setting | Values | Description |
+| --- | --- | --- |
+| Speed | 0.5-10.0 (step 0.5) | Simulation speed. |
+| Demo Mode | Random, Sequenced, Clock | Pixel pattern mode. |
+| Show Clock | Off, On | Show the time on the central display. |
+| Sound Enabled | Off, On | Per-preset sound switch, reserved for future audio output such as I2S. |
+| Volume | 0-200% (step 10%) | Volume factor as percentage of the system volume. Reserved for future audio output. |
+| Brightness | 0-200% (step 10%) | Brightness factor as percentage of the system 7-segment and LED brightness. |
+
+AutoRun does not send brightness itself. `ApplicationsManager` applies the
+effective brightness from the system settings and the AutoRun `Brightness`
+factor. 0% is off, 100% uses the system value and 200% doubles it up to the
+hardware maximum. AutoRun currently makes no sound, but its `Sound Enabled` and
+`Volume` factors are stored in every preset.
 
 ## HARDWARE OUTPUT SPECIFICATION
 

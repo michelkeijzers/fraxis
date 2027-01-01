@@ -90,9 +90,6 @@ namespace M21::Pong
         _elapsedMs(0),
         _remainingSeconds(0),
         _paddleSize(2),
-        _sound(true),
-        _volumePercentage(
-            M30::Types::PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE),
         _toneTicksRemaining(0),
         _gameOver(false),
         _winner(0),
@@ -132,10 +129,6 @@ namespace M21::Pong
 
     bool Pong::IsGameOver() const { return _gameOver; }
 
-    bool Pong::IsSoundEnabled() const { return _sound; }
-
-    uint8_t Pong::GetVolumePercentage() const { return _volumePercentage; }
-
     void Pong::ApplySettings()
     {
         auto& repository = GetHighscoresRepository();
@@ -146,9 +139,9 @@ namespace M21::Pong
         _maxScore = 11;
         _maxLives = 0;
         _timedSeconds = 0;
-        _sound = true;
-        _volumePercentage =
-            M30::Types::PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE;
+        SetSoundEnabled(true);
+        SetVolumeFactorPercentage(100);
+        SetBrightnessFactorPercentage(100);
 
         if (const auto value =
                 repository.GetSetting(applicationId, "Target Score");
@@ -189,17 +182,24 @@ namespace M21::Pong
             _paddleSize = static_cast<uint8_t>(sizeIndex + 1);
         }
         if (const auto value =
-                repository.GetSetting(applicationId, "Sound");
+                repository.GetSetting(applicationId, "Sound Enabled");
             value.has_value())
         {
-            _sound = value->GetBool();
+            SetSoundEnabled(value->GetBool());
         }
         if (const auto value =
                 repository.GetSetting(applicationId, "Volume");
             value.has_value())
         {
-            _volumePercentage =
-                static_cast<uint8_t>(value->GetEnumValue());
+            SetVolumeFactorPercentage(static_cast<uint8_t>(
+                std::clamp<int32_t>(value->GetInt(), 0, 200)));
+        }
+        if (const auto value =
+                repository.GetSetting(applicationId, "Brightness");
+            value.has_value())
+        {
+            SetBrightnessFactorPercentage(static_cast<uint8_t>(
+                std::clamp<int32_t>(value->GetInt(), 0, 200)));
         }
         _moveInterval = InitialMoveInterval(_ballSpeedIndex);
     }
@@ -348,13 +348,12 @@ namespace M21::Pong
 
     void Pong::PlayTone(uint32_t frequency)
     {
-        if (!_sound)
+        if (!IsSoundEnabled())
         {
             return;
         }
         using enum M30::Types::EPassiveBuzzerId;
         Send& send = GetSend();
-        send.BuzzerDutyCycle(SystemPassiveBuzzer, _volumePercentage);
         send.BuzzerFrequency(SystemPassiveBuzzer, frequency);
         send.BuzzerPlay(SystemPassiveBuzzer);
         if (_toneTicksRemaining == 0U)

@@ -4,6 +4,7 @@
 
 #include <gtest/gtest.h>
 #include "ApplicationsTestSupport.hpp"
+#include "../../../main/M00_System/DeviceSettings.hpp"
 #include "../../../main/M30_Messages/Types.hpp"
 #include <chrono>
 #include <string>
@@ -337,15 +338,19 @@ namespace M20::ApplicationsManagerTests
             M20::Applications::IApplication::EState::Running);
         EXPECT_FALSE(fixture.manager.IsPaused());
         EXPECT_FALSE(fixture.manager.IsMenuApplicationActive());
-        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 4U);
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 6U);
         EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[0].type ==
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[1].type ==
             M30::I2c::I2cOutputQueue::Message::EType::Lcd2004Line);
         EXPECT_EQ(
             std::string(
-                fixture.sendFixture.i2cOutputMessages.sent[0]
+                fixture.sendFixture.i2cOutputMessages.sent[1]
                     .lcd2004Line.content.data())
                 .substr(0, 4),
             "Pong");
+        EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[5].type ==
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled);
 
         fixture.manager.StartApplication(
             M20::Applications::EApplicationId::AutoRun);
@@ -354,7 +359,7 @@ namespace M20::ApplicationsManagerTests
         ASSERT_NE(autoRun, nullptr);
         EXPECT_TRUE(autoRun->GetState() ==
             M20::Applications::IApplication::EState::Running);
-        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 8U);
+        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 11U);
 
         fixture.manager.StopApplication(
             M20::Applications::EApplicationId::AutoRun);
@@ -362,9 +367,9 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(fixture.manager.GetActiveApplication(), nullptr);
         EXPECT_FALSE(fixture.manager.IsPaused());
         EXPECT_EQ(fixture.menu.startCalls, 0);
-        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 18U);
-        EXPECT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 15U);
-        EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 2259U);
+        EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 22U);
+        EXPECT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 24U);
+        EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 2262U);
     }
 
     TEST(ApplicationsManagerTest, SetActiveApplicationToMenuMakesMenuActive)
@@ -401,6 +406,10 @@ namespace M20::ApplicationsManagerTests
             fixture.nvsSettings.GetLedStripsBrightness();
         nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] =
             fixture.nvsSettings.GetBuzzerVolume();
+        nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] =
+            fixture.nvsSettings.GetSoundEnabled() ? 1U : 0U;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] =
+            fixture.nvsSettings.GetLcdBacklightEnabled() ? 1U : 0U;
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] =
             fixture.nvsSettings.GetLastSelectedApplicationIndex();
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] =
@@ -426,20 +435,27 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(nvs.writeBlobCalls, 0);
     }
 
-    TEST(ApplicationsManagerTest, GeneralSettingsSettersStoreAndApply)
+    TEST(ApplicationsManagerTest, SystemSettingsSettersStoreAndApply)
     {
         ApplicationsTestFixture fixture;
 
         fixture.manager.Set7SegmentsBrightness(3);
         EXPECT_EQ(fixture.manager.Get7SegmentsBrightness(), 3);
         EXPECT_EQ(fixture.nvsSettings.Get7SegmentsBrightness(), 3);
-        ASSERT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 1U);
-        const auto& brightness =
-            fixture.sendFixture.sevenSegmentsMessages.sent[0];
-        EXPECT_TRUE(brightness.type ==
-            M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::
-                EType::Tm1637Brightness);
-        EXPECT_EQ(brightness.tm1637Brightness.brightness, 3);
+        ASSERT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 3U);
+        for (uint8_t index = 0;
+             index < static_cast<uint8_t>(M30::Types::ETm1637Id::Last);
+             ++index)
+        {
+            const auto& brightness =
+                fixture.sendFixture.sevenSegmentsMessages.sent[index];
+            EXPECT_TRUE(brightness.type ==
+                M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::
+                    EType::Tm1637Brightness);
+            EXPECT_EQ(brightness.tm1637Brightness.id,
+                static_cast<M30::Types::ETm1637Id>(index));
+            EXPECT_EQ(brightness.tm1637Brightness.brightness, 3);
+        }
 
         fixture.manager.SetLedStripsBrightness(45);
         EXPECT_EQ(fixture.manager.GetLedStripsBrightness(), 45);
@@ -460,6 +476,242 @@ namespace M20::ApplicationsManagerTests
             fixture.sendFixture.passiveBuzzerMessages.sent[0]
                 .setDutyCycle.dutyCyclePercentage,
             25);
+
+        fixture.manager.SetSoundEnabled(false);
+        EXPECT_FALSE(fixture.manager.GetSoundEnabled());
+        EXPECT_FALSE(fixture.nvsSettings.GetSoundEnabled());
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 2U);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[1]
+                .setDutyCycle.dutyCyclePercentage,
+            0);
+
+        fixture.manager.SetSoundEnabled(true);
+        EXPECT_TRUE(fixture.manager.GetSoundEnabled());
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 3U);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[2]
+                .setDutyCycle.dutyCyclePercentage,
+            25);
+
+        fixture.manager.SetLcdBacklightEnabled(false);
+        EXPECT_FALSE(fixture.manager.GetLcdBacklightEnabled());
+        EXPECT_FALSE(fixture.nvsSettings.GetLcdBacklightEnabled());
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 1U);
+        using I2cMessage = M30::I2c::I2cOutputQueue::Message;
+        EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[0].type ==
+            I2cMessage::EType::Lcd2004BacklightEnabled);
+        EXPECT_FALSE(fixture.sendFixture.i2cOutputMessages.sent[0]
+            .lcd2004BacklightEnabled.enabled);
+
+        fixture.manager.SetLcdBacklightEnabled(true);
+        EXPECT_TRUE(fixture.manager.GetLcdBacklightEnabled());
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 2U);
+        EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[1].type ==
+            I2cMessage::EType::Lcd2004BacklightEnabled);
+        EXPECT_TRUE(fixture.sendFixture.i2cOutputMessages.sent[1]
+            .lcd2004BacklightEnabled.enabled);
+    }
+
+    TEST(ApplicationsManagerTest, ReadNvsSettingsLoadsAndAppliesAllSystemSettings)
+    {
+        ApplicationsTestFixture fixture;
+        using NvsSettings = M20::Nvs::NvsSettings;
+        fixture.nvsService.uint8Values[
+            NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY] = 4;
+        fixture.nvsService.uint8Values[
+            NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 35;
+        fixture.nvsService.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 30;
+        fixture.nvsService.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 0;
+
+        fixture.manager.ReadNvsSettings();
+
+        EXPECT_EQ(fixture.manager.Get7SegmentsBrightness(), 4);
+        EXPECT_EQ(fixture.manager.GetLedStripsBrightness(), 35);
+        EXPECT_EQ(fixture.manager.GetBuzzerVolume(), 30);
+        EXPECT_TRUE(fixture.manager.GetSoundEnabled());
+        EXPECT_FALSE(fixture.manager.GetLcdBacklightEnabled());
+
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 1U);
+        const auto& backlight =
+            fixture.sendFixture.i2cOutputMessages.sent[0];
+        EXPECT_TRUE(backlight.type ==
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_FALSE(backlight.lcd2004BacklightEnabled.enabled);
+
+        const auto& sevenMessages =
+            fixture.sendFixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(sevenMessages.size(), 3U);
+        for (uint8_t index = 0;
+             index < static_cast<uint8_t>(M30::Types::ETm1637Id::Last);
+             ++index)
+        {
+            EXPECT_TRUE(sevenMessages[index].type ==
+                M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message::
+                    EType::Tm1637Brightness);
+            EXPECT_EQ(sevenMessages[index].tm1637Brightness.id,
+                static_cast<M30::Types::ETm1637Id>(index));
+            EXPECT_EQ(sevenMessages[index].tm1637Brightness.brightness, 4);
+        }
+
+        ASSERT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.ledStripsMessages.sent[0].brightness.percentage,
+            35);
+
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 1U);
+        const auto& buzzer =
+            fixture.sendFixture.passiveBuzzerMessages.sent[0];
+        EXPECT_TRUE(buzzer.type ==
+            M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::SetDutyCycle);
+        EXPECT_EQ(buzzer.setDutyCycle.dutyCyclePercentage, 30);
+    }
+
+    TEST(ApplicationsManagerTest, ReadNvsSettingsWithSoundDisabledSendsZeroDuty)
+    {
+        ApplicationsTestFixture fixture;
+        using NvsSettings = M20::Nvs::NvsSettings;
+        fixture.nvsService.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 30;
+        fixture.nvsService.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 0;
+
+        fixture.manager.ReadNvsSettings();
+
+        EXPECT_FALSE(fixture.manager.GetSoundEnabled());
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[0]
+                .setDutyCycle.dutyCyclePercentage,
+            0);
+    }
+
+    TEST(ApplicationsManagerTest, ActiveApplicationFactorsScaleSystemSettings)
+    {
+        ApplicationsTestFixture fixture;
+        SpyApplication application{
+            fixture.sendFixture.send,
+            fixture.sendFixture.randomService,
+            fixture.sendFixture.strings };
+        fixture.manager.Set7SegmentsBrightness(6);
+        fixture.manager.SetLedStripsBrightness(80);
+        fixture.manager.SetBuzzerVolume(30);
+        fixture.sendFixture.sevenSegmentsMessages.Clear();
+        fixture.sendFixture.ledStripsMessages.Clear();
+        fixture.sendFixture.passiveBuzzerMessages.Clear();
+
+        application.SetOutputFactors(150, 50, true);
+        fixture.manager.SetActiveApplication(application);
+
+        const auto& seven = fixture.sendFixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(seven.size(), 3U);
+        for (const auto& message : seven)
+        {
+            EXPECT_EQ(message.tm1637Brightness.brightness, 3);
+        }
+        ASSERT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.ledStripsMessages.sent[0].brightness.percentage,
+            40);
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[0]
+                .setDutyCycle.dutyCyclePercentage,
+            45);
+
+        application.SetOutputFactors(200, 200, true);
+        fixture.manager.ResumeApplication();
+
+        const auto& sevenClamped =
+            fixture.sendFixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(sevenClamped.size(), 6U);
+        EXPECT_EQ(sevenClamped[5].tm1637Brightness.brightness, 7);
+        EXPECT_EQ(
+            fixture.sendFixture.ledStripsMessages.sent[1].brightness.percentage,
+            100);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[1]
+                .setDutyCycle.dutyCyclePercentage,
+            50);
+
+        application.SetOutputFactors(100, 100, false);
+        fixture.manager.ResumeApplication();
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[2]
+                .setDutyCycle.dutyCyclePercentage,
+            0);
+
+        application.SetOutputFactors(100, 100, true);
+        fixture.manager.SetSoundEnabled(false);
+        EXPECT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent[3]
+                .setDutyCycle.dutyCyclePercentage,
+            0);
+
+        const size_t ledMessagesBeforeStop =
+            fixture.sendFixture.ledStripsMessages.sent.size();
+        fixture.manager.StopApplication(
+            M20::Applications::EApplicationId::Pong);
+        const auto& ledMessages =
+            fixture.sendFixture.ledStripsMessages.sent;
+        ASSERT_GT(ledMessages.size(), ledMessagesBeforeStop);
+        using LedStripsMessage = M30::LedStrips::LedStripsQueue::Message;
+        bool restoredSystemBrightness = false;
+        for (size_t index = ledMessagesBeforeStop;
+             index < ledMessages.size();
+             ++index)
+        {
+            if ((ledMessages[index].type ==
+                    LedStripsMessage::EType::Brightness) &&
+                (ledMessages[index].brightness.percentage == 80))
+            {
+                restoredSystemBrightness = true;
+            }
+        }
+        EXPECT_TRUE(restoredSystemBrightness);
+    }
+
+    TEST(ApplicationsManagerTest, ReadNvsSettingsWithMissingKeysAppliesDefaults)
+    {
+        ApplicationsTestFixture fixture;
+
+        fixture.manager.ReadNvsSettings();
+
+        EXPECT_EQ(fixture.manager.Get7SegmentsBrightness(),
+            M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(fixture.manager.GetLedStripsBrightness(),
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(fixture.manager.GetBuzzerVolume(),
+            M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
+        EXPECT_TRUE(fixture.manager.GetLcdBacklightEnabled());
+
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 1U);
+        const auto& backlight =
+            fixture.sendFixture.i2cOutputMessages.sent[0];
+        EXPECT_TRUE(backlight.type ==
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_TRUE(backlight.lcd2004BacklightEnabled.enabled);
+
+        const auto& sevenMessages =
+            fixture.sendFixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(sevenMessages.size(), 3U);
+        for (const auto& message : sevenMessages)
+        {
+            EXPECT_EQ(message.tm1637Brightness.brightness,
+                M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        }
+        ASSERT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1U);
+        EXPECT_EQ(
+            fixture.sendFixture.ledStripsMessages.sent[0].brightness.percentage,
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 1U);
+        EXPECT_EQ(fixture.sendFixture.passiveBuzzerMessages.sent[0]
+            .setDutyCycle.dutyCyclePercentage,
+            M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
     }
 
     TEST(ApplicationsManagerTest, BuzzerVolumeIsClampedToFifty)

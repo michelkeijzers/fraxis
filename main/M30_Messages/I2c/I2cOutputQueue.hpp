@@ -46,7 +46,13 @@ namespace M30::I2c
                 Led,
                 Lcd2004PredefinedCharacter,
                 Lcd2004CustomCharacter,
-                Lcd2004Line
+                Lcd2004Line,
+                Lcd2004ClearScreen,
+                Lcd2004ReturnHome,
+                Lcd2004DisplayEnabled,
+                Lcd2004BacklightEnabled,
+                Lcd2004CursorPosition,
+                Lcd2004CursorEnabled
             };
 
             EType type = EType::Led;
@@ -80,6 +86,35 @@ namespace M30::I2c
                     std::array<
                         char, M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH + 1> content = {};
                 } lcd2004Line;
+
+                struct
+                {
+                } lcd2004ClearScreen;
+
+                struct
+                {
+                } lcd2004ReturnHome;
+
+                struct
+                {
+                    bool enabled = false;
+                } lcd2004DisplayEnabled;
+
+                struct
+                {
+                    bool enabled = false;
+                } lcd2004BacklightEnabled;
+
+                struct
+                {
+                    uint8_t row = 0;
+                    uint8_t column = 0;
+                } lcd2004CursorPosition;
+
+                struct
+                {
+                    bool enabled = false;
+                } lcd2004CursorEnabled;
             };
         };
 

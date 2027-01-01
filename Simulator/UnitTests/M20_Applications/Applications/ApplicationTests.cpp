@@ -76,6 +76,9 @@ namespace M20::ApplicationsTests
         EXPECT_EQ(application.GetLastStartTime(), 0U);
         EXPECT_EQ(&application.GetSend(), &fixture.send);
         EXPECT_EQ(&application.GetRandom(), &fixture.randomService);
+        EXPECT_EQ(application.GetVolumeFactorPercentage(), 100);
+        EXPECT_EQ(application.GetBrightnessFactorPercentage(), 100);
+        EXPECT_TRUE(application.IsSoundEnabled());
     }
 
     TEST(ApplicationTest, SettersStoreFavoriteStartsAndStartTime)

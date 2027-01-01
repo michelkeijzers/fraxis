@@ -14,7 +14,7 @@ This design decision decides where to store global and application data (NVS or 
 
 THe following categories need to be stored:
 
-* Approximately 15 general system settings
+* Approximately 15 system settings
 * Dynamic application info such as favorite, last time used, number of times started. ALl other application info is static and lives in firmware (not SRAM or storage).
 
 All other data is stored on MicroSDCard, mainly because of the amount of applications (can be more than 500).
@@ -28,7 +28,7 @@ Namespace: GlobalSettings
 | Data                             | Key                | Type        | Size (bytes) | Comment  |
 | -------------------------------- | ------------------ | --------    | ------------ | -------- |
 | NVS Version                      | NvsVersion         | uint8_t     | 1            | Implemented, but not used yet. |
-| LCD Brightness                   | LcdBrightness      | uint8_t     | 1            | Not implemented, needs hardware change on LCD2004 |
+| LCD Brightness                   | LcdBrightness      | uint8_t     | 1            | Not implemented, brightness dimming needs a hardware change; use `lcd_backlight` for on/off |
 | TM1637's Brightness              | 7SegBrightness     | uint8_t     | 1            | Implemented |
 | Led Strips Brightness Percentage | LedStripsBright    | uint8_t     | 1            | Implemented
 | Speaker Volume                   | AmpVolume          | uint8_t     | 1            | 
@@ -41,19 +41,26 @@ Namespace: GlobalSettings
 | WiFi SSID                        | WiFiSsid           | char[33]    | 33           | 
 | WiFi Encrypted Password          | WiFiEncPassword    | uint8_t[64] | 64           | 
 | Passive Buzzer Volume            | buzzer_volume      | uint8_t     | 1            | PWM duty cycle percentage, 0..50, default 50; implemented |
+| Sound Enabled                    | sound_enabled      | uint8_t     | 1            | 0 = off, 1 = on, default 1; system and app sound master switch; implemented |
+| LCD Backlight                    | lcd_backlight      | uint8_t     | 1            | 0 = off, 1 = on, default 1; LCD2004 backlight; implemented |
 
 Bluetooth settings are removed. Bluetooth does not work well on the ESP32-S3.
 
-For storing approximately 15 general system settings.
+For storing approximately 15 system settings.
 All other data is stored on MicroSDCard, mainly because of the amount of applications (can be more than 500).
 
-See [General Settings Menu](GeneralSettingsMenu.md) for the menu in M27 that changes these settings.
+See [System Settings Menu](SystemSettingsMenu.md) for the menu in M27 that changes these settings.
 
 One key per setting.
 
 Settings are stored when the settings menu is left.
 
 There is no dirty flag but the values are read from NVS and if different, written.
+
+At start-up the system settings are read from NVS and applied to the hardware.
+This also applies the defaults when a key is missing. A change in the system
+settings menu applies to the device at once, scaled by the active application
+factors if an application is running.
 
 ### Static Applications Info
 

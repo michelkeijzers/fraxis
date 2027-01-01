@@ -172,6 +172,14 @@ namespace M20
 
         void SetBuzzerVolume(uint8_t volume) override;
 
+        [[nodiscard]] bool GetSoundEnabled() const override;
+
+        void SetSoundEnabled(bool enabled) override;
+
+        [[nodiscard]] bool GetLcdBacklightEnabled() const override;
+
+        void SetLcdBacklightEnabled(bool enabled) override;
+
         void PlayBuzzerPreview(uint8_t volume) override;
 
         void StopBuzzerPreview() override;
@@ -236,6 +244,10 @@ namespace M20
 
         void SyncNvsSettings() override;
 
+        /// @brief Reads the system settings from NVS and applies them to the
+        /// device.
+        void ReadNvsSettings();
+
         M20::Nvs::NvsApplicationsInfo& GetNvsApplicationsInfo();
 
         void SyncNvsApplicationsInfo() override;
@@ -284,5 +296,15 @@ namespace M20
         void ClearLedStrips();
 
         void SyncIoDirectionsFromResolver();
+
+        void ApplySystemSettings();
+
+        void Apply7SegmentsBrightness();
+
+        void ApplyLedStripsBrightness();
+
+        void ApplyBuzzerVolume();
+
+        void ApplyLcdBacklight();
     };
 } // namespace M20

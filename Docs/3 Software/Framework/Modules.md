@@ -51,4 +51,5 @@ Comments:
 - [Permanent Storage](PermanentStorage.md)
 - [UART PROTOCOL](UartProtocol.md)
 - [SIMULATOR](Simulator.md)
+- [LCD2004](../SoftwareModules/Lcd2004.md)
 - [Project Sizes](../../4%20ProjectAdministration/ProjectHistory.md)

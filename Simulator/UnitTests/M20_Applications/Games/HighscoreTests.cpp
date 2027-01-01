@@ -610,7 +610,7 @@ namespace M20::GamesTests
         }
         pong.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
         auto& autoRun = repository.EditPresets(EApplicationId::AutoRun);
-        autoRun.GetPreset(2).GetSettings().GetValue("Brightness")->SetInt(75);
+        autoRun.GetPreset(2).GetSettings().GetValue("Speed")->SetFloat(2.5F);
 
         // Store two applications right after each other. Pong writes 7 chunks,
         // so the AutoRun store arrives while Pong is still writing.
@@ -733,10 +733,10 @@ namespace M20::GamesTests
         const auto loadedAutoRun = reload(autoRunLoadFixture,
             EApplicationId::AutoRun, autoRunFile.data(), autoRunWritten);
         ASSERT_EQ(loadedAutoRun.GetCount(), 3U);
-        ASSERT_NE(loadedAutoRun.GetPreset(2).GetSettings().GetValue("Brightness"),
+        ASSERT_NE(loadedAutoRun.GetPreset(2).GetSettings().GetValue("Speed"),
             nullptr);
         EXPECT_EQ(loadedAutoRun.GetPreset(2).GetSettings()
-            .GetValue("Brightness")->GetInt(), 75);
+            .GetValue("Speed")->GetFloat(), 2.5F);
     }
 
     TEST(HighscoresRepositoryTest, WriteErrorRetriesAndThenWritesWholeFile)
@@ -823,7 +823,7 @@ namespace M20::GamesTests
         }
         pong.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
         repository.EditPresets(EApplicationId::AutoRun)
-            .GetPreset(2).GetSettings().GetValue("Brightness")->SetInt(75);
+            .GetPreset(2).GetSettings().GetValue("Speed")->SetFloat(2.5F);
 
         fixture.spiOutputMessages.Clear();
         repository.Store(EApplicationId::Pong);
@@ -889,9 +889,9 @@ namespace M20::GamesTests
             EApplicationId::AutoRun, autoRunFile.data(), autoRunWritten);
         ASSERT_EQ(loadedAutoRun.GetCount(), 3U);
         ASSERT_NE(loadedAutoRun.GetPreset(2).GetSettings()
-            .GetValue("Brightness"), nullptr);
+            .GetValue("Speed"), nullptr);
         EXPECT_EQ(loadedAutoRun.GetPreset(2).GetSettings()
-            .GetValue("Brightness")->GetInt(), 75);
+            .GetValue("Speed")->GetFloat(), 2.5F);
 
         SendFixture pongLoadFixture;
         const auto loadedPong = LoadPresetsFromFile(pongLoadFixture,
@@ -916,7 +916,7 @@ namespace M20::GamesTests
         }
         pong.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
         repository.EditPresets(EApplicationId::AutoRun)
-            .GetPreset(2).GetSettings().GetValue("Brightness")->SetInt(75);
+            .GetPreset(2).GetSettings().GetValue("Speed")->SetFloat(2.5F);
 
         fixture.spiOutputMessages.Clear();
         repository.Store(EApplicationId::Pong);
@@ -1013,9 +1013,9 @@ namespace M20::GamesTests
             EApplicationId::AutoRun, autoRunFile.data(), autoRunWritten);
         ASSERT_EQ(loadedAutoRun.GetCount(), 3U);
         ASSERT_NE(loadedAutoRun.GetPreset(2).GetSettings()
-            .GetValue("Brightness"), nullptr);
+            .GetValue("Speed"), nullptr);
         EXPECT_EQ(loadedAutoRun.GetPreset(2).GetSettings()
-            .GetValue("Brightness")->GetInt(), 75);
+            .GetValue("Speed")->GetFloat(), 2.5F);
     }
 
     TEST(HighscoresRepositoryTest, RequestLoadSendsReadCommand)

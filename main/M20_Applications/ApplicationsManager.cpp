@@ -57,6 +57,17 @@ namespace M20
                 return false;
             }
         }
+
+        uint8_t ScalePercentage(
+            uint8_t value,
+            uint8_t factorPercentage,
+            uint8_t maximum)
+        {
+            const uint32_t scaled =
+                (static_cast<uint32_t>(value) * factorPercentage + 50U) / 100U;
+            return static_cast<uint8_t>(
+                (scaled > maximum) ? maximum : scaled);
+        }
     }
 
     ApplicationsManager::ApplicationsManager(
@@ -314,6 +325,7 @@ namespace M20
         _activeApplication = &application;
         _activeApplication->SetInputManager(&_inputManager);
         _activeApplication->GetSend().SetQueueWriters(*_queueWriters);
+        ApplySystemSettings();
     }
 
     bool ApplicationsManager::IsPaused() const
@@ -339,6 +351,7 @@ namespace M20
         {
             _activeApplication->Resume();
         }
+        ApplySystemSettings();
     }
 
     void ApplicationsManager::StartApplication(
@@ -371,6 +384,7 @@ namespace M20
             _activeApplication->Start();
         }
 
+        ApplySystemSettings();
         _isPaused = false;
     }
 
@@ -463,6 +477,12 @@ namespace M20
             M40::LedStrips::LedStripsDomainModel::LED_MATRIX_SIZE);
     }
 
+    void ApplicationsManager::ReadNvsSettings()
+    {
+        _nvsSettings.Read();
+        ApplySystemSettings();
+    }
+
     void ApplicationsManager::SyncNvsSettings()
     {
         _nvsSettings.Sync();
@@ -481,12 +501,7 @@ namespace M20
     void ApplicationsManager::Set7SegmentsBrightness(uint8_t brightness)
     {
         _nvsSettings.Set7SegmentsBrightness(brightness);
-        if (_queueWriters != nullptr)
-        {
-            _queueWriters->GetSevenSegmentsDisplaysQueueWriter()
-                .SendTm1637Brightness(
-                    M30::Types::ETm1637Id::CentralPanel, brightness);
-        }
+        Apply7SegmentsBrightness();
     }
 
     uint8_t ApplicationsManager::GetLedStripsBrightness() const
@@ -497,11 +512,7 @@ namespace M20
     void ApplicationsManager::SetLedStripsBrightness(uint8_t brightness)
     {
         _nvsSettings.SetLedStripsBrightness(brightness);
-        if (_queueWriters != nullptr)
-        {
-            _queueWriters->GetLedStripsQueueWriter()
-                .SendLedStripsBrightness(brightness);
-        }
+        ApplyLedStripsBrightness();
     }
 
     uint8_t ApplicationsManager::GetBuzzerVolume() const
@@ -512,11 +523,103 @@ namespace M20
     void ApplicationsManager::SetBuzzerVolume(uint8_t volume)
     {
         _nvsSettings.SetBuzzerVolume(volume);
+        ApplyBuzzerVolume();
+    }
+
+    bool ApplicationsManager::GetSoundEnabled() const
+    {
+        return _nvsSettings.GetSoundEnabled();
+    }
+
+    void ApplicationsManager::SetSoundEnabled(bool enabled)
+    {
+        _nvsSettings.SetSoundEnabled(enabled);
+        ApplyBuzzerVolume();
+    }
+
+    bool ApplicationsManager::GetLcdBacklightEnabled() const
+    {
+        return _nvsSettings.GetLcdBacklightEnabled();
+    }
+
+    void ApplicationsManager::SetLcdBacklightEnabled(bool enabled)
+    {
+        _nvsSettings.SetLcdBacklightEnabled(enabled);
+        ApplyLcdBacklight();
+    }
+
+    void ApplicationsManager::ApplySystemSettings()
+    {
+        Apply7SegmentsBrightness();
+        ApplyLedStripsBrightness();
+        ApplyBuzzerVolume();
+        ApplyLcdBacklight();
+    }
+
+    void ApplicationsManager::Apply7SegmentsBrightness()
+    {
+        if (_queueWriters == nullptr)
+        {
+            return;
+        }
+        auto& writer = _queueWriters->GetSevenSegmentsDisplaysQueueWriter();
+        const uint8_t factor = (_activeApplication != nullptr)
+            ? _activeApplication->GetBrightnessFactorPercentage()
+            : 100U;
+        const uint8_t brightness = ScalePercentage(
+            _nvsSettings.Get7SegmentsBrightness(), factor, 7U);
+        for (uint8_t index = 0;
+             index < static_cast<uint8_t>(M30::Types::ETm1637Id::Last);
+             ++index)
+        {
+            writer.SendTm1637Brightness(
+                static_cast<M30::Types::ETm1637Id>(index), brightness);
+        }
+    }
+
+    void ApplicationsManager::ApplyLedStripsBrightness()
+    {
         if (_queueWriters != nullptr)
         {
+            const uint8_t factor = (_activeApplication != nullptr)
+                ? _activeApplication->GetBrightnessFactorPercentage()
+                : 100U;
+            _queueWriters->GetLedStripsQueueWriter().SendLedStripsBrightness(
+                ScalePercentage(
+                    _nvsSettings.GetLedStripsBrightness(), factor, 100U));
+        }
+    }
+
+    void ApplicationsManager::ApplyBuzzerVolume()
+    {
+        if (_queueWriters != nullptr)
+        {
+            uint8_t dutyCycle = 0;
+            const bool soundEnabled = _nvsSettings.GetSoundEnabled() &&
+                ((_activeApplication == nullptr) ||
+                 _activeApplication->IsSoundEnabled());
+            if (soundEnabled)
+            {
+                const uint8_t factor = (_activeApplication != nullptr)
+                    ? _activeApplication->GetVolumeFactorPercentage()
+                    : 100U;
+                dutyCycle = ScalePercentage(
+                    _nvsSettings.GetBuzzerVolume(), factor,
+                    M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE);
+            }
             _queueWriters->GetPassiveBuzzerQueueWriter().SendDutyCycle(
                 M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer,
-                _nvsSettings.GetBuzzerVolume());
+                dutyCycle);
+        }
+    }
+
+    void ApplicationsManager::ApplyLcdBacklight()
+    {
+        if (_queueWriters != nullptr)
+        {
+            _queueWriters->GetI2cOutputQueueWriter()
+                .SendLcd2004BacklightEnabled(
+                    _nvsSettings.GetLcdBacklightEnabled());
         }
     }
 
@@ -529,6 +632,10 @@ namespace M20
         if (volume > M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE)
         {
             volume = M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE;
+        }
+        if (!_nvsSettings.GetSoundEnabled())
+        {
+            volume = 0;
         }
         auto& writer = _queueWriters->GetPassiveBuzzerQueueWriter();
         writer.SendFrequency(

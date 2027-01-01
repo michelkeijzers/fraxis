@@ -306,39 +306,39 @@ namespace M27::StatesTests
     {
         StatesFixture fixture;
         fixture.GoToTypeSelection();
-        ASSERT_FALSE(fixture.states.IsGeneralSettingsSelected());
+        ASSERT_FALSE(fixture.states.IsSystemSettingsSelected());
 
         fixture.states.OnJoystickUp();
-        EXPECT_TRUE(fixture.states.IsGeneralSettingsSelected());
+        EXPECT_TRUE(fixture.states.IsSystemSettingsSelected());
 
         fixture.states.OnJoystickUp();
-        EXPECT_FALSE(fixture.states.IsGeneralSettingsSelected());
+        EXPECT_FALSE(fixture.states.IsSystemSettingsSelected());
         EXPECT_TRUE(
             fixture.states.GetApplicationSelectionStates()
                 .GetSelectedApplicationType() ==
             M20::Applications::Application::EType::Utility);
 
         fixture.states.OnJoystickDown();
-        EXPECT_TRUE(fixture.states.IsGeneralSettingsSelected());
+        EXPECT_TRUE(fixture.states.IsSystemSettingsSelected());
 
         fixture.states.OnJoystickDown();
-        EXPECT_FALSE(fixture.states.IsGeneralSettingsSelected());
+        EXPECT_FALSE(fixture.states.IsSystemSettingsSelected());
         EXPECT_TRUE(
             fixture.states.GetApplicationSelectionStates()
                 .GetSelectedApplicationType() ==
             M20::Applications::Application::EType::Game);
     }
 
-    TEST(StatesTest, SettingsRowOpensGeneralSettingsAndLeftSaves)
+    TEST(StatesTest, SettingsRowOpensSystemSettingsAndLeftSaves)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
 
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
         EXPECT_EQ(
-            fixture.states.GetGeneralSettingsStates()
+            fixture.states.GetSystemSettingsStates()
                 .GetSelectedSettingIndex(),
             0);
 
@@ -348,13 +348,13 @@ namespace M27::StatesTests
             fixture.states.GetCurrentState(),
             M27::States::States::EState::S010_SelectApplicationType);
         EXPECT_EQ(fixture.commands.syncNvsSettingsCalls, 1);
-        EXPECT_FALSE(fixture.states.IsGeneralSettingsSelected());
+        EXPECT_FALSE(fixture.states.IsSystemSettingsSelected());
     }
 
-    TEST(StatesTest, GeneralSettingsSystemButtonLeavesAndSaves)
+    TEST(StatesTest, SystemSettingsSystemButtonLeavesAndSaves)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
 
         fixture.states.OnSystemButtonPressed();
 
@@ -364,10 +364,10 @@ namespace M27::StatesTests
         EXPECT_EQ(fixture.commands.syncNvsSettingsCalls, 1);
     }
 
-    TEST(StatesTest, GeneralSettingsEditAcceptsAndCancels)
+    TEST(StatesTest, SystemSettingsEditAcceptsAndCancels)
     {
         StatesFixture fixture;
-        fixture.GoToGeneralSettings();
+        fixture.GoToSystemSettings();
         fixture.states.OnJoystickButtonPressed();
 
         EXPECT_EQ(
@@ -380,7 +380,7 @@ namespace M27::StatesTests
         fixture.states.OnJoystickButtonPressed();
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
         EXPECT_EQ(fixture.commands.sevenSegmentBrightness, 6);
 
         fixture.states.OnJoystickButtonPressed();
@@ -390,6 +390,6 @@ namespace M27::StatesTests
         EXPECT_EQ(fixture.commands.sevenSegmentBrightness, 6);
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
     }
 }

@@ -26,6 +26,8 @@ namespace M20::Nvs
         "7_segments_bri";
     const std::string NvsSettings::LED_STRIPS_BRIGHTNESS_KEY = "led_strips_bri";
     const std::string NvsSettings::BUZZER_VOLUME_KEY = "buzzer_volume";
+    const std::string NvsSettings::SOUND_ENABLED_KEY = "sound_enabled";
+    const std::string NvsSettings::LCD_BACKLIGHT_KEY = "lcd_backlight";
     const std::string NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY =
         "last_app_index";
     const std::string NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY =
@@ -54,6 +56,8 @@ namespace M20::Nvs
         _sevenSegmentsBrightness(DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT),
         _ledStripsBrightness(DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT),
         _buzzerVolume(DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT),
+        _soundEnabled(DeviceSettings::NVS_SOUND_ENABLED_DEFAULT != 0),
+        _lcdBacklightEnabled(DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT != 0),
         _lastSelectedApplicationIndex(0), _lastSelectedViewModeIndex(0),
         _lastSelectedApplicationTypeIndex(0), 
         _lastSelectedTagIndex(0),
@@ -72,6 +76,8 @@ namespace M20::Nvs
         Read7SegmentsBrightness();
         ReadLedStripsBrightness();
         ReadBuzzerVolume();
+        ReadSoundEnabled();
+        ReadLcdBacklightEnabled();
         ReadApplicationSettings();
 
         if (_defaultsWritten)
@@ -129,8 +135,10 @@ namespace M20::Nvs
     {
         if (_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness) == ESP_OK)
         {
-            _sevenSegmentsDisplaysQueueWriter.SendTm1637Brightness(
-                M30::Types::ETm1637Id::CentralPanel, _sevenSegmentsBrightness);
+            if (_sevenSegmentsBrightness > 7U)
+            {
+                _sevenSegmentsBrightness = 7U;
+            }
         }
         else
         {
@@ -148,7 +156,10 @@ namespace M20::Nvs
     {
         if (_nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness) == ESP_OK)
         {
-            _ledStripsQueueWriter.SendLedStripsBrightness(_ledStripsBrightness);
+            if (_ledStripsBrightness > 100U)
+            {
+                _ledStripsBrightness = 100U;
+            }
         }
         else
         {
@@ -181,6 +192,47 @@ namespace M20::Nvs
                 _nvsService.WriteUint8(BUZZER_VOLUME_KEY, _buzzerVolume),
                 ESP_OK,
                 "Failed to write buzzer volume.");
+            _defaultsWritten = true;
+        }
+    }
+
+    void NvsSettings::ReadSoundEnabled()
+    {
+        uint8_t soundEnabled = 0;
+        if (_nvsService.ReadUint8(SOUND_ENABLED_KEY, soundEnabled) == ESP_OK)
+        {
+            _soundEnabled = (soundEnabled != 0);
+        }
+        else
+        {
+            _soundEnabled = (DeviceSettings::NVS_SOUND_ENABLED_DEFAULT != 0);
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(
+                    SOUND_ENABLED_KEY, _soundEnabled ? 1U : 0U),
+                ESP_OK,
+                "Failed to write sound enabled.");
+            _defaultsWritten = true;
+        }
+    }
+
+    void NvsSettings::ReadLcdBacklightEnabled()
+    {
+        uint8_t lcdBacklight = 0;
+        if (_nvsService.ReadUint8(LCD_BACKLIGHT_KEY, lcdBacklight) == ESP_OK)
+        {
+            _lcdBacklightEnabled = (lcdBacklight != 0);
+        }
+        else
+        {
+            _lcdBacklightEnabled =
+                (DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT != 0);
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(
+                    LCD_BACKLIGHT_KEY, _lcdBacklightEnabled ? 1U : 0U),
+                ESP_OK,
+                "Failed to write LCD backlight enabled.");
             _defaultsWritten = true;
         }
     }
@@ -278,7 +330,7 @@ namespace M20::Nvs
     void NvsSettings::Set7SegmentsBrightness(
         uint8_t brightness)
     {
-        _sevenSegmentsBrightness = brightness;
+        _sevenSegmentsBrightness = (brightness > 7U) ? 7U : brightness;
     }
 
     uint8_t NvsSettings::GetLedStripsBrightness() const
@@ -289,7 +341,7 @@ namespace M20::Nvs
     void NvsSettings::SetLedStripsBrightness(
         uint8_t brightness)
     {
-        _ledStripsBrightness = brightness;
+        _ledStripsBrightness = (brightness > 100U) ? 100U : brightness;
     }
 
     uint8_t NvsSettings::GetBuzzerVolume() const
@@ -303,6 +355,26 @@ namespace M20::Nvs
             M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE)
             ? M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE
             : volume;
+    }
+
+    bool NvsSettings::GetSoundEnabled() const
+    {
+        return _soundEnabled;
+    }
+
+    void NvsSettings::SetSoundEnabled(bool enabled)
+    {
+        _soundEnabled = enabled;
+    }
+
+    bool NvsSettings::GetLcdBacklightEnabled() const
+    {
+        return _lcdBacklightEnabled;
+    }
+
+    void NvsSettings::SetLcdBacklightEnabled(bool enabled)
+    {
+        _lcdBacklightEnabled = enabled;
     }
 
     uint16_t NvsSettings::GetLastSelectedApplicationIndex() const
@@ -357,6 +429,8 @@ namespace M20::Nvs
         Sync7SegmentsBrightnessToNvs();
         SyncLedStripsBrightnessToNvs();
         SyncBuzzerVolumeToNvs();
+        SyncSoundEnabledToNvs();
+        SyncLcdBacklightEnabledToNvs();
         SyncApplicationSettingsToNvs();
 
         _assert.Equals(
@@ -428,6 +502,40 @@ namespace M20::Nvs
                 _nvsService.WriteUint8(BUZZER_VOLUME_KEY, _buzzerVolume),
                 ESP_OK,
                 "Failed to sync buzzer volume.");
+        }
+    }
+
+    void NvsSettings::SyncSoundEnabledToNvs()
+    {
+        uint8_t nvsSoundEnabled = 0;
+        const uint8_t soundEnabled = _soundEnabled ? 1U : 0U;
+
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint8(SOUND_ENABLED_KEY, nvsSoundEnabled) != ESP_OK) ||
+            (nvsSoundEnabled != soundEnabled))
+        {
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(SOUND_ENABLED_KEY, soundEnabled),
+                ESP_OK,
+                "Failed to sync sound enabled.");
+        }
+    }
+
+    void NvsSettings::SyncLcdBacklightEnabledToNvs()
+    {
+        uint8_t nvsLcdBacklight = 0;
+        const uint8_t lcdBacklight = _lcdBacklightEnabled ? 1U : 0U;
+
+        // Write the current value when the key does not exist (first boot).
+        if ((_nvsService.ReadUint8(LCD_BACKLIGHT_KEY, nvsLcdBacklight) != ESP_OK) ||
+            (nvsLcdBacklight != lcdBacklight))
+        {
+            _assert.Equals(
+                M30::Types::ETaskId::System,
+                _nvsService.WriteUint8(LCD_BACKLIGHT_KEY, lcdBacklight),
+                ESP_OK,
+                "Failed to sync LCD backlight enabled.");
         }
     }
 

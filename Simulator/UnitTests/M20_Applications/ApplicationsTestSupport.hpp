@@ -229,6 +229,17 @@ namespace M20::UnitTests
         M20::Inputs::EInputEvent lastInputEvent =
             M20::Inputs::EInputEvent::Pressed;
         std::vector<M20::Inputs::EInputEvent> inputEvents;
+
+        void SetOutputFactors(
+            uint8_t volumeFactorPercentage,
+            uint8_t brightnessFactorPercentage,
+            bool soundEnabled)
+        {
+            SetVolumeFactorPercentage(volumeFactorPercentage);
+            SetBrightnessFactorPercentage(brightnessFactorPercentage);
+            SetSoundEnabled(soundEnabled);
+        }
+
         bool applyCustomInputs = false;
         M30::Types::EInputId customInputId =
             M30::Types::EInputId::Player2JoystickUp;

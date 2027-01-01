@@ -221,7 +221,6 @@ namespace M21::PongTests
         EXPECT_EQ(pong.GetWinner(), 0U);
         EXPECT_FALSE(pong.IsGameOver());
         EXPECT_TRUE(pong.IsSoundEnabled());
-        EXPECT_EQ(pong.GetVolumePercentage(), 50U);
 
         const auto& entries = pong.GetHighscores().GetEntries();
         EXPECT_EQ(
@@ -695,12 +694,10 @@ namespace M21::PongTests
 
         using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
         const auto& messages = fixture.passiveBuzzerMessages.sent;
-        ASSERT_EQ(messages.size(), 3U);
-        EXPECT_TRUE(messages[0].type == Message::EType::SetDutyCycle);
-        EXPECT_EQ(messages[0].setDutyCycle.dutyCyclePercentage, 50U);
-        EXPECT_TRUE(messages[1].type == Message::EType::SetFrequency);
-        EXPECT_EQ(messages[1].setFrequency.frequency, 880U);
-        EXPECT_TRUE(messages[2].type == Message::EType::Play);
+        ASSERT_EQ(messages.size(), 2U);
+        EXPECT_TRUE(messages[0].type == Message::EType::SetFrequency);
+        EXPECT_EQ(messages[0].setFrequency.frequency, 880U);
+        EXPECT_TRUE(messages[1].type == Message::EType::Play);
 
         // The beep stays on for a short time, then stops.
         for (int tick = 0; tick < 10; tick++)
@@ -747,13 +744,13 @@ namespace M21::PongTests
         };
 
         pong.Start();
-        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 3U);
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 2U);
         EXPECT_FALSE(hasStop());
 
         // Pause stops the opening beep right away.
         pong.Pause();
-        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 4U);
-        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent[3].type ==
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 3U);
+        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent[2].type ==
             Message::EType::Stop);
 
         // No tone is active after resume, so a second pause sends nothing.
@@ -765,18 +762,18 @@ namespace M21::PongTests
         // Stop also ends a running tone.
         pong.Resume();
         pong.Start();
-        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 3U);
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 2U);
         EXPECT_FALSE(hasStop());
         pong.Stop();
-        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 4U);
-        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent[3].type ==
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 3U);
+        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent[2].type ==
             Message::EType::Stop);
     }
 
     TEST(PongTest, OpeningIsSilentWhenSoundIsOff)
     {
         SendFixture fixture;
-        SetBoolSetting(fixture, "Sound", false);
+        SetBoolSetting(fixture, "Sound Enabled", false);
         M21::Pong::Pong pong(
             fixture.send,
             fixture.randomService,
@@ -794,7 +791,7 @@ namespace M21::PongTests
     TEST(PongTest, SoundSettingControlsBuzzerMessages)
     {
         SendFixture mutedFixture;
-        SetBoolSetting(mutedFixture, "Sound", false);
+        SetBoolSetting(mutedFixture, "Sound Enabled", false);
         SetEnumSetting(mutedFixture, "Ball Speed", 2U);
         M21::Pong::Pong muted(
             mutedFixture.send,
@@ -819,42 +816,50 @@ namespace M21::PongTests
         EXPECT_FALSE(soundFixture.passiveBuzzerMessages.sent.empty());
     }
 
-    TEST(PongTest, VolumeSettingControlsBuzzerDutyCycle)
+    TEST(PongTest, AppliesVolumeAndBrightnessFactorSettings)
     {
-        struct VolumeCase
+        SendFixture fixture;
+        SetBoolSetting(fixture, "Sound Enabled", false);
+        SetIntSetting(fixture, "Volume", 150);
+        SetIntSetting(fixture, "Brightness", 50);
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
+        pong.Start();
+
+        EXPECT_FALSE(pong.IsSoundEnabled());
+        EXPECT_EQ(pong.GetVolumeFactorPercentage(), 150);
+        EXPECT_EQ(pong.GetBrightnessFactorPercentage(), 50);
+        using LedStripsMessage = M30::LedStrips::LedStripsQueue::Message;
+        for (const auto& message : fixture.ledStripsMessages.sent)
         {
-            uint8_t index;
-            uint8_t expectedDutyCycle;
-        };
-        const std::array<VolumeCase, 3> cases{{
-            { 0U, 10U },
-            { 1U, 25U },
-            { 2U, 50U }
-        }};
+            EXPECT_NE(message.type, LedStripsMessage::EType::Brightness);
+        }
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+    }
 
-        for (const VolumeCase& volumeCase : cases)
+    TEST(PongTest, TonesKeepDeviceBuzzerVolume)
+    {
+        SendFixture fixture;
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
+        pong.Start();
+
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        const auto& messages = fixture.passiveBuzzerMessages.sent;
+        ASSERT_EQ(messages.size(), 2U);
+        EXPECT_TRUE(messages[0].type == Message::EType::SetFrequency);
+        EXPECT_TRUE(messages[1].type == Message::EType::Play);
+        for (const auto& message : messages)
         {
-            SendFixture fixture;
-            SetEnumSetting(fixture, "Volume", volumeCase.index);
-            M21::Pong::Pong pong(
-                fixture.send,
-                fixture.randomService,
-                fixture.strings,
-                fixture.highscoresRepository);
-
-            pong.Start();
-            EXPECT_EQ(
-                pong.GetVolumePercentage(), volumeCase.expectedDutyCycle);
-
-            using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
-            const auto& messages = fixture.passiveBuzzerMessages.sent;
-            ASSERT_EQ(messages.size(), 3U);
-            EXPECT_TRUE(messages[0].type == Message::EType::SetDutyCycle);
-            EXPECT_EQ(
-                messages[0].setDutyCycle.dutyCyclePercentage,
-                volumeCase.expectedDutyCycle);
-            EXPECT_TRUE(messages[1].type == Message::EType::SetFrequency);
-            EXPECT_TRUE(messages[2].type == Message::EType::Play);
+            EXPECT_NE(message.type, Message::EType::SetDutyCycle);
         }
     }
 

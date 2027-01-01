@@ -657,7 +657,7 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(presets.GetLastSelectedIndex(), 2U);
     }
 
-    TEST(MenuFlowTest, GeneralSettingsEditsApplyAndSaveToNvs)
+    TEST(MenuFlowTest, SystemSettingsEditsApplyAndSaveToNvs)
     {
         MenuFlowFixture fixture;
 
@@ -670,10 +670,10 @@ namespace M27::MenuFlowTests
             Types::EJoystickId::Player1, true);
 
         auto screen = fixture.CurrentScreen();
-        EXPECT_EQ(screen[0], Padded("General settings"));
+        EXPECT_EQ(screen[0], Padded("System settings"));
         EXPECT_EQ(screen[1], Padded("> 7Seg Bright: 7"));
         EXPECT_EQ(screen[2], Padded("  Led Bright: 100%"));
-        EXPECT_EQ(screen[3], Padded("_ Buzzer Volume: 50%"));
+        EXPECT_EQ(screen[3], Padded("v Buzzer Volume: 50%"));
 
         // Select Led Bright, edit, decrease by one step.
         fixture.manager.OnJoystickDirectionChanged(
@@ -707,7 +707,62 @@ namespace M27::MenuFlowTests
             95);
     }
 
-    TEST(MenuFlowTest, GeneralSettingsBuzzerEditRestoresOnCancel)
+    TEST(MenuFlowTest, SystemSettingsLcdBacklightEditsApplyAndSaveToNvs)
+    {
+        MenuFlowFixture fixture;
+
+        // S000 -> S010, select the Settings row, open S070.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        // Select the fifth setting (Lcd Backlight) and open the editor.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Right);
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("Lcd Backlight"));
+        EXPECT_EQ(screen[1], Padded("  On"));
+        EXPECT_EQ(screen[2], Padded("  (Off/On)"));
+
+        const size_t messageCountBefore =
+            fixture.sendFixture.i2cOutputMessages.sent.size();
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Down);
+        EXPECT_FALSE(fixture.nvsSettings.GetLcdBacklightEnabled());
+        const auto& sent = fixture.sendFixture.i2cOutputMessages.sent;
+        ASSERT_GT(sent.size(), messageCountBefore);
+        bool foundBacklight = false;
+        for (size_t index = messageCountBefore; index < sent.size(); ++index)
+        {
+            if (sent[index].type ==
+                M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled)
+            {
+                foundBacklight = true;
+                EXPECT_FALSE(sent[index].lcd2004BacklightEnabled.enabled);
+            }
+        }
+        EXPECT_TRUE(foundBacklight);
+
+        // Accept and leave the menu: value is written to NVS.
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Left);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S010_SelectApplicationType);
+        EXPECT_EQ(
+            fixture.nvsService.uint8Values[
+                M20::Nvs::NvsSettings::LCD_BACKLIGHT_KEY],
+            0);
+    }
+
+    TEST(MenuFlowTest, SystemSettingsBuzzerEditRestoresOnCancel)
     {
         MenuFlowFixture fixture;
 
@@ -733,6 +788,6 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(fixture.nvsSettings.GetBuzzerVolume(), 50);
         EXPECT_EQ(
             fixture.states.GetCurrentState(),
-            M27::States::States::EState::S070_GeneralSettings);
+            M27::States::States::EState::S070_SystemSettings);
     }
 }

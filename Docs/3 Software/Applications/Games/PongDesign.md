@@ -119,8 +119,9 @@ Defaults:
 - Timed: 0 (Off)
 - Ball Speed: 1 (Medium)
 - Paddle Size: 2 (Medium, 2 pixels)
-- Sound: true
-- Volume: High (50% duty cycle)
+- Sound Enabled: true
+- Volume factor: 100%
+- Brightness factor: 100%
 
 Value 0 for Target Score, Max Lives and Timed means Unlimited or Off.
 The settings schema sets `intZeroText` for these settings.
@@ -157,16 +158,18 @@ Player score is on TM1637 Player1 and Player2. Time is on the central TM1637 as 
 
 ## Sound
 
-`PlayTone()` does nothing when the Sound setting is off.
-When Sound is on, it sends three messages to the passive buzzer queue:
+`PlayTone()` does nothing when the Pong `Sound Enabled` setting is off.
+When sound is on, it sends two messages to the passive buzzer queue:
 
-1. `BuzzerDutyCycle(SystemPassiveBuzzer, _volumePercentage)`
-2. `BuzzerFrequency(SystemPassiveBuzzer, frequency)`
-3. `BuzzerPlay(SystemPassiveBuzzer)`
+1. `BuzzerFrequency(SystemPassiveBuzzer, frequency)`
+2. `BuzzerPlay(SystemPassiveBuzzer)`
 
-`ApplySettings()` reads the Volume setting and stores its duty cycle percentage
-in `_volumePercentage`. The Volume values are Low (10%), Medium (25%) and High
-(50%). The duty cycle sets the buzzer volume; 50% is the loudest.
+Pong does not set the buzzer duty cycle. `ApplicationsManager` sets the
+effective duty cycle from the system `Buzzer Volume` and the Pong `Volume`
+factor: `round(Buzzer Volume * Volume / 100)`, clamped to 0..50%. The duty
+cycle is 0 when system `Sound Enabled` or Pong `Sound Enabled` is off. Pong's
+`Brightness` factor scales both TM1637 and LED strip brightness in the same
+way; Pong does not send brightness messages itself.
 
 When no tone is playing, `PlayTone()` sets `_toneTicksRemaining` to `TONE_DURATION_TICKS` (150 ticks, about 150 ms).
 Each running `Tick()` decreases this counter.
@@ -198,7 +201,9 @@ So Pong sends the buzzer messages on the queue, and the Passive Buzzer task appl
 - Ball speed for Low, Medium, High and Dynamic.
 - Score, time and lives end conditions, winner text and highscore.
 - Unlimited and Off behavior.
-- Buzzer messages for hits, points, the Sound setting and the Volume duty cycle.
+- Buzzer messages for hits, points and the Sound Enabled setting.
+- Tones do not change the buzzer duty cycle; the manager applies the effective volume.
+- Volume and Brightness factor settings are read from the preset.
 - The opening beep starts at game open and stops after a short time.
 - Pause and Stop end a running tone right away.
 - Input is ignored after the game ends.

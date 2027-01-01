@@ -103,8 +103,9 @@ Pong has two fixed presets: `Classic` and `Turbo`.
 | `Timed` | Off | Off |
 | `Ball Speed` | Medium | High |
 | `Paddle Size` | Medium (2 px) | Small (1 px) |
-| `Sound` | On | Off |
-| `Volume` | High | High |
+| `Sound Enabled` | On | Off |
+| `Volume` | 100% | 100% |
+| `Brightness` | 100% | 100% |
 
 #### Fixed presets of AutoRun
 
@@ -112,13 +113,37 @@ AutoRun has two fixed presets: `Standard` and `Clock`.
 
 | Setting | Standard | Clock |
 | ------- | -------- | ----- |
-| `Brightness` | 50 | 75 |
 | `Speed` | 1.0 | 1.0 |
 | `Demo Mode` | Random | Clock |
 | `Show Clock` | On | On |
+| `Sound Enabled` | On | On |
+| `Volume` | 100% | 100% |
+| `Brightness` | 100% | 100% |
 
 In both applications the fixed presets come first in the preset list.
 A user preset named `Default` follows them.
+
+### Output factors
+
+Brightness and buzzer volume are system settings. They are stored in NVS and
+apply to every application. See [System Settings Menu](SystemSettingsMenu.md).
+
+Each application preset also has these output factor settings:
+
+| Setting | Type | Range | Step | Default | Meaning |
+| ------- | ---- | ----- | ---- | ------- | ------- |
+| `Sound Enabled` | `Bool` | Off or On | 1 | On | Sound switch for the application. |
+| `Volume` | `Int` | 0..200% | 10 | 100% | Percentage of the system `Buzzer Volume`. |
+| `Brightness` | `Int` | 0..200% | 10 | 100% | Percentage of the system `7Seg Bright` and `Led Bright`. |
+
+`Volume` and `Brightness` use `intZeroText` `Off`. The effective hardware
+value is `round(system value * factor / 100)`, clamped to the hardware range.
+A factor of 0% is off, 100% uses the system value and 200% doubles it up to
+the hardware maximum. Sound is off when either system or application
+`Sound Enabled` is Off. The application stores the factors in its preset;
+`ApplicationsManager` applies the effective values and the application does
+not send its own brightness or buzzer duty cycle. Pong and AutoRun define
+these three settings in their schemas and fixed presets.
 
 ## Presets in the menu
 

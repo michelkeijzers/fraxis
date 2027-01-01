@@ -262,6 +262,28 @@ namespace M27::MenuTests
             buzzerVolume = (volume > 50U) ? 50U : volume;
         }
 
+        [[nodiscard]] bool GetSoundEnabled() const override
+        {
+            return soundEnabled;
+        }
+
+        void SetSoundEnabled(bool enabled) override
+        {
+            ++setSoundEnabledCalls;
+            soundEnabled = enabled;
+        }
+
+        [[nodiscard]] bool GetLcdBacklightEnabled() const override
+        {
+            return lcdBacklightEnabled;
+        }
+
+        void SetLcdBacklightEnabled(bool enabled) override
+        {
+            ++setLcdBacklightEnabledCalls;
+            lcdBacklightEnabled = enabled;
+        }
+
         void PlayBuzzerPreview(uint8_t volume) override
         {
             ++playBuzzerPreviewCalls;
@@ -324,9 +346,13 @@ namespace M27::MenuTests
         uint8_t sevenSegmentBrightness = 7;
         uint8_t ledStripsBrightness = 100;
         uint8_t buzzerVolume = 50;
+        bool soundEnabled = true;
+        bool lcdBacklightEnabled = true;
         int setSevenSegmentBrightnessCalls = 0;
         int setLedStripsBrightnessCalls = 0;
         int setBuzzerVolumeCalls = 0;
+        int setSoundEnabledCalls = 0;
+        int setLcdBacklightEnabledCalls = 0;
         int playBuzzerPreviewCalls = 0;
         int stopBuzzerPreviewCalls = 0;
         uint8_t lastBuzzerPreviewVolume = 0;
@@ -523,7 +549,7 @@ namespace M27::MenuTests
             states.OnJoystickButtonPressed();
         }
 
-        void GoToGeneralSettings()
+        void GoToSystemSettings()
         {
             states.OnJoystickUp(); // S000 -> S010
             states.OnJoystickUp(); // Game -> Settings row

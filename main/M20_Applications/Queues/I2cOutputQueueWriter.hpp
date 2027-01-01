@@ -75,6 +75,20 @@ namespace M20::Queues
             uint8_t lineNumber, 
             std::string_view line);
 
+        void SendLcd2004ClearScreen();
+
+        void SendLcd2004ReturnHome();
+
+        void SendLcd2004DisplayEnabled(bool enabled);
+
+        void SendLcd2004BacklightEnabled(bool enabled);
+
+        void SendLcd2004CursorPosition(
+            uint8_t row,
+            uint8_t column);
+
+        void SendLcd2004CursorEnabled(bool enabled);
+
     private:
         M30::I2c::I2cOutputQueue& GetI2cOutputQueue();
     };

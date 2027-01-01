@@ -85,4 +85,49 @@ namespace M40::Lcd2004Tests
         EXPECT_EQ(fixture.assertion.equalsCalls, 2);
         EXPECT_FALSE(fixture.assertion.lastEqualsPassed);
     }
+
+    TEST(Lcd2004DomainModelTest, ForwardsClearScreenAndReturnHome)
+    {
+        Fixture fixture;
+
+        fixture.model.ClearScreen();
+        fixture.model.ReturnHome();
+
+        EXPECT_EQ(fixture.lcdDeviceModel.clearScreenCalls, 1);
+        EXPECT_EQ(fixture.lcdDeviceModel.returnHomeCalls, 1);
+    }
+
+    TEST(Lcd2004DomainModelTest, ForwardsDisplayBacklightAndCursorSettings)
+    {
+        Fixture fixture;
+
+        fixture.model.SetDisplayEnabled(false);
+        fixture.model.SetBacklightEnabled(false);
+        fixture.model.SetCursorPosition(2, 7);
+        fixture.model.SetCursorEnabled(true);
+
+        EXPECT_FALSE(fixture.lcdDeviceModel.displayEnabled);
+        EXPECT_FALSE(fixture.lcdDeviceModel.backlightEnabled);
+        EXPECT_EQ(fixture.lcdDeviceModel.cursorRow, 2);
+        EXPECT_EQ(fixture.lcdDeviceModel.cursorColumn, 7);
+        EXPECT_TRUE(fixture.lcdDeviceModel.cursorEnabled);
+        EXPECT_EQ(fixture.lcdDeviceModel.setDisplayEnabledCalls, 1);
+        EXPECT_EQ(fixture.lcdDeviceModel.setBacklightEnabledCalls, 1);
+        EXPECT_EQ(fixture.lcdDeviceModel.setCursorPositionCalls, 1);
+        EXPECT_EQ(fixture.lcdDeviceModel.setCursorEnabledCalls, 1);
+        EXPECT_TRUE(fixture.assertion.lastBetweenPassed);
+    }
+
+    TEST(Lcd2004DomainModelTest, SetCursorPositionChecksBounds)
+    {
+        Fixture fixture;
+
+        fixture.model.SetCursorPosition(3, 19);
+        EXPECT_EQ(fixture.assertion.isBetweenCalls, 2);
+        EXPECT_TRUE(fixture.assertion.lastBetweenPassed);
+
+        fixture.model.SetCursorPosition(4, 20);
+        EXPECT_EQ(fixture.assertion.isBetweenCalls, 4);
+        EXPECT_FALSE(fixture.assertion.lastBetweenPassed);
+    }
 }

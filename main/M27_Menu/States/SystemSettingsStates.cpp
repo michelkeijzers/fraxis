@@ -1,9 +1,9 @@
-// @file GeneralSettingsStates.cpp
+// @file SystemSettingsStates.cpp
 // @author Michel Keijzers
 // @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "GeneralSettingsStates.hpp"
+#include "SystemSettingsStates.hpp"
 #include "States.hpp"
 #include "../../M20_Applications/IApplicationCommands.hpp"
 #include "../../M30_Messages/Types.hpp"
@@ -15,7 +15,7 @@
 
 namespace M27::States
 {
-    GeneralSettingsStates::GeneralSettingsStates(
+    SystemSettingsStates::SystemSettingsStates(
         States& states,
         M20::ApplicationCommandsResolver applicationCommandsResolver,
         M90::Time::ITimeUtilities& timeUtilities)
@@ -39,7 +39,7 @@ namespace M27::States
         // No functionality required.
     }
 
-    void GeneralSettingsStates::Enter()
+    void SystemSettingsStates::Enter()
     {
         _selectedSettingIndex = 0;
         _editSettingIndex = 0;
@@ -49,12 +49,12 @@ namespace M27::States
         ResetHolds();
     }
 
-    uint8_t GeneralSettingsStates::GetSelectedSettingIndex() const
+    uint8_t SystemSettingsStates::GetSelectedSettingIndex() const
     {
         return _selectedSettingIndex;
     }
 
-    /* static */ std::string_view GeneralSettingsStates::GetSettingName(
+    /* static */ std::string_view SystemSettingsStates::GetSettingName(
         uint8_t index)
     {
         switch (static_cast<ESetting>(index))
@@ -68,12 +68,18 @@ namespace M27::States
         case ESetting::BuzzerVolume:
             return "Buzzer Volume";
 
+        case ESetting::SoundEnabled:
+            return "Sound Enabled";
+
+        case ESetting::LcdBacklight:
+            return "Lcd Backlight";
+
         default:
             return "?";
         }
     }
 
-    uint8_t GeneralSettingsStates::GetSettingValue(
+    uint8_t SystemSettingsStates::GetSettingValue(
         uint8_t index) const
     {
         if (!_applicationCommandsResolver)
@@ -92,44 +98,51 @@ namespace M27::States
         case ESetting::BuzzerVolume:
             return _applicationCommandsResolver().GetBuzzerVolume();
 
+        case ESetting::SoundEnabled:
+            return _applicationCommandsResolver().GetSoundEnabled() ? 1U : 0U;
+
+        case ESetting::LcdBacklight:
+            return _applicationCommandsResolver().GetLcdBacklightEnabled()
+                ? 1U : 0U;
+
         default:
             return GetMinimum(index);
         }
     }
 
-    uint8_t GeneralSettingsStates::GetSelectedValue() const
+    uint8_t SystemSettingsStates::GetSelectedValue() const
     {
         return GetSettingValue(_selectedSettingIndex);
     }
 
-    uint8_t GeneralSettingsStates::GetEditSetting() const
+    uint8_t SystemSettingsStates::GetEditSetting() const
     {
         return _editSettingIndex;
     }
 
-    uint8_t GeneralSettingsStates::GetEditSettingIndex() const
+    uint8_t SystemSettingsStates::GetEditSettingIndex() const
     {
         return _editSettingIndex;
     }
 
-    uint8_t GeneralSettingsStates::GetEditValue() const
+    uint8_t SystemSettingsStates::GetEditValue() const
     {
         return _editValue;
     }
 
-    bool GeneralSettingsStates::IsEditing() const
+    bool SystemSettingsStates::IsEditing() const
     {
         return _states.GetCurrentState() ==
             States::EState::S071_EditGeneralSetting;
     }
 
-    /* static */ uint8_t GeneralSettingsStates::GetMinimum(
+    /* static */ uint8_t SystemSettingsStates::GetMinimum(
         uint8_t /*settingIndex*/)
     {
         return 0;
     }
 
-    /* static */ uint8_t GeneralSettingsStates::GetMaximum(
+    /* static */ uint8_t SystemSettingsStates::GetMaximum(
         uint8_t settingIndex)
     {
         switch (static_cast<ESetting>(settingIndex))
@@ -143,12 +156,18 @@ namespace M27::States
         case ESetting::BuzzerVolume:
             return M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE;
 
+        case ESetting::SoundEnabled:
+            return 1;
+
+        case ESetting::LcdBacklight:
+            return 1;
+
         default:
             return 0;
         }
     }
 
-    /* static */ uint8_t GeneralSettingsStates::GetStep(
+    /* static */ uint8_t SystemSettingsStates::GetStep(
         uint8_t settingIndex)
     {
         switch (static_cast<ESetting>(settingIndex))
@@ -162,12 +181,18 @@ namespace M27::States
         case ESetting::BuzzerVolume:
             return 5;
 
+        case ESetting::SoundEnabled:
+            return 1;
+
+        case ESetting::LcdBacklight:
+            return 1;
+
         default:
             return 1;
         }
     }
 
-    /* static */ uint32_t GeneralSettingsStates::GetPossibleValueCount(
+    /* static */ uint32_t SystemSettingsStates::GetPossibleValueCount(
         uint8_t settingIndex)
     {
         const uint8_t step = GetStep(settingIndex);
@@ -179,7 +204,7 @@ namespace M27::States
             ((GetMaximum(settingIndex) - GetMinimum(settingIndex)) / step) + 1U);
     }
 
-    /* static */ std::string GeneralSettingsStates::FormatValue(
+    /* static */ std::string SystemSettingsStates::FormatValue(
         uint8_t settingIndex, uint8_t value)
     {
         switch (static_cast<ESetting>(settingIndex))
@@ -195,17 +220,21 @@ namespace M27::States
                 ? std::string("Off")
                 : std::to_string(value) + "%";
 
+        case ESetting::SoundEnabled:
+        case ESetting::LcdBacklight:
+            return (value == 0U) ? std::string("Off") : std::string("On");
+
         default:
             return std::to_string(value);
         }
     }
 
-    std::string GeneralSettingsStates::FormatEditValue() const
+    std::string SystemSettingsStates::FormatEditValue() const
     {
         return FormatValue(_editSettingIndex, _editValue);
     }
 
-    std::string GeneralSettingsStates::FormatEditLimit() const
+    std::string SystemSettingsStates::FormatEditLimit() const
     {
         switch (static_cast<ESetting>(_editSettingIndex))
         {
@@ -218,12 +247,16 @@ namespace M27::States
         case ESetting::BuzzerVolume:
             return "(0..50%)";
 
+        case ESetting::SoundEnabled:
+        case ESetting::LcdBacklight:
+            return "(Off/On)";
+
         default:
             return "";
         }
     }
 
-    void GeneralSettingsStates::ApplyValue(
+    void SystemSettingsStates::ApplyValue(
         uint8_t settingIndex, uint8_t value)
     {
         if (!_applicationCommandsResolver)
@@ -245,12 +278,21 @@ namespace M27::States
             _applicationCommandsResolver().SetBuzzerVolume(value);
             break;
 
+        case ESetting::SoundEnabled:
+            _applicationCommandsResolver().SetSoundEnabled(value != 0U);
+            break;
+
+        case ESetting::LcdBacklight:
+            _applicationCommandsResolver().SetLcdBacklightEnabled(
+                value != 0U);
+            break;
+
         default:
             break;
         }
     }
 
-    void GeneralSettingsStates::StartEdit()
+    void SystemSettingsStates::StartEdit()
     {
         _editSettingIndex = _selectedSettingIndex;
         _originalValue = GetSelectedValue();
@@ -259,23 +301,23 @@ namespace M27::States
         _states.SetState(States::EState::S071_EditGeneralSetting);
     }
 
-    void GeneralSettingsStates::AcceptEdit()
+    void SystemSettingsStates::AcceptEdit()
     {
         StopPreview();
         ApplyValue(_editSettingIndex, _editValue);
         ResetHolds();
-        _states.SetState(States::EState::S070_GeneralSettings);
+        _states.SetState(States::EState::S070_SystemSettings);
     }
 
-    void GeneralSettingsStates::CancelEdit()
+    void SystemSettingsStates::CancelEdit()
     {
         StopPreview();
         ApplyValue(_editSettingIndex, _originalValue);
         ResetHolds();
-        _states.SetState(States::EState::S070_GeneralSettings);
+        _states.SetState(States::EState::S070_SystemSettings);
     }
 
-    void GeneralSettingsStates::MoveSelection(int32_t direction)
+    void SystemSettingsStates::MoveSelection(int32_t direction)
     {
         const int32_t count = static_cast<int32_t>(NUMBER_OF_SETTINGS);
         int32_t index = static_cast<int32_t>(_selectedSettingIndex);
@@ -283,7 +325,7 @@ namespace M27::States
         _selectedSettingIndex = static_cast<uint8_t>(index);
     }
 
-    bool GeneralSettingsStates::StepEditValue(
+    bool SystemSettingsStates::StepEditValue(
         int32_t direction, int32_t steps)
     {
         const uint8_t step = GetStep(_editSettingIndex);
@@ -309,7 +351,7 @@ namespace M27::States
         return true;
     }
 
-    void GeneralSettingsStates::StartPreview()
+    void SystemSettingsStates::StartPreview()
     {
         if (!_applicationCommandsResolver)
         {
@@ -321,7 +363,7 @@ namespace M27::States
             std::chrono::milliseconds(BUZZER_PREVIEW_MS);
     }
 
-    void GeneralSettingsStates::StopPreview()
+    void SystemSettingsStates::StopPreview()
     {
         if (!_previewPlaying)
         {
@@ -334,7 +376,7 @@ namespace M27::States
         }
     }
 
-    void GeneralSettingsStates::ResetHolds()
+    void SystemSettingsStates::ResetHolds()
     {
         _upHeld = false;
         _downHeld = false;
@@ -342,7 +384,7 @@ namespace M27::States
         _verticalDirection = 0;
     }
 
-    void GeneralSettingsStates::BeginVerticalHold(int32_t direction)
+    void SystemSettingsStates::BeginVerticalHold(int32_t direction)
     {
         ResetHolds();
         if (direction > 0)
@@ -360,11 +402,11 @@ namespace M27::States
             std::chrono::milliseconds(LONG_PRESS_MS);
     }
 
-    void GeneralSettingsStates::OnJoystickUp()
+    void SystemSettingsStates::OnJoystickUp()
     {
         switch (_states.GetCurrentState())
         {
-        case States::EState::S070_GeneralSettings:
+        case States::EState::S070_SystemSettings:
             BeginVerticalHold(1);
             MoveSelection(-1);
             break;
@@ -379,11 +421,11 @@ namespace M27::States
         }
     }
 
-    void GeneralSettingsStates::OnJoystickDown()
+    void SystemSettingsStates::OnJoystickDown()
     {
         switch (_states.GetCurrentState())
         {
-        case States::EState::S070_GeneralSettings:
+        case States::EState::S070_SystemSettings:
             BeginVerticalHold(-1);
             MoveSelection(1);
             break;
@@ -398,11 +440,11 @@ namespace M27::States
         }
     }
 
-    void GeneralSettingsStates::OnJoystickLeft()
+    void SystemSettingsStates::OnJoystickLeft()
     {
         switch (_states.GetCurrentState())
         {
-        case States::EState::S070_GeneralSettings:
+        case States::EState::S070_SystemSettings:
             ResetHolds();
             if (_applicationCommandsResolver)
             {
@@ -420,11 +462,11 @@ namespace M27::States
         }
     }
 
-    void GeneralSettingsStates::OnJoystickRight()
+    void SystemSettingsStates::OnJoystickRight()
     {
         switch (_states.GetCurrentState())
         {
-        case States::EState::S070_GeneralSettings:
+        case States::EState::S070_SystemSettings:
             StartEdit();
             break;
 
@@ -437,11 +479,11 @@ namespace M27::States
         }
     }
 
-    void GeneralSettingsStates::OnJoystickButtonPressed()
+    void SystemSettingsStates::OnJoystickButtonPressed()
     {
         switch (_states.GetCurrentState())
         {
-        case States::EState::S070_GeneralSettings:
+        case States::EState::S070_SystemSettings:
             StartEdit();
             break;
 
@@ -454,11 +496,11 @@ namespace M27::States
         }
     }
 
-    void GeneralSettingsStates::OnSystemButtonPressed()
+    void SystemSettingsStates::OnSystemButtonPressed()
     {
         switch (_states.GetCurrentState())
         {
-        case States::EState::S070_GeneralSettings:
+        case States::EState::S070_SystemSettings:
             ResetHolds();
             if (_applicationCommandsResolver)
             {
@@ -476,20 +518,20 @@ namespace M27::States
         }
     }
 
-    void GeneralSettingsStates::OnJoystickCentered()
+    void SystemSettingsStates::OnJoystickCentered()
     {
         const States::EState state = _states.GetCurrentState();
-        if ((state == States::EState::S070_GeneralSettings) ||
+        if ((state == States::EState::S070_SystemSettings) ||
             (state == States::EState::S071_EditGeneralSetting))
         {
             ResetHolds();
         }
     }
 
-    bool GeneralSettingsStates::OnTimePassed()
+    bool SystemSettingsStates::OnTimePassed()
     {
         const States::EState state = _states.GetCurrentState();
-        if ((state != States::EState::S070_GeneralSettings) &&
+        if ((state != States::EState::S070_SystemSettings) &&
             (state != States::EState::S071_EditGeneralSetting))
         {
             return false;
@@ -511,7 +553,7 @@ namespace M27::States
         bool changed = false;
         while (now >= _nextRepeat)
         {
-            if (state == States::EState::S070_GeneralSettings)
+            if (state == States::EState::S070_SystemSettings)
             {
                 MoveSelection(-_verticalDirection);
                 changed = true;

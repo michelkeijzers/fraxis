@@ -1,4 +1,4 @@
-// @file GeneralSettingsStates.hpp
+// @file SystemSettingsStates.hpp
 // @author Michel Keijzers
 // @copyright 2026
 // SPDX-License-Identifier: GPL-3.0-only
@@ -20,12 +20,12 @@ namespace M27::States
 {
     class States;
 
-    /// @brief States S070 (select general setting) and S071 (edit general
+    /// @brief States S070 (select system setting) and S071 (edit system
     /// setting). These settings belong to the device, not to an application.
-    class GeneralSettingsStates
+    class SystemSettingsStates
     {
     public:
-        static constexpr uint8_t NUMBER_OF_SETTINGS = 3;
+        static constexpr uint8_t NUMBER_OF_SETTINGS = 5;
         static constexpr uint16_t LONG_PRESS_MS = 500;
         static constexpr uint16_t REPEAT_INTERVAL_MS = 200;
         static constexpr uint16_t BUZZER_PREVIEW_MS = 100;
@@ -35,26 +35,28 @@ namespace M27::States
         {
             SevenSegmentBrightness = 0,
             LedStripsBrightness = 1,
-            BuzzerVolume = 2
+            BuzzerVolume = 2,
+            SoundEnabled = 3,
+            LcdBacklight = 4
         };
 
-        GeneralSettingsStates(
+        SystemSettingsStates(
             States& states,
             M20::ApplicationCommandsResolver applicationCommandsResolver,
             M90::Time::ITimeUtilities& timeUtilities);
 
-        GeneralSettingsStates(const GeneralSettingsStates&) = delete;
+        SystemSettingsStates(const SystemSettingsStates&) = delete;
 
-        GeneralSettingsStates& operator=(
-            const GeneralSettingsStates&) = delete;
+        SystemSettingsStates& operator=(
+            const SystemSettingsStates&) = delete;
 
-        GeneralSettingsStates(GeneralSettingsStates&&) = delete;
+        SystemSettingsStates(SystemSettingsStates&&) = delete;
 
-        GeneralSettingsStates& operator=(GeneralSettingsStates&&) = delete;
+        SystemSettingsStates& operator=(SystemSettingsStates&&) = delete;
 
-        ~GeneralSettingsStates() = default;
+        ~SystemSettingsStates() = default;
 
-        /// @brief Prepares the list of general settings.
+        /// @brief Prepares the list of system settings.
         void Enter();
 
         void OnJoystickUp();
