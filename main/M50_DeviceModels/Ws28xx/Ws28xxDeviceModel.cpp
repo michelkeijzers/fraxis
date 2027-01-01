@@ -41,8 +41,9 @@ namespace M50::Ws28xx
     void Ws28xxDeviceModel::Initialize()
     {
         GetAssert().Equals(
-            M30::Types::ETaskId::I2cTask, sizeof(RgbStruct), 
-            3, 
+            M30::Types::ETaskId::I2cTask,
+            static_cast<uint32_t>(sizeof(RgbStruct)),
+            3u,
             "GRB struct must be 3 bytes");
         _leds.reset(new RgbStruct[_numberOfLeds]{});
         MarkInitialized();

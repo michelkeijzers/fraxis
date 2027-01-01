@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/GpioService/GpioService.hpp"
 #include "../../../../main/M80_Services/GpioService/IGpioService.hpp"
-#include "../../../../main/M80_Services/GpioService/WindowsGpioService.hpp"
+#include "../../../../main/M80_Services/GpioService/HostGpioService.hpp"
 #include "../../../../main/M00_System/DeviceSettings.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
@@ -54,7 +54,7 @@ namespace M80::GpioTests
     TEST(GpioTest, WindowsImplementationSupportsNonDisplayOperations)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::GpioService::WindowsGpioService implementation{ assertion };
+        M80::GpioService::HostGpioService implementation{ assertion };
         M80::GpioService::IGpioService& gpio = implementation;
 
         EXPECT_EQ(gpio.ConfigAsOutput(18), ESP_OK);
@@ -68,7 +68,7 @@ namespace M80::GpioTests
     TEST(GpioTest, WindowsImplementationHandlesTm1637PanelPins)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::GpioService::WindowsGpioService implementation{ assertion };
+        M80::GpioService::HostGpioService implementation{ assertion };
         M80::GpioService::IGpioService& gpio = implementation;
 
         EXPECT_EQ(gpio.SetLevel(M00::DeviceSettings::PIN_TM1637_CENTRAL_PANEL_DATA, true), ESP_OK);
@@ -81,7 +81,7 @@ namespace M80::GpioTests
     TEST(GpioTest, ExposesServiceAssert)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::GpioService::WindowsGpioService implementation{ assertion };
+        M80::GpioService::HostGpioService implementation{ assertion };
 
         EXPECT_EQ(&implementation.GetAssert(), &assertion);
     }

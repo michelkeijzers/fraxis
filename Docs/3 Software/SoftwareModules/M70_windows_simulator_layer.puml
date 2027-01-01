@@ -1,0 +1,43 @@
+@startuml
+
+title M70 WINDOWS SIMULATOR LAYER
+
+skinparam packageStyle rectangle
+skinparam lineThickness 2
+
+package "M70 Windows Simulator" #pink
+{
+    class GdiSimulator
+    {
+        + wWinMain()
+        - WndProc(HWND, UINT, WPARAM, LPARAM)
+        - ProcessWmKeyDown(WPARAM)
+        - ProcessWmKeyUp(WPARAM)
+    }
+
+    class GdiCanvas
+    {
+    }
+
+    class WindowsAudioOutput
+    {
+    }
+
+    GdiSimulator *-- GdiCanvas
+    GdiSimulator *-- WindowsAudioOutput
+}
+
+interface ISimulatorCanvas <<M72 Shared Simulator>>
+interface IAudioOutput <<M72 Shared Simulator>>
+class SimulatorScreen <<M72 Shared Simulator>>
+
+GdiCanvas ..|> ISimulatorCanvas
+WindowsAudioOutput ..|> IAudioOutput
+GdiSimulator *-- SimulatorScreen
+
+note bottom of GdiSimulator
+  The Windows timer calls SimulatorScreen::Update() every 17 ms.
+  GdiCanvas draws to a memory bitmap and BitBlt copies it to the window.
+end note
+
+@enduml

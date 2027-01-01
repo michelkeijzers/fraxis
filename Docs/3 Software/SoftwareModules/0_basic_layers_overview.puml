@@ -9,7 +9,8 @@ skinparam lineThickness 2
 package "M00 System Layer" as SystemLayer #cyan
 {
     class main {}
-    class WindowsSimulator {}
+    class GdiSimulator {}
+    class AndroidSimulator {}
     class Orchestrator {}
 }
 
@@ -18,14 +19,17 @@ package "M10 Composition Layer" as CompositionLayer #red
     class Builder {}
     class EspBuilder {}
     class WindowsBuilder {}
+    class AndroidBuilder {}
     class Context {}
 
     EspBuilder -|> Builder
     WindowsBuilder -|> Builder
+    AndroidBuilder -|> Builder
 }
 
 main --> EspBuilder
-WindowsSimulator --> WindowsBuilder
+GdiSimulator --> WindowsBuilder
+AndroidSimulator --> AndroidBuilder
 
 Orchestrator *-- Builder
 Orchestrator *-- Context
@@ -102,37 +106,73 @@ DeviceModelsLayer -u[hidden]-- DomainModelsLayer
 
 package "M60 Device Drivers Layer" as DeviceDriversLayer #4f8
 {
-    class WindowsWs28xxDriver <<LedStripTask>> #cyan
-    class Ws28xxDriver <<LedStripTask>> #cyan
-    WindowsWs28xxDriver -|> Ws28xxDriver 
-    class Mcp23017Driver <<I2cTask>> #yellow
-    class Tm1637Driver <<I2cTask>> #yellow
-    class Lcd2004Driver <<I2cTask>> #yellow
+    class Ws28xxDeviceDriver <<LedStripTask>> #cyan
+    class Mcp23017DeviceDriver <<I2cTask>> #yellow
+    class Tm1637DeviceDriver <<I2cTask>> #yellow
+    class Lcd2004DeviceDriver <<I2cTask>> #yellow
 }
 
-Ws28xxModel    *-- Ws28xxDriver 
-Mcp23017Model  *-- Mcp23017Driver 
-Mcp23017Driver  -u-> OutputQueue : Mcp23017Interrupt
-Tm1637Model    *-- Tm1637Driver
-Lcd2004Model   *-- Lcd2004Driver
+Ws28xxModel    *-- Ws28xxDeviceDriver
+Mcp23017Model  *-- Mcp23017DeviceDriver
+Mcp23017DeviceDriver -u-> OutputQueue : Mcp23017Interrupt
+Tm1637Model    *-- Tm1637DeviceDriver
+Lcd2004Model   *-- Lcd2004DeviceDriver
 
-package "M70 Windows GDI Layer" as WindowsGdiLayer #pink
+package "M72 Shared Simulator Layer" as SharedSimulatorLayer #pink
 {
-    class GdiLedStrips
-    class GdiJoystick
-    class GdiLed
-    class GdiButton
-    class GdiTm1637
-    class GdiLcd2004
+    class SimulatorScreen
+    class SimLcd2004
+    class SimTm1637
+    class SimLedStrips
+    class SimPassiveBuzzer
+    class SimButton
+    class SimAtariJoystick
+    class SimLed
+    class SimBuzzerAudio
+
+    SimulatorScreen *-- SimLcd2004
+    SimulatorScreen *-- SimTm1637
+    SimulatorScreen *-- SimLedStrips
+    SimulatorScreen *-- SimPassiveBuzzer
+    SimulatorScreen *-- SimButton
+    SimulatorScreen *-- SimAtariJoystick
+    SimulatorScreen *-- SimLed
+    SimulatorScreen *-- SimBuzzerAudio
 }
 
-DeviceDriversLayer -u[hidden]-- WindowsGdiLayer
+SimLcd2004 --> Lcd2004Model
+SimTm1637 --> Tm1637Model
+SimLedStrips --> Ws28xxModel
+SimLed --> Mcp23017Model
+SimButton --> Mcp23017Model
+SimAtariJoystick --> Mcp23017Model
 
-WindowsWs28xxDriver ->  GdiLedStrips : Update
-Mcp23017Driver --> GdiJoystick : Update
-Mcp23017Driver -> GdiLed
-Tm1637Driver --> GdiTm1637
-Lcd2004Driver --> GdiLcd2004
+package "M70 Windows Simulator Layer" as WindowsSimulatorLayer #LightPink
+{
+    class GdiSimulator
+    class GdiCanvas
+    class WindowsAudioOutput
+
+    GdiSimulator *-- GdiCanvas
+    GdiSimulator *-- WindowsAudioOutput
+}
+
+package "M71 Android Simulator Layer" as AndroidSimulatorLayer #LightPink
+{
+    class AndroidSimulator
+    class AndroidCanvas
+    class AndroidAudioOutput
+
+    AndroidSimulator *-- AndroidCanvas
+    AndroidSimulator *-- AndroidAudioOutput
+}
+
+DeviceDriversLayer -u[hidden]-- SharedSimulatorLayer
+DeviceModelsLayer -u[hidden]-- SharedSimulatorLayer
+GdiSimulator --> SimulatorScreen : Update every 17 ms
+AndroidSimulator --> SimulatorScreen : Update every frame
+WindowsSimulatorLayer --> SharedSimulatorLayer
+AndroidSimulatorLayer --> SharedSimulatorLayer
 
 package "M80 Services Layer" as ServicesLayer #grey
 {
@@ -150,14 +190,14 @@ note top of ServicesLayer
     Can be used by any layer
 end note
 
-ServicesLayer -l[hidden]- WindowsGdiLayer
+ServicesLayer -l[hidden]- SharedSimulatorLayer
 
 ' CompositionLayer --> ServicesLayer
 ' ApplicationsLayer --> ServicesLayer
 ' DomainModelsLayer --> ServicesLayer
 ' DeviceModelsLayer --> ServicesLayer
 ' DeviceDriversLayer --> ServicesLayer
-' WindowsGdiLayer --> ServicesLayer
+' SharedSimulatorLayer --> ServicesLayer
 
 package "M90 Utilities Layers" as UtilitiesLayer #Beige
 {
@@ -177,16 +217,16 @@ note top of UtilitiesLayer
     Can be used by any layer
 end note
 
-UtilitiesLayer -l[hidden]- WindowsGdiLayer
+UtilitiesLayer -l[hidden]- SharedSimulatorLayer
 
 ' CompositionLayer --> UtilsLayer
 ' ApplicationsLayer --> UtilsLayer
 ' DomainModelsLayer --> UtilsLayer
 ' DeviceModelsLayer --> UtilsLayer
 ' DeviceDriversLayer --> UtilsLayer
-' WindowsGdiLayer --> UtilsLayer
+' SharedSimulatorLayer --> UtilsLayer
 ' ServicesLayer --> UtilsLayer
 
-'WindowsGdiLayer -u[hidden]-- ServicesLayer
+'SharedSimulatorLayer -u[hidden]-- ServicesLayer
 
 @enduml

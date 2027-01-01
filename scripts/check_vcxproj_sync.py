@@ -71,10 +71,18 @@ def check_project(
                     f"points to a missing file: {rel(resolved)}"
                 )
 
-    # All production sources and headers must be listed.
+    # All production sources and headers must be listed. The Android simulator
+    # (M71) is built with the Android NDK, not with Visual Studio.
+    android_dir = (ROOT / "main" / "M71_AndroidSimulator").resolve()
     expected = {
-        "ClCompile": {rel(path) for path in ROOT.glob("main/**/*.cpp")},
-        "ClInclude": {rel(path) for path in ROOT.glob("main/**/*.hpp")},
+        "ClCompile": {
+            rel(path) for path in ROOT.glob("main/**/*.cpp")
+            if android_dir not in path.resolve().parents
+        },
+        "ClInclude": {
+            rel(path) for path in ROOT.glob("main/**/*.hpp")
+            if android_dir not in path.resolve().parents
+        },
     }
     if check_unit_tests:
         expected["ClCompile"] |= {

@@ -6,6 +6,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(fraxis_unit_tests CXX)
 
+find_package(Threads REQUIRED)
+
 option(FRAXIS_BUILD_M20_M27_TESTS "Build host tests for M20 and M27" OFF)
 option(FRAXIS_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
@@ -29,8 +31,10 @@ if(FRAXIS_ENABLE_SANITIZERS)
 endif()
 
 # Production sources that are platform independent and can run on the host.
-# ESP-IDF bound sources (Esp* implementations, FreeRTOS based tasks, Log which
-# includes Windows.h and M70_WindowsGdi) are intentionally not part of this list.
+# ESP-IDF bound sources (Esp* implementations, FreeRTOS based tasks and Log)
+# and the platform specific simulator backends (M70 and M71) are intentionally
+# not part of this list. The shared simulator (M72) and host services are
+# included so the host compiler checks them.
 set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M00_System/DeviceSettingsValidator.cpp"
     "${MAIN_DIR}/M00_System/DiagnosticsManager.cpp"
@@ -70,14 +74,46 @@ set(PRODUCTION_SOURCES
     "${MAIN_DIR}/M40_DomainModels/I2c/IoPins/PhysicalInputs.cpp"
     "${MAIN_DIR}/M50_DeviceModels/DeviceModel.cpp"
     "${MAIN_DIR}/M50_DeviceModels/Ws28xx/GrbBufferFiller.cpp"
-    "${MAIN_DIR}/M70_WindowsGdi/Components/PassiveBuzzerWaveform.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/DeviceDriver.cpp"
     "${MAIN_DIR}/M60_DeviceDrivers/TaskDeviceDriversDelegate.cpp"
+    "${MAIN_DIR}/M60_DeviceDrivers/I2c/Mcp23017/HostInterruptHandler.cpp"
+    "${MAIN_DIR}/M60_DeviceDrivers/I2c/Mcp23017/Mcp23017DeviceDriver.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/SimulatorScreen.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/SimulatorTouchRouter.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/PassiveBuzzerWaveform.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimAtariJoystick.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimButton.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimBuzzerAudio.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimLcd2004.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimLed.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimLedStrips.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimPassiveBuzzer.cpp"
+    "${MAIN_DIR}/M72_SharedSimulator/Components/SimTm1637.cpp"
     "${MAIN_DIR}/M80_Services/Service.cpp"
     "${MAIN_DIR}/M80_Services/NvsService/NvsService.cpp"
+    "${MAIN_DIR}/M80_Services/NvsService/HostNvsService.cpp"
+    "${MAIN_DIR}/M80_Services/GpioService/GpioService.cpp"
+    "${MAIN_DIR}/M80_Services/GpioService/HostGpioService.cpp"
+    "${MAIN_DIR}/M80_Services/I2cService/I2cService.cpp"
+    "${MAIN_DIR}/M80_Services/I2cService/HostI2cService.cpp"
+    "${MAIN_DIR}/M80_Services/I2sService/I2sService.cpp"
+    "${MAIN_DIR}/M80_Services/I2sService/HostI2sService.cpp"
+    "${MAIN_DIR}/M80_Services/PwmService/PwmService.cpp"
+    "${MAIN_DIR}/M80_Services/PwmService/HostPwmService.cpp"
+    "${MAIN_DIR}/M80_Services/RandomService/RandomService.cpp"
+    "${MAIN_DIR}/M80_Services/RandomService/HostRandomService.cpp"
+    "${MAIN_DIR}/M80_Services/RmtService/RmtService.cpp"
+    "${MAIN_DIR}/M80_Services/RmtService/HostRmtService.cpp"
+    "${MAIN_DIR}/M80_Services/SpiService/SpiService.cpp"
+    "${MAIN_DIR}/M80_Services/SpiService/HostSpiService.cpp"
+    "${MAIN_DIR}/M80_Services/UartService/UartService.cpp"
+    "${MAIN_DIR}/M80_Services/UartService/HostUartService.cpp"
     "${MAIN_DIR}/M81_RtosServices/RtosQueue/RtosQueue.cpp"
+    "${MAIN_DIR}/M81_RtosServices/RtosQueue/HostRtosQueue.cpp"
     "${MAIN_DIR}/M81_RtosServices/RtosService/RtosService.cpp"
+    "${MAIN_DIR}/M81_RtosServices/RtosService/HostRtosService.cpp"
     "${MAIN_DIR}/M81_RtosServices/RtosTask/RtosTask.cpp"
+    "${MAIN_DIR}/M81_RtosServices/RtosTask/HostRtosTask.cpp"
     "${MAIN_DIR}/M90_Utilities/Algorithm/Algorithm.cpp"
     "${MAIN_DIR}/M90_Utilities/Assert/Assert.cpp"
     "${MAIN_DIR}/M90_Utilities/Container/ContainerUtilities.cpp"
@@ -112,7 +148,7 @@ set(TEST_SOURCES
     M50_DeviceModels/DeviceModelTests.cpp
     M50_DeviceModels/GrbBufferFillerTests.cpp
     M60_DeviceDrivers/DeviceDriverTests.cpp
-    M70_WindowsGdi/PassiveBuzzerWaveformTests.cpp
+    M72_SharedSimulator/PassiveBuzzerWaveformTests.cpp
     M80_Services/ServiceTests.cpp
     M80_Services/NvsServiceTests.cpp
     M81_RtosServices/RtosServicesTests.cpp
@@ -135,6 +171,8 @@ target_include_directories(fraxis_unit_tests PRIVATE
     "${MAIN_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}"
 )
+
+target_link_libraries(fraxis_unit_tests PRIVATE Threads::Threads)
 
 if(MSVC)
     target_compile_options(fraxis_unit_tests PRIVATE /W4)
@@ -251,7 +289,6 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.cpp"
         "${MAIN_DIR}/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.cpp"
         "${MAIN_DIR}/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.cpp"
-        "${MAIN_DIR}/M80_Services/PwmService/PwmService.cpp"
         "${MAIN_DIR}/M27_Menu/MenuApplication.cpp"
         "${MAIN_DIR}/M27_Menu/Renderer/Renderer.cpp"
         "${MAIN_DIR}/M27_Menu/Renderer/StatesRenderer.cpp"
@@ -262,7 +299,6 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M27_Menu/States/SettingsMenuStates.cpp"
         "${MAIN_DIR}/M27_Menu/States/SettingsStates.cpp"
         "${MAIN_DIR}/M27_Menu/States/States.cpp"
-        "${MAIN_DIR}/M80_Services/RandomService/RandomService.cpp"
         "${MAIN_DIR}/M90_Utilities/Task/Task.cpp"
     )
 
@@ -305,7 +341,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${SIMULATOR_UNIT_TESTS_DIR}"
     )
 
-    target_link_libraries(fraxis_m20_m27_tests PRIVATE GTest::gtest_main)
+    target_link_libraries(fraxis_m20_m27_tests PRIVATE GTest::gtest_main Threads::Threads)
 
     if(MSVC)
         target_compile_options(fraxis_m20_m27_tests PRIVATE /W4)

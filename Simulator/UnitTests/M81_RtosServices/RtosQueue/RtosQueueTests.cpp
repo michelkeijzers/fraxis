@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M81_RtosServices/RtosQueue/IRtosQueue.hpp"
 #include "../../../../main/M81_RtosServices/RtosQueue/RtosQueue.hpp"
-#include "../../../../main/M81_RtosServices/RtosQueue/WindowsRtosQueue.hpp"
+#include "../../../../main/M81_RtosServices/RtosQueue/HostRtosQueue.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <atomic>
 #include <chrono>
@@ -20,7 +20,7 @@ namespace M81::RtosQueueTests
         static constexpr uint32_t Capacity = 3;
 
         M90::UnitTests::TestAssert assertion;
-        M81::RtosQueue::WindowsRtosQueue implementation{ assertion, Capacity, sizeof(uint32_t) };
+        M81::RtosQueue::HostRtosQueue implementation{ assertion, Capacity, sizeof(uint32_t) };
         M81::RtosQueue::IRtosQueue& queue = implementation;
     };
 

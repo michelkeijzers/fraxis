@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/I2cService/WindowsI2cService.hpp"
+#include "../../../../main/M80_Services/I2cService/HostI2cService.hpp"
 #include "../../../../main/M80_Services/I2cService/II2cService.hpp"
 #include "../../../../main/M00_System/DeviceSettings.hpp"
 #include "../../../../main/M60_DeviceDrivers/I2c/Mcp23017/Mcp23017Registers.hpp"
@@ -14,7 +14,7 @@ namespace M80::I2cTests
     TEST(I2cServiceTest, WindowsImplementationIsUsableThroughInterface)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2cService::WindowsI2cService implementation{ assertion };
+        M80::I2cService::HostI2cService implementation{ assertion };
         M80::I2cService::II2cService& i2c = implementation;
 
         EXPECT_TRUE(i2c.IsValidPort(0));
@@ -45,7 +45,7 @@ namespace M80::I2cTests
     TEST(I2cServiceTest, Mcp23017IntCapReturnsHighAndLowBytesByRegister)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2cService::WindowsI2cService implementation{ assertion };
+        M80::I2cService::HostI2cService implementation{ assertion };
         M80::I2cService::II2cService& i2c = implementation;
         void* command = i2c.CmdLinkCreate();
         ASSERT_NE(command, nullptr);
@@ -86,7 +86,7 @@ namespace M80::I2cTests
     TEST(I2cServiceTest, WindowsImplementationHandlesLcdAndMcpWriteAddresses)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2cService::WindowsI2cService implementation{ assertion };
+        M80::I2cService::HostI2cService implementation{ assertion };
         M80::I2cService::II2cService& i2c = implementation;
 
         const uint8_t bytes[] = { 0x01 };

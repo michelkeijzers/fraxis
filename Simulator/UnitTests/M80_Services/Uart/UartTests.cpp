@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/UartService/WindowsUartService.hpp"
+#include "../../../../main/M80_Services/UartService/HostUartService.hpp"
 #include "../../../../main/M80_Services/UartService/IUartService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <array>
@@ -13,7 +13,7 @@ namespace M80::UartTests
     TEST(UartServiceTest, InitializesAndAcceptsDataThroughInterface)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::UartService::WindowsUartService implementation{ assertion };
+        M80::UartService::HostUartService implementation{ assertion };
         M80::UartService::IUartService& uart = implementation;
 
         EXPECT_EQ(&implementation.GetAssert(), &assertion);

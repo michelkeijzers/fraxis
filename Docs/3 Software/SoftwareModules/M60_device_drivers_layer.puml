@@ -125,13 +125,13 @@ package "MCP23017 DeviceDriver"
         + IRAM_ATTR InterruptHandler(void* arg)
     }
 
-    class WindowsInterruptHandler_cpp #yellow
+    class HostInterruptHandler_cpp #yellow
     {
         + InterruptHandler(void* arg)
     }
 
     EspInterruptHandler_cpp -u-|> InterruptHandler_hpp 
-    WindowsInterruptHandler_cpp -u-|> InterruptHandler_hpp 
+    HostInterruptHandler_cpp -u-|> InterruptHandler_hpp 
 
     Mcp23017DeviceDriver -> InterruptHandler_hpp
 }
@@ -206,5 +206,9 @@ I2cTask o-- I2cTaskDeviceriversDelegate
 I2cTaskDeviceriversDelegate --> Lcd2004DeviceDriver
 I2cTaskDeviceriversDelegate --> Mcp23017DeviceDriver
 I2cTaskDeviceriversDelegate --> Tm1637DeviceDriver
+
+note right of HostInterruptHandler_cpp
+    Used by the Windows and Android simulators.
+end note
 
 @enduml

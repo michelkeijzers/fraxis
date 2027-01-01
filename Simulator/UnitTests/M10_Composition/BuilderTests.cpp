@@ -4,15 +4,15 @@
 
 #include <gtest/gtest.h>
 #include "../../../main/M10_Composition/WindowsBuilder.hpp"
-#include "../../../main/M80_Services/GpioService/WindowsGpioService.hpp"
-#include "../../../main/M80_Services/I2cService/WindowsI2cService.hpp"
-#include "../../../main/M80_Services/NvsService/WindowsNvsService.hpp"
-#include "../../../main/M80_Services/PwmService/WindowsPwmService.hpp"
-#include "../../../main/M80_Services/RandomService/WindowsRandomService.hpp"
-#include "../../../main/M80_Services/RmtService/WindowsRmtService.hpp"
-#include "../../../main/M80_Services/SpiService/WindowsSpiService.hpp"
-#include "../../../main/M80_Services/UartService/WindowsUartService.hpp"
-#include "../../../main/M81_RtosServices/RtosService/WindowsRtosService.hpp"
+#include "../../../main/M80_Services/GpioService/HostGpioService.hpp"
+#include "../../../main/M80_Services/I2cService/HostI2cService.hpp"
+#include "../../../main/M80_Services/NvsService/HostNvsService.hpp"
+#include "../../../main/M80_Services/PwmService/HostPwmService.hpp"
+#include "../../../main/M80_Services/RandomService/HostRandomService.hpp"
+#include "../../../main/M80_Services/RmtService/HostRmtService.hpp"
+#include "../../../main/M80_Services/SpiService/HostSpiService.hpp"
+#include "../../../main/M80_Services/UartService/HostUartService.hpp"
+#include "../../../main/M81_RtosServices/RtosService/HostRtosService.hpp"
 #include "../../../main/M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../../main/M00_System/WatchDog.hpp"
 #include <map>
@@ -41,39 +41,39 @@ namespace M10::CompositionTests
 
         auto& services = context.GetServices();
         EXPECT_NE(
-            dynamic_cast<M81::RtosService::WindowsRtosService*>(
+            dynamic_cast<M81::RtosService::HostRtosService*>(
                 &services.GetRtos()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::GpioService::WindowsGpioService*>(
+            dynamic_cast<M80::GpioService::HostGpioService*>(
                 &services.GetGpio()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::I2cService::WindowsI2cService*>(
+            dynamic_cast<M80::I2cService::HostI2cService*>(
                 &services.GetI2c()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::SpiService::WindowsSpiService*>(
+            dynamic_cast<M80::SpiService::HostSpiService*>(
                 &services.GetSpi()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::RmtService::WindowsRmtService*>(
+            dynamic_cast<M80::RmtService::HostRmtService*>(
                 &services.GetRmt()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::RandomService::WindowsRandomService*>(
+            dynamic_cast<M80::RandomService::HostRandomService*>(
                 &services.GetRandom()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::UartService::WindowsUartService*>(
+            dynamic_cast<M80::UartService::HostUartService*>(
                 &services.GetUart()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::NvsService::WindowsNvsService*>(
+            dynamic_cast<M80::NvsService::HostNvsService*>(
                 &services.GetNvs()),
             nullptr);
         EXPECT_NE(
-            dynamic_cast<M80::PwmService::WindowsPwmService*>(
+            dynamic_cast<M80::PwmService::HostPwmService*>(
                 &services.GetPwm()),
             nullptr);
     }
