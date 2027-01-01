@@ -228,6 +228,54 @@ namespace M27::SettingsMenuStatesTests
         EXPECT_EQ(fixture.menu().FormatEditValue(), acceptedValue);
     }
 
+    TEST(SettingsMenuStatesTest, ZeroValueShowsUnlimitedAndStepsUp)
+    {
+        const std::array<M20::Settings::SettingDefinition, 2>
+            definitions{{
+                M20::Settings::MakeIntSetting(
+                    "Limit", 0, 0, 10, 1, "Unlimited"),
+                M20::Settings::MakeIntSetting(
+                    "Time", 0, 0, 100, 10, "Off") }};
+        const M20::Settings::SettingsSchema schema{ definitions };
+
+        SettingsMenuFixture fixture;
+        fixture.commands.presets[
+            M20::Applications::EApplicationId::Pong] =
+            M20::Settings::Presets(schema);
+        fixture.states.ShowSettings();
+        fixture.states.OnJoystickButtonPressed();
+        ASSERT_EQ(
+            fixture.states.GetCurrentState(),
+            States::EState::S061_SelectSetting);
+
+        // First setting: 0 shows Unlimited and Up goes to 1.
+        fixture.states.OnJoystickButtonPressed();
+        ASSERT_EQ(
+            fixture.states.GetCurrentState(),
+            States::EState::S062_EditSetting);
+        EXPECT_EQ(fixture.menu().FormatEditValue(), "Unlimited");
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(fixture.menu().FormatEditValue(), "1");
+        fixture.states.OnJoystickDown();
+        EXPECT_EQ(fixture.menu().FormatEditValue(), "Unlimited");
+        fixture.states.OnJoystickButtonPressed();
+        ASSERT_EQ(
+            fixture.states.GetCurrentState(),
+            States::EState::S061_SelectSetting);
+
+        // Second setting: 0 shows Off and Up goes to 10.
+        fixture.states.OnJoystickDown();
+        fixture.states.OnJoystickButtonPressed();
+        ASSERT_EQ(
+            fixture.states.GetCurrentState(),
+            States::EState::S062_EditSetting);
+        EXPECT_EQ(fixture.menu().FormatEditValue(), "Off");
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(fixture.menu().FormatEditValue(), "10");
+        fixture.states.OnJoystickDown();
+        EXPECT_EQ(fixture.menu().FormatEditValue(), "Off");
+    }
+
     TEST(SettingsMenuStatesTest, FixedPresetCannotBeEditedRenamedOrDeleted)
     {
         const std::array<M20::Settings::SettingDefinition, 1>

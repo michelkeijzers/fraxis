@@ -615,8 +615,8 @@ namespace M27::MenuFlowTests
         repository.Submit(applicationId, "ALICE", 100);
         auto& presets = repository.EditPresets(applicationId);
         ASSERT_TRUE(presets.SetLastSelectedIndex(2));
-        presets.GetPreset(0).GetSettings().GetValue("Max Score")->SetInt(15);
-        presets.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        presets.GetPreset(0).GetSettings().GetValue("Target Score")->SetInt(15);
+        presets.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
         presets.GetPreset(2).GetHighscores().Insert("BOB", 200);
         const uint8_t presetCount = presets.GetCount();
 
@@ -646,9 +646,9 @@ namespace M27::MenuFlowTests
             Types::EJoystickId::Player1, true);
 
         EXPECT_EQ(presets.GetPreset(0).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(presets.GetPreset(2).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 1U);
         EXPECT_EQ(repository.Get(applicationId).GetCount(), 1U);
         EXPECT_EQ(presets.GetCount(), presetCount);

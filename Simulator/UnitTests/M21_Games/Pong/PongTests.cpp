@@ -7,7 +7,9 @@
 #include "../../../../main/M20_Applications/Games/Game.hpp"
 #include "../../M20_Applications/TestSupport.hpp"
 #include <algorithm>
+#include <array>
 #include <string>
+#include <vector>
 
 namespace M21::PongTests
 {
@@ -16,6 +18,157 @@ namespace M21::PongTests
         std::string PaddedName(const std::string& name)
         {
             return name + std::string(20 - name.size(), ' ');
+        }
+
+        void SetIntSetting(
+            M20::UnitTests::SendFixture& fixture,
+            const char* name,
+            int32_t value)
+        {
+            auto* setting = fixture.highscoresRepository
+                .EditPresets(M20::Applications::EApplicationId::Pong)
+                .GetSelectedPreset().GetSettings().GetValue(name);
+            ASSERT_NE(setting, nullptr) << name;
+            setting->SetInt(value);
+        }
+
+        void SetEnumSetting(
+            M20::UnitTests::SendFixture& fixture,
+            const char* name,
+            uint8_t index)
+        {
+            auto* setting = fixture.highscoresRepository
+                .EditPresets(M20::Applications::EApplicationId::Pong)
+                .GetSelectedPreset().GetSettings().GetValue(name);
+            ASSERT_NE(setting, nullptr) << name;
+            setting->SetEnumIndex(index);
+        }
+
+        void SetBoolSetting(
+            M20::UnitTests::SendFixture& fixture,
+            const char* name,
+            bool value)
+        {
+            auto* setting = fixture.highscoresRepository
+                .EditPresets(M20::Applications::EApplicationId::Pong)
+                .GetSelectedPreset().GetSettings().GetValue(name);
+            ASSERT_NE(setting, nullptr) << name;
+            setting->SetBool(value);
+        }
+
+        void SetStringSetting(
+            M20::UnitTests::SendFixture& fixture,
+            const char* name,
+            std::string_view value)
+        {
+            auto* setting = fixture.highscoresRepository
+                .EditPresets(M20::Applications::EApplicationId::Pong)
+                .GetSelectedPreset().GetSettings().GetValue(name);
+            ASSERT_NE(setting, nullptr) << name;
+            setting->SetString(value);
+        }
+
+        std::string LastLcdLine(
+            const M20::UnitTests::SendFixture& fixture,
+            uint8_t lineNumber)
+        {
+            using Message = M30::I2c::I2cOutputQueue::Message;
+            const auto& messages = fixture.i2cOutputMessages.sent;
+            for (auto it = messages.rbegin(); it != messages.rend(); ++it)
+            {
+                if ((it->type == Message::EType::Lcd2004Line) &&
+                    (it->lcd2004Line.number == lineNumber))
+                {
+                    return std::string(it->lcd2004Line.content.data());
+                }
+            }
+            return {};
+        }
+
+        using Frame = std::array<uint8_t, 16U * 16U * 3U>;
+
+        Frame BuildMatrixFrame(
+            const M20::UnitTests::SendFixture& fixture,
+            M30::Types::ELedPanelId panelId)
+        {
+            using Message = M30::LedStrips::LedStripsQueue::Message;
+            Frame frame{};
+            for (const auto& message : fixture.ledStripsMessages.sent)
+            {
+                if ((message.type != Message::EType::Pixel) ||
+                    (message.pixel.panelId != panelId))
+                {
+                    continue;
+                }
+                const size_t index =
+                    ((static_cast<size_t>(message.pixel.yPosition) * 16U) +
+                        message.pixel.xPosition) * 3U;
+                frame[index] = message.pixel.red;
+                frame[index + 1U] = message.pixel.green;
+                frame[index + 2U] = message.pixel.blue;
+            }
+            return frame;
+        }
+
+        struct PanelEvent
+        {
+            uint8_t type;
+            uint8_t x;
+            uint8_t y;
+            uint8_t red;
+            uint8_t green;
+            uint8_t blue;
+        };
+
+        std::vector<PanelEvent> PanelEvents(
+            const M20::UnitTests::SendFixture& fixture,
+            M30::Types::ELedPanelId panelId)
+        {
+            using Message = M30::LedStrips::LedStripsQueue::Message;
+            std::vector<PanelEvent> events;
+            for (const auto& message : fixture.ledStripsMessages.sent)
+            {
+                if (message.type == Message::EType::Pixel)
+                {
+                    if (message.pixel.panelId == panelId)
+                    {
+                        events.push_back(PanelEvent{
+                            static_cast<uint8_t>(message.type),
+                            message.pixel.xPosition,
+                            message.pixel.yPosition,
+                            message.pixel.red,
+                            message.pixel.green,
+                            message.pixel.blue });
+                    }
+                }
+                else if ((message.type == Message::EType::FrameReady) &&
+                    (message.frameReady.panelId == panelId))
+                {
+                    events.push_back(PanelEvent{
+                        static_cast<uint8_t>(message.type),
+                        0U, 0U, 0U, 0U, 0U });
+                }
+            }
+            return events;
+        }
+
+        void ExpectSamePanelEvents(
+            const M20::UnitTests::SendFixture& fixture)
+        {
+            const auto first =
+                PanelEvents(fixture, M30::Types::ELedPanelId::MatrixPlayer1);
+            const auto second =
+                PanelEvents(fixture, M30::Types::ELedPanelId::MatrixPlayer2);
+            ASSERT_EQ(first.size(), second.size());
+            for (size_t index = 0; index < first.size(); index++)
+            {
+                EXPECT_EQ(first[index].type, second[index].type);
+                EXPECT_EQ(first[index].x, second[index].x);
+                EXPECT_EQ(first[index].y, second[index].y);
+                EXPECT_EQ(first[index].red, second[index].red);
+                EXPECT_EQ(first[index].green, second[index].green);
+                EXPECT_EQ(first[index].blue, second[index].blue);
+            }
         }
     }
 
@@ -53,6 +206,19 @@ namespace M21::PongTests
         EXPECT_EQ(pong.GetLastStartTime(), 0U);
         pong.SetLastStartTime(12345U);
         EXPECT_EQ(pong.GetLastStartTime(), 12345U);
+
+        EXPECT_EQ(pong.GetPlayer1Score(), 0U);
+        EXPECT_EQ(pong.GetPlayer2Score(), 0U);
+        EXPECT_EQ(pong.GetMaxScore(), 11);
+        EXPECT_EQ(pong.GetPaddleSize(), 2U);
+        EXPECT_EQ(pong.GetBallX(), 8);
+        EXPECT_EQ(pong.GetBallY(), 8);
+        EXPECT_EQ(pong.GetPlayer1Lives(), 0U);
+        EXPECT_EQ(pong.GetPlayer2Lives(), 0U);
+        EXPECT_EQ(pong.GetRemainingSeconds(), 0U);
+        EXPECT_EQ(pong.GetWinner(), 0U);
+        EXPECT_FALSE(pong.IsGameOver());
+        EXPECT_TRUE(pong.IsSoundEnabled());
 
         const auto& entries = pong.GetHighscores().GetEntries();
         EXPECT_EQ(
@@ -102,6 +268,10 @@ namespace M21::PongTests
                 .lcd2004Line.content.data()),
             PaddedName("PLAYER"));
 
+        // A full 16x16 frame is sent to both matrices.
+        EXPECT_EQ(fixture.ledStripsMessages.sent.size(), 514U);
+        ExpectSamePanelEvents(fixture);
+
         pong.Pause();
         EXPECT_EQ(
             pong.GetState(),
@@ -133,7 +303,9 @@ namespace M21::PongTests
 
         pong.Start();
         fixture.sevenSegmentsMessages.Clear();
+        fixture.ledStripsMessages.Clear();
 
+        // Default Medium speed moves every second tick.
         pong.Tick();
 
         using EType =
@@ -182,10 +354,7 @@ namespace M21::PongTests
     TEST(PongTest, PlayerNameAppearsOnLcdAtStart)
     {
         SendFixture fixture;
-        fixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Player Name")->SetString("ACE");
+        SetStringSetting(fixture, "Player Name", "ACE");
         M21::Pong::Pong pong(
             fixture.send,
             fixture.randomService,
@@ -202,13 +371,64 @@ namespace M21::PongTests
             PaddedName("ACE"));
     }
 
+    TEST(PongTest, BothMatricesShowTheSameFrame)
+    {
+        SendFixture fixture;
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        pong.Start();
+
+        ExpectSamePanelEvents(fixture);
+        Frame first =
+            BuildMatrixFrame(fixture, M30::Types::ELedPanelId::MatrixPlayer1);
+        const Frame second =
+            BuildMatrixFrame(fixture, M30::Types::ELedPanelId::MatrixPlayer2);
+        EXPECT_EQ(first, second);
+
+        auto colorAt = [](const Frame& frame, uint8_t x, uint8_t y)
+        {
+            const size_t index =
+                ((static_cast<size_t>(y) * 16U) + x) * 3U;
+            return std::array<uint8_t, 3>{
+                frame[index], frame[index + 1U], frame[index + 2U] };
+        };
+        EXPECT_EQ(colorAt(first, 0U, 7U),
+            (std::array<uint8_t, 3>{ 0U, 255U, 0U }));
+        EXPECT_EQ(colorAt(first, 0U, 8U),
+            (std::array<uint8_t, 3>{ 0U, 255U, 0U }));
+        EXPECT_EQ(colorAt(first, 15U, 7U),
+            (std::array<uint8_t, 3>{ 0U, 128U, 255U }));
+        EXPECT_EQ(colorAt(first, 15U, 8U),
+            (std::array<uint8_t, 3>{ 0U, 128U, 255U }));
+        EXPECT_EQ(colorAt(first, 8U, 8U),
+            (std::array<uint8_t, 3>{ 255U, 255U, 255U }));
+
+        // After a ball move, both matrices still receive the same changes.
+        fixture.ledStripsMessages.Clear();
+        pong.Tick();
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        pong.Tick();
+        EXPECT_EQ(pong.GetBallX(), 7);
+        EXPECT_EQ(pong.GetBallY(), 9);
+        ExpectSamePanelEvents(fixture);
+        first =
+            BuildMatrixFrame(fixture, M30::Types::ELedPanelId::MatrixPlayer1);
+        const Frame moved =
+            BuildMatrixFrame(fixture, M30::Types::ELedPanelId::MatrixPlayer2);
+        EXPECT_EQ(first, moved);
+        EXPECT_EQ(colorAt(first, 8U, 8U),
+            (std::array<uint8_t, 3>{ 0U, 0U, 0U }));
+        EXPECT_EQ(colorAt(first, 7U, 9U),
+            (std::array<uint8_t, 3>{ 255U, 255U, 255U }));
+    }
+
     TEST(PongTest, BallSpeedChangesMoveRate)
     {
         SendFixture slowFixture;
-        slowFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Ball Speed")->SetEnumIndex(0);
+        SetEnumSetting(slowFixture, "Ball Speed", 0U);
         M21::Pong::Pong slow(
             slowFixture.send,
             slowFixture.randomService,
@@ -219,9 +439,9 @@ namespace M21::PongTests
         {
             slow.Tick();
         }
-        EXPECT_EQ(slow.GetBallX(), 5);
+        EXPECT_EQ(slow.GetBallX(), 8);
         slow.Tick();
-        EXPECT_EQ(slow.GetBallX(), 4);
+        EXPECT_EQ(slow.GetBallX(), 7);
 
         SendFixture normalFixture;
         M21::Pong::Pong normal(
@@ -231,15 +451,12 @@ namespace M21::PongTests
             normalFixture.highscoresRepository);
         normal.Start();
         normal.Tick();
-        EXPECT_EQ(normal.GetBallX(), 5);
+        EXPECT_EQ(normal.GetBallX(), 8);
         normal.Tick();
-        EXPECT_EQ(normal.GetBallX(), 4);
+        EXPECT_EQ(normal.GetBallX(), 7);
 
         SendFixture fastFixture;
-        fastFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Ball Speed")->SetEnumIndex(2);
+        SetEnumSetting(fastFixture, "Ball Speed", 2U);
         M21::Pong::Pong fast(
             fastFixture.send,
             fastFixture.randomService,
@@ -247,63 +464,113 @@ namespace M21::PongTests
             fastFixture.highscoresRepository);
         fast.Start();
         fast.Tick();
-        EXPECT_EQ(fast.GetBallX(), 4);
+        EXPECT_EQ(fast.GetBallX(), 7);
     }
 
-    TEST(PongTest, PaddleSizeChangesWhetherBallIsMissed)
-    {
-        SendFixture smallFixture;
-        M21::Pong::Pong small(
-            smallFixture.send,
-            smallFixture.randomService,
-            smallFixture.strings,
-            smallFixture.highscoresRepository);
-        smallFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Paddle Size")->SetInt(1);
-        smallFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Ball Speed")->SetEnumIndex(2);
-        small.Start();
-        for (int tick = 0; tick < 20; tick++)
-        {
-            small.Tick();
-        }
-        EXPECT_GT(small.GetPlayer2Score(), 0U);
-
-        SendFixture fullFixture;
-        fullFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Paddle Size")->SetInt(8);
-        fullFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Ball Speed")->SetEnumIndex(2);
-        M21::Pong::Pong full(
-            fullFixture.send,
-            fullFixture.randomService,
-            fullFixture.strings,
-            fullFixture.highscoresRepository);
-        full.Start();
-        for (int tick = 0; tick < 40; tick++)
-        {
-            full.Tick();
-        }
-        EXPECT_EQ(full.GetPlayer2Score(), 0U);
-        EXPECT_EQ(full.GetPlayer1Score(), 0U);
-    }
-
-    TEST(PongTest, MaxScoreResetsScoresAtLimit)
+    TEST(PongTest, DynamicBallSpeedIncreasesAfterPaddleHit)
     {
         SendFixture fixture;
-        auto& settings = fixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings();
-        settings.GetValue("Max Score")->SetInt(2);
-        settings.GetValue("Ball Speed")->SetEnumIndex(2);
+        SetEnumSetting(fixture, "Ball Speed", 3U);
+        SetEnumSetting(fixture, "Paddle Size", 0U);
+        SetIntSetting(fixture, "Target Score", 0);
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        pong.Start();
+        ASSERT_EQ(pong.GetPaddleSize(), 1U);
+
+        // Move player 1's paddle to where the ball returns to the left edge.
+        for (int step = 0; step < 6; step++)
+        {
+            pong.OnJoystickDirectionChanged(
+                M30::Types::EJoystickId::Player1,
+                M30::Types::EJoystickDirection::Down);
+        }
+        ASSERT_EQ(pong.GetPaddle1Top(), 13U);
+
+        // Dynamic starts at Medium speed (one move every two ticks).
+        pong.Tick();
+        EXPECT_EQ(pong.GetBallX(), 8);
+        for (int tick = 0; tick < 17; tick++)
+        {
+            pong.Tick();
+        }
+        // Move 9 hits the paddle at (0, 13).
+        EXPECT_EQ(pong.GetBallX(), 0);
+        EXPECT_EQ(pong.GetBallY(), 13);
+        // The next tick moves immediately because speed became High.
+        pong.Tick();
+        EXPECT_EQ(pong.GetBallX(), 1);
+        EXPECT_EQ(pong.GetBallY(), 12);
+    }
+
+    TEST(PongTest, JoysticksMoveTheirOwnPaddle)
+    {
+        SendFixture fixture;
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        pong.Start();
+        ASSERT_EQ(pong.GetPaddle1Top(), 7U);
+        ASSERT_EQ(pong.GetPaddle2Top(), 7U);
+
+        pong.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player1,
+            M30::Types::EJoystickDirection::Up);
+        EXPECT_EQ(pong.GetPaddle1Top(), 6U);
+        EXPECT_EQ(pong.GetPaddle2Top(), 7U);
+        pong.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player1,
+            M30::Types::EJoystickDirection::Down);
+        pong.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player1,
+            M30::Types::EJoystickDirection::Down);
+        EXPECT_EQ(pong.GetPaddle1Top(), 8U);
+
+        pong.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player2,
+            M30::Types::EJoystickDirection::Down);
+        EXPECT_EQ(pong.GetPaddle2Top(), 8U);
+        EXPECT_EQ(pong.GetPaddle1Top(), 8U);
+        pong.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player2,
+            M30::Types::EJoystickDirection::Up);
+        EXPECT_EQ(pong.GetPaddle2Top(), 7U);
+
+        for (int step = 0; step < 20; step++)
+        {
+            pong.OnJoystickDirectionChanged(
+                M30::Types::EJoystickId::Player1,
+                M30::Types::EJoystickDirection::Up);
+        }
+        EXPECT_EQ(pong.GetPaddle1Top(), 0U);
+        for (int step = 0; step < 20; step++)
+        {
+            pong.OnJoystickDirectionChanged(
+                M30::Types::EJoystickId::Player2,
+                M30::Types::EJoystickDirection::Down);
+        }
+        EXPECT_EQ(pong.GetPaddle2Top(), 14U);
+
+        pong.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player1,
+            M30::Types::EJoystickDirection::Left);
+        pong.OnJoystickDirectionChanged(
+            M30::Types::EJoystickId::Player2,
+            M30::Types::EJoystickDirection::Right);
+        EXPECT_EQ(pong.GetPaddle1Top(), 0U);
+        EXPECT_EQ(pong.GetPaddle2Top(), 14U);
+    }
+
+    TEST(PongTest, TargetScoreEndsGameWithWinnerAndHighscore)
+    {
+        SendFixture fixture;
+        SetIntSetting(fixture, "Target Score", 1);
+        SetEnumSetting(fixture, "Ball Speed", 2U);
         M21::Pong::Pong pong(
             fixture.send,
             fixture.randomService,
@@ -311,38 +578,160 @@ namespace M21::PongTests
             fixture.highscoresRepository);
         pong.Start();
 
-        uint32_t maxSeen = 0;
-        bool sawPoint = false;
-        for (int tick = 0; tick < 60; tick++)
+        // The default paddle misses the ball at the left edge.
+        for (int tick = 0; tick < 9; tick++)
         {
             pong.Tick();
-            if (pong.GetPlayer2Score() > 0U)
-            {
-                sawPoint = true;
-            }
-            maxSeen = std::max(maxSeen, pong.GetPlayer2Score());
         }
-        EXPECT_TRUE(sawPoint);
-        EXPECT_EQ(maxSeen, 1U);
+
+        EXPECT_TRUE(pong.IsGameOver());
+        EXPECT_EQ(pong.GetWinner(), 2U);
+        EXPECT_EQ(pong.GetPlayer2Score(), 1U);
+        EXPECT_EQ(pong.GetPlayer1Score(), 0U);
+        ASSERT_TRUE(pong.GetPendingHighscore().has_value());
+        EXPECT_EQ(*pong.GetPendingHighscore(), 1U);
+        EXPECT_EQ(LastLcdLine(fixture, 2U), PaddedName("PLAYER 2 WINS"));
+
+        const int8_t ballX = pong.GetBallX();
+        const int8_t ballY = pong.GetBallY();
+        for (int tick = 0; tick < 5; tick++)
+        {
+            pong.Tick();
+        }
+        EXPECT_EQ(pong.GetBallX(), ballX);
+        EXPECT_EQ(pong.GetBallY(), ballY);
+        EXPECT_EQ(pong.GetPlayer2Score(), 1U);
+    }
+
+    TEST(PongTest, MaxLivesEndsGameWhenLivesRunOut)
+    {
+        SendFixture fixture;
+        SetIntSetting(fixture, "Target Score", 0);
+        SetIntSetting(fixture, "Max Lives", 2);
+        SetEnumSetting(fixture, "Ball Speed", 2U);
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        pong.Start();
+        ASSERT_EQ(pong.GetPlayer1Lives(), 2U);
+        ASSERT_EQ(pong.GetPlayer2Lives(), 2U);
+
+        for (int tick = 0; tick < 9; tick++)
+        {
+            pong.Tick();
+        }
+        EXPECT_EQ(pong.GetPlayer1Lives(), 1U);
+        EXPECT_FALSE(pong.IsGameOver());
+        EXPECT_EQ(pong.GetPlayer2Score(), 1U);
+
+        for (int tick = 0; tick < 9; tick++)
+        {
+            pong.Tick();
+        }
+        EXPECT_EQ(pong.GetPlayer1Lives(), 0U);
+        EXPECT_TRUE(pong.IsGameOver());
+        EXPECT_EQ(pong.GetWinner(), 2U);
+        EXPECT_EQ(pong.GetPlayer2Score(), 2U);
+        ASSERT_TRUE(pong.GetPendingHighscore().has_value());
+        EXPECT_EQ(*pong.GetPendingHighscore(), 2U);
+        EXPECT_EQ(LastLcdLine(fixture, 2U), PaddedName("PLAYER 2 WINS"));
+    }
+
+    TEST(PongTest, UnlimitedSettingsKeepGameRunning)
+    {
+        SendFixture fixture;
+        SetIntSetting(fixture, "Target Score", 0);
+        SetIntSetting(fixture, "Max Lives", 0);
+        SetIntSetting(fixture, "Timed", 0);
+        SetEnumSetting(fixture, "Ball Speed", 2U);
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        pong.Start();
+
+        for (int tick = 0; tick < 100; tick++)
+        {
+            pong.Tick();
+        }
+        EXPECT_FALSE(pong.IsGameOver());
+        EXPECT_EQ(pong.GetWinner(), 0U);
+        EXPECT_GT(pong.GetPlayer2Score(), 1U);
+        EXPECT_EQ(pong.GetPlayer1Lives(), 0U);
+        EXPECT_EQ(pong.GetPlayer2Lives(), 0U);
+        EXPECT_FALSE(pong.GetPendingHighscore().has_value());
+    }
+
+    TEST(PongTest, TimedShowsRemainingSecondsAndEndsGame)
+    {
+        SendFixture fixture;
+        SetIntSetting(fixture, "Target Score", 0);
+        SetIntSetting(fixture, "Timed", 10);
+        SetEnumSetting(fixture, "Ball Speed", 0U);
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        pong.Start();
+        fixture.sevenSegmentsMessages.Clear();
+
+        pong.Tick();
+        bool sawTime = false;
+        for (const auto& message : fixture.sevenSegmentsMessages.sent)
+        {
+            if (message.type == M30::SevenSegmentsDisplays::
+                    SevenSegmentsDisplaysQueue::Message::EType::Tm1637Time)
+            {
+                sawTime = true;
+                EXPECT_EQ(
+                    message.tm1637Time.id,
+                    M30::Types::ETm1637Id::CentralPanel);
+                EXPECT_EQ(message.tm1637Time.first, 0U);
+                EXPECT_EQ(message.tm1637Time.second, 10U);
+            }
+        }
+        EXPECT_TRUE(sawTime);
+
+        for (int tick = 1; tick < 1000; tick++)
+        {
+            fixture.sevenSegmentsMessages.Clear();
+            fixture.ledStripsMessages.Clear();
+            pong.Tick();
+        }
+        EXPECT_EQ(pong.GetRemainingSeconds(), 9U);
+        EXPECT_FALSE(pong.IsGameOver());
+
+        for (int tick = 1000; tick < 10000; tick++)
+        {
+            fixture.sevenSegmentsMessages.Clear();
+            fixture.ledStripsMessages.Clear();
+            pong.Tick();
+        }
+        EXPECT_EQ(pong.GetRemainingSeconds(), 0U);
+        EXPECT_TRUE(pong.IsGameOver());
+        EXPECT_EQ(pong.GetWinner(), 2U);
+        EXPECT_GT(pong.GetPlayer2Score(), 0U);
+        ASSERT_TRUE(pong.GetPendingHighscore().has_value());
+        EXPECT_EQ(*pong.GetPendingHighscore(), pong.GetPlayer2Score());
+        EXPECT_EQ(LastLcdLine(fixture, 2U), PaddedName("PLAYER 2 WINS"));
     }
 
     TEST(PongTest, SoundSettingControlsBuzzerMessages)
     {
         SendFixture mutedFixture;
-        mutedFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Sound")->SetBool(false);
-        mutedFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Ball Speed")->SetEnumIndex(2);
+        SetBoolSetting(mutedFixture, "Sound", false);
+        SetEnumSetting(mutedFixture, "Ball Speed", 2U);
         M21::Pong::Pong muted(
             mutedFixture.send,
             mutedFixture.randomService,
             mutedFixture.strings,
             mutedFixture.highscoresRepository);
         muted.Start();
+        mutedFixture.passiveBuzzerMessages.Clear();
         for (int tick = 0; tick < 20; tick++)
         {
             muted.Tick();
@@ -350,16 +739,14 @@ namespace M21::PongTests
         EXPECT_TRUE(mutedFixture.passiveBuzzerMessages.sent.empty());
 
         SendFixture soundFixture;
-        soundFixture.highscoresRepository.EditPresets(
-                M20::Applications::EApplicationId::Pong)
-            .GetSelectedPreset().GetSettings()
-            .GetValue("Ball Speed")->SetEnumIndex(2);
+        SetEnumSetting(soundFixture, "Ball Speed", 2U);
         M21::Pong::Pong sound(
             soundFixture.send,
             soundFixture.randomService,
             soundFixture.strings,
             soundFixture.highscoresRepository);
         sound.Start();
+        soundFixture.passiveBuzzerMessages.Clear();
         for (int tick = 0; tick < 20; tick++)
         {
             sound.Tick();

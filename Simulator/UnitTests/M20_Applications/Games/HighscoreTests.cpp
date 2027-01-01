@@ -508,7 +508,7 @@ namespace M20::GamesTests
         }
         ASSERT_EQ(presets.GetCount(), 8U);
         auto* maxScore =
-            presets.GetPreset(2).GetSettings().GetValue("Max Score");
+            presets.GetPreset(2).GetSettings().GetValue("Target Score");
         ASSERT_NE(maxScore, nullptr);
         maxScore->SetInt(17);
 
@@ -592,7 +592,7 @@ namespace M20::GamesTests
         const auto& loaded = reloaded.EditPresets(EApplicationId::Pong);
         EXPECT_EQ(loaded.GetCount(), 8U);
         const auto* loadedMax =
-            loaded.GetPreset(2).GetSettings().GetValue("Max Score");
+            loaded.GetPreset(2).GetSettings().GetValue("Target Score");
         ASSERT_NE(loadedMax, nullptr);
         EXPECT_EQ(loadedMax->GetInt(), 17);
     }
@@ -608,7 +608,7 @@ namespace M20::GamesTests
         while (pong.Add())
         {
         }
-        pong.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        pong.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
         auto& autoRun = repository.EditPresets(EApplicationId::AutoRun);
         autoRun.GetPreset(2).GetSettings().GetValue("Brightness")->SetInt(75);
 
@@ -723,10 +723,10 @@ namespace M20::GamesTests
         const auto loadedPong = reload(pongLoadFixture, EApplicationId::Pong,
             pongFile.data(), pongWritten);
         ASSERT_EQ(loadedPong.GetCount(), 8U);
-        ASSERT_NE(loadedPong.GetPreset(0).GetSettings().GetValue("Max Score"),
+        ASSERT_NE(loadedPong.GetPreset(0).GetSettings().GetValue("Target Score"),
             nullptr);
         EXPECT_EQ(
-            loadedPong.GetPreset(2).GetSettings().GetValue("Max Score")->GetInt(),
+            loadedPong.GetPreset(2).GetSettings().GetValue("Target Score")->GetInt(),
             17);
 
         SendFixture autoRunLoadFixture;
@@ -749,7 +749,7 @@ namespace M20::GamesTests
         while (presets.Add())
         {
         }
-        presets.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        presets.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
 
         fixture.spiOutputMessages.Clear();
         repository.Store(EApplicationId::Pong);
@@ -804,10 +804,10 @@ namespace M20::GamesTests
         const auto loaded = LoadPresetsFromFile(loadFixture,
             EApplicationId::Pong, file.data(), written);
         ASSERT_EQ(loaded.GetCount(), 8U);
-        ASSERT_NE(loaded.GetPreset(2).GetSettings().GetValue("Max Score"),
+        ASSERT_NE(loaded.GetPreset(2).GetSettings().GetValue("Target Score"),
             nullptr);
         EXPECT_EQ(
-            loaded.GetPreset(2).GetSettings().GetValue("Max Score")->GetInt(),
+            loaded.GetPreset(2).GetSettings().GetValue("Target Score")->GetInt(),
             17);
     }
 
@@ -821,7 +821,7 @@ namespace M20::GamesTests
         while (pong.Add())
         {
         }
-        pong.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        pong.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
         repository.EditPresets(EApplicationId::AutoRun)
             .GetPreset(2).GetSettings().GetValue("Brightness")->SetInt(75);
 
@@ -897,10 +897,10 @@ namespace M20::GamesTests
         const auto loadedPong = LoadPresetsFromFile(pongLoadFixture,
             EApplicationId::Pong, pongFile.data(), pongWritten);
         ASSERT_EQ(loadedPong.GetCount(), 8U);
-        ASSERT_NE(loadedPong.GetPreset(2).GetSettings().GetValue("Max Score"),
+        ASSERT_NE(loadedPong.GetPreset(2).GetSettings().GetValue("Target Score"),
             nullptr);
         EXPECT_EQ(
-            loadedPong.GetPreset(2).GetSettings().GetValue("Max Score")->GetInt(),
+            loadedPong.GetPreset(2).GetSettings().GetValue("Target Score")->GetInt(),
             17);
     }
 
@@ -914,7 +914,7 @@ namespace M20::GamesTests
         while (pong.Add())
         {
         }
-        pong.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        pong.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
         repository.EditPresets(EApplicationId::AutoRun)
             .GetPreset(2).GetSettings().GetValue("Brightness")->SetInt(75);
 
@@ -936,7 +936,7 @@ namespace M20::GamesTests
         EXPECT_EQ(repository.Get(EApplicationId::Pong).GetCount(), 0U);
         EXPECT_EQ(repository.EditPresets(EApplicationId::Pong).GetCount(), 8U);
         EXPECT_EQ(repository.EditPresets(EApplicationId::Pong)
-            .GetPreset(2).GetSettings().GetValue("Max Score")->GetInt(), 17);
+            .GetPreset(2).GetSettings().GetValue("Target Score")->GetInt(), 17);
         EXPECT_TRUE(repository.GetStatus(EApplicationId::Pong) ==
             M20::Games::EHighscoresStatus::Loading);
         ASSERT_TRUE(repository.IsWriteActive());
@@ -1183,8 +1183,8 @@ namespace M20::GamesTests
         auto& presets = repository.EditPresets(EApplicationId::Pong);
         ASSERT_TRUE(presets.Add());
         ASSERT_TRUE(presets.Rename(3, "MINE"));
-        presets.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
-        presets.GetPreset(3).GetSettings().GetValue("Max Score")->SetInt(9);
+        presets.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
+        presets.GetPreset(3).GetSettings().GetValue("Target Score")->SetInt(9);
         presets.GetPreset(2).GetHighscores().Insert("ALICE", 100);
         presets.GetPreset(3).GetHighscores().Insert("BOB", 200);
         ASSERT_TRUE(presets.SetLastSelectedIndex(3));
@@ -1199,9 +1199,9 @@ namespace M20::GamesTests
         EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 0U);
         EXPECT_EQ(presets.GetPreset(3).GetHighscores().GetCount(), 0U);
         EXPECT_EQ(presets.GetPreset(2).GetSettings()
-            .GetValue("Max Score")->GetInt(), 17);
+            .GetValue("Target Score")->GetInt(), 17);
         EXPECT_EQ(presets.GetPreset(3).GetSettings()
-            .GetValue("Max Score")->GetInt(), 9);
+            .GetValue("Target Score")->GetInt(), 9);
         EXPECT_EQ(presets.GetLastSelectedIndex(), 3U);
         EXPECT_TRUE(repository.GetStatus(EApplicationId::Pong) ==
             M20::Games::EHighscoresStatus::Loaded);
@@ -1221,7 +1221,7 @@ namespace M20::GamesTests
         ASSERT_TRUE(source.SetLastSelectedIndex(2));
         ASSERT_TRUE(source.Add());
         ASSERT_TRUE(source.Rename(3, "MINE"));
-        source.GetPreset(3).GetSettings().GetValue("Max Score")->SetInt(9);
+        source.GetPreset(3).GetSettings().GetValue("Target Score")->SetInt(9);
         source.GetPreset(2).GetHighscores().Insert("ALICE", 100);
         source.GetPreset(3).GetHighscores().Insert("BOB", 200);
         ASSERT_TRUE(source.SetLastSelectedIndex(3));
@@ -1277,7 +1277,7 @@ namespace M20::GamesTests
         EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 0U);
         EXPECT_EQ(presets.GetPreset(3).GetHighscores().GetCount(), 0U);
         EXPECT_EQ(presets.GetPreset(3).GetSettings()
-            .GetValue("Max Score")->GetInt(), 9);
+            .GetValue("Target Score")->GetInt(), 9);
         EXPECT_EQ(presets.GetLastSelectedIndex(), 3U);
 
         ASSERT_TRUE(repository.IsWriteActive());
@@ -1309,7 +1309,7 @@ namespace M20::GamesTests
         ASSERT_EQ(loaded.GetCount(), 4U);
         EXPECT_EQ(loaded.GetPreset(3).GetName(), "MINE");
         EXPECT_EQ(loaded.GetPreset(3).GetSettings()
-            .GetValue("Max Score")->GetInt(), 9);
+            .GetValue("Target Score")->GetInt(), 9);
         EXPECT_EQ(loaded.GetPreset(2).GetHighscores().GetCount(), 0U);
         EXPECT_EQ(loaded.GetPreset(3).GetHighscores().GetCount(), 0U);
         EXPECT_EQ(loaded.GetLastSelectedIndex(), 3U);
@@ -1381,9 +1381,9 @@ namespace M20::GamesTests
         auto& presets = repository.EditPresets(EApplicationId::Pong);
         ASSERT_TRUE(presets.Add());
         ASSERT_TRUE(presets.Rename(3, "MINE"));
-        presets.GetPreset(0).GetSettings().GetValue("Max Score")->SetInt(15);
-        presets.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
-        presets.GetPreset(3).GetSettings().GetValue("Max Score")->SetInt(9);
+        presets.GetPreset(0).GetSettings().GetValue("Target Score")->SetInt(15);
+        presets.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
+        presets.GetPreset(3).GetSettings().GetValue("Target Score")->SetInt(9);
         presets.GetPreset(2).GetHighscores().Insert("ALICE", 100);
         presets.GetPreset(3).GetHighscores().Insert("BOB", 200);
         ASSERT_TRUE(presets.SetLastSelectedIndex(3));
@@ -1393,15 +1393,15 @@ namespace M20::GamesTests
 
         // Settings are back at their defaults; fixed presets keep fixed values.
         EXPECT_EQ(presets.GetPreset(0).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(presets.GetPreset(1).GetSettings()
-            .GetValue("Max Score")->GetInt(), 10);
+            .GetValue("Target Score")->GetInt(), 10);
         EXPECT_EQ(presets.GetPreset(1).GetSettings()
-            .GetValue("Paddle Size")->GetInt(), 3);
+            .GetValue("Paddle Size")->GetEnumIndex(), 0);
         EXPECT_EQ(presets.GetPreset(2).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(presets.GetPreset(3).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
 
         // Presets, names, selected preset and highscores stay.
         ASSERT_EQ(presets.GetCount(), 4U);
@@ -1428,8 +1428,8 @@ namespace M20::GamesTests
         ASSERT_TRUE(source.SetLastSelectedIndex(2));
         ASSERT_TRUE(source.Add());
         ASSERT_TRUE(source.Rename(3, "MINE"));
-        source.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
-        source.GetPreset(3).GetSettings().GetValue("Max Score")->SetInt(9);
+        source.GetPreset(2).GetSettings().GetValue("Target Score")->SetInt(17);
+        source.GetPreset(3).GetSettings().GetValue("Target Score")->SetInt(9);
         source.GetPreset(2).GetHighscores().Insert("ALICE", 100);
         source.GetPreset(3).GetHighscores().Insert("BOB", 200);
         ASSERT_TRUE(source.SetLastSelectedIndex(3));
@@ -1482,9 +1482,9 @@ namespace M20::GamesTests
         EXPECT_EQ(presets.GetPreset(3).GetName(), "MINE");
         EXPECT_EQ(presets.GetLastSelectedIndex(), 3U);
         EXPECT_EQ(presets.GetPreset(2).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(presets.GetPreset(3).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 1U);
         EXPECT_EQ(presets.GetPreset(3).GetHighscores().GetCount(), 1U);
         EXPECT_EQ(presets.GetPreset(3).GetHighscores()
@@ -1519,7 +1519,7 @@ namespace M20::GamesTests
         ASSERT_EQ(loaded.GetCount(), 4U);
         EXPECT_EQ(loaded.GetPreset(3).GetName(), "MINE");
         EXPECT_EQ(loaded.GetPreset(3).GetSettings()
-            .GetValue("Max Score")->GetInt(), 5);
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(loaded.GetPreset(2).GetHighscores().GetCount(), 1U);
         EXPECT_EQ(loaded.GetPreset(3).GetHighscores().GetCount(), 1U);
         EXPECT_EQ(loaded.GetLastSelectedIndex(), 3U);
@@ -1538,8 +1538,12 @@ namespace M20::GamesTests
         EXPECT_EQ(pongPresets.GetFixedCount(), 2U);
         EXPECT_EQ(pongPresets.GetPreset(0).GetName(), "Classic");
         EXPECT_EQ(pongPresets.GetPreset(1).GetName(), "Turbo");
+        EXPECT_EQ(pongPresets.GetPreset(0).GetSettings()
+            .GetValue("Target Score")->GetInt(), 11);
         EXPECT_EQ(pongPresets.GetPreset(1).GetSettings()
-            .GetValue("Max Score")->GetInt(), 10);
+            .GetValue("Target Score")->GetInt(), 10);
+        EXPECT_EQ(pongPresets.GetPreset(1).GetSettings()
+            .GetValue("Paddle Size")->GetEnumIndex(), 0);
 
         const M20::Settings::Presets autoRunPresets{ autoRun };
         EXPECT_EQ(autoRunPresets.GetFixedCount(), 2U);

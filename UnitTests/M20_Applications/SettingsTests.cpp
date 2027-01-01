@@ -236,9 +236,41 @@ namespace
         CHECK_EQ(autoRun.Find("Speed")->type, ESettingType::Float);
 
         const SettingDefinition* pongSpeed = pong.Find("Ball Speed");
-        CHECK(pongSpeed->enumOptions.size() == 3);
-        CHECK(pongSpeed->enumOptions[0].name == "Slow");
+        CHECK(pongSpeed->enumOptions.size() == 4U);
+        CHECK(pongSpeed->enumOptions[0].name == "Low");
+        CHECK(pongSpeed->enumOptions[1].name == "Medium");
+        CHECK(pongSpeed->enumOptions[2].name == "High");
+        CHECK(pongSpeed->enumOptions[3].name == "Dynamic");
         CHECK_EQ(pongSpeed->enumOptions[2].value, 2);
+
+        const SettingDefinition* pongPaddleSize = pong.Find("Paddle Size");
+        CHECK(pongPaddleSize != nullptr);
+        CHECK_EQ(pongPaddleSize->type, ESettingType::Enum);
+        CHECK(pongPaddleSize->enumOptions.size() == 3U);
+        CHECK(pongPaddleSize->enumOptions[0].name == "Small");
+        CHECK(pongPaddleSize->enumOptions[1].name == "Medium");
+        CHECK(pongPaddleSize->enumOptions[2].name == "Large");
+
+        const SettingDefinition* pongTarget = pong.Find("Target Score");
+        CHECK(pongTarget != nullptr);
+        CHECK_EQ(pongTarget->type, ESettingType::Int);
+        CHECK_EQ(pongTarget->minInt, 0);
+        CHECK_EQ(pongTarget->maxInt, 99);
+        CHECK(pongTarget->intZeroText == "Unlimited");
+
+        const SettingDefinition* pongLives = pong.Find("Max Lives");
+        CHECK(pongLives != nullptr);
+        CHECK_EQ(pongLives->minInt, 0);
+        CHECK_EQ(pongLives->maxInt, 10);
+        CHECK(pongLives->intZeroText == "Unlimited");
+
+        const SettingDefinition* pongTimed = pong.Find("Timed");
+        CHECK(pongTimed != nullptr);
+        CHECK_EQ(pongTimed->minInt, 0);
+        CHECK_EQ(pongTimed->maxInt, 300);
+        CHECK_EQ(pongTimed->stepInt, 10);
+        CHECK(pongTimed->intZeroText == "Off");
+        CHECK(pong.Find("Max Score") == nullptr);
 
         CHECK_EQ(pong.GetFixedPresets().size(), 2U);
         CHECK(pong.GetFixedPresets()[0].name == "Classic");
@@ -252,8 +284,14 @@ namespace
         CHECK_EQ(pongPresets.GetFixedCount(), 2U);
         CHECK(pongPresets.GetPreset(0).GetName() == "Classic");
         CHECK(pongPresets.GetPreset(1).GetName() == "Turbo");
+        CHECK_EQ(pongPresets.GetPreset(0).GetSettings()
+            .GetValue("Target Score")->GetInt(), 11);
         CHECK_EQ(pongPresets.GetPreset(1).GetSettings()
-            .GetValue("Max Score")->GetInt(), 10);
+            .GetValue("Target Score")->GetInt(), 10);
+        CHECK_EQ(pongPresets.GetPreset(1).GetSettings()
+            .GetValue("Paddle Size")->GetEnumIndex(), 0);
+        CHECK_EQ(pongPresets.GetPreset(2).GetSettings()
+            .GetValue("Target Score")->GetInt(), 11);
         CHECK(pongPresets.GetPreset(2).GetName() == "Default");
 
         const Presets autoRunPresets{ autoRun };

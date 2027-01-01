@@ -49,6 +49,7 @@ namespace M20::Settings
         int32_t minInt = 0;
         int32_t maxInt = 0;
         int32_t stepInt = 1;
+        std::string_view intZeroText{};
 
         // Float
         float defaultFloat = 0.0F;
@@ -75,7 +76,8 @@ namespace M20::Settings
         int32_t defaultValue,
         int32_t minimum,
         int32_t maximum,
-        int32_t step = 1)
+        int32_t step = 1,
+        std::string_view zeroText = {})
     {
         SettingDefinition definition{};
         definition.name = name;
@@ -84,6 +86,7 @@ namespace M20::Settings
         definition.minInt = minimum;
         definition.maxInt = maximum;
         definition.stepInt = (step > 0) ? step : 1;
+        definition.intZeroText = zeroText;
         return definition;
     }
 
