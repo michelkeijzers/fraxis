@@ -51,13 +51,6 @@ namespace
     constexpr uint16_t TONE_DURATION_TICKS = 150U;
 }
 
-static constexpr std::array<IApplication::ETag, 3> TAGS =
-{
-    IApplication::ETag::Arcade,
-    IApplication::ETag::Vertical,
-    IApplication::ETag::TwoPlayers
-};
-
 namespace M21::Pong
 {
     using PanelId = M30::Types::ELedPanelId;
