@@ -12,6 +12,7 @@
 #include "../../../main/M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
 #include "../../../main/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../../../main/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
+#include "../../../main/M80_Services/PwmService/WindowsPwmService.hpp"
 #include "M10TestDoubles.hpp"
 #include <memory>
 #include <utility>
@@ -31,16 +32,17 @@ namespace M10::CompositionTests
         auto model =
             std::make_unique<M40::PassiveBuzzer::PassiveBuzzerDomainModel>(
                 *deviceModel, *deviceModel, env.assertion, env.log);
+        M80::PwmService::WindowsPwmService pwm{ env.assertion };
         auto deviceDriver = std::make_unique<
             M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
-            M00::DeviceSettings::PIN_PASSIVE_BUZZER, *deviceModel,
+            M00::DeviceSettings::PIN_PASSIVE_BUZZER, pwm, *deviceModel,
             *deviceModel, env.assertion, env.stringUtilities);
         auto queueReader = std::make_unique<
             M40::PassiveBuzzer::PassiveBuzzerQueueReader>(
             *queue, *model, env.assertion, env.log, env.stringUtilities);
         auto delegate = std::make_unique<
             M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>(
-            env.assertion, env.log);
+            env.assertion, env.log, *model, *deviceModel, *deviceDriver);
         auto task = std::make_unique<M00::Tasks::PassiveBuzzerTask>(
             *queueReader, *delegate, env.watchDog, env.assertion, env.log);
 
@@ -97,12 +99,17 @@ namespace M10::CompositionTests
         auto model =
             std::make_unique<M40::PassiveBuzzer::PassiveBuzzerDomainModel>(
                 *deviceModel, *deviceModel, env.assertion, env.log);
+        M80::PwmService::WindowsPwmService pwm{ env.assertion };
+        auto deviceDriver = std::make_unique<
+            M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
+            M00::DeviceSettings::PIN_PASSIVE_BUZZER, pwm, *deviceModel,
+            *deviceModel, env.assertion, env.stringUtilities);
         auto queueReader = std::make_unique<
             M40::PassiveBuzzer::PassiveBuzzerQueueReader>(
             *queue, *model, env.assertion, env.log, env.stringUtilities);
         auto delegate = std::make_unique<
             M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate>(
-            env.assertion, env.log);
+            env.assertion, env.log, *model, *deviceModel, *deviceDriver);
         auto task = std::make_unique<M00::Tasks::PassiveBuzzerTask>(
             *queueReader, *delegate, env.watchDog, env.assertion, env.log);
         M00::Tasks::PassiveBuzzerTask* taskPtr = task.get();
@@ -110,6 +117,7 @@ namespace M10::CompositionTests
         context.SetQueue(std::move(queue));
         context.SetDeviceModel(std::move(deviceModel));
         context.SetModel(std::move(model));
+        context.SetDeviceDriver(std::move(deviceDriver));
         context.SetQueueReader(std::move(queueReader));
         context.SetTaskDeviceDriversDelegate(std::move(delegate));
         context.SetTask(std::move(task));
@@ -117,5 +125,6 @@ namespace M10::CompositionTests
         context.Initialize();
 
         EXPECT_EQ(&context.GetTask(), taskPtr);
+        EXPECT_TRUE(context.GetDeviceDriver().IsInitialized());
     }
 }

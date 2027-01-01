@@ -31,6 +31,7 @@ namespace M60::PassiveBuzzer
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
         PassiveBuzzerDeviceDriver(
             uint8_t pwmPin,
+            M80::PwmService::IPwmService& pwmService,
             M50::IDeviceModel& deviceModel,
             M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
             M90::Assert::IAssert& assert,
@@ -75,8 +76,10 @@ namespace M60::PassiveBuzzer
 
         uint32_t _frequency;
 
-        M80::PwmService::IPwmService* _pwmService;
+        M80::PwmService::IPwmService& _pwmService;
 
         M81::RtosTask::IRtosTask* _rtosTask;
+
+        bool _initialized;
     };
 }

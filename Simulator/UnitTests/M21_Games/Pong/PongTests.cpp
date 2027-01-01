@@ -720,6 +720,113 @@ namespace M21::PongTests
         EXPECT_EQ(LastLcdLine(fixture, 2U), PaddedName("PLAYER 2 WINS"));
     }
 
+    TEST(PongTest, OpeningPlaysShortBeepAndStops)
+    {
+        SendFixture fixture;
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
+        pong.Start();
+
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        const auto& messages = fixture.passiveBuzzerMessages.sent;
+        ASSERT_EQ(messages.size(), 2U);
+        EXPECT_TRUE(messages[0].type == Message::EType::SetFrequency);
+        EXPECT_EQ(messages[0].setFrequency.frequency, 880U);
+        EXPECT_TRUE(messages[1].type == Message::EType::Play);
+
+        // The beep stays on for a short time, then stops.
+        for (int tick = 0; tick < 10; tick++)
+        {
+            pong.Tick();
+        }
+        const auto& early = fixture.passiveBuzzerMessages.sent;
+        EXPECT_FALSE(std::any_of(early.begin(), early.end(),
+            [](const Message& message)
+            {
+                return message.type == Message::EType::Stop;
+            }));
+
+        for (int tick = 0; tick < 200; tick++)
+        {
+            pong.Tick();
+        }
+        const auto& late = fixture.passiveBuzzerMessages.sent;
+        EXPECT_TRUE(std::any_of(late.begin(), late.end(),
+            [](const Message& message)
+            {
+                return message.type == Message::EType::Stop;
+            }));
+    }
+
+    TEST(PongTest, PauseAndStopEndARunningTone)
+    {
+        SendFixture fixture;
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        auto hasStop = [&fixture]()
+        {
+            const auto& messages = fixture.passiveBuzzerMessages.sent;
+            return std::any_of(messages.begin(), messages.end(),
+                [](const Message& message)
+                {
+                    return message.type == Message::EType::Stop;
+                });
+        };
+
+        pong.Start();
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 2U);
+        EXPECT_FALSE(hasStop());
+
+        // Pause stops the opening beep right away.
+        pong.Pause();
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 3U);
+        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent[2].type ==
+            Message::EType::Stop);
+
+        // No tone is active after resume, so a second pause sends nothing.
+        pong.Resume();
+        fixture.passiveBuzzerMessages.Clear();
+        pong.Pause();
+        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent.empty());
+
+        // Stop also ends a running tone.
+        pong.Resume();
+        pong.Start();
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 2U);
+        EXPECT_FALSE(hasStop());
+        pong.Stop();
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 3U);
+        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent[2].type ==
+            Message::EType::Stop);
+    }
+
+    TEST(PongTest, OpeningIsSilentWhenSoundIsOff)
+    {
+        SendFixture fixture;
+        SetBoolSetting(fixture, "Sound", false);
+        M21::Pong::Pong pong(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
+        pong.Start();
+        for (int tick = 0; tick < 200; tick++)
+        {
+            pong.Tick();
+        }
+        EXPECT_TRUE(fixture.passiveBuzzerMessages.sent.empty());
+    }
+
     TEST(PongTest, SoundSettingControlsBuzzerMessages)
     {
         SendFixture mutedFixture;

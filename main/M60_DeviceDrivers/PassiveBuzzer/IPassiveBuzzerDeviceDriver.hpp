@@ -34,6 +34,10 @@ namespace M60::PassiveBuzzer
     public:
         virtual ~IPassiveBuzzerDeviceDriver() = default;
 
+        [[nodiscard]] virtual bool IsInitialized() const = 0;
+
+        virtual void Initialize() = 0;
+
         [[nodiscard]] virtual M80::PwmService::IPwmService& GetPwm() = 0;
 
         virtual void SetConfiguration(

@@ -42,8 +42,12 @@ Each direction value is -1 or 1. The ball starts at (8, 8) with direction (-1, 1
 3. Sets up the match with `ResetRound()`.
 4. Shows the player name on LCD line 1.
 5. Draws the first frame with `RenderFrame()`.
+6. Plays a short opening beep with `PlayTone(880)`.
 
 `Resume()` reads the settings again, shows the player name and forces a full redraw.
+`Pause()` and `Stop()` call `StopTone()` first when a tone is still running.
+`StopTone()` sends `BuzzerStop(SystemPassiveBuzzer)` and clears the tone counter.
+When no tone is running, `StopTone()` sends nothing.
 The first frame and every resume send all 256 pixels to both matrices.
 Normal ticks only send pixels that changed since the last frame.
 Each changed frame ends with `FrameReady` for both matrices.
@@ -156,18 +160,26 @@ When Sound is on, it sends two messages to the passive buzzer queue:
 1. `BuzzerFrequency(SystemPassiveBuzzer, frequency)`
 2. `BuzzerPlay(SystemPassiveBuzzer)`
 
+When no tone is playing, `PlayTone()` sets `_toneTicksRemaining` to `TONE_DURATION_TICKS` (150 ticks, about 150 ms).
+Each running `Tick()` decreases this counter.
+When the counter reaches 0, `Tick()` sends `BuzzerStop(SystemPassiveBuzzer)`.
+So each tone is a short beep.
+
 Frequencies used by Pong:
 
-- 880 Hz: wall bounce and paddle hit.
+- 880 Hz: opening beep, wall bounce and paddle hit.
 - 440 Hz: point and end of game.
 
-The current buzzer output path is not complete yet:
+How the buzzer chain works:
 
-- `PassiveBuzzerDeviceDriver::Initialize()` still has a TODO and does not create the PWM service.
-- `PassiveBuzzerTaskDeviceDriversDelegate::Initialize()` and `Run()` are still TODO.
-- The queue reader updates the domain model, but no code yet calls the driver to start, stop or change frequency.
+- `PassiveBuzzerTaskBuilder` gives the shared PWM service to `PassiveBuzzerDeviceDriver` and connects the domain model, device model and driver to `PassiveBuzzerTaskDeviceDriversDelegate`.
+- `PassiveBuzzerContext::Initialize()` initializes the device model, the driver and the delegate. This happens before the Passive Buzzer task starts.
+- `PassiveBuzzerDeviceDriver::Initialize()` configures the PWM service on pin 4 (`DeviceSettings::PIN_PASSIVE_BUZZER`) with a 50% duty cycle.
+- The queue reader updates the domain model with the requested frequency and play state.
+- `PassiveBuzzerTaskDeviceDriversDelegate::Run()` compares the domain model with the device model. It calls the driver to set the frequency, start or stop the tone, and then updates the device model.
+- Frequency 0 stops a playing tone and sets the play state to false.
 
-So Pong sends the correct buzzer messages, but the buzzer does not make sound on hardware until the passive buzzer driver and delegate are implemented.
+So Pong sends the buzzer messages on the queue, and the Passive Buzzer task applies them to the PWM output on the ESP32.
 
 ## Tests
 
@@ -179,6 +191,8 @@ So Pong sends the correct buzzer messages, but the buzzer does not make sound on
 - Score, time and lives end conditions, winner text and highscore.
 - Unlimited and Off behavior.
 - Buzzer messages for hits, points and the Sound setting.
+- The opening beep starts at game open and stops after a short time.
+- Pause and Stop end a running tone right away.
 - Input is ignored after the game ends.
 
 Settings tests check the zero text, presets and schema values.

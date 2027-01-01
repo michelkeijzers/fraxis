@@ -3,10 +3,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
+#include "../../../../main/M00_System/DeviceSettings.hpp"
 #include "../../../../main/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../../../../main/M60_DeviceDrivers/PassiveBuzzer/IPassiveBuzzerDeviceDriver.hpp"
 #include "../../../../main/M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../../../../main/M50_DeviceModels/PassiveBuzzer/IPassiveBuzzerDeviceModel.hpp"
+#include "../../../../main/M40_DomainModels/PassiveBuzzer/PassiveBuzzerDomainModel.hpp"
 #include "../../../../main/M80_Services/PwmService/PwmService.hpp"
 #include "../../../../main/M90_Utilities/String/StringUtilities.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
@@ -19,16 +21,18 @@ namespace M60::PassiveBuzzerTests
         explicit TestPwm(M90::Assert::IAssert& assertion)
             : M80::PwmService::PwmService(assertion)
         {}
-        esp_err_t ConfigTimer() override { return ESP_OK; }
+        esp_err_t ConfigTimer() override { ++configTimerCalls; return ESP_OK; }
         esp_err_t AdjustFrequency() override { ++frequencyCalls; return ESP_OK; }
         esp_err_t AdjustDutyCycle() override { return ESP_OK; }
-        esp_err_t LedcStop() override { return ESP_OK; }
-        esp_err_t Start() override { ++startCalls; return ESP_OK; }
-        esp_err_t Stop() override { ++stopCalls; return ESP_OK; }
-        size_t startCalls = 0, frequencyCalls = 0, stopCalls = 0;
+        esp_err_t LedcStop() override { ++ledcStopCalls; return ESP_OK; }
+        size_t configTimerCalls = 0;
+        size_t frequencyCalls = 0;
+        size_t ledcStopCalls = 0;
     };
 
-    class TestBuzzerModel : public M50::PassiveBuzzer::IPassiveBuzzerDeviceModel, public M50::IDeviceModel
+    class TestBuzzerModel
+        : public M50::PassiveBuzzer::IPassiveBuzzerDeviceModel
+        , public M50::IDeviceModel
     {
     public:
         uint32_t GetFrequency() const override { return frequency; }
@@ -40,75 +44,147 @@ namespace M60::PassiveBuzzerTests
         bool playing = false;
     };
 
-    class TestPassiveBuzzerDeviceDriver : public M60::PassiveBuzzer::PassiveBuzzerDeviceDriver
-    {
-    public:
-        TestPassiveBuzzerDeviceDriver(
-            uint8_t pwmPin,
-            M50::IDeviceModel& deviceModel,
-            M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& buzzerModel,
-            M90::Assert::IAssert& assertion,
-            M90::String::IStringUtilities& stringUtilities)
-            : M60::PassiveBuzzer::PassiveBuzzerDeviceDriver(
-                pwmPin, deviceModel, buzzerModel, assertion, stringUtilities)
-        {}
-
-        void SetPwm(M80::PwmService::IPwmService& pwm)
-        {
-            _pwm = &pwm;
-        }
-
-        M80::PwmService::IPwmService& GetPwm() override
-        {
-            return *_pwm;
-        }
-
-        [[nodiscard]] bool IsInitialized() const override
-        {
-            return _pwm != nullptr;
-        }
-
-    private:
-        M80::PwmService::IPwmService* _pwm = nullptr;
-    };
-
-    TEST(PassiveBuzzerDeviceDriverTest, StartsOnlyForNonzeroFrequencyAndControlsInjectedPwm)
+    TEST(PassiveBuzzerDeviceDriverTest, ConfiguresPwmPinAndControlsTone)
     {
         M90::UnitTests::TestAssert assertion;
         M90::String::StringUtilities stringUtilities{ assertion };
         TestBuzzerModel model;
-        TestPassiveBuzzerDeviceDriver implementation{
-            18, model, model, assertion, stringUtilities };
-        M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver& driver = implementation;
         TestPwm pwm{ assertion };
-        model.SetFrequency(440);
-        driver.SetConfiguration(18);
-        implementation.SetPwm(pwm);
+        M60::PassiveBuzzer::PassiveBuzzerDeviceDriver implementation{
+            M00::DeviceSettings::PIN_PASSIVE_BUZZER, pwm, model, model,
+            assertion, stringUtilities };
+        M60::PassiveBuzzer::IPassiveBuzzerDeviceDriver& driver = implementation;
 
+        EXPECT_EQ(M00::DeviceSettings::PIN_PASSIVE_BUZZER, 4);
+        EXPECT_FALSE(implementation.IsInitialized());
         EXPECT_EQ(&driver.GetPwm(), &pwm);
-        EXPECT_TRUE(implementation.IsInitialized());
-        driver.Start();
-        EXPECT_EQ(pwm.startCalls, 0U);
+        EXPECT_EQ(pwm.GetFrequency(), 0U);
+
         driver.SetFrequency(440);
-        EXPECT_EQ(pwm.frequencyCalls, 1U);
+        EXPECT_EQ(pwm.GetFrequency(), 0U);
         driver.Start();
-        EXPECT_EQ(pwm.startCalls, 1U);
+        EXPECT_FALSE(pwm.GetStarted());
+        EXPECT_EQ(pwm.configTimerCalls, 0U);
+
+        driver.Initialize();
+        EXPECT_TRUE(implementation.IsInitialized());
+        EXPECT_EQ(pwm.GetPin(), 4);
+        EXPECT_EQ(pwm.GetFrequency(), 440U);
+        EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 0.5f);
+        EXPECT_FALSE(pwm.GetStarted());
+
+        driver.Start();
+        EXPECT_TRUE(pwm.GetStarted());
+        EXPECT_EQ(pwm.configTimerCalls, 1U);
+
+        driver.SetFrequency(880);
+        EXPECT_EQ(pwm.GetFrequency(), 880U);
         EXPECT_EQ(pwm.frequencyCalls, 1U);
+        EXPECT_TRUE(pwm.GetStarted());
+
         driver.Stop();
-        EXPECT_EQ(pwm.stopCalls, 1U);
+        EXPECT_FALSE(pwm.GetStarted());
+        EXPECT_EQ(pwm.ledcStopCalls, 1U);
+
         driver.SetFrequency(0);
+        EXPECT_EQ(pwm.GetFrequency(), 0U);
         EXPECT_EQ(pwm.frequencyCalls, 2U);
         driver.Start();
-        EXPECT_EQ(pwm.startCalls, 1U);
+        EXPECT_FALSE(pwm.GetStarted());
+        EXPECT_EQ(pwm.configTimerCalls, 1U);
     }
 
-    TEST(PassiveBuzzerTaskDeviceDriversDelegateTest, RunsLifecycleAndExposesInjectedServices)
+    class DelegateFixture
     {
+    public:
+        DelegateFixture()
+        :
+            strings{ assertion },
+            pwm{ assertion },
+            deviceModel{},
+            driver{
+                M00::DeviceSettings::PIN_PASSIVE_BUZZER, pwm, deviceModel,
+                deviceModel, assertion, strings },
+            domainModel{ sourceModel, deviceModel, assertion, log },
+            delegate{ assertion, log, domainModel, deviceModel, driver }
+        {
+            deviceModel.Initialize();
+        }
+
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
-        M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate delegate{ assertion, log };
+        M90::String::StringUtilities strings;
+        TestPwm pwm;
+        TestBuzzerModel sourceModel;
+        TestBuzzerModel deviceModel;
+        M60::PassiveBuzzer::PassiveBuzzerDeviceDriver driver;
+        M40::PassiveBuzzer::PassiveBuzzerDomainModel domainModel;
+        M60::PassiveBuzzer::PassiveBuzzerTaskDeviceDriversDelegate delegate;
+    };
 
-        delegate.Initialize();
-        delegate.Run();
+    TEST(PassiveBuzzerTaskDeviceDriversDelegateTest, InitializeConfiguresDriverAndRunAppliesToneChanges)
+    {
+        DelegateFixture fixture;
+
+        fixture.delegate.Initialize();
+        EXPECT_TRUE(fixture.driver.IsInitialized());
+        EXPECT_EQ(fixture.pwm.GetPin(), 4);
+        EXPECT_FALSE(fixture.pwm.GetStarted());
+
+        fixture.delegate.Run();
+        EXPECT_FALSE(fixture.pwm.GetStarted());
+        EXPECT_EQ(fixture.pwm.frequencyCalls, 0U);
+        EXPECT_EQ(fixture.deviceModel.GetFrequency(), 0U);
+        EXPECT_FALSE(fixture.deviceModel.IsPlaying());
+
+        fixture.domainModel.SetFrequency(880);
+        fixture.domainModel.Start();
+        fixture.delegate.Run();
+        EXPECT_EQ(fixture.pwm.GetFrequency(), 880U);
+        EXPECT_EQ(fixture.pwm.frequencyCalls, 1U);
+        EXPECT_TRUE(fixture.pwm.GetStarted());
+        EXPECT_EQ(fixture.deviceModel.GetFrequency(), 880U);
+        EXPECT_TRUE(fixture.deviceModel.IsPlaying());
+
+        fixture.delegate.Run();
+        EXPECT_EQ(fixture.pwm.frequencyCalls, 1U);
+        EXPECT_EQ(fixture.pwm.configTimerCalls, 1U);
+
+        fixture.domainModel.SetFrequency(440);
+        fixture.delegate.Run();
+        EXPECT_EQ(fixture.pwm.GetFrequency(), 440U);
+        EXPECT_EQ(fixture.pwm.frequencyCalls, 2U);
+        EXPECT_TRUE(fixture.pwm.GetStarted());
+        EXPECT_EQ(fixture.deviceModel.GetFrequency(), 440U);
+
+        fixture.domainModel.Stop();
+        fixture.delegate.Run();
+        EXPECT_FALSE(fixture.pwm.GetStarted());
+        EXPECT_EQ(fixture.pwm.ledcStopCalls, 1U);
+        EXPECT_FALSE(fixture.deviceModel.IsPlaying());
+    }
+
+    TEST(PassiveBuzzerTaskDeviceDriversDelegateTest, ZeroFrequencyStopsPlayingTone)
+    {
+        DelegateFixture fixture;
+        fixture.delegate.Initialize();
+
+        fixture.domainModel.SetFrequency(880);
+        fixture.domainModel.Start();
+        fixture.delegate.Run();
+        ASSERT_TRUE(fixture.pwm.GetStarted());
+        ASSERT_TRUE(fixture.deviceModel.IsPlaying());
+
+        fixture.domainModel.SetFrequency(0);
+        fixture.delegate.Run();
+        EXPECT_EQ(fixture.pwm.GetFrequency(), 880U);
+        EXPECT_FALSE(fixture.pwm.GetStarted());
+        EXPECT_EQ(fixture.pwm.ledcStopCalls, 1U);
+        EXPECT_EQ(fixture.deviceModel.GetFrequency(), 0U);
+        EXPECT_FALSE(fixture.deviceModel.IsPlaying());
+
+        fixture.delegate.Run();
+        EXPECT_EQ(fixture.pwm.ledcStopCalls, 1U);
+        EXPECT_FALSE(fixture.pwm.GetStarted());
     }
 }

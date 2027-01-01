@@ -21,6 +21,17 @@ The system has a passive buzzer for simple beeps, in addition to the I2S speaker
 - Only one tone can play at a time.
 - Sound must stop when an application stops.
 
+## Implementation
+
+- An application sends `SetFrequency`, `Play` or `Stop` messages to the passive buzzer queue. For example, Pong uses 880 Hz for bounces and hits and 440 Hz for points and the end of a game.
+- `PassiveBuzzerQueueReader` reads the queue and updates `PassiveBuzzerDomainModel`.
+- `PassiveBuzzerTaskBuilder` connects the shared PWM service, device model, domain model, device driver and task delegate. The driver uses pin 4 (`DeviceSettings::PIN_PASSIVE_BUZZER`).
+- `PassiveBuzzerContext::Initialize()` initializes the device model, the driver and the delegate. This runs before the task starts.
+- `PassiveBuzzerDeviceDriver::Initialize()` configures the PWM service with the buzzer pin and a 50% duty cycle. The driver starts and stops the PWM output and changes its frequency.
+- `PassiveBuzzerTaskDeviceDriversDelegate::Run()` compares the domain model with the device model and calls the driver for frequency changes, start and stop. It then writes the applied state to the device model.
+- Frequency 0 stops the tone. A play request only starts the output when the frequency is above 0.
+- On the ESP32 the PWM signal comes from `EspPwmService`, which uses the LEDC timer and channel. On Windows the PWM service is a stub without hardware output.
+
 ## Notes
 
 - The buzzer is not used for music or speech. Those use the I2S speaker.
