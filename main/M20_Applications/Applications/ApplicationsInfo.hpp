@@ -24,7 +24,7 @@ namespace M20::Applications
     class ApplicationsInfo
     {
     public:
-        static constexpr uint8_t NUMBER_OF_APPLICATIONS = 3;
+        static constexpr uint8_t NUMBER_OF_APPLICATIONS = 4;
 
         struct ApplicationsInfoStruct
         {

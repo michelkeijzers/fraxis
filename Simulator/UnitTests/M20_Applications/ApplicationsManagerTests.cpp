@@ -62,6 +62,14 @@ namespace M20::ApplicationsManagerTests
         ASSERT_NE(autoRunResult.application, nullptr);
         ASSERT_NE(autoRunResult.destroyFunction, nullptr);
         autoRunResult.destroyFunction(autoRunResult.application);
+
+        const auto colorPatternsResult =
+            fixture.manager.CreateApplication(
+                M20::Applications::EApplicationId::ColorPatterns);
+        ASSERT_NE(colorPatternsResult.application, nullptr);
+        ASSERT_NE(colorPatternsResult.destroyFunction, nullptr);
+        colorPatternsResult.destroyFunction(
+            colorPatternsResult.application);
     }
 
     TEST(ApplicationsManagerTest, InputRoutingFollowsActiveApplicationAndPauseState)

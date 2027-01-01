@@ -14,6 +14,7 @@ namespace M20::Applications
         Menu,
         Pong,
         AutoRun,
+        ColorPatterns,
         Count // Last item
     };
 }

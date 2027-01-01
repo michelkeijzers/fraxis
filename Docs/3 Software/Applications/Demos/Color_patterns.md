@@ -9,6 +9,11 @@ Color Patterns is a dynamic visual demo and hardware visualization utility desig
 * Pattern Generator
 * Matrix Visualizer
 * LED Kaleidoscope
+* Matrix Digital Rain
+* Plasma Flow Demo
+* Rainbow Wave Demo
+* Starlight Starfield
+* Strobe Light Test
 
 ## TAGS
 
@@ -22,19 +27,19 @@ Both (5 × 72 or 16 × 16)
 
 ### Displays
 
-* **Main LED Matrix (**5 × 72 **or** 16 × 16**):** Displays the active rendered visual color pattern and animation effects.
+* **Main LED Matrix (5 × 72 or 16 × 16):** Displays the active rendered visual color pattern and animation effects.
 * **LCD2004 (20x4 Character Display):** Displays current pattern names, active color palettes, animation speed, brightness levels, and parameter values.
 
 ### Dual Joystick Controls
 
-| Control Input | Function | Description | 
-| ----- | ----- | ----- | 
-| **Joystick 1 (Up / Down)** | Select Pattern | Cycles through available pattern algorithms. | 
-| **Joystick 1 (Left / Right)** | Select Color Palette | Cycles through active color schemes. | 
-| **Joystick 1 Button** | Toggle Mode / Pause | Pauses animation flow or toggles specific visual sub-modes. | 
-| **Joystick 2 (Up / Down)** | Speed Control | Increases or decreases the animation refresh rate. | 
-| **Joystick 2 (Left / Right)** | Parameter Adjust | Modifies pattern density, scale, or direction parameters. | 
-| **Joystick 2 Button** | Randomize / Reset | Instantly randomizes active parameters or resets settings to defaults. | 
+| Control Input | Function | Description |
+| ----- | ----- | ----- |
+| **Joystick 1 (Up / Down)** | Select Pattern | Cycles through available pattern algorithms. |
+| **Joystick 1 (Left / Right)** | Select Color Palette | Cycles through active color schemes. |
+| **Joystick 1 Button** | Toggle Mode / Pause | Pauses animation flow or toggles specific visual sub-modes. |
+| **Joystick 2 (Up / Down)** | Speed Control | Increases or decreases the animation refresh rate. |
+| **Joystick 2 (Left / Right)** | Parameter Adjust | Modifies pattern density, scale, or direction parameters. |
+| **Joystick 2 Button** | Randomize / Reset | Instantly randomizes active parameters or resets settings to defaults. |
 
 ## CORE FEATURES
 
@@ -52,8 +57,8 @@ The secondary LCD2004 screen acts as a live parameter readout during operation:
 
 ```
 +--------------------+
-| PATTERN: Rainbow Wave|
-| PALETTE: Neon RGB  |
+| PATTERN: Plasma    |
+| PALETTE: Neon      |
 | SPEED: 85% DENS: 4 |
 | [J2-Btn: Randomize]|
 +--------------------+
@@ -68,15 +73,15 @@ The secondary LCD2004 screen acts as a live parameter readout during operation:
 
 ### Summary
 
-| Setting | Values | Description | 
-| ----- | ----- | ----- | 
-| **Pattern Type** | Rainbow, Plasma, Ripple, Fire, Matrix Rain, Snake Race, Galaxy, Knight Rider, Stroboscope, Starfield, Bouncing Balls | Active algorithmic pattern rendered on matrix. | 
-| **Color Palette** | Spectrum, Fire, Ocean, Neon, Pastel, Monochrome, Cyberpunk | Color palette mapped to pattern calculations. | 
-| **Animation Speed** | 10% - 200% | Movement velocity and calculation frame rate. | 
-| **Pattern Density** | Low, Medium, High, Ultra | Spatial scale or frequency of wave patterns. | 
-| **Direction** | Forward, Reverse, Bounce, Radial | Directional flow of the rendered pattern. | 
-| **Brightness** | 10% - 100% | Master luminosity limit for matrix protection. | 
-| **Auto-Cycle** | Off, 5s, 10s, 30s, 60s | Automatically cycles to the next pattern on timer. | 
+| Setting | Values | Description |
+| ----- | ----- | ----- |
+| **Pattern Type** | Rainbow, Plasma, Ripple, Fire, Matrix Rain, Snake Race, Galaxy, Knight Rider, Stroboscope, Starfield, Bouncing Balls | Active algorithmic pattern rendered on matrix. |
+| **Color Palette** | Spectrum, Fire, Ocean, Neon, Pastel, Monochrome, Cyberpunk | Color palette mapped to pattern calculations. |
+| **Animation Speed** | 10% - 200% | Movement velocity and calculation frame rate. |
+| **Pattern Density** | Low, Medium, High, Ultra | Spatial scale or frequency of wave patterns. |
+| **Direction** | Forward, Reverse, Bounce, Radial | Directional flow of the rendered pattern. |
+| **Brightness** | 10% - 100% | Master luminosity limit for matrix protection. |
+| **Auto-Cycle** | Off, 5s, 10s, 30s, 60s | Automatically cycles to the next pattern on timer. |
 
 ---
 
@@ -119,15 +124,15 @@ The secondary LCD2004 screen acts as a live parameter readout during operation:
 
 ## COLOR PALETTES
 
-| Palette Name | Color Breakdown | Visual Effect & Mood | 
-| ----- | ----- | ----- | 
-| **Spectrum** | Red → Yellow → Green → Cyan → Blue → Magenta | Full dynamic RGB color wheel cycling. Bright, vivid, and highly energetic. | 
-| **Fire** | Black → Deep Red → Orange → Yellow → Pure White | Intense heat gradient mapping from cold dark spots to blinding thermal highlights. | 
-| **Ocean** | Deep Navy → Royal Blue → Aqua Cyan → Turquoise → Seafoam Green | Cool, relaxing aquatic tones with smooth depth gradients. | 
-| **Neon** | Electric Magenta → Cyber Cyan → Vivid Purple → Bright Lime | High-contrast 80s synthwave / retrowave aesthetics. | 
-| **Pastel** | Soft Pink → Pale Lavender → Mint Green → Light Peach | Low-saturation, smooth, desaturated tones gentle on the eyes. | 
-| **Monochrome** | Black → Dark Slate → Medium Gray → Pure White | Pure luminance gradient focusing entirely on pattern structure without hue variation. | 
-| **Cyberpunk** | Neon Yellow → Deep Violet → Hot Pink → Dark Turquoise | High-energy contrast mapping popular in futuristic dark UI visualizations. | 
+| Palette Name | Color Breakdown | Visual Effect & Mood |
+| ----- | ----- | ----- |
+| **Spectrum** | Red → Yellow → Green → Cyan → Blue → Magenta | Full dynamic RGB color wheel cycling. Bright, vivid, and highly energetic. |
+| **Fire** | Black → Deep Red → Orange → Yellow → Pure White | Intense heat gradient mapping from cold dark spots to blinding thermal highlights. |
+| **Ocean** | Deep Navy → Royal Blue → Aqua Cyan → Turquoise → Seafoam Green | Cool, relaxing aquatic tones with smooth depth gradients. |
+| **Neon** | Electric Magenta → Cyber Cyan → Vivid Purple → Bright Lime | High-contrast 80s synthwave / retrowave aesthetics. |
+| **Pastel** | Soft Pink → Pale Lavender → Mint Green → Light Peach | Low-saturation, smooth, desaturated tones gentle on the eyes. |
+| **Monochrome** | Black → Dark Slate → Medium Gray → Pure White | Pure luminance gradient focusing entirely on pattern structure without hue variation. |
+| **Cyberpunk** | Neon Yellow → Deep Violet → Hot Pink → Dark Turquoise | High-energy contrast mapping popular in futuristic dark UI visualizations. |
 
 ---
 
