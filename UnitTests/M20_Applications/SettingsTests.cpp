@@ -281,6 +281,11 @@ namespace
         CHECK_EQ(pongVolume->stepInt, 10);
         CHECK(pongVolume->intZeroText == "Off");
 
+        const SettingDefinition* pongSoundEnabled = pong.Find("Sound Enabled");
+        CHECK(pongSoundEnabled != nullptr);
+        CHECK_EQ(pongSoundEnabled->type, ESettingType::Bool);
+        CHECK(pongSoundEnabled->defaultBool);
+
         CHECK_EQ(pong.GetFixedPresets().size(), 2U);
         CHECK(pong.GetFixedPresets()[0].name == "Classic");
         CHECK(pong.GetFixedPresets()[1].name == "Turbo");
