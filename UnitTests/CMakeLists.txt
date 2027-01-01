@@ -8,7 +8,7 @@ project(fraxis_unit_tests CXX)
 
 find_package(Threads REQUIRED)
 
-option(FRAXIS_BUILD_M20_M27_TESTS "Build host tests for M20 and M27" OFF)
+option(FRAXIS_BUILD_SIMULATOR_TESTS "Build simulator host tests" OFF)
 option(FRAXIS_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -253,10 +253,10 @@ if(esp_nvs_test_count EQUAL 0)
     message(FATAL_ERROR "No ESP NVS unit tests were found")
 endif()
 
-if(FRAXIS_BUILD_M20_M27_TESTS)
+if(FRAXIS_BUILD_SIMULATOR_TESTS)
     find_package(GTest REQUIRED)
 
-    set(M20_M27_PRODUCTION_SOURCES
+    set(SIMULATOR_PRODUCTION_SOURCES
         "${MAIN_DIR}/M00_System/Tasks/PassiveBuzzerTask.cpp"
         "${MAIN_DIR}/M10_Composition/PassiveBuzzer/PassiveBuzzerContext.cpp"
         "${MAIN_DIR}/M20_Applications/ApplicationArena.cpp"
@@ -377,7 +377,7 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${MAIN_DIR}/M90_Utilities/Math/BitUtilities.cpp"
     )
 
-    set(M20_M27_TEST_SOURCES
+    set(SIMULATOR_TEST_SOURCES
         "${SIMULATOR_UNIT_TESTS_DIR}/M10_Composition/PassiveBuzzer/PassiveBuzzerContextTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationArenaTests.cpp"
         "${SIMULATOR_UNIT_TESTS_DIR}/M20_Applications/ApplicationsManagerTests.cpp"
@@ -490,27 +490,27 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
         "${SIMULATOR_UNIT_TESTS_DIR}/M90_Utilities/Time/TimeUtilitiesTests.cpp"
     )
 
-    add_executable(fraxis_m20_m27_tests
+    add_executable(fraxis_simulator_tests
         ${PRODUCTION_SOURCES}
-        ${M20_M27_PRODUCTION_SOURCES}
-        ${M20_M27_TEST_SOURCES}
+        ${SIMULATOR_PRODUCTION_SOURCES}
+        ${SIMULATOR_TEST_SOURCES}
     )
 
-    target_include_directories(fraxis_m20_m27_tests PRIVATE
+    target_include_directories(fraxis_simulator_tests PRIVATE
         "${MAIN_DIR}"
         "${SIMULATOR_UNIT_TESTS_DIR}"
     )
 
-    target_link_libraries(fraxis_m20_m27_tests PRIVATE GTest::gtest_main Threads::Threads)
+    target_link_libraries(fraxis_simulator_tests PRIVATE GTest::gtest_main Threads::Threads)
 
     if(MSVC)
-        target_compile_options(fraxis_m20_m27_tests PRIVATE /W4)
+        target_compile_options(fraxis_simulator_tests PRIVATE /W4)
     else()
-        target_compile_options(fraxis_m20_m27_tests PRIVATE -Wall -Wextra)
+        target_compile_options(fraxis_simulator_tests PRIVATE -Wall -Wextra)
     endif()
 
-    set(M20_M27_REGISTERED_TESTS)
-    foreach(test_source IN LISTS M20_M27_TEST_SOURCES)
+    set(SIMULATOR_REGISTERED_TESTS)
+    foreach(test_source IN LISTS SIMULATOR_TEST_SOURCES)
         file(STRINGS "${test_source}" test_lines
             REGEX "^[ \\t]*TEST(_F)?\\([ \\t]*[A-Za-z0-9_]+[ \\t]*,[ \\t]*[A-Za-z0-9_]+[ \\t]*\\)")
         foreach(test_line IN LISTS test_lines)
@@ -520,17 +520,17 @@ if(FRAXIS_BUILD_M20_M27_TESTS)
                 if(NOT MSVC AND test_full_name STREQUAL "TimeUtilitiesTest.WindowsHighResolutionTimerRestoresResolutionOnDestruction")
                     continue()
                 endif()
-                set(ctest_name "M20M27.${test_full_name}")
+                set(ctest_name "Simulator.${test_full_name}")
                 add_test(NAME "${ctest_name}"
-                    COMMAND $<TARGET_FILE:fraxis_m20_m27_tests> "--gtest_filter=${test_full_name}")
-                set_tests_properties("${ctest_name}" PROPERTIES LABELS "m20_m27")
-                list(APPEND M20_M27_REGISTERED_TESTS "${test_full_name}")
+                    COMMAND $<TARGET_FILE:fraxis_simulator_tests> "--gtest_filter=${test_full_name}")
+                set_tests_properties("${ctest_name}" PROPERTIES LABELS "simulator")
+                list(APPEND SIMULATOR_REGISTERED_TESTS "${test_full_name}")
             endif()
         endforeach()
     endforeach()
 
-    list(LENGTH M20_M27_REGISTERED_TESTS m20_m27_test_count)
-    if(m20_m27_test_count EQUAL 0)
-        message(FATAL_ERROR "No M20 or M27 unit tests were found")
+    list(LENGTH SIMULATOR_REGISTERED_TESTS simulator_test_count)
+    if(simulator_test_count EQUAL 0)
+        message(FATAL_ERROR "No simulator unit tests were found")
     endif()
 endif()

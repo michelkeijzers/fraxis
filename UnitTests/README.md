@@ -6,8 +6,8 @@ fraxis firmware. CMake builds these test targets:
 - `fraxis_unit_tests`: dependency-free host tests (see `TestFramework.hpp`).
 - `fraxis_esp_nvs_tests`: host tests for the ESP NVS implementation, compiled
   against minimal fake ESP-IDF headers.
-- `fraxis_m20_m27_tests`: GoogleTest tests from `Simulator/UnitTests`, enabled
-  with `FRAXIS_BUILD_M20_M27_TESTS=ON`. This target contains all
+- `fraxis_simulator_tests`: GoogleTest tests from `Simulator/UnitTests`, enabled
+  with `FRAXIS_BUILD_SIMULATOR_TESTS=ON`. This target contains all
   platform-independent simulator tests.
 
 ## Run
@@ -25,7 +25,7 @@ Simulator tests on Linux (requires GoogleTest, for example `libgtest-dev`):
 ```bash
 cmake -S UnitTests -B UnitTests/build-simulator \
   -DCMAKE_BUILD_TYPE=Debug \
-  -DFRAXIS_BUILD_M20_M27_TESTS=ON
+  -DFRAXIS_BUILD_SIMULATOR_TESTS=ON
 cmake --build UnitTests/build-simulator --parallel
 ctest --test-dir UnitTests/build-simulator --output-on-failure
 ```
@@ -36,7 +36,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer enabled.
 ## Scope
 
 All platform-independent simulator tests in `Simulator/UnitTests` run on Linux
-through `fraxis_m20_m27_tests`. This covers M00, M10 composition, M20-M27
+through `fraxis_simulator_tests`. This covers M00, M10 composition, M20-M27
 applications and menu, M30, M40, M50, M60, M80, M81 and M90 tests, including
 the Host service implementations.
 
