@@ -64,6 +64,32 @@ namespace M40::I2c
                         message.lcd2004Line.number, message.lcd2004Line.content.data());
                     break;
 
+                case M30::I2c::I2cOutputQueue::Message::EType::Lcd2004ClearScreen:
+                    _lcd2004.ClearScreen();
+                    break;
+
+                case M30::I2c::I2cOutputQueue::Message::EType::Lcd2004ReturnHome:
+                    _lcd2004.ReturnHome();
+                    break;
+
+                case M30::I2c::I2cOutputQueue::Message::EType::Lcd2004DisplayEnabled:
+                    _lcd2004.SetDisplayEnabled(message.lcd2004DisplayEnabled.enabled);
+                    break;
+
+                case M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled:
+                    _lcd2004.SetBacklightEnabled(message.lcd2004BacklightEnabled.enabled);
+                    break;
+
+                case M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CursorPosition:
+                    _lcd2004.SetCursorPosition(
+                        message.lcd2004CursorPosition.row,
+                        message.lcd2004CursorPosition.column);
+                    break;
+
+                case M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CursorEnabled:
+                    _lcd2004.SetCursorEnabled(message.lcd2004CursorEnabled.enabled);
+                    break;
+
                 default:
                     GetAssert().Fail(M30::Types::ETaskId::I2cTask, "Unknown message type");
                     break;

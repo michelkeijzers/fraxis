@@ -64,17 +64,24 @@ namespace M40::I2c
             uint8_t lineNumber,
             std::string_view line);
 
+        void ClearScreen();
+
+        void ReturnHome();
+
+        void SetDisplayEnabled(bool enabled);
+
+        void SetBacklightEnabled(bool enabled);
+
+        void SetCursorPosition(uint8_t row, uint8_t column);
+
+        void SetCursorEnabled(bool enabled);
+
         M50::I2c::ILcd2004DeviceModel& GetLcd2004DeviceModel();
 
     private:
         M90::Assert::IAssert& _assert;
 
         std::array<std::string, NUMBER_OF_LINES> _lines;
-        /// TO DO FUTURE: Add cursor/screen enabled
-        /// bool _screenEnabled;
-        /// uint8_t _cursorX;
-        /// uint8_t _cursorY;
-        /// bool _cursorEnabled;
 
         M50::I2c::ILcd2004DeviceModel& _lcd2004DeviceModel;
     };

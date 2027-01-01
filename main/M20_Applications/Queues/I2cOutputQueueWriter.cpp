@@ -79,4 +79,53 @@ namespace M20::Queues
             M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH + 1);
         SendMessageOrCountDrop(&message);
     }
+
+    void I2cOutputQueueWriter::SendLcd2004ClearScreen()
+    {
+        M30::I2c::I2cOutputQueue::Message message = {};
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004ClearScreen;
+        SendMessageOrCountDrop(&message);
+    }
+
+    void I2cOutputQueueWriter::SendLcd2004ReturnHome()
+    {
+        M30::I2c::I2cOutputQueue::Message message = {};
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004ReturnHome;
+        SendMessageOrCountDrop(&message);
+    }
+
+    void I2cOutputQueueWriter::SendLcd2004DisplayEnabled(bool enabled)
+    {
+        M30::I2c::I2cOutputQueue::Message message = {};
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004DisplayEnabled;
+        message.lcd2004DisplayEnabled.enabled = enabled;
+        SendMessageOrCountDrop(&message);
+    }
+
+    void I2cOutputQueueWriter::SendLcd2004BacklightEnabled(bool enabled)
+    {
+        M30::I2c::I2cOutputQueue::Message message = {};
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled;
+        message.lcd2004BacklightEnabled.enabled = enabled;
+        SendMessageOrCountDrop(&message);
+    }
+
+    void I2cOutputQueueWriter::SendLcd2004CursorPosition(
+        uint8_t row,
+        uint8_t column)
+    {
+        M30::I2c::I2cOutputQueue::Message message = {};
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CursorPosition;
+        message.lcd2004CursorPosition.row = row;
+        message.lcd2004CursorPosition.column = column;
+        SendMessageOrCountDrop(&message);
+    }
+
+    void I2cOutputQueueWriter::SendLcd2004CursorEnabled(bool enabled)
+    {
+        M30::I2c::I2cOutputQueue::Message message = {};
+        message.type = M30::I2c::I2cOutputQueue::Message::EType::Lcd2004CursorEnabled;
+        message.lcd2004CursorEnabled.enabled = enabled;
+        SendMessageOrCountDrop(&message);
+    }
 } // namespace M20::Queues

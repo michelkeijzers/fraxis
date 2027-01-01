@@ -52,6 +52,52 @@ namespace M40::I2c
         GetLcd2004DeviceModel().SetLine(lineNumber, line);
     }
 
+    void Lcd2004DomainModel::ClearScreen()
+    {
+        for (auto& line : _lines)
+        {
+            line = std::string(Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
+        }
+        GetLcd2004DeviceModel().ClearScreen();
+    }
+
+    void Lcd2004DomainModel::ReturnHome()
+    {
+        GetLcd2004DeviceModel().ReturnHome();
+    }
+
+    void Lcd2004DomainModel::SetDisplayEnabled(bool enabled)
+    {
+        GetLcd2004DeviceModel().SetDisplayEnabled(enabled);
+    }
+
+    void Lcd2004DomainModel::SetBacklightEnabled(bool enabled)
+    {
+        GetLcd2004DeviceModel().SetBacklightEnabled(enabled);
+    }
+
+    void Lcd2004DomainModel::SetCursorPosition(uint8_t row, uint8_t column)
+    {
+        _assert.IsBetween(
+            M30::Types::ETaskId::I2cTask,
+            row,
+            0,
+            Lcd2004DomainModelConstants::NUMBER_OF_LINES,
+            "Cursor row must be between 0 and 3");
+        _assert.IsBetween(
+            M30::Types::ETaskId::I2cTask,
+            column,
+            0,
+            Lcd2004DomainModelConstants::LINE_WIDTH,
+            "Cursor column must be between 0 and 19");
+        GetLcd2004DeviceModel().SetCursorPosition(row, column);
+    }
+
+    void Lcd2004DomainModel::SetCursorEnabled(bool enabled)
+    {
+        GetLcd2004DeviceModel().SetCursorEnabled(enabled);
+    }
+
     M50::I2c::ILcd2004DeviceModel& Lcd2004DomainModel::GetLcd2004DeviceModel()
     {
         return _lcd2004DeviceModel;

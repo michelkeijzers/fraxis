@@ -77,6 +77,46 @@ namespace M20::ApplicationsTests
         EXPECT_EQ(fixture.i2cOutputMessages.sent.size(), 1U);
     }
 
+    TEST(SendTest, SendsLcdControlMessages)
+    {
+        M20::UnitTests::SendFixture fixture;
+
+        fixture.send.ClearScreen();
+        fixture.send.ReturnHome();
+        fixture.send.DisplayEnabled(false);
+        fixture.send.BacklightEnabled(false);
+        fixture.send.CursorPosition(2, 7);
+        fixture.send.CursorEnabled(true);
+
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 6U);
+        using Message = M30::I2c::I2cOutputQueue::Message;
+        const auto& sent = fixture.i2cOutputMessages.sent;
+        EXPECT_TRUE(sent[0].type == Message::EType::Lcd2004ClearScreen);
+        EXPECT_TRUE(sent[1].type == Message::EType::Lcd2004ReturnHome);
+        EXPECT_TRUE(sent[2].type == Message::EType::Lcd2004DisplayEnabled);
+        EXPECT_FALSE(sent[2].lcd2004DisplayEnabled.enabled);
+        EXPECT_TRUE(sent[3].type == Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_FALSE(sent[3].lcd2004BacklightEnabled.enabled);
+        EXPECT_TRUE(sent[4].type == Message::EType::Lcd2004CursorPosition);
+        EXPECT_EQ(sent[4].lcd2004CursorPosition.row, 2);
+        EXPECT_EQ(sent[4].lcd2004CursorPosition.column, 7);
+        EXPECT_TRUE(sent[5].type == Message::EType::Lcd2004CursorEnabled);
+        EXPECT_TRUE(sent[5].lcd2004CursorEnabled.enabled);
+        EXPECT_EQ(fixture.assertion.isBetweenCalls, 2);
+        EXPECT_TRUE(fixture.assertion.lastBetweenPassed);
+    }
+
+    TEST(SendTest, LcdCursorPositionAssertsBounds)
+    {
+        M20::UnitTests::SendFixture fixture;
+
+        fixture.send.CursorPosition(4, 20);
+
+        EXPECT_EQ(fixture.i2cOutputMessages.sent.size(), 1U);
+        EXPECT_EQ(fixture.assertion.isBetweenCalls, 2);
+        EXPECT_FALSE(fixture.assertion.lastBetweenPassed);
+    }
+
     TEST(SendTest, SendsTm1637MessagesToSevenSegmentsDisplaysQueue)
     {
         M20::UnitTests::SendFixture fixture;

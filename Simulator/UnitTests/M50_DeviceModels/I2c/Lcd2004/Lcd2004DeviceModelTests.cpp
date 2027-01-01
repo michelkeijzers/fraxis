@@ -145,6 +145,18 @@ namespace M50::Lcd2004Tests
         EXPECT_DEATH(model.SetCustomCharacterData(0, glyph), ".*");
         EXPECT_DEATH(model.ClearCharacterDirty(0), ".*");
         EXPECT_DEATH(model.ClearCursorDirty(), ".*");
+        EXPECT_DEATH(model.ClearScreen(), ".*");
+        EXPECT_DEATH(model.ReturnHome(), ".*");
+        EXPECT_DEATH(model.SetDisplayEnabled(false), ".*");
+        EXPECT_DEATH(model.SetBacklightEnabled(false), ".*");
+        EXPECT_DEATH(model.SetCursorPosition(0, 0), ".*");
+        EXPECT_DEATH(model.SetCursorEnabled(true), ".*");
+        EXPECT_DEATH(model.ClearClearScreenDirty(), ".*");
+        EXPECT_DEATH(model.ClearReturnHomeDirty(), ".*");
+        EXPECT_DEATH(model.ClearDisplayEnabledDirty(), ".*");
+        EXPECT_DEATH(model.ClearBacklightEnabledDirty(), ".*");
+        EXPECT_DEATH(model.ClearCursorPositionDirty(), ".*");
+        EXPECT_DEATH(model.ClearCursorEnabledDirty(), ".*");
     }
 
     TEST(Lcd2004DeviceModelTest, TracksMultipleDirtyLinesUntilEachIsUpdated)
@@ -175,6 +187,108 @@ namespace M50::Lcd2004Tests
 
         model.UpdateLine(3);
         EXPECT_EQ(model.GetDirtyLineNumber(), -1);
+        EXPECT_FALSE(implementation.IsDirty());
+    }
+
+    TEST(Lcd2004DeviceModelTest, TracksBasicControlStateAndDirtyFlags)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::Container::ContainerUtilities containers;
+        M90::String::StringUtilities strings{ assertion };
+        M50::I2c::Lcd2004DeviceModel implementation{
+            0x27, assertion, log, containers, strings };
+        M50::I2c::ILcd2004DeviceModel& model = implementation;
+        implementation.Initialize();
+
+        EXPECT_TRUE(model.IsDisplayEnabled());
+        EXPECT_TRUE(model.IsBacklightEnabled());
+        EXPECT_EQ(model.GetCursorRow(), 0);
+        EXPECT_EQ(model.GetCursorColumn(), 0);
+        EXPECT_FALSE(model.IsCursorEnabled());
+        EXPECT_FALSE(implementation.IsDirty());
+        EXPECT_FALSE(model.IsClearScreenDirty());
+        EXPECT_FALSE(model.IsReturnHomeDirty());
+        EXPECT_FALSE(model.IsDisplayEnabledDirty());
+        EXPECT_FALSE(model.IsBacklightEnabledDirty());
+        EXPECT_FALSE(model.IsCursorPositionDirty());
+        EXPECT_FALSE(model.IsCursorEnabledDirty());
+
+        model.SetLine(0, std::string(20, 'A'));
+        EXPECT_TRUE(implementation.IsDirty());
+        model.ClearScreen();
+        EXPECT_EQ(std::string(model.GetLine(0)), std::string(20, ' '));
+        EXPECT_EQ(std::string(model.GetPreviousLine(0)), std::string(20, ' '));
+        EXPECT_EQ(model.GetDirtyLineNumber(), -1);
+        EXPECT_EQ(model.GetCursorRow(), 0);
+        EXPECT_EQ(model.GetCursorColumn(), 0);
+        EXPECT_TRUE(model.IsClearScreenDirty());
+        EXPECT_TRUE(implementation.IsDirty());
+        model.ClearClearScreenDirty();
+        EXPECT_FALSE(model.IsClearScreenDirty());
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetDisplayEnabled(false);
+        EXPECT_FALSE(model.IsDisplayEnabled());
+        EXPECT_TRUE(model.IsDisplayEnabledDirty());
+        model.ClearDisplayEnabledDirty();
+        EXPECT_FALSE(model.IsDisplayEnabledDirty());
+        EXPECT_FALSE(implementation.IsDirty());
+        model.SetDisplayEnabled(false);
+        EXPECT_FALSE(model.IsDisplayEnabledDirty());
+
+        model.SetBacklightEnabled(false);
+        EXPECT_FALSE(model.IsBacklightEnabled());
+        EXPECT_TRUE(model.IsBacklightEnabledDirty());
+        model.ClearBacklightEnabledDirty();
+        EXPECT_FALSE(model.IsBacklightEnabledDirty());
+        EXPECT_FALSE(implementation.IsDirty());
+        model.SetBacklightEnabled(false);
+        EXPECT_FALSE(model.IsBacklightEnabledDirty());
+
+        model.SetCursorEnabled(true);
+        EXPECT_TRUE(model.IsCursorEnabled());
+        EXPECT_TRUE(model.IsCursorEnabledDirty());
+        EXPECT_TRUE(model.IsCursorDirty());
+        model.ClearCursorEnabledDirty();
+        EXPECT_FALSE(model.IsCursorEnabledDirty());
+        EXPECT_FALSE(model.IsCursorDirty());
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetCursorPosition(2, 7);
+        EXPECT_EQ(model.GetCursorRow(), 2);
+        EXPECT_EQ(model.GetCursorColumn(), 7);
+        EXPECT_TRUE(model.IsCursorPositionDirty());
+        EXPECT_TRUE(model.IsCursorDirty());
+        EXPECT_TRUE(implementation.IsDirty());
+        model.ClearCursorPositionDirty();
+        EXPECT_FALSE(model.IsCursorPositionDirty());
+        EXPECT_FALSE(model.IsCursorDirty());
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetCursorPosition(2, 7);
+        EXPECT_TRUE(model.IsCursorPositionDirty());
+        model.ClearCursorDirty();
+        EXPECT_FALSE(model.IsCursorDirty());
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetCursorPosition(1, 1);
+        model.ReturnHome();
+        EXPECT_EQ(model.GetCursorRow(), 0);
+        EXPECT_EQ(model.GetCursorColumn(), 0);
+        EXPECT_FALSE(model.IsCursorPositionDirty());
+        EXPECT_TRUE(model.IsReturnHomeDirty());
+        model.ClearReturnHomeDirty();
+        EXPECT_FALSE(model.IsReturnHomeDirty());
+        EXPECT_FALSE(implementation.IsDirty());
+
+        model.SetLine(0, std::string(20, 'A'));
+        model.ReturnHome();
+        model.ClearScreen();
+        EXPECT_FALSE(model.IsReturnHomeDirty());
+        EXPECT_EQ(std::string(model.GetLine(0)), std::string(20, ' '));
+        EXPECT_TRUE(model.IsClearScreenDirty());
+        model.ClearClearScreenDirty();
         EXPECT_FALSE(implementation.IsDirty());
     }
 }

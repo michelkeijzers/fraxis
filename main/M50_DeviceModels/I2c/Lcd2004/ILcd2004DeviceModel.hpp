@@ -86,6 +86,52 @@ namespace M50::I2c
         
         virtual void ClearCursorDirty() = 0;
 
+        virtual void ClearScreen() = 0;
+
+        [[nodiscard]] virtual bool IsClearScreenDirty() const = 0;
+
+        virtual void ClearClearScreenDirty() = 0;
+
+        virtual void ReturnHome() = 0;
+
+        [[nodiscard]] virtual bool IsReturnHomeDirty() const = 0;
+
+        virtual void ClearReturnHomeDirty() = 0;
+
+        [[nodiscard]] virtual bool IsDisplayEnabled() const = 0;
+
+        virtual void SetDisplayEnabled(bool enabled) = 0;
+
+        [[nodiscard]] virtual bool IsDisplayEnabledDirty() const = 0;
+
+        virtual void ClearDisplayEnabledDirty() = 0;
+
+        [[nodiscard]] virtual bool IsBacklightEnabled() const = 0;
+
+        virtual void SetBacklightEnabled(bool enabled) = 0;
+
+        [[nodiscard]] virtual bool IsBacklightEnabledDirty() const = 0;
+
+        virtual void ClearBacklightEnabledDirty() = 0;
+
+        [[nodiscard]] virtual uint8_t GetCursorRow() const = 0;
+
+        [[nodiscard]] virtual uint8_t GetCursorColumn() const = 0;
+
+        virtual void SetCursorPosition(uint8_t row, uint8_t column) = 0;
+
+        [[nodiscard]] virtual bool IsCursorPositionDirty() const = 0;
+
+        virtual void ClearCursorPositionDirty() = 0;
+
+        [[nodiscard]] virtual bool IsCursorEnabled() const = 0;
+
+        virtual void SetCursorEnabled(bool enabled) = 0;
+
+        [[nodiscard]] virtual bool IsCursorEnabledDirty() const = 0;
+
+        virtual void ClearCursorEnabledDirty() = 0;
+
         [[nodiscard]] virtual int8_t GetDirtyLineNumber() const = 0;
 
         virtual void UpdateLine(
