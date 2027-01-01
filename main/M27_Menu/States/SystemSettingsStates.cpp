@@ -34,7 +34,8 @@ namespace M27::States
         _verticalPressTime(0),
         _nextRepeat(0),
         _previewPlaying(false),
-        _previewStopTime(0)
+        _previewStopTime(0),
+        _confirmResetSystemSettings(false)
     {
         // No functionality required.
     }
@@ -46,6 +47,7 @@ namespace M27::States
         _editValue = 0;
         _originalValue = 0;
         _previewPlaying = false;
+        _confirmResetSystemSettings = false;
         ResetHolds();
     }
 
@@ -74,9 +76,23 @@ namespace M27::States
         case ESetting::LcdBacklight:
             return "Lcd Backlight";
 
+        case ESetting::ResetSystemSettings:
+            return "Reset Defaults";
+
         default:
             return "?";
         }
+    }
+
+    /* static */ bool SystemSettingsStates::IsActionSetting(uint8_t index)
+    {
+        return static_cast<ESetting>(index) ==
+            ESetting::ResetSystemSettings;
+    }
+
+    bool SystemSettingsStates::IsConfirmResetSystemSettings() const
+    {
+        return _confirmResetSystemSettings;
     }
 
     uint8_t SystemSettingsStates::GetSettingValue(
@@ -104,6 +120,9 @@ namespace M27::States
         case ESetting::LcdBacklight:
             return _applicationCommandsResolver().GetLcdBacklightEnabled()
                 ? 1U : 0U;
+
+        case ESetting::ResetSystemSettings:
+            return 0;
 
         default:
             return GetMinimum(index);
@@ -162,6 +181,9 @@ namespace M27::States
         case ESetting::LcdBacklight:
             return 1;
 
+        case ESetting::ResetSystemSettings:
+            return 0;
+
         default:
             return 0;
         }
@@ -186,6 +208,9 @@ namespace M27::States
 
         case ESetting::LcdBacklight:
             return 1;
+
+        case ESetting::ResetSystemSettings:
+            return 0;
 
         default:
             return 1;
@@ -224,6 +249,9 @@ namespace M27::States
         case ESetting::LcdBacklight:
             return (value == 0U) ? std::string("Off") : std::string("On");
 
+        case ESetting::ResetSystemSettings:
+            return "";
+
         default:
             return std::to_string(value);
         }
@@ -250,6 +278,9 @@ namespace M27::States
         case ESetting::SoundEnabled:
         case ESetting::LcdBacklight:
             return "(Off/On)";
+
+        case ESetting::ResetSystemSettings:
+            return "";
 
         default:
             return "";
@@ -287,6 +318,9 @@ namespace M27::States
                 value != 0U);
             break;
 
+        case ESetting::ResetSystemSettings:
+            break;
+
         default:
             break;
         }
@@ -294,10 +328,29 @@ namespace M27::States
 
     void SystemSettingsStates::StartEdit()
     {
+        ResetHolds();
+        if (_selectedSettingIndex ==
+            static_cast<uint8_t>(ESetting::ResetSystemSettings))
+        {
+            if (_confirmResetSystemSettings)
+            {
+                _confirmResetSystemSettings = false;
+                if (_applicationCommandsResolver)
+                {
+                    _applicationCommandsResolver().ResetSystemSettings();
+                }
+            }
+            else
+            {
+                _confirmResetSystemSettings = true;
+            }
+            return;
+        }
+
+        _confirmResetSystemSettings = false;
         _editSettingIndex = _selectedSettingIndex;
         _originalValue = GetSelectedValue();
         _editValue = _originalValue;
-        ResetHolds();
         _states.SetState(States::EState::S071_EditGeneralSetting);
     }
 
@@ -319,6 +372,7 @@ namespace M27::States
 
     void SystemSettingsStates::MoveSelection(int32_t direction)
     {
+        _confirmResetSystemSettings = false;
         const int32_t count = static_cast<int32_t>(NUMBER_OF_SETTINGS);
         int32_t index = static_cast<int32_t>(_selectedSettingIndex);
         index = ((index + direction) % count + count) % count;
@@ -446,6 +500,11 @@ namespace M27::States
         {
         case States::EState::S070_SystemSettings:
             ResetHolds();
+            if (_confirmResetSystemSettings)
+            {
+                _confirmResetSystemSettings = false;
+                break;
+            }
             if (_applicationCommandsResolver)
             {
                 _applicationCommandsResolver().SyncNvsSettings();
@@ -502,6 +561,11 @@ namespace M27::States
         {
         case States::EState::S070_SystemSettings:
             ResetHolds();
+            if (_confirmResetSystemSettings)
+            {
+                _confirmResetSystemSettings = false;
+                break;
+            }
             if (_applicationCommandsResolver)
             {
                 _applicationCommandsResolver().SyncNvsSettings();

@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 #include "../M20_Applications/TestSupport.hpp"
 #include "TestDoubles.hpp"
+#include "../../../main/M00_System/DeviceSettings.hpp"
 #include "../../../main/M20_Applications/ApplicationCommandsResolver.hpp"
 #include "../../../main/M20_Applications/ApplicationsManager.hpp"
 #include "../../../main/M20_Applications/Applications/ApplicationsInfo.hpp"
@@ -719,7 +720,9 @@ namespace M27::MenuFlowTests
         fixture.manager.OnJoystickButtonChanged(
             Types::EJoystickId::Player1, true);
 
-        // Select the fifth setting (Lcd Backlight) and open the editor.
+        // Select Lcd Backlight and open the editor.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
         fixture.manager.OnJoystickDirectionChanged(
             Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
         fixture.manager.OnJoystickDirectionChanged(
@@ -760,6 +763,86 @@ namespace M27::MenuFlowTests
             fixture.nvsService.uint8Values[
                 M20::Nvs::NvsSettings::LCD_BACKLIGHT_KEY],
             0);
+    }
+
+    TEST(MenuFlowTest, SystemSettingsResetDefaultsAsksConfirmationAndStores)
+    {
+        MenuFlowFixture fixture;
+        using NvsSettings = M20::Nvs::NvsSettings;
+        const uint32_t logLevels = 0x12345678U;
+        fixture.sendFixture.log.SetLogLevels(logLevels);
+        fixture.nvsService.uint32Values[NvsSettings::LOG_LEVELS_KEY] =
+            logLevels;
+        fixture.nvsSettings.Set7SegmentsBrightness(3);
+        fixture.nvsSettings.SetLedStripsBrightness(40);
+        fixture.nvsSettings.SetBuzzerVolume(20);
+        fixture.nvsSettings.SetSoundEnabled(false);
+        fixture.nvsSettings.SetLcdBacklightEnabled(false);
+        fixture.nvsService.uint8Values[
+            NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY] = 3;
+        fixture.nvsService.uint8Values[
+            NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 40;
+        fixture.nvsService.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 20;
+        fixture.nvsService.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 0;
+        fixture.nvsService.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 0;
+
+        // S000 -> S010, select the Settings row, open S070.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        // Select Reset Defaults.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        EXPECT_EQ(
+            fixture.states.GetSystemSettingsStates()
+                .GetSelectedSettingIndex(),
+            5);
+
+        // The first press asks for confirmation and does not reset.
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        auto screen = fixture.CurrentScreen();
+        EXPECT_EQ(screen[0], Padded("System settings"));
+        EXPECT_EQ(screen[1], Padded("  Reset Defaults"));
+        EXPECT_EQ(screen[2], Padded("Press again: confirm"));
+        EXPECT_EQ(screen[3], Padded("Up/Down: cancel"));
+        EXPECT_FALSE(fixture.nvsSettings.GetLcdBacklightEnabled());
+        EXPECT_EQ(fixture.nvsService.uint8Values[
+            NvsSettings::LCD_BACKLIGHT_KEY], 0);
+
+        // The second press restores defaults, applies them and stores them.
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        EXPECT_EQ(fixture.nvsSettings.Get7SegmentsBrightness(), 7);
+        EXPECT_EQ(fixture.nvsSettings.GetLedStripsBrightness(), 100);
+        EXPECT_EQ(fixture.nvsSettings.GetBuzzerVolume(), 50);
+        EXPECT_TRUE(fixture.nvsSettings.GetSoundEnabled());
+        EXPECT_TRUE(fixture.nvsSettings.GetLcdBacklightEnabled());
+        EXPECT_EQ(fixture.nvsService.uint8Values[
+            NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY],
+            M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(fixture.nvsService.uint8Values[
+            NvsSettings::LED_STRIPS_BRIGHTNESS_KEY],
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(fixture.nvsService.uint8Values[
+            NvsSettings::BUZZER_VOLUME_KEY],
+            M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
+        EXPECT_EQ(fixture.nvsService.uint8Values[
+            NvsSettings::SOUND_ENABLED_KEY],
+            M00::DeviceSettings::NVS_SOUND_ENABLED_DEFAULT);
+        EXPECT_EQ(fixture.nvsService.uint8Values[
+            NvsSettings::LCD_BACKLIGHT_KEY],
+            M00::DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT);
+        EXPECT_EQ(fixture.nvsService.uint32Values[
+            NvsSettings::LOG_LEVELS_KEY], logLevels);
+        EXPECT_EQ(fixture.sendFixture.log.GetLogLevels(), logLevels);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S070_SystemSettings);
     }
 
     TEST(MenuFlowTest, SystemSettingsBuzzerEditRestoresOnCancel)

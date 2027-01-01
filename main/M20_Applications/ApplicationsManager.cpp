@@ -548,6 +548,13 @@ namespace M20
         ApplyLcdBacklight();
     }
 
+    void ApplicationsManager::ResetSystemSettings()
+    {
+        _nvsSettings.ResetSystemSettings();
+        ApplySystemSettings();
+        SyncNvsSettings();
+    }
+
     void ApplicationsManager::ApplySystemSettings()
     {
         Apply7SegmentsBrightness();

@@ -52,23 +52,51 @@ System settings
 v Buzzer Volume: 50%
 ```
 
-The fourth and fifth settings, `Sound Enabled` and `Lcd Backlight`, scroll into
-view when the selection moves down. The scroll marker follows the position in
-the list.
+The fourth to sixth rows, `Sound Enabled`, `Lcd Backlight` and
+`Reset Defaults`, scroll into view when the selection moves down. The scroll
+marker follows the position in the list. `Reset Defaults` is an action row and
+shows no value.
 
 | Input | Action |
 | ----- | ------ |
 | Up / Down | Select the previous / next setting. The list wraps. |
-| Right / joystick button | Open the selected setting in `S071`. |
+| Right / joystick button | Open the selected setting in `S071`, or ask confirmation for `Reset Defaults`. |
 | Left / System button | Return to `S010_SelectApplicationType` and save the changed values to NVS. |
 
 Holding Up or Down repeats the selection move with the same timing as the
 application settings menu: 500 ms start delay, 200 ms interval.
-Holding Left does not delete or reset anything in this version.
+Holding Left does not delete or reset anything. Use `Reset Defaults` with
+confirmation to restore the defaults.
 
 A change made in `S071` takes effect at once on the device.
 The value is written to NVS when the user leaves `S070`.
 The existing periodic NVS sync in `SettingsStates` still runs.
+
+### Reset Defaults confirmation
+
+Selecting `Reset Defaults` and pressing Right or the joystick button asks for
+confirmation before anything changes:
+
+```
+System settings
+  Reset Defaults
+Press again: confirm
+Up/Down: cancel
+```
+
+| Input | Action |
+| ----- | ------ |
+| Right / joystick button | Reset all five system settings to their defaults, apply them and write them to NVS. |
+| Up / Down | Cancel the confirmation and move the selection. |
+| Left / System button | Cancel the confirmation and stay in `S070`. |
+
+A confirmed reset restores the defaults of `7Seg Bright`, `Led Bright`,
+`Buzzer Volume`, `Sound Enabled` and `Lcd Backlight` at once. The hardware
+values are applied immediately and the default values are written to NVS.
+The reset does not change `log_levels`, the last selected application, view
+mode, type or tag, application presets, application settings or highscores.
+A value that is changed again after the reset is saved as usual when the user
+leaves `S070`.
 
 ### S071_EditSystemSetting (edit setting)
 
@@ -112,6 +140,7 @@ again. A value that is not accepted is not stored.
 | 3 | `Buzzer Volume` | `buzzer_volume` | `Int` | 0..50 % | 5 | 50 % | Send the effective duty cycle to the passive buzzer. |
 | 4 | `Sound Enabled` | `sound_enabled` | `On`/`Off` | Off or On | 1 | On | When Off, the effective buzzer duty cycle is 0 and previews are silent. |
 | 5 | `Lcd Backlight` | `lcd_backlight` | `On`/`Off` | Off or On | 1 | On | Send the backlight on/off state to the LCD2004. |
+| 6 | `Reset Defaults` | - | Action | - | - | - | After confirmation, restore all five settings above to their defaults, apply them and write them to NVS. |
 
 These settings are device-wide. They apply at start-up, also when the stored
 key is missing and the default is used, and directly when the user changes
@@ -196,6 +225,8 @@ Use these keys:
 
 | Data | Key | Type | Size (bytes) | Default |
 | ---- | --- | ---- | ------------ | ------- |
+| 7-Segment Brightness | `7_segments_bri` | `uint8_t` | 1 | 7 |
+| LED Strips Brightness | `led_strips_bri` | `uint8_t` | 1 | 100 |
 | Passive Buzzer Volume | `buzzer_volume` | `uint8_t` | 1 | 50 |
 | Sound Enabled | `sound_enabled` | `uint8_t` | 1 | 1 (On) |
 | LCD Backlight | `lcd_backlight` | `uint8_t` | 1 | 1 (On) |
@@ -207,6 +238,9 @@ Use these keys:
   Sound Enabled and LCD Backlight are stored as 0 (Off) or 1 (On).
 - System settings are written when the user leaves `S070`, not on each
   joystick repeat. This limits wear on the NVS flash.
+- `Reset Defaults` writes the five default values to NVS immediately after
+  confirmation. It keeps `log_levels`, the NVS version and the last selected
+  menu state.
 
 ## M27 changes (implemented)
 
@@ -218,7 +252,11 @@ Use these keys:
 - `ApplicationsManager` implements the system settings commands. The
   setters update `NvsSettings` and send the effective value to the hardware,
   using the active application factors where applicable. The LCD backlight
-  is sent unscaled through `SendLcd2004BacklightEnabled()`.
+  is sent unscaled through `SendLcd2004BacklightEnabled()`. Its
+  `ResetSystemSettings()` resets the five settings in `NvsSettings`, applies
+  them and syncs them to NVS.
+- `NvsSettings::ResetSystemSettings()` restores the five system setting
+  defaults in memory. It keeps the log levels and the last selected menu keys.
 - `States` sends the joystick and System button events for `S070` and
   `S071` to `SystemSettingsStates`, the same way it does for `S060` to
   `S062`. `States::IsSystemSettingsSelected()` reports the Settings row

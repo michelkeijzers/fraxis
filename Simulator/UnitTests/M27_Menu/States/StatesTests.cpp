@@ -126,9 +126,15 @@ namespace M27::StatesTests
             M27::States::States::EState::S021_SelectTag);
         const auto tags =
             fixture.states.GetApplicationSelectionStates().GetSelectableTags();
-        ASSERT_EQ(tags.size(), 2U);
+        ASSERT_EQ(tags.size(), 8U);
         EXPECT_EQ(tags[0], M20::Applications::Application::ETag::Arcade);
-        EXPECT_EQ(tags[1], M20::Applications::Application::ETag::Continuous);
+        EXPECT_EQ(tags[1], M20::Applications::Application::ETag::Interactive);
+        EXPECT_EQ(tags[2], M20::Applications::Application::ETag::TimeBased);
+        EXPECT_EQ(tags[3], M20::Applications::Application::ETag::TwoPlayers);
+        EXPECT_EQ(tags[4], M20::Applications::Application::ETag::DualMatrix);
+        EXPECT_EQ(tags[5], M20::Applications::Application::ETag::Ball);
+        EXPECT_EQ(tags[6], M20::Applications::Application::ETag::Bounce);
+        EXPECT_EQ(tags[7], M20::Applications::Application::ETag::Famous);
 
         fixture.states.OnJoystickLeft();
         EXPECT_EQ(

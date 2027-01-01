@@ -25,7 +25,7 @@ namespace M27::States
     class SystemSettingsStates
     {
     public:
-        static constexpr uint8_t NUMBER_OF_SETTINGS = 5;
+        static constexpr uint8_t NUMBER_OF_SETTINGS = 6;
         static constexpr uint16_t LONG_PRESS_MS = 500;
         static constexpr uint16_t REPEAT_INTERVAL_MS = 200;
         static constexpr uint16_t BUZZER_PREVIEW_MS = 100;
@@ -37,7 +37,8 @@ namespace M27::States
             LedStripsBrightness = 1,
             BuzzerVolume = 2,
             SoundEnabled = 3,
-            LcdBacklight = 4
+            LcdBacklight = 4,
+            ResetSystemSettings = 5
         };
 
         SystemSettingsStates(
@@ -81,6 +82,10 @@ namespace M27::States
         [[nodiscard]] uint8_t GetSelectedSettingIndex() const;
 
         [[nodiscard]] static std::string_view GetSettingName(uint8_t index);
+
+        [[nodiscard]] static bool IsActionSetting(uint8_t index);
+
+        [[nodiscard]] bool IsConfirmResetSystemSettings() const;
 
         [[nodiscard]] uint8_t GetSettingValue(uint8_t index) const;
 
@@ -160,5 +165,7 @@ namespace M27::States
         bool _previewPlaying;
 
         std::chrono::microseconds _previewStopTime;
+
+        bool _confirmResetSystemSettings;
     };
 } // namespace M27::States

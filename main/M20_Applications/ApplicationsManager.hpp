@@ -180,6 +180,8 @@ namespace M20
 
         void SetLcdBacklightEnabled(bool enabled) override;
 
+        void ResetSystemSettings() override;
+
         void PlayBuzzerPreview(uint8_t volume) override;
 
         void StopBuzzerPreview() override;

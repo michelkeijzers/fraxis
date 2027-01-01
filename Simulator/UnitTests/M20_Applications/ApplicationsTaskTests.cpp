@@ -406,7 +406,7 @@ namespace M20::ApplicationsTaskTests
         nvs.uint8Values[
             NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
             static_cast<uint8_t>(Application::EType::Game);
-        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 2;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 8;
 
         auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
         fixture.task.SetRtosTask(std::move(rtosTask));
@@ -415,7 +415,7 @@ namespace M20::ApplicationsTaskTests
 
         auto& selection = fixture.applications.menu.GetStates()
             .GetApplicationSelectionStates();
-        ASSERT_EQ(selection.GetSelectableTags().size(), 2U);
+        ASSERT_EQ(selection.GetSelectableTags().size(), 8U);
         EXPECT_EQ(selection.GetSelectedTagIndex(), 0);
         EXPECT_TRUE(selection.GetSelectedViewMode() ==
             ApplicationSelectionStates::EViewMode::Tag);

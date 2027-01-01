@@ -149,7 +149,11 @@ namespace M27::Renderer
             "TimeBased", 
             "TurnBased", 
             "TwoPlayers", 
-            "Vertical"
+            "Vertical",
+            "Ball",
+            "Bounce",
+            "DualMatrix",
+            "Famous"
         };
 
         _itemsToRender.clear();
@@ -541,6 +545,15 @@ namespace M27::Renderer
         _renderItems = false;
         _substituteLine0WithApplicationName = false;
 
+        if (systemStates.IsConfirmResetSystemSettings())
+        {
+            _renderedLines[0] = "System settings";
+            _renderedLines[1] = "  Reset Defaults";
+            _renderedLines[2] = "Press again: confirm";
+            _renderedLines[3] = "Up/Down: cancel";
+            return;
+        }
+
         _formattedItems.reserve(
             M27::States::SystemSettingsStates::NUMBER_OF_SETTINGS);
         for (uint8_t index = 0;
@@ -548,9 +561,12 @@ namespace M27::Renderer
         {
             std::string text(
                 M27::States::SystemSettingsStates::GetSettingName(index));
-            text += ": ";
-            text += M27::States::SystemSettingsStates::FormatValue(
-                index, systemStates.GetSettingValue(index));
+            if (!M27::States::SystemSettingsStates::IsActionSetting(index))
+            {
+                text += ": ";
+                text += M27::States::SystemSettingsStates::FormatValue(
+                    index, systemStates.GetSettingValue(index));
+            }
             _formattedItems.push_back(std::move(text));
         }
         for (const std::string& item : _formattedItems)

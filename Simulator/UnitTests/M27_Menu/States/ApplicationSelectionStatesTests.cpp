@@ -87,9 +87,10 @@ namespace M27::ApplicationSelectionStatesTests
         selection.SetSelectedApplicationType(Application::EType::Game);
         selection.FilterSelectableTags();
         auto tags = selection.GetSelectableTags();
-        ASSERT_EQ(tags.size(), 2U);
+        ASSERT_EQ(tags.size(), 8U);
         EXPECT_EQ(tags[0], Application::ETag::Arcade);
-        EXPECT_EQ(tags[1], Application::ETag::Continuous);
+        EXPECT_EQ(tags[1], Application::ETag::Interactive);
+        EXPECT_EQ(tags[7], Application::ETag::Famous);
 
         selection.SetSelectedApplicationType(Application::EType::Utility);
         selection.FilterSelectableTags();
@@ -184,9 +185,9 @@ namespace M27::ApplicationSelectionStatesTests
         selection.SetSelectedViewMode(ApplicationSelectionStates::EViewMode::Tag);
         selection.SetSelectedApplicationType(Application::EType::Game);
         selection.FilterSelectableTags();
-        ASSERT_EQ(selection.GetSelectableTags().size(), 2U);
+        ASSERT_EQ(selection.GetSelectableTags().size(), 8U);
 
-        selection.SetSelectedTagIndex(2);
+        selection.SetSelectedTagIndex(8);
         selection.FilterSelectableApplications();
 
         EXPECT_TRUE(selection.GetSelectableApplicationIndices().empty());

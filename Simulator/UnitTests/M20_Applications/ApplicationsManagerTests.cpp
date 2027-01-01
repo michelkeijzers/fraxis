@@ -515,6 +515,85 @@ namespace M20::ApplicationsManagerTests
             .lcd2004BacklightEnabled.enabled);
     }
 
+    TEST(ApplicationsManagerTest, ResetSystemSettingsRestoresDefaultsAppliesAndStores)
+    {
+        ApplicationsTestFixture fixture;
+        using NvsSettings = M20::Nvs::NvsSettings;
+        auto& nvs = fixture.nvsService;
+        const uint32_t logLevels = 0x12345678U;
+        fixture.sendFixture.log.SetLogLevels(logLevels);
+        nvs.uint32Values[NvsSettings::LOG_LEVELS_KEY] = logLevels;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] =
+            fixture.nvsSettings.GetLastSelectedApplicationIndex();
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] =
+            fixture.nvsSettings.GetLastSelectedViewModeIndex();
+        nvs.uint8Values[
+            NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
+            fixture.nvsSettings.GetLastSelectedApplicationTypeIndex();
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] =
+            fixture.nvsSettings.GetLastSelectedTagIndex();
+        fixture.nvsSettings.Set7SegmentsBrightness(3);
+        fixture.nvsSettings.SetLedStripsBrightness(40);
+        fixture.nvsSettings.SetBuzzerVolume(20);
+        fixture.nvsSettings.SetSoundEnabled(false);
+        fixture.nvsSettings.SetLcdBacklightEnabled(false);
+        nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY] = 3;
+        nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 40;
+        nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 20;
+        nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 0;
+
+        fixture.manager.ResetSystemSettings();
+
+        EXPECT_EQ(fixture.manager.Get7SegmentsBrightness(),
+            M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(fixture.manager.GetLedStripsBrightness(),
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(fixture.manager.GetBuzzerVolume(),
+            M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
+        EXPECT_TRUE(fixture.manager.GetSoundEnabled());
+        EXPECT_TRUE(fixture.manager.GetLcdBacklightEnabled());
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY],
+            M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY],
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY],
+            M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY],
+            M00::DeviceSettings::NVS_SOUND_ENABLED_DEFAULT);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY],
+            M00::DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT);
+        EXPECT_EQ(nvs.writeUint8Calls, 5);
+        EXPECT_EQ(nvs.writeUint16Calls, 0);
+        EXPECT_EQ(nvs.writeUint32Calls, 0);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(fixture.sendFixture.log.GetLogLevels(), logLevels);
+
+        const auto& seven =
+            fixture.sendFixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(seven.size(), 3U);
+        for (const auto& message : seven)
+        {
+            EXPECT_EQ(message.tm1637Brightness.brightness,
+                M00::DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT);
+        }
+        ASSERT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1U);
+        EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent[0]
+            .brightness.percentage,
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        ASSERT_EQ(
+            fixture.sendFixture.passiveBuzzerMessages.sent.size(), 1U);
+        EXPECT_EQ(fixture.sendFixture.passiveBuzzerMessages.sent[0]
+            .setDutyCycle.dutyCyclePercentage,
+            M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
+        ASSERT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 1U);
+        const auto& backlight =
+            fixture.sendFixture.i2cOutputMessages.sent[0];
+        EXPECT_TRUE(backlight.type ==
+            M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_TRUE(backlight.lcd2004BacklightEnabled.enabled);
+    }
+
     TEST(ApplicationsManagerTest, ReadNvsSettingsLoadsAndAppliesAllSystemSettings)
     {
         ApplicationsTestFixture fixture;

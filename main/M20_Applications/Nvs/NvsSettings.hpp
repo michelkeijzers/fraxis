@@ -116,6 +116,9 @@ namespace M20::Nvs
 
         void SetLcdBacklightEnabled(bool enabled);
 
+        /// @brief Resets the five system settings to their defaults.
+        void ResetSystemSettings();
+
         [[nodiscard]] uint16_t GetLastSelectedApplicationIndex() const override;
 
         void SetLastSelectedApplicationIndex(

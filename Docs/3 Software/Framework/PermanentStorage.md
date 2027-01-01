@@ -61,6 +61,9 @@ At start-up the system settings are read from NVS and applied to the hardware.
 This also applies the defaults when a key is missing. A change in the system
 settings menu applies to the device at once, scaled by the active application
 factors if an application is running.
+`Reset Defaults` in the system settings menu writes the defaults of the five
+system settings to NVS at once after confirmation and applies them. It keeps
+`log_levels`, `nvs_version` and the last selected menu keys.
 
 ### Static Applications Info
 

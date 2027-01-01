@@ -7,7 +7,7 @@ Each player defends a side and tries to hit the ball past the other paddle.
 
 ## TAGS
 
-2 Players, Action, Arcade, Bouncing, Reflex, Timed, Versus
+Arcade, Interactive, Time Based, Two Players, Dual Matrix, Ball, Bounce, Famous
 
 ## ORIENTATION
 
@@ -89,7 +89,7 @@ Both players use the same paddle size.
 
 ### Sound Enabled
 
-When On, the buzzer gives a short beep when the game opens, and on wall bounces, paddle hits and points. When Off, the game is silent.
+When On, the buzzer gives a short beep when the game opens, on wall bounces, paddle hits and points, and at the end of the game. When Off, the game is silent.
 
 The buzzer duty cycle is calculated by `ApplicationsManager` from the system `Buzzer Volume` and the Pong `Volume` factor. Pong does not send its own duty cycle.
 
