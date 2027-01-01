@@ -24,10 +24,10 @@ namespace M60::PassiveBuzzer
         _dutyCyclePercentage(
             M30::Types::PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE),
         _pwmService(pwmService),
-        _rtosTask(nullptr),
-        _initialized(false)
+        _rtosTask(nullptr)
     {
-        // No functionality required.
+        GetAssert().IsEsp32Pin(
+            M30::Types::ETaskId::PassiveBuzzerTask, pwmPin, "PWM pin");
     }
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -41,13 +41,13 @@ namespace M60::PassiveBuzzer
 
     bool PassiveBuzzerDeviceDriver::IsInitialized() const
     {
-        return _initialized;
+        return DeviceDriver::IsInitialized();
     }
 
     void PassiveBuzzerDeviceDriver::Initialize()
     {
         _pwmService.Config(_pwmPin, _frequency, GetDutyCycle());
-        _initialized = true;
+        MarkInitialized();
     }
 
     M80::PwmService::IPwmService& PassiveBuzzerDeviceDriver::GetPwm()
@@ -80,6 +80,11 @@ namespace M60::PassiveBuzzer
     void PassiveBuzzerDeviceDriver::SetDutyCyclePercentage(
         uint8_t dutyCyclePercentage)
     {
+        GetAssert().IsTrue(
+            M30::Types::ETaskId::PassiveBuzzerTask,
+            dutyCyclePercentage <=
+                M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE,
+            "dutyCyclePercentage");
         _dutyCyclePercentage = dutyCyclePercentage;
         if (IsInitialized())
         {

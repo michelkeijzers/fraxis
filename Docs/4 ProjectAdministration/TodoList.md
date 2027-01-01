@@ -61,9 +61,6 @@
 |      | M10       | Passive Buzzer |                           |             |
 |      | M20       | Passive Buzzer |                           |             |
 |      | M30       | Passive Buzzer |                           |             |
-|      | M40       | Passive Buzzer |                           |             |
-|      | M50       | Passive Buzzer |                           |             |
-|      | M60       | Passive Buzzer |                           |             |
 |      | M10       | Micro SD Card  |                           |             |
 |      | M20       | Micro SD Card  |                           |             |
 |      | M30       | Micro SD Card  |                           |             |
@@ -97,6 +94,9 @@
 | Done    | M50       | PinIo          | Connect to M60                |                                 |
 | Done    | M60       | MCP23017       | Create device drivers        |                                 |
 | Done    | M20       | PinIO          | Process input queue messages |                                 |
+| Done    | M40       | Passive Buzzer | Domain model and queue reader |                                 |
+| Done    | M50       | Passive Buzzer | Finish device model           |                                 |
+| Done    | M60       | Passive Buzzer | Finish device driver          |                                 |
 
 # REJECTED
 

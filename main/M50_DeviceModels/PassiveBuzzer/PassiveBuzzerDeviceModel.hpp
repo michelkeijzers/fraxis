@@ -6,7 +6,6 @@
 #pragma once
 
 #include "IPassiveBuzzerDeviceModel.hpp"
-#include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../DeviceModel.hpp"
 #include <cstdint>
 

@@ -233,6 +233,45 @@ package "I2c" as I2cPackage
     I2cInputQueueWriter o-- IoPins
 }
 
+package "PassiveBuzzer" as PassiveBuzzerPackage
+{
+    class PassiveBuzzerDomainModel
+    {
+        + PassiveBuzzerDomainModel(\n IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,\n IDeviceModel& deviceModel,\n IAssert& assert,\n ILog& log)
+        + SetFrequency(uint32_t frequency)
+        + GetFrequency() const : uint32_t
+        + Start()
+        + Stop()
+        + IsPlaying() const : bool
+        + SetDutyCyclePercentage(uint8_t dutyCyclePercentage)
+        + GetDutyCyclePercentage() const : uint8_t
+        + GetPassiveBuzzerDeviceModel() : IPassiveBuzzerDeviceModel&
+        - _passiveBuzzerDeviceModel : IPassiveBuzzerDeviceModel&
+        - _frequency : uint32_t
+        - _isPlaying : bool
+        - _dutyCyclePercentage : uint8_t
+    }
+
+    class PassiveBuzzerDeviceModel <<M50 Device Models>>
+
+    PassiveBuzzerDomainModel -u-|> DomainModel
+    PassiveBuzzerDomainModel o-- PassiveBuzzerDeviceModel
+
+    class PassiveBuzzerQueueReader
+    {
+        + PassiveBuzzerQueueReader(\n PassiveBuzzerQueue& passiveBuzzerQueue,\n PassiveBuzzerDomainModel& passiveBuzzer,\n IAssert& assert,\n ILog& log,\n IStringUtilities& stringUtilities)
+        + HandleMessage() : bool
+        - GetPassiveBuzzerQueue() : PassiveBuzzerQueue&
+        - _passiveBuzzer : PassiveBuzzerDomainModel&
+    }
+
+    class PassiveBuzzerQueue <<M30_Messages>>
+
+    PassiveBuzzerQueueReader -u-|> QueueProcessor
+    PassiveBuzzerQueueReader o-- PassiveBuzzerQueue
+    PassiveBuzzerQueueReader o-- PassiveBuzzerDomainModel
+}
+
 package "Spi" as SpiPackage
 {
     class SpiInputQueueWriter 

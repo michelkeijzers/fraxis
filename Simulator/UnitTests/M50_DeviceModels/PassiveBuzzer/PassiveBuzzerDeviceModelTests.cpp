@@ -57,6 +57,24 @@ namespace M50::PassiveBuzzerTests
         EXPECT_DEATH(model.SetDutyCyclePercentage(25), ".*");
     }
 
+    TEST(PassiveBuzzerDeviceModelTest, AcceptsDutyCycleUpToMaximumAfterInitialization)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        M50::PassiveBuzzer::PassiveBuzzerDeviceModel implementation{
+            assertion, log, strings };
+        implementation.Initialize();
+
+        implementation.SetDutyCyclePercentage(0);
+        EXPECT_EQ(implementation.GetDutyCyclePercentage(), 0U);
+        EXPECT_TRUE(assertion.lastIsTrueCondition);
+
+        implementation.SetDutyCyclePercentage(50);
+        EXPECT_EQ(implementation.GetDutyCyclePercentage(), 50U);
+        EXPECT_TRUE(assertion.lastIsTrueCondition);
+    }
+
     TEST(PassiveBuzzerDeviceModelTest, InitializeMarksInitialized)
     {
         M90::UnitTests::TestAssert assertion;

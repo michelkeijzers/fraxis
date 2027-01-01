@@ -207,6 +207,70 @@ I2cTaskDeviceriversDelegate --> Lcd2004DeviceDriver
 I2cTaskDeviceriversDelegate --> Mcp23017DeviceDriver
 I2cTaskDeviceriversDelegate --> Tm1637DeviceDriver
 
+package "Passive Buzzer DeviceDriver" as PassiveBuzzerPackage
+{
+    class TaskDeviceDriversDelegate <<M60 Device Drivers>> {}
+
+    class IPassiveBuzzerDeviceModel <<M50 Device Models>> {}
+
+    class IPwmService <<M80 Service>> {}
+
+    interface IPassiveBuzzerDeviceDriver
+    {
+        + IsInitialized() const : bool
+        + Initialize()
+        + GetPwm() : IPwmService&
+        + SetConfiguration(uint8_t pwmPin)
+        + SetRtosTask(IRtosTask& rtosTask)
+        + SetFrequency(uint32_t frequency)
+        + SetDutyCyclePercentage(uint8_t dutyCyclePercentage)
+        + Start()
+        + Stop()
+    }
+
+    class PassiveBuzzerDeviceDriver
+    {
+        + PassiveBuzzerDeviceDriver(\n uint8_t pwmPin,\n IPwmService& pwmService,\n IDeviceModel& deviceModel,\n IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,\n IAssert& assert,\n IStringUtilities& stringUtilities)
+        + IsInitialized() const : bool
+        + Initialize()
+        + GetPwm() : IPwmService&
+        + SetConfiguration(uint8_t pwmPin)
+        + SetRtosTask(IRtosTask& rtosTask)
+        + SetFrequency(uint32_t frequency)
+        + SetDutyCyclePercentage(uint8_t dutyCyclePercentage)
+        + Start()
+        + Stop()
+        - GetDutyCycle() const : float
+        - _passiveBuzzerDeviceModel : IPassiveBuzzerDeviceModel&
+        - _pwmPin : uint8_t
+        - _frequency : uint32_t
+        - _dutyCyclePercentage : uint8_t
+        - _pwmService : IPwmService&
+        - _rtosTask : IRtosTask*
+    }
+
+    PassiveBuzzerDeviceDriver -u-|> DeviceDriver
+    PassiveBuzzerDeviceDriver -u-|> IPassiveBuzzerDeviceDriver
+    PassiveBuzzerDeviceDriver o-- IPwmService
+    PassiveBuzzerDeviceDriver o-- IPassiveBuzzerDeviceModel
+
+    class PassiveBuzzerTaskDeviceDriversDelegate
+    {
+        + PassiveBuzzerTaskDeviceDriversDelegate(\n IAssert& assert,\n ILog& log,\n PassiveBuzzerDomainModel& domainModel,\n IPassiveBuzzerDeviceModel& deviceModel,\n IPassiveBuzzerDeviceDriver& deviceDriver)
+        + Initialize()
+        + Run()
+        - _domainModel : PassiveBuzzerDomainModel&
+        - _deviceModel : IPassiveBuzzerDeviceModel&
+        - _deviceDriver : IPassiveBuzzerDeviceDriver&
+    }
+
+    class PassiveBuzzerDomainModel <<M40 Domain Model>> {}
+
+    PassiveBuzzerTaskDeviceDriversDelegate -u-|> TaskDeviceDriversDelegate
+    PassiveBuzzerTaskDeviceDriversDelegate o-- PassiveBuzzerDomainModel
+    PassiveBuzzerTaskDeviceDriversDelegate o-- IPassiveBuzzerDeviceDriver
+}
+
 note right of HostInterruptHandler_cpp
     Used by the Windows and Android simulators.
 end note

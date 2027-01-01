@@ -4,7 +4,6 @@
 
 #pragma once
 
-#include "../IDeviceDriver.hpp"
 #include <cstdint>
 
 namespace M80::PwmService
@@ -15,16 +14,6 @@ namespace M80::PwmService
 namespace M81::RtosTask
 {
     class IRtosTask;
-}
-
-namespace M90::Assert
-{
-    class IAssert;
-}
-
-namespace M90::StringUtilities
-{
-    class IStringUtilities;
 }
 
 namespace M60::PassiveBuzzer
