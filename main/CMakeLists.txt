@@ -74,6 +74,7 @@ set(COMPONENT_SRCS
     "M20_Applications/Utilities/Utility.cpp"
 
     "M21_Games/Pong/Pong.cpp"
+    "M22_Demos/ColorPatterns/ColorPatterns.cpp"
     
     "M24_Utilities/AutoRun/AutoRun.cpp"
 

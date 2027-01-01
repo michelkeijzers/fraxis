@@ -305,7 +305,7 @@ namespace M22::ColorPatterns
         Rgb PaletteColor(uint8_t palette, uint8_t index)
         {
             const uint8_t paletteIndex = static_cast<uint8_t>(
-                std::min<uint8_t>(palette, 6U));
+                std::min<uint8_t>(palette, static_cast<uint8_t>(6U)));
             const PaletteDefinition& definition = PALETTES[paletteIndex];
             const ColorStop* stops = definition.stops;
             if (index <= stops[0].position)
@@ -408,7 +408,7 @@ namespace M22::ColorPatterns
                 const uint8_t c = Sine8(static_cast<uint8_t>(
                     (distance * scale) + (phase >> 1U) + 64U));
                 return static_cast<uint8_t>(
-                    (static_cast<uint16_t>(a) + b + c) / 3U);
+                    (static_cast<uint32_t>(a) + b + c) / 3U);
             }
 
             default:
@@ -427,12 +427,13 @@ namespace M22::ColorPatterns
                     (static_cast<uint32_t>(py) * scale)) +
                 phase));
             return static_cast<uint8_t>(
-                (static_cast<uint16_t>(a) + b + c + d) / 4U);
+                (static_cast<uint32_t>(a) + b + c + d) / 4U);
         }
 
         uint8_t RippleValue(const PixelContext& context, uint8_t x, uint8_t y)
         {
-            const uint8_t scale = DensityScale(context.density) + 2U;
+            const uint8_t scale = static_cast<uint8_t>(
+                DensityScale(context.density) + 2U);
             const uint32_t offset = DirectionOffset(context.direction);
             const uint32_t phase = (context.frame * 4U) + offset;
             const int32_t centerX = context.width / 2;
@@ -464,7 +465,8 @@ namespace M22::ColorPatterns
             case EDirection::Radial:
             {
                 const int32_t leftX = context.width / 4;
-                const int32_t rightX = (context.width * 3U) / 4U;
+                const int32_t rightX = static_cast<int32_t>(
+                    (static_cast<uint32_t>(context.width) * 3U) / 4U);
                 const int32_t dxLeft = static_cast<int32_t>(x) - leftX;
                 const int32_t dxRight = static_cast<int32_t>(x) - rightX;
                 const int32_t dy = static_cast<int32_t>(y) - centerY;
@@ -603,7 +605,8 @@ namespace M22::ColorPatterns
             if (direction == EDirection::Radial)
             {
                 renderX = static_cast<uint8_t>(
-                    std::min<uint8_t>(x, context.width - 1U - x));
+                    std::min<uint8_t>(
+                        x, static_cast<uint8_t>(context.width - 1U - x)));
                 renderWidth = static_cast<uint8_t>((context.width + 1U) / 2U);
             }
             const uint8_t snakeCount = static_cast<uint8_t>(
@@ -698,7 +701,7 @@ namespace M22::ColorPatterns
 
             const uint8_t core = (distance < 24U)
                 ? static_cast<uint8_t>(255U - (distance * 8U))
-                : 0U;
+                : static_cast<uint8_t>(0U);
             if (core > value)
             {
                 value = core;
@@ -734,7 +737,8 @@ namespace M22::ColorPatterns
             case EDirection::Reverse:
             {
                 const int32_t head = width - 1 -
-                    static_cast<int32_t>(context.frame % width);
+                    static_cast<int32_t>(
+                        context.frame % static_cast<uint32_t>(width));
                 const int32_t distance = (x - head + width) % width;
                 return (distance < trail)
                     ? static_cast<uint8_t>(255 -
@@ -745,7 +749,8 @@ namespace M22::ColorPatterns
             case EDirection::Bounce:
             {
                 const int32_t position = static_cast<int32_t>(
-                    FoldStep(context.frame, context.width));
+                    FoldStep(
+                    context.frame, context.width));
                 const int32_t distance = std::abs(
                     static_cast<int32_t>(x) - position);
                 return (distance < trail)
@@ -772,7 +777,7 @@ namespace M22::ColorPatterns
             default:
             {
                 const int32_t head = static_cast<int32_t>(
-                    context.frame % width);
+                    context.frame % static_cast<uint32_t>(width));
                 const int32_t distance = (head - x + width) % width;
                 return (distance < trail)
                     ? static_cast<uint8_t>(255 -
@@ -1212,10 +1217,12 @@ namespace M22::ColorPatterns
         Send& send = GetSend();
         std::string patternLine = "PATTERN: ";
         patternLine += PATTERN_NAMES[
-            std::min<uint8_t>(_pattern, PATTERN_NAMES.size() - 1U)];
+            std::min<uint8_t>(
+                _pattern, static_cast<uint8_t>(PATTERN_NAMES.size() - 1U))];
         std::string paletteLine = "PALETTE: ";
         paletteLine += PALETTE_NAMES[
-            std::min<uint8_t>(_palette, PALETTE_NAMES.size() - 1U)];
+            std::min<uint8_t>(
+                _palette, static_cast<uint8_t>(PALETTE_NAMES.size() - 1U))];
 
         const std::string speedLine =
             "SPEED: " + std::to_string(_speedPercent) +
@@ -1255,7 +1262,8 @@ namespace M22::ColorPatterns
                 x,
                 0U,
                 _seed ^ _frame ^ 0x5A5A5A5AU);
-            const int32_t bottom = seedBase + (noise & 0x3FU);
+            const int32_t bottom = seedBase +
+                static_cast<int32_t>(noise & 0x3FU);
             heat[x] = static_cast<uint8_t>(std::min<int32_t>(255, bottom));
         }
         for (int32_t y = static_cast<int32_t>(height) - 1; y >= 1; y--)
