@@ -93,9 +93,15 @@ namespace M20::ApplicationsTests
 
         const auto pongTags =
             ApplicationsInfo::GetTagsById(EApplicationId::Pong);
-        ASSERT_EQ(pongTags.size(), 2U);
+        ASSERT_EQ(pongTags.size(), 8U);
         EXPECT_TRUE(pongTags[0] == IApplication::ETag::Arcade);
-        EXPECT_TRUE(pongTags[1] == IApplication::ETag::Continuous);
+        EXPECT_TRUE(pongTags[1] == IApplication::ETag::Interactive);
+        EXPECT_TRUE(pongTags[2] == IApplication::ETag::TimeBased);
+        EXPECT_TRUE(pongTags[3] == IApplication::ETag::TwoPlayers);
+        EXPECT_TRUE(pongTags[4] == IApplication::ETag::DualMatrix);
+        EXPECT_TRUE(pongTags[5] == IApplication::ETag::Ball);
+        EXPECT_TRUE(pongTags[6] == IApplication::ETag::Bounce);
+        EXPECT_TRUE(pongTags[7] == IApplication::ETag::Famous);
 
         const auto autoRunTags =
             ApplicationsInfo::GetTagsByIndex(2);

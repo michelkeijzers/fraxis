@@ -54,6 +54,10 @@ namespace M20::Applications
             TurnBased,       // x
             TwoPlayers,      // x
             Vertical,        // x    x    x    x
+            Ball,            // x
+            Bounce,          // x
+            DualMatrix,      // x
+            Famous,          // x
             Last
         };
 

@@ -88,7 +88,6 @@ namespace M10::CompositionTests
     TEST(PassiveBuzzerContextTest, InitializeKeepsTask)
     {
         M10::UnitTests::TestEnvironment env;
-        M10::PassiveBuzzer::PassiveBuzzerContext context;
 
         auto queue =
             std::make_unique<M30::PassiveBuzzer::PassiveBuzzerQueue>(
@@ -114,6 +113,8 @@ namespace M10::CompositionTests
             *queueReader, *delegate, env.watchDog, env.assertion, env.log);
         M00::Tasks::PassiveBuzzerTask* taskPtr = task.get();
 
+        // Declared after the dependencies so the context is destroyed first.
+        M10::PassiveBuzzer::PassiveBuzzerContext context;
         context.SetQueue(std::move(queue));
         context.SetDeviceModel(std::move(deviceModel));
         context.SetModel(std::move(model));
