@@ -28,7 +28,7 @@ Namespace: GlobalSettings
 | Data                             | Key                | Type        | Size (bytes) | Comment  |
 | -------------------------------- | ------------------ | --------    | ------------ | -------- |
 | NVS Version                      | NvsVersion         | uint8_t     | 1            | Implemented, but not used yet. |
-| LCD Brightness                   | LcdBrightness      | uint8_t     | 1            | Not implemented, needs hardware change on LCD2004 |
+| LCD Brightness                   | LcdBrightness      | uint8_t     | 1            | Not implemented, brightness dimming needs a hardware change; use `lcd_backlight` for on/off |
 | TM1637's Brightness              | 7SegBrightness     | uint8_t     | 1            | Implemented |
 | Led Strips Brightness Percentage | LedStripsBright    | uint8_t     | 1            | Implemented
 | Speaker Volume                   | AmpVolume          | uint8_t     | 1            | 
@@ -42,6 +42,7 @@ Namespace: GlobalSettings
 | WiFi Encrypted Password          | WiFiEncPassword    | uint8_t[64] | 64           | 
 | Passive Buzzer Volume            | buzzer_volume      | uint8_t     | 1            | PWM duty cycle percentage, 0..50, default 50; implemented |
 | Sound Enabled                    | sound_enabled      | uint8_t     | 1            | 0 = off, 1 = on, default 1; system and app sound master switch; implemented |
+| LCD Backlight                    | lcd_backlight      | uint8_t     | 1            | 0 = off, 1 = on, default 1; LCD2004 backlight; implemented |
 
 Bluetooth settings are removed. Bluetooth does not work well on the ESP32-S3.
 

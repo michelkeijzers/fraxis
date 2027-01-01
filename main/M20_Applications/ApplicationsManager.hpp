@@ -176,6 +176,10 @@ namespace M20
 
         void SetSoundEnabled(bool enabled) override;
 
+        [[nodiscard]] bool GetLcdBacklightEnabled() const override;
+
+        void SetLcdBacklightEnabled(bool enabled) override;
+
         void PlayBuzzerPreview(uint8_t volume) override;
 
         void StopBuzzerPreview() override;
@@ -300,5 +304,7 @@ namespace M20
         void ApplyLedStripsBrightness();
 
         void ApplyBuzzerVolume();
+
+        void ApplyLcdBacklight();
     };
 } // namespace M20

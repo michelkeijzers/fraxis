@@ -52,8 +52,9 @@ System settings
 v Buzzer Volume: 50%
 ```
 
-The fourth setting, `Sound Enabled`, scrolls into view when the selection moves
-down. The scroll marker follows the position in the list.
+The fourth and fifth settings, `Sound Enabled` and `Lcd Backlight`, scroll into
+view when the selection moves down. The scroll marker follows the position in
+the list.
 
 | Input | Action |
 | ----- | ------ |
@@ -98,8 +99,9 @@ Holding Up or Down repeats the change with the same rules as `S062`
 The new value is sent to the hardware while the user changes it, so the
 user sees or hears the result directly. The 7-segment brightness is sent to
 all three TM1637 displays. The LED brightness is sent to all LED panels.
-The buzzer volume is sent to the passive buzzer. When the user cancels, the old
-value is sent again. A value that is not accepted is not stored.
+The buzzer volume is sent to the passive buzzer. The LCD backlight sends its
+on/off state to the LCD2004. When the user cancels, the old value is sent
+again. A value that is not accepted is not stored.
 
 ## Settings in the menu
 
@@ -109,6 +111,7 @@ value is sent again. A value that is not accepted is not stored.
 | 2 | `Led Bright` | `led_strips_bri` | `Int` | 0..100 % | 5 | 100 % | Send the effective LED brightness to all LED panels. |
 | 3 | `Buzzer Volume` | `buzzer_volume` | `Int` | 0..50 % | 5 | 50 % | Send the effective duty cycle to the passive buzzer. |
 | 4 | `Sound Enabled` | `sound_enabled` | `On`/`Off` | Off or On | 1 | On | When Off, the effective buzzer duty cycle is 0 and previews are silent. |
+| 5 | `Lcd Backlight` | `lcd_backlight` | `On`/`Off` | Off or On | 1 | On | Send the backlight on/off state to the LCD2004. |
 
 These settings are device-wide. They apply at start-up, also when the stored
 key is missing and the default is used, and directly when the user changes
@@ -141,6 +144,7 @@ brightness or buzzer duty cycle; the manager applies the effective values at
 NVS read, system setting changes, application start and resume. When no
 application is active (the menu), the factors are 100% and sound is enabled.
 This also restores the system values when an application stops.
+`Lcd Backlight` is device-wide and is not scaled by application factors.
 
 ### Passive buzzer volume
 
@@ -174,7 +178,7 @@ cycle, not by an analog level.
 
 | Setting | Reason |
 | ------- | ------ |
-| LCD brightness | The LCD2004 supports backlight on/off only. Brightness dimming is not supported yet. |
+| LCD brightness dimming | The LCD2004 supports backlight on/off only (`Lcd Backlight`). Brightness dimming is not supported yet. |
 | Speaker volume (`AmpVolume`) | The I2S speaker is not implemented yet. |
 | Microphone volume (`MicVolume`) | The I2S microphone is not implemented yet. |
 | WiFi SSID and password | No WiFi feature is implemented yet. |
@@ -194,12 +198,13 @@ Use these keys:
 | ---- | --- | ---- | ------------ | ------- |
 | Passive Buzzer Volume | `buzzer_volume` | `uint8_t` | 1 | 50 |
 | Sound Enabled | `sound_enabled` | `uint8_t` | 1 | 1 (On) |
+| LCD Backlight | `lcd_backlight` | `uint8_t` | 1 | 1 (On) |
 
 - `NvsSettings::Read()` reads the keys and keeps the default when a key
   is missing. `Sync()` writes a key when the value differs.
 - Use `INvsService::ReadUint8` and `WriteUint8`.
 - A passive buzzer volume above 50 read from NVS is clamped to 50.
-  Sound Enabled is stored as 0 (Off) or 1 (On).
+  Sound Enabled and LCD Backlight are stored as 0 (Off) or 1 (On).
 - System settings are written when the user leaves `S070`, not on each
   joystick repeat. This limits wear on the NVS flash.
 
@@ -212,7 +217,8 @@ Use these keys:
   `IApplicationCommands` to read and apply the settings.
 - `ApplicationsManager` implements the system settings commands. The
   setters update `NvsSettings` and send the effective value to the hardware,
-  using the active application factors.
+  using the active application factors where applicable. The LCD backlight
+  is sent unscaled through `SendLcd2004BacklightEnabled()`.
 - `States` sends the joystick and System button events for `S070` and
   `S071` to `SystemSettingsStates`, the same way it does for `S060` to
   `S062`. `States::IsSystemSettingsSelected()` reports the Settings row

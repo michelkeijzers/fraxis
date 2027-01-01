@@ -66,6 +66,8 @@ namespace M20::NvsTests
             "buzzer_volume");
         EXPECT_EQ(M20::Nvs::NvsSettings::SOUND_ENABLED_KEY,
             "sound_enabled");
+        EXPECT_EQ(M20::Nvs::NvsSettings::LCD_BACKLIGHT_KEY,
+            "lcd_backlight");
         EXPECT_EQ(M20::Nvs::NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY,
             "last_app_index");
         EXPECT_EQ(M20::Nvs::NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY,
@@ -89,6 +91,7 @@ namespace M20::NvsTests
         EXPECT_EQ(settings.GetBuzzerVolume(),
             M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
         EXPECT_TRUE(settings.GetSoundEnabled());
+        EXPECT_TRUE(settings.GetLcdBacklightEnabled());
         EXPECT_EQ(settings.GetLastSelectedApplicationIndex(), 0);
         EXPECT_EQ(settings.GetLastSelectedViewModeIndex(), 0);
         EXPECT_EQ(settings.GetLastSelectedApplicationTypeIndex(), 0);
@@ -102,6 +105,7 @@ namespace M20::NvsTests
         settings.SetLedStripsBrightness(55);
         settings.SetBuzzerVolume(25);
         settings.SetSoundEnabled(false);
+        settings.SetLcdBacklightEnabled(false);
         settings.SetLastSelectedApplicationIndex(2);
         settings.SetLastSelectedViewModeIndex(1);
         settings.SetLastSelectedApplicationTypeIndex(3);
@@ -112,6 +116,7 @@ namespace M20::NvsTests
         EXPECT_EQ(settings.GetLedStripsBrightness(), 55);
         EXPECT_EQ(settings.GetBuzzerVolume(), 25);
         EXPECT_FALSE(settings.GetSoundEnabled());
+        EXPECT_FALSE(settings.GetLcdBacklightEnabled());
         EXPECT_EQ(settings.GetLastSelectedApplicationIndex(), 2);
         EXPECT_EQ(settings.GetLastSelectedViewModeIndex(), 1);
         EXPECT_EQ(settings.GetLastSelectedApplicationTypeIndex(), 3);
@@ -142,6 +147,7 @@ namespace M20::NvsTests
         nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 50;
         nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 25;
         nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 0;
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 2;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 2;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 2;
@@ -161,6 +167,7 @@ namespace M20::NvsTests
         EXPECT_EQ(settings.GetLedStripsBrightness(), 50);
         EXPECT_EQ(settings.GetBuzzerVolume(), 25);
         EXPECT_FALSE(settings.GetSoundEnabled());
+        EXPECT_FALSE(settings.GetLcdBacklightEnabled());
         EXPECT_EQ(settings.GetLastSelectedApplicationIndex(), 2);
         EXPECT_EQ(settings.GetLastSelectedViewModeIndex(), 2);
         EXPECT_EQ(settings.GetLastSelectedApplicationTypeIndex(), 2);
@@ -181,7 +188,7 @@ namespace M20::NvsTests
         EXPECT_EQ(nvs.currentNamespace, NvsSettings::NAMESPACE);
         EXPECT_EQ(nvs.closeCalls, 0);
         EXPECT_EQ(nvs.commitAndCloseCalls, 1);
-        EXPECT_EQ(nvs.writeUint8Calls, 8);
+        EXPECT_EQ(nvs.writeUint8Calls, 9);
         EXPECT_EQ(nvs.writeUint16Calls, 1);
         EXPECT_EQ(nvs.writeUint32Calls, 1);
 
@@ -197,6 +204,8 @@ namespace M20::NvsTests
             M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
         EXPECT_EQ(nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY],
             M00::DeviceSettings::NVS_SOUND_ENABLED_DEFAULT);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY],
+            M00::DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT);
         EXPECT_EQ(
             nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY],
             0);
@@ -220,6 +229,7 @@ namespace M20::NvsTests
         EXPECT_EQ(settings.GetBuzzerVolume(),
             M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
         EXPECT_TRUE(settings.GetSoundEnabled());
+        EXPECT_TRUE(settings.GetLcdBacklightEnabled());
         EXPECT_EQ(settings.GetLastSelectedApplicationIndex(), 0);
         EXPECT_EQ(settings.GetLastSelectedViewModeIndex(), 0);
         EXPECT_EQ(settings.GetLastSelectedApplicationTypeIndex(), 0);
@@ -239,6 +249,7 @@ namespace M20::NvsTests
         nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 100;
         nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 50;
         nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 1;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 1;
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 0;
@@ -264,6 +275,7 @@ namespace M20::NvsTests
         nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 100;
         nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 50;
         nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 1;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 1;
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 0;
@@ -274,6 +286,7 @@ namespace M20::NvsTests
         settings.SetLedStripsBrightness(50);
         settings.SetBuzzerVolume(25);
         settings.SetSoundEnabled(false);
+        settings.SetLcdBacklightEnabled(false);
         settings.SetLastSelectedApplicationIndex(2);
         settings.SetLastSelectedViewModeIndex(1);
         settings.SetLastSelectedApplicationTypeIndex(1);
@@ -282,12 +295,13 @@ namespace M20::NvsTests
         settings.Sync();
 
         EXPECT_EQ(nvs.writeUint32Calls, 0);
-        EXPECT_EQ(nvs.writeUint8Calls, 7);
+        EXPECT_EQ(nvs.writeUint8Calls, 8);
         EXPECT_EQ(nvs.writeUint16Calls, 1);
         EXPECT_EQ(nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY], 3);
         EXPECT_EQ(nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY], 50);
         EXPECT_EQ(nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY], 25);
         EXPECT_EQ(nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY], 0);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY], 0);
         EXPECT_EQ(
             nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY],
             2);
@@ -311,6 +325,7 @@ namespace M20::NvsTests
         nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 100;
         nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 50;
         nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 1;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 1;
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 0;
@@ -334,7 +349,7 @@ namespace M20::NvsTests
         EXPECT_EQ(nvs.currentNamespace, NvsSettings::NAMESPACE);
         EXPECT_EQ(nvs.writeUint32Calls, 1);
         EXPECT_EQ(nvs.writeUint16Calls, 1);
-        EXPECT_EQ(nvs.writeUint8Calls, 7);
+        EXPECT_EQ(nvs.writeUint8Calls, 8);
         EXPECT_EQ(nvs.commitAndCloseCalls, 1);
 
         EXPECT_EQ(nvs.uint32Values[NvsSettings::LOG_LEVELS_KEY], 0U);
@@ -346,6 +361,8 @@ namespace M20::NvsTests
             M00::DeviceSettings::NVS_BUZZER_VOLUME_DEFAULT);
         EXPECT_EQ(nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY],
             M00::DeviceSettings::NVS_SOUND_ENABLED_DEFAULT);
+        EXPECT_EQ(nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY],
+            M00::DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT);
         EXPECT_EQ(
             nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY],
             0);

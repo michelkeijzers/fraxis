@@ -25,7 +25,7 @@ namespace M27::States
     class SystemSettingsStates
     {
     public:
-        static constexpr uint8_t NUMBER_OF_SETTINGS = 4;
+        static constexpr uint8_t NUMBER_OF_SETTINGS = 5;
         static constexpr uint16_t LONG_PRESS_MS = 500;
         static constexpr uint16_t REPEAT_INTERVAL_MS = 200;
         static constexpr uint16_t BUZZER_PREVIEW_MS = 100;
@@ -36,7 +36,8 @@ namespace M27::States
             SevenSegmentBrightness = 0,
             LedStripsBrightness = 1,
             BuzzerVolume = 2,
-            SoundEnabled = 3
+            SoundEnabled = 3,
+            LcdBacklight = 4
         };
 
         SystemSettingsStates(

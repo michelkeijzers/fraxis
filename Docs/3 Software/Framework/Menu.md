@@ -27,9 +27,9 @@ Settings S060, S061, S062
 System Settings S070, S071
 
 * Reached from `S010_SelectApplicationType` through the `Settings` row. These settings are for the device, not for one application; they are stored in NVS. See [System Settings Menu](SystemSettingsMenu.md).
-* S070 System settings: the list of system settings (7-segment brightness, LED strips brightness, passive buzzer volume, sound enabled). The four settings scroll in the three visible rows. Up/down selects, right or joystick button edits the setting (S071), left or System returns to S010 and saves the changed values.
+* S070 System settings: the list of system settings (7-segment brightness, LED strips brightness, passive buzzer volume, sound enabled, LCD backlight). The five settings scroll in the three visible rows. Up/down selects, right or joystick button edits the setting (S071), left or System returns to S010 and saves the changed values.
 * S071 Edit system setting: up/down changes the value by the step, left/right has no action, the joystick button accepts and returns to S070, the System button cancels, restores the old value and returns to S070. A changed value applies to the hardware at once, also in applications. 7-segment brightness applies to all three displays and LED brightness to all LED panels.
-* Passive buzzer volume is a PWM duty cycle of 0% to 50% (0% is Off, 50% is loudest), with steps of 5%. Sound Enabled is Off or On and mutes the buzzer when Off. Applications scale these system values with their per-preset Volume and Brightness factors (0% to 200%, steps of 10%, default 100%). Bluetooth settings are removed.
+* Passive buzzer volume is a PWM duty cycle of 0% to 50% (0% is Off, 50% is loudest), with steps of 5%. Sound Enabled is Off or On and mutes the buzzer when Off. Lcd Backlight turns the LCD2004 backlight Off or On; it is not scaled by application factors. Applications scale the other system values with their per-preset Volume and Brightness factors (0% to 200%, steps of 10%, default 100%). Bluetooth settings are removed.
 
 High Scores S050
 

@@ -537,11 +537,23 @@ namespace M20
         ApplyBuzzerVolume();
     }
 
+    bool ApplicationsManager::GetLcdBacklightEnabled() const
+    {
+        return _nvsSettings.GetLcdBacklightEnabled();
+    }
+
+    void ApplicationsManager::SetLcdBacklightEnabled(bool enabled)
+    {
+        _nvsSettings.SetLcdBacklightEnabled(enabled);
+        ApplyLcdBacklight();
+    }
+
     void ApplicationsManager::ApplySystemSettings()
     {
         Apply7SegmentsBrightness();
         ApplyLedStripsBrightness();
         ApplyBuzzerVolume();
+        ApplyLcdBacklight();
     }
 
     void ApplicationsManager::Apply7SegmentsBrightness()
@@ -598,6 +610,16 @@ namespace M20
             _queueWriters->GetPassiveBuzzerQueueWriter().SendDutyCycle(
                 M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer,
                 dutyCycle);
+        }
+    }
+
+    void ApplicationsManager::ApplyLcdBacklight()
+    {
+        if (_queueWriters != nullptr)
+        {
+            _queueWriters->GetI2cOutputQueueWriter()
+                .SendLcd2004BacklightEnabled(
+                    _nvsSettings.GetLcdBacklightEnabled());
         }
     }
 

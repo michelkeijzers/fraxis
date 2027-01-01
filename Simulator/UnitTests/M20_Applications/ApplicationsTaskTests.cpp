@@ -262,6 +262,7 @@ namespace M20::ApplicationsTaskTests
         nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY] = 6;
         nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 65;
         nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 15;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 0;
 
         auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
         fixture.task.SetRtosTask(std::move(rtosTask));
@@ -272,6 +273,19 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(fixture.applications.manager.GetLedStripsBrightness(), 65);
         EXPECT_EQ(fixture.applications.manager.GetBuzzerVolume(), 15);
         EXPECT_TRUE(fixture.applications.manager.GetSoundEnabled());
+        EXPECT_FALSE(fixture.applications.manager.GetLcdBacklightEnabled());
+
+        bool foundBacklight = false;
+        for (const auto& message : fixture.i2cOutputMessages.sent)
+        {
+            if (message.type ==
+                M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled)
+            {
+                foundBacklight = true;
+                EXPECT_FALSE(message.lcd2004BacklightEnabled.enabled);
+            }
+        }
+        EXPECT_TRUE(foundBacklight);
 
         const auto& sevenMessages = fixture.sevenSegmentsMessages.sent;
         ASSERT_EQ(sevenMessages.size(), 3U);
