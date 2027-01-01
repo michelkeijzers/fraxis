@@ -180,6 +180,11 @@ namespace M20::Settings
         /// @return True when the preset is deleted.
         bool Delete(uint8_t index);
 
+        /// @brief Resets the settings of all presets to their defaults.
+        /// Fixed presets get their fixed values again. Preset names, the
+        /// number of presets, the last selected preset and highscores stay.
+        void ResetSettings();
+
     private:
         friend class ApplicationFileSerializer;
 

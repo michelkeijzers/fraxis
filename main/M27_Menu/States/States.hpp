@@ -126,6 +126,10 @@ namespace M27::States
         /// application. Presets and settings stay.
         void ResetHighscores();
 
+        /// @brief Resets the settings of all presets of the selected
+        /// application to their defaults. Presets and highscores stay.
+        void ResetSettings();
+
         /// @brief Returns from the initials entry to the application mode list.
         void ReturnFromPlayerId();
 

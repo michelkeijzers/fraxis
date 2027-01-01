@@ -85,6 +85,11 @@ namespace M20::Games
         void Reset(
             M20::Applications::EApplicationId applicationId);
 
+        /// @brief Resets the settings of all presets to their defaults and
+        /// stores the file. Presets, names and highscores stay.
+        void ResetSettings(
+            M20::Applications::EApplicationId applicationId);
+
         /// @brief Writes all presets, settings and highscores of an
         /// application to the SD card.
         void Store(
@@ -129,6 +134,10 @@ namespace M20::Games
         /// @brief Clears the highscores and stores the file.
         void CompleteReset(M20::Applications::EApplicationId applicationId);
 
+        /// @brief Resets the settings and stores the file.
+        void CompleteResetSettings(
+            M20::Applications::EApplicationId applicationId);
+
         void StartWrite(M20::Applications::EApplicationId applicationId);
 
         void SendNextWriteChunk();
@@ -146,6 +155,8 @@ namespace M20::Games
         std::array<bool, NUMBER_OF_APPLICATIONS> _dirty;
 
         std::array<bool, NUMBER_OF_APPLICATIONS> _resetPending;
+
+        std::array<bool, NUMBER_OF_APPLICATIONS> _resetSettingsPending;
 
         M20::Applications::EApplicationId _writeApplicationId;
 

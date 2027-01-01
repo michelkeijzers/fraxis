@@ -174,6 +174,14 @@ namespace M27::MenuTests
             highscores[applicationId].Clear();
         }
 
+        void ResetSettings(
+            M20::Applications::EApplicationId applicationId) override
+        {
+            ++resetSettingsCalls;
+            lastResetSettingsId = applicationId;
+            EditPresets(applicationId).ResetSettings();
+        }
+
         [[nodiscard]] std::optional<uint32_t> GetPendingHighscore() const override
         {
             return pendingHighscore;
@@ -251,6 +259,9 @@ namespace M27::MenuTests
         M20::Applications::EApplicationId lastRequestedHighscoresId =
             M20::Applications::EApplicationId::Menu;
         M20::Applications::EApplicationId lastResetHighscoresId =
+            M20::Applications::EApplicationId::Menu;
+        int resetSettingsCalls = 0;
+        M20::Applications::EApplicationId lastResetSettingsId =
             M20::Applications::EApplicationId::Menu;
         std::optional<uint32_t> pendingHighscore;
         int submitHighscoreCalls = 0;

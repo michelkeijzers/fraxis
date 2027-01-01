@@ -51,6 +51,11 @@ namespace M20
         virtual void ResetHighscores(
             M20::Applications::EApplicationId applicationId) = 0;
 
+        /// @brief Resets the settings of all presets of an application to
+        /// their defaults and stores the file. Presets and highscores stay.
+        virtual void ResetSettings(
+            M20::Applications::EApplicationId applicationId) = 0;
+
         /// @brief Score handed over by the active game, if any.
         [[nodiscard]] virtual std::optional<uint32_t> GetPendingHighscore() const = 0;
 

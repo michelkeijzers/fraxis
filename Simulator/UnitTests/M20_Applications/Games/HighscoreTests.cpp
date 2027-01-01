@@ -1313,4 +1313,214 @@ namespace M20::GamesTests
         EXPECT_EQ(loaded.GetPreset(3).GetHighscores().GetCount(), 0U);
         EXPECT_EQ(loaded.GetLastSelectedIndex(), 3U);
     }
+
+    TEST(FixedPresetsTest,
+         ResetSettingsRestoresDefaultsAndKeepsNamesAndHighscores)
+    {
+        M20::Settings::Presets presets{ FIXED_TEST_SCHEMA };
+        ASSERT_TRUE(presets.Add());
+        ASSERT_TRUE(presets.Rename(3, "MINE"));
+        presets.GetPreset(0).GetSettings().GetValue("Level")->SetInt(1);
+        presets.GetPreset(2).GetSettings().GetValue("Label")->SetString("CHANGED");
+        presets.GetPreset(2).GetSettings().GetValue("Sound")->SetBool(false);
+        presets.GetPreset(3).GetSettings().GetValue("Level")->SetInt(4);
+        presets.GetPreset(0).GetHighscores().Insert("FAST", 100);
+        presets.GetPreset(2).GetHighscores().Insert("DEF", 200);
+        presets.GetPreset(3).GetHighscores().Insert("MINE", 300);
+        ASSERT_TRUE(presets.SetLastSelectedIndex(3));
+
+        presets.ResetSettings();
+
+        ASSERT_EQ(presets.GetCount(), 4U);
+        EXPECT_EQ(presets.GetFixedCount(), 2U);
+        EXPECT_EQ(presets.GetLastSelectedIndex(), 3U);
+        EXPECT_EQ(presets.GetPreset(0).GetName(), "Fast");
+        EXPECT_EQ(
+            presets.GetPreset(0).GetSettings().GetValue("Level")->GetInt(), 9);
+        EXPECT_EQ(presets.GetPreset(0).GetSettings()
+            .GetValue("Label")->GetString(), "TURBO");
+        EXPECT_EQ(presets.GetPreset(2).GetName(), "Default");
+        EXPECT_EQ(
+            presets.GetPreset(2).GetSettings().GetValue("Level")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(2).GetSettings()
+            .GetValue("Rate")->GetFloat(), 1.0F);
+        EXPECT_EQ(presets.GetPreset(2).GetSettings()
+            .GetValue("Label")->GetString(), "BASE");
+        EXPECT_TRUE(presets.GetPreset(2).GetSettings()
+            .GetValue("Sound")->GetBool());
+        EXPECT_EQ(presets.GetPreset(2).GetSettings()
+            .GetValue("Mode")->GetEnumIndex(), 0U);
+        EXPECT_EQ(presets.GetPreset(3).GetName(), "MINE");
+        EXPECT_EQ(
+            presets.GetPreset(3).GetSettings().GetValue("Level")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(0).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(presets.GetPreset(3).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(presets.GetPreset(3).GetHighscores()
+            .GetEntries()[0].GetScore(), 300U);
+    }
+
+    TEST(HighscoresRepositoryTest,
+         ResetSettingsRestoresDefaultsAndKeepsPresetsAndHighscores)
+    {
+        SendFixture fixture;
+        M20::Games::HighscoresRepository repository{
+            fixture.spiOutputWriter };
+
+        repository.RequestLoad(EApplicationId::Pong);
+        ASSERT_EQ(fixture.spiOutputMessages.sent.size(), 1U);
+        const uint8_t loadRequestId =
+            fixture.spiOutputMessages.sent[0].requestId;
+        fixture.spiOutputMessages.Clear();
+        repository.OnFileStatus(
+            MakeFileStatus(loadRequestId, M30::Spi::EFileStatus::FileNotFound));
+        ASSERT_TRUE(repository.GetStatus(EApplicationId::Pong) ==
+            M20::Games::EHighscoresStatus::Loaded);
+
+        auto& presets = repository.EditPresets(EApplicationId::Pong);
+        ASSERT_TRUE(presets.Add());
+        ASSERT_TRUE(presets.Rename(3, "MINE"));
+        presets.GetPreset(0).GetSettings().GetValue("Max Score")->SetInt(15);
+        presets.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        presets.GetPreset(3).GetSettings().GetValue("Max Score")->SetInt(9);
+        presets.GetPreset(2).GetHighscores().Insert("ALICE", 100);
+        presets.GetPreset(3).GetHighscores().Insert("BOB", 200);
+        ASSERT_TRUE(presets.SetLastSelectedIndex(3));
+
+        fixture.spiOutputMessages.Clear();
+        repository.ResetSettings(EApplicationId::Pong);
+
+        // Settings are back at their defaults; fixed presets keep fixed values.
+        EXPECT_EQ(presets.GetPreset(0).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(1).GetSettings()
+            .GetValue("Max Score")->GetInt(), 10);
+        EXPECT_EQ(presets.GetPreset(1).GetSettings()
+            .GetValue("Paddle Size")->GetInt(), 3);
+        EXPECT_EQ(presets.GetPreset(2).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(3).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+
+        // Presets, names, selected preset and highscores stay.
+        ASSERT_EQ(presets.GetCount(), 4U);
+        EXPECT_EQ(presets.GetPreset(2).GetName(), "Default");
+        EXPECT_EQ(presets.GetPreset(3).GetName(), "MINE");
+        EXPECT_EQ(presets.GetLastSelectedIndex(), 3U);
+        EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(presets.GetPreset(3).GetHighscores().GetCount(), 1U);
+        EXPECT_TRUE(repository.GetStatus(EApplicationId::Pong) ==
+            M20::Games::EHighscoresStatus::Loaded);
+
+        ASSERT_EQ(fixture.spiOutputMessages.sent.size(), 1U);
+        const auto& message = fixture.spiOutputMessages.sent[0];
+        EXPECT_TRUE(message.type ==
+            M30::Spi::SpiOutputQueue::Message::EType::Write);
+        EXPECT_EQ(std::string(message.fileName.data()), "/apps/app_01.bin");
+    }
+
+    TEST(HighscoresRepositoryTest, ResetSettingsLoadsFileBeforeRestoringDefaults)
+    {
+        const auto& schema =
+            M20::Settings::SettingsSchemas::Get(EApplicationId::Pong);
+        M20::Settings::Presets source{ schema };
+        ASSERT_TRUE(source.SetLastSelectedIndex(2));
+        ASSERT_TRUE(source.Add());
+        ASSERT_TRUE(source.Rename(3, "MINE"));
+        source.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        source.GetPreset(3).GetSettings().GetValue("Max Score")->SetInt(9);
+        source.GetPreset(2).GetHighscores().Insert("ALICE", 100);
+        source.GetPreset(3).GetHighscores().Insert("BOB", 200);
+        ASSERT_TRUE(source.SetLastSelectedIndex(3));
+
+        std::array<uint8_t,
+            M20::Settings::ApplicationFileFormat::MAX_FILE_SIZE> file{};
+        const uint16_t fileLength =
+            M20::Settings::ApplicationFileSerializer::Encode(
+                source, EApplicationId::Pong, file.data(), file.size());
+        ASSERT_GT(fileLength, 0U);
+
+        SendFixture fixture;
+        M20::Games::HighscoresRepository repository{
+            fixture.spiOutputWriter };
+
+        repository.ResetSettings(EApplicationId::Pong);
+        EXPECT_TRUE(repository.GetStatus(EApplicationId::Pong) ==
+            M20::Games::EHighscoresStatus::Loading);
+        ASSERT_EQ(fixture.spiOutputMessages.sent.size(), 1U);
+        EXPECT_TRUE(fixture.spiOutputMessages.sent[0].type ==
+            M30::Spi::SpiOutputQueue::Message::EType::Read);
+
+        size_t readOffset = 0;
+        while (repository.GetStatus(EApplicationId::Pong) ==
+            M20::Games::EHighscoresStatus::Loading)
+        {
+            ASSERT_FALSE(fixture.spiOutputMessages.sent.empty());
+            const auto request = fixture.spiOutputMessages.sent.front();
+            fixture.spiOutputMessages.Clear();
+            ASSERT_TRUE(request.type ==
+                M30::Spi::SpiOutputQueue::Message::EType::Read);
+            EXPECT_EQ(request.offset, readOffset);
+            repository.OnFileStatus(
+                MakeFileStatus(request.requestId, M30::Spi::EFileStatus::Ok));
+            const size_t remaining = fileLength - readOffset;
+            const size_t chunkLength = std::min<size_t>(remaining,
+                M20::Settings::ApplicationFileFormat::SPI_CHUNK_SIZE);
+            repository.OnFileDataChunk(MakeChunk(request.requestId,
+                file.data() + readOffset,
+                static_cast<uint16_t>(chunkLength),
+                (readOffset + chunkLength) >= fileLength));
+            readOffset += chunkLength;
+        }
+
+        EXPECT_TRUE(repository.GetStatus(EApplicationId::Pong) ==
+            M20::Games::EHighscoresStatus::Loaded);
+        auto& presets = repository.EditPresets(EApplicationId::Pong);
+        ASSERT_EQ(presets.GetCount(), 4U);
+        EXPECT_EQ(presets.GetPreset(2).GetName(), "Default");
+        EXPECT_EQ(presets.GetPreset(3).GetName(), "MINE");
+        EXPECT_EQ(presets.GetLastSelectedIndex(), 3U);
+        EXPECT_EQ(presets.GetPreset(2).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(3).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(presets.GetPreset(3).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(presets.GetPreset(3).GetHighscores()
+            .GetEntries()[0].GetScore(), 200U);
+
+        ASSERT_TRUE(repository.IsWriteActive());
+        std::array<uint8_t,
+            M20::Settings::ApplicationFileFormat::MAX_FILE_SIZE> writtenFile{};
+        size_t written = 0;
+        while (repository.IsWriteActive())
+        {
+            ASSERT_EQ(fixture.spiOutputMessages.sent.size(), 1U);
+            const auto message = fixture.spiOutputMessages.sent.front();
+            fixture.spiOutputMessages.Clear();
+            ASSERT_TRUE(message.type ==
+                M30::Spi::SpiOutputQueue::Message::EType::Write);
+            EXPECT_EQ(std::string(message.fileName.data()),
+                "/apps/app_01.bin");
+            for (uint16_t index = 0; index < message.dataLength; index++)
+            {
+                writtenFile[message.offset + index] = message.data[index];
+            }
+            written += message.dataLength;
+            repository.OnFileStatus(
+                MakeFileStatus(message.requestId, M30::Spi::EFileStatus::Ok));
+        }
+        EXPECT_EQ(written, 12U + (4U * 388U));
+
+        SendFixture reloadFixture;
+        const auto loaded = LoadPresetsFromFile(reloadFixture,
+            EApplicationId::Pong, writtenFile.data(), written);
+        ASSERT_EQ(loaded.GetCount(), 4U);
+        EXPECT_EQ(loaded.GetPreset(3).GetName(), "MINE");
+        EXPECT_EQ(loaded.GetPreset(3).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+        EXPECT_EQ(loaded.GetPreset(2).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(loaded.GetPreset(3).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(loaded.GetLastSelectedIndex(), 3U);
+    }
 }

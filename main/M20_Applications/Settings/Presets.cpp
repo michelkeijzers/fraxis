@@ -151,6 +151,34 @@ namespace M20::Settings
         }
     }
 
+    void Presets::ResetSettings()
+    {
+        if (_schema == nullptr)
+        {
+            return;
+        }
+
+        for (uint8_t index = 0; index < _count; index++)
+        {
+            Preset& preset = _presets[index];
+            preset.GetSettings().Reset(*_schema);
+            if (!IsFixedIndex(index))
+            {
+                continue;
+            }
+
+            for (const FixedPresetDefinition& definition :
+                _schema->GetFixedPresets())
+            {
+                if (definition.name == preset.GetName())
+                {
+                    ApplyFixedSettings(preset, definition.values);
+                    break;
+                }
+            }
+        }
+    }
+
     void Presets::MergeFixedPresets()
     {
         if (_schema == nullptr)

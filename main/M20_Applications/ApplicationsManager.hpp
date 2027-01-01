@@ -141,6 +141,9 @@ namespace M20
         void ResetHighscores(
             M20::Applications::EApplicationId applicationId) override;
 
+        void ResetSettings(
+            M20::Applications::EApplicationId applicationId) override;
+
         [[nodiscard]] std::optional<uint32_t> GetPendingHighscore() const override;
 
         void SubmitHighscore(

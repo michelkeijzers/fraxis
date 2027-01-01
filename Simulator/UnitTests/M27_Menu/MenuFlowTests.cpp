@@ -605,4 +605,53 @@ namespace M27::MenuFlowTests
         EXPECT_EQ(static_cast<uint8_t>(repository.GetPresets(
             M20::Applications::EApplicationId::Pong).GetCount()), presetCount);
     }
+
+    TEST(MenuFlowTest,
+         ResetSettingsRestoresDefaultsAndKeepsPresetsAndHighscores)
+    {
+        MenuFlowFixture fixture;
+        const auto applicationId = M20::Applications::EApplicationId::Pong;
+        auto& repository = fixture.sendFixture.highscoresRepository;
+        repository.Submit(applicationId, "ALICE", 100);
+        auto& presets = repository.EditPresets(applicationId);
+        ASSERT_TRUE(presets.SetLastSelectedIndex(2));
+        presets.GetPreset(0).GetSettings().GetValue("Max Score")->SetInt(15);
+        presets.GetPreset(2).GetSettings().GetValue("Max Score")->SetInt(17);
+        presets.GetPreset(2).GetHighscores().Insert("BOB", 200);
+        const uint8_t presetCount = presets.GetCount();
+
+        // Go to the Pong mode menu.
+        fixture.manager.OnJoystickDirectionChanged(
+            Types::EJoystickId::Player1, Types::EJoystickDirection::Up);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        // Select Reset Settings.
+        for (int step = 0; step < 4; step++)
+        {
+            fixture.manager.OnJoystickDirectionChanged(
+                Types::EJoystickId::Player1,
+                Types::EJoystickDirection::Down);
+        }
+        EXPECT_EQ(
+            fixture.states.GetApplicationModesStates()
+                .GetSelectedApplicationMode(),
+            EApplicationMode::ResetSettings);
+
+        fixture.manager.OnJoystickButtonChanged(
+            Types::EJoystickId::Player1, true);
+
+        EXPECT_EQ(presets.GetPreset(0).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(2).GetSettings()
+            .GetValue("Max Score")->GetInt(), 5);
+        EXPECT_EQ(presets.GetPreset(2).GetHighscores().GetCount(), 1U);
+        EXPECT_EQ(repository.Get(applicationId).GetCount(), 1U);
+        EXPECT_EQ(presets.GetCount(), presetCount);
+        EXPECT_EQ(presets.GetLastSelectedIndex(), 2U);
+    }
 }

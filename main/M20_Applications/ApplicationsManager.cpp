@@ -534,6 +534,12 @@ namespace M20
         GetHighscoresRepository().Reset(applicationId);
     }
 
+    void ApplicationsManager::ResetSettings(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().ResetSettings(applicationId);
+    }
+
     std::optional<uint32_t> ApplicationsManager::GetPendingHighscore() const
     {
         return (_activeApplication != nullptr)
