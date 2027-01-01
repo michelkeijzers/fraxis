@@ -418,7 +418,7 @@ namespace M21::PongTests
             (std::array<uint8_t, 3>{ 0U, 128U, 255U }));
         EXPECT_EQ(colorAt(first, 15U, 8U),
             (std::array<uint8_t, 3>{ 0U, 128U, 255U }));
-        EXPECT_EQ(colorAt(first, 8U, 8U),
+        EXPECT_EQ(colorAt(first, 8U, 7U),
             (std::array<uint8_t, 3>{ 255U, 255U, 255U }));
 
         // After a ball move, both matrices still receive the same changes.
@@ -434,9 +434,9 @@ namespace M21::PongTests
         const Frame moved =
             BuildMatrixFrame(fixture, M30::Types::ELedPanelId::MatrixPlayer2);
         EXPECT_EQ(first, moved);
-        EXPECT_EQ(colorAt(first, 8U, 8U),
+        EXPECT_EQ(colorAt(first, 8U, 7U),
             (std::array<uint8_t, 3>{ 0U, 0U, 0U }));
-        EXPECT_EQ(colorAt(first, 7U, 9U),
+        EXPECT_EQ(colorAt(first, 7U, 6U),
             (std::array<uint8_t, 3>{ 255U, 255U, 255U }));
     }
 

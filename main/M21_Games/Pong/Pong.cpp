@@ -297,9 +297,12 @@ namespace M21::Pong
                 }
                 _frame[index] = pixel;
                 changed = true;
-                send.Pixel(PanelId::MatrixPlayer1, x, y,
+                // Matrix panels use (0, 0) at the left bottom.
+                const uint8_t matrixY =
+                    static_cast<uint8_t>((FIELD_SIZE - 1U) - y);
+                send.Pixel(PanelId::MatrixPlayer1, x, matrixY,
                     pixel.red, pixel.green, pixel.blue);
-                send.Pixel(PanelId::MatrixPlayer2, x, y,
+                send.Pixel(PanelId::MatrixPlayer2, x, matrixY,
                     pixel.red, pixel.green, pixel.blue);
             }
         }

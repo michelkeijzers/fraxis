@@ -26,6 +26,9 @@ Coordinates use origin (0, 0) at the top left:
 - X runs from 0 (left) to 15 (right).
 - Y runs from 0 (top) to 15 (bottom).
 
+The LED matrix panels use (0, 0) at the left bottom.
+`RenderFrame()` sends row `15 - y` to the panels, so Pong's row 0 appears at the top.
+
 The left paddle of player 1 is on column 0. The right paddle of player 2 is on column 15.
 A paddle has a height of `_paddleSize` pixels (1, 2 or 3) and a top row `_paddle1Top` or `_paddle2Top`.
 The top row stays between 0 and `16 - _paddleSize`.
