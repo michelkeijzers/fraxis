@@ -32,7 +32,8 @@ namespace M30::PassiveBuzzer
             {
                 Play,
                 Stop,
-                SetFrequency
+                SetFrequency,
+                SetDutyCycle
             };
 
             EType type;
@@ -54,6 +55,12 @@ namespace M30::PassiveBuzzer
                     Types::EPassiveBuzzerId passiveBuzzerId;
                     uint32_t frequency;
                 } setFrequency;
+
+                struct
+                {
+                    Types::EPassiveBuzzerId passiveBuzzerId;
+                    uint8_t dutyCyclePercentage;
+                } setDutyCycle;
             };
         };
 

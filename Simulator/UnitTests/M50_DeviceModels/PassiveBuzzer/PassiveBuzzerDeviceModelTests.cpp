@@ -22,17 +22,25 @@ namespace M50::PassiveBuzzerTests
 
         EXPECT_EQ(model.GetFrequency(), 0U);
         EXPECT_FALSE(model.IsPlaying());
+        EXPECT_EQ(model.GetDutyCyclePercentage(), 50U);
 
         implementation.Initialize();
         model.SetFrequency(440);
         model.SetPlaying(true);
+        model.SetDutyCyclePercentage(25);
         EXPECT_EQ(model.GetFrequency(), 440U);
         EXPECT_TRUE(model.IsPlaying());
+        EXPECT_EQ(model.GetDutyCyclePercentage(), 25U);
+
+        model.SetDutyCyclePercentage(51);
+        EXPECT_FALSE(assertion.lastIsTrueCondition);
 
         model.SetFrequency(0);
         model.SetPlaying(false);
+        model.SetDutyCyclePercentage(0);
         EXPECT_EQ(model.GetFrequency(), 0U);
         EXPECT_FALSE(model.IsPlaying());
+        EXPECT_EQ(model.GetDutyCyclePercentage(), 0U);
     }
 
     TEST(PassiveBuzzerDeviceModelTest, RejectsStateChangesBeforeInitialization)
@@ -46,6 +54,7 @@ namespace M50::PassiveBuzzerTests
 
         EXPECT_DEATH(model.SetFrequency(440), ".*");
         EXPECT_DEATH(model.SetPlaying(true), ".*");
+        EXPECT_DEATH(model.SetDutyCyclePercentage(25), ".*");
     }
 
     TEST(PassiveBuzzerDeviceModelTest, InitializeMarksInitialized)

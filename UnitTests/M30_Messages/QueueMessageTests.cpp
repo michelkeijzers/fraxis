@@ -71,6 +71,21 @@ namespace
         CHECK_EQ(message.setFrequency.frequency, 440);
     }
 
+    TEST(M30QueueMessages, PassiveBuzzerQueueSetDutyCycleMessageRoundTrip)
+    {
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        Message message;
+        message.type = Message::EType::SetDutyCycle;
+        message.setDutyCycle.passiveBuzzerId =
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer;
+        message.setDutyCycle.dutyCyclePercentage = 25;
+
+        CHECK(message.type == Message::EType::SetDutyCycle);
+        CHECK(message.setDutyCycle.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        CHECK_EQ(message.setDutyCycle.dutyCyclePercentage, 25);
+    }
+
     TEST(M30QueueMessages, SevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip)
     {
         using Message = M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;

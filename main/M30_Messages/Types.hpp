@@ -130,6 +130,13 @@ namespace M30
             SystemPassiveBuzzer = 0
         };
 
+        // Passive buzzer duty cycle is used as volume control. A square wave is
+        // loudest at 50%; above 50% the volume drops again.
+        static constexpr uint8_t PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE =
+            50;
+        static constexpr uint8_t PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE =
+            50;
+
         enum class EI2sDeviceId : uint8_t
         {
             Microphone = 0,

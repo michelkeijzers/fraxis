@@ -62,6 +62,9 @@ namespace M70
     const int LED_MATRIX_PLAYER_2_X = DEVICE_X + 340;
     const int LED_MATRIX_PLAYER_2_Y = DEVICE_Y + 190;
 
+    const int PASSIVE_BUZZER_X = DEVICE_X + 340;
+    const int PASSIVE_BUZZER_Y = DEVICE_Y + 20;
+
     GdiScreen::GdiScreen(
         M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
         M90::Assert::IAssert& assert)
@@ -123,6 +126,10 @@ namespace M70
                 D(LED_MATRIX_PLAYER_1_Y),
                 D(LED_MATRIX_PLAYER_2_X),
                 D(LED_MATRIX_PLAYER_2_Y)),
+            _gdiPassiveBuzzer(
+                D(PASSIVE_BUZZER_X),
+                D(PASSIVE_BUZZER_Y)),
+            _gdiPassiveBuzzerAudio(),
             _gdiPauseLed(
                 assert,
                 "Pause", 
@@ -206,6 +213,13 @@ namespace M70
         _gdiAtariJoystickPlayer1.SetDeviceDriver(mcp23017DeviceDriver);
         _gdiAtariJoystickPlayer2.SetDeviceDriver(mcp23017DeviceDriver);
         _gdiSystemButton.SetDeviceDriver(mcp23017DeviceDriver);
+    }
+
+    void GdiScreen::SetPwmService(
+        M80::PwmService::IPwmService& pwmService)
+    {
+        _gdiPassiveBuzzer.SetPwmService(pwmService);
+        _gdiPassiveBuzzerAudio.SetPwmService(pwmService);
     }
 
     void GdiScreen::TriggerSystemButton(
@@ -324,6 +338,7 @@ namespace M70
         UpdateTm1637Player1();
         UpdateTm1637Player2();
         UpdateLedStrips();
+        UpdatePassiveBuzzer();
     }
 
     void GdiScreen::UpdateEnclosure()
@@ -377,5 +392,11 @@ namespace M70
     void GdiScreen::UpdateLedStrips()
     {
         _gdiLedStrips.Update(&_memDC);
+    }
+
+    void GdiScreen::UpdatePassiveBuzzer()
+    {
+        _gdiPassiveBuzzerAudio.Update();
+        _gdiPassiveBuzzer.Update(&_memDC);
     }
 }

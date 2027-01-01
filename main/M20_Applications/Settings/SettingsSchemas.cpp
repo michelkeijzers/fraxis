@@ -24,13 +24,21 @@ namespace M20::Settings::SettingsSchemas
             { "Large", 3 }
         } };
 
-        const std::array<SettingDefinition, 7> PONG_DEFINITIONS{ {
+        // Values are passive buzzer duty cycle percentages.
+        constexpr std::array<EnumOption, 3> VOLUME_OPTIONS{ {
+            { "Low", 10 },
+            { "Medium", 25 },
+            { "High", 50 }
+        } };
+
+        const std::array<SettingDefinition, 8> PONG_DEFINITIONS{ {
             MakeIntSetting("Target Score", 11, 0, 99, 1, "Unlimited"),
             MakeIntSetting("Max Lives", 0, 0, 10, 1, "Unlimited"),
             MakeIntSetting("Timed", 0, 0, 300, 10, "Off"),
             MakeEnumSetting("Ball Speed", 1, BALL_SPEED_OPTIONS),
             MakeEnumSetting("Paddle Size", 1, PADDLE_SIZE_OPTIONS),
             MakeBoolSetting("Sound", true),
+            MakeEnumSetting("Volume", 2, VOLUME_OPTIONS),
             MakeStringSetting("Player Name", "PLAYER", 8)
         } };
 
@@ -50,23 +58,25 @@ namespace M20::Settings::SettingsSchemas
         } };
 
         // Fixed Pong presets.
-        const std::array<FixedSettingValue, 7> PONG_CLASSIC_VALUES{{
+        const std::array<FixedSettingValue, 8> PONG_CLASSIC_VALUES{{
             MakeFixedIntValue("Target Score", 11),
             MakeFixedIntValue("Max Lives", 0),
             MakeFixedIntValue("Timed", 0),
             MakeFixedEnumValue("Ball Speed", 1),
             MakeFixedEnumValue("Paddle Size", 1),
             MakeFixedBoolValue("Sound", true),
+            MakeFixedEnumValue("Volume", 2),
             MakeFixedStringValue("Player Name", "PLAYER")
         } };
 
-        const std::array<FixedSettingValue, 7> PONG_TURBO_VALUES{{
+        const std::array<FixedSettingValue, 8> PONG_TURBO_VALUES{{
             MakeFixedIntValue("Target Score", 10),
             MakeFixedIntValue("Max Lives", 0),
             MakeFixedIntValue("Timed", 0),
             MakeFixedEnumValue("Ball Speed", 2),
             MakeFixedEnumValue("Paddle Size", 0),
             MakeFixedBoolValue("Sound", false),
+            MakeFixedEnumValue("Volume", 2),
             MakeFixedStringValue("Player Name", "TURBO")
         } };
 

@@ -104,6 +104,7 @@ Pong has two fixed presets: `Classic` and `Turbo`.
 | `Ball Speed` | Medium | High |
 | `Paddle Size` | Medium (2 px) | Small (1 px) |
 | `Sound` | On | Off |
+| `Volume` | High | High |
 | `Player Name` | PLAYER | TURBO |
 
 #### Fixed presets of AutoRun

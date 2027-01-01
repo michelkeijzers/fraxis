@@ -42,12 +42,24 @@ class GdiLcd2004
 
 }
 
+class GdiPassiveBuzzer
+{
+
+}
+
+class GdiPassiveBuzzerAudio
+{
+
+}
+
 
 GdiScreen *-- GdiLedStrips
 GdiScreen *-- GdiJoystick
 GdiScreen *-- GdiButton 
 GdiScreen *-- GdiTm1637
-GdiScreen *-- GdiLcd2004 
+GdiScreen *-- GdiLcd2004
+GdiScreen *-- GdiPassiveBuzzer
+GdiScreen *-- GdiPassiveBuzzerAudio
 
 
 @enduml

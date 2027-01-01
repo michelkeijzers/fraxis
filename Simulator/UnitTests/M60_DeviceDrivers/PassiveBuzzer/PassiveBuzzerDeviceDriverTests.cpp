@@ -23,10 +23,11 @@ namespace M60::PassiveBuzzerTests
         {}
         esp_err_t ConfigTimer() override { ++configTimerCalls; return ESP_OK; }
         esp_err_t AdjustFrequency() override { ++frequencyCalls; return ESP_OK; }
-        esp_err_t AdjustDutyCycle() override { return ESP_OK; }
+        esp_err_t AdjustDutyCycle() override { ++dutyCycleCalls; return ESP_OK; }
         esp_err_t LedcStop() override { ++ledcStopCalls; return ESP_OK; }
         size_t configTimerCalls = 0;
         size_t frequencyCalls = 0;
+        size_t dutyCycleCalls = 0;
         size_t ledcStopCalls = 0;
     };
 
@@ -39,9 +40,18 @@ namespace M60::PassiveBuzzerTests
         void SetFrequency(uint32_t value) override { frequency = value; }
         bool IsPlaying() const override { return playing; }
         void SetPlaying(bool value) override { playing = value; }
+        uint8_t GetDutyCyclePercentage() const override
+        {
+            return dutyCyclePercentage;
+        }
+        void SetDutyCyclePercentage(uint8_t value) override
+        {
+            dutyCyclePercentage = value;
+        }
         void Initialize() override { MarkInitialized(); }
         uint32_t frequency = 0;
         bool playing = false;
+        uint8_t dutyCyclePercentage = 50;
     };
 
     TEST(PassiveBuzzerDeviceDriverTest, ConfiguresPwmPinAndControlsTone)
@@ -76,6 +86,12 @@ namespace M60::PassiveBuzzerTests
         driver.Start();
         EXPECT_TRUE(pwm.GetStarted());
         EXPECT_EQ(pwm.configTimerCalls, 1U);
+
+        driver.SetDutyCyclePercentage(25);
+        EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 0.25f);
+        EXPECT_EQ(pwm.dutyCycleCalls, 1U);
+        driver.SetDutyCyclePercentage(25);
+        EXPECT_EQ(pwm.dutyCycleCalls, 1U);
 
         driver.SetFrequency(880);
         EXPECT_EQ(pwm.GetFrequency(), 880U);
@@ -156,6 +172,15 @@ namespace M60::PassiveBuzzerTests
         EXPECT_EQ(fixture.pwm.frequencyCalls, 2U);
         EXPECT_TRUE(fixture.pwm.GetStarted());
         EXPECT_EQ(fixture.deviceModel.GetFrequency(), 440U);
+
+        fixture.domainModel.SetDutyCyclePercentage(20);
+        fixture.delegate.Run();
+        EXPECT_FLOAT_EQ(fixture.pwm.GetDutyCycle(), 0.2f);
+        EXPECT_EQ(fixture.pwm.dutyCycleCalls, 1U);
+        EXPECT_EQ(fixture.deviceModel.GetDutyCyclePercentage(), 20U);
+
+        fixture.delegate.Run();
+        EXPECT_EQ(fixture.pwm.dutyCycleCalls, 1U);
 
         fixture.domainModel.Stop();
         fixture.delegate.Run();

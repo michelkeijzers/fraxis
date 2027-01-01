@@ -425,6 +425,15 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.cpp">
       <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzerAudio.cpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\PassiveBuzzerWaveform.cpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzer.cpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.cpp">
       <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClCompile>
@@ -1182,6 +1191,15 @@
       <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.hpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzerAudio.hpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\PassiveBuzzerWaveform.hpp">
+      <Filter>main\M70_WindowsGdi\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzer.hpp">
       <Filter>main\M70_WindowsGdi\Components</Filter>
     </ClInclude>
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.hpp">

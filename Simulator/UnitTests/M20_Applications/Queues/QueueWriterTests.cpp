@@ -109,6 +109,22 @@ namespace M20::QueuesTests
         EXPECT_EQ(fixture.sevenSegmentsWriter.GetDroppedMessageCount(), 4U);
     }
 
+    TEST(QueueWriterTest, PassiveBuzzerQueueWriterSendsDutyCycle)
+    {
+        M20::UnitTests::SendFixture fixture;
+
+        fixture.passiveBuzzerWriter.SendDutyCycle(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer, 30);
+
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 1U);
+        const auto& message = fixture.passiveBuzzerMessages.sent[0];
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        EXPECT_TRUE(message.type == Message::EType::SetDutyCycle);
+        EXPECT_TRUE(message.setDutyCycle.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        EXPECT_EQ(message.setDutyCycle.dutyCyclePercentage, 30);
+    }
+
     TEST(QueueReaderTest, SpiInputQueueReaderRegistersQueueAndConsumesMessages)
     {
         M90::UnitTests::TestAssert assertion;

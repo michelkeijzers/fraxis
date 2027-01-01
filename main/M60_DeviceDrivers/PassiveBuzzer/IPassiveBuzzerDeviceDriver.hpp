@@ -49,6 +49,9 @@ namespace M60::PassiveBuzzer
         virtual void SetFrequency(
             uint32_t frequency) = 0;
 
+        virtual void SetDutyCyclePercentage(
+            uint8_t dutyCyclePercentage) = 0;
+
         virtual void Start() = 0;
 
         virtual void Stop() = 0;

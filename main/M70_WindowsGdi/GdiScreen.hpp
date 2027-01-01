@@ -12,6 +12,8 @@
 #include "Components/GdiLed.hpp"
 #include "Components/GdiTm1637.hpp"
 #include "Components/GdiLedStrips.hpp"
+#include "Components/GdiPassiveBuzzer.hpp"
+#include "Components/GdiPassiveBuzzerAudio.hpp"
 #include "../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModelArray.hpp"
 #include <Windows.h>
 #include <vector>
@@ -30,6 +32,11 @@ namespace M50::Ws28xx
 namespace M60::I2c
 {
     class IMcp23017DeviceDriver;
+}
+
+namespace M80::PwmService
+{
+    class IPwmService;
 }
 
 namespace M90::Assert
@@ -62,6 +69,9 @@ namespace M70
 
         void SetDeviceDrivers(
             M60::I2c::IMcp23017DeviceDriver& mcp23017DeviceDriver);
+
+        void SetPwmService(
+            M80::PwmService::IPwmService& pwmService);
 
         void CreateMemoryDc(
             HWND hwnd,
@@ -104,6 +114,8 @@ namespace M70
 
         void UpdateLedStrips();
 
+        void UpdatePassiveBuzzer();
+
     private:
         M90::Assert::IAssert& _assert;
 
@@ -126,6 +138,10 @@ namespace M70
         Components::GdiTm1637       _gdiTm1637Player2;
 
         Components::GdiLedStrips    _gdiLedStrips;
+
+        Components::GdiPassiveBuzzer _gdiPassiveBuzzer;
+
+        Components::GdiPassiveBuzzerAudio _gdiPassiveBuzzerAudio;
 
         Components::GdiLed          _gdiPauseLed;
 

@@ -145,6 +145,9 @@
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLed.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.cpp" />
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzer.cpp" />
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzerAudio.cpp" />
+    <ClCompile Include="..\..\main\M70_WindowsGdi\Components\PassiveBuzzerWaveform.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiScreen.cpp" />
     <ClCompile Include="..\..\main\M70_WindowsGdi\GdiSimulator.cpp" />
@@ -698,6 +701,9 @@
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLcd2004.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLed.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiLedStrips.hpp" />
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzer.hpp" />
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiPassiveBuzzerAudio.hpp" />
+    <ClInclude Include="..\..\main\M70_WindowsGdi\Components\PassiveBuzzerWaveform.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\Components\GdiTm1637.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\GdiScreen.hpp" />
     <ClInclude Include="..\..\main\M70_WindowsGdi\GdiSimulator.hpp" />

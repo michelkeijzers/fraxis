@@ -59,4 +59,16 @@ namespace M20::Queues
         message.setFrequency.frequency = frequency;
         SendMessageOrCountDrop(&message);
     }
+
+    void PassiveBuzzerQueueWriter::SendDutyCycle(
+        M30::Types::EPassiveBuzzerId passiveBuzzerId,
+        uint8_t dutyCyclePercentage)
+    {
+        M30::PassiveBuzzer::PassiveBuzzerQueue::Message message{};
+        message.type = M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::
+            SetDutyCycle;
+        message.setDutyCycle.passiveBuzzerId = passiveBuzzerId;
+        message.setDutyCycle.dutyCyclePercentage = dutyCyclePercentage;
+        SendMessageOrCountDrop(&message);
+    }
 } // namespace M20::Queues

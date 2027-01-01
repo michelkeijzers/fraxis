@@ -154,4 +154,14 @@ namespace M20::Applications
         _queueWriters->GetPassiveBuzzerQueueWriter().SendFrequency(
             passiveBuzzerId, frequency);
     }
+
+    void Send::BuzzerDutyCycle(
+        M30::Types::EPassiveBuzzerId passiveBuzzerId,
+        uint8_t dutyCyclePercentage)
+    {
+        _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
+                             _queueWriters, "_queueWriters");
+        _queueWriters->GetPassiveBuzzerQueueWriter().SendDutyCycle(
+            passiveBuzzerId, dutyCyclePercentage);
+    }
 } // namespace M20::Applications

@@ -34,6 +34,7 @@ namespace M40::PassiveBuzzerTests
 
         EXPECT_FALSE(fixture.domainModel.IsPlaying());
         EXPECT_EQ(fixture.domainModel.GetFrequency(), 0U);
+        EXPECT_EQ(fixture.domainModel.GetDutyCyclePercentage(), 50U);
         EXPECT_EQ(&fixture.domainModel.GetPassiveBuzzerDeviceModel(),
             &fixture.buzzerDeviceModel);
     }
@@ -45,6 +46,19 @@ namespace M40::PassiveBuzzerTests
         fixture.domainModel.SetFrequency(440);
 
         EXPECT_EQ(fixture.domainModel.GetFrequency(), 440U);
+    }
+
+    TEST(PassiveBuzzerDomainModelTest, StoresDutyCyclePercentage)
+    {
+        Fixture fixture;
+
+        fixture.domainModel.SetDutyCyclePercentage(20);
+
+        EXPECT_EQ(fixture.domainModel.GetDutyCyclePercentage(), 20U);
+        EXPECT_TRUE(fixture.assertion.lastIsTrueCondition);
+
+        fixture.domainModel.SetDutyCyclePercentage(51);
+        EXPECT_FALSE(fixture.assertion.lastIsTrueCondition);
     }
 
     TEST(PassiveBuzzerDomainModelTest, StartAndStopUpdatePlayingState)

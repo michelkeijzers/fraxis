@@ -384,8 +384,19 @@ namespace M40::UnitTests
 
         void SetPlaying(bool value) override { playing = value; }
 
+        [[nodiscard]] uint8_t GetDutyCyclePercentage() const override
+        {
+            return dutyCyclePercentage;
+        }
+
+        void SetDutyCyclePercentage(uint8_t value) override
+        {
+            dutyCyclePercentage = value;
+        }
+
         uint32_t frequency = 0;
         bool playing = false;
+        uint8_t dutyCyclePercentage = 50;
     };
 
     class TestI2sDeviceModel : public M50::I2s::II2sDeviceModel

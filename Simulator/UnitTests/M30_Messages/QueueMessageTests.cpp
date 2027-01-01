@@ -101,6 +101,16 @@ namespace M30::QueueMessageTests
         EXPECT_TRUE(frequencyMessage.setFrequency.passiveBuzzerId ==
             M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
         EXPECT_EQ(frequencyMessage.setFrequency.frequency, 440u);
+
+        Message dutyCycleMessage;
+        dutyCycleMessage.type = Message::EType::SetDutyCycle;
+        dutyCycleMessage.setDutyCycle.passiveBuzzerId =
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer;
+        dutyCycleMessage.setDutyCycle.dutyCyclePercentage = 25;
+        EXPECT_TRUE(dutyCycleMessage.type == Message::EType::SetDutyCycle);
+        EXPECT_TRUE(dutyCycleMessage.setDutyCycle.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        EXPECT_EQ(dutyCycleMessage.setDutyCycle.dutyCyclePercentage, 25);
     }
 
     TEST(QueueMessageTest, SevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip)

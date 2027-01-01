@@ -272,6 +272,18 @@ namespace
         CHECK(pongTimed->intZeroText == "Off");
         CHECK(pong.Find("Max Score") == nullptr);
 
+        const SettingDefinition* pongVolume = pong.Find("Volume");
+        CHECK(pongVolume != nullptr);
+        CHECK_EQ(pongVolume->type, ESettingType::Enum);
+        CHECK_EQ(pongVolume->defaultEnumIndex, 2);
+        CHECK(pongVolume->enumOptions.size() == 3U);
+        CHECK(pongVolume->enumOptions[0].name == "Low");
+        CHECK_EQ(pongVolume->enumOptions[0].value, 10);
+        CHECK(pongVolume->enumOptions[1].name == "Medium");
+        CHECK_EQ(pongVolume->enumOptions[1].value, 25);
+        CHECK(pongVolume->enumOptions[2].name == "High");
+        CHECK_EQ(pongVolume->enumOptions[2].value, 50);
+
         CHECK_EQ(pong.GetFixedPresets().size(), 2U);
         CHECK(pong.GetFixedPresets()[0].name == "Classic");
         CHECK(pong.GetFixedPresets()[1].name == "Turbo");
@@ -290,6 +302,12 @@ namespace
             .GetValue("Target Score")->GetInt(), 10);
         CHECK_EQ(pongPresets.GetPreset(1).GetSettings()
             .GetValue("Paddle Size")->GetEnumIndex(), 0);
+        CHECK_EQ(pongPresets.GetPreset(0).GetSettings()
+            .GetValue("Volume")->GetEnumIndex(), 2);
+        CHECK_EQ(pongPresets.GetPreset(1).GetSettings()
+            .GetValue("Volume")->GetEnumIndex(), 2);
+        CHECK_EQ(pongPresets.GetPreset(2).GetSettings()
+            .GetValue("Volume")->GetEnumIndex(), 2);
         CHECK_EQ(pongPresets.GetPreset(2).GetSettings()
             .GetValue("Target Score")->GetInt(), 11);
         CHECK(pongPresets.GetPreset(2).GetName() == "Default");

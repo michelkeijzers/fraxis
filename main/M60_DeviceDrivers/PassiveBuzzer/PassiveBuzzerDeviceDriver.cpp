@@ -3,17 +3,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "PassiveBuzzerDeviceDriver.hpp"
+#include "../../M30_Messages/Types.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M80_Services/PwmService/IPwmService.hpp"
 
 namespace M60::PassiveBuzzer
 {
-    namespace
-    {
-        // A 50% duty cycle gives the loudest square wave for a passive buzzer.
-        constexpr float DUTY_CYCLE = 0.5f;
-    }
-
     PassiveBuzzerDeviceDriver::PassiveBuzzerDeviceDriver(
         uint8_t pwmPin,
         M80::PwmService::IPwmService& pwmService,
@@ -26,6 +21,8 @@ namespace M60::PassiveBuzzer
         _passiveBuzzerDeviceModel(passiveBuzzerDeviceModel),
         _pwmPin(pwmPin),
         _frequency(0),
+        _dutyCyclePercentage(
+            M30::Types::PASSIVE_BUZZER_DEFAULT_DUTY_CYCLE_PERCENTAGE),
         _pwmService(pwmService),
         _rtosTask(nullptr),
         _initialized(false)
@@ -49,7 +46,7 @@ namespace M60::PassiveBuzzer
 
     void PassiveBuzzerDeviceDriver::Initialize()
     {
-        _pwmService.Config(_pwmPin, _frequency, DUTY_CYCLE);
+        _pwmService.Config(_pwmPin, _frequency, GetDutyCycle());
         _initialized = true;
     }
 
@@ -78,6 +75,21 @@ namespace M60::PassiveBuzzer
         {
             GetPwm().SetFrequency(frequency);
         }
+    }
+
+    void PassiveBuzzerDeviceDriver::SetDutyCyclePercentage(
+        uint8_t dutyCyclePercentage)
+    {
+        _dutyCyclePercentage = dutyCyclePercentage;
+        if (IsInitialized())
+        {
+            GetPwm().SetDutyCycle(GetDutyCycle());
+        }
+    }
+
+    float PassiveBuzzerDeviceDriver::GetDutyCycle() const
+    {
+        return static_cast<float>(_dutyCyclePercentage) / 100.0f;
     }
 
     void PassiveBuzzerDeviceDriver::Start()
