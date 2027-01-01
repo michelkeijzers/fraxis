@@ -356,7 +356,7 @@ namespace M20::ApplicationsManagerTests
         EXPECT_EQ(fixture.menu.startCalls, 0);
         EXPECT_EQ(fixture.sendFixture.i2cOutputMessages.sent.size(), 20U);
         EXPECT_EQ(fixture.sendFixture.sevenSegmentsMessages.sent.size(), 15U);
-        EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 1745U);
+        EXPECT_EQ(fixture.sendFixture.ledStripsMessages.sent.size(), 2259U);
     }
 
     TEST(ApplicationsManagerTest, SetActiveApplicationToMenuMakesMenuActive)

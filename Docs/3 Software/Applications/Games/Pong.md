@@ -128,6 +128,7 @@ A draw has no highscore.
 
 ## See also
 
+- [PONG (DESIGN)](PongDesign.md)
 - [GAMES](_Summary.md)
 - [Application Ideas](../../Framework/ApplicationIdeas.md)
 - [Application Data](../../Framework/ApplicationData.md)
