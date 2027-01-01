@@ -351,4 +351,19 @@ namespace M27::ApplicationModesStatesTests
         EXPECT_TRUE(modes.IsConfirmResetHighscores());
         EXPECT_EQ(fixture.commands.resetHighscoresCalls, 0);
     }
+
+    TEST(ApplicationModesStatesTest, ResetSettingsProcessResetsSettings)
+    {
+        StatesFixture fixture;
+        fixture.GoToApplicationModes();
+        auto& modes = fixture.states.GetApplicationModesStates();
+        modes.SetSelectedApplicationMode(EApplicationMode::ResetSettings);
+
+        fixture.states.OnJoystickButtonPressed();
+
+        EXPECT_EQ(fixture.commands.resetSettingsCalls, 1);
+        EXPECT_EQ(
+            fixture.commands.lastResetSettingsId,
+            M20::Applications::EApplicationId::Pong);
+    }
 }

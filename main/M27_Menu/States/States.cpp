@@ -178,6 +178,18 @@ namespace M27::States
         _applicationCommandsResolver().ResetHighscores(applicationId);
     }
 
+    void States::ResetSettings()
+    {
+        if (!_applicationCommandsResolver)
+        {
+            return;
+        }
+
+        const M20::Applications::EApplicationId applicationId =
+            GetSelectedApplicationId();
+        _applicationCommandsResolver().ResetSettings(applicationId);
+    }
+
     void States::ReturnFromPlayerId()
     {
         SetState(EState::S040_ApplicationMode);
