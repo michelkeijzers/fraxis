@@ -290,14 +290,15 @@ namespace M20::GamesTests
         EXPECT_EQ(*game.GetPendingHighscore(), 12345U);
     }
 
-    TEST(ApplicationFileFormatTest, FilePathAndSizesMatchVersion2)
+    TEST(ApplicationFileFormatTest, FilePathAndSizesMatchVersion3)
     {
         using namespace M20::Settings::ApplicationFileFormat;
 
         EXPECT_EQ(GetFilePath(EApplicationId::Pong), "/apps/app_01.bin");
         EXPECT_EQ(GetFilePath(static_cast<EApplicationId>(12)),
             "/apps/app_12.bin");
-        EXPECT_EQ(FORMAT_VERSION, 2U);
+        EXPECT_EQ(FORMAT_VERSION, 3U);
+        EXPECT_EQ(LEGACY_FORMAT_VERSION_2, 2U);
         EXPECT_EQ(HEADER_SIZE, 12U);
         EXPECT_EQ(PRESET_RECORD_SIZE, 388U);
         EXPECT_EQ(SINGLE_PRESET_FILE_SIZE, 400U);

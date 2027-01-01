@@ -85,10 +85,10 @@ The MicroSDCard stores all application data (see ApplicationData.md).
 The usage data will be written in NVS.
 For each application, an /apps/app_XX.bin file is written (XX = two digit application id, e.g. /apps/app_01.bin for Pong), storing the data for that application, the presets, settings and highscores.
 
-Application file layout (little-endian, format version 2):
+Application file layout (little-endian, format version 3):
 
 * 0x000: checksum CRC-16/CCITT-FALSE over bytes 2..end.
-* 0x002: format version (2).
+* 0x002: format version (3).
 * 0x003: reserved.
 * 0x004: number of application versions (1..255).
 * 0x005: reserved.
@@ -110,10 +110,10 @@ Preset record (388 bytes):
 
 Notes:
 
-* Format version 1 held exactly one preset and one highscore list in a fixed layout of 398 bytes. A version 1 file is read with the defaults and converted to version 2 on the next write.
+* Format version 1 held exactly one preset and one highscore list in a fixed layout of 398 bytes. Format version 2 used the version 3 preset layout but stored the setting values in the order of the schema. Older files are read and converted to version 3 on the next write.
 * The maximum file size is 12 + 8 * 388 = 3116 bytes. The file is read and written in chunks of at most 512 bytes.
 The highscores are part of each preset record.
-* The settings block holds the values of one preset, in the order of the application settings schema. It is serialized and deserialized per application. The schema itself is in firmware; see [Presets and Settings](PresetsAndSettings.md).
+* The settings block holds the values of one preset. It starts with a count byte. Each setting follows as a name length byte, the setting name, a type byte and the value. Loading matches each stored value to the schema by setting name, not by position. A stored setting without a matching schema setting is skipped. The schema itself is in firmware; see [Presets and Settings](PresetsAndSettings.md).
 * An enum value is stored as one byte, the index in the enum list of the application.
 * A changed setting is written directly when the user accepts it in `S062`. The last selected preset index is written when a preset is selected, added, renamed or deleted, and when the application starts. Values are not written on every joystick repeat.
 * A file write uses one chunk at a time: the next chunk of at most 512 bytes is sent only after the `Ok` status of the previous chunk. A store during an active write is kept pending; stores for other applications run after the current write completes.
