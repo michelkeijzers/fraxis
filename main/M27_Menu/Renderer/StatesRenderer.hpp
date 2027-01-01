@@ -83,9 +83,9 @@ namespace M27::Renderer
 
         void RenderS062() override;
     
-        //void RenderS070() override;
-    
-        //void RenderS071() override;
+        void RenderS070() override;
+
+        void RenderS071() override;
     
         //void RenderS072() override;
     

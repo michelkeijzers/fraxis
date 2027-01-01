@@ -75,19 +75,23 @@ namespace M27::Renderer
     {
         Clear();
         _renderedLines[0] = "Select Type";
-        _renderedSelectedIndex = static_cast<uint8_t>(
-            _states.GetApplicationSelectionStates().GetSelectedApplicationType());
+        _renderedSelectedIndex = _states.IsGeneralSettingsSelected()
+            ? static_cast<uint8_t>(Application::EType::Last)
+            : static_cast<uint8_t>(
+                _states.GetApplicationSelectionStates().GetSelectedApplicationType());
         _itemsToRender =
         { 
             "Game", 
             "Demo", 
             "Tool", 
-            "Utility" 
+            "Utility",
+            "Settings"
         };
         _assert.Equals(
             M30::Types::ETaskId::ApplicationsTask,
-            static_cast<uint16_t>(_itemsToRender.size()),
-            static_cast<uint16_t>(Application::EType::Last), "S020 applicationTypesToStrings");
+            static_cast<uint32_t>(_itemsToRender.size()),
+            static_cast<uint32_t>(Application::EType::Last) + 1U,
+            "S020 applicationTypesToStrings");
        
         _renderItems = true;
     }
@@ -520,6 +524,58 @@ namespace M27::Renderer
             cursor += '^';
             _renderedLines[3] = cursor;
         }
+    }
+
+    /// @brief General settings list of S070.
+    /// Format: line 0 title, items "Name: value".
+    void StatesRenderer::RenderS070()
+    {
+        const auto& generalStates = _states.GetGeneralSettingsStates();
+        _renderedLines[0] = "General settings";
+        _renderedLines[1] = "";
+        _renderedLines[2] = "";
+        _renderedLines[3] = "";
+        _itemsToRender.clear();
+        _formattedItems.clear();
+        _renderedSelectedIndex = generalStates.GetSelectedSettingIndex();
+        _renderItems = false;
+        _substituteLine0WithApplicationName = false;
+
+        _formattedItems.reserve(
+            M27::States::GeneralSettingsStates::NUMBER_OF_SETTINGS);
+        for (uint8_t index = 0;
+            index < M27::States::GeneralSettingsStates::NUMBER_OF_SETTINGS; index++)
+        {
+            std::string text(
+                M27::States::GeneralSettingsStates::GetSettingName(index));
+            text += ": ";
+            text += M27::States::GeneralSettingsStates::FormatValue(
+                index, generalStates.GetSettingValue(index));
+            _formattedItems.push_back(std::move(text));
+        }
+        for (const std::string& item : _formattedItems)
+        {
+            _itemsToRender.push_back(std::string_view(item));
+        }
+        _renderItems = true;
+    }
+
+    /// @brief Edit screen of S071.
+    /// Format: line 0 setting name, line 1 value, line 2 limits.
+    void StatesRenderer::RenderS071()
+    {
+        const auto& generalStates = _states.GetGeneralSettingsStates();
+        const uint8_t settingIndex = generalStates.GetEditSettingIndex();
+        _renderedLines[0] = std::string(
+            M27::States::GeneralSettingsStates::GetSettingName(settingIndex));
+        _renderedLines[1] = "  " + generalStates.FormatEditValue();
+        _renderedLines[2] = "  " + generalStates.FormatEditLimit();
+        _renderedLines[3] = "";
+        _itemsToRender.clear();
+        _formattedItems.clear();
+        _renderedSelectedIndex = 0;
+        _renderItems = false;
+        _substituteLine0WithApplicationName = false;
     }
 
     void StatesRenderer::RenderS903()

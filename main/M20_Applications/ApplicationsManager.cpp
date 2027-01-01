@@ -26,6 +26,9 @@
 #include "ApplicationsTask.hpp"
 #include "Inputs/InputProfiles.hpp"
 #include "Queues/QueueWriters.hpp"
+#include "Queues/LedStripsQueueWriter.hpp"
+#include "Queues/PassiveBuzzerQueueWriter.hpp"
+#include "Queues/SevenSegmentsDisplaysQueueWriter.hpp"
 #include <cstdint>
 
 namespace M20
@@ -34,6 +37,7 @@ namespace M20
     {
         using EInputId = M30::Types::EInputId;
         using EJoystickId = M30::Types::EJoystickId;
+        constexpr uint32_t BUZZER_PREVIEW_FREQUENCY_HZ = 1000U;
 
         bool TryGetJoystickButton(
             EInputId inputId,
@@ -467,6 +471,82 @@ namespace M20
     M20::Nvs::NvsSettings& ApplicationsManager::GetNvsSettings()
     {
         return _nvsSettings;
+    }
+
+    uint8_t ApplicationsManager::Get7SegmentsBrightness() const
+    {
+        return _nvsSettings.Get7SegmentsBrightness();
+    }
+
+    void ApplicationsManager::Set7SegmentsBrightness(uint8_t brightness)
+    {
+        _nvsSettings.Set7SegmentsBrightness(brightness);
+        if (_queueWriters != nullptr)
+        {
+            _queueWriters->GetSevenSegmentsDisplaysQueueWriter()
+                .SendTm1637Brightness(
+                    M30::Types::ETm1637Id::CentralPanel, brightness);
+        }
+    }
+
+    uint8_t ApplicationsManager::GetLedStripsBrightness() const
+    {
+        return _nvsSettings.GetLedStripsBrightness();
+    }
+
+    void ApplicationsManager::SetLedStripsBrightness(uint8_t brightness)
+    {
+        _nvsSettings.SetLedStripsBrightness(brightness);
+        if (_queueWriters != nullptr)
+        {
+            _queueWriters->GetLedStripsQueueWriter()
+                .SendLedStripsBrightness(brightness);
+        }
+    }
+
+    uint8_t ApplicationsManager::GetBuzzerVolume() const
+    {
+        return _nvsSettings.GetBuzzerVolume();
+    }
+
+    void ApplicationsManager::SetBuzzerVolume(uint8_t volume)
+    {
+        _nvsSettings.SetBuzzerVolume(volume);
+        if (_queueWriters != nullptr)
+        {
+            _queueWriters->GetPassiveBuzzerQueueWriter().SendDutyCycle(
+                M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer,
+                _nvsSettings.GetBuzzerVolume());
+        }
+    }
+
+    void ApplicationsManager::PlayBuzzerPreview(uint8_t volume)
+    {
+        if (_queueWriters == nullptr)
+        {
+            return;
+        }
+        if (volume > M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE)
+        {
+            volume = M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE;
+        }
+        auto& writer = _queueWriters->GetPassiveBuzzerQueueWriter();
+        writer.SendFrequency(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer,
+            BUZZER_PREVIEW_FREQUENCY_HZ);
+        writer.SendDutyCycle(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer, volume);
+        writer.SendPlay(M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+    }
+
+    void ApplicationsManager::StopBuzzerPreview()
+    {
+        if (_queueWriters == nullptr)
+        {
+            return;
+        }
+        _queueWriters->GetPassiveBuzzerQueueWriter().SendStop(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
     }
 
     M20::Nvs::NvsApplicationsInfo& ApplicationsManager::GetNvsApplicationsInfo()

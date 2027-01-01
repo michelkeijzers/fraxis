@@ -229,6 +229,50 @@ namespace M27::MenuTests
             lastStoredPresetsId = applicationId;
         }
 
+        [[nodiscard]] uint8_t Get7SegmentsBrightness() const override
+        {
+            return sevenSegmentBrightness;
+        }
+
+        void Set7SegmentsBrightness(uint8_t brightness) override
+        {
+            ++setSevenSegmentBrightnessCalls;
+            sevenSegmentBrightness = brightness;
+        }
+
+        [[nodiscard]] uint8_t GetLedStripsBrightness() const override
+        {
+            return ledStripsBrightness;
+        }
+
+        void SetLedStripsBrightness(uint8_t brightness) override
+        {
+            ++setLedStripsBrightnessCalls;
+            ledStripsBrightness = brightness;
+        }
+
+        [[nodiscard]] uint8_t GetBuzzerVolume() const override
+        {
+            return buzzerVolume;
+        }
+
+        void SetBuzzerVolume(uint8_t volume) override
+        {
+            ++setBuzzerVolumeCalls;
+            buzzerVolume = (volume > 50U) ? 50U : volume;
+        }
+
+        void PlayBuzzerPreview(uint8_t volume) override
+        {
+            ++playBuzzerPreviewCalls;
+            lastBuzzerPreviewVolume = volume;
+        }
+
+        void StopBuzzerPreview() override
+        {
+            ++stopBuzzerPreviewCalls;
+        }
+
         void SetHighscoresStatus(
             M20::Applications::EApplicationId applicationId,
             M20::Games::EHighscoresStatus status)
@@ -277,6 +321,15 @@ namespace M27::MenuTests
         int storePresetsCalls = 0;
         M20::Applications::EApplicationId lastStoredPresetsId =
             M20::Applications::EApplicationId::Menu;
+        uint8_t sevenSegmentBrightness = 7;
+        uint8_t ledStripsBrightness = 100;
+        uint8_t buzzerVolume = 50;
+        int setSevenSegmentBrightnessCalls = 0;
+        int setLedStripsBrightnessCalls = 0;
+        int setBuzzerVolumeCalls = 0;
+        int playBuzzerPreviewCalls = 0;
+        int stopBuzzerPreviewCalls = 0;
+        uint8_t lastBuzzerPreviewVolume = 0;
         mutable std::map<M20::Applications::EApplicationId,
             M20::Settings::Presets> presets;
         M20::Settings::Presets defaultPresets{};
@@ -468,6 +521,13 @@ namespace M27::MenuTests
             states.OnJoystickButtonPressed();
             states.OnJoystickButtonPressed();
             states.OnJoystickButtonPressed();
+        }
+
+        void GoToGeneralSettings()
+        {
+            states.OnJoystickUp(); // S000 -> S010
+            states.OnJoystickUp(); // Game -> Settings row
+            states.OnJoystickButtonPressed(); // S010 -> S070
         }
 
         M90::UnitTests::TestAssert assertion;

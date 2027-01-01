@@ -7,6 +7,7 @@
 
 #include "ApplicationModesStates.hpp"
 #include "ApplicationSelectionStates.hpp"
+#include "GeneralSettingsStates.hpp"
 #include "HighscoresStates.hpp"
 #include "PlayerIdStates.hpp"
 #include "SettingsStates.hpp"
@@ -70,6 +71,8 @@ namespace M27::States
             S060_SelectPreset = 60,
             S061_SelectSetting = 61,
             S062_EditSetting = 62,
+            S070_GeneralSettings = 70,
+            S071_EditGeneralSetting = 71,
             S900_SettingInteger = 900,
             S902_SettingEnum = 902,
             S903_EnterPlayerId = 903
@@ -108,6 +111,13 @@ namespace M27::States
         [[nodiscard]] SettingsMenuStates& GetSettingsMenuStates();
 
         [[nodiscard]] const SettingsMenuStates& GetSettingsMenuStates() const;
+
+        [[nodiscard]] GeneralSettingsStates& GetGeneralSettingsStates();
+
+        [[nodiscard]] const GeneralSettingsStates& GetGeneralSettingsStates() const;
+
+        /// @brief True when the Settings row in S010 is selected.
+        [[nodiscard]] bool IsGeneralSettingsSelected() const;
 
         [[nodiscard]] EState GetCurrentState() const;
 
@@ -174,6 +184,10 @@ namespace M27::States
         SettingsStates _settingsStates;
 
         SettingsMenuStates _settingsMenuStates;
+
+        GeneralSettingsStates _generalSettingsStates;
+
+        bool _generalSettingsSelected;
 
         EState _currentState;
     

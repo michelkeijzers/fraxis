@@ -14,7 +14,7 @@ This design decision decides where to store global and application data (NVS or 
 
 THe following categories need to be stored:
 
-* Approximately 20 general system settings
+* Approximately 15 general system settings
 * Dynamic application info such as favorite, last time used, number of times started. ALl other application info is static and lives in firmware (not SRAM or storage).
 
 All other data is stored on MicroSDCard, mainly because of the amount of applications (can be more than 500).
@@ -40,14 +40,14 @@ Namespace: GlobalSettings
 | Last Selected Tag                | LastSelTag         | uint8_t     | 1            | Implemented
 | WiFi SSID                        | WiFiSsid           | char[33]    | 33           | 
 | WiFi Encrypted Password          | WiFiEncPassword    | uint8_t[64] | 64           | 
-| Bluetooth Enabled                | BtEnabled          | bool        | 1            | 
-| Bluetooth Mode                   | BtMode             | uint8_t     | 1            | 
-| Bluetooth Last Device Name       | BtLastDevName      | char[32]    | 32           | 
-| Bluetooth Last Device Address    | BtLastDevAddr      | uint8_t[6]  | 6            | 
-| Bluetooth Auto Reconnect         | BtAutoReconnect    | bool        | 1            | 
+| Passive Buzzer Volume            | buzzer_volume      | uint8_t     | 1            | PWM duty cycle percentage, 0..50, default 50; implemented |
 
-For storing approximately 20 general system settings.
+Bluetooth settings are removed. Bluetooth does not work well on the ESP32-S3.
+
+For storing approximately 15 general system settings.
 All other data is stored on MicroSDCard, mainly because of the amount of applications (can be more than 500).
+
+See [General Settings Menu](GeneralSettingsMenu.md) for the menu in M27 that changes these settings.
 
 One key per setting.
 

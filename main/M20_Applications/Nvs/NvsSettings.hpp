@@ -50,6 +50,8 @@ namespace M20::Nvs
 
         static const std::string LED_STRIPS_BRIGHTNESS_KEY;
 
+        static const std::string BUZZER_VOLUME_KEY;
+
         static const std::string LAST_SELECTED_APPLICATION_INDEX_KEY;
 
         static const std::string LAST_SELECTED_VIEW_MODE_INDEX_KEY;
@@ -98,6 +100,10 @@ namespace M20::Nvs
         void SetLedStripsBrightness(
             uint8_t brightness);
 
+        [[nodiscard]] uint8_t GetBuzzerVolume() const;
+
+        void SetBuzzerVolume(uint8_t volume);
+
         [[nodiscard]] uint16_t GetLastSelectedApplicationIndex() const override;
 
         void SetLastSelectedApplicationIndex(
@@ -130,6 +136,8 @@ namespace M20::Nvs
 
         void ReadLedStripsBrightness();
 
+        void ReadBuzzerVolume();
+
         void ReadApplicationSettings();
 
         void ReadLastSelectedApplicationIndex();
@@ -145,6 +153,8 @@ namespace M20::Nvs
         void Sync7SegmentsBrightnessToNvs();
 
         void SyncLedStripsBrightnessToNvs();
+
+        void SyncBuzzerVolumeToNvs();
 
         void SyncApplicationSettingsToNvs();
 
@@ -177,6 +187,8 @@ namespace M20::Nvs
         uint8_t _sevenSegmentsBrightness;
 
         uint8_t _ledStripsBrightness;
+
+        uint8_t _buzzerVolume;
 
         uint16_t _lastSelectedApplicationIndex;
 

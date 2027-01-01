@@ -160,6 +160,22 @@ namespace M20
         void StorePresets(
             M20::Applications::EApplicationId applicationId) override;
 
+        [[nodiscard]] uint8_t Get7SegmentsBrightness() const override;
+
+        void Set7SegmentsBrightness(uint8_t brightness) override;
+
+        [[nodiscard]] uint8_t GetLedStripsBrightness() const override;
+
+        void SetLedStripsBrightness(uint8_t brightness) override;
+
+        [[nodiscard]] uint8_t GetBuzzerVolume() const override;
+
+        void SetBuzzerVolume(uint8_t volume) override;
+
+        void PlayBuzzerPreview(uint8_t volume) override;
+
+        void StopBuzzerPreview() override;
+
         void OnJoystickDirectionChanged(
             M30::Types::EJoystickId joystickId,
             M30::Types::EJoystickDirection direction) override;

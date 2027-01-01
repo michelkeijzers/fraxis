@@ -36,6 +36,8 @@ namespace M27::States
         _playerIdStates(*this, applicationCommandsResolver),
         _settingsStates(applicationCommandsResolver, timeUtilities),
         _settingsMenuStates(*this, applicationCommandsResolver, timeUtilities),
+        _generalSettingsStates(*this, applicationCommandsResolver, timeUtilities),
+        _generalSettingsSelected(false),
         _currentState(EState::S000_Welcome),
         _previousState(EState::S900_SettingInteger),
         _timeInCurrentState(timeUtilities.GetCurrentTimeInUs()),
@@ -82,6 +84,10 @@ namespace M27::States
             _applicationSelectionStates.FilterSelectableTags();
             break;
 
+        case S010_SelectApplicationType:
+            _generalSettingsSelected = false;
+            break;
+
         case S030_SelectApplication:
             _applicationSelectionStates.FilterSelectableApplications();
             break;
@@ -116,6 +122,21 @@ namespace M27::States
         return _settingsMenuStates;
     }
 
+    GeneralSettingsStates& States::GetGeneralSettingsStates()
+    {
+        return _generalSettingsStates;
+    }
+
+    const GeneralSettingsStates& States::GetGeneralSettingsStates() const
+    {
+        return _generalSettingsStates;
+    }
+
+    bool States::IsGeneralSettingsSelected() const
+    {
+        return _generalSettingsSelected;
+    }
+
     void States::ShowSettings()
     {
         const M20::Applications::EApplicationId applicationId =
@@ -127,6 +148,7 @@ namespace M27::States
     void States::OnJoystickCentered()
     {
         _settingsMenuStates.OnJoystickCentered();
+        _generalSettingsStates.OnJoystickCentered();
     }
 
     uint8_t States::GetSelectedHighscoreIndex() const
@@ -232,6 +254,13 @@ namespace M27::States
             changed = true;
         }
 
+        if (((_currentState == EState::S070_GeneralSettings) ||
+             (_currentState == EState::S071_EditGeneralSetting)) &&
+            _generalSettingsStates.OnTimePassed())
+        {
+            changed = true;
+        }
+
         _settingsStates.CheckSyncNvsSettings();
 
         return changed;
@@ -249,6 +278,11 @@ namespace M27::States
         case EState::S061_SelectSetting:
         case EState::S062_EditSetting:
             _settingsMenuStates.OnSystemButtonPressed();
+            break;
+
+        case EState::S070_GeneralSettings:
+        case EState::S071_EditGeneralSetting:
+            _generalSettingsStates.OnSystemButtonPressed();
             break;
 
         case EState::S040_ApplicationMode:
@@ -330,6 +364,11 @@ namespace M27::States
             _settingsMenuStates.OnJoystickLeft();
             break;
 
+        case S070_GeneralSettings:
+        case S071_EditGeneralSetting:
+            _generalSettingsStates.OnJoystickLeft();
+            break;
+
         case S903_EnterPlayerId:
             _playerIdStates.OnJoystickLeft();
             break;
@@ -361,7 +400,21 @@ namespace M27::States
             break;
         
         case S010_SelectApplicationType: 
-            _applicationSelectionStates.ModifySelectedApplicationType(false); // decrease
+            if (_generalSettingsSelected)
+            {
+                _generalSettingsSelected = false;
+                _applicationSelectionStates.SetSelectedApplicationType(
+                    Application::EType::Utility);
+            }
+            else if (_applicationSelectionStates.GetSelectedApplicationType() ==
+                Application::EType::Game)
+            {
+                _generalSettingsSelected = true;
+            }
+            else
+            {
+                _applicationSelectionStates.ModifySelectedApplicationType(false); // decrease
+            }
             break;
 
         case S020_SelectViewMode:
@@ -408,6 +461,11 @@ namespace M27::States
             _settingsMenuStates.OnJoystickUp();
             break;
 
+        case S070_GeneralSettings:
+        case S071_EditGeneralSetting:
+            _generalSettingsStates.OnJoystickUp();
+            break;
+
         case S903_EnterPlayerId:
             _playerIdStates.OnJoystickUp();
             break;
@@ -428,7 +486,21 @@ namespace M27::States
             break;
 
         case S010_SelectApplicationType: 
-            _applicationSelectionStates.ModifySelectedApplicationType(true); // increase
+            if (_generalSettingsSelected)
+            {
+                _generalSettingsSelected = false;
+                _applicationSelectionStates.SetSelectedApplicationType(
+                    Application::EType::Game);
+            }
+            else if (_applicationSelectionStates.GetSelectedApplicationType() ==
+                Application::EType::Utility)
+            {
+                _generalSettingsSelected = true;
+            }
+            else
+            {
+                _applicationSelectionStates.ModifySelectedApplicationType(true); // increase
+            }
             break;
 
         case S020_SelectViewMode:
@@ -474,6 +546,11 @@ namespace M27::States
             _settingsMenuStates.OnJoystickDown();
             break;
 
+        case S070_GeneralSettings:
+        case S071_EditGeneralSetting:
+            _generalSettingsStates.OnJoystickDown();
+            break;
+
         case S903_EnterPlayerId:
             _playerIdStates.OnJoystickDown();
             break;
@@ -498,6 +575,12 @@ namespace M27::States
             _settingsMenuStates.OnJoystickRight();
             return;
         }
+        if ((_currentState == EState::S070_GeneralSettings) ||
+            (_currentState == EState::S071_EditGeneralSetting))
+        {
+            _generalSettingsStates.OnJoystickRight();
+            return;
+        }
         OnJoystickButtonPressed();
     }
 
@@ -511,7 +594,15 @@ namespace M27::States
             break;
 
         case S010_SelectApplicationType:
-            SetState(S020_SelectViewMode); 
+            if (_generalSettingsSelected)
+            {
+                _generalSettingsStates.Enter();
+                SetState(S070_GeneralSettings);
+            }
+            else
+            {
+                SetState(S020_SelectViewMode); 
+            }
             break;
 
         case S020_SelectViewMode: 
@@ -543,6 +634,11 @@ namespace M27::States
         case S061_SelectSetting:
         case S062_EditSetting:
             _settingsMenuStates.OnJoystickButtonPressed();
+            break;
+
+        case S070_GeneralSettings:
+        case S071_EditGeneralSetting:
+            _generalSettingsStates.OnJoystickButtonPressed();
             break;
 
         case S903_EnterPlayerId:

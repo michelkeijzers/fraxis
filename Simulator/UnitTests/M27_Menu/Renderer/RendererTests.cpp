@@ -73,6 +73,16 @@ namespace M27::RendererTests
             ++renderS062Calls;
         }
 
+        void RenderS070() override
+        {
+            ++renderS070Calls;
+        }
+
+        void RenderS071() override
+        {
+            ++renderS071Calls;
+        }
+
         void RenderS903() override
         {
             ++renderS903Calls;
@@ -130,6 +140,8 @@ namespace M27::RendererTests
         int renderS060Calls = 0;
         int renderS061Calls = 0;
         int renderS062Calls = 0;
+        int renderS070Calls = 0;
+        int renderS071Calls = 0;
         int renderS903Calls = 0;
         int renderDefaultCalls = 0;
     };
@@ -391,6 +403,28 @@ namespace M27::RendererTests
         EXPECT_EQ(result[1], Padded("> Game"));
         EXPECT_EQ(result[2], Padded("  Demo"));
         EXPECT_EQ(result[3], Padded("v Tool"));
+    }
+
+    TEST(RendererTest, RenderDispatchesGeneralSettingsStates)
+    {
+        RendererFixture fixture;
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickButtonPressed();
+        ASSERT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S070_GeneralSettings);
+
+        fixture.statesRenderer.lines[0] = "General settings";
+        auto result = fixture.renderer.Render();
+        EXPECT_EQ(fixture.statesRenderer.renderS070Calls, 1);
+        EXPECT_EQ(result[0], Padded("General settings"));
+
+        fixture.states.OnJoystickButtonPressed();
+        fixture.statesRenderer.lines[0] = "7Seg Bright";
+        result = fixture.renderer.Render();
+        EXPECT_EQ(fixture.statesRenderer.renderS071Calls, 1);
+        EXPECT_EQ(result[0], Padded("7Seg Bright"));
     }
 
     TEST(RendererTest, IsDirtyTracksChangesInRenderedOutput)
