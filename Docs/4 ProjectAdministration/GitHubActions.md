@@ -133,11 +133,15 @@ Has two jobs. The jobs run in parallel.
 
 Triggers: `push`, `pull_request`, manual.
 Runs in the container image `espressif/idf:v5.4.1`.
+The image has ccache installed and sets `IDF_CCACHE_ENABLE=1`, so the compiler cache is on.
 
 1. Check out the repository.
-2. Source `$IDF_PATH/export.sh`.
-3. Run `idf.py set-target esp32s3`.
-4. Run `idf.py build`.
+2. Restore the ccache folder from `/root/.ccache`.
+   The cache key uses the hash of `main/**`, `CMakeLists.txt` and `sdkconfig.defaults`.
+   The restore key reuses an older ccache when the hash is new. The cache is limited to 250 MB.
+3. Source `$IDF_PATH/export.sh`.
+4. Run `idf.py set-target esp32s3`.
+5. Run `idf.py build`.
 
 This workflow only compiles. It does not upload a firmware file or run tests.
 
@@ -344,7 +348,7 @@ Good candidates:
   Put the SDK version and packages in the cache key.
   If the key matches, the SDK install step is skipped.
 - Windows tests: NuGet packages (`Simulator/packages`) for `simulator-windows`.
-- ESP32: the build folder, if you want faster rebuilds. Usually not worth it for small changes.
+- ESP32: ccache (`/root/.ccache`). Done in `esp32-build.yml`.
 - com0com: the downloaded ZIP file, keyed by URL and SHA256.
 
 Bad candidates:
@@ -408,7 +412,7 @@ On the Open Source plan, Sourcery skips pull requests with more than 2,500 chang
 3. KiCad container image: done. `kicad-image.yml` builds it and `kicad-design-rules.yml` uses it.
 4. Gradle and Android SDK cache: done. `android-build.yml` uses `actions/cache` for `~/.gradle/caches`, `~/.gradle/wrapper` and the installed Android SDK packages.
 5. NuGet cache: done. `unit-tests.yml` job `simulator-windows` uses `actions/cache` for `Simulator/packages`.
-6. Keep the ESP-IDF container image as it is.
+6. ESP-IDF cache: done. `esp32-build.yml` caches ccache. Keep the ESP-IDF container image as it is.
 7. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
 
 ## See also
