@@ -21,13 +21,6 @@ AREAS: dict[str, tuple[str, ...]] = {
         "CMakeLists.txt",
         ".github/workflows/unit-tests.yml",
     ),
-    "simulator_tests": (
-        "main/*",
-        "UnitTests/*",
-        "Simulator/UnitTests/*",
-        "CMakeLists.txt",
-        ".github/workflows/simulator-tests.yml",
-    ),
     "visual_studio_build": (
         "main/*",
         "Simulator/*",

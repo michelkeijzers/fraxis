@@ -28,17 +28,16 @@ All workflows cancel an old run on the same branch when a new run starts (`concu
 
 | # | Workflow file | Name | Runs on | Main task |
 | -: | -- | -- | -- | -- |
-| 1 | `unit-tests.yml` | Unit tests | Linux, Windows | Host unit tests, sanitizer tests, simulator Windows tests |
-| 2 | `simulator-tests.yml` | Simulator tests | Linux | Simulator tests (Release, Linux) |
-| 3 | `visual-studio-build.yml` | Visual Studio build | Windows | Build the Windows simulator |
-| 4 | `visual-studio-project-sync.yml` | Visual Studio project sync | Linux | Check that `.vcxproj` file lists are complete |
-| 5 | `whitespace-check.yml` | Whitespace check | Linux | Check trailing whitespace in changed files |
-| 6 | `diagnostics-monitor-build.yml` | Diagnostics monitor build | Windows | Build the diagnostics monitor and run its test |
-| 7 | `esp32-build.yml` | ESP32-S3 build | Linux + container | Build the ESP32-S3 firmware |
-| 8 | `kicad-design-rules.yml` | KiCad design rules | Linux | Schematic ERC and PCB DRC checks |
-| 9 | `android-build.yml` | Android simulator build | Linux | Build the debug APK; publish a release on `main` |
-| 10 | `doxygen.yml` | Doxygen documentation | Linux | Generate HTML docs; deploy to GitHub Pages on `main` |
-| 11 | `kicad-image.yml` | KiCad container image | Linux | Build the KiCad 10 container image and push it to GHCR |
+| 1 | `unit-tests.yml` | Unit tests | Linux, Windows | Host unit tests, sanitizer tests (with simulator tests), simulator Windows tests |
+| 2 | `visual-studio-build.yml` | Visual Studio build | Windows | Build the Windows simulator |
+| 3 | `visual-studio-project-sync.yml` | Visual Studio project sync | Linux | Check that `.vcxproj` file lists are complete |
+| 4 | `whitespace-check.yml` | Whitespace check | Linux | Check trailing whitespace in changed files |
+| 5 | `diagnostics-monitor-build.yml` | Diagnostics monitor build | Windows | Build the diagnostics monitor and run its test |
+| 6 | `esp32-build.yml` | ESP32-S3 build | Linux + container | Build the ESP32-S3 firmware |
+| 7 | `kicad-design-rules.yml` | KiCad design rules | Linux | Schematic ERC and PCB DRC checks |
+| 8 | `android-build.yml` | Android simulator build | Linux | Build the debug APK; publish a release on `main` |
+| 9 | `doxygen.yml` | Doxygen documentation | Linux | Generate HTML docs; deploy to GitHub Pages on `main` |
+| 10 | `kicad-image.yml` | KiCad container image | Linux | Build the KiCad 10 container image and push it to GHCR |
 
 ## Workflow descriptions
 
@@ -61,6 +60,8 @@ Has three jobs. The jobs run in parallel.
 3. Configure the host tests with `FRAXIS_BUILD_SIMULATOR_TESTS=ON` and `FRAXIS_ENABLE_SANITIZERS=ON`.
 4. Build the tests.
 5. Run the tests with `ctest`.
+   This runs both the host unit tests and the simulator tests (label `simulator`),
+   all built in Debug with sanitizers.
 
 **Job `simulator-windows`** (Windows, Debug, x64):
 
@@ -75,18 +76,10 @@ Has three jobs. The jobs run in parallel.
 6. Run `UnitTests.exe`.
 7. Run `UnitTests.exe` again with `--gtest_shuffle` (fixed seed 0).
 
-### 2. Simulator tests (`simulator-tests.yml`)
+The simulator tests have no separate workflow now.
+They run in job `host-sanitizers` (see point 1 below).
 
-Triggers: `push`, `pull_request`, manual.
-Runs only when the `simulator_tests` area changed (see Path filters).
-
-1. Check out the repository.
-2. Install GoogleTest (`libgtest-dev`).
-3. Configure the simulator tests with CMake (Release, `FRAXIS_BUILD_SIMULATOR_TESTS=ON`).
-4. Build the `fraxis_simulator_tests` target.
-5. Run the tests with `ctest` (label `simulator`).
-
-### 3. Visual Studio build (`visual-studio-build.yml`)
+### 2. Visual Studio build (`visual-studio-build.yml`)
 
 Triggers: `push`, `pull_request`, manual.
 
@@ -96,7 +89,7 @@ Triggers: `push`, `pull_request`, manual.
 
 This workflow only compiles. It does not run tests.
 
-### 4. Visual Studio project sync (`visual-studio-project-sync.yml`)
+### 3. Visual Studio project sync (`visual-studio-project-sync.yml`)
 
 Triggers: `push`, `pull_request`, manual.
 
@@ -106,7 +99,7 @@ Triggers: `push`, `pull_request`, manual.
 The script checks that the Visual Studio project file lists match the source files.
 This prevents "file is missing from the project" errors.
 
-### 5. Whitespace check (`whitespace-check.yml`)
+### 4. Whitespace check (`whitespace-check.yml`)
 
 Triggers: `push`, `pull_request`, manual.
 
@@ -117,7 +110,7 @@ Triggers: `push`, `pull_request`, manual.
 It only checks files that changed in this commit or pull request.
 It does not check the whole repository again.
 
-### 6. Diagnostics monitor build (`diagnostics-monitor-build.yml`)
+### 5. Diagnostics monitor build (`diagnostics-monitor-build.yml`)
 
 Triggers: `push`, `pull_request`, manual.
 Has two jobs. The jobs run in parallel.
@@ -139,7 +132,7 @@ Has two jobs. The jobs run in parallel.
 5. Run `DiagnosticsMonitorTest.exe` with a test data file, COM21 and COM22.
 6. Write a PASS/FAIL summary to the GitHub step summary.
 
-### 7. ESP32-S3 build (`esp32-build.yml`)
+### 6. ESP32-S3 build (`esp32-build.yml`)
 
 Triggers: `push`, `pull_request`, manual.
 Runs in the container image `espressif/idf:v5.4.1`.
@@ -155,7 +148,7 @@ The image has ccache installed and sets `IDF_CCACHE_ENABLE=1`, so the compiler c
 
 This workflow only compiles. It does not upload a firmware file or run tests.
 
-### 8. KiCad design rules (`kicad-design-rules.yml`)
+### 7. KiCad design rules (`kicad-design-rules.yml`)
 
 Triggers: `push`, `pull_request`, manual. Runs only when the `kicad` area changed (see Path filters).
 Uses a container image with KiCad 10 already installed.
@@ -180,7 +173,7 @@ The pull fails in two safe cases:
 In both cases the job builds the image locally and still runs the checks.
 KiCad is never installed directly with `apt` in this workflow.
 
-### 9. Android simulator build (`android-build.yml`)
+### 8. Android simulator build (`android-build.yml`)
 
 Triggers: `push` on `main` only, `pull_request`, manual.
 Has two jobs.
@@ -204,7 +197,7 @@ Has two jobs.
 2. Create or update the GitHub release `v1.0.<run number>` with the APK.
 3. Write the download link to the GitHub step summary.
 
-### 10. Doxygen documentation (`doxygen.yml`)
+### 9. Doxygen documentation (`doxygen.yml`)
 
 Triggers: `push`, `pull_request`, manual.
 Has two jobs.
@@ -222,7 +215,7 @@ Has two jobs.
 
 1. Deploy the Pages artifact to GitHub Pages.
 
-### 11. KiCad container image (`kicad-image.yml`)
+### 10. KiCad container image (`kicad-image.yml`)
 
 Triggers: `push` on `main` only when `.github/docker/kicad/**` or the workflow file changes; manual.
 
@@ -302,7 +295,6 @@ A software change runs the build and test jobs that use the changed files.
 | Area | Workflow | Trigger paths |
 | -- | -- | -- |
 | `unit_tests` | `unit-tests.yml` | `main/**`, `UnitTests/**`, `Simulator/UnitTests/**`, `CMakeLists.txt`, the workflow |
-| `simulator_tests` | `simulator-tests.yml` | `main/**`, `UnitTests/**`, `Simulator/UnitTests/**`, `CMakeLists.txt`, the workflow |
 | `visual_studio_build` | `visual-studio-build.yml` | `main/**`, `Simulator/**` without `Simulator/Android/**`, the workflow |
 | `project_sync` | `visual-studio-project-sync.yml` | `main/**`, `Simulator/**` without `Simulator/Android/**`, `scripts/check_vcxproj_sync.py`, the workflow |
 | `diagnostics_monitor` | `diagnostics-monitor-build.yml` | `main/**`, `Simulator/**` without `Simulator/Android/**`, the workflow |
@@ -326,7 +318,6 @@ These status checks are required before a merge to `main`:
 - `unit-tests`
 - `host-sanitizers`
 - `simulator-windows`
-- `simulator-tests`
 - `visual-studio-build`
 - `project-sync`
 - `diagnostics-monitor-build (Debug, x64)`
@@ -352,33 +343,32 @@ All ten workflows have a clear purpose. None is empty or out of date.
 
 | # | Workflow | Verdict | Remark |
 | -: | -- | -- | -- |
-| 1 | Unit tests | Needed | Main correctness check. |
-| 2 | Simulator tests | Mostly needed | See remark below about overlap with job `host-sanitizers`. |
-| 3 | Visual Studio build | Needed | Checks that the Windows simulator target still compiles. It does not test. |
-| 4 | Visual Studio project sync | Needed | Cheap. Keeps `.vcxproj` lists correct. |
-| 5 | Whitespace check | Useful | Cheap style check on changed files only. |
-| 6 | Diagnostics monitor build + test | Needed | Tests the serial diagnostics monitor tool. |
-| 7 | ESP32-S3 build | Needed | Main firmware compile check. |
-| 8 | KiCad design rules | Needed | Correctly limited to hardware changes. Uses the KiCad 10 container image, with a local build as fallback. |
-| 11 | KiCad container image | Needed | Builds the KiCad 10 image once per KiCad version. |
-| 9 | Android build | Needed | Builds the APK and publishes releases from `main`. |
-| 10 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
+| 1 | Unit tests | Needed | Main correctness check. Includes the simulator tests with sanitizers. |
+| 2 | Visual Studio build | Needed | Checks that the Windows simulator target still compiles. It does not test. |
+| 3 | Visual Studio project sync | Needed | Cheap. Keeps `.vcxproj` lists correct. |
+| 4 | Whitespace check | Useful | Cheap style check on changed files only. |
+| 5 | Diagnostics monitor build + test | Needed | Tests the serial diagnostics monitor tool. |
+| 6 | ESP32-S3 build | Needed | Main firmware compile check. |
+| 7 | KiCad design rules | Needed | Correctly limited to hardware changes. Uses the KiCad 10 container image, with a local build as fallback. |
+| 8 | Android build | Needed | Builds the APK and publishes releases from `main`. |
+| 9 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
+| 10 | KiCad container image | Needed | Builds the KiCad 10 image once per KiCad version. |
 
 Points to consider:
 
-1. **Overlap between `simulator-tests` and `unit-tests` job `host-sanitizers`.**
-   Both install GoogleTest and build the simulator tests.
-   `host-sanitizers` builds them in Debug with sanitizers.
-   `simulator-tests` builds them in Release and now runs on push and pull requests.
-   The two checks are not the same (sanitizers vs. Release), so keep both checks.
-   They can be jobs in one workflow to have fewer files.
+1. **Simulator tests build once.**
+   The separate `simulator-tests.yml` workflow was removed.
+   It built the simulator tests again in Release, next to the Debug sanitizer build in `unit-tests.yml`.
+   Now the simulator tests run only in job `host-sanitizers` (Debug, ASan + UBSan).
+   The host unit tests still run in Release in job `unit-tests`.
+   Do not add a second simulator test build without a clear reason.
 2. **`visual-studio-build` and `unit-tests` job `simulator-windows`.**
    They build different targets (simulator app vs. test program) on Windows.
    Both are useful. The Windows builds are the slowest workflows.
 3. **`doxygen` runs the full doc build on every push and pull request.**
    The artifact upload also runs for all branches.
    That is fine, but the upload is not needed on pull requests if you do not look at the artifact.
-4. **No workflow is clearly unneeded.** To reduce cost, start with the overlap in point 1.
+4. **No workflow is clearly unneeded.**
 
 ## Fixed installs that never change
 
@@ -479,8 +469,8 @@ On the Open Source plan, Sourcery skips pull requests with more than 2,500 chang
 ## Recommendations
 
 1. Path filters: done with the shared `changes` job and `scripts/changed_areas.py` (see Path filters).
-   Keep all workflows. Merge the two simulator test checks into one workflow if you want less files.
-2. Simulator tests on push: done. `simulator-tests.yml` runs on `push`, `pull_request` and manual runs.
+   Keep all remaining workflows.
+2. Simulator tests: done. They run in `unit-tests.yml` job `host-sanitizers`; the duplicate Release build in `simulator-tests.yml` is removed.
 3. Main branch protection: done. Ruleset `Protect main` requires a pull request and the checks listed in Main branch protection.
 4. KiCad container image: done. `kicad-image.yml` builds it and `kicad-design-rules.yml` uses it.
 5. Gradle and Android SDK cache: done. `android-build.yml` uses `actions/cache` for `~/.gradle/caches`, `~/.gradle/wrapper` and the installed Android SDK packages.
