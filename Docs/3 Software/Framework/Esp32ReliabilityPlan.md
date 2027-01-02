@@ -281,21 +281,22 @@ Enable one module again during bring-up:
 
     idf.py -DFRAXIS_BARE_BOARD_BOOT=ON -DFRAXIS_DISABLE_LCD2004=OFF build
 
-Bring-up order:
+Add modules one by one in this order. At each step, enable only that one
+module and check it before you go to the next step.
 
-1. Bare board: start with `FRAXIS_BARE_BOARD_BOOT=ON`. Check the boot facts,
-   memory data and heartbeats on the diagnostics stream.
+1. Bare board: start with `FRAXIS_BARE_BOARD_BOOT=ON` and all modules off.
+   Check the boot facts, memory data and heartbeats on the diagnostics stream.
 2. LCD2004: set `FRAXIS_DISABLE_LCD2004=OFF`. Check that the menu shows.
 3. MCP23017: set `FRAXIS_DISABLE_MCP23017=OFF`. Check joystick and button
    inputs. Set `FRAXIS_DISABLE_HARDWARE_RETRIES=OFF` for I2C tests.
-4. Micro SD card: set `FRAXIS_DISABLE_MICRO_SD_CARD=OFF`. Check the mount and
+4. DS3231: set `FRAXIS_DISABLE_DS3231=OFF`. Check the time and date.
+5. Micro SD card: set `FRAXIS_DISABLE_MICRO_SD_CARD=OFF`. Check the mount and
    file access.
-5. TM1637 displays and passive buzzer: set `FRAXIS_DISABLE_TM1637=OFF` and
-   `FRAXIS_DISABLE_PASSIVE_BUZZER=OFF`. Check each display and the sound.
-6. LED strips and matrices: set `FRAXIS_DISABLE_LED_STRIPS=OFF` last. Use a
-   separate 5 V supply with enough current.
-7. DS3231: set `FRAXIS_DISABLE_DS3231=OFF` last or with the I2C modules. Check
-   the time and date.
+6. TM1637 displays: set `FRAXIS_DISABLE_TM1637=OFF`. Check each display.
+7. Passive buzzer: set `FRAXIS_DISABLE_PASSIVE_BUZZER=OFF`. Check the sound.
+8. LED strips and matrices: set `FRAXIS_DISABLE_LED_STRIPS=OFF`. Strips and
+   matrices share this flag. Test one at a time. Use a separate 5 V supply
+   with enough current.
 
 Keep the same code for every step. Only change the build flags.
 
