@@ -265,6 +265,11 @@ namespace M00::OrchestratorTests
                 return ESP_OK;
             }
 
+            bool GetStats(M80::NvsService::NvsStats &) override
+            {
+                return false;
+            }
+
             esp_err_t CommitAndClose() override
             {
                 return ESP_OK;

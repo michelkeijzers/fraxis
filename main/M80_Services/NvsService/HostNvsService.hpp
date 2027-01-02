@@ -36,6 +36,8 @@ namespace M80::NvsService
         void SetBasePath(
             const std::filesystem::path& basePath);
 
+        bool GetStats(NvsStats &stats) override;
+
         esp_err_t Open(
             EReadWriteMode) override;
 

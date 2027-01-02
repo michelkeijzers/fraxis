@@ -339,6 +339,8 @@ namespace M20::UnitTests
             return ESP_OK;
         }
 
+        bool GetStats(M80::NvsService::NvsStats &) override { return false; }
+
         esp_err_t CommitAndClose() override
         {
             ++commitAndCloseCalls;

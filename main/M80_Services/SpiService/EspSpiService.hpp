@@ -16,27 +16,28 @@ namespace M90::Assert
     class IAssert;
 }
 
+namespace M90::Log
+{
+class ILog;
+}
+
 namespace M80::SpiService
 {
     class EspSpiService : public SpiService
     {
     public:
-        explicit EspSpiService(
-            M90::Assert::IAssert& assert);
+      explicit EspSpiService(M90::Assert::IAssert &assert,
+                             M90::Log::ILog *log = nullptr);
 
-        EspSpiService(
-            const EspSpiService&) = delete;
+      EspSpiService(const EspSpiService &) = delete;
 
-        EspSpiService& operator=(
-            const EspSpiService&) = delete;
+      EspSpiService &operator=(const EspSpiService &) = delete;
 
-        EspSpiService(
-            EspSpiService&&) = delete;
+      EspSpiService(EspSpiService &&) = delete;
 
-        EspSpiService& operator=(
-            EspSpiService&&) = delete;
+      EspSpiService &operator=(EspSpiService &&) = delete;
 
-        ~EspSpiService() override;
+      ~EspSpiService() override;
 
     private:
         bool IsValidPort(
@@ -125,6 +126,10 @@ namespace M80::SpiService
             const spi_transaction_t& transaction,
             uint32_t timeoutInMs);
 
+        bool ExecuteWithRetry(spi_device_handle_t deviceHandle,
+                              const spi_transaction_t &transaction,
+                              uint32_t timeoutInMs, const char *failureText);
+
         void ReapCompletedTransactions(
             spi_device_handle_t deviceHandle);
 
@@ -136,6 +141,8 @@ namespace M80::SpiService
             _pendingTransactions{};
 
         std::array<EspSpiTransaction, MAX_TRANSACTION_COUNT> _transactions{};
+
+        M90::Log::ILog *_log;
     };
 }
 

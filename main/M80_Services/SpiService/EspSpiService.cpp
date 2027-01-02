@@ -5,6 +5,7 @@
 #ifdef ESP_PLATFORM
 
 #include "EspSpiService.hpp"
+#include "../../M90_Utilities/Retry/Retry.hpp"
 #include "driver/spi_master.h"
 #include "esp_err.h"
 #include "freertos/FreeRTOS.h"
@@ -12,6 +13,8 @@
 
 namespace
 {
+constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 3;
+
 TickType_t ToTicks(uint32_t timeoutInMs)
 {
     constexpr TickType_t MAX_FINITE_TICKS =
@@ -33,13 +36,11 @@ TickType_t ToTicks(uint32_t timeoutInMs)
 
 namespace M80::SpiService
 {
-    EspSpiService::EspSpiService(
-        M90::Assert::IAssert& assert)
-    :
-        SpiService(assert)
-    {
-        // No functionality required.
-    }
+EspSpiService::EspSpiService(M90::Assert::IAssert &assert, M90::Log::ILog *log)
+    : SpiService(assert), _log(log)
+{
+    // No functionality required.
+}
 
     EspSpiService::~EspSpiService()
     {
@@ -219,6 +220,19 @@ namespace M80::SpiService
         return true;
     }
 
+    bool EspSpiService::ExecuteWithRetry(spi_device_handle_t deviceHandle,
+                                         const spi_transaction_t &transaction,
+                                         uint32_t timeoutInMs,
+                                         const char *failureText)
+    {
+        return M90::Retry::Run(_log, M30::Types::ETaskId::SpiTask, failureText,
+                               MAX_TRANSFER_ATTEMPTS,
+                               [&](uint8_t) {
+                                   return ExecuteTransaction(
+                                       deviceHandle, transaction, timeoutInMs);
+                               });
+    }
+
     void EspSpiService::ReapCompletedTransactions(
         spi_device_handle_t deviceHandle)
     {
@@ -282,7 +296,8 @@ namespace M80::SpiService
         t.tx_buffer = dataOut;
         t.rx_buffer = dataIn;
 
-        return ExecuteTransaction(deviceHandle, t, timeoutInMs);
+        return ExecuteWithRetry(deviceHandle, t, timeoutInMs,
+                                "SPI transfer failed");
     }
 
     bool EspSpiService::Write(
@@ -302,7 +317,8 @@ namespace M80::SpiService
         t.length = length * 8;
         t.tx_buffer = data;
 
-        return ExecuteTransaction(deviceHandle, t, timeoutInMs);
+        return ExecuteWithRetry(deviceHandle, t, timeoutInMs,
+                                "SPI write failed");
     }
 
     bool EspSpiService::Read(
@@ -322,7 +338,8 @@ namespace M80::SpiService
         t.length = length * 8;
         t.rx_buffer = data;
 
-        return ExecuteTransaction(deviceHandle, t, timeoutInMs);
+        return ExecuteWithRetry(deviceHandle, t, timeoutInMs,
+                                "SPI read failed");
     }
 
     void* EspSpiService::TransactionCreate(
@@ -413,8 +430,8 @@ namespace M80::SpiService
         {
             return false;
         }
-        return ExecuteTransaction(
-            wrapper->deviceHandle, wrapper->transaction, timeoutInMs);
+        return ExecuteWithRetry(wrapper->deviceHandle, wrapper->transaction,
+                                timeoutInMs, "SPI transaction failed");
     }
 
     EspSpiService::EspSpiTransaction *

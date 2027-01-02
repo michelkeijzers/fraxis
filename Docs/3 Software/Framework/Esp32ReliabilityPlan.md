@@ -52,7 +52,7 @@ Purpose: know why a board restarts before changing the recovery behavior.
 - [ ] Record stack use, heap free, heap minimum and largest free block.
 - [ ] Add a short test note with the board, firmware commit, power supply and
       sensor wiring.
-- [ ] Confirm the build with the ESP-IDF workflow and run the host unit tests.
+- [x] Confirm the build with the ESP-IDF workflow and run the host unit tests.
 
 Done when: the baseline file exists and shows the reset reason and resource
 trends for the current firmware.
@@ -68,7 +68,7 @@ highest value.
       constants and wiring definitions, not live hardware.
 - [x] Change live I/O errors to return codes or `bool` results with a logged
       reason.
-- [ ] Add one helper for "retry and log". Use it for I2C, SPI and RMT transfers.
+- [x] Add one helper for "retry and log". Use it for I2C, SPI and RMT transfers.
 - [x] Make sure a failed read leaves the old value intact.
 
 ### 1.2 I2C devices
@@ -93,8 +93,9 @@ highest value.
 - [x] Keep the previous LED frame on a failed transmit. Retry on the next frame.
 - [x] Change `SpiDeviceDriver::Initialize` to return an error. Mark the SD card
       as unavailable if SPI setup fails.
-- [ ] Bound the SPI pending transaction list. Free every pending transaction
-      after it completes or after a retry limit.
+- [x] Bound the SPI pending transaction list with a static pool. Reuse a slot
+      after the driver completes its transaction. SPI transfers retry up to 3
+      times; a timed-out descriptor stays reserved until the driver returns it.
 - [x] Change PWM and GPIO driver start-up checks to log and disable the output
       on failure where the hardware permits it.
 - [x] Review the TM1637 and MCP23017 interrupt paths for asserts that depend on
@@ -107,7 +108,7 @@ highest value.
 - [x] Change `NvsSettings` and `NvsApplicationsInfo` to log failed reads and
       writes. Use defaults when a read fails.
 - [x] Keep NVS writes for changes only. Do not commit on every task loop.
-- [ ] Check the free NVS space and report it in diagnostics if available.
+- [x] Check the free NVS space and report it in diagnostics if available.
 
 Done when: a test board with the LCD or MCP23017 unplugged at boot does not
 boot-loop, and unplugging an I2C device during a run causes an error log but no
@@ -135,8 +136,8 @@ into a restart.
       both cores, panic print and reboot.
 - [ ] Confirm the console shows the task name and backtrace on a watchdog
       reset during development.
-- [ ] Decide whether critical tasks subscribe to the task watchdog. Start with
-      idle task monitoring and measure.
+- [x] Decide whether critical tasks subscribe to the task watchdog. Decision:
+      keep idle task monitoring only; each task uses the software watchdog.
 - [ ] Keep the brownout detector enabled. Check the reset reason after each
       power test.
 
@@ -154,8 +155,10 @@ Purpose: remove stack overflow as a crash cause.
 - [ ] Keep at least 25% free stack on every task in normal use and after a
       stress run.
 - [x] Review large local buffers in logging and formatting functions.
-- [ ] Consider the existing frame size warning from the tools document as a
-      compile check for new code.
+- [x] Consider the existing frame size warning from the tools document as a
+      compile check for new code. Decision: keep it as a review rule for new
+      code; it cannot be enabled globally while `DiagnosticsQueue::Message`
+      (280 bytes) and large preset operations need larger frames.
 
 Done when: every task has at least 25% free stack after the soak test and no
 stack overflow reset occurs.
@@ -174,8 +177,9 @@ Purpose: stop heap fragmentation and allocation failure from causing restarts.
 - [x] Keep NVS string reads for start-up or user changes only.
 - [x] Check all failure paths free their memory. Add a limit to pending SPI
       transactions and diagnostic log entries.
-- [ ] Log `heapFree`, `heapMinFree` and `largestFreeBlock`. Check that the
-      largest free block stays larger than the largest normal allocation.
+- [x] Log `heapFree`, `heapMinFree` and `largestFreeBlock`.
+- [ ] Check that the largest free block stays larger than the largest normal
+      allocation during a 24 hour run.
 
 Done when: a 24 hour run shows stable free heap and no downward trend in the
 largest free block.
@@ -227,8 +231,8 @@ Purpose: prove the result and keep it proven.
       timeout, missing device, RMT timeout and NVS read/write failure with
       mocks.
 - [x] Keep asserts tested for programmer errors.
-- [ ] Build the ESP32-S3 firmware with the GitHub workflow. Run the host unit
-      tests.
+- [x] Build the ESP32-S3 firmware with the GitHub workflow. Run the host unit
+      tests. (Passed in PR #131.)
 - [ ] Run a 24 hour soak test with the diagnostic monitor. Then run a 72 hour
       test before calling the firmware reliable.
 - [ ] Run the recovery tests:

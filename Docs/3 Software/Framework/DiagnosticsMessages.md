@@ -240,8 +240,10 @@ At boot, `DiagnosticsTask` sends these system facts with task `System` through `
 | `buildTime` | Build time, for example `10:15:00` |
 | `commit` | Short Git commit hash, or `unknown` |
 | `idf` | ESP-IDF version, for example `v5.4.1` |
+| `nvsFree` | Free NVS entries, when NVS stats are available |
+| `nvsTotal` | Total NVS entries, when NVS stats are available |
 
-On the Windows simulator the values are `Simulator`, `Unknown`, `simulator`, `0`, the simulator build date and time, `unknown` for the commit and `none` for `idf`.
+On the Windows simulator the values are `Simulator`, `Unknown`, `simulator`, `0`, the simulator build date and time, `unknown` for the commit and `none` for `idf`. The simulator has no NVS stats, so `nvsFree` and `nvsTotal` are omitted.
 
 Each task builder registers these task facts at boot with the task as `taskId`, through `WatchDog::RegisterTaskInfo`. The facts stay outside the queue until `DiagnosticsTask` sends them with `WatchDog::SendRegisteredTaskInfo`:
 
@@ -264,9 +266,9 @@ Each task builder registers these task facts at boot with the task as `taskId`, 
 
 `ApplicationsTask` sends one `queue` message for each input queue it owns. Values are decimal text. A key longer than 15 characters or a value longer than 64 characters reports an assert error.
 
-At boot, `DiagnosticsTask` first drains the startup messages. Then it sends the 8 system facts and the 29 task facts (5 for `ApplicationsTask`, 4 for each other task) into the queue, and drains them at once. These 37 facts fit in the 64-entry queue. Startup logs and heartbeats are drained first, so they cannot push boot facts out of the queue.
+At boot, `DiagnosticsTask` first drains the startup messages. Then it sends up to 10 system facts and the 29 task facts (5 for `ApplicationsTask`, 4 for each other task) into the queue, and drains them at once. These up to 39 facts fit in the 64-entry queue. Startup logs and heartbeats are drained first, so they cannot push boot facts out of the queue.
 
-To ask for all facts again without a reboot, send `#Y` followed by `\n` from the PC on the PC link. `DiagnosticsTask` first drains the messages in the queue, then sends the 8 system facts and all registered task facts again, then drains them at once. Other input lines are ignored.
+To ask for all facts again without a reboot, send `#Y` followed by `\n` from the PC on the PC link. `DiagnosticsTask` first drains the messages in the queue, then sends the up to 10 system facts and all registered task facts again, then drains them at once. Other input lines are ignored.
 
 The task info storage is sized from `ETaskId` (10 entries). An assert error is reported when more than 10 tasks are registered, when a task has more than 4 queues, when a queue name is longer than 4 characters, or when the system facts and registered task facts do not fit in the 64-entry queue. No facts are dropped or truncated without an error.
 

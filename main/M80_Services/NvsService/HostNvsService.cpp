@@ -30,6 +30,12 @@ namespace M80::NvsService
         return ESP_OK;
     }
 
+    bool HostNvsService::GetStats(NvsStats &stats)
+    {
+        (void)stats;
+        return false;
+    }
+
     esp_err_t HostNvsService::FlashErase()
     {
         // No action needed.

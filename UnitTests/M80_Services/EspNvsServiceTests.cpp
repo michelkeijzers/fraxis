@@ -92,9 +92,13 @@ namespace
         esp_err_t nextCommitError = ESP_OK;
         esp_err_t nextWriteError = ESP_OK;
         esp_err_t nextReadError = ESP_OK;
+        esp_err_t nvsStatsError = ESP_OK;
+        nvs_stats_t nvsStats{};
+        std::string statsPartition;
         int closeCalls = 0;
         int commitCalls = 0;
         int getStrNullBufferCalls = 0;
+        int statsCalls = 0;
         int getStrBufferCalls = 0;
         int setStrCalls = 0;
     };
@@ -369,6 +373,22 @@ void nvs_close(nvs_handle_t handle)
     }
 }
 
+esp_err_t nvs_get_stats(const char *part_name, nvs_stats_t *nvs_stats)
+{
+    ++Fake().statsCalls;
+    Fake().statsPartition = (part_name == nullptr) ? "" : part_name;
+    if (Fake().nvsStatsError != ESP_OK)
+    {
+        return Fake().nvsStatsError;
+    }
+    if (nvs_stats == nullptr)
+    {
+        return ESP_FAIL;
+    }
+    *nvs_stats = Fake().nvsStats;
+    return ESP_OK;
+}
+
 namespace
 {
     using Mode = nvs_open_mode_t;
@@ -553,6 +573,38 @@ namespace
 
         CHECK_EQ(api.EraseKey("key"), ESP_ERR_NVS_PART_NOT_FOUND);
         CHECK_EQ(Fake().handles.size(), 0U);
+    }
+
+    TEST(EspNvsService, GetStatsReturnsCountsForPartition)
+    {
+        Fake().Reset();
+        Fake().nvsStats = nvs_stats_t{12u, 34u, 46u, 46u, 1u};
+        ut::MockAssert assertMock;
+        M80::NvsService::EspNvsService service(assertMock);
+        M80::NvsService::INvsService &api = service;
+
+        M80::NvsService::NvsStats stats{};
+        CHECK(api.GetStats(stats));
+        CHECK_EQ(stats.usedEntries, 12u);
+        CHECK_EQ(stats.freeEntries, 34u);
+        CHECK_EQ(stats.totalEntries, 46u);
+        CHECK_EQ(Fake().statsCalls, 1);
+        CHECK(Fake().statsPartition == "nvs");
+    }
+
+    TEST(EspNvsService, GetStatsReturnsFalseWhenNvsFails)
+    {
+        Fake().Reset();
+        Fake().nvsStatsError = ESP_FAIL;
+        ut::MockAssert assertMock;
+        M80::NvsService::EspNvsService service(assertMock);
+        M80::NvsService::INvsService &api = service;
+
+        M80::NvsService::NvsStats stats{1u, 2u, 3u};
+        CHECK(!api.GetStats(stats));
+        CHECK_EQ(stats.usedEntries, 1u);
+        CHECK_EQ(stats.freeEntries, 2u);
+        CHECK_EQ(stats.totalEntries, 3u);
     }
 
     TEST(EspNvsService, WriteAndReadFailuresAreReturned)

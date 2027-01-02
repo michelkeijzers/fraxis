@@ -46,6 +46,11 @@ namespace M80::UartService
     class IUartService;
 }
 
+namespace M80::NvsService
+{
+class INvsService;
+}
+
 namespace M10::Diagnostics
 {
     class DiagnosticsTaskBuilder
@@ -59,15 +64,16 @@ namespace M10::Diagnostics
                    M90::String::IStringUtilities &stringUtilities,
                    M90::Time::ITimeUtilities &timeUtilities,
                    M80::UartService::IUartService &uart,
+                   M80::NvsService::INvsService &nvsService,
                    M00::WatchDog::RecoveryAction recoveryAction,
                    M00::WatchDog::RestartAction restartAction = nullptr);
 
       private:
-        void CreateTask(
-            DiagnosticsContext& context,
-            M81::RtosService::IRtosService& rtosService,
-            M90::Time::ITimeUtilities& timeUtilities,
-            M90::Assert::IAssert& assert, M90::Log::ILog& log,
-            M80::UartService::IUartService& uart);
+        void CreateTask(DiagnosticsContext &context,
+                        M81::RtosService::IRtosService &rtosService,
+                        M90::Time::ITimeUtilities &timeUtilities,
+                        M90::Assert::IAssert &assert, M90::Log::ILog &log,
+                        M80::UartService::IUartService &uart,
+                        M80::NvsService::INvsService &nvsService);
     };
 } // namespace M10::Diagnostics

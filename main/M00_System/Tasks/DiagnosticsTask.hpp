@@ -46,6 +46,11 @@ namespace M80::UartService
     class IUartService;
 }
 
+namespace M80::NvsService
+{
+class INvsService;
+}
+
 class RtosTask;
 
 namespace M00::Tasks
@@ -66,14 +71,14 @@ namespace M00::Tasks
             }};
 
         explicit DiagnosticsTask(
-            M00::WatchDog& watchDog,
-            M00::Queues::DiagnosticsQueueReader& diagnosticsQueueReader,
-            M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
-            M81::RtosService::IRtosService& rtosService,
-            M90::Time::ITimeUtilities& timeUtilities,
-            M80::UartService::IUartService& uartService,
-            M90::Assert::IAssert& assert,
-            M90::Log::ILog& log);
+            M00::WatchDog &watchDog,
+            M00::Queues::DiagnosticsQueueReader &diagnosticsQueueReader,
+            M00::Queues::DiagnosticsQueueWriter &diagnosticsQueueWriter,
+            M81::RtosService::IRtosService &rtosService,
+            M90::Time::ITimeUtilities &timeUtilities,
+            M80::UartService::IUartService &uartService,
+            M90::Assert::IAssert &assert, M90::Log::ILog &log,
+            M80::NvsService::INvsService *nvsService = nullptr);
 
         DiagnosticsTask(
             const DiagnosticsTask&) = delete;
@@ -105,6 +110,8 @@ namespace M00::Tasks
 
         void SendInfoFacts();
 
+        void SendNvsInfo();
+
         void PollInfoRequest();
 
         void SendMemoryData();
@@ -128,5 +135,7 @@ namespace M00::Tasks
         std::size_t _infoRequestLength = 0u;
 
         bool _infoRequestOverflow = false;
+
+        M80::NvsService::INvsService *_nvsService;
     };
 }

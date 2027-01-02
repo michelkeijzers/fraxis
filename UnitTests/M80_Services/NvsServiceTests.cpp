@@ -21,6 +21,8 @@ namespace
         {
         }
 
+        bool GetStats(M80::NvsService::NvsStats &) override { return false; }
+
         esp_err_t FlashInit() override
         {
             ++flashInitCalls;

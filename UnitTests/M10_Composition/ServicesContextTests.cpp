@@ -338,6 +338,8 @@ namespace
 
         esp_err_t Close() override { return ESP_OK; }
 
+        bool GetStats(M80::NvsService::NvsStats &) override { return false; }
+
         esp_err_t CommitAndClose() override { return ESP_OK; }
     };
 

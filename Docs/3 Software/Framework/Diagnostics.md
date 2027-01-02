@@ -209,7 +209,7 @@ The first PC monitor application is the Win32/GDI project `Simulator/Diagnostics
 ## Watchdog, task limits and reset reason
 
 - Task stacks, priorities, cores and heartbeat timeouts are in [RTOS](Rtos.md).
-- The boot facts include the reset reason, the firmware commit and the ESP-IDF version. The monitor shows the system facts after connect and after a reset.
+- The boot facts include the reset reason, the firmware commit and the ESP-IDF version. When the NVS service reports stats, the boot facts also include `nvsFree` and `nvsTotal`. The monitor shows the system facts after connect and after a reset.
 - Software watchdog: the first missed heartbeat logs an Error (`<task> heartbeat timeout`). The second miss logs an Error with `: recovery attempt` and runs the task recovery. The third miss logs an Error with `: restart after 3 misses` and restarts the chip. The LED strips timeout is 500 ms; all other task timeouts are 1 s. See `M00_System/WatchDog.cpp` and `M10_Composition/Builder.cpp`.
 - ESP-IDF task watchdog: 10 s timeout, idle tasks on core 0 and core 1 watched, panic print and reboot, brownout detector enabled. See `sdkconfig.defaults`.
 - Release limits: no unexpected reset, no Panic, Watchdog or Brownout reset reason, at least 25% free stack on every task, stable heap, and a 72 hour soak test. See [ESP32-S3 RELIABILITY PLAN](Esp32ReliabilityPlan.md).

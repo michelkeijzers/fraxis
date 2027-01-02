@@ -4,15 +4,16 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "DiagnosticsTask.hpp"
-#include "../DeviceSettings.hpp"
-#include "../Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M30_Messages/Types.hpp"
+#include "../../M80_Services/NvsService/INvsService.hpp"
 #include "../../M80_Services/UartService/IUartService.hpp"
 #include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Time/ITimeUtilities.hpp"
+#include "../DeviceSettings.hpp"
+#include "../Queues/DiagnosticsQueueWriter.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdio>
@@ -23,23 +24,20 @@ namespace M00::Tasks
         std::chrono::microseconds(1'000'000); // 1 second
 
     DiagnosticsTask::DiagnosticsTask(
-        M00::WatchDog& watchDog,
-        M00::Queues::DiagnosticsQueueReader& diagnosticsQueueReader,
-        M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Time::ITimeUtilities& timeUtilities,
-        M80::UartService::IUartService& uartService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log)
-    :   
-        Task(assert, log),
-        _diagnosticsQueueReader(diagnosticsQueueReader),
-        _diagnosticsQueueWriter(diagnosticsQueueWriter),
-        _watchDog(watchDog),
-        _rtosService(rtosService),
-        _timeUtilities(timeUtilities),
-        _uartService(uartService),
-        _lastMemoryDataTimeStamp(timeUtilities.GetCurrentTimeInUs())
+        M00::WatchDog &watchDog,
+        M00::Queues::DiagnosticsQueueReader &diagnosticsQueueReader,
+        M00::Queues::DiagnosticsQueueWriter &diagnosticsQueueWriter,
+        M81::RtosService::IRtosService &rtosService,
+        M90::Time::ITimeUtilities &timeUtilities,
+        M80::UartService::IUartService &uartService,
+        M90::Assert::IAssert &assert, M90::Log::ILog &log,
+        M80::NvsService::INvsService *nvsService)
+        : Task(assert, log), _diagnosticsQueueReader(diagnosticsQueueReader),
+          _diagnosticsQueueWriter(diagnosticsQueueWriter), _watchDog(watchDog),
+          _rtosService(rtosService), _timeUtilities(timeUtilities),
+          _uartService(uartService),
+          _lastMemoryDataTimeStamp(timeUtilities.GetCurrentTimeInUs()),
+          _nvsService(nvsService)
     {
         // No actions required.
     }
@@ -100,6 +98,32 @@ namespace M00::Tasks
             M30::Types::ETaskId::System, now, "commit", info.commit);
         _diagnosticsQueueWriter.SendInfo(
             M30::Types::ETaskId::System, now, "idf", info.idfVersion);
+        SendNvsInfo();
+    }
+
+    void DiagnosticsTask::SendNvsInfo()
+    {
+        if (_nvsService == nullptr)
+        {
+            return;
+        }
+        M80::NvsService::NvsStats stats{};
+        if (!_nvsService->GetStats(stats))
+        {
+            return;
+        }
+        const std::chrono::microseconds now =
+            _timeUtilities.GetCurrentTimeInUs();
+        char freeEntries[12]{};
+        char totalEntries[12]{};
+        std::snprintf(freeEntries, sizeof(freeEntries), "%lu",
+                      static_cast<unsigned long>(stats.freeEntries));
+        std::snprintf(totalEntries, sizeof(totalEntries), "%lu",
+                      static_cast<unsigned long>(stats.totalEntries));
+        _diagnosticsQueueWriter.SendInfo(M30::Types::ETaskId::System, now,
+                                         "nvsFree", freeEntries);
+        _diagnosticsQueueWriter.SendInfo(M30::Types::ETaskId::System, now,
+                                         "nvsTotal", totalEntries);
     }
 
     void DiagnosticsTask::DrainQueue()
