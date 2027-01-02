@@ -222,7 +222,12 @@ namespace
 
         esp_err_t Enable(uint8_t) override { return ESP_OK; }
 
-        esp_err_t NewSimpleEncoder(uint8_t) override { return ESP_OK; }
+        esp_err_t NewBytesEncoder(
+            uint8_t /* channel */,
+            const M80::RmtService::BytesEncoderConfig & /* config */) override
+        {
+            return ESP_OK;
+        }
 
         esp_err_t Transmit(uint8_t, const void*, size_t) override
         {

@@ -6,7 +6,6 @@
 #pragma once
 
 #include "IWs2812Rmt.hpp"
-#include <vector>
 
 namespace M80::RmtService
 {
@@ -49,35 +48,26 @@ namespace M60::Ws28xx
       bool WaitUntilDone() override;
 
     private:
-        using rmt_symbol_word_t = struct {
-            uint32_t duration0 : 15;
-            uint32_t level0 : 1;
-            uint32_t duration1 : 15;
-            uint32_t level1 : 1;
-        };
+      void LogError(const char *message);
 
-        void LogError(const char *message);
+      M90::Assert::IAssert &_assert;
 
-        M90::Assert::IAssert& _assert;
+      uint8_t _pin;
 
-        uint8_t _pin;
+      uint8_t _rmtChannel;
 
-        uint8_t _rmtChannel;
-        
-        uint16_t _led_count;
-        
-        M80::RmtService::IRmtService& _rmtService;
+      uint16_t _led_count;
 
-        M90::Log::ILog *_log;
+      M80::RmtService::IRmtService &_rmtService;
 
-        std::vector<rmt_symbol_word_t> _symbol_buffer;
+      M90::Log::ILog *_log;
 
-        bool _channelCreated;
+      bool _channelCreated;
 
-        bool _channelEnabled;
+      bool _channelEnabled;
 
-        bool _encoderCreated;
+      bool _encoderCreated;
 
-        bool _errorLogged;
+      bool _errorLogged;
     };
 }

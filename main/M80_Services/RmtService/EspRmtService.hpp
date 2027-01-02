@@ -48,7 +48,8 @@ namespace M80::RmtService
 
         esp_err_t Enable(uint8_t channel) override;
 
-        esp_err_t NewSimpleEncoder(uint8_t channel) override;
+        esp_err_t NewBytesEncoder(uint8_t channel,
+                                  const BytesEncoderConfig &config) override;
 
         esp_err_t Transmit(
             uint8_t channel,

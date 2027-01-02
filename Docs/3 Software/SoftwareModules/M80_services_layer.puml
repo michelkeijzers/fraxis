@@ -291,7 +291,7 @@ package "Rmt Package" as RmtPackage
         + DelChannel() : bool <<pure virtual>>
         + NewTxChannel(uint8_t pin) : bool <<pure virtual>>
         + Enable() : bool <<pure virtual>>
-        + NewSimpleEncoder() : bool <<pure virtual>>
+        + NewBytesEncoder() : bool <<pure virtual>>
         + Transmit(
             const void* payload, \n size_t payload_bytes) : bool <<pure virtual>>
         + TxWaitAllDone(uint8_t channel, uint32_t timeoutInMs) : esp_err_t <<pure virtual>>
@@ -304,7 +304,7 @@ package "Rmt Package" as RmtPackage
         - DelChannel()
         - NewTxChannel(uint8_t pin)
         - Enable()
-        - NewSimpleEncoder()
+        - NewBytesEncoder()
         - Transmit(
             const void* payload, \n size_t payload_bytes) 
         - TxWaitAllDone(uint8_t channel, uint32_t timeoutInMs)

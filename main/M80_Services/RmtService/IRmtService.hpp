@@ -17,6 +17,14 @@
 
 namespace M80::RmtService
 {
+struct BytesEncoderConfig
+{
+    uint16_t bit0HighTicks;
+    uint16_t bit0LowTicks;
+    uint16_t bit1HighTicks;
+    uint16_t bit1LowTicks;
+};
+
     class IRmtService : public IService
     {
     public:
@@ -35,7 +43,8 @@ namespace M80::RmtService
 
         virtual esp_err_t Enable(uint8_t channel) = 0;
 
-        virtual esp_err_t NewSimpleEncoder(uint8_t channel) = 0;
+        virtual esp_err_t NewBytesEncoder(uint8_t channel,
+                                          const BytesEncoderConfig &config) = 0;
 
         virtual esp_err_t Transmit(
             uint8_t channel,

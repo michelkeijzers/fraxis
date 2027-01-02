@@ -36,7 +36,9 @@ namespace M80::RmtService
         return ESP_OK;
     }
 
-    esp_err_t HostRmtService::NewSimpleEncoder(uint8_t /* channel */)
+    esp_err_t
+    HostRmtService::NewBytesEncoder(uint8_t /* channel */,
+                                    const BytesEncoderConfig & /* config */)
     {
         return ESP_OK;
     }
