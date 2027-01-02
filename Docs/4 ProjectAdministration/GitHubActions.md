@@ -21,7 +21,7 @@ The `windows-2025` image is Windows Server 2025 with Visual Studio 2026.
 Nothing that is installed in one job is still there in the next job.
 
 All `uses:` lines pin the action to a full commit SHA, with a comment that shows the release tag.
-For example: `actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0`.
+For example: `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`.
 A tag can be moved to another commit. A commit SHA cannot change.
 Dependabot updates the pinned actions each week (see Dependabot).
 
@@ -218,6 +218,11 @@ Has two jobs.
    When the cache hit restores all packages, `sdkmanager` does not run.
 6. Build the debug APK with Gradle in `Simulator/Android`.
 7. Upload the APK as an artifact.
+
+The project uses Android Gradle plugin 9.5.3, Gradle 9.9.4, JDK 17, compile and target SDK 34,
+build tools 36.0.0, NDK 26.1.10909125 and CMake 3.22.1.
+AGP 9.5 uses built-in Kotlin. The project does not apply the `org.jetbrains.kotlin.android` plugin.
+It sets `jvmTarget` in the top-level `kotlin` block.
 
 **Job `publish`** (Linux, only on a manual run from `main`, needs `android-build`):
 
@@ -609,6 +614,30 @@ These pull requests go through the same ruleset and required checks as other pul
 Each ecosystem puts its updates in one group. So Dependabot opens about one pull request per
 ecosystem per week, not one pull request per package. Merged updates stop the old alerts.
 
+When Dependabot updates the actions group, it updates the commit SHA and the version comment together.
+A Gradle update can need a build file change. Example: the AGP 9.5 update uses built-in Kotlin and
+needs build tools 36.0.0. Check the `android-build` job when you merge a Gradle update.
+Change the Android SDK cache key in `android-build.yml` when a package version changes.
+
+## Rerun all workflows
+
+To check that every workflow still works, run each workflow manually on `main`:
+
+1. Open the repository on GitHub and select the **Actions** tab.
+2. Select a workflow in the left list.
+3. Select **Run workflow**, select the `main` branch, and select **Run workflow**.
+
+All 13 workflows have `workflow_dispatch`, so all can run manually.
+On a manual run, `scripts/changed_areas.py` sets all areas to true.
+So all jobs run, not only the jobs of the changed area.
+
+A manual run of `android-build.yml` from `main` also runs the `publish` job.
+That job creates or updates the release `v1.0.<run number>` with the debug APK.
+A manual run of `doxygen.yml` from `main` also deploys GitHub Pages.
+
+Last full check: 2027-01-02 on `main` commit `2ff7bcc1`.
+All 13 workflows ran with `workflow_dispatch` and passed.
+
 ## Recommendations
 
 1. Path filters: done with the shared `changes` job and `scripts/changed_areas.py` (see Path filters).
@@ -627,6 +656,7 @@ ecosystem per week, not one pull request per package. Merged updates stop the ol
 13. Android releases: done. `publish` runs only on a manual `workflow_dispatch` run from `main`, not on every push to `main`.
 14. Actionlint: done. `actionlint.yml` checks all workflow files with actionlint and shellcheck.
 15. Doxygen trigger: done. `doxygen.yml` runs on `main` pushes and on pull requests that change `Docs/**` or its workflow file; the old `docs` area is removed from `scripts/changed_areas.py`.
+16. Action and Gradle updates: done on 2027-01-02. The action group update (for example `actions/checkout` v7.0.1) and the Android Gradle update (AGP 9.5.3, Gradle 9.9.4, built-in Kotlin, build tools 36.0.0) are merged. All 13 workflows passed on `main`.
 
 ## See also
 
