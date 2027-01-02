@@ -154,7 +154,8 @@ The image has ccache installed and sets `IDF_CCACHE_ENABLE=1`, so the compiler c
 6. Print the size report with `idf.py size`.
    The report shows the image size and the DRAM and IRAM use, so growth is visible.
 7. Merge the bootloader, partition table and application into one file with
-   `idf.py merge-bin -o build/merged-binary.bin`.
+   `idf.py merge-bin -o merged-binary.bin`.
+   The command writes `build/merged-binary.bin` (the output path is relative to the build folder).
 8. Upload `build/merged-binary.bin` as the artifact `fraxis-esp32s3-firmware`.
    Flash this file at offset 0.
 
