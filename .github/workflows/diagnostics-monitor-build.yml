@@ -31,7 +31,7 @@ jobs:
   diagnostics-monitor-build:
     needs: changes
     if: needs.changes.outputs.diagnostics_monitor == 'true'
-    runs-on: windows-2022
+    runs-on: windows-2025
     strategy:
       fail-fast: false
       matrix:
@@ -50,7 +50,7 @@ jobs:
   diagnostics-monitor-test:
     needs: changes
     if: needs.changes.outputs.diagnostics_monitor == 'true'
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 20
     steps:
       - name: Check out repository

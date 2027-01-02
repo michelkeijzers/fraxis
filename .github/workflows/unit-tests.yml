@@ -82,7 +82,7 @@ jobs:
   simulator-windows:
     needs: changes
     if: needs.changes.outputs.unit_tests == 'true'
-    runs-on: windows-2022
+    runs-on: windows-2025
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
