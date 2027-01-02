@@ -36,6 +36,7 @@ If a job times out, the job fails. A slow job that needs more time gets a higher
 
 All workflows have these triggers unless noted: `push`, `pull_request`, `workflow_dispatch` (manual start).
 The CodeQL workflow runs on `main` pushes and pull requests, a weekly schedule, and manual start.
+The Doxygen workflow runs on `main` pushes and on pull requests that change `Docs/**` or its workflow file.
 All workflows have `contents: read` permission unless noted.
 All workflows cancel an old run on the same branch when a new run starts (`concurrency`).
 
@@ -49,7 +50,7 @@ All workflows cancel an old run on the same branch when a new run starts (`concu
 | 6 | `esp32-build.yml` | ESP32-S3 build | Linux + container | Build the ESP32-S3 firmware |
 | 7 | `kicad-design-rules.yml` | KiCad design rules | Linux | Schematic ERC and PCB DRC checks |
 | 8 | `android-build.yml` | Android simulator build | Linux | Build the debug APK; publish a release on a manual run from `main` |
-| 9 | `doxygen.yml` | Doxygen documentation | Linux | Generate HTML docs; deploy to GitHub Pages on `main` |
+| 9 | `doxygen.yml` | Doxygen documentation | Linux | Generate HTML docs for docs changes and `main`; deploy to GitHub Pages on `main` |
 | 10 | `kicad-image.yml` | KiCad container image | Linux | Build the KiCad 10 container image and push it to GHCR |
 | 11 | `codeql.yml` | CodeQL | Linux | CodeQL security analysis of the C/C++ code |
 | 12 | `style-check.yml` | Style checks | Linux | cspell, clang-format and clang-tidy checks on changed lines |
@@ -230,7 +231,7 @@ To publish, open the workflow in the Actions tab, select `main`, and run `workfl
 
 ### 9. Doxygen documentation (`doxygen.yml`)
 
-Triggers: `push`, `pull_request`, manual.
+Triggers: `push` on `main`, `pull_request` that changes `Docs/**` or `.github/workflows/doxygen.yml`, manual.
 Has two jobs.
 
 **Job `doxygen-generate`** (Linux):
@@ -245,6 +246,11 @@ Has two jobs.
 **Job `doxygen-deploy`** (Linux, only on `main`, needs `doxygen-generate`):
 
 1. Deploy the Pages artifact to GitHub Pages.
+
+The workflow uses workflow-level `paths` filters, not the `changes` job.
+A push to `main` always runs the build and deploys Pages.
+A pull request runs the build only when it changes `Docs/**` or `.github/workflows/doxygen.yml`.
+Pull requests that do not change these paths have no `doxygen-generate` check, so this check is not required for `main`.
 
 ### 10. KiCad container image (`kicad-image.yml`)
 
@@ -380,11 +386,14 @@ There is nothing to wait for.
 
 ## Path filters
 
-Every CI workflow starts on each push and pull request, but most builds and tests do not run.
-The CodeQL workflow is the exception: it runs on pushes to `main`, pull requests to `main`, a weekly schedule,
-and manual start. It does not use the `changes` job.
+Most CI workflows start on each push and pull request, but most builds and tests do not run.
 Workflow-level `paths` filters would leave required checks pending when skipped.
-So each CI workflow starts with a small `changes` job on Ubuntu instead.
+So most CI workflows start with a small `changes` job on Ubuntu instead.
+
+The CodeQL workflow is an exception: it runs on pushes to `main`, pull requests to `main`, a weekly schedule,
+and manual start. It does not use the `changes` job.
+The Doxygen workflow also uses workflow-level triggers: pushes to `main`, pull requests that change
+`Docs/**` or its workflow file, and manual start. Its `doxygen-generate` check is not required.
 
 1. The `changes` job runs `scripts/changed_areas.py`.
 2. The script compares the changed files of the commit or pull request with a path list per area.
@@ -393,8 +402,8 @@ So each CI workflow starts with a small `changes` job on Ubuntu instead.
    When the area did not change, the job is skipped. A skipped job counts as success, so required checks still pass.
 4. On manual runs (`workflow_dispatch`), all areas are true and all jobs run.
 
-A docs-only change now runs only the Doxygen build and the whitespace check.
-A KiCad-only change runs only the KiCad design rules and the whitespace check.
+A docs-only pull request runs the Doxygen build and the checks without path filters (whitespace, style, actionlint).
+A KiCad-only change runs only the KiCad design rules and the checks without path filters.
 A software change runs the build and test jobs that use the changed files.
 
 | Area | Workflow | Trigger paths |
@@ -405,12 +414,12 @@ A software change runs the build and test jobs that use the changed files.
 | `diagnostics_monitor` | `diagnostics-monitor-build.yml` | `main/**`, `Simulator/**` without `Simulator/Android/**`, the workflow |
 | `esp32` | `esp32-build.yml` | `main/**`, `CMakeLists.txt`, `sdkconfig*`, the workflow |
 | `android` | `android-build.yml` | `main/**`, `Simulator/Android/**`, the workflow |
-| `docs` | `doxygen.yml` | `Docs/**`, `main/**`, `README.md`, `Manuals.md`, `Doxyfile`, the workflow |
 | `kicad` | `kicad-design-rules.yml` | `Hardware/Kicad/**`, `.github/docker/kicad/**`, the workflow |
 
 The `whitespace-check.yml`, `style-check.yml` and `actionlint.yml` workflows have no filter.
 They are fast.
-The `kicad-image.yml` workflow keeps a `paths` filter on purpose: it publishes an image, it is not a required check.
+The `doxygen.yml` and `kicad-image.yml` workflows use `paths` filters on purpose.
+Neither has a required check: Doxygen runs only for docs changes and `main`, and the KiCad image publishes an image.
 
 ## Main branch protection
 
@@ -431,7 +440,6 @@ These status checks are required before a merge to `main`:
 - `diagnostics-monitor-test`
 - `esp32-build`
 - `android-build`
-- `doxygen-generate`
 - `design-rules`
 - `spelling`
 - `format`
@@ -442,7 +450,7 @@ A skipped job counts as success. So a docs-only pull request passes even when th
 Do not put a required job in a matrix. When a matrix job is skipped, its checks do not appear,
 so the required checks stay pending and the pull request cannot merge.
 The required checks use unique job names. Jobs named `build` or `test` were renamed so each check has one name.
-The `publish`, `doxygen-deploy`, `trailing-whitespace`, `changes`, `range` and CodeQL `analyze` checks are not required.
+The `publish`, `doxygen-generate`, `doxygen-deploy`, `trailing-whitespace`, `changes`, `range` and CodeQL `analyze` checks are not required.
 
 The ruleset has no bypass actors. A direct push to `main` fails for everyone, including administrators.
 Use a pull request for each change, and let the checks finish before you merge.
@@ -463,7 +471,7 @@ All thirteen workflows have a clear purpose. None is empty or out of date.
 | 6 | ESP32-S3 build | Needed | Main firmware compile check. Prints the size report and uploads the merged firmware image. |
 | 7 | KiCad design rules | Needed | Correctly limited to hardware changes. Uses the KiCad 10 container image, with a local build as fallback. |
 | 8 | Android build | Needed | Builds the APK and publishes a release on a manual run from `main`. |
-| 9 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
+| 9 | Doxygen documentation | Needed | Builds the docs site for `Docs/**` changes and on `main`; deploys from `main`. |
 | 10 | KiCad container image | Needed | Builds the KiCad 10 image once per KiCad version. |
 | 11 | CodeQL | Needed | Free security scan of the C/C++ code on pull requests, `main` pushes and each week. |
 | 12 | Style checks | Needed | Makes `cspell.json`, `.clang-format` and `.clang-tidy` active for changed lines. |
@@ -480,9 +488,9 @@ Points to consider:
 2. **`visual-studio-build` and `unit-tests` job `simulator-windows`.**
    They build different targets (simulator app vs. test program) on Windows.
    Both are useful. The Windows builds are the slowest workflows.
-3. **`doxygen` runs the full doc build on every push and pull request.**
-   The artifact upload also runs for all branches.
-   That is fine, but the upload is not needed on pull requests if you do not look at the artifact.
+3. **`doxygen` runs only for docs changes and `main`.**
+   Pull requests run it only when they change `Docs/**` or the workflow file.
+   Pushes to `main` always build the docs and deploy Pages.
 4. **Style checks apply to changed lines only.**
    The repository has many old clang-format and clang-tidy findings and many words that are
    not in `cspell.json`. A full scan would fail today.
@@ -618,6 +626,7 @@ ecosystem per week, not one pull request per package. Merged updates stop the ol
 12. Action pinning: done. All `uses:` lines use a full commit SHA with a version comment; Dependabot keeps them current.
 13. Android releases: done. `publish` runs only on a manual `workflow_dispatch` run from `main`, not on every push to `main`.
 14. Actionlint: done. `actionlint.yml` checks all workflow files with actionlint and shellcheck.
+15. Doxygen trigger: done. `doxygen.yml` runs on `main` pushes and on pull requests that change `Docs/**` or its workflow file; the old `docs` area is removed from `scripts/changed_areas.py`.
 
 ## See also
 

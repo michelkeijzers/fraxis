@@ -51,14 +51,6 @@ AREAS: dict[str, tuple[str, ...]] = {
         "Simulator/Android/*",
         ".github/workflows/android-build.yml",
     ),
-    "docs": (
-        "Docs/*",
-        "main/*",
-        "README.md",
-        "Manuals.md",
-        "Doxyfile",
-        ".github/workflows/doxygen.yml",
-    ),
     "kicad": (
         "Hardware/Kicad/*",
         ".github/docker/kicad/*",
