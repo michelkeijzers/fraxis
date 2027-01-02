@@ -1,0 +1,118 @@
+name: Style checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: style-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  range:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      base: ${{ steps.diff.outputs.base }}
+      head: ${{ steps.diff.outputs.head }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve changed range
+        id: diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            head="${{ github.sha }}"
+            base="$(git merge-base "$base" "$head")"
+          else
+            base="${{ github.event.before }}"
+            head="${{ github.sha }}"
+            if [ -z "$base" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+              if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+                base="HEAD~1"
+              else
+                base="HEAD"
+              fi
+            fi
+          fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+
+  spelling:
+    needs: range
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install cspell
+        run: npm install --global cspell@10.7.0
+
+      - name: Check spelling in changed lines
+        run: >-
+          python3 scripts/check_style.py spelling
+          "${{ needs.range.outputs.base }}"
+          "${{ needs.range.outputs.head }}"
+
+  format:
+    needs: range
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang-format
+
+      - name: Check clang-format on changed lines
+        shell: bash
+        run: |
+          git clang-format --diff --extensions cpp,hpp,c,h \
+            "${{ needs.range.outputs.base }}" \
+            "${{ needs.range.outputs.head }}"
+
+  clang-tidy:
+    needs: range
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install clang-tidy
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang-tidy
+
+      - name: Configure host compile database
+        run: >-
+          cmake -S UnitTests -B build-tidy
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+      - name: Check changed host C++ files with clang-tidy
+        run: >-
+          python3 scripts/check_style.py tidy
+          "${{ needs.range.outputs.base }}"
+          "${{ needs.range.outputs.head }}"
+          build-tidy

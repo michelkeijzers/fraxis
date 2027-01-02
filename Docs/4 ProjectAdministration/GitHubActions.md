@@ -24,6 +24,7 @@ Every job has `timeout-minutes`, so a hung build or test cannot run for up to 6 
 The `changes` job stops after 10 minutes.
 Test jobs stop after 20 to 45 minutes; `host-sanitizers` is 45 minutes.
 Build jobs stop after 30 to 45 minutes; `kicad-image` is 60 minutes.
+Style check jobs stop after 10 to 30 minutes.
 If a job times out, the job fails. A slow job that needs more time gets a higher value in its workflow file.
 
 ## Overview
@@ -46,6 +47,7 @@ All workflows cancel an old run on the same branch when a new run starts (`concu
 | 9 | `doxygen.yml` | Doxygen documentation | Linux | Generate HTML docs; deploy to GitHub Pages on `main` |
 | 10 | `kicad-image.yml` | KiCad container image | Linux | Build the KiCad 10 container image and push it to GHCR |
 | 11 | `codeql.yml` | CodeQL | Linux | CodeQL security analysis of the C/C++ code |
+| 12 | `style-check.yml` | Style checks | Linux | cspell, clang-format and clang-tidy checks on changed lines |
 
 ## Workflow descriptions
 
@@ -273,6 +275,46 @@ The analysis also runs each week, so new CodeQL queries find new issues.
 
 The `analyze` check is not a required check for `main`.
 
+### 12. Style checks (`style-check.yml`)
+
+Triggers: `push`, `pull_request`, manual.
+Has four jobs. The jobs run in parallel after the `range` job.
+The rules come from the files that are already in the repository:
+`cspell.json` (spelling), `.clang-format` (format) and `.clang-tidy` (tidy checks).
+
+**Job `range`** (Linux):
+
+1. Check out the repository with full history.
+2. Find the base and head commit of this push or pull request.
+   On a pull request, the base is the merge base with the target branch.
+
+**Job `spelling`** (Linux):
+
+1. Install cspell.
+2. Run `scripts/check_style.py spelling <base> <head>`.
+   The script runs cspell on the changed files and reports only unknown words on changed lines.
+   Add correct project words to `cspell.json` to fix a report.
+   The `cspell.json` file itself is not spell checked.
+
+**Job `format`** (Linux):
+
+1. Install clang-format.
+2. Run `git clang-format --diff` on the changed lines.
+   The job fails when changed C/C++ lines do not follow `.clang-format`.
+
+**Job `clang-tidy`** (Linux):
+
+1. Install clang-tidy.
+2. Configure the host unit tests to write a compile database (`compile_commands.json`).
+3. Run `scripts/check_style.py tidy <base> <head> build-tidy`.
+   The script runs clang-tidy on changed host C++ source files from the compile database
+   (the sources in `UnitTests/CMakeLists.txt`).
+   It reports only findings on changed lines, with the rules from `.clang-tidy`.
+
+These jobs check only lines that changed in this push or pull request.
+Existing files still have old spelling and style findings.
+Do not reformat the whole repository in one change. Fix the changed lines as you work on them.
+
 ## Order of the workflows
 
 The workflows have no order between each other. This is normal and correct.
@@ -340,7 +382,8 @@ A software change runs the build and test jobs that use the changed files.
 | `docs` | `doxygen.yml` | `Docs/**`, `main/**`, `README.md`, `Manuals.md`, `Doxyfile`, the workflow |
 | `kicad` | `kicad-design-rules.yml` | `Hardware/Kicad/**`, `.github/docker/kicad/**`, the workflow |
 
-The `whitespace-check.yml` workflow has no filter. It only checks the files that changed and is very fast.
+The `whitespace-check.yml` and `style-check.yml` workflows have no filter.
+They only check lines that changed and are fast.
 The `kicad-image.yml` workflow keeps a `paths` filter on purpose: it publishes an image, it is not a required check.
 
 ## Main branch protection
@@ -364,12 +407,15 @@ These status checks are required before a merge to `main`:
 - `android-build`
 - `doxygen-generate`
 - `design-rules`
+- `spelling`
+- `format`
+- `clang-tidy`
 
 A skipped job counts as success. So a docs-only pull request passes even when the build jobs do not run.
 Do not put a required job in a matrix. When a matrix job is skipped, its checks do not appear,
 so the required checks stay pending and the pull request cannot merge.
 The required checks use unique job names. Jobs named `build` or `test` were renamed so each check has one name.
-The `publish`, `doxygen-deploy`, `trailing-whitespace`, `changes` and CodeQL `analyze` checks are not required.
+The `publish`, `doxygen-deploy`, `trailing-whitespace`, `changes`, `range` and CodeQL `analyze` checks are not required.
 
 The ruleset has no bypass actors. A direct push to `main` fails for everyone, including administrators.
 Use a pull request for each change, and let the checks finish before you merge.
@@ -378,7 +424,7 @@ To change the ruleset: open the repository on GitHub, go to Settings, Rules, Rul
 
 ## Are all workflows needed?
 
-All eleven workflows have a clear purpose. None is empty or out of date.
+All twelve workflows have a clear purpose. None is empty or out of date.
 
 | # | Workflow | Verdict | Remark |
 | -: | -- | -- | -- |
@@ -393,6 +439,7 @@ All eleven workflows have a clear purpose. None is empty or out of date.
 | 9 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
 | 10 | KiCad container image | Needed | Builds the KiCad 10 image once per KiCad version. |
 | 11 | CodeQL | Needed | Free security scan of the C/C++ code on pull requests, `main` pushes and each week. |
+| 12 | Style checks | Needed | Makes `cspell.json`, `.clang-format` and `.clang-tidy` active for changed lines. |
 
 Points to consider:
 
@@ -408,7 +455,12 @@ Points to consider:
 3. **`doxygen` runs the full doc build on every push and pull request.**
    The artifact upload also runs for all branches.
    That is fine, but the upload is not needed on pull requests if you do not look at the artifact.
-4. **No workflow is clearly unneeded.**
+4. **Style checks apply to changed lines only.**
+   The repository has many old clang-format and clang-tidy findings and many words that are
+   not in `cspell.json`. A full scan would fail today.
+   The jobs in `style-check.yml` check only the lines changed by the push or pull request.
+   This keeps the rules active for new work without a large cleanup.
+5. **No workflow is clearly unneeded.**
 
 ## Fixed installs that never change
 
@@ -534,6 +586,7 @@ ecosystem per week, not one pull request per package. Merged updates stop the ol
 8. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
 9. Job timeouts: done. Every job has `timeout-minutes` (10 to 60 minutes).
 10. CodeQL and Dependabot: done. `codeql.yml` scans the C/C++ code and `.github/dependabot.yml` updates GitHub Actions, Gradle and NuGet versions.
+11. Style checks: done. `style-check.yml` runs cspell, clang-format and clang-tidy on changed lines with the existing configs.
 
 ## See also
 
