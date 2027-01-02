@@ -601,7 +601,7 @@ namespace M27::States
             }
             else
             {
-                SetState(S020_SelectViewMode); 
+                SetState(S020_SelectViewMode);
             }
             break;
 
