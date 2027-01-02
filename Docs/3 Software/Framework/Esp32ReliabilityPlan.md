@@ -253,6 +253,52 @@ Purpose: prove the result and keep it proven.
 Done when: the recovery tests pass and the 72 hour soak test has no unexpected
 reset.
 
+## Bare-board boot test
+
+Use the build flags in `main/M00_System/BuildFlags.hpp` to test the framework
+without optional modules. All tasks still start and send watchdog heartbeats.
+
+| Flag | Effect |
+| ---- | ------ |
+| `FRAXIS_BARE_BOARD_BOOT` | Sets every flag below to disabled. |
+| `FRAXIS_DISABLE_LCD2004` | Skip LCD2004 init, updates and retries. |
+| `FRAXIS_DISABLE_MCP23017` | Skip MCP23017 init, reads, writes, interrupts and retries. |
+| `FRAXIS_DISABLE_DS3231` | Skip DS3231 reads and writes. |
+| `FRAXIS_DISABLE_LED_STRIPS` | Skip RMT init and LED strip transmits. |
+| `FRAXIS_DISABLE_TM1637` | Skip TM1637 init, updates and retries. |
+| `FRAXIS_DISABLE_PASSIVE_BUZZER` | Skip PWM init and buzzer output. |
+| `FRAXIS_DISABLE_MICRO_SD_CARD` | Skip SPI init and SD card mount. |
+| `FRAXIS_DISABLE_HARDWARE_RETRIES` | Try each transfer once and skip bus recovery and re-init retries. |
+
+Set a flag to ON/1 or OFF/0 as a CMake cache value. Each `FRAXIS_DISABLE_*`
+flag defaults to the value of `FRAXIS_BARE_BOARD_BOOT`.
+
+Build a bare-board image:
+
+    idf.py -DFRAXIS_BARE_BOARD_BOOT=ON build
+
+Enable one module again during bring-up:
+
+    idf.py -DFRAXIS_BARE_BOARD_BOOT=ON -DFRAXIS_DISABLE_LCD2004=OFF build
+
+Bring-up order:
+
+1. Bare board: start with `FRAXIS_BARE_BOARD_BOOT=ON`. Check the boot facts,
+   memory data and heartbeats on the diagnostics stream.
+2. LCD2004: set `FRAXIS_DISABLE_LCD2004=OFF`. Check that the menu shows.
+3. MCP23017: set `FRAXIS_DISABLE_MCP23017=OFF`. Check joystick and button
+   inputs. Set `FRAXIS_DISABLE_HARDWARE_RETRIES=OFF` for I2C tests.
+4. Micro SD card: set `FRAXIS_DISABLE_MICRO_SD_CARD=OFF`. Check the mount and
+   file access.
+5. TM1637 displays and passive buzzer: set `FRAXIS_DISABLE_TM1637=OFF` and
+   `FRAXIS_DISABLE_PASSIVE_BUZZER=OFF`. Check each display and the sound.
+6. LED strips and matrices: set `FRAXIS_DISABLE_LED_STRIPS=OFF` last. Use a
+   separate 5 V supply with enough current.
+7. DS3231: set `FRAXIS_DISABLE_DS3231=OFF` last or with the I2C modules. Check
+   the time and date.
+
+Keep the same code for every step. Only change the build flags.
+
 ## Order of work
 
 1. Phase 1: make I2C, RMT, SPI and NVS errors recoverable. This is the largest

@@ -8,6 +8,7 @@
 #endif
 
 #include "MicroSdCardDeviceModel.hpp"
+#include "../../../M00_System/BuildFlags.hpp"
 #include "../../../M30_Messages/Types.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 
@@ -79,7 +80,11 @@ namespace M50::SpiService
         _isFileOpen = false;
         _currentFilePath.clear();
 
+#if FRAXIS_DISABLE_MICRO_SD_CARD
+        _isMounted = false;
+#else
         _isMounted = MountCard();
+#endif
         MarkInitialized();
     }
 

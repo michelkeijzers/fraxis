@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Ds3231DeviceDriver.hpp"
+#include "../../../M00_System/BuildFlags.hpp"
 #include "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"
 #include "../../../M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../../../M90_Utilities/Log/ILog.hpp"
@@ -38,6 +39,9 @@ Ds3231DeviceDriver::Ds3231DeviceDriver(
 
     const M30::Types::DateTimeStamp Ds3231DeviceDriver::GetDateTime()
     {
+#if FRAXIS_DISABLE_DS3231
+        return _dateTimeStamp;
+#endif
         uint8_t data[7] = {};
         if (!ReadDateTimeRegisters(data))
         {
@@ -64,6 +68,10 @@ Ds3231DeviceDriver::Ds3231DeviceDriver(
     void Ds3231DeviceDriver::SetDateTime(
         const M30::Types::DateTimeStamp dateTime)
     {
+#if FRAXIS_DISABLE_DS3231
+        (void)dateTime;
+        return;
+#endif
         uint8_t data[7];
         data[0] = DecimalToBcd(dateTime.second);
         data[1] = DecimalToBcd(dateTime.minute);
@@ -82,6 +90,9 @@ Ds3231DeviceDriver::Ds3231DeviceDriver(
 
     float Ds3231DeviceDriver::GetTemperature()
     {
+#if FRAXIS_DISABLE_DS3231
+        return _temperature;
+#endif
         uint8_t data[2] = {};
         if (!_i2cDeviceDriver.ReadRegister(_i2cAddress, 0x11, data, 2))
         {

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "I2cTaskDeviceDriversDelegate.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M40_DomainModels/I2c/IoPins/IoPinsDomainModel.hpp"
 #include "../../M50_DeviceModels/I2c/Mcp23017/IMcp23017DeviceModel.hpp"
 #include "../../M60_DeviceDrivers/I2c/Lcd2004/Lcd2004DeviceDriver.hpp"
@@ -45,8 +46,12 @@ namespace M60::I2c
 
     void I2cTaskDeviceDriversDelegate::Run()
     {
+#if FRAXIS_DISABLE_MCP23017 && FRAXIS_DISABLE_LCD2004
+        return;
+#endif
         std::chrono::microseconds nowUs = _timeUtilities.GetCurrentTimeInUs();
 
+#if !FRAXIS_DISABLE_MCP23017
         if (std::chrono::microseconds readIntervalUs =
             _timeUtilities.FrequencyToIntervalUs(
                 MCP23017_READ_INPUTS_FREQUENCY);
@@ -59,7 +64,9 @@ namespace M60::I2c
             _i2cInputQueueWriter.SendMessages();
             _lastMcpReadUs = nowUs;
         }
+#endif
 
+#if !FRAXIS_DISABLE_LCD2004
         if (std::chrono::microseconds lcdIntervalUs =
             _timeUtilities.FrequencyToIntervalUs(LCD2004_WRITE_DISPLAY_FREQUENCY);
             nowUs - _lastLcdWriteUs >= lcdIntervalUs)
@@ -67,7 +74,9 @@ namespace M60::I2c
             _lcd2004DeviceDriver.Update();
             _lastLcdWriteUs = nowUs;
         }
+#endif
 
+#if !FRAXIS_DISABLE_MCP23017
         if (std::chrono::microseconds mcpIntervalUs =
             _timeUtilities.FrequencyToIntervalUs(MCP23017_WRITE_GPIOS_FREQUENCY);
             nowUs - _lastMcpWriteUs >= mcpIntervalUs)
@@ -75,5 +84,6 @@ namespace M60::I2c
             _mcp23017DeviceDriver.WriteToDriver();
             _lastMcpWriteUs = nowUs;
         }
+#endif
     }
 }

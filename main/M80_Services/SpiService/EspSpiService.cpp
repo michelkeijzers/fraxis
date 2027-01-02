@@ -5,6 +5,7 @@
 #ifdef ESP_PLATFORM
 
 #include "EspSpiService.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M90_Utilities/Retry/Retry.hpp"
 #include "driver/spi_master.h"
 #include "esp_err.h"
@@ -13,7 +14,11 @@
 
 namespace
 {
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 1;
+#else
 constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 3;
+#endif
 
 TickType_t ToTicks(uint32_t timeoutInMs)
 {
