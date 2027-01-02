@@ -22,7 +22,6 @@ namespace M90::Log
         _logLevels(0xFFFFFFFF),
         _diagnosticsQueue(nullptr),
         _diagnosticsQueueWriter(nullptr),
-        _buffer {},
         _indentation(0),
         _timeUtilities(timeUtilities)
     {
@@ -54,11 +53,14 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
-                _buffer.data(), _buffer.size(), "%*s>%s\n", _indentation * 2, "", name.data());
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
-            _indentation++;
+                buffer.data(), buffer.size(), "%*s>%s\n",
+                _indentation.load(std::memory_order_relaxed) * 2,
+                "", name.data());
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
+            _indentation.fetch_add(1u, std::memory_order_relaxed);
         }
     }
 
@@ -68,11 +70,14 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
-            _indentation--;
+            std::array<char, BUFFER_SIZE> buffer{};
+            _indentation.fetch_sub(1u, std::memory_order_relaxed);
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
-                _buffer.data(), _buffer.size(), "%*s<%s\n", _indentation * 2, "", name.data());
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
+                buffer.data(), buffer.size(), "%*s<%s\n",
+                _indentation.load(std::memory_order_relaxed) * 2,
+                "", name.data());
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
 
@@ -82,11 +87,13 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
-                _buffer.data(), _buffer.size(),
-                "%s: %*sPointer: %p\n", name.data(), _indentation * 2, "", pointer);
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
+                buffer.data(), buffer.size(),
+                "%s: %*sPointer: %p\n", name.data(),
+                _indentation.load(std::memory_order_relaxed) * 2, "", pointer);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
 
@@ -97,10 +104,11 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
-                _buffer.data(), _buffer.size(), "%s: %ud\n", name.data(), value);
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
+                buffer.data(), buffer.size(), "%s: %ud\n", name.data(), value);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
 
@@ -110,10 +118,11 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
-                _buffer.data(), _buffer.size(), "%s: %d\n", name.data(), value);
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
+                buffer.data(), buffer.size(), "%s: %d\n", name.data(), value);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
 
@@ -124,6 +133,7 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             // Determine bit width needed
             constexpr int BITS = sizeof(int) * 8;  // 32 bits for int
 
@@ -142,10 +152,10 @@ namespace M90::Log
 
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
-                _buffer.data(), _buffer.size(), "%.*s: %.*s\n",
-                static_cast<int>(_buffer.size() / 3), name.data(),
-                static_cast<int>(_buffer.size() / 3), bits);
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
+                buffer.data(), buffer.size(), "%.*s: %.*s\n",
+                static_cast<int>(buffer.size() / 3), name.data(),
+                static_cast<int>(buffer.size() / 3), bits);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
 
@@ -157,9 +167,10 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             snprintf( // NOSONAR S6494 sprintf not on ESP32
-                _buffer.data(), _buffer.size(), "%s: %c\n", name.data(), value);
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
+                buffer.data(), buffer.size(), "%s: %c\n", name.data(), value);
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
 
@@ -170,9 +181,10 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             snprintf( // NOSONAR S6494 sprintf not on ESP32
-                _buffer.data(), _buffer.size(), "%s: %s\n", name.data(), value.data());
-            OutputBuffer(taskId, M30::Types::ELogLevel::Debug);
+                buffer.data(), buffer.size(), "%s: %s\n", name.data(), value.data());
+            OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
 
@@ -183,34 +195,46 @@ namespace M90::Log
     {
         if (Log_ENABLED)
         {
+            std::array<char, BUFFER_SIZE> buffer{};
             snprintf( // NOSONAR S6494 sprintf not on ESP32
-                _buffer.data(), _buffer.size(), "%s\n", text.data());
-            OutputBuffer(taskId, logLevel);
+                buffer.data(), buffer.size(), "%s\n", text.data());
+            OutputBuffer(taskId, logLevel, buffer.data());
         }
     }
 
     void Log::OutputBuffer(
         [[maybe_unused]] M30::Types::ETaskId taskId,
-        [[maybe_unused]] M30::Types::ELogLevel logLevel)
+        [[maybe_unused]] M30::Types::ELogLevel logLevel,
+        [[maybe_unused]] const char* text)
     {
         if (Log_ENABLED)
         {
-            auto timeStamp = std::chrono::duration_cast<std::chrono::milliseconds>(
-                _timeUtilities.GetCurrentTimeInUs());
-            _diagnosticsQueueWriter->SendLogEntry(taskId, timeStamp, logLevel, _buffer.data());
+            if ((_diagnosticsQueueWriter != nullptr) && (text != nullptr))
+            {
+                auto timeStamp =
+                    std::chrono::duration_cast<std::chrono::milliseconds>(
+                        _timeUtilities.GetCurrentTimeInUs());
+                _diagnosticsQueueWriter->SendLogEntry(
+                    taskId, timeStamp, logLevel, text);
+            }
 
 #ifdef ESP_PLATFORM
-            // Critical messages must be visible even before the diagnostics task
-            // starts to drain the queue (for example, a boot-time assert).
-            if (logLevel == M30::Types::ELogLevel::Critical)
+            // Write to the console before the diagnostics task is ready, and
+            // always write critical messages (for example, a boot-time assert).
+            if ((text != nullptr) &&
+                ((_diagnosticsQueueWriter == nullptr) ||
+                    (logLevel == M30::Types::ELogLevel::Critical)))
             {
-                std::fputs(_buffer.data(), stdout);
+                std::fputs(text, stdout);
                 std::fflush(stdout);
             }
 #endif
 
 #ifdef _MSC_VER
-            OutputDebugStringA(_buffer.data());
+            if (text != nullptr)
+            {
+                OutputDebugStringA(text);
+            }
 #endif
         }
     }

@@ -23,6 +23,11 @@ namespace M81::RtosTask
     class IRtosTask;
 }
 
+namespace M90::Log
+{
+    class ILog;
+}
+
 namespace M60::PassiveBuzzer
 {
     class PassiveBuzzerDeviceDriver : public DeviceDriver, public IPassiveBuzzerDeviceDriver
@@ -35,7 +40,8 @@ namespace M60::PassiveBuzzer
             M50::IDeviceModel& deviceModel,
             M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
             M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Log::ILog* log = nullptr);
 
         PassiveBuzzerDeviceDriver(
             const PassiveBuzzerDeviceDriver&) = delete;
@@ -75,6 +81,9 @@ namespace M60::PassiveBuzzer
     private:
         [[nodiscard]] float GetDutyCycle() const;
 
+        void LogError(
+            const char* message);
+
         M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& _passiveBuzzerDeviceModel;
 
         uint8_t _pwmPin;
@@ -86,5 +95,9 @@ namespace M60::PassiveBuzzer
         M80::PwmService::IPwmService& _pwmService;
 
         M81::RtosTask::IRtosTask* _rtosTask;
+
+        M90::Log::ILog* _log;
+
+        bool _errorLogged;
     };
 }

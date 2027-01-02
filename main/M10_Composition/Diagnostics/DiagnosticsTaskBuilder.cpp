@@ -36,7 +36,8 @@ namespace M10::Diagnostics
         M90::String::IStringUtilities& stringUtilities,
         M90::Time::ITimeUtilities& timeUtilities,
         M80::UartService::IUartService& uart,
-        M00::WatchDog::RecoveryAction recoveryAction)
+        M00::WatchDog::RecoveryAction recoveryAction,
+        M00::WatchDog::RestartAction restartAction)
     {
         uart.Initialize(
             M00::DeviceSettings::UART_PC_PORT,
@@ -64,7 +65,7 @@ namespace M10::Diagnostics
         // Create the watchdog before the queue reader that references it.
         context.SetWatchDog(std::make_unique<WatchDog>(
             context.GetDiagnosticsManager(), context.GetQueueWriter(),
-            timeUtilities, assert, recoveryAction));
+            timeUtilities, assert, recoveryAction, restartAction));
 
         context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
             context.GetQueue(), context.GetWatchDog(),
@@ -83,8 +84,10 @@ namespace M10::Diagnostics
         M80::UartService::IUartService& uart)
     {
         constexpr const char *TASK_NAME = "Diagnostics Task";
-        constexpr uint16_t TASK_STACK_SIZE = 4096;
-        constexpr uint8_t TASK_PRIORITY = 3;
+        constexpr uint16_t TASK_STACK_SIZE = 8192;
+        // Run above the other tasks so the watchdog check still runs when a
+        // lower-priority task is busy.
+        constexpr uint8_t TASK_PRIORITY = 4;
         constexpr uint8_t TASK_CORE = 1;
 
         context.SetTask(std::make_unique<DiagnosticsTask>(

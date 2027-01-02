@@ -112,7 +112,8 @@ namespace M20
             _spiOutputQueueWriter),
         _nvsApplicationsInfo(
             nvsService, 
-            assert)
+            assert,
+            &log)
     {
         _applicationsManager.SetQueueWriters(_queueWriters); // TODO: HANDLE BETTER
         _applicationsManager.SetNvsApplicationsInfo(_nvsApplicationsInfo); // TODO: HANDLE BETTER

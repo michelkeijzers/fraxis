@@ -13,6 +13,11 @@ namespace M50::SevenSegmentsDisplays
     class ITm1637DeviceModel;
 }
 
+namespace M90::Log
+{
+    class ILog;
+}
+
 namespace M60::SevenSegmentsDisplays
 {
     class Tm1637DeviceDriver : public DeviceDriver, public ITm1637DeviceDriver
@@ -26,7 +31,8 @@ namespace M60::SevenSegmentsDisplays
             uint8_t clockPin,
             M80::GpioService::IGpioService& gpioService,
             M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Log::ILog* log = nullptr);
 
         Tm1637DeviceDriver(
             const Tm1637DeviceDriver&) = delete;
@@ -58,10 +64,26 @@ namespace M60::SevenSegmentsDisplays
         
         void Stop();
 
+        void SetPin(
+            uint8_t pin,
+            bool level);
+
+        void MarkUnavailable();
+
         uint8_t _dataPin;
 
         uint8_t _clockPin;
 
         M80::GpioService::IGpioService& _gpioService;
+
+        M90::Log::ILog* _log;
+
+        bool _available;
+
+        bool _errorLogged;
+
+        bool _writeFailed;
+
+        uint8_t _retryCount;
     };
 }

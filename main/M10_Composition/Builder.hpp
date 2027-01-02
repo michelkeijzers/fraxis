@@ -113,7 +113,11 @@ namespace M10
 
         virtual void BuildServicesContext() = 0;
 
-        virtual M00::WatchDog::RecoveryAction GetWatchDogRecoveryAction() const;
+        virtual M00::WatchDog::RecoveryAction GetWatchDogRecoveryAction();
+
+        virtual M00::WatchDog::RestartAction GetWatchDogRestartAction() const;
+
+        void RecoverTimedOutTask(M30::Types::ETaskId taskId);
 
     private:
         std::unique_ptr<Context> _context;

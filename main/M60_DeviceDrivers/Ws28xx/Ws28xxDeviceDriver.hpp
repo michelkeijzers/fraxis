@@ -75,5 +75,7 @@ namespace M60::Ws28xx
 
         std::vector<M50::Ws28xx::IWs28xxDeviceModel::RgbStruct>
             _grbBuffer;
+
+        bool _framePending;
     };
 }

@@ -22,7 +22,7 @@ namespace M00
     const std::chrono::microseconds WatchDog::I2C_TASK_HEARTBEAT_TIMEOUT_US =
         std::chrono::microseconds(1'000'000); // 1 second
     const std::chrono::microseconds WatchDog::LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US =
-        std::chrono::microseconds(200'000); // 200 milliseconds
+        std::chrono::microseconds(500'000); // 500 milliseconds
     const std::chrono::microseconds WatchDog::PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US =
         std::chrono::microseconds(1'000'000); // 1 second
     const std::chrono::microseconds WatchDog::SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US =
@@ -41,13 +41,15 @@ namespace M00
         M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
         M90::Time::ITimeUtilities& timeUtilities,
         M90::Assert::IAssert& assert,
-        RecoveryAction recoveryAction)
+        RecoveryAction recoveryAction,
+        RestartAction restartAction)
     : 
         _diagnosticsManager(diagnosticsManager),
         _diagnosticsQueueWriter(diagnosticsQueueWriter),
         _timeUtilities(timeUtilities),
         _assert(assert),
         _recoveryAction(recoveryAction),
+        _restartAction(restartAction),
         _lastApplicationsTaskHeartBeatTimeStamp(
             timeUtilities.GetCurrentTimeInUs()),
         _lastDiagnosticsTaskHeartBeatTimeStamp(
@@ -69,13 +71,8 @@ namespace M00
         _applicationStateSince(timeUtilities.GetCurrentTimeInUs()),
         _lastApplicationDataTimeStamp(timeUtilities.GetCurrentTimeInUs()),
         _hasApplicationData(false),
-        _applicationsTaskTimeoutReported(false),
-        _diagnosticsTaskTimeoutReported(false),
-        _i2cTaskTimeoutReported(false),
-        _ledStripsTaskTimeoutReported(false),
-        _passiveBuzzerTaskTimeoutReported(false),
-        _sevenSegmentsDisplaysTaskTimeoutReported(false),
-        _spiTaskTimeoutReported(false)
+        _consecutiveMissCounts{},
+        _lastTimeoutTimeStamps{}
     {
         _lastStackDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
         _lastQueueDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
@@ -94,19 +91,14 @@ namespace M00
         _lastSpiTaskHeartBeatTimeStamp = now;
         _lastStackDataTimeStamps.fill(now);
         _lastQueueDataTimeStamps.fill(now);
-        _lastApplicationName.clear();
+        _lastApplicationName.fill('\0');
         _lastApplicationState = M30::Types::EApplicationState::Idle;
         _applicationStateSince = now;
         _lastApplicationDataTimeStamp = now;
         _hasApplicationData = false;
 
-        _applicationsTaskTimeoutReported = false;
-        _diagnosticsTaskTimeoutReported = false;
-        _i2cTaskTimeoutReported = false;
-        _ledStripsTaskTimeoutReported = false;
-        _passiveBuzzerTaskTimeoutReported = false;
-        _sevenSegmentsDisplaysTaskTimeoutReported = false;
-        _spiTaskTimeoutReported = false;
+        _consecutiveMissCounts.fill(0u);
+        _lastTimeoutTimeStamps.fill(std::chrono::microseconds{ 0 });
     }
 
     void WatchDog::SendHeartBeat(
@@ -175,12 +167,24 @@ namespace M00
         M30::Types::EApplicationState state)
     {
         const std::chrono::microseconds now = _timeUtilities.GetCurrentTimeInUs();
+        constexpr std::size_t MAX_APP_NAME_CHARACTERS =
+            static_cast<std::size_t>(
+                M30::Diagnostics::DiagnosticsQueue::MAX_APP_NAME_LENGTH) - 1u;
+        const std::string_view boundedAppName =
+            appName.substr(0u, MAX_APP_NAME_CHARACTERS);
         const bool changed = !_hasApplicationData ||
-            (appName != _lastApplicationName) ||
+            (boundedAppName !=
+                std::string_view(_lastApplicationName.data())) ||
             (state != _lastApplicationState);
         if (changed)
         {
-            _lastApplicationName = std::string(appName);
+            for (std::size_t index = 0u;
+                index < boundedAppName.size();
+                ++index)
+            {
+                _lastApplicationName[index] = boundedAppName[index];
+            }
+            _lastApplicationName[boundedAppName.size()] = '\0';
             _lastApplicationState = state;
             _applicationStateSince = now;
             _hasApplicationData = true;
@@ -332,136 +336,146 @@ namespace M00
         {
             case ApplicationsTask:
                 _lastApplicationsTaskHeartBeatTimeStamp = timeStamp;
-                _applicationsTaskTimeoutReported = false;
                 break;
 
             case DiagnosticsTask:
                 _lastDiagnosticsTaskHeartBeatTimeStamp = timeStamp;
-                _diagnosticsTaskTimeoutReported = false;
                 break;
 
             case I2cTask:
                 _lastI2cTaskHeartBeatTimeStamp = timeStamp;
-                _i2cTaskTimeoutReported = false;
                 break;
 
             case LedStripsTask:
                 _lastLedStripsTaskHeartBeatTimeStamp = timeStamp;
-                _ledStripsTaskTimeoutReported = false;
                 break;
 
             case PassiveBuzzerTask:
                 _lastPassiveBuzzerTaskHeartBeatTimeStamp = timeStamp;
-                _passiveBuzzerTaskTimeoutReported = false;
                 break;
 
             case SevenSegmentsDisplaysTask:
                 _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp = timeStamp;
-                _sevenSegmentsDisplaysTaskTimeoutReported = false;
                 break;
 
             case SpiTask:
                 _lastSpiTaskHeartBeatTimeStamp = timeStamp;
-                _spiTaskTimeoutReported = false;
                 break;
 
             default:
                 break;
-        }   
+        }
+        const std::size_t taskIndex = static_cast<std::size_t>(taskId);
+        if (taskIndex < _consecutiveMissCounts.size())
+        {
+            _consecutiveMissCounts[taskIndex] = 0u;
+            _lastTimeoutTimeStamps[taskIndex] = std::chrono::microseconds{ 0 };
+        }
     }
 
     void WatchDog::ReportTimeout(
         M30::Types::ETaskId taskId,
         std::chrono::microseconds currentTime,
+        uint8_t missCount,
         const char* message)
     {
+        char text[128]{};
+        if (missCount <= 1u)
+        {
+            std::snprintf(text, sizeof(text), "%s", message);
+        }
+        else if (missCount == 2u)
+        {
+            std::snprintf(text, sizeof(text), "%s: recovery attempt", message);
+        }
+        else
+        {
+            std::snprintf(text, sizeof(text),
+                "%s: restart after %u misses",
+                message, static_cast<unsigned>(missCount));
+        }
         _diagnosticsManager.OnLogEntry(
             M30::Types::ETaskId::DiagnosticsTask,
             currentTime,
             M30::Types::ELogLevel::Error,
-            message);
-        if (_recoveryAction != nullptr)
+            text);
+        if ((missCount == 2u) && _recoveryAction)
         {
             _recoveryAction(taskId);
+        }
+        else if ((missCount >= RESTART_AFTER_MISSES) && _restartAction)
+        {
+            _restartAction(taskId);
         }
     }
 
     void WatchDog::CheckTimeouts()
     {
-        std::chrono::microseconds currentTickCount = _timeUtilities.GetCurrentTimeInUs();
-        if (!_applicationsTaskTimeoutReported &&
-            _lastApplicationsTaskHeartBeatTimeStamp + APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US < 
-            currentTickCount)
+        const std::chrono::microseconds currentTickCount =
+            _timeUtilities.GetCurrentTimeInUs();
+        auto checkTask = [&](
+            M30::Types::ETaskId taskId,
+            std::chrono::microseconds lastHeartBeat,
+            std::chrono::microseconds timeout,
+            const char* message)
         {
-            _applicationsTaskTimeoutReported = true;
-            ReportTimeout(
-                M30::Types::ETaskId::ApplicationsTask,
-                currentTickCount,
-                "ApplicationsTask heartbeat timeout");
-        }
+            const std::size_t taskIndex = static_cast<std::size_t>(taskId);
+            if (taskIndex >= _consecutiveMissCounts.size())
+            {
+                return;
+            }
+            uint8_t& missCount = _consecutiveMissCounts[taskIndex];
+            if (missCount >= RESTART_AFTER_MISSES)
+            {
+                return;
+            }
+            const std::chrono::microseconds deadline =
+                (missCount == 0u)
+                    ? (lastHeartBeat + timeout)
+                    : (_lastTimeoutTimeStamps[taskIndex] + timeout);
+            if (deadline < currentTickCount)
+            {
+                ++missCount;
+                _lastTimeoutTimeStamps[taskIndex] = currentTickCount;
+                ReportTimeout(
+                    taskId, currentTickCount, missCount, message);
+            }
+        };
 
-        if (!_diagnosticsTaskTimeoutReported &&
-            _lastDiagnosticsTaskHeartBeatTimeStamp + DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US < 
-            currentTickCount)
-        {
-            _diagnosticsTaskTimeoutReported = true;
-            ReportTimeout(
-                M30::Types::ETaskId::DiagnosticsTask,
-                currentTickCount,
-                "DiagnosticsTask heartbeat timeout");
-        }
-
-        if (!_i2cTaskTimeoutReported &&
-            _lastI2cTaskHeartBeatTimeStamp + I2C_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
-        {
-            _i2cTaskTimeoutReported = true;
-            ReportTimeout(
-                M30::Types::ETaskId::I2cTask,
-                currentTickCount,
-                "I2cTask heartbeat timeout");
-        }
-
-        if (!_ledStripsTaskTimeoutReported &&
-            _lastLedStripsTaskHeartBeatTimeStamp + LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US < 
-            currentTickCount)
-        {
-            _ledStripsTaskTimeoutReported = true;
-            ReportTimeout(
-                M30::Types::ETaskId::LedStripsTask,
-                currentTickCount,
-                "LedStripsTask heartbeat timeout");
-        }
-
-        if (!_passiveBuzzerTaskTimeoutReported &&
-            _lastPassiveBuzzerTaskHeartBeatTimeStamp + PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US < 
-            currentTickCount)
-        {
-            _passiveBuzzerTaskTimeoutReported = true;
-            ReportTimeout(
-                M30::Types::ETaskId::PassiveBuzzerTask,
-                currentTickCount,
-                "PassiveBuzzerTask heartbeat timeout");
-        }
-
-        if (!_sevenSegmentsDisplaysTaskTimeoutReported &&
-            _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp + 
-            SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
-        {
-            _sevenSegmentsDisplaysTaskTimeoutReported = true;
-            ReportTimeout(
-                M30::Types::ETaskId::SevenSegmentsDisplaysTask,
-                currentTickCount,
-                "SevenSegmentsDisplaysTask heartbeat timeout");
-        }
-
-        if (!_spiTaskTimeoutReported &&
-            _lastSpiTaskHeartBeatTimeStamp + SPI_TASK_HEARTBEAT_TIMEOUT_US < currentTickCount)
-        {
-            _spiTaskTimeoutReported = true;
-            ReportTimeout(
-                M30::Types::ETaskId::SpiTask,
-                currentTickCount,
-                "SpiTask heartbeat timeout");
-        }
+        checkTask(
+            M30::Types::ETaskId::ApplicationsTask,
+            _lastApplicationsTaskHeartBeatTimeStamp,
+            APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US,
+            "ApplicationsTask heartbeat timeout");
+        checkTask(
+            M30::Types::ETaskId::DiagnosticsTask,
+            _lastDiagnosticsTaskHeartBeatTimeStamp,
+            DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US,
+            "DiagnosticsTask heartbeat timeout");
+        checkTask(
+            M30::Types::ETaskId::I2cTask,
+            _lastI2cTaskHeartBeatTimeStamp,
+            I2C_TASK_HEARTBEAT_TIMEOUT_US,
+            "I2cTask heartbeat timeout");
+        checkTask(
+            M30::Types::ETaskId::LedStripsTask,
+            _lastLedStripsTaskHeartBeatTimeStamp,
+            LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US,
+            "LedStripsTask heartbeat timeout");
+        checkTask(
+            M30::Types::ETaskId::PassiveBuzzerTask,
+            _lastPassiveBuzzerTaskHeartBeatTimeStamp,
+            PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US,
+            "PassiveBuzzerTask heartbeat timeout");
+        checkTask(
+            M30::Types::ETaskId::SevenSegmentsDisplaysTask,
+            _lastSevenSegmentsDisplaysTaskHeartBeatTimeStamp,
+            SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US,
+            "SevenSegmentsDisplaysTask heartbeat timeout");
+        checkTask(
+            M30::Types::ETaskId::SpiTask,
+            _lastSpiTaskHeartBeatTimeStamp,
+            SPI_TASK_HEARTBEAT_TIMEOUT_US,
+            "SpiTask heartbeat timeout");
     }
 }

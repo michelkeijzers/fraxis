@@ -20,6 +20,11 @@ namespace M80::GpioService
     class IGpioService;
 }
 
+namespace M90::Log
+{
+    class ILog;
+}
+
 namespace M90::String
 {
     class IStringUtilities;
@@ -45,7 +50,8 @@ namespace M60::I2c
             uint8_t interruptPin,
             M80::GpioService::IGpioService& gpioService,
             M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+            M90::String::IStringUtilities& stringUtilities,
+            M90::Log::ILog* log = nullptr);
 
         Mcp23017DeviceDriver(
             const Mcp23017DeviceDriver&) = delete;
@@ -81,19 +87,21 @@ namespace M60::I2c
 
         [[nodiscard]] M80::GpioService::IGpioService& GetGpio();
 
-        void SendInputPinsMask();
+        bool SendInputPinsMask();
 
-        void InitializeInterrupts();
+        bool InitializeInterrupts();
         
-        void InitializeInterruptOnEsp(
+        bool InitializeInterruptOnEsp(
             uint8_t interruptPin);
         
-        void InitializeInterruptOnMcp23017();
+        bool InitializeInterruptOnMcp23017();
 
         [[nodiscard]] uint8_t GetI2cAddress();
 
-        void WriteGpios(
+        bool WriteGpios(
             uint16_t gpioStates);
+
+        void MarkUnavailable();
 
         M50::I2c::IMcp23017DeviceModel& _mcp23017DeviceModel;
 
@@ -104,5 +112,15 @@ namespace M60::I2c
         bool _enableInterrupt;
 
         uint8_t _interruptPin;
+
+        M90::Log::ILog* _log;
+
+        uint16_t _lastGpioStates;
+
+        bool _available;
+
+        bool _errorLogged;
+
+        uint8_t _retryCount;
     };
 }

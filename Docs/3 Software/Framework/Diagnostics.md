@@ -206,6 +206,14 @@ The first PC monitor application is the Win32/GDI project `Simulator/Diagnostics
 - The **Export CSV** button writes the current session to a CSV file. The file has a UTF-8 header and one row per record with the columns `category`, `timeMs`, `name`, `metric`, `value`, `unit`, `level` and `text`. Categories are `system`, `task`, `taskFact`, `taskStack`, `queue`, `queueFill`, `memory`, `application`, `log` and `alert`. History values use three decimals. The app writes a UTF-8 byte order mark so Excel opens the file correctly.
 - The filter row under the buttons filters the alert and log lists. Choose a minimum level (**All**, **Debug**, **Info**, **Warning**, **Error** or **Critical**), type a source and/or text, and the lists update while you type. Source matches the log context or alert task name; text matches the log text or alert message. Both fields ignore upper and lower case and match any part of the value. Alerts have the levels **Warning** and **Error**, so **Warning** shows both and **Error** shows only errors. The list titles show how many entries remain, for example `Log (2 of 40)`. **Clear filters** resets all three fields. The CSV export always contains the full session, not only the filtered rows.
 
+## Watchdog, task limits and reset reason
+
+- Task stacks, priorities, cores and heartbeat timeouts are in [RTOS](Rtos.md).
+- The boot facts include the reset reason, the firmware commit and the ESP-IDF version. The monitor shows the system facts after connect and after a reset.
+- Software watchdog: the first missed heartbeat logs an Error (`<task> heartbeat timeout`). The second miss logs an Error with `: recovery attempt` and runs the task recovery. The third miss logs an Error with `: restart after 3 misses` and restarts the chip. The LED strips timeout is 500 ms; all other task timeouts are 1 s. See `M00_System/WatchDog.cpp` and `M10_Composition/Builder.cpp`.
+- ESP-IDF task watchdog: 10 s timeout, idle tasks on core 0 and core 1 watched, panic print and reboot, brownout detector enabled. See `sdkconfig.defaults`.
+- Release limits: no unexpected reset, no Panic, Watchdog or Brownout reset reason, at least 25% free stack on every task, stable heap, and a 72 hour soak test. See [ESP32-S3 RELIABILITY PLAN](Esp32ReliabilityPlan.md).
+
 ## See also
 
 - [RTOS](Rtos.md)

@@ -117,10 +117,11 @@ namespace M10::CompositionTests
         auto expectTask = [&facts](
             M30::Types::ETaskId taskId,
             const std::string& stackTotal,
-            const std::vector<std::string>& queues)
+            const std::vector<std::string>& queues,
+            const std::string& priority = "3")
         {
             const auto& task = facts[static_cast<int>(taskId)];
-            ASSERT_EQ(task.at("priority"), std::vector<std::string>{ "3" });
+            ASSERT_EQ(task.at("priority"), std::vector<std::string>{ priority });
             ASSERT_EQ(task.at("core"), std::vector<std::string>{ "1" });
             ASSERT_EQ(task.at("stackTotal"),
                 std::vector<std::string>{ stackTotal });
@@ -131,15 +132,16 @@ namespace M10::CompositionTests
             M30::Types::ETaskId::ApplicationsTask, "16384",
             { "I2CI,25", "SPII,4" });
         expectTask(
-            M30::Types::ETaskId::DiagnosticsTask, "4096", { "DIAG,64" });
+            M30::Types::ETaskId::DiagnosticsTask, "8192", { "DIAG,64" },
+            "4");
         expectTask(
-            M30::Types::ETaskId::I2cTask, "4096", { "I2CO,100" });
+            M30::Types::ETaskId::I2cTask, "8192", { "I2CO,100" });
         expectTask(
-            M30::Types::ETaskId::LedStripsTask, "4096", { "LED,1000" });
+            M30::Types::ETaskId::LedStripsTask, "8192", { "LED,1000" });
         expectTask(
-            M30::Types::ETaskId::PassiveBuzzerTask, "4096", { "BUZ,10" });
+            M30::Types::ETaskId::PassiveBuzzerTask, "8192", { "BUZ,10" });
         expectTask(
-            M30::Types::ETaskId::SevenSegmentsDisplaysTask, "4096",
+            M30::Types::ETaskId::SevenSegmentsDisplaysTask, "8192",
             { "SEG,100" });
         expectTask(
             M30::Types::ETaskId::SpiTask, "8192", { "SPIO,4" });

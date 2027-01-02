@@ -8,7 +8,7 @@ A 5 V 10 A power adapter will be used (metal cased).
 
 | Item | Avg (mA) | Peak (mA) | Notes / Basis |
 | :--- | ---: | ---: | :--- |
-| LEDs (5x72 + 2x 16x16) — effect cap | 5,200 | 5,200 | Software-limited total across all 872 LEDs |
+| LEDs (5x72 + 2x 16x16) — effect cap | 5,000 | 5,000 | Software-limited total across all 872 LEDs (2000 + 1500 + 1500 mA) |
 | LED quiescent current (872x WS2812B) | 700 | 870 | ~0.8 mA avg / ~1.0 mA worst-case per IC |
 | ESP32-S3 | 100 | 150 | Avg without Wi-Fi; Wi-Fi TX burst peak *1 |
 | ICs (MCP23017, 74AHCT125) | 10 | 20 | Logic + level/bus buffers |
@@ -20,10 +20,10 @@ A 5 V 10 A power adapter will be used (metal cased).
 | 4x HC-SR04 | 30 | 64 | Max 2 active concurrently; trigger burst |
 | 3W 4R speaker (MAX98357A) | 250 | 1,000 | Typical audio/SFX; short bass transient peak |
 | 5x 3mm LEDs | 25 | 50 | 10 mA max each; ~50% duty avg |
-| **Total** | **6,495** | **7,865** | |
+| **Total** | **6,295** | **7,665** | |
 *1 ESP32 WIFI will not be active when led strips are enabled. Otherwise the peak would be 350  mA.
 
-Typically, a cheap 10A supply is advised not to be used above 7A. The peak is about 7.9A, so it is above that limit. A 10A supply works, but the margin is small.
+Typically, a cheap 10A supply is advised not to be used above 7A. The peak is about 7.7A, so it is above that limit. A 10A supply works, but the margin is small.
 
 ## V-ADJ
 

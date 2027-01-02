@@ -20,7 +20,8 @@ namespace M60::Ws28xx
         DeviceDriver(deviceModel, assert, stringUtilities),
         _ws28xxDeviceModel(ws28xxDeviceModel),
         _ws2812Rmt(ws2812Rmt),
-        _grbBuffer(numberOfLeds)
+        _grbBuffer(numberOfLeds),
+        _framePending(false)
     {
         // No actions required.
     }
@@ -30,19 +31,38 @@ namespace M60::Ws28xx
 
     void Ws28xxDeviceDriver::Initialize()
     {
-        _ws2812Rmt.Initialize();
+        _framePending = false;
+        if (!_ws2812Rmt.Initialize())
+        {
+            return;
+        }
         MarkInitialized();
     }
 
     bool Ws28xxDeviceDriver::WriteToLedStrip()
     {
-        if (!_ws28xxDeviceModel.FillGrbBufferToSend(_grbBuffer))
+        if (!IsInitialized())
         {
             return false;
         }
 
-        _ws2812Rmt.Transmit(reinterpret_cast<const uint8_t*>( // NOSONAR ESP32 prefers char*
-            _grbBuffer.data()));
+        if (!_framePending)
+        {
+            if (!_ws28xxDeviceModel.FillGrbBufferToSend(_grbBuffer))
+            {
+                return false;
+            }
+            _framePending = true;
+        }
+
+        if (!_ws2812Rmt.Transmit(
+                reinterpret_cast<const uint8_t*>( // NOSONAR ESP32 prefers char*
+                    _grbBuffer.data())))
+        {
+            return false;
+        }
+
+        _framePending = false;
         return true;
     }
 

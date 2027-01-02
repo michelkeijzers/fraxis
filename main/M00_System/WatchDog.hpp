@@ -6,10 +6,12 @@
 #pragma once
 
 #include "../M30_Messages/Types.hpp"
+#include "../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <chrono>
+#include <functional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -44,7 +46,11 @@ namespace M00
     class WatchDog
     {
     public:
-        using RecoveryAction = void (*)(M30::Types::ETaskId);
+        using RecoveryAction = std::function<void(M30::Types::ETaskId)>;
+
+        using RestartAction = std::function<void(M30::Types::ETaskId)>;
+
+        static constexpr uint8_t RESTART_AFTER_MISSES = 3;
 
         const static std::chrono::microseconds APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US;
     
@@ -85,7 +91,8 @@ namespace M00
             M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
             M90::Time::ITimeUtilities& timeUtilities,
             M90::Assert::IAssert& assert,
-            RecoveryAction recoveryAction = nullptr);
+            RecoveryAction recoveryAction = nullptr,
+            RestartAction restartAction = nullptr);
 
         WatchDog(
             const WatchDog&) = delete;
@@ -164,6 +171,7 @@ namespace M00
         void ReportTimeout(
             M30::Types::ETaskId taskId,
             std::chrono::microseconds currentTime,
+            uint8_t missCount,
             const char* message);
 
         DiagnosticsManager& _diagnosticsManager;   
@@ -175,6 +183,8 @@ namespace M00
         M90::Assert::IAssert& _assert;
 
         RecoveryAction _recoveryAction;
+
+        RestartAction _restartAction;
 
         std::chrono::microseconds _lastApplicationsTaskHeartBeatTimeStamp;
     
@@ -198,7 +208,9 @@ namespace M00
             static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u>
             _lastQueueDataTimeStamps;
 
-        std::string _lastApplicationName;
+        std::array<char,
+            M30::Diagnostics::DiagnosticsQueue::MAX_APP_NAME_LENGTH>
+            _lastApplicationName{};
 
         M30::Types::EApplicationState _lastApplicationState;
 
@@ -208,19 +220,10 @@ namespace M00
 
         bool _hasApplicationData;
 
-        bool _applicationsTaskTimeoutReported;
+        std::array<uint8_t, MAX_TASK_INFO_COUNT> _consecutiveMissCounts{};
 
-        bool _diagnosticsTaskTimeoutReported;
-
-        bool _i2cTaskTimeoutReported;
-
-        bool _ledStripsTaskTimeoutReported;
-
-        bool _passiveBuzzerTaskTimeoutReported;
-
-        bool _sevenSegmentsDisplaysTaskTimeoutReported;
-
-        bool _spiTaskTimeoutReported;
+        std::array<std::chrono::microseconds, MAX_TASK_INFO_COUNT>
+            _lastTimeoutTimeStamps{};
 
         std::array<RegisteredTaskInfo, MAX_TASK_INFO_COUNT> _registeredTaskInfos{};
 

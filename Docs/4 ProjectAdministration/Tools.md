@@ -131,12 +131,32 @@ GIT
 Gitlens
 
 UNIT TESTING
-To be installed in Visual Studio only.
-Implement in M75_UnitTests
-Uses Google Test and GMock.
-Shared mocks
-dedicated mocks
-OpenCppCoverage
+
+Host unit tests are in `UnitTests` and `Simulator/UnitTests`. They run on Linux and Windows.
+
+- `fraxis_unit_tests`: dependency-free host tests with the test framework in `UnitTests/TestFramework.hpp`.
+- `fraxis_esp_nvs_tests`: host tests for the ESP NVS implementation, compiled against fake ESP-IDF headers in `UnitTests/FakeEspIdf`.
+- `fraxis_simulator_tests`: GoogleTest tests from `Simulator/UnitTests`, enabled with `FRAXIS_BUILD_SIMULATOR_TESTS=ON`.
+
+Run the default host tests (includes `fraxis_unit_tests` and `fraxis_esp_nvs_tests`):
+
+```
+cmake -S UnitTests -B UnitTests/build -DCMAKE_BUILD_TYPE=Release
+cmake --build UnitTests/build --parallel
+ctest --test-dir UnitTests/build --output-on-failure
+```
+
+Run the simulator tests on Linux (requires GoogleTest, for example `libgtest-dev`):
+
+```
+cmake -S UnitTests -B UnitTests/build-simulator -DCMAKE_BUILD_TYPE=Debug -DFRAXIS_BUILD_SIMULATOR_TESTS=ON
+cmake --build UnitTests/build-simulator --parallel
+ctest --test-dir UnitTests/build-simulator --output-on-failure
+```
+
+Test doubles are shared in `UnitTests/Mocks.hpp` and `Simulator/UnitTests/M90_Utilities/TestDoubles.hpp`. Device driver tests use mocks for the I2C service, RMT service and NVS service. They cover I2C timeout and missing device, RMT timeout and NVS read/write failure. Programmer-error asserts are tested with death tests in `Simulator/UnitTests/M90_Utilities/Assert/AssertTests.cpp`.
+
+OpenCppCoverage and Visual Studio coverage tools can be used for local coverage runs.
 
 
 ## See also

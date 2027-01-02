@@ -7,6 +7,7 @@
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M80_Services/GpioService/GpioService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../M90_Utilities/Log/ILog.hpp"
 
 namespace M60::SevenSegmentsDisplays
 {
@@ -17,13 +18,19 @@ namespace M60::SevenSegmentsDisplays
         uint8_t clockPin,
         M80::GpioService::IGpioService& gpioService,
         M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
+        M90::String::IStringUtilities& stringUtilities,
+        M90::Log::ILog* log)
     :
         DeviceDriver(deviceModel, assert, stringUtilities),
         _tm1637DeviceModel(tm1637DeviceModel),
         _dataPin(dataPin),
         _clockPin(clockPin),
-        _gpioService(gpioService)
+        _gpioService(gpioService),
+        _log(log),
+        _available(false),
+        _errorLogged(false),
+        _writeFailed(false),
+        _retryCount(0)
     {
         assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(clockPin), "Clock pin");
         assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(dataPin), "Data pin");
@@ -32,20 +39,55 @@ namespace M60::SevenSegmentsDisplays
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Tm1637DeviceDriver::~Tm1637DeviceDriver() = default;
 
+    void Tm1637DeviceDriver::MarkUnavailable()
+    {
+        _available = false;
+        _retryCount = 0;
+        if (!_errorLogged && (_log != nullptr))
+        {
+            _log->Text(
+                M30::Types::ETaskId::I2cTask,
+                "TM1637 unavailable",
+                M30::Types::ELogLevel::Error);
+            _errorLogged = true;
+        }
+    }
+
     void Tm1637DeviceDriver::Initialize()
     {
-        using enum M30::Types::ETaskId;
-        GetAssert().Equals(
-            I2cTask, GetGpio().ConfigAsOutput(_clockPin), ESP_OK, "Clock pin config");
-        GetAssert().Equals(
-            I2cTask, GetGpio().ConfigAsOutput(_dataPin), ESP_OK, "Data pin config");
+        _writeFailed = false;
+        if (GetGpio().ConfigAsOutput(_clockPin) != ESP_OK)
+        {
+            _writeFailed = true;
+        }
+        if (GetGpio().ConfigAsOutput(_dataPin) != ESP_OK)
+        {
+            _writeFailed = true;
+        }
 
-        GetAssert().Equals(
-            I2cTask, GetGpio().SetLevel(_clockPin, true), ESP_OK, "Clock pin set level");
-        GetAssert().Equals(
-            I2cTask, GetGpio().SetLevel(_dataPin, true), ESP_OK, "Data pin set level");
+        SetPin(_clockPin, true);
+        SetPin(_dataPin, true);
+
+        if (_writeFailed)
+        {
+            MarkUnavailable();
+            return;
+        }
 
         MarkInitialized();
+        _available = true;
+        _errorLogged = false;
+        _retryCount = 0;
+    }
+
+    void Tm1637DeviceDriver::SetPin(
+        uint8_t pin,
+        bool level)
+    {
+        if (!_writeFailed && (GetGpio().SetLevel(pin, level) != ESP_OK))
+        {
+            _writeFailed = true;
+        }
     }
 
     M80::GpioService::IGpioService& Tm1637DeviceDriver::GetGpio()
@@ -55,9 +97,21 @@ namespace M60::SevenSegmentsDisplays
 
     void Tm1637DeviceDriver::SendToDisplay()
     {
+        constexpr uint8_t RETRY_UPDATE_INTERVAL = 10;
+        if (!_available || !IsInitialized())
+        {
+            if (++_retryCount >= RETRY_UPDATE_INTERVAL)
+            {
+                _retryCount = 0;
+                Initialize();
+            }
+            return;
+        }
+
         auto& tm1637DeviceModel = 
             static_cast<M50::SevenSegmentsDisplays::ITm1637DeviceModel&>(_tm1637DeviceModel);
 
+        _writeFailed = false;
         Start();
         WriteByte(0x40);
         Stop();
@@ -85,29 +139,22 @@ namespace M60::SevenSegmentsDisplays
         }
         Stop();
 
+        if (_writeFailed)
+        {
+            MarkUnavailable();
+            return;
+        }
+
         tm1637DeviceModel.ClearDirty();
     }
 
     void Tm1637DeviceDriver::Start()
     {
-        using enum M30::Types::ETaskId;
-        GetAssert().Equals(
-            I2cTask,
-            GetGpio().SetLevel(_dataPin, true),
-            ESP_OK,
-            "Clock pin set level high");
-        GetAssert().Equals(
-            I2cTask,
-            GetGpio().SetLevel(_clockPin, true),
-            ESP_OK,
-            "Clock pin set level");
+        SetPin(_dataPin, true);
+        SetPin(_clockPin, true);
         GetGpio().DelayUs(3);
 
-        GetAssert().Equals(
-            I2cTask,
-            GetGpio().SetLevel(_dataPin, false),
-            ESP_OK,
-            "Data pin set level low");
+        SetPin(_dataPin, false);
         GetGpio().DelayUs(3);
     }
 
@@ -117,59 +164,29 @@ namespace M60::SevenSegmentsDisplays
         // Send 8 bits, LSB first
         for (int index = 0; index < 8; index++)
         {
-            GetAssert().Equals(
-                M30::Types::ETaskId::I2cTask,
-                GetGpio().SetLevel(_clockPin, false),
-                ESP_OK,
-                "Clock pin set level low");
+            SetPin(_clockPin, false);
             GetGpio().DelayUs(3);
 
-            GetAssert().Equals(
-                M30::Types::ETaskId::I2cTask, GetGpio().SetLevel(
-                    _dataPin, (data >> index)&  0x01),  // NOSONAR: ESP32 expects uint8_t
-                ESP_OK,
-                "Data pin set level");
+            SetPin(_dataPin, (data >> index) & 0x01);
             GetGpio().DelayUs(3);
 
-            GetAssert().Equals(
-                M30::Types::ETaskId::I2cTask,
-                GetGpio().SetLevel(_clockPin, true),
-                ESP_OK,
-                "Clock pin set level high");
+            SetPin(_clockPin, true);
             GetGpio().DelayUs(3);
         }
     }
 
     void Tm1637DeviceDriver::Stop()
     {
-        using enum M30::Types::ETaskId;
-
-        GetAssert().Equals(
-            I2cTask,
-            GetGpio().SetLevel(_clockPin, false),
-            ESP_OK,
-            "Clock pin set level low");
+        SetPin(_clockPin, false);
         GetGpio().DelayUs(3);
 
-        GetAssert().Equals(
-            I2cTask,
-            GetGpio().SetLevel(_dataPin, false),
-            ESP_OK,
-            "Data pin set level low");
+        SetPin(_dataPin, false);
         GetGpio().DelayUs(3);
 
-        GetAssert().Equals(
-            I2cTask,
-            GetGpio().SetLevel(_clockPin, true),
-            ESP_OK,
-            "Clock pin set level high");
+        SetPin(_clockPin, true);
         GetGpio().DelayUs(3);
 
-        GetAssert().Equals(
-            I2cTask,
-            GetGpio().SetLevel(_dataPin, true),
-            ESP_OK,
-            "Data pin set level high");
+        SetPin(_dataPin, true);
         GetGpio().DelayUs(3);
     }
 }

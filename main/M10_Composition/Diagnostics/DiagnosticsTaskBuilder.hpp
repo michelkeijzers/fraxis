@@ -60,7 +60,8 @@ namespace M10::Diagnostics
             M90::String::IStringUtilities& stringUtilities,
             M90::Time::ITimeUtilities& timeUtilities,
             M80::UartService::IUartService& uart,
-            M00::WatchDog::RecoveryAction recoveryAction);
+            M00::WatchDog::RecoveryAction recoveryAction,
+            M00::WatchDog::RestartAction restartAction = nullptr);
 
     private:
         void CreateTask(

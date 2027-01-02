@@ -5,6 +5,8 @@
 
 #include "I2cDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
+#include "../../M90_Utilities/Log/ILog.hpp"
+#include "../../M90_Utilities/Retry/Retry.hpp"
 #include "../../M80_Services/I2cService/I2cService.hpp"
 
 #ifdef ESP_PLATFORM
@@ -15,20 +17,29 @@
 
 namespace M60::I2c
 {
+    namespace
+    {
+        constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 3;
+        constexpr uint32_t TRANSFER_TIMEOUT_MS = 20;
+    }
+
     I2cDeviceDriver::I2cDeviceDriver(
         uint8_t port,
         uint8_t sdaPin,
         uint8_t sclPin,
         uint32_t frequency,
         M80::I2cService::II2cService& i2cService,
-        M90::Assert::IAssert& assert)
-    : 
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog* log)
+    :
         _port(port),
         _sdaPin(sdaPin),
         _sclPin(sclPin),
         _frequency(frequency),
         _i2cService(i2cService),
-        _assert(assert)
+        _assert(assert),
+        _log(log),
+        _initialized(false)
     {
         AssertValidPort(port);
         _assert.IsTrue(
@@ -51,261 +62,387 @@ namespace M60::I2c
             "i2c Port should be I2C_NUM_0 or I2C_NUM_1");
     }
 
-    void I2cDeviceDriver::Initialize()
+    void I2cDeviceDriver::HandleFailure(
+        int error)
     {
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().ParamConfig(_port, _sdaPin, _sclPin, _frequency),
-            ESP_OK,
-            "Failed to param config");
+        if (error != ESP_ERR_TIMEOUT)
+        {
+            return;
+        }
 
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().DriverInstall(_port),
-            ESP_OK,
-            "Failed to install I2C driver");
-        MarkInitialized();
+        const esp_err_t recovery = GetI2c().RecoverBus(_port);
+        if ((recovery != ESP_OK) && (_log != nullptr))
+        {
+            _log->Text(
+                M30::Types::ETaskId::I2cTask,
+                "I2C bus recovery failed",
+                M30::Types::ELogLevel::Error);
+        }
     }
 
-    void I2cDeviceDriver::Write(
+    bool I2cDeviceDriver::IsInitialized() const
+    {
+        return _initialized;
+    }
+
+    bool I2cDeviceDriver::Initialize()
+    {
+        const esp_err_t configResult =
+            GetI2c().ParamConfig(_port, _sdaPin, _sclPin, _frequency);
+        if (configResult != ESP_OK)
+        {
+            if (_log != nullptr)
+            {
+                _log->Text(
+                    M30::Types::ETaskId::I2cTask,
+                    "Failed to param config",
+                    M30::Types::ELogLevel::Error);
+            }
+            return false;
+        }
+
+        const esp_err_t installResult = GetI2c().DriverInstall(_port);
+        if (installResult != ESP_OK)
+        {
+            if (_log != nullptr)
+            {
+                _log->Text(
+                    M30::Types::ETaskId::I2cTask,
+                    "Failed to install I2C driver",
+                    M30::Types::ELogLevel::Error);
+            }
+            return false;
+        }
+
+        _initialized = true;
+        return true;
+    }
+
+    bool I2cDeviceDriver::Write(
         uint8_t deviceAddress,
         const uint8_t* data,
         size_t length)
     {
-        _assert.IsTrue(
-            M30::Types::ETaskId::I2cTask, IsInitialized());
-        _assert.Equals(
+        if (!IsInitialized())
+        {
+            return false;
+        }
+
+        esp_err_t lastError = ESP_OK;
+        const bool success = M90::Retry::Run(
+            _log,
             M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteToDevice(
-                _port, deviceAddress, data, length, 1000),
-            ESP_OK,
-            "Failed to write to device");
+            "Failed to write to device",
+            MAX_TRANSFER_ATTEMPTS,
+            [&](uint8_t)
+            {
+                lastError = GetI2c().MasterWriteToDevice(
+                    _port, deviceAddress, data, length, TRANSFER_TIMEOUT_MS);
+                return lastError == ESP_OK;
+            });
+
+        if (!success)
+        {
+            HandleFailure(lastError);
+        }
+        return success;
     }
 
-    void I2cDeviceDriver::Read(
+    bool I2cDeviceDriver::Read(
         uint8_t deviceAddress,
         uint8_t* data,
         size_t length)
     {
-        _assert.IsTrue(
-            M30::Types::ETaskId::I2cTask, IsInitialized());
-        _assert.Equals(
+        if (!IsInitialized())
+        {
+            return false;
+        }
+
+        esp_err_t lastError = ESP_OK;
+        const bool success = M90::Retry::Run(
+            _log,
             M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterReadFromDevice(_port, deviceAddress, data, length, 1000),
-            ESP_OK,
-            "Failed to read from device");
+            "Failed to read from device",
+            MAX_TRANSFER_ATTEMPTS,
+            [&](uint8_t)
+            {
+                lastError = GetI2c().MasterReadFromDevice(
+                    _port, deviceAddress, data, length, TRANSFER_TIMEOUT_MS);
+                return lastError == ESP_OK;
+            });
+
+        if (!success)
+        {
+            HandleFailure(lastError);
+        }
+        return success;
     }
 
-    uint8_t I2cDeviceDriver::ReadRegister(
+    bool I2cDeviceDriver::ReadRegister(
         uint8_t deviceAddress,
-        uint8_t registerAddress)
+        uint8_t registerAddress,
+        uint8_t& data)
     {
-        _assert.IsTrue(
-            M30::Types::ETaskId::I2cTask, IsInitialized());
+        if (!IsInitialized())
+        {
+            return false;
+        }
 
         uint8_t value = 0;
-        void* cmd = GetI2c().CmdLinkCreate();
-        _assert.IsNotNullptr(
-            M30::Types::ETaskId::I2cTask, cmd, "CmdLinkCreate");
+        esp_err_t lastError = ESP_OK;
+        const bool success = M90::Retry::Run(
+            _log,
+            M30::Types::ETaskId::I2cTask,
+            "Failed to read register",
+            MAX_TRANSFER_ATTEMPTS,
+            [&](uint8_t)
+            {
+                void* cmd = GetI2c().CmdLinkCreate();
+                if (cmd == nullptr)
+                {
+                    lastError = ESP_ERR_NO_MEM;
+                    return false;
+                }
 
-        // Write register address
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStart(cmd),
-            ESP_OK,
-            "Failed master start");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteDeviceAddress(cmd, deviceAddress),
-            ESP_OK,
-            "Failed to write device address");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteRegisterAddress(cmd, registerAddress),
-            ESP_OK,
-            "Failed to write register address");
+                esp_err_t result = GetI2c().MasterStart(cmd);
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteDeviceAddress(
+                        cmd, deviceAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteRegisterAddress(
+                        cmd, registerAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterStart(cmd);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteDeviceAddress(
+                        cmd, deviceAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterReadByte(cmd, &value);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterStop(cmd);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterCmdBegin(
+                        _port, cmd, TRANSFER_TIMEOUT_MS);
+                }
+                GetI2c().CmdLinkDelete(cmd);
+                lastError = result;
+                return result == ESP_OK;
+            });
 
-        // Read one byte
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStart(cmd),
-            ESP_OK,
-            "Failed master start 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteDeviceAddress(cmd, deviceAddress),
-            ESP_OK,
-            "Failed to write device address 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterReadByte(cmd,& value),
-            ESP_OK,
-            "Failed to read value");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStop(cmd),
-            ESP_OK,
-            "Failed master stop");
+        if (!success)
+        {
+            HandleFailure(lastError);
+            return false;
+        }
 
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterCmdBegin(_port, cmd, 10),
-            ESP_OK,
-            "Failed to master cmd begin");
-        GetI2c().CmdLinkDelete(cmd);
-
-        return value;
+        data = value;
+        return true;
     }
 
-    void I2cDeviceDriver::ReadRegister(
+    bool I2cDeviceDriver::ReadRegister(
         uint8_t deviceAddress,
         uint8_t registerAddress,
         uint8_t* data,
         size_t length)
     {
-        _assert.IsTrue(
-            M30::Types::ETaskId::I2cTask, IsInitialized());
+        if (!IsInitialized())
+        {
+            return false;
+        }
 
-        void* cmd = GetI2c().CmdLinkCreate();
-        _assert.IsNotNullptr(
-            M30::Types::ETaskId::I2cTask, cmd, "CmdLinkCreate");
+        esp_err_t lastError = ESP_OK;
+        const bool success = M90::Retry::Run(
+            _log,
+            M30::Types::ETaskId::I2cTask,
+            "Failed to read register",
+            MAX_TRANSFER_ATTEMPTS,
+            [&](uint8_t)
+            {
+                void* cmd = GetI2c().CmdLinkCreate();
+                if (cmd == nullptr)
+                {
+                    lastError = ESP_ERR_NO_MEM;
+                    return false;
+                }
 
-        // Write register address
-        _assert.Equals(M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStart(cmd),
-            ESP_OK,
-            "Failed master start");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteDeviceAddress(cmd, deviceAddress),
-            ESP_OK,
-            "Failed to write device address");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteRegisterAddress(cmd, registerAddress),
-            ESP_OK,
-            "Failed to write register address");
+                esp_err_t result = GetI2c().MasterStart(cmd);
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteDeviceAddress(
+                        cmd, deviceAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteRegisterAddress(
+                        cmd, registerAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterStart(cmd);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteDeviceAddress(
+                        cmd, deviceAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterRead(cmd, data, length);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterStop(cmd);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterCmdBegin(
+                        _port, cmd, TRANSFER_TIMEOUT_MS);
+                }
+                GetI2c().CmdLinkDelete(cmd);
+                lastError = result;
+                return result == ESP_OK;
+            });
 
-        // Read data
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStart(cmd),
-            ESP_OK,
-            "Failed master start 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteDeviceAddress(cmd, deviceAddress),
-            ESP_OK,
-            "Failed to write device address 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterRead(cmd, data, length),
-            ESP_OK,
-            "Failed to read value");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStop(cmd),
-            ESP_OK,
-            "Failed master stop");
-
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterCmdBegin(_port, cmd, 10),
-            ESP_OK,
-            "Failed to master cmd begin");
-        GetI2c().CmdLinkDelete(cmd);
+        if (!success)
+        {
+            HandleFailure(lastError);
+        }
+        return success;
     }
 
-    void I2cDeviceDriver::WriteRegister(
+    bool I2cDeviceDriver::WriteRegister(
         uint8_t deviceAddress,
         uint8_t registerAddress,
-        uint8_t value)
+        uint8_t data)
     {
-        _assert.IsTrue(
-            M30::Types::ETaskId::I2cTask, IsInitialized());
+        if (!IsInitialized())
+        {
+            return false;
+        }
 
-        void* cmd = GetI2c().CmdLinkCreate();
-        _assert.IsNotNullptr(
-            M30::Types::ETaskId::I2cTask, cmd, "CmdLinkCreate");
+        esp_err_t lastError = ESP_OK;
+        const bool success = M90::Retry::Run(
+            _log,
+            M30::Types::ETaskId::I2cTask,
+            "Failed to write register",
+            MAX_TRANSFER_ATTEMPTS,
+            [&](uint8_t)
+            {
+                void* cmd = GetI2c().CmdLinkCreate();
+                if (cmd == nullptr)
+                {
+                    lastError = ESP_ERR_NO_MEM;
+                    return false;
+                }
 
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStart(cmd),
-            ESP_OK,
-            "Failed master start 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteDeviceAddress(cmd, deviceAddress),
-            ESP_OK,
-            "Failed to write device address 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteRegisterAddress(cmd, registerAddress),
-            ESP_OK,
-            "Failed to write register address 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteByte(cmd, value),
-            ESP_OK,
-            "Failed to write value");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStop(cmd),
-            ESP_OK,
-            "Failed master stop");
+                esp_err_t result = GetI2c().MasterStart(cmd);
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteDeviceAddress(
+                        cmd, deviceAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteRegisterAddress(
+                        cmd, registerAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteByte(cmd, data);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterStop(cmd);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterCmdBegin(
+                        _port, cmd, TRANSFER_TIMEOUT_MS);
+                }
+                GetI2c().CmdLinkDelete(cmd);
+                lastError = result;
+                return result == ESP_OK;
+            });
 
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterCmdBegin(_port, cmd, 10),
-            ESP_OK,
-            "Failed to master cmd begin");
-        GetI2c().CmdLinkDelete(cmd);
+        if (!success)
+        {
+            HandleFailure(lastError);
+        }
+        return success;
     }
 
-    void I2cDeviceDriver::WriteRegister(
+    bool I2cDeviceDriver::WriteRegister(
         uint8_t deviceAddress,
         uint8_t registerAddress,
         const uint8_t* data,
         size_t length)
     {
-        _assert.IsTrue(
-            M30::Types::ETaskId::I2cTask, IsInitialized());
+        if (!IsInitialized())
+        {
+            return false;
+        }
 
-        void* cmd = GetI2c().CmdLinkCreate();
-        _assert.IsNotNullptr(
-            M30::Types::ETaskId::I2cTask, cmd, "CmdLinkCreate");
+        esp_err_t lastError = ESP_OK;
+        const bool success = M90::Retry::Run(
+            _log,
+            M30::Types::ETaskId::I2cTask,
+            "Failed to write register",
+            MAX_TRANSFER_ATTEMPTS,
+            [&](uint8_t)
+            {
+                void* cmd = GetI2c().CmdLinkCreate();
+                if (cmd == nullptr)
+                {
+                    lastError = ESP_ERR_NO_MEM;
+                    return false;
+                }
 
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStart(cmd),
-            ESP_OK,
-            "Failed master start 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteDeviceAddress(cmd, deviceAddress),
-            ESP_OK,
-            "Failed to write device address 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWriteRegisterAddress(cmd, registerAddress),
-            ESP_OK,
-            "Failed to write register address 2");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterWrite(cmd, data, length),
-            ESP_OK,
-            "Failed to write");
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterStop(cmd),
-            ESP_OK,
-            "Failed master stop");
+                esp_err_t result = GetI2c().MasterStart(cmd);
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteDeviceAddress(
+                        cmd, deviceAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWriteRegisterAddress(
+                        cmd, registerAddress);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterWrite(cmd, data, length);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterStop(cmd);
+                }
+                if (result == ESP_OK)
+                {
+                    result = GetI2c().MasterCmdBegin(
+                        _port, cmd, TRANSFER_TIMEOUT_MS);
+                }
+                GetI2c().CmdLinkDelete(cmd);
+                lastError = result;
+                return result == ESP_OK;
+            });
 
-        _assert.Equals(
-            M30::Types::ETaskId::I2cTask,
-            GetI2c().MasterCmdBegin(_port, cmd, 50),
-            ESP_OK,
-            "Failed to master cmd begin");
-        GetI2c().CmdLinkDelete(cmd);
+        if (!success)
+        {
+            HandleFailure(lastError);
+        }
+        return success;
     }
 }

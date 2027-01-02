@@ -130,6 +130,22 @@ namespace M60::Ws28xxTests
     } rmt_symbol_word_t;
 #endif
 
+    TEST_F(Ws2812RmtTest, FailedInitializeDoesNotAssertOrDeleteMissingResources)
+    {
+        M90::UnitTests::TestLog log;
+        mockRmt.NewTxChannelResult = ESP_FAIL;
+        {
+            M60::Ws28xx::Ws2812Rmt ledStrip(
+                assertion, 4, 2, 8, mockRmt, &log);
+            EXPECT_FALSE(ledStrip.Initialize());
+        }
+
+        EXPECT_EQ(mockRmt.DelEncoderCallCount, 0U);
+        EXPECT_EQ(mockRmt.DelChannelCallCount, 0U);
+        EXPECT_EQ(log.lastText, "Failed to create RMT channel");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+    }
+
     TEST_F(Ws2812RmtTest, Transmit_StartsEncodedSymbolsWithoutWaiting)
     {
         M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, 2, mockRmt);
@@ -155,5 +171,55 @@ namespace M60::Ws28xxTests
         EXPECT_EQ(mockRmt.TxWaitAllDoneCallCount, 1U);
         EXPECT_EQ(mockRmt.LastChannel, 2U);
         EXPECT_EQ(mockRmt.LastWaitTimeoutMs, 100U);
+    }
+
+    TEST_F(Ws2812RmtTest, TransmitBeforeInitializeLogsAndReturnsFalse)
+    {
+        M90::UnitTests::TestLog log;
+        M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, 2, mockRmt, &log);
+        uint8_t grbData[6] = {};
+
+        EXPECT_FALSE(ledStrip.Transmit(grbData));
+        EXPECT_EQ(mockRmt.TransmitCallCount, 0U);
+        EXPECT_EQ(log.lastText, "RMT channel not initialized");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+    }
+
+    TEST_F(Ws2812RmtTest, FailedTransmitLogsAndRetrySucceeds)
+    {
+        M90::UnitTests::TestLog log;
+        M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, 2, mockRmt, &log);
+        ledStrip.Initialize();
+        uint8_t grbData[6] = {};
+        mockRmt.TransmitResult = ESP_FAIL;
+
+        EXPECT_FALSE(ledStrip.Transmit(grbData));
+        EXPECT_EQ(mockRmt.TransmitCallCount, 1U);
+        EXPECT_EQ(log.lastText, "Failed to transmit RMT symbols");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+
+        mockRmt.TransmitResult = ESP_OK;
+        EXPECT_TRUE(ledStrip.Transmit(grbData));
+        EXPECT_EQ(mockRmt.TransmitCallCount, 2U);
+    }
+
+    TEST_F(Ws2812RmtTest, WaitUntilDoneTimeoutLogsAndRetrySucceeds)
+    {
+        M90::UnitTests::TestLog log;
+        M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, 2, mockRmt, &log);
+        ledStrip.Initialize();
+        uint8_t grbData[6] = {};
+        EXPECT_TRUE(ledStrip.Transmit(grbData));
+        mockRmt.TxWaitAllDoneResult = ESP_FAIL;
+
+        EXPECT_FALSE(ledStrip.WaitUntilDone());
+        EXPECT_EQ(mockRmt.TxWaitAllDoneCallCount, 1U);
+        EXPECT_EQ(mockRmt.LastWaitTimeoutMs, 100U);
+        EXPECT_EQ(log.lastText, "Failed to wait for RMT transmission");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+
+        mockRmt.TxWaitAllDoneResult = ESP_OK;
+        EXPECT_TRUE(ledStrip.WaitUntilDone());
+        EXPECT_EQ(mockRmt.TxWaitAllDoneCallCount, 2U);
     }
 }

@@ -121,13 +121,13 @@ namespace M60::I2cTests
                 return *static_cast<M80::I2cService::II2cService*>(nullptr);
             }
 
-            void Initialize() override {}
-            void Read(uint8_t, uint8_t*, size_t) override {}
-            void Write(uint8_t, const uint8_t*, size_t) override {}
-            uint8_t ReadRegister(uint8_t, uint8_t) override { return 0; }
-            void ReadRegister(uint8_t, uint8_t, uint8_t*, size_t) override {}
-            void WriteRegister(uint8_t, uint8_t, uint8_t) override {}
-            void WriteRegister(uint8_t, uint8_t, const uint8_t*, size_t) override {}
+            bool Initialize() override { return true; }
+            bool Read(uint8_t, uint8_t*, size_t) override { return false; }
+            bool Write(uint8_t, const uint8_t*, size_t) override { return false; }
+            bool ReadRegister(uint8_t, uint8_t, uint8_t&) override { return false; }
+            bool ReadRegister(uint8_t, uint8_t, uint8_t*, size_t) override { return false; }
+            bool WriteRegister(uint8_t, uint8_t, uint8_t) override { return false; }
+            bool WriteRegister(uint8_t, uint8_t, const uint8_t*, size_t) override { return false; }
         };
 
         class TestLcd2004DeviceDriver final : public M60::I2c::ILcd2004DeviceDriver

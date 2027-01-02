@@ -18,6 +18,11 @@ namespace M90::Assert
     class IAssert;
 }
 
+namespace M90::Log
+{
+    class ILog;
+}
+
 namespace M60::Ws28xx
 {
     class Ws2812Rmt : public IWs2812Rmt
@@ -28,28 +33,29 @@ namespace M60::Ws28xx
             uint8_t pin,
             uint8_t rmtChannel,
             uint16_t led_count,
-            M80::RmtService::IRmtService& rmtService);
+            M80::RmtService::IRmtService& rmtService,
+            M90::Log::ILog* log = nullptr);
 
         Ws2812Rmt(
-            const Ws2812Rmt&) = default;
+            const Ws2812Rmt&) = delete;
         
         Ws2812Rmt& operator=(
-            const Ws2812Rmt&) = default;
+            const Ws2812Rmt&) = delete;
         
         Ws2812Rmt(
-            Ws2812Rmt&&) = default;
+            Ws2812Rmt&&) = delete;
         
         Ws2812Rmt& operator=(
-            Ws2812Rmt&&) = default;
+            Ws2812Rmt&&) = delete;
 
-        ~Ws2812Rmt();
+        ~Ws2812Rmt() override;
 
-        void Initialize() override;
+        bool Initialize() override;
 
-        void Transmit(
+        bool Transmit(
             const uint8_t* grb_data) override;
 
-        void WaitUntilDone() override;
+        bool WaitUntilDone() override;
 
     private:
         using rmt_symbol_word_t = struct {
@@ -58,6 +64,9 @@ namespace M60::Ws28xx
             uint32_t duration1 : 15;
             uint32_t level1 : 1;
         };
+
+        void LogError(
+            const char* message);
 
         M90::Assert::IAssert& _assert;
 
@@ -68,7 +77,17 @@ namespace M60::Ws28xx
         uint16_t _led_count;
         
         M80::RmtService::IRmtService& _rmtService;
-        
+
+        M90::Log::ILog* _log;
+
         std::vector<rmt_symbol_word_t> _symbol_buffer;
+
+        bool _channelCreated;
+
+        bool _channelEnabled;
+
+        bool _encoderCreated;
+
+        bool _errorLogged;
     };
 }

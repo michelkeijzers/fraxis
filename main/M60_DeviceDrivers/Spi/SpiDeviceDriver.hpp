@@ -5,7 +5,6 @@
 
 #pragma once
 
-#include "../../M90_Utilities/Initializable/Initializable.hpp"
 #include "ISpiDeviceDriver.hpp"
 #include "../DeviceDriver.hpp"
 #include <cstdint>
@@ -15,11 +14,16 @@ namespace M90::Assert
     class IAssert;
 }
 
+namespace M90::Log
+{
+    class ILog;
+}
+
 namespace M60::SpiService
 {
     /// @brief SPI device driver.
     /// @remark This class not inheriting from DeviceDriver because it does not have a device model.
-    class SpiDeviceDriver : public ISpiDeviceDriver, public M90::Initializable::Initializable
+    class SpiDeviceDriver : public ISpiDeviceDriver
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -31,7 +35,8 @@ namespace M60::SpiService
             uint8_t csPin,
             uint32_t frequency,
             M80::SpiService::ISpiService& spiService,
-            M90::Assert::IAssert& assert);
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog* log = nullptr);
 
         SpiDeviceDriver(
             const SpiDeviceDriver&) = delete;
@@ -50,7 +55,9 @@ namespace M60::SpiService
 
         M80::SpiService::ISpiService& GetSpi() override;
         
-        void Initialize() override;
+        bool Initialize() override;
+
+        [[nodiscard]] bool IsInitialized() const override;
 
     private:
         void AssertValidPort(
@@ -71,5 +78,11 @@ namespace M60::SpiService
         M80::SpiService::ISpiService& _spiService;
 
         M90::Assert::IAssert& _assert;
+
+        M90::Log::ILog* _log;
+
+        bool _errorLogged;
+
+        bool _initialized;
     };
 }

@@ -238,7 +238,7 @@ namespace M20::NvsTests
         EXPECT_TRUE(sevenSegmentsMessages.sent.empty());
         EXPECT_TRUE(ledStripsMessages.sent.empty());
         EXPECT_EQ(log.logLevels, 0U);
-        EXPECT_TRUE(assertion.lastEqualsPassed);
+        EXPECT_EQ(assertion.equalsCalls, 0);
     }
 
     TEST_F(NvsSettingsTest, ResetSystemSettingsRestoresDefaultsAndKeepsOtherValues)
@@ -296,7 +296,7 @@ namespace M20::NvsTests
         EXPECT_EQ(nvs.writeUint8Calls, 0);
         EXPECT_EQ(nvs.writeUint16Calls, 0);
         EXPECT_EQ(nvs.commitAndCloseCalls, 1);
-        EXPECT_TRUE(assertion.lastEqualsPassed);
+        EXPECT_EQ(assertion.equalsCalls, 0);
     }
 
     TEST_F(NvsSettingsTest, SyncWritesChangedSettings)
@@ -406,6 +406,95 @@ namespace M20::NvsTests
                 NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY],
             0);
         EXPECT_EQ(nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY], 0);
-        EXPECT_TRUE(assertion.lastEqualsPassed);
+        EXPECT_EQ(assertion.equalsCalls, 0);
+    }
+
+    TEST_F(NvsSettingsTest, ReadLogsReadErrorsAndUsesDefaults)
+    {
+        using NvsSettings = M20::Nvs::NvsSettings;
+        nvs.readError = ESP_FAIL;
+
+        settings.Read();
+
+        EXPECT_EQ(nvs.currentNamespace, NvsSettings::NAMESPACE);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(nvs.writeUint8Calls, 9);
+        EXPECT_EQ(nvs.writeUint16Calls, 1);
+        EXPECT_EQ(nvs.writeUint32Calls, 1);
+        EXPECT_EQ(log.lastText, "Failed to read last selected tag index.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+        EXPECT_EQ(settings.GetLedStripsBrightness(),
+            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+        EXPECT_EQ(settings.GetLastSelectedTagIndex(), 0);
+    }
+
+    TEST_F(NvsSettingsTest, ReadLogsWriteErrorsWhenDefaultsCannotBeWritten)
+    {
+        nvs.writeError = ESP_FAIL;
+
+        settings.Read();
+
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(log.lastText, "Failed to write last selected tag index.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+        EXPECT_EQ(settings.GetLastSelectedTagIndex(), 0);
+    }
+
+    TEST_F(NvsSettingsTest, ReadLogsCommitErrorWhenDefaultsWritten)
+    {
+        nvs.commitAndCloseError = ESP_FAIL;
+
+        settings.Read();
+
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(log.lastText, "Failed to commit NVS settings defaults.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+    }
+
+    TEST_F(NvsSettingsTest, SyncLogsErrorWhenChangedSettingWriteFails)
+    {
+        using NvsSettings = M20::Nvs::NvsSettings;
+        nvs.uint32Values[NvsSettings::LOG_LEVELS_KEY] = 0;
+        nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY] = 7;
+        nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 100;
+        nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 50;
+        nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 1;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 1;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 0;
+        log.logLevels = 0;
+        settings.SetLedStripsBrightness(50);
+        nvs.writeError = ESP_FAIL;
+
+        settings.Sync();
+
+        EXPECT_EQ(nvs.writeUint8Calls, 1);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(log.lastText, "Failed to sync led strips brightness.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+    }
+
+    TEST_F(NvsSettingsTest, SyncLogsCommitError)
+    {
+        using NvsSettings = M20::Nvs::NvsSettings;
+        nvs.uint32Values[NvsSettings::LOG_LEVELS_KEY] = 0;
+        nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY] = 7;
+        nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 100;
+        nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 50;
+        nvs.uint8Values[NvsSettings::SOUND_ENABLED_KEY] = 1;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 1;
+        nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 0;
+        log.logLevels = 0;
+        nvs.commitAndCloseError = ESP_FAIL;
+
+        settings.Sync();
+
+        EXPECT_EQ(log.lastText, "Failed to commit NVS settings.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
     }
 }

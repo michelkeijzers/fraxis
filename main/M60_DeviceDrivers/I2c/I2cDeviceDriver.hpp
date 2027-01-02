@@ -8,12 +8,16 @@
 #include "II2cDeviceDriver.hpp"
 #include "../DeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
-#include "../../M90_Utilities/Initializable/Initializable.hpp"
 #include <cstdint>
 
 namespace M90::Assert
 {
     class IAssert;
+}
+
+namespace M90::Log
+{
+    class ILog;
 }
 
 namespace M90::String
@@ -25,7 +29,7 @@ namespace M60::I2c
 {
     /// @brief I2c device driver. 
     /// @remarks Since it does not have a device model, it is not derived from DeviceDriver.
-    class I2cDeviceDriver : public II2cDeviceDriver, public M90::Initializable::Initializable
+    class I2cDeviceDriver : public II2cDeviceDriver
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
@@ -35,7 +39,8 @@ namespace M60::I2c
             uint8_t sclPin,
             uint32_t frequency,
             M80::I2cService::II2cService& i2cService,
-            M90::Assert::IAssert& assert);
+            M90::Assert::IAssert& assert,
+            M90::Log::ILog* log = nullptr);
 
         I2cDeviceDriver(
             const I2cDeviceDriver&) = delete;
@@ -54,34 +59,37 @@ namespace M60::I2c
 
         M80::I2cService::II2cService& GetI2c() override;
                 
-        void Initialize() override;
+        bool Initialize() override;
 
-        void Read(
+        [[nodiscard]] bool IsInitialized() const;
+
+        bool Read(
             uint8_t deviceAddress,
             uint8_t* data,
             size_t length) override;
 
-        void Write(
+        bool Write(
             uint8_t deviceAddress,
             const uint8_t* data,
             size_t length) override;
 
-        uint8_t ReadRegister(
+        bool ReadRegister(
             uint8_t deviceAddress,
-            uint8_t registerAddress) override;
+            uint8_t registerAddress,
+            uint8_t& data) override;
 
-        void ReadRegister(
+        bool ReadRegister(
             uint8_t deviceAddress,
             uint8_t registerAddress,
             uint8_t* data,
             size_t length) override;
 
-        void WriteRegister(
+        bool WriteRegister(
             uint8_t deviceAddress,
             uint8_t registerAddress,
             uint8_t data) override;
 
-        void WriteRegister(
+        bool WriteRegister(
             uint8_t deviceAddress,
             uint8_t registerAddress,
             const uint8_t* data,
@@ -90,6 +98,9 @@ namespace M60::I2c
     private:
         void AssertValidPort(
             uint8_t port);
+
+        void HandleFailure(
+            int error);
 
         uint8_t _port;
        
@@ -102,5 +113,9 @@ namespace M60::I2c
         M80::I2cService::II2cService& _i2cService;
 
         M90::Assert::IAssert& _assert;
+
+        M90::Log::ILog* _log;
+
+        bool _initialized;
     };
 }

@@ -7,6 +7,7 @@
 #include "../../I2c/I2cDeviceDriver.hpp"
 #include "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"
 #include "../../../M81_RtosServices/RtosTask/IRtosTask.hpp"
+#include "../../../M90_Utilities/Log/ILog.hpp"
 
 namespace M60::I2c
 {
@@ -23,6 +24,9 @@ namespace M60::I2c
         _ds3231DeviceModel(ds3231DeviceModel),
         _i2cAddress(i2cAddress),
         _i2cDeviceDriver(i2cDeviceDriver),
+        _dateTimeStamp(),
+        _temperature(0.0f),
+        _errorLogged(false),
         _rtosTask(nullptr),
         _assert(assert),
         _log(log)
@@ -44,9 +48,21 @@ namespace M60::I2c
 
     const M30::Types::DateTimeStamp Ds3231DeviceDriver::GetDateTime()
     {
-        uint8_t data[7];
-        ReadDateTimeRegisters(data);
+        uint8_t data[7] = {};
+        if (!ReadDateTimeRegisters(data))
+        {
+            if (!_errorLogged)
+            {
+                _log.Text(
+                    M30::Types::ETaskId::I2cTask,
+                    "DS3231 read failed",
+                    M30::Types::ELogLevel::Error);
+                _errorLogged = true;
+            }
+            return _dateTimeStamp;
+        }
 
+        _errorLogged = false;
         _dateTimeStamp.second = BcdToDecimal(data[0]);
         _dateTimeStamp.minute = BcdToDecimal(data[1]);
         _dateTimeStamp.hour = BcdToDecimal(data[2]);
@@ -69,28 +85,48 @@ namespace M60::I2c
         data[5] = DecimalToBcd(dateTime.month);
         data[6] = DecimalToBcd(static_cast<uint8_t>(dateTime.year - 2000));
 
-        WriteDateTimeRegisters(data);
+        if (!WriteDateTimeRegisters(data))
+        {
+            _log.Text(
+                M30::Types::ETaskId::I2cTask,
+                "DS3231 write failed",
+                M30::Types::ELogLevel::Error);
+        }
     }
 
     float Ds3231DeviceDriver::GetTemperature()
     {
-        uint8_t data[2];
-        _i2cDeviceDriver.ReadRegister(_i2cAddress, 0x11, data, 2);
+        uint8_t data[2] = {};
+        if (!_i2cDeviceDriver.ReadRegister(_i2cAddress, 0x11, data, 2))
+        {
+            if (!_errorLogged)
+            {
+                _log.Text(
+                    M30::Types::ETaskId::I2cTask,
+                    "DS3231 temperature read failed",
+                    M30::Types::ELogLevel::Error);
+                _errorLogged = true;
+            }
+            return _temperature;
+        }
 
-        int16_t rawTemp = (data[0] << 8) | data[1];
-        return rawTemp / 256.0f;
+        _errorLogged = false;
+        const int16_t rawTemp = static_cast<int16_t>(
+            (static_cast<uint16_t>(data[0]) << 8) | data[1]);
+        _temperature = rawTemp / 256.0f;
+        return _temperature;
     }
 
-    void Ds3231DeviceDriver::ReadDateTimeRegisters(
+    bool Ds3231DeviceDriver::ReadDateTimeRegisters(
         uint8_t* data)
     {
-        _i2cDeviceDriver.ReadRegister(_i2cAddress, 0x00, data, 7);
+        return _i2cDeviceDriver.ReadRegister(_i2cAddress, 0x00, data, 7);
     }
 
-    void Ds3231DeviceDriver::WriteDateTimeRegisters(
+    bool Ds3231DeviceDriver::WriteDateTimeRegisters(
         const uint8_t* data)
     {
-        _i2cDeviceDriver.WriteRegister(_i2cAddress, 0x00, data, 7);
+        return _i2cDeviceDriver.WriteRegister(_i2cAddress, 0x00, data, 7);
     }
 
     uint8_t Ds3231DeviceDriver::DecimalToBcd(

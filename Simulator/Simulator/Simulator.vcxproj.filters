@@ -1370,6 +1370,9 @@
     <ClInclude Include="..\..\main\M90_Utilities\Math\MathUtilities.hpp">
       <Filter>main\M90_Utilities\Math</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\main\M90_Utilities\Retry\Retry.hpp">
+      <Filter>main\M90_Utilities\Retry</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M90_Utilities\String\IStringUtilities.hpp">
       <Filter>main\M90_Utilities\String</Filter>
     </ClInclude>
@@ -1801,6 +1804,9 @@
     </Filter>
     <Filter Include="main\M90_Utilities\Math">
       <UniqueIdentifier>{665b3c46-9778-492e-ad22-80acb965c350}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="main\M90_Utilities\Retry">
+      <UniqueIdentifier>{7f5d69a2-3a5e-4f90-a46b-6a8d3e2c9f11}</UniqueIdentifier>
     </Filter>
     <Filter Include="main\M90_Utilities\String">
       <UniqueIdentifier>{fbd3487b-b93b-4c64-bc21-d8171d0f78ec}</UniqueIdentifier>

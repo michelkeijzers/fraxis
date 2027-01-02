@@ -84,10 +84,11 @@ namespace M60::PassiveBuzzerTests
         EXPECT_EQ(pwm.GetFrequency(), 440U);
         EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 0.5f);
         EXPECT_FALSE(pwm.GetStarted());
+        EXPECT_EQ(pwm.configTimerCalls, 1U);
 
         driver.Start();
         EXPECT_TRUE(pwm.GetStarted());
-        EXPECT_EQ(pwm.configTimerCalls, 1U);
+        EXPECT_EQ(pwm.configTimerCalls, 2U);
 
         driver.SetDutyCyclePercentage(25);
         EXPECT_FLOAT_EQ(pwm.GetDutyCycle(), 0.25f);
@@ -109,7 +110,7 @@ namespace M60::PassiveBuzzerTests
         EXPECT_EQ(pwm.frequencyCalls, 2U);
         driver.Start();
         EXPECT_FALSE(pwm.GetStarted());
-        EXPECT_EQ(pwm.configTimerCalls, 1U);
+        EXPECT_EQ(pwm.configTimerCalls, 2U);
     }
 
     TEST(PassiveBuzzerDeviceDriverTest, RejectsDutyCycleAboveMaximum)
@@ -215,7 +216,7 @@ namespace M60::PassiveBuzzerTests
 
         fixture.delegate.Run();
         EXPECT_EQ(fixture.pwm.frequencyCalls, 1U);
-        EXPECT_EQ(fixture.pwm.configTimerCalls, 1U);
+        EXPECT_EQ(fixture.pwm.configTimerCalls, 2U);
 
         fixture.domainModel.SetFrequency(440);
         fixture.delegate.Run();

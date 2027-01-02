@@ -37,8 +37,12 @@ namespace M10::Spi
 
     void SpiContext::Initialize()
     {
-        // The SD card driver owns the SPI bus and mounts the card itself.
+        const bool spiReady = GetSpiDeviceDriver().Initialize();
         GetDeviceModel().Initialize();
+        if (!spiReady)
+        {
+            GetMicroSdCardDeviceModel().SetMounted(false);
+        }
         GetDeviceDriver().Initialize();
         GetTaskDeviceDriversDelegate().Initialize();
     }

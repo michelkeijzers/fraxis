@@ -143,6 +143,9 @@ namespace M20::Nvs
         void Sync();
 
     private:
+        void LogError(
+            const char* message);
+
         void ReadNvsVersion();
 
         void ReadLogLevels();

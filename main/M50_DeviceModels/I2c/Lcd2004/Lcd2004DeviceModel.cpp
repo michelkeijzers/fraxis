@@ -40,10 +40,14 @@ namespace M50::I2c
     {
         for (uint8_t lineIndex = 0; lineIndex < 4; lineIndex++)
         {
-            _previousLines[lineIndex] = 
-                std::string(M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
-            _lines[lineIndex] = 
-                std::string(M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
+            _previousLines[lineIndex].reserve(
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH);
+            _lines[lineIndex].reserve(
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH);
+            _previousLines[lineIndex].assign(
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
+            _lines[lineIndex].assign(
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
         }
     }
 
@@ -63,14 +67,14 @@ namespace M50::I2c
     void Lcd2004DeviceModel::ClearScreen()
     {
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
-        const std::string blankLine(
-            M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
         for (uint8_t lineIndex = 0;
             lineIndex < M40::I2c::Lcd2004DomainModelConstants::NUMBER_OF_LINES;
             ++lineIndex)
         {
-            _previousLines[lineIndex] = blankLine;
-            _lines[lineIndex] = blankLine;
+            _previousLines[lineIndex].assign(
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
+            _lines[lineIndex].assign(
+                M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH, ' ');
         }
         _cursorPositionX = 0;
         _cursorPositionY = 0;
@@ -306,11 +310,13 @@ namespace M50::I2c
         uint8_t lineNumber, std::string_view lineContent)
     {
         GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
-        if (_lines[lineNumber] == lineContent)
+        const std::string_view boundedContent = lineContent.substr(
+            0u, M40::I2c::Lcd2004DomainModelConstants::LINE_WIDTH);
+        if (std::string_view(_lines[lineNumber]) == boundedContent)
         {
             return;
         }
-        _lines[lineNumber] = lineContent;
+        _lines[lineNumber].assign(boundedContent);
         MarkDirty();
     }
 

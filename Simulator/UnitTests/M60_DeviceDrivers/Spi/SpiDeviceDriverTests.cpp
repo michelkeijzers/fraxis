@@ -31,14 +31,14 @@ namespace M60::SpiTests
             sclkPin = sclk;
             csPin = cs;
             configuredFrequency = frequency;
-            return true;
+            return paramConfigResult;
         }
 
         bool DriverInstall(uint8_t port) override
         {
             ++driverInstallCalls;
             installedPort = port;
-            return true;
+            return driverInstallResult;
         }
 
         bool Transfer(uint8_t, const uint8_t*, uint8_t*, size_t, uint32_t) override { return true; }
@@ -61,6 +61,8 @@ namespace M60::SpiTests
         uint8_t sclkPin = 0;
         uint8_t csPin = 0;
         uint32_t configuredFrequency = 0;
+        bool paramConfigResult = true;
+        bool driverInstallResult = true;
     };
 
     TEST(SpiDeviceDriverTest, InitializesTheInjectedServiceThroughItsInterfaces)
@@ -70,7 +72,7 @@ namespace M60::SpiTests
         TestSpi spi;
         M60::SpiService::SpiDeviceDriver implementation{
              1, 23, 19, 18, 10, 4'000'000, spi, assertion };
-        implementation.Initialize();
+        EXPECT_TRUE(implementation.Initialize());
 
         EXPECT_EQ(&implementation.GetSpi(), &spi);
         EXPECT_TRUE(implementation.IsInitialized());
@@ -86,5 +88,23 @@ namespace M60::SpiTests
         EXPECT_EQ(spi.configuredFrequency, 4'000'000U);
         EXPECT_EQ(spi.driverInstallCalls, 1U);
         EXPECT_EQ(spi.installedPort, 1U);
+    }
+
+    TEST(SpiDeviceDriverTest, ReturnsFalseAndLogsWhenConfigurationFails)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities stringUtilities{ assertion };
+        TestSpi spi;
+        spi.paramConfigResult = false;
+        M60::SpiService::SpiDeviceDriver implementation{
+            1, 23, 19, 18, 10, 4'000'000, spi, assertion, &log };
+
+        EXPECT_FALSE(implementation.Initialize());
+        EXPECT_FALSE(implementation.IsInitialized());
+        EXPECT_EQ(spi.paramConfigCalls, 1U);
+        EXPECT_EQ(spi.driverInstallCalls, 0U);
+        EXPECT_EQ(log.lastText, "SPI initialization failed");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
     }
 }

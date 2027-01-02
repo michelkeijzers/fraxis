@@ -32,10 +32,16 @@ namespace M00::OrchestratorTests
     namespace
     {
         std::vector<M30::Types::ETaskId> recoveredTasks;
+        std::vector<M30::Types::ETaskId> restartedTasks;
 
         void RecordRecovery(M30::Types::ETaskId taskId)
         {
             recoveredTasks.push_back(taskId);
+        }
+
+        void RecordRestart(M30::Types::ETaskId taskId)
+        {
+            restartedTasks.push_back(taskId);
         }
 
         class TestRtosTask final : public M81::RtosTask::IRtosTask
@@ -357,9 +363,14 @@ namespace M00::OrchestratorTests
                 services.SetUart(std::move(recordingUart));
             }
 
-            M00::WatchDog::RecoveryAction GetWatchDogRecoveryAction() const override
+            M00::WatchDog::RecoveryAction GetWatchDogRecoveryAction() override
             {
                 return RecordRecovery;
+            }
+
+            M00::WatchDog::RestartAction GetWatchDogRestartAction() const override
+            {
+                return RecordRestart;
             }
         };
 
@@ -398,19 +409,21 @@ namespace M00::OrchestratorTests
         EXPECT_EQ(builder.rtosService->createdTaskNames.size(), 7U);
     }
 
-    TEST(OrchestratorTest, InitializeFailsWhenNvsInitializationFails)
+    TEST(OrchestratorTest, InitializeLogsErrorWhenNvsInitializationFails)
     {
         TestBuilder builder;
         builder.nvsInitializeResult = ESP_FAIL;
         M00::Orchestrator orchestrator(builder);
 
-        EXPECT_THROW(orchestrator.Initialize(), std::runtime_error);
+        EXPECT_NO_THROW(orchestrator.Initialize());
         ASSERT_NE(builder.assertion, nullptr);
         ASSERT_NE(builder.nvsService, nullptr);
-        EXPECT_EQ(builder.assertion->failCalls, 1);
-        EXPECT_EQ(builder.assertion->lastFailMessage,
-            "NVS initialization failed");
+        ASSERT_NE(builder.log, nullptr);
+        EXPECT_EQ(builder.assertion->failCalls, 0);
+        EXPECT_EQ(builder.log->lastText, "NVS initialization failed");
+        EXPECT_EQ(builder.log->lastLogLevel, M30::Types::ELogLevel::Error);
         EXPECT_EQ(builder.nvsService->initializeCalls, 1);
+        EXPECT_EQ(builder.rtosService->createdTaskNames.size(), 7U);
     }
 
     TEST(OrchestratorTest, StartTasksStartsEveryTaskLogsAndResetsWatchdog)
@@ -432,9 +445,11 @@ namespace M00::OrchestratorTests
         auto& watchDog = builder.GetContext().GetDiagnosticsContext().GetWatchDog();
         watchDog.CheckTimeouts();
         ASSERT_EQ(builder.uart->sentData.size(), 7U);
-        EXPECT_EQ(recoveredTasks.size(), 7U);
+        EXPECT_TRUE(recoveredTasks.empty());
+        EXPECT_TRUE(restartedTasks.empty());
         builder.uart->sentData.clear();
         recoveredTasks.clear();
+        restartedTasks.clear();
 
         orchestrator.StartTasks();
 
@@ -466,7 +481,7 @@ namespace M00::OrchestratorTests
         ASSERT_EQ(builder.log->exitNames.size(), exitsBefore + 1);
         EXPECT_EQ(builder.log->exitNames.back(), "Orchestrator::StartTasks()");
 
-        builder.timeUtilities->now = std::chrono::microseconds{ 5'200'001 };
+        builder.timeUtilities->now = std::chrono::microseconds{ 5'500'001 };
         watchDog.CheckTimeouts();
         ASSERT_EQ(builder.uart->sentData.size(), 1U);
         std::string timeoutLine;
@@ -477,7 +492,14 @@ namespace M00::OrchestratorTests
         EXPECT_NE(
             timeoutLine.find("LedStripsTask heartbeat timeout"),
             std::string::npos);
+        EXPECT_TRUE(recoveredTasks.empty());
+        EXPECT_TRUE(restartedTasks.empty());
+
+        builder.uart->sentData.clear();
+        builder.timeUtilities->now = std::chrono::microseconds{ 6'500'001 };
+        watchDog.CheckTimeouts();
         ASSERT_EQ(recoveredTasks.size(), 1U);
         EXPECT_EQ(recoveredTasks[0], M30::Types::ETaskId::LedStripsTask);
+        EXPECT_TRUE(restartedTasks.empty());
     }
 }

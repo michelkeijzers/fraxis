@@ -7,6 +7,7 @@
 #include "ILog.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include <array>
+#include <atomic>
 
 namespace M90::Time
 {
@@ -84,7 +85,8 @@ namespace M90::Log
 
         void OutputBuffer(
             M30::Types::ETaskId taskId,
-            M30::Types::ELogLevel logLevel);
+            M30::Types::ELogLevel logLevel,
+            const char* text);
 
         uint32_t _logLevels;
 
@@ -92,9 +94,8 @@ namespace M90::Log
         
         M00::Queues::DiagnosticsQueueWriter* _diagnosticsQueueWriter;
 
-        std::array<char, BUFFER_SIZE> _buffer;
         
-        uint8_t _indentation;
+        std::atomic<uint8_t> _indentation;
 
         M90::Time::ITimeUtilities& _timeUtilities;
     };

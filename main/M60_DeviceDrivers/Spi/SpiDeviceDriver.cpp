@@ -5,6 +5,7 @@
 
 #include "SpiDeviceDriver.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../M90_Utilities/Log/ILog.hpp"
 #include "../../M80_Services/SpiService/ISpiService.hpp"
 
 namespace M60::SpiService
@@ -17,7 +18,8 @@ namespace M60::SpiService
         uint8_t csPin,
         uint32_t frequency,
         M80::SpiService::ISpiService& spiService,
-        M90::Assert::IAssert& assert)
+        M90::Assert::IAssert& assert,
+        M90::Log::ILog* log)
     :
         _port(port),
         _mosiPin(mosiPin),
@@ -26,7 +28,10 @@ namespace M60::SpiService
         _csPin(csPin),
         _frequency(frequency),
         _spiService(spiService),
-        _assert(assert)
+        _assert(assert),
+        _log(log),
+        _errorLogged(false),
+        _initialized(false)
     {
         AssertValidPort(port);
     }
@@ -47,19 +52,31 @@ namespace M60::SpiService
         // NOSONAR TODO SPI
     }
 
-    void SpiDeviceDriver::Initialize()
+    bool SpiDeviceDriver::IsInitialized() const
     {
-        _assert.IsTrue(
-            M30::Types::ETaskId::SpiTask,
-            GetSpi().ParamConfig(
-                _port, _mosiPin, _misoPin, _sclkPin, _csPin, _frequency),
-            "Failed to param config");
-        _assert.IsTrue(
-            M30::Types::ETaskId::SpiTask,
-            GetSpi().DriverInstall(_port),
-            "Failed to install SPI driver");
+        return _initialized;
+    }
 
-        MarkInitialized();
+    bool SpiDeviceDriver::Initialize()
+    {
+        if (!GetSpi().ParamConfig(
+                _port, _mosiPin, _misoPin, _sclkPin, _csPin, _frequency) ||
+            !GetSpi().DriverInstall(_port))
+        {
+            if (!_errorLogged && (_log != nullptr))
+            {
+                _log->Text(
+                    M30::Types::ETaskId::SpiTask,
+                    "SPI initialization failed",
+                    M30::Types::ELogLevel::Error);
+                _errorLogged = true;
+            }
+            return false;
+        }
+
+        _errorLogged = false;
+        _initialized = true;
+        return true;
     }
 
     // NOSONAR TODO SPI

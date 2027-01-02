@@ -92,7 +92,7 @@ namespace M00
     }
     #endif // TRACE_ENABLED
 
-    void Orchestrator::InitializeServices()
+    bool Orchestrator::InitializeServices()
     {
         M10::Context& contextRef = *_context;
 
@@ -100,10 +100,13 @@ namespace M00
         const esp_err_t result = nvs.Initialize();
         if (result != ESP_OK)
         {
-            contextRef.GetUtilities().GetAssert().Fail(
+            contextRef.GetUtilities().GetLog().Text(
                 M30::Types::ETaskId::System,
-                "NVS initialization failed");
+                "NVS initialization failed",
+                M30::Types::ELogLevel::Error);
+            return false;
         }
+        return true;
     }
 
     void Orchestrator::InitializeTasks()

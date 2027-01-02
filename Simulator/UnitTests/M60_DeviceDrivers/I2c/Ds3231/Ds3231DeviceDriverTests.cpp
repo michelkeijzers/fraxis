@@ -44,15 +44,19 @@ namespace M60::Ds3231Tests
     public:
         explicit TestI2cDeviceDriver(M80::I2cService::II2cService& i2c) : i2cService(i2c) {}
         M80::I2cService::II2cService& GetI2c() override { return i2cService; }
-        void Initialize() override {}
-        void Read(uint8_t, uint8_t*, size_t) override {}
-        void Write(uint8_t, const uint8_t*, size_t) override {}
-        uint8_t ReadRegister(uint8_t, uint8_t) override { return 0; }
-        void ReadRegister(uint8_t address, uint8_t registerAddress, uint8_t* data, size_t length) override
+        bool Initialize() override { return true; }
+        bool Read(uint8_t, uint8_t*, size_t) override { return false; }
+        bool Write(uint8_t, const uint8_t*, size_t) override { return false; }
+        bool ReadRegister(uint8_t, uint8_t, uint8_t&) override { return false; }
+        bool ReadRegister(uint8_t address, uint8_t registerAddress, uint8_t* data, size_t length) override
         {
             lastReadAddress = address;
             lastReadRegister = registerAddress;
             lastReadLength = length;
+            if (readResult != ESP_OK)
+            {
+                return false;
+            }
             const uint8_t* source = nullptr;
             size_t sourceLength = 0;
             if (registerAddress == 0x11)
@@ -66,14 +70,19 @@ namespace M60::Ds3231Tests
                 sourceLength = dateTimeRegisters.size();
             }
             std::copy_n(source, std::min(length, sourceLength), data);
+            return true;
         }
-        void WriteRegister(uint8_t, uint8_t, uint8_t) override {}
-        void WriteRegister(uint8_t address, uint8_t registerAddress, const uint8_t* data, size_t length) override
+        bool WriteRegister(uint8_t, uint8_t, uint8_t) override { return false; }
+        bool WriteRegister(uint8_t address, uint8_t registerAddress, const uint8_t* data, size_t length) override
         {
             lastWriteAddress = address;
             lastWriteRegister = registerAddress;
             writtenRegisters.assign(data, data + length);
+            return writeResult == ESP_OK;
         }
+
+        esp_err_t readResult = ESP_OK;
+        esp_err_t writeResult = ESP_OK;
 
         M80::I2cService::II2cService& i2cService;
         std::array<uint8_t, 7> dateTimeRegisters{ 0x58, 0x34, 0x12, 4, 0x29, 0x02, 0x26 };
@@ -131,5 +140,33 @@ namespace M60::Ds3231Tests
         EXPECT_EQ(i2cDriver.lastReadAddress, 0x68);
         EXPECT_EQ(i2cDriver.lastReadRegister, 0x11);
         EXPECT_EQ(i2cDriver.lastReadLength, 2U);
+    }
+
+    TEST(Ds3231DeviceDriverTest, KeepsLastValuesWhenReadFails)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities strings{ assertion };
+        MockI2cService i2cService;
+        TestI2cDeviceDriver i2cDriver{ i2cService };
+        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
+        M60::I2c::Ds3231DeviceDriver driver{
+            0x68, model, model, i2cDriver, assertion, log, strings };
+        driver.Initialize();
+
+        const M30::Types::DateTimeStamp dateTime = driver.GetDateTime();
+        const float temperature = driver.GetTemperature();
+        i2cDriver.readResult = ESP_FAIL;
+
+        const M30::Types::DateTimeStamp failedDateTime = driver.GetDateTime();
+        EXPECT_EQ(failedDateTime.year, dateTime.year);
+        EXPECT_EQ(failedDateTime.month, dateTime.month);
+        EXPECT_EQ(failedDateTime.day, dateTime.day);
+        EXPECT_EQ(failedDateTime.hour, dateTime.hour);
+        EXPECT_EQ(failedDateTime.minute, dateTime.minute);
+        EXPECT_EQ(failedDateTime.second, dateTime.second);
+        EXPECT_FLOAT_EQ(driver.GetTemperature(), temperature);
+        EXPECT_EQ(log.lastText, "DS3231 read failed");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
     }
 }

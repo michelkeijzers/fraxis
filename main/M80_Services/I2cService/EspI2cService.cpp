@@ -46,6 +46,33 @@ namespace M80::I2cService
         return i2c_driver_install(static_cast<i2c_port_t>(port), I2C_MODE_MASTER, 0, 0, 0);
     }
 
+    esp_err_t EspI2cService::RecoverBus(
+        uint8_t port)
+    {
+        if (!IsValidPort(port))
+        {
+            return ESP_ERR_INVALID_ARG;
+        }
+
+        const auto i2cPort = static_cast<i2c_port_t>(port);
+        (void)i2c_reset_tx_fifo(i2cPort);
+        (void)i2c_reset_rx_fifo(i2cPort);
+
+        void* cmd = CmdLinkCreate();
+        if (cmd == nullptr)
+        {
+            return ESP_ERR_NO_MEM;
+        }
+
+        esp_err_t result = MasterStop(cmd);
+        if (result == ESP_OK)
+        {
+            result = MasterCmdBegin(port, cmd, 10);
+        }
+        CmdLinkDelete(cmd);
+        return result;
+    }
+
     esp_err_t EspI2cService::MasterWriteToDevice(
         uint8_t port,
         uint8_t deviceAddress,

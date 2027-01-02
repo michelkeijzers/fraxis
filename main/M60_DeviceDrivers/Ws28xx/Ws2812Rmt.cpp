@@ -4,8 +4,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Ws2812Rmt.hpp"
-#include "../../M80_Services/RmtService/RmtService.hpp"
+#include "../../M80_Services/RmtService/IRmtService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../M90_Utilities/Log/ILog.hpp"
 
 namespace M60::Ws28xx
 {
@@ -14,61 +15,109 @@ namespace M60::Ws28xx
         uint8_t pin,
         uint8_t rmtChannel,
         uint16_t led_count,
-        M80::RmtService::IRmtService& rmtService)
+        M80::RmtService::IRmtService& rmtService,
+        M90::Log::ILog* log)
     :
         _assert(assert),
         _pin(pin),
         _rmtChannel(rmtChannel),
         _led_count(led_count),
-        _rmtService(rmtService)
+        _rmtService(rmtService),
+        _log(log),
+        _symbol_buffer(static_cast<size_t>(led_count) * 24 + 1),
+        _channelCreated(false),
+        _channelEnabled(false),
+        _encoderCreated(false),
+        _errorLogged(false)
     {
-        _symbol_buffer.resize(static_cast<size_t>(_led_count) * 24 + 1);
     }
 
     Ws2812Rmt::~Ws2812Rmt()
     {
-        _assert.Equals(
-            M30::Types::ETaskId::LedStripsTask, 
-            _rmtService.DelEncoder(_rmtChannel),
-            ESP_OK, 
-            "Failed to delete RMT encoder");
+        if (_encoderCreated && (_rmtService.DelEncoder(_rmtChannel) != ESP_OK))
+        {
+            LogError("Failed to delete RMT encoder");
+        }
+        _encoderCreated = false;
 
-        _assert.Equals(
-            M30::Types::ETaskId::LedStripsTask, 
-            _rmtService.DelChannel(_rmtChannel),
-            ESP_OK,
-            "Failed to delete RMT channel");
+        if (_channelCreated && (_rmtService.DelChannel(_rmtChannel) != ESP_OK))
+        {
+            LogError("Failed to delete RMT channel");
+        }
+        _channelCreated = false;
+        _channelEnabled = false;
     }
 
-    void Ws2812Rmt::Initialize()
+    void Ws2812Rmt::LogError(
+        const char* message)
     {
-        using enum M30::Types::ETaskId;
-
-        _assert.Equals(
-            LedStripsTask, _rmtService.NewTxChannel(_rmtChannel, _pin), ESP_OK,
-            "Failed to create RMT channel");
-        _assert.Equals(
-            LedStripsTask, _rmtService.Enable(_rmtChannel), ESP_OK,
-            "Failed to enable RMT");
-        _assert.Equals(
-            LedStripsTask, _rmtService.NewSimpleEncoder(_rmtChannel), ESP_OK,
-            "Failed to create RMT encoder");
+        if (!_errorLogged && (_log != nullptr))
+        {
+            _log->Text(
+                M30::Types::ETaskId::LedStripsTask,
+                message,
+                M30::Types::ELogLevel::Error);
+            _errorLogged = true;
+        }
     }
 
-    void Ws2812Rmt::Transmit(
+    bool Ws2812Rmt::Initialize()
+    {
+        if (!_channelCreated)
+        {
+            if (_rmtService.NewTxChannel(_rmtChannel, _pin) != ESP_OK)
+            {
+                LogError("Failed to create RMT channel");
+                return false;
+            }
+            _channelCreated = true;
+        }
+
+        if (!_channelEnabled)
+        {
+            if (_rmtService.Enable(_rmtChannel) != ESP_OK)
+            {
+                LogError("Failed to enable RMT");
+                return false;
+            }
+            _channelEnabled = true;
+        }
+
+        if (!_encoderCreated)
+        {
+            if (_rmtService.NewSimpleEncoder(_rmtChannel) != ESP_OK)
+            {
+                LogError("Failed to create RMT encoder");
+                return false;
+            }
+            _encoderCreated = true;
+        }
+
+        _errorLogged = false;
+        return true;
+    }
+
+    bool Ws2812Rmt::Transmit(
         const uint8_t* grb_data)
     {
-        // WS2812 timing (in 10 MHz ticks)
-        constexpr uint32_t T0H = 4;   // 0.4 µs
-        constexpr uint32_t T0L = 9;   // 0.85 µs
-        constexpr uint32_t T1H = 8;   // 0.8 µs
-        constexpr uint32_t T1L = 5;   // 0.45 µs
+        if (!_channelEnabled || !_encoderCreated)
+        {
+            LogError("RMT channel not initialized");
+            return false;
+        }
 
-        constexpr uint32_t resetTicks = 300; // > 280 µs
+        // WS2812 timing (in 10 MHz ticks)
+        constexpr uint32_t T0H = 4;   // 0.4 us
+        constexpr uint32_t T0L = 9;   // 0.85 us
+        constexpr uint32_t T1H = 8;   // 0.8 us
+        constexpr uint32_t T1L = 5;   // 0.45 us
+
+        constexpr uint32_t resetTicks = 300; // > 280 us
 
         const size_t symbolCount = _symbol_buffer.size();
         rmt_symbol_word_t* symbols = _symbol_buffer.data();
-        _assert.IsNotNullptr(M30::Types::ETaskId::LedStripsTask, symbols, "safeSymbols");
+        _assert.IsNotNullptr(
+            M30::Types::ETaskId::LedStripsTask, symbols, "symbols buffer is null");
         size_t idx = 0;
 
         for (uint16_t led = 0; led < _led_count; ++led)
@@ -81,7 +130,7 @@ namespace M60::Ws28xx
 
             for (int bit = 23; bit >= 0; --bit)
             {
-                bool one = bits&  (1 << bit);
+                bool one = bits & (1 << bit);
 
                 symbols[idx].duration0 = one ? T1H : T0H;
                 symbols[idx].level0 = 1;
@@ -92,37 +141,33 @@ namespace M60::Ws28xx
         }
 
         // Reset pulse
-        _assert.IsBetween(
-            M30::Types::ETaskId::LedStripsTask, 
-            static_cast<uint32_t>(idx), 
-            0, 
-            static_cast<uint32_t>(symbolCount), 
-            "idx");
-
         symbols[idx].duration0 = resetTicks;
         symbols[idx].level0 = 0;
         symbols[idx].duration1 = 0;
         symbols[idx].level1 = 0;
 
-        _assert.IsNotNullptr(
-            M30::Types::ETaskId::LedStripsTask, symbols, "symbols buffer is null");
-
-        _assert.Equals(
-            M30::Types::ETaskId::LedStripsTask,
-            _rmtService.Transmit(
+        if (_rmtService.Transmit(
                 _rmtChannel, symbols,
-                symbolCount * sizeof(rmt_symbol_word_t)),
-            ESP_OK,
-            "Failed to transmit symbols");
+                symbolCount * sizeof(rmt_symbol_word_t)) != ESP_OK)
+        {
+            LogError("Failed to transmit RMT symbols");
+            return false;
+        }
+
+        _errorLogged = false;
+        return true;
     }
 
-    void Ws2812Rmt::WaitUntilDone()
+    bool Ws2812Rmt::WaitUntilDone()
     {
         constexpr uint32_t RMT_TX_TIMEOUT_MS = 100;
-        _assert.Equals(
-            M30::Types::ETaskId::LedStripsTask,
-            _rmtService.TxWaitAllDone(_rmtChannel, RMT_TX_TIMEOUT_MS),
-            ESP_OK,
-            "Failed to wait for transmission to complete");
+        if (_rmtService.TxWaitAllDone(_rmtChannel, RMT_TX_TIMEOUT_MS) != ESP_OK)
+        {
+            LogError("Failed to wait for RMT transmission");
+            return false;
+        }
+
+        _errorLogged = false;
+        return true;
     }
 }
