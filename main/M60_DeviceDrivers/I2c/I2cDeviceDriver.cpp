@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "I2cDeviceDriver.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M80_Services/I2cService/I2cService.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
 #include "../../M90_Utilities/Log/ILog.hpp"
@@ -19,7 +20,11 @@ namespace M60::I2c
 {
 namespace
 {
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 1;
+#else
 constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 3;
+#endif
 constexpr uint32_t TRANSFER_TIMEOUT_MS = 20;
 } // namespace
 
@@ -53,6 +58,9 @@ I2cDeviceDriver::I2cDeviceDriver(uint8_t port, uint8_t sdaPin, uint8_t sclPin,
 
     void I2cDeviceDriver::HandleFailure(int error)
     {
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+        (void)error;
+#else
         if (error != ESP_ERR_TIMEOUT)
         {
             return;
@@ -64,12 +72,18 @@ I2cDeviceDriver::I2cDeviceDriver(uint8_t port, uint8_t sdaPin, uint8_t sclPin,
             _log->Text(M30::Types::ETaskId::I2cTask, "I2C bus recovery failed",
                        M30::Types::ELogLevel::Error);
         }
+#endif
     }
 
     bool I2cDeviceDriver::IsInitialized() const { return _initialized; }
 
     bool I2cDeviceDriver::Initialize()
     {
+#if FRAXIS_DISABLE_LCD2004 && FRAXIS_DISABLE_MCP23017 &&                   \
+        FRAXIS_DISABLE_DS3231
+        // No I2C device is enabled, so do not start the I2C bus.
+        return false;
+#endif
         const esp_err_t configResult =
             GetI2c().ParamConfig(_port, _sdaPin, _sclPin, _frequency);
         if (configResult != ESP_OK)

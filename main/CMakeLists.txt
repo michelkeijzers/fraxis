@@ -231,3 +231,30 @@ target_compile_options(${COMPONENT_TARGET} PRIVATE
     -Wlogical-op
     -Wduplicated-cond
 )
+
+# Optional hardware build flags for a bare-board boot test.
+# Set a flag to ON/1 or OFF/0. Leave it empty to use the default in
+# M00_System/BuildFlags.hpp. All tasks keep running when a driver is disabled.
+foreach(FRAXIS_FLAG IN ITEMS
+    FRAXIS_BARE_BOARD_BOOT
+    FRAXIS_DISABLE_LCD2004
+    FRAXIS_DISABLE_MCP23017
+    FRAXIS_DISABLE_DS3231
+    FRAXIS_DISABLE_LED_STRIPS
+    FRAXIS_DISABLE_TM1637
+    FRAXIS_DISABLE_PASSIVE_BUZZER
+    FRAXIS_DISABLE_MICRO_SD_CARD
+    FRAXIS_DISABLE_HARDWARE_RETRIES
+)
+    set(${FRAXIS_FLAG} "" CACHE STRING
+        "Set to ON or OFF; empty uses the BuildFlags.hpp default")
+    if(NOT "${${FRAXIS_FLAG}}" STREQUAL "")
+        if(${FRAXIS_FLAG})
+            target_compile_definitions(${COMPONENT_TARGET} PRIVATE
+                ${FRAXIS_FLAG}=1)
+        else()
+            target_compile_definitions(${COMPONENT_TARGET} PRIVATE
+                ${FRAXIS_FLAG}=0)
+        endif()
+    endif()
+endforeach()

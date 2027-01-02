@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "PassiveBuzzerDeviceDriver.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M30_Messages/Types.hpp"
 #include "../../M80_Services/PwmService/IPwmService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
@@ -54,6 +55,9 @@ PassiveBuzzerDeviceDriver::PassiveBuzzerDeviceDriver(
 
     void PassiveBuzzerDeviceDriver::Initialize()
     {
+#if FRAXIS_DISABLE_PASSIVE_BUZZER
+        return;
+#endif
         _pwmService.Config(_pwmPin, _frequency, GetDutyCycle());
         if (_pwmService.ConfigTimer() != ESP_OK)
         {

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Builder.hpp"
+#include "../M00_System/BuildFlags.hpp"
 #include "../M00_System/DeviceSettings.hpp"
 #include "../M00_System/Tasks/I2cTask.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
@@ -124,31 +125,45 @@ namespace M10
 
     void Builder::RecoverTimedOutTask(M30::Types::ETaskId taskId)
     {
-        M10::Context &context = GetContext();
         using enum M30::Types::ETaskId;
         switch (taskId)
         {
         case I2cTask:
-            (void)context.GetServices().GetI2c().RecoverBus(
+#if !FRAXIS_DISABLE_HARDWARE_RETRIES &&                                    \
+        (!FRAXIS_DISABLE_LCD2004 || !FRAXIS_DISABLE_MCP23017 ||                \
+         !FRAXIS_DISABLE_DS3231)
+            (void)GetContext().GetServices().GetI2c().RecoverBus(
                 M00::DeviceSettings::I2C_PORT);
+#endif
             break;
 
         case LedStripsTask:
+#if !FRAXIS_DISABLE_LED_STRIPS
             for (uint8_t panelIndex = 0u;
                  panelIndex < M00::DeviceSettings::NUMBER_OF_LED_PANELS;
                  ++panelIndex)
             {
-                (void)context.GetLedStripsContext()
+                (void)GetContext()
+                    .GetLedStripsContext()
                     .GetWs2812Rmt(panelIndex)
                     .Initialize();
             }
+#endif
             break;
 
         case SpiTask:
-            if (!context.GetSpiContext().GetSpiDeviceDriver().IsInitialized())
+#if !FRAXIS_DISABLE_MICRO_SD_CARD
+            if (!GetContext()
+                     .GetSpiContext()
+                     .GetSpiDeviceDriver()
+                     .IsInitialized())
             {
-                (void)context.GetSpiContext().GetSpiDeviceDriver().Initialize();
+                (void)GetContext()
+                    .GetSpiContext()
+                    .GetSpiDeviceDriver()
+                    .Initialize();
             }
+#endif
             break;
 
         default:

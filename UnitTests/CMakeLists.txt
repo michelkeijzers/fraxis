@@ -11,6 +11,31 @@ find_package(Threads REQUIRED)
 option(FRAXIS_BUILD_SIMULATOR_TESTS "Build simulator host tests" OFF)
 option(FRAXIS_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
+# Optional hardware build flags, with the same names as main/CMakeLists.txt.
+# Set a flag to ON/1 or OFF/0. Leave it empty to use the BuildFlags.hpp default.
+set(FRAXIS_BUILD_FLAG_DEFINITIONS)
+foreach(FRAXIS_FLAG IN ITEMS
+    FRAXIS_BARE_BOARD_BOOT
+    FRAXIS_DISABLE_LCD2004
+    FRAXIS_DISABLE_MCP23017
+    FRAXIS_DISABLE_DS3231
+    FRAXIS_DISABLE_LED_STRIPS
+    FRAXIS_DISABLE_TM1637
+    FRAXIS_DISABLE_PASSIVE_BUZZER
+    FRAXIS_DISABLE_MICRO_SD_CARD
+    FRAXIS_DISABLE_HARDWARE_RETRIES
+)
+    set(${FRAXIS_FLAG} "" CACHE STRING
+        "Set to ON or OFF; empty uses the BuildFlags.hpp default")
+    if(NOT "${${FRAXIS_FLAG}}" STREQUAL "")
+        if(${FRAXIS_FLAG})
+            list(APPEND FRAXIS_BUILD_FLAG_DEFINITIONS ${FRAXIS_FLAG}=1)
+        else()
+            list(APPEND FRAXIS_BUILD_FLAG_DEFINITIONS ${FRAXIS_FLAG}=0)
+        endif()
+    endif()
+endforeach()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -181,6 +206,11 @@ target_include_directories(fraxis_unit_tests PRIVATE
 )
 
 target_link_libraries(fraxis_unit_tests PRIVATE Threads::Threads)
+
+if(FRAXIS_BUILD_FLAG_DEFINITIONS)
+    target_compile_definitions(fraxis_unit_tests PRIVATE
+        ${FRAXIS_BUILD_FLAG_DEFINITIONS})
+endif()
 
 if(MSVC)
     target_compile_options(fraxis_unit_tests PRIVATE /W4)
@@ -514,6 +544,11 @@ if(FRAXIS_BUILD_SIMULATOR_TESTS)
     )
 
     target_link_libraries(fraxis_simulator_tests PRIVATE GTest::gtest_main Threads::Threads)
+
+    if(FRAXIS_BUILD_FLAG_DEFINITIONS)
+        target_compile_definitions(fraxis_simulator_tests PRIVATE
+            ${FRAXIS_BUILD_FLAG_DEFINITIONS})
+    endif()
 
     if(MSVC)
         target_compile_options(fraxis_simulator_tests PRIVATE /W4)

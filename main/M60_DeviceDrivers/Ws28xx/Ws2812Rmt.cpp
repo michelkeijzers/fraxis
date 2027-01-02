@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Ws2812Rmt.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M80_Services/RmtService/IRmtService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/ILog.hpp"
@@ -50,6 +51,9 @@ void Ws2812Rmt::LogError(const char *message)
 
 bool Ws2812Rmt::Initialize()
 {
+#if FRAXIS_DISABLE_LED_STRIPS
+    return false;
+#endif
     if (!_channelCreated)
     {
         if (_rmtService.NewTxChannel(_rmtChannel, _pin) != ESP_OK)
@@ -93,6 +97,10 @@ bool Ws2812Rmt::Initialize()
 
 bool Ws2812Rmt::Transmit(const uint8_t *grb_data)
 {
+#if FRAXIS_DISABLE_LED_STRIPS
+    (void)grb_data;
+    return false;
+#endif
     if (!_channelEnabled || !_encoderCreated)
     {
         LogError("RMT channel not initialized");
@@ -103,7 +111,11 @@ bool Ws2812Rmt::Transmit(const uint8_t *grb_data)
                          "grb_data is null");
     const size_t payloadBytes = static_cast<size_t>(_led_count) * 3U;
 
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+    constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 1;
+#else
     constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 3;
+#endif
     const bool transmitted = M90::Retry::Run(
         _errorLogged ? nullptr : _log, M30::Types::ETaskId::LedStripsTask,
         "Failed to transmit RMT data", MAX_TRANSFER_ATTEMPTS,
@@ -124,8 +136,15 @@ bool Ws2812Rmt::Transmit(const uint8_t *grb_data)
 
 bool Ws2812Rmt::WaitUntilDone()
 {
+#if FRAXIS_DISABLE_LED_STRIPS
+    return true;
+#endif
     constexpr uint32_t RMT_TX_TIMEOUT_MS = 100;
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+    constexpr uint8_t MAX_WAIT_ATTEMPTS = 1;
+#else
     constexpr uint8_t MAX_WAIT_ATTEMPTS = 3;
+#endif
     const bool completed = M90::Retry::Run(
         _errorLogged ? nullptr : _log, M30::Types::ETaskId::LedStripsTask,
         "Failed to wait for RMT transmission", MAX_WAIT_ATTEMPTS,

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "SpiDeviceDriver.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M80_Services/SpiService/ISpiService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/ILog.hpp"
@@ -43,6 +44,9 @@ SpiDeviceDriver::SpiDeviceDriver(uint8_t port, uint8_t mosiPin, uint8_t misoPin,
 
     bool SpiDeviceDriver::Initialize()
     {
+#if FRAXIS_DISABLE_MICRO_SD_CARD
+        return false;
+#endif
         if (!GetSpi().ParamConfig(_port, _mosiPin, _misoPin, _sclkPin, _csPin,
                                   _frequency) ||
             !GetSpi().DriverInstall(_port))

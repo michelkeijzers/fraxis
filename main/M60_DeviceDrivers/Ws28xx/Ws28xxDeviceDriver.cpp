@@ -4,8 +4,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Ws28xxDeviceDriver.hpp"
-#include "IWs2812Rmt.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M50_DeviceModels/Ws28xx/Ws28xxDeviceModel.hpp"
+#include "IWs2812Rmt.hpp"
 
 namespace M60::Ws28xx
 {
@@ -26,6 +27,9 @@ Ws28xxDeviceDriver::Ws28xxDeviceDriver(
 
     void Ws28xxDeviceDriver::Initialize()
     {
+#if FRAXIS_DISABLE_LED_STRIPS
+        return;
+#endif
         _framePending = false;
         if (!_ws2812Rmt.Initialize())
         {
@@ -36,6 +40,9 @@ Ws28xxDeviceDriver::Ws28xxDeviceDriver(
 
     bool Ws28xxDeviceDriver::WriteToLedStrip()
     {
+#if FRAXIS_DISABLE_LED_STRIPS
+        return false;
+#endif
         if (!IsInitialized())
         {
             return false;
@@ -64,6 +71,9 @@ Ws28xxDeviceDriver::Ws28xxDeviceDriver(
 
     void Ws28xxDeviceDriver::WaitForLedStrip()
     {
+#if FRAXIS_DISABLE_LED_STRIPS
+        return;
+#endif
         _ws2812Rmt.WaitUntilDone();
     }
 }

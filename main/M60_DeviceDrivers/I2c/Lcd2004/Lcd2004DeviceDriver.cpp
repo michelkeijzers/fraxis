@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Lcd2004DeviceDriver.hpp"
+#include "../../../M00_System/BuildFlags.hpp"
 
 #include "../../../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../../../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
@@ -78,6 +79,9 @@ Lcd2004DeviceDriver::Lcd2004DeviceDriver(
 
     void Lcd2004DeviceDriver::Initialize()
     {
+#if FRAXIS_DISABLE_LCD2004
+        return;
+#endif
         GetAssert().IsNot0(M30::Types::ETaskId::I2cTask, GetI2cAddress(), "I2C address not set");
         GetRtosTask().DelayTask(50);
 
@@ -132,15 +136,22 @@ Lcd2004DeviceDriver::Lcd2004DeviceDriver(
 
     void Lcd2004DeviceDriver::Update()
     {
-        constexpr uint8_t RETRY_UPDATE_INTERVAL = 10;
+#if FRAXIS_DISABLE_LCD2004
+        return;
+#endif
         if (!_available || !IsInitialized())
         {
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+            return;
+#else
+            constexpr uint8_t RETRY_UPDATE_INTERVAL = 10;
             if (++_retryCount >= RETRY_UPDATE_INTERVAL)
             {
                 _retryCount = 0;
                 Initialize();
             }
             return;
+#endif
         }
 
         _writeFailed = false;

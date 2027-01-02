@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Mcp23017DeviceDriver.hpp"
+#include "../../../M00_System/BuildFlags.hpp"
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../../../M50_DeviceModels/IDeviceModel.hpp"
 #include "../../../M80_Services/GpioService/GpioService.hpp"
@@ -90,6 +91,9 @@ Mcp23017DeviceDriver::Mcp23017DeviceDriver(
 
     void Mcp23017DeviceDriver::Initialize()
     {
+#if FRAXIS_DISABLE_MCP23017
+        return;
+#endif
         if (!SendInputPinsMask())
         {
             MarkUnavailable();
@@ -180,6 +184,9 @@ Mcp23017DeviceDriver::Mcp23017DeviceDriver(
     /// @return 
     uint16_t Mcp23017DeviceDriver::ReadLastInterrupGpioStates()
     {
+#if FRAXIS_DISABLE_MCP23017
+        return _lastGpioStates;
+#endif
         if (!g_mcpInterruptTriggered.exchange(false, std::memory_order_acq_rel))
         {
             return _lastGpioStates;
@@ -210,11 +217,17 @@ Mcp23017DeviceDriver::Mcp23017DeviceDriver(
     /// @brief Reads the current GPIO levels and clears the interrupt flag.
     uint16_t Mcp23017DeviceDriver::ReadGpioStates()
     {
-        constexpr uint8_t RETRY_POLL_INTERVAL = 50;
+#if FRAXIS_DISABLE_MCP23017
+        return _lastGpioStates;
+#endif
         g_mcpInterruptTriggered.store(false, std::memory_order_release);
 
         if (!_available)
         {
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+            return _lastGpioStates;
+#else
+            constexpr uint8_t RETRY_POLL_INTERVAL = 50;
             if (++_retryCount >= RETRY_POLL_INTERVAL)
             {
                 _retryCount = 0;
@@ -224,6 +237,7 @@ Mcp23017DeviceDriver::Mcp23017DeviceDriver(
             {
                 return _lastGpioStates;
             }
+#endif
         }
 
         auto& deviceDriver = GetI2cDeviceDriver();
@@ -247,6 +261,9 @@ Mcp23017DeviceDriver::Mcp23017DeviceDriver(
 
     bool Mcp23017DeviceDriver::HasInterruptTriggered() const
     {
+#if FRAXIS_DISABLE_MCP23017
+        return false;
+#endif
         return g_mcpInterruptTriggered.load(std::memory_order_acquire);
     }
 
@@ -259,6 +276,9 @@ Mcp23017DeviceDriver::Mcp23017DeviceDriver(
 
     void Mcp23017DeviceDriver::WriteToDriver()
     {
+#if FRAXIS_DISABLE_MCP23017
+        return;
+#endif
         if (GetDeviceModel().IsDirty())
         {
             if (!_available)

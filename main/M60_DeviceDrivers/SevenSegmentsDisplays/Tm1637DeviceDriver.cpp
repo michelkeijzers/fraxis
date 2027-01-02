@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Tm1637DeviceDriver.hpp"
+#include "../../M00_System/BuildFlags.hpp"
 #include "../../M50_DeviceModels/SevenSegmentsDisplays/Tm1637/Tm1637DeviceModel.hpp"
 #include "../../M80_Services/GpioService/GpioService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
@@ -46,6 +47,9 @@ Tm1637DeviceDriver::Tm1637DeviceDriver(
 
     void Tm1637DeviceDriver::Initialize()
     {
+#if FRAXIS_DISABLE_TM1637
+        return;
+#endif
         _writeFailed = false;
         if (GetGpio().ConfigAsOutput(_clockPin) != ESP_OK)
         {
@@ -86,15 +90,22 @@ Tm1637DeviceDriver::Tm1637DeviceDriver(
 
     void Tm1637DeviceDriver::SendToDisplay()
     {
-        constexpr uint8_t RETRY_UPDATE_INTERVAL = 10;
+#if FRAXIS_DISABLE_TM1637
+        return;
+#endif
         if (!_available || !IsInitialized())
         {
+#if FRAXIS_DISABLE_HARDWARE_RETRIES
+            return;
+#else
+            constexpr uint8_t RETRY_UPDATE_INTERVAL = 10;
             if (++_retryCount >= RETRY_UPDATE_INTERVAL)
             {
                 _retryCount = 0;
                 Initialize();
             }
             return;
+#endif
         }
 
         auto& tm1637DeviceModel = 
