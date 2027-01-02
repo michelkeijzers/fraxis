@@ -239,13 +239,12 @@ namespace M22::ColorPatternsTests
         EXPECT_EQ(LastLcdLine(fixture, 3U),
             std::string(" [J2-Btn: Randomize]"));
 
+        EXPECT_EQ(app.GetBrightnessFactorPercentage(), 100U);
         const auto& messages = fixture.ledStripsMessages.sent;
-        ASSERT_EQ(messages.size(), 1U + FRAME_MESSAGE_COUNT);
-        EXPECT_EQ(messages[0].type, LedStripsMessage::EType::Brightness);
-        EXPECT_EQ(messages[0].brightness.percentage, 100U);
-        EXPECT_EQ(messages[1].type, LedStripsMessage::EType::Pixel);
+        ASSERT_EQ(messages.size(), FRAME_MESSAGE_COUNT);
+        EXPECT_EQ(messages[0].type, LedStripsMessage::EType::Pixel);
         EXPECT_EQ(
-            messages[1].pixel.panelId,
+            messages[0].pixel.panelId,
             M30::Types::ELedPanelId::Strips5x72);
 
         const MatrixFrame matrix1 =
@@ -324,8 +323,8 @@ namespace M22::ColorPatternsTests
         EXPECT_TRUE(app.GetDensity() == EDensity::Ultra);
         EXPECT_TRUE(app.GetDirection() == EDirection::Bounce);
         EXPECT_EQ(app.GetBrightness(), 50U);
+        EXPECT_EQ(app.GetBrightnessFactorPercentage(), 50U);
         EXPECT_EQ(app.GetAutoCycleSeconds(), 5U);
-        EXPECT_EQ(fixture.ledStripsMessages.sent[0].brightness.percentage, 50U);
         EXPECT_EQ(LastLcdLine(fixture, 0U), Padded("PATTERN: Plasma"));
         EXPECT_EQ(LastLcdLine(fixture, 1U), Padded("PALETTE: Neon"));
         EXPECT_EQ(LastLcdLine(fixture, 2U),
@@ -336,13 +335,9 @@ namespace M22::ColorPatternsTests
         const StripFrame strip = BuildStripFrame(fixture);
         EXPECT_GT(ChannelSum(matrix), 0U);
         EXPECT_GT(ChannelSum(strip), 0U);
-        for (size_t index = 0U; index < matrix.size(); ++index)
+        for (const auto& message : fixture.ledStripsMessages.sent)
         {
-            EXPECT_LE(matrix[index], 127U);
-        }
-        for (size_t index = 0U; index < strip.size(); ++index)
-        {
-            EXPECT_LE(strip[index], 127U);
+            EXPECT_NE(message.type, LedStripsMessage::EType::Brightness);
         }
     }
 
@@ -677,11 +672,12 @@ namespace M22::ColorPatternsTests
         EXPECT_TRUE(app.GetDensity() == EDensity::Medium);
         EXPECT_TRUE(app.GetDirection() == EDirection::Forward);
         EXPECT_EQ(app.GetBrightness(), 100U);
+        EXPECT_EQ(app.GetBrightnessFactorPercentage(), 100U);
         ASSERT_FALSE(fixture.ledStripsMessages.sent.empty());
-        EXPECT_EQ(
-            fixture.ledStripsMessages.sent[0].type,
-            LedStripsMessage::EType::Brightness);
-        EXPECT_EQ(fixture.ledStripsMessages.sent[0].brightness.percentage, 100U);
+        for (const auto& message : fixture.ledStripsMessages.sent)
+        {
+            EXPECT_NE(message.type, LedStripsMessage::EType::Brightness);
+        }
     }
 
     TEST(ColorPatternsTest, InputIgnoredWhenNotRunning)

@@ -753,6 +753,64 @@ namespace M20::ApplicationsManagerTests
         EXPECT_TRUE(restoredSystemBrightness);
     }
 
+    TEST(ApplicationsManagerTest, ColorPatternsResetAppliesBrightnessImmediately)
+    {
+        ApplicationsTestFixture fixture;
+        using LedStripsMessage = M30::LedStrips::LedStripsQueue::Message;
+        fixture.manager.SetLedStripsBrightness(80);
+
+        auto* brightnessSetting = fixture.sendFixture.highscoresRepository
+            .EditPresets(M20::Applications::EApplicationId::ColorPatterns)
+            .GetSelectedPreset().GetSettings().GetValue("Brightness");
+        ASSERT_NE(brightnessSetting, nullptr);
+        brightnessSetting->SetInt(50);
+
+        fixture.manager.StartApplication(
+            M20::Applications::EApplicationId::ColorPatterns);
+        fixture.sendFixture.ledStripsMessages.Clear();
+
+        fixture.manager.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player2, true);
+        fixture.manager.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player2, false);
+        fixture.sendFixture.ledStripsMessages.Clear();
+        fixture.manager.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player2, true);
+
+        bool doublePressResetApplied = false;
+        for (const auto& message : fixture.sendFixture.ledStripsMessages.sent)
+        {
+            if ((message.type == LedStripsMessage::EType::Brightness) &&
+                (message.brightness.percentage == 80U))
+            {
+                doublePressResetApplied = true;
+            }
+        }
+        EXPECT_TRUE(doublePressResetApplied);
+
+        brightnessSetting->SetInt(50);
+        fixture.manager.ResumeApplication();
+        fixture.sendFixture.ledStripsMessages.Clear();
+
+        fixture.manager.OnJoystickButtonChanged(
+            M30::Types::EJoystickId::Player2, true);
+        for (uint32_t tick = 0U; tick < 1000U; ++tick)
+        {
+            fixture.manager.Run();
+        }
+
+        bool holdResetApplied = false;
+        for (const auto& message : fixture.sendFixture.ledStripsMessages.sent)
+        {
+            if ((message.type == LedStripsMessage::EType::Brightness) &&
+                (message.brightness.percentage == 80U))
+            {
+                holdResetApplied = true;
+            }
+        }
+        EXPECT_TRUE(holdResetApplied);
+    }
+
     TEST(ApplicationsManagerTest, ReadNvsSettingsWithMissingKeysAppliesDefaults)
     {
         ApplicationsTestFixture fixture;

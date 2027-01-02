@@ -93,6 +93,7 @@ namespace M20
         _assert(assert),
         _stringUtilities(stringUtilities),
         _isPaused(false),
+        _appliedBrightnessFactorPercentage(100U),
         _destroyFunction(nullptr)
     {
         _menuApplication.SetInputManager(&_inputManager);
@@ -144,6 +145,7 @@ namespace M20
             _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
                                  _activeApplication, "_activeApplication");
             _activeApplication->OnJoystickDirectionChanged(id, direction);
+            ApplyActiveApplicationOutputFactorsIfChanged();
         }
     }
 
@@ -162,6 +164,7 @@ namespace M20
             _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
                                  _activeApplication, "_activeApplication");
             _activeApplication->OnJoystickButtonChanged(id, state);
+            ApplyActiveApplicationOutputFactorsIfChanged();
         }
     }
 
@@ -220,6 +223,7 @@ namespace M20
             _assert.IsNotNullptr(M30::Types::ETaskId::ApplicationsTask,
                                  _activeApplication, "_activeApplication");
             _activeApplication->OnInputEvent(inputId, event);
+            ApplyActiveApplicationOutputFactorsIfChanged();
         }
     }
 
@@ -305,6 +309,7 @@ namespace M20
         else
         {
             _activeApplication->Tick();
+            ApplyActiveApplicationOutputFactorsIfChanged();
         }
     }
 
@@ -591,10 +596,26 @@ namespace M20
             const uint8_t factor = (_activeApplication != nullptr)
                 ? _activeApplication->GetBrightnessFactorPercentage()
                 : 100U;
+            _appliedBrightnessFactorPercentage = factor;
             _queueWriters->GetLedStripsQueueWriter().SendLedStripsBrightness(
                 ScalePercentage(
                     _nvsSettings.GetLedStripsBrightness(), factor, 100U));
         }
+    }
+
+    void ApplicationsManager::ApplyActiveApplicationOutputFactorsIfChanged()
+    {
+        if ((_activeApplication == nullptr) || (_queueWriters == nullptr))
+        {
+            return;
+        }
+        if (_activeApplication->GetBrightnessFactorPercentage() ==
+            _appliedBrightnessFactorPercentage)
+        {
+            return;
+        }
+        Apply7SegmentsBrightness();
+        ApplyLedStripsBrightness();
     }
 
     void ApplicationsManager::ApplyBuzzerVolume()

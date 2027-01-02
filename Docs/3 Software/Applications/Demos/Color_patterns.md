@@ -2,7 +2,7 @@
 
 ## Background
 
-Color Patterns is a dynamic visual demo and hardware visualization utility designed for low-resolution matrix displays (5 × 72 horizontal playfield or 16 × 16 square matrix). It generates animated algorithmic lighting effects, color shifts, and geometric patterns. Users can manipulate animation presets, color palettes, speeds, and rendering modes in real time using dual joystick controls, with active configuration status displayed on the secondary LCD2004 screen.
+Color Patterns is a dynamic visual demo and hardware visualization utility for the central 5 × 72 LED strips and the two 16 × 16 LED matrices. It generates animated algorithmic lighting effects, color shifts, and geometric patterns. All three panels render the same pattern together, and both 16 × 16 matrices show the same frame. Users can change patterns, palettes, speed, and density in real time with the dual joystick controls. Direction comes from the selected preset or from Randomize. The active configuration status is shown on the LCD2004 screen.
 
 ## ALTERNATIVE NAMES
 
@@ -17,18 +17,18 @@ Color Patterns is a dynamic visual demo and hardware visualization utility desig
 
 ## TAGS
 
-1 Player, 2 Players, Utility, Creative, Visuals, Demo, Matrix Effect
+1 Player, 2 Players, Creative, Visuals, Demo, Matrix Effect
 
 ## ORIENTATION
 
-Both (5 × 72 or 16 × 16)
+Both (5 × 72 strips and two 16 × 16 matrices)
 
 ## HARDWARE INTERFACE
 
 ### Displays
 
-* **Main LED Matrix (5 × 72 or 16 × 16):** Displays the active rendered visual color pattern and animation effects.
-* **LCD2004 (20x4 Character Display):** Displays current pattern names, active color palettes, animation speed, brightness levels, and parameter values.
+* **LED Panels (5 × 72 LED strips and two 16 × 16 LED matrices):** All three panels render the active color pattern and animation effects at the same time. Both 16 × 16 matrices show the same frame. Every pattern renders on all three panels.
+* **LCD2004 (20x4 Character Display):** Displays current pattern names, active color palettes, animation speed, and density level. It does not show brightness.
 
 ### Dual Joystick Controls
 
@@ -36,16 +36,16 @@ Both (5 × 72 or 16 × 16)
 | ----- | ----- | ----- |
 | **Joystick 1 (Up / Down)** | Select Pattern | Cycles through available pattern algorithms. |
 | **Joystick 1 (Left / Right)** | Select Color Palette | Cycles through active color schemes. |
-| **Joystick 1 Button** | Toggle Mode / Pause | Pauses animation flow or toggles specific visual sub-modes. |
-| **Joystick 2 (Up / Down)** | Speed Control | Increases or decreases the animation refresh rate. |
-| **Joystick 2 (Left / Right)** | Parameter Adjust | Modifies pattern density, scale, or direction parameters. |
-| **Joystick 2 Button** | Randomize / Reset | Instantly randomizes active parameters or resets settings to defaults. |
+| **Joystick 1 Button** | Toggle Pause | Pauses or resumes the animation. |
+| **Joystick 2 (Up / Down)** | Speed Control | Increases or decreases the animation speed in 10% steps. |
+| **Joystick 2 (Left / Right)** | Pattern Density | Selects Low, Medium, High, or Ultra density. |
+| **Joystick 2 Button** | Randomize / Reset | A single press randomizes pattern, palette, speed, density, direction, and seed. A double press within 400 ms, or a hold of 1 second, resets the active parameters to defaults. |
 
 ## CORE FEATURES
 
 ### Real-Time Pattern Rendering
 
-Color Patterns continuously computes dynamic visual algorithms rendered directly to the main WS2812B matrix:
+Color Patterns continuously computes dynamic visual algorithms rendered directly to the central 5 × 72 LED strips and both 16 × 16 LED matrices:
 
 * **Real-time Navigation:** Change patterns smoothly on the fly without stopping execution.
 * **Dual-Joystick Parameter Control:** Adjust speed and pattern density simultaneously using separate analog/digital inputs.
@@ -59,15 +59,15 @@ The secondary LCD2004 screen acts as a live parameter readout during operation:
 +--------------------+
 | PATTERN: Plasma    |
 | PALETTE: Neon      |
-| SPEED: 85% DENS: 4 |
+| SPEED: 90% DENS: 4 |
 | [J2-Btn: Randomize]|
 +--------------------+
 ```
 
 * **Line 1:** Currently selected pattern algorithm.
 * **Line 2:** Active color palette scheme.
-* **Line 3:** Real-time speed percentage and pattern spatial density level.
-* **Line 4:** Contextual button hints and action feedback.
+* **Line 3:** Real-time speed percentage (10% to 200% in 10% steps) and pattern density level (1 to 4).
+* **Line 4:** Contextual button hints and action feedback. During normal operation it shows `[J2-Btn: Randomize]`. When paused it shows `[PAUSED] J1: Resume`.
 
 ## DEMO SETTINGS
 
@@ -77,10 +77,10 @@ The secondary LCD2004 screen acts as a live parameter readout during operation:
 | ----- | ----- | ----- |
 | **Pattern Type** | Rainbow, Plasma, Ripple, Fire, Matrix Rain, Snake Race, Galaxy, Knight Rider, Stroboscope, Starfield, Bouncing Balls | Active algorithmic pattern rendered on matrix. |
 | **Color Palette** | Spectrum, Fire, Ocean, Neon, Pastel, Monochrome, Cyberpunk | Color palette mapped to pattern calculations. |
-| **Animation Speed** | 10% - 200% | Movement velocity and calculation frame rate. |
+| **Animation Speed** | 10% - 200% (step 10%) | Movement velocity and calculation frame rate. |
 | **Pattern Density** | Low, Medium, High, Ultra | Spatial scale or frequency of wave patterns. |
-| **Direction** | Forward, Reverse, Bounce, Radial | Directional flow of the rendered pattern. |
-| **Brightness** | 10% - 100% | Master luminosity limit for matrix protection. |
+| **Direction** | Forward, Reverse, Bounce, Radial | Directional flow of the rendered pattern. Set by the selected preset or by Randomize. The joysticks do not change it. |
+| **Brightness** | 10% - 100% (step 10%) | Brightness factor for the LED strips. Combined with the system brightness at start, resume, and J2 reset. |
 | **Auto-Cycle** | Off, 5s, 10s, 30s, 60s | Automatically cycles to the next pattern on timer. |
 
 ---
@@ -103,13 +103,13 @@ The secondary LCD2004 screen acts as a live parameter readout during operation:
 **Description:** Inspired by classic terminal code cascades. Glowing bright green (or palette-mapped) "heads" trail fading green tails downward across matrix columns.
 
 ### Snake Race
-**Description:** Autonomous multi-pixel "snakes" weave across the matrix grid simultaneously, changing direction upon encountering edges or each other while leaving temporary fading light trails.
+**Description:** Autonomous multi-pixel "snakes" move across the panel and leave temporary fading light trails. Forward and Reverse wrap around the edges. Bounce reverses direction at the edges. Snakes do not collide with or change direction for each other.
 
 ### Galaxy
 **Description:** A deep space visual simulation featuring twinkling white and cool blue/cyan star pixels rotating around a dense cosmic core or drifting slowly across the void.
 
 ### Knight Rider (Cylon Scanner)
-**Description:** A high-contrast oscillating laser beam sweeping continuously back and forth across the horizontal or vertical axis, featuring an incandescent trailing fade effect.
+**Description:** A high-contrast bright head with an incandescent trailing fade sweeps along the horizontal axis. Forward and Reverse wrap around the edges. Bounce moves the head back and forth. Radial moves the head outward from the center and back. It does not sweep vertically.
 
 ### Stroboscope
 **Description:** High-frequency, synchronized full-matrix flashes at controllable pulse intervals. Designed for intense hardware testing or rhythm visualizer effects.
@@ -118,7 +118,7 @@ The secondary LCD2004 screen acts as a live parameter readout during operation:
 **Description:** Displays central point expansion where pixel stars accelerate toward the outer edges of the matrix, creating the visual effect of moving forward through space at warp speeds.
 
 ### Bouncing Balls
-**Description:** Simulates several elastic physics-based energy spheres bouncing off the grid borders, exchanging momentum and producing dynamic color flashes upon wall contact.
+**Description:** Simulates several balls that bounce off the grid borders independently. Balls do not collide with or exchange momentum with each other. A ball near a wall uses the last color of the palette.
 
 ---
 
@@ -170,6 +170,15 @@ Values:
 * 5 - 60 seconds interval
 
 When enabled, the demo periodically cycles to the next pattern type while maintaining user-defined brightness and speed limits.
+
+### Brightness
+
+Sets the brightness factor for the LED strips.
+
+Values:
+* 10% to 100% (step 10%)
+
+Color Patterns does not send LED strip brightness itself. `ApplicationsManager` applies the effective brightness from the system settings and the Color Patterns `Brightness` factor at start and resume, and when the system brightness changes. A reset by double press or hold on the J2 button applies the factor immediately. 10% uses one tenth of the system value and 100% uses the system value. The application does not scale the pixel colors. The value is set in the preset. It is not adjustable with the joysticks.
 
 ## See also
 

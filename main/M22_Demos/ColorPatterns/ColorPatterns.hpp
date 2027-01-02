@@ -124,8 +124,6 @@ namespace M22::ColorPatterns
 
         void ApplySettings();
 
-        void ApplyBrightness();
-
         void UpdateStatusLcd();
 
         void ResetPatternState();

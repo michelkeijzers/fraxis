@@ -4,7 +4,7 @@
 
 | Name | Description | Tags | Displays | Orientation |
 | -- | -- | -- | -- | -- |
-| Color Patterns | Shows various color patterns | 1 Player, 2 Players, Utility, Creative, Visuals, Demo, Matrix Effect | 16x16, 5x72 | Both |
+| Color Patterns | Shows color patterns on the 5x72 LED strips and both 16x16 LED matrices | 1 Player, 2 Players, Creative, Visuals, Demo, Matrix Effect | 16x16, 5x72 | Both |
 
 ## Application Names Mapping
 

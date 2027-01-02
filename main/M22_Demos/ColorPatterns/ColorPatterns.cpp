@@ -1202,14 +1202,10 @@ namespace M22::ColorPatterns
                 value->GetEnumIndex(), 0, 4));
             _autoCycleSeconds = AUTO_CYCLE_SECONDS[index];
         }
+        SetBrightnessFactorPercentage(_brightness);
         _frameIntervalMs = static_cast<uint16_t>(
             BASE_FRAME_PERIOD_MS /
             static_cast<uint16_t>(_speedPercent));
-    }
-
-    void ColorPatterns::ApplyBrightness()
-    {
-        GetSend().LedStripsBrightness(_brightness);
     }
 
     void ColorPatterns::UpdateStatusLcd()
@@ -1320,17 +1316,9 @@ namespace M22::ColorPatterns
                     for (uint8_t y = 0U; y < height; y++)
                     {
                         const Rgb color = ComputePixel(context, x, y);
-                        const uint8_t red = static_cast<uint8_t>(
-                            (static_cast<uint16_t>(color.red) * _brightness) /
-                            100U);
-                        const uint8_t green = static_cast<uint8_t>(
-                            (static_cast<uint16_t>(color.green) * _brightness) /
-                            100U);
-                        const uint8_t blue = static_cast<uint8_t>(
-                            (static_cast<uint16_t>(color.blue) * _brightness) /
-                            100U);
                         send.Pixel(
-                            panelId, x, y, red, green, blue);
+                            panelId, x, y,
+                            color.red, color.green, color.blue);
                     }
                 }
                 send.FrameReady(panelId);
@@ -1493,7 +1481,7 @@ namespace M22::ColorPatterns
         _seed = 0U;
         _frameIntervalMs = static_cast<uint16_t>(
             BASE_FRAME_PERIOD_MS / 100U);
-        ApplyBrightness();
+        SetBrightnessFactorPercentage(_brightness);
         OnPatternChanged();
     }
 
@@ -1521,7 +1509,6 @@ namespace M22::ColorPatterns
         _autoCycleTicks = 0U;
         _j2HoldTicks = 0U;
         ResetPatternState();
-        ApplyBrightness();
         UpdateStatusLcd();
         RenderFrame();
     }
@@ -1537,7 +1524,6 @@ namespace M22::ColorPatterns
         _frameAccumulator = 0U;
         _autoCycleTicks = 0U;
         ResetPatternState();
-        ApplyBrightness();
         UpdateStatusLcd();
         RenderFrame();
     }

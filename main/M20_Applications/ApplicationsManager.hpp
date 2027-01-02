@@ -289,6 +289,8 @@ namespace M20
 
         bool _isPaused;
 
+        uint8_t _appliedBrightnessFactorPercentage;
+
         void (*_destroyFunction)(M20::Applications::Application *);
 
         void DisableTm1637Displays();
@@ -304,6 +306,8 @@ namespace M20
         void Apply7SegmentsBrightness();
 
         void ApplyLedStripsBrightness();
+
+        void ApplyActiveApplicationOutputFactorsIfChanged();
 
         void ApplyBuzzerVolume();
 
