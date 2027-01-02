@@ -61,14 +61,17 @@ Has three jobs. The jobs run in parallel.
 2. Set up MSBuild.
 3. Restore the cached NuGet packages for `Simulator/packages`.
    The cache key uses the hash of the `packages.config` files.
-4. Restore the NuGet packages of `Simulator\UnitTests`.
+4. Restore the NuGet packages of `Simulator\UnitTests` into `Simulator/packages`.
+   The folder is no longer in git. A partial `packages` folder in git made NuGet report
+   "already installed" and skip the extraction, so the build could not find the package targets.
 5. Build `Simulator\UnitTests\UnitTests.vcxproj`.
 6. Run `UnitTests.exe`.
 7. Run `UnitTests.exe` again with `--gtest_shuffle` (fixed seed 0).
 
 ### 2. Simulator tests (`simulator-tests.yml`)
 
-Triggers: `pull_request` and manual only. No `push` trigger.
+Triggers: `push`, `pull_request`, manual.
+Runs only when the `simulator_tests` area changed (see Path filters).
 
 1. Check out the repository.
 2. Install GoogleTest (`libgtest-dev`).
@@ -112,13 +115,13 @@ It does not check the whole repository again.
 Triggers: `push`, `pull_request`, manual.
 Has two jobs. The jobs run in parallel.
 
-**Job `build`** (Windows, matrix Debug + Release, x64):
+**Job `diagnostics-monitor-build`** (Windows, matrix Debug + Release, x64):
 
 1. Check out the repository.
 2. Set up MSBuild.
 3. Build `Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj`.
 
-**Job `test`** (Windows):
+**Job `diagnostics-monitor-test`** (Windows):
 
 1. Check out the repository.
 2. Set up MSBuild.
@@ -147,7 +150,7 @@ This workflow only compiles. It does not upload a firmware file or run tests.
 
 ### 8. KiCad design rules (`kicad-design-rules.yml`)
 
-Triggers: `push` and `pull_request` only when `Hardware/Kicad/**`, `.github/docker/kicad/**` or the workflow file changes; manual.
+Triggers: `push`, `pull_request`, manual. Runs only when the `kicad` area changed (see Path filters).
 Uses a container image with KiCad 10 already installed.
 The image name is `ghcr.io/<owner>/fraxis-kicad:<KICAD_VERSION>-<hash>`.
 `<KICAD_VERSION>` and `<hash>` are read from `.github/docker/kicad/Dockerfile`.
@@ -175,7 +178,7 @@ KiCad is never installed directly with `apt` in this workflow.
 Triggers: `push` on `main` only, `pull_request`, manual.
 Has two jobs.
 
-**Job `build`** (Linux):
+**Job `android-build`** (Linux):
 
 1. Check out the repository.
 2. Set up JDK 17 (Temurin).
@@ -188,7 +191,7 @@ Has two jobs.
 6. Build the debug APK with Gradle in `Simulator/Android`.
 7. Upload the APK as an artifact.
 
-**Job `publish`** (Linux, only on push to `main`, needs `build`):
+**Job `publish`** (Linux, only on push to `main`, needs `android-build`):
 
 1. Download the APK artifact.
 2. Create or update the GitHub release `v1.0.<run number>` with the APK.
@@ -199,7 +202,7 @@ Has two jobs.
 Triggers: `push`, `pull_request`, manual.
 Has two jobs.
 
-**Job `generate`** (Linux):
+**Job `doxygen-generate`** (Linux):
 
 1. Check out the repository.
 2. Set up GitHub Pages (only on `main`).
@@ -208,7 +211,7 @@ Has two jobs.
 5. Upload the HTML as an artifact.
 6. Upload the Pages artifact (only on `main`).
 
-**Job `deploy`** (Linux, only on `main`, needs `generate`):
+**Job `doxygen-deploy`** (Linux, only on `main`, needs `doxygen-generate`):
 
 1. Deploy the Pages artifact to GitHub Pages.
 
@@ -254,8 +257,8 @@ If the build fails, the test step does not run.
 
 Only two places need a fixed order, and both use `needs:`:
 
-- `android-build.yml`: `publish` needs `build`.
-- `doxygen.yml`: `deploy` needs `generate`.
+- `android-build.yml`: `publish` needs `android-build`.
+- `doxygen.yml`: `doxygen-deploy` needs `doxygen-generate`.
 
 Would an order between workflows save time? No.
 The total time is the time of the slowest workflow.
@@ -271,6 +274,70 @@ The workflows also build different things:
 
 The unit tests do not use the ESP32 firmware, the APK, or the Windows simulator.
 There is nothing to wait for.
+
+## Path filters
+
+Every workflow starts on each push and pull request, but most builds and tests do not run.
+Workflow-level `paths` filters would leave required checks pending when skipped.
+So each CI workflow starts with a small `changes` job on Ubuntu instead.
+
+1. The `changes` job runs `scripts/changed_areas.py`.
+2. The script compares the changed files of the commit or pull request with a path list per area.
+   It prints `area=true` or `area=false` for each area.
+3. Each build or test job has `needs: changes` and `if: needs.changes.outputs.<area> == 'true'`.
+   When the area did not change, the job is skipped. A skipped job counts as success, so required checks still pass.
+4. On manual runs (`workflow_dispatch`), all areas are true and all jobs run.
+
+A docs-only change now runs only the Doxygen build and the whitespace check.
+A KiCad-only change runs only the KiCad design rules and the whitespace check.
+A software change runs the build and test jobs that use the changed files.
+
+| Area | Workflow | Trigger paths |
+| -- | -- | -- |
+| `unit_tests` | `unit-tests.yml` | `main/**`, `UnitTests/**`, `Simulator/UnitTests/**`, `CMakeLists.txt`, the workflow |
+| `simulator_tests` | `simulator-tests.yml` | `main/**`, `UnitTests/**`, `Simulator/UnitTests/**`, `CMakeLists.txt`, the workflow |
+| `visual_studio_build` | `visual-studio-build.yml` | `main/**`, `Simulator/**` without `Simulator/Android/**`, the workflow |
+| `project_sync` | `visual-studio-project-sync.yml` | `main/**`, `Simulator/**` without `Simulator/Android/**`, `scripts/check_vcxproj_sync.py`, the workflow |
+| `diagnostics_monitor` | `diagnostics-monitor-build.yml` | `main/**`, `Simulator/**` without `Simulator/Android/**`, the workflow |
+| `esp32` | `esp32-build.yml` | `main/**`, `CMakeLists.txt`, `sdkconfig*`, the workflow |
+| `android` | `android-build.yml` | `main/**`, `Simulator/Android/**`, the workflow |
+| `docs` | `doxygen.yml` | `Docs/**`, `main/**`, `README.md`, `Manuals.md`, `Doxyfile`, the workflow |
+| `kicad` | `kicad-design-rules.yml` | `Hardware/Kicad/**`, `.github/docker/kicad/**`, the workflow |
+
+The `whitespace-check.yml` workflow has no filter. It only checks the files that changed and is very fast.
+The `kicad-image.yml` workflow keeps a `paths` filter on purpose: it publishes an image, it is not a required check.
+
+## Main branch protection
+
+The `main` branch has a GitHub ruleset named `Protect main`.
+It blocks direct pushes, force pushes and branch deletion.
+All changes to `main` must go through a pull request.
+No approval is required, so you can merge your own pull request when all checks pass.
+
+These status checks are required before a merge to `main`:
+
+- `unit-tests`
+- `host-sanitizers`
+- `simulator-windows`
+- `simulator-tests`
+- `visual-studio-build`
+- `project-sync`
+- `diagnostics-monitor-build (Debug, x64)`
+- `diagnostics-monitor-build (Release, x64)`
+- `diagnostics-monitor-test`
+- `esp32-build`
+- `android-build`
+- `doxygen-generate`
+- `design-rules`
+
+A skipped job counts as success. So a docs-only pull request passes even when the build jobs do not run.
+The required checks use unique job names. Jobs named `build` or `test` were renamed so each check has one name.
+The `publish`, `doxygen-deploy`, `trailing-whitespace` and `changes` checks are not required.
+
+The ruleset has no bypass actors. A direct push to `main` fails for everyone, including administrators.
+Use a pull request for each change, and let the checks finish before you merge.
+
+To change the ruleset: open the repository on GitHub, go to Settings, Rules, Rulesets, `Protect main`.
 
 ## Are all workflows needed?
 
@@ -294,11 +361,10 @@ Points to consider:
 
 1. **Overlap between `simulator-tests` and `unit-tests` job `host-sanitizers`.**
    Both install GoogleTest and build the simulator tests.
-   `host-sanitizers` builds them in Debug with sanitizers and runs on every push.
-   `simulator-tests` builds them in Release, but only on pull requests and manual runs.
+   `host-sanitizers` builds them in Debug with sanitizers.
+   `simulator-tests` builds them in Release and now runs on push and pull requests.
    The two checks are not the same (sanitizers vs. Release), so keep both checks.
-   But they can be jobs in one workflow, or `simulator-tests` can also run on `push` to `main`.
-   A merge to `main` without a pull request does not get the Release simulator check now.
+   They can be jobs in one workflow to have fewer files.
 2. **`visual-studio-build` and `unit-tests` job `simulator-windows`.**
    They build different targets (simulator app vs. test program) on Windows.
    Both are useful. The Windows builds are the slowest workflows.
@@ -359,13 +425,11 @@ Bad candidates:
 Always include the tool version in the cache key.
 Then a new version gets a new cache automatically. The old cache is not used.
 
-### 4. Keep the path filters
+### 4. Path filters
 
-`kicad-design-rules.yml` already runs only when `Hardware/Kicad/**` changes.
-That is the biggest time saver: most commits do not touch the hardware, so KiCad never runs.
-You can add path filters to other workflows in the same way if needed
-(for example, `visual-studio-project-sync` only when source files or `.vcxproj` files change).
-But be careful: a skipped required check can block a merge. Keep path filters only where they are safe.
+Done. All CI workflows use the shared `changes` job and `scripts/changed_areas.py`.
+A skipped job counts as success, so required checks stay green.
+See the Path filters section for the list of areas.
 
 ## Sourcery code review on request
 
@@ -407,13 +471,15 @@ On the Open Source plan, Sourcery skips pull requests with more than 2,500 chang
 
 ## Recommendations
 
-1. Keep all workflows. Merge the two simulator test checks into one workflow if you want less files.
-2. Add the Release simulator check on push to `main`, or accept that pull requests cover it.
-3. KiCad container image: done. `kicad-image.yml` builds it and `kicad-design-rules.yml` uses it.
-4. Gradle and Android SDK cache: done. `android-build.yml` uses `actions/cache` for `~/.gradle/caches`, `~/.gradle/wrapper` and the installed Android SDK packages.
-5. NuGet cache: done. `unit-tests.yml` job `simulator-windows` uses `actions/cache` for `Simulator/packages`.
-6. ESP-IDF cache: done. `esp32-build.yml` caches ccache. Keep the ESP-IDF container image as it is.
-7. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
+1. Path filters: done with the shared `changes` job and `scripts/changed_areas.py` (see Path filters).
+   Keep all workflows. Merge the two simulator test checks into one workflow if you want less files.
+2. Simulator tests on push: done. `simulator-tests.yml` runs on `push`, `pull_request` and manual runs.
+3. Main branch protection: done. Ruleset `Protect main` requires a pull request and the checks listed in Main branch protection.
+4. KiCad container image: done. `kicad-image.yml` builds it and `kicad-design-rules.yml` uses it.
+5. Gradle and Android SDK cache: done. `android-build.yml` uses `actions/cache` for `~/.gradle/caches`, `~/.gradle/wrapper` and the installed Android SDK packages.
+6. NuGet cache: done. `unit-tests.yml` job `simulator-windows` uses `actions/cache` for `Simulator/packages`.
+7. ESP-IDF cache: done. `esp32-build.yml` caches ccache. Keep the ESP-IDF container image as it is.
+8. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
 
 ## See also
 

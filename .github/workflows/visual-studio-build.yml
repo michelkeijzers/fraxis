@@ -13,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      visual_studio_build: ${{ steps.areas.outputs.visual_studio_build }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed areas
+        id: areas
+        shell: bash
+        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
+
+  visual-studio-build:
+    needs: changes
+    if: needs.changes.outputs.visual_studio_build == 'true'
     runs-on: windows-latest
     steps:
       - name: Check out repository

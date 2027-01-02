@@ -13,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      unit_tests: ${{ steps.areas.outputs.unit_tests }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed areas
+        id: areas
+        shell: bash
+        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
+
   unit-tests:
+    needs: changes
+    if: needs.changes.outputs.unit_tests == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -29,6 +46,8 @@ jobs:
         run: ctest --test-dir UnitTests/build --output-on-failure
 
   host-sanitizers:
+    needs: changes
+    if: needs.changes.outputs.unit_tests == 'true'
     runs-on: ubuntu-latest
     env:
       ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
@@ -61,6 +80,8 @@ jobs:
           -j 2
 
   simulator-windows:
+    needs: changes
+    if: needs.changes.outputs.unit_tests == 'true'
     runs-on: windows-latest
     steps:
       - name: Check out repository

@@ -2,15 +2,7 @@ name: KiCad design rules
 
 on:
   push:
-    paths:
-      - 'Hardware/Kicad/**'
-      - '.github/docker/kicad/**'
-      - '.github/workflows/kicad-design-rules.yml'
   pull_request:
-    paths:
-      - 'Hardware/Kicad/**'
-      - '.github/docker/kicad/**'
-      - '.github/workflows/kicad-design-rules.yml'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      kicad: ${{ steps.areas.outputs.kicad }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed areas
+        id: areas
+        shell: bash
+        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
+
   design-rules:
+    needs: changes
+    if: needs.changes.outputs.kicad == 'true'
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository

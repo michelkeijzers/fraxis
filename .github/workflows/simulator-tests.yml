@@ -1,6 +1,7 @@
 name: Simulator tests
 
 on:
+  push:
   pull_request:
   workflow_dispatch:
 
@@ -12,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      simulator_tests: ${{ steps.areas.outputs.simulator_tests }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed areas
+        id: areas
+        shell: bash
+        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
+
   simulator-tests:
+    needs: changes
+    if: needs.changes.outputs.simulator_tests == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository

@@ -15,7 +15,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      android: ${{ steps.areas.outputs.android }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed areas
+        id: areas
+        shell: bash
+        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
+
+  android-build:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -99,7 +116,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: android-build
     runs-on: ubuntu-latest
     permissions:
       contents: write

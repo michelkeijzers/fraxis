@@ -13,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      diagnostics_monitor: ${{ steps.areas.outputs.diagnostics_monitor }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed areas
+        id: areas
+        shell: bash
+        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
+
+  diagnostics-monitor-build:
+    needs: changes
+    if: needs.changes.outputs.diagnostics_monitor == 'true'
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -30,7 +47,9 @@ jobs:
       - name: Build diagnostics monitor
         run: msbuild Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj /t:Build /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /m
 
-  test:
+  diagnostics-monitor-test:
+    needs: changes
+    if: needs.changes.outputs.diagnostics_monitor == 'true'
     runs-on: windows-latest
     timeout-minutes: 20
     steps:

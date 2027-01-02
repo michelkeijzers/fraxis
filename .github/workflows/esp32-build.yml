@@ -13,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      esp32: ${{ steps.areas.outputs.esp32 }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed areas
+        id: areas
+        shell: bash
+        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
+
+  esp32-build:
+    needs: changes
+    if: needs.changes.outputs.esp32 == 'true'
     runs-on: ubuntu-latest
     container:
       image: espressif/idf:v5.4.1
