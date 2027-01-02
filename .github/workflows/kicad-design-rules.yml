@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'Hardware/Kicad/**'
+      - '.github/docker/kicad/**'
       - '.github/workflows/kicad-design-rules.yml'
   pull_request:
     paths:
       - 'Hardware/Kicad/**'
+      - '.github/docker/kicad/**'
       - '.github/workflows/kicad-design-rules.yml'
   workflow_dispatch:
 
@@ -25,33 +27,33 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install KiCad 10
-        env:
-          DEBIAN_FRONTEND: noninteractive
+      - name: Get KiCad image
+        shell: bash
         run: |
-          sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-          apt_options=(
-            -o Acquire::Retries=5
-            -o Acquire::http::Timeout=120
-            -o Acquire::https::Timeout=120
-          )
-          sudo apt-get "${apt_options[@]}" update
-          for attempt in 1 2 3; do
-            if sudo apt-get "${apt_options[@]}" install --yes --no-install-recommends kicad kicad-symbols kicad-footprints; then
-              exit 0
-            fi
-            echo "KiCad install failed on attempt $attempt; refreshing package lists and retrying."
-            sudo apt-get "${apt_options[@]}" update
-            sleep 10
-          done
-          exit 1
+          set -euo pipefail
+          version="$(sed -n 's/^ARG KICAD_VERSION=//p' .github/docker/kicad/Dockerfile | head -n 1 | tr -d '\r')"
+          hash="$(sha256sum .github/docker/kicad/Dockerfile | cut -c1-12)"
+          owner="$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')"
+          image="ghcr.io/${owner}/fraxis-kicad:${version}-${hash}"
+          if docker pull "$image"; then
+            echo "Using published image: $image"
+          else
+            echo "Published image not available. Building it locally: $image"
+            docker build --tag "$image" .github/docker/kicad
+          fi
+          echo "KICAD_IMAGE=$image" >> "$GITHUB_ENV"
 
       - name: Run schematic and PCB design rule checks
         shell: bash
         run: |
+          set -euo pipefail
+          report_dir="$RUNNER_TEMP/kicad-reports"
+          mkdir -p "$report_dir"
+
+          cat > "$RUNNER_TEMP/kicad-design-rules.sh" <<'SCRIPT'
           set -u
 
-          report_dir="$RUNNER_TEMP/kicad-reports"
+          report_dir="${1:?report directory is missing}"
           mkdir -p "$report_dir"
 
           mapfile -d '' boards < <(find Hardware/Kicad -name '*.kicad_pcb' -print0 | sort -z)
@@ -92,6 +94,16 @@ jobs:
           done
 
           exit "$status"
+          SCRIPT
+          chmod +x "$RUNNER_TEMP/kicad-design-rules.sh"
+
+          docker run --rm \
+            -v "$PWD:/workspace" \
+            -v "$report_dir:/reports" \
+            -v "$RUNNER_TEMP/kicad-design-rules.sh:/kicad-design-rules.sh:ro" \
+            -w /workspace \
+            "$KICAD_IMAGE" \
+            bash /kicad-design-rules.sh /reports
 
       - name: Upload design rule reports
         if: always()
