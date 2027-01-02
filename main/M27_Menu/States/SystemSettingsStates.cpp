@@ -225,8 +225,8 @@ namespace M27::States
         {
             return 1U;
         }
-        return static_cast<uint32_t>(
-            ((GetMaximum(settingIndex) - GetMinimum(settingIndex)) / step) + 1U);
+        return ((static_cast<uint32_t>(GetMaximum(settingIndex)) -
+            static_cast<uint32_t>(GetMinimum(settingIndex))) / step) + 1U;
     }
 
     /* static */ std::string SystemSettingsStates::FormatValue(

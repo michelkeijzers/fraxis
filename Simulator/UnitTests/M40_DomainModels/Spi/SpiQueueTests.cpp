@@ -133,10 +133,17 @@ namespace M40::SpiQueueTests
         EXPECT_EQ(message.data[0], 1);
         EXPECT_EQ(message.data[2], 3);
 
+        std::array<uint8_t, 600> largeData{};
+        largeData[0] = 7;
+        largeData[511] = 9;
+        largeData[599] = 11;
+
         EXPECT_TRUE(fixture.writer.SendFileDataChunk(
-            data.data(), 600, false, 6));
+            largeData.data(), 600, false, 6));
         ASSERT_EQ(fixture.rtosQueue.sent.size(), 2U);
         EXPECT_EQ(fixture.rtosQueue.sent[1].bytesUsed, 512);
+        EXPECT_EQ(fixture.rtosQueue.sent[1].data[0], 7);
+        EXPECT_EQ(fixture.rtosQueue.sent[1].data[511], 9);
         EXPECT_FALSE(fixture.rtosQueue.sent[1].lastChunk);
     }
 
