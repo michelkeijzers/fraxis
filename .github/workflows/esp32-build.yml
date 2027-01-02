@@ -20,7 +20,7 @@ jobs:
       esp32: ${{ steps.areas.outputs.esp32 }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -41,10 +41,10 @@ jobs:
       CCACHE_MAXSIZE: 250M
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache ESP-IDF compiler cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /root/.ccache
           key: >-
@@ -74,7 +74,7 @@ jobs:
           idf.py merge-bin -o merged-binary.bin
 
       - name: Upload ESP32-S3 firmware
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fraxis-esp32s3-firmware
           path: build/merged-binary.bin
