@@ -119,13 +119,17 @@ It does not check the whole repository again.
 ### 5. Diagnostics monitor build (`diagnostics-monitor-build.yml`)
 
 Triggers: `push`, `pull_request`, manual.
-Has two jobs. The jobs run in parallel.
+Has three jobs. The jobs run in parallel.
 
-**Job `diagnostics-monitor-build`** (Windows, matrix Debug + Release, x64):
+**Job `diagnostics-monitor-build-debug`** (Windows, Debug, x64) and
+**job `diagnostics-monitor-build-release`** (Windows, Release, x64):
 
 1. Check out the repository.
 2. Set up MSBuild.
 3. Build `Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj`.
+
+These are two separate jobs, not a matrix.
+A skipped matrix job reports no check, so a required matrix check stays pending.
 
 **Job `diagnostics-monitor-test`** (Windows):
 
@@ -151,8 +155,15 @@ The image has ccache installed and sets `IDF_CCACHE_ENABLE=1`, so the compiler c
 3. Source `$IDF_PATH/export.sh`.
 4. Run `idf.py set-target esp32s3`.
 5. Run `idf.py build`.
+6. Print the size report with `idf.py size`.
+   The report shows the image size and the DRAM and IRAM use, so growth is visible.
+7. Merge the bootloader, partition table and application into one file with
+   `idf.py merge-bin -o merged-binary.bin`.
+   The command writes `build/merged-binary.bin` (the output path is relative to the build folder).
+8. Upload `build/merged-binary.bin` as the artifact `fraxis-esp32s3-firmware`.
+   Flash this file at offset 0.
 
-This workflow only compiles. It does not upload a firmware file or run tests.
+This workflow does not run tests.
 
 ### 7. KiCad design rules (`kicad-design-rules.yml`)
 
@@ -326,8 +337,8 @@ These status checks are required before a merge to `main`:
 - `simulator-windows`
 - `visual-studio-build`
 - `project-sync`
-- `diagnostics-monitor-build (Debug, x64)`
-- `diagnostics-monitor-build (Release, x64)`
+- `diagnostics-monitor-build-debug`
+- `diagnostics-monitor-build-release`
 - `diagnostics-monitor-test`
 - `esp32-build`
 - `android-build`
@@ -335,6 +346,8 @@ These status checks are required before a merge to `main`:
 - `design-rules`
 
 A skipped job counts as success. So a docs-only pull request passes even when the build jobs do not run.
+Do not put a required job in a matrix. When a matrix job is skipped, its checks do not appear,
+so the required checks stay pending and the pull request cannot merge.
 The required checks use unique job names. Jobs named `build` or `test` were renamed so each check has one name.
 The `publish`, `doxygen-deploy`, `trailing-whitespace` and `changes` checks are not required.
 
@@ -354,7 +367,7 @@ All ten workflows have a clear purpose. None is empty or out of date.
 | 3 | Visual Studio project sync | Needed | Cheap. Keeps `.vcxproj` lists correct. |
 | 4 | Whitespace check | Useful | Cheap style check on changed files only. |
 | 5 | Diagnostics monitor build + test | Needed | Tests the serial diagnostics monitor tool. |
-| 6 | ESP32-S3 build | Needed | Main firmware compile check. |
+| 6 | ESP32-S3 build | Needed | Main firmware compile check. Prints the size report and uploads the merged firmware image. |
 | 7 | KiCad design rules | Needed | Correctly limited to hardware changes. Uses the KiCad 10 container image, with a local build as fallback. |
 | 8 | Android build | Needed | Builds the APK and publishes releases from `main`. |
 | 9 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
