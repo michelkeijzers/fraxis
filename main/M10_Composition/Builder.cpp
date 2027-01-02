@@ -190,6 +190,7 @@ namespace M10
         PassiveBuzzerTaskBuilder passiveBuzzerTaskBuilder;
         passiveBuzzerTaskBuilder.Build(
             GetContext().GetServices().GetRtos(),
+            GetContext().GetServices().GetPwm(),
             GetContext().GetPassiveBuzzerContext(),
             GetContext().GetDiagnosticsContext().GetWatchDog(),
             assert, 

@@ -7,8 +7,11 @@
 
 #include "ApplicationModesStates.hpp"
 #include "ApplicationSelectionStates.hpp"
+#include "SystemSettingsStates.hpp"
 #include "HighscoresStates.hpp"
+#include "PlayerIdStates.hpp"
 #include "SettingsStates.hpp"
+#include "SettingsMenuStates.hpp"
 #include "../../M20_Applications/Applications/Application.hpp"
 #include "../../M20_Applications/ApplicationCommandsResolver.hpp"
 #include "../../M20_Applications/IoStates/JoystickState.hpp"
@@ -65,6 +68,11 @@ namespace M27::States
             S030_SelectApplication = 30,
             S040_ApplicationMode = 40,
             S050_Highscores = 50,
+            S060_SelectPreset = 60,
+            S061_SelectSetting = 61,
+            S062_EditSetting = 62,
+            S070_SystemSettings = 70,
+            S071_EditGeneralSetting = 71,
             S900_SettingInteger = 900,
             S902_SettingEnum = 902,
             S903_EnterPlayerId = 903
@@ -96,9 +104,44 @@ namespace M27::States
     
         [[nodiscard]] ApplicationSelectionStates& GetApplicationSelectionStates();
     
-        // [[nodiscard]] HighscoresStates& GetHighscoresStates(); // NOSONAR VCR001 TODO highscores
+        [[nodiscard]] HighscoresStates& GetHighscoresStates();
+
+        [[nodiscard]] PlayerIdStates& GetPlayerIdStates();
+
+        [[nodiscard]] SettingsMenuStates& GetSettingsMenuStates();
+
+        [[nodiscard]] const SettingsMenuStates& GetSettingsMenuStates() const;
+
+        [[nodiscard]] SystemSettingsStates& GetSystemSettingsStates();
+
+        [[nodiscard]] const SystemSettingsStates& GetSystemSettingsStates() const;
+
+        /// @brief True when the Settings row in S010 is selected.
+        [[nodiscard]] bool IsSystemSettingsSelected() const;
 
         [[nodiscard]] EState GetCurrentState() const;
+
+        /// @brief Opens the presets and settings of the selected application.
+        void ShowSettings();
+
+        void SetState(EState newState);
+
+        /// @brief Called when the joystick returns to the center.
+        void OnJoystickCentered();
+
+        /// @brief Shows the highscores of the selected application.
+        void ShowHighscores();
+
+        /// @brief Clears the stored highscores of all presets of the selected
+        /// application. Presets and settings stay.
+        void ResetHighscores();
+
+        /// @brief Resets the settings of all presets of the selected
+        /// application to their defaults. Presets and highscores stay.
+        void ResetSettings();
+
+        /// @brief Returns from the initials entry to the application mode list.
+        void ReturnFromPlayerId();
 
         [[nodiscard]] bool GetSwapFavoriteStatus() const;
     
@@ -128,8 +171,6 @@ namespace M27::States
         void StopApplication();
     
     private:
-        static constexpr uint8_t MAX_HIGH_SCORES_ENTRIES = 10;
-
         M20::ApplicationCommandsResolver _applicationCommandsResolver;
 
         ApplicationModesStates _applicationModesStates;
@@ -137,18 +178,22 @@ namespace M27::States
         ApplicationSelectionStates _applicationSelectionStates;
     
         HighscoresStates _highscoresStates;
+
+        PlayerIdStates _playerIdStates;
     
         SettingsStates _settingsStates;
+
+        SettingsMenuStates _settingsMenuStates;
+
+        SystemSettingsStates _systemSettingsStates;
+
+        bool _systemSettingsSelected;
 
         EState _currentState;
     
         EState _previousState;
     
         std::chrono::microseconds _timeInCurrentState;
-
-        /// @details although std::set is a better type functionally, it can cause heap 
-        /// fragmentation.
-        uint8_t _selectedHighscoreIndex;
 
         bool _swapFavoriteStatus;
 
@@ -158,10 +203,9 @@ namespace M27::States
             bool condition, 
             EState newState);
 
-        void SetState(
-            EState newState);
-
         void ExecuteCurrentState();
+
+        [[nodiscard]] M20::Applications::EApplicationId GetSelectedApplicationId() const;
 
         M90::Time::ITimeUtilities& _timeUtilities;
     };

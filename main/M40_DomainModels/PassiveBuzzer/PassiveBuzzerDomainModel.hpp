@@ -50,13 +50,20 @@ namespace M40::PassiveBuzzer
 
         [[nodiscard]] bool IsPlaying() const;
 
+        void SetDutyCyclePercentage(
+            uint8_t dutyCyclePercentage);
+
+        [[nodiscard]] uint8_t GetDutyCyclePercentage() const;
+
         [[nodiscard]] M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& GetPassiveBuzzerDeviceModel();
 
     private:
         M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& _passiveBuzzerDeviceModel;
 
         uint32_t _frequency;
-    
+
         bool _isPlaying;
+
+        uint8_t _dutyCyclePercentage;
     };
 }

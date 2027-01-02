@@ -63,6 +63,34 @@ namespace M20::QueuesTests
         EXPECT_EQ(fixture.i2cOutputWriter.GetDroppedMessageCount(), 0U);
     }
 
+    TEST(QueueWriterTest, I2cOutputQueueWriterSendsLcdControlMessages)
+    {
+        M20::UnitTests::SendFixture fixture;
+
+        fixture.i2cOutputWriter.SendLcd2004ClearScreen();
+        fixture.i2cOutputWriter.SendLcd2004ReturnHome();
+        fixture.i2cOutputWriter.SendLcd2004DisplayEnabled(false);
+        fixture.i2cOutputWriter.SendLcd2004BacklightEnabled(false);
+        fixture.i2cOutputWriter.SendLcd2004CursorPosition(2, 7);
+        fixture.i2cOutputWriter.SendLcd2004CursorEnabled(true);
+
+        ASSERT_EQ(fixture.i2cOutputMessages.sent.size(), 6U);
+        using Message = M30::I2c::I2cOutputQueue::Message;
+        const auto& sent = fixture.i2cOutputMessages.sent;
+        EXPECT_TRUE(sent[0].type == Message::EType::Lcd2004ClearScreen);
+        EXPECT_TRUE(sent[1].type == Message::EType::Lcd2004ReturnHome);
+        EXPECT_TRUE(sent[2].type == Message::EType::Lcd2004DisplayEnabled);
+        EXPECT_FALSE(sent[2].lcd2004DisplayEnabled.enabled);
+        EXPECT_TRUE(sent[3].type == Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_FALSE(sent[3].lcd2004BacklightEnabled.enabled);
+        EXPECT_TRUE(sent[4].type == Message::EType::Lcd2004CursorPosition);
+        EXPECT_EQ(sent[4].lcd2004CursorPosition.row, 2);
+        EXPECT_EQ(sent[4].lcd2004CursorPosition.column, 7);
+        EXPECT_TRUE(sent[5].type == Message::EType::Lcd2004CursorEnabled);
+        EXPECT_TRUE(sent[5].lcd2004CursorEnabled.enabled);
+        EXPECT_EQ(fixture.i2cOutputWriter.GetDroppedMessageCount(), 0U);
+    }
+
     TEST(QueueWriterTest, I2cOutputQueueWriterCountsDroppedMessagesWhenQueueIsFull)
     {
         M20::UnitTests::SendFixture fixture;
@@ -72,9 +100,15 @@ namespace M20::QueuesTests
         fixture.i2cOutputWriter.SendLcd2004PredefinedCharacter(0, 1);
         fixture.i2cOutputWriter.SendLcd2004CustomCharacter(0, {});
         fixture.i2cOutputWriter.SendLcd2004Line(1, "Hello");
+        fixture.i2cOutputWriter.SendLcd2004ClearScreen();
+        fixture.i2cOutputWriter.SendLcd2004ReturnHome();
+        fixture.i2cOutputWriter.SendLcd2004DisplayEnabled(false);
+        fixture.i2cOutputWriter.SendLcd2004BacklightEnabled(false);
+        fixture.i2cOutputWriter.SendLcd2004CursorPosition(1, 2);
+        fixture.i2cOutputWriter.SendLcd2004CursorEnabled(true);
 
         EXPECT_TRUE(fixture.i2cOutputMessages.sent.empty());
-        EXPECT_EQ(fixture.i2cOutputWriter.GetDroppedMessageCount(), 4U);
+        EXPECT_EQ(fixture.i2cOutputWriter.GetDroppedMessageCount(), 10U);
     }
 
     TEST(QueueWriterTest, LedStripsQueueWriterCountsDroppedMessagesWhenQueueIsFull)
@@ -109,6 +143,22 @@ namespace M20::QueuesTests
         EXPECT_EQ(fixture.sevenSegmentsWriter.GetDroppedMessageCount(), 4U);
     }
 
+    TEST(QueueWriterTest, PassiveBuzzerQueueWriterSendsDutyCycle)
+    {
+        M20::UnitTests::SendFixture fixture;
+
+        fixture.passiveBuzzerWriter.SendDutyCycle(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer, 30);
+
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 1U);
+        const auto& message = fixture.passiveBuzzerMessages.sent[0];
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        EXPECT_TRUE(message.type == Message::EType::SetDutyCycle);
+        EXPECT_TRUE(message.setDutyCycle.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        EXPECT_EQ(message.setDutyCycle.dutyCyclePercentage, 30);
+    }
+
     TEST(QueueReaderTest, SpiInputQueueReaderRegistersQueueAndConsumesMessages)
     {
         M90::UnitTests::TestAssert assertion;
@@ -117,22 +167,23 @@ namespace M20::QueuesTests
         M20::UnitTests::RecordingRtosQueue<
             M30::Spi::SpiInputQueue::Message> messages;
         M30::Spi::SpiInputQueue queue{ messages };
+        M20::UnitTests::SendFixture fixture;
         M20::Queues::SpiInputQueueReader reader{
-            assertion, log, strings, queue };
+            assertion, log, strings, queue,
+            fixture.highscoresRepository };
 
         EXPECT_EQ(&reader.GetQueue(), &queue);
 
         M30::Spi::SpiInputQueue::Message message{};
         message.type =
-            M30::Spi::SpiInputQueue::Message::EType::MicroSdCardRead;
-        message.microSdCardRead.length = 4;
+            M30::Spi::SpiInputQueue::Message::EType::FileStatus;
+        message.requestId = 1;
+        message.status = M30::Spi::EFileStatus::Ok;
         messages.PushReceived(message);
 
-        // Current implementation consumes the message and returns false.
-        EXPECT_FALSE(reader.HandleMessage());
+        // A response without pending loader data is consumed.
+        reader.HandleMessage();
         EXPECT_EQ(messages.receiveCalls, 1);
-        EXPECT_FALSE(reader.HandleMessage());
-        EXPECT_EQ(messages.receiveCalls, 2);
     }
 
 }

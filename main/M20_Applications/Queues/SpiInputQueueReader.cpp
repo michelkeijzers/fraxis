@@ -5,7 +5,9 @@
 
 #include "SpiInputQueueReader.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
+#include "../../M30_Messages/Types.hpp"
 #include "../../M90_Utilities/Assert/Assert.hpp"
+#include "../Games/HighscoresRepository.hpp"
 
 namespace M20::Queues
 {
@@ -13,9 +15,11 @@ namespace M20::Queues
         M90::Assert::IAssert& assert, 
         M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
-        M30::Spi::SpiInputQueue& spiInputQueue)
+        M30::Spi::SpiInputQueue& spiInputQueue,
+        M20::Games::HighscoresRepository& highscoresRepository)
     :
-        M30::QueueProcessor(assert, log, stringUtilities)
+        M30::QueueProcessor(assert, log, stringUtilities),
+        _highscoresRepository(highscoresRepository)
     {
         SetQueue(spiInputQueue);
     }
@@ -25,15 +29,31 @@ namespace M20::Queues
         return static_cast<M30::Spi::SpiInputQueue& >(GetQueue());
     }
 
-    bool SpiInputQueueReader::HandleMessage() // NOSONAR TODO SPI  : 16404 bytes
-                                              // of stack
+    bool SpiInputQueueReader::HandleMessage()
     {
-        bool handled = false;
-
-        if (M30::Spi::SpiInputQueue::Message message{};
-            GetSpiInputQueue().GetRtosQueue().Receive(&message, 0))
+        M30::Spi::SpiInputQueue::Message message{};
+        if (!GetSpiInputQueue().GetRtosQueue().Receive(&message, 0))
         {
+            return false;
         }
-        return handled;
+
+        switch (message.type)
+        {
+        case M30::Spi::SpiInputQueue::Message::EType::FileStatus:
+            _highscoresRepository.OnFileStatus(message);
+            break;
+
+        case M30::Spi::SpiInputQueue::Message::EType::FileDataChunk:
+            _highscoresRepository.OnFileDataChunk(message);
+            break;
+
+        default:
+            GetAssert().Fail(
+                M30::Types::ETaskId::ApplicationsTask,
+                "Unknown SPI input message type");
+            break;
+        }
+
+        return true;
     }
 } // namespace M20::Queues

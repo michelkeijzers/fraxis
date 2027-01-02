@@ -75,6 +75,7 @@ class ApplicationsManager
     + GetNvsSettings() : NvsSettings&
     + GetNvsApplicationsInfo() : NvsApplicationsInfo&
     + SyncNvsSettings()
+    + ResetSystemSettings()
     + SyncNvsApplicationsInfo()
     + GetMenuApplication() : MenuApplication&
     + IsMenuApplicationActive() : bool
@@ -151,6 +152,12 @@ package QueueHandlers
         + SendLcd2004PredefinedCharacter(\n uint8_t slotIndex,\n uint8_t predefinedCharacterIndex)
         + SendLcd2004CustomCharacter(\n uint8_t slotIndex,\n uint8_t data[8])
         + SendLcd2004Line(\n uint8_t lineNumber, std::string line)
+        + SendLcd2004ClearScreen()
+        + SendLcd2004ReturnHome()
+        + SendLcd2004DisplayEnabled(bool enabled)
+        + SendLcd2004BacklightEnabled(bool enabled)
+        + SendLcd2004CursorPosition(\n uint8_t row, uint8_t column)
+        + SendLcd2004CursorEnabled(bool enabled)
         + SendTm1637Brightness(\n Types::ETm1637Id tm1637Id,\n uint8_t brightness)
         + SendTm1637Value(\n Types::ETm1637Id tm1637Id,\n uint32_t value)
         + SendTm1637Time(\n Types::ETm1637Id tm1637Id,\n uint8_t first,\n uint8_t second)
@@ -288,7 +295,13 @@ package "Applications"
         'LEDs
         + Led(ELedId ledId, bool state)
         'LCD2004
-        + Line(uint8_t line, char[16] line)
+        + Line(uint8_t line, char[20] line)
+        + ClearScreen()
+        + ReturnHome()
+        + DisplayEnabled(bool enabled)
+        + BacklightEnabled(bool enabled)
+        + CursorPosition(uint8_t row, uint8_t column)
+        + CursorEnabled(bool enabled)
         'LED Strips
         + Orientation(bool horizontal)
         + Pixel(uint8_t x, uint8_t y, RGB rgb)
@@ -460,6 +473,8 @@ class NvsSettings
     + LOG_LEVELS_KEY {static} : const string
     + SEVEN_SEGMENT_BRIGHTNESS_KEY {static} : const string
     + LED_STRIPS_BRIGHTNESS_KEY {static} : const string
+    + SOUND_ENABLED_KEY {static} : const string
+    + LCD_BACKLIGHT_KEY {static} : const string
     + LAST_SELECTED_APPLIATION_INDEX_KEY {static} : const string
     + LAST_SELECTED_VIEW_MODE_INDEX_KEY {static} : const string
     + LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY {static} : const string
@@ -474,6 +489,11 @@ class NvsSettings
     + Set7SegmentsBrightness(uint8_t brightness)
     + GetLedStripsBrightness() const : uint8_t
     + SetLedStripsBrightness(uint8_t brightness)
+    + GetSoundEnabled() const : bool
+    + SetSoundEnabled(bool enabled)
+    + GetLcdBacklightEnabled() const : bool
+    + SetLcdBacklightEnabled(bool enabled)
+    + ResetSystemSettings()
     + GetLastSelectedApplicationIndex() const : uint16_t
     + SetLastSelectedApplicationIndex(
         uint16_t lastSelectedApplicationIndex)
@@ -491,6 +511,8 @@ class NvsSettings
     - ReadLogLevels();
     void Read7SegmentsBrightness();
     void ReadLedStripsBrightness();
+    void ReadSoundEnabled();
+    void ReadLcdBacklightEnabled();
     void ReadApplicationSettings();
     void ReadLastSelectedApplicationIndex();
     void ReadLastSelectedViewModeIndex();
@@ -499,6 +521,8 @@ class NvsSettings
     void SyncLogLevelsToNvs();
     void Sync7SegmentsBrightnessToNvs();
     void SyncLedStripsBrightnessToNvs();
+    void SyncSoundEnabledToNvs();
+    void SyncLcdBacklightEnabledToNvs();
     void SyncApplicationSettingsToNvs();
     void SyncLastSelectedApplicationIndexToNvs();
     void SyncLastSelectedViewModeIndexToNvs();
@@ -508,6 +532,8 @@ class NvsSettings
     uint32_t _logLevels;
     uint8_t _sevenSegmentsBrightness;
     uint8_t _ledStripsBrightness;
+    bool _soundEnabled;
+    bool _lcdBacklightEnabled;
     uint16_t _lastSelectedApplicationIndex;
     uint8_t _lastSelectedViewModeIndex;
     uint8_t _lastSelectedApplicationTypeIndex;

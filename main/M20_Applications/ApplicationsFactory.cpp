@@ -5,6 +5,7 @@
 
 #include "ApplicationsFactory.hpp"
 #include "../M21_Games/Pong/Pong.hpp"
+#include "../M22_Demos/ColorPatterns/ColorPatterns.hpp"
 #include "../M24_Utilities/AutoRun/AutoRun.hpp"
 #include "../M27_Menu/MenuApplication.hpp"
 #include "../M90_Utilities/Assert/IAssert.hpp"
@@ -16,12 +17,13 @@ namespace M20
     using M20::Applications::EApplicationId;
 
     ApplicationsFactory::Result ApplicationsFactory::Create(
-        EApplicationId id, 
+        EApplicationId id,
         M20::Applications::Send& send,
         ApplicationArena& arena,
         M80::RandomService::IRandomService& randomService,
         M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
+        M90::String::IStringUtilities& stringUtilities,
+        M20::Games::HighscoresRepository& highscoresRepository)
     {
         switch (id)
         {
@@ -31,15 +33,26 @@ namespace M20
 
         case EApplicationId::Pong:
             return {new (arena.GetMemory().data()) M21::Pong::Pong(
-                        send, randomService, stringUtilities),
+                        send, randomService, stringUtilities,
+                        highscoresRepository),
 
                    & DestroyApplication<M21::Pong::Pong>};
 
         case EApplicationId::AutoRun:
             return {new (arena.GetMemory().data()) M24::AutoRun::AutoRun(
-                        send, randomService, stringUtilities),
+                        send, randomService, stringUtilities,
+                        highscoresRepository),
 
                    & DestroyApplication<M24::AutoRun::AutoRun>};
+
+        case EApplicationId::ColorPatterns:
+            return {new (arena.GetMemory().data())
+                        M22::ColorPatterns::ColorPatterns(
+                            send, randomService, stringUtilities,
+                            highscoresRepository),
+
+                   & DestroyApplication<
+                        M22::ColorPatterns::ColorPatterns>};
 
         default:
             assert.Fail(M30::Types::ETaskId::ApplicationsTask, "Illegal EApplicationId");

@@ -32,6 +32,11 @@ namespace M40::SpiService
         return _isInitialized;
     }
 
+    bool MicroSdCardDomainModel::IsMounted() const
+    {
+        return _microSdCardDeviceModel.IsMounted();
+    }
+
     M90::Dirty::Dirty& MicroSdCardDomainModel::GetDirty()
     {
         return _dirty;

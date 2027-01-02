@@ -41,6 +41,16 @@ namespace M40::MicroSdCardTests
             &fixture.sdDeviceModel);
     }
 
+    TEST(MicroSdCardDomainModelTest, IsMountedForwardsDeviceModelState)
+    {
+        Fixture fixture;
+
+        fixture.sdDeviceModel.mounted = true;
+        EXPECT_TRUE(fixture.domainModel.IsMounted());
+        fixture.sdDeviceModel.mounted = false;
+        EXPECT_FALSE(fixture.domainModel.IsMounted());
+    }
+
     TEST(MicroSdCardDomainModelTest, GetDirtyMarksAndClearsDirtyState)
     {
         Fixture fixture;

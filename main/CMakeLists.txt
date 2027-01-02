@@ -52,6 +52,11 @@ set(COMPONENT_SRCS
     "M20_Applications/Games/Game.cpp"
     "M20_Applications/Games/Highscore.cpp"
     "M20_Applications/Games/Highscores.cpp"
+    "M20_Applications/Games/HighscoresRepository.cpp"
+    "M20_Applications/Settings/Presets.cpp"
+    "M20_Applications/Settings/ApplicationFileSerializer.cpp"
+    "M20_Applications/Settings/SettingsSchemas.cpp"
+    "M27_Menu/States/SettingsMenuStates.cpp"
     "M20_Applications/Queues/I2cInputQueueReader.cpp"
     "M20_Applications/Queues/I2cOutputQueueWriter.cpp"
     "M20_Applications/Queues/LedStripsQueueWriter.cpp"
@@ -69,14 +74,17 @@ set(COMPONENT_SRCS
     "M20_Applications/Utilities/Utility.cpp"
 
     "M21_Games/Pong/Pong.cpp"
+    "M22_Demos/ColorPatterns/ColorPatterns.cpp"
     
     "M24_Utilities/AutoRun/AutoRun.cpp"
 
     "M27_Menu/MenuApplication.cpp"
     "M27_Menu/States/States.cpp"
+    "M27_Menu/States/SystemSettingsStates.cpp"
     "M27_Menu/States/ApplicationModesStates.cpp"
     "M27_Menu/States/ApplicationSelectionStates.cpp"
     "M27_Menu/States/HighscoresStates.cpp"
+    "M27_Menu/States/PlayerIdStates.cpp"
     "M27_Menu/States/SettingsStates.cpp"
     "M27_Menu/Renderer/Renderer.cpp"
     "M27_Menu/Renderer/StatesRenderer.cpp"
@@ -189,6 +197,8 @@ idf_component_register(
         driver
         esp_app_format
         nvs_flash
+        fatfs
+        sdmmc
 )
 
 execute_process(

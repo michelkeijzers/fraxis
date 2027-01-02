@@ -8,7 +8,6 @@
 #include "../../M30_Messages/QueueProcessor.hpp"
 #include "../../M30_Messages/Spi/SpiInputQueue.hpp"
 #include <cstdint>
-#include <string>
 
 namespace M90::Assert
 {
@@ -22,15 +21,12 @@ namespace M90::Log
 
 namespace M40::SpiService
 {
-    class spiInputQueue;
-    class MicroSdCardDomainModel;
-
+    /// @brief Sends micro SD card responses back to the applications task.
     class SpiInputQueueWriter : public M30::QueueProcessor
     {
     public:
         SpiInputQueueWriter(
             M30::Spi::SpiInputQueue& spiInputQueue,
-            MicroSdCardDomainModel& microSdCard,
             M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities);
@@ -49,15 +45,21 @@ namespace M40::SpiService
 
         ~SpiInputQueueWriter() override = default;
 
-        // NOSONAR TODO void SendLoadedDataMessage();
+        /// @brief Sends an already filled response message.
+        bool SendResponse(
+            const M30::Spi::SpiInputQueue::Message& message);
 
-        void SendWrite();
+        bool SendFileStatus(
+            M30::Spi::EFileStatus status,
+            uint8_t requestId);
+
+        bool SendFileDataChunk(
+            const uint8_t* data,
+            uint16_t bytesUsed,
+            bool lastChunk,
+            uint8_t requestId);
 
     private:
         M30::Spi::SpiInputQueue& GetSpiInputQueue();
-
-        MicroSdCardDomainModel& _microSdCard;
-
-        M90::Log::ILog& _log;
     };
 }

@@ -126,9 +126,15 @@ namespace M27::StatesTests
             M27::States::States::EState::S021_SelectTag);
         const auto tags =
             fixture.states.GetApplicationSelectionStates().GetSelectableTags();
-        ASSERT_EQ(tags.size(), 2U);
+        ASSERT_EQ(tags.size(), 8U);
         EXPECT_EQ(tags[0], M20::Applications::Application::ETag::Arcade);
-        EXPECT_EQ(tags[1], M20::Applications::Application::ETag::Continuous);
+        EXPECT_EQ(tags[1], M20::Applications::Application::ETag::Interactive);
+        EXPECT_EQ(tags[2], M20::Applications::Application::ETag::TimeBased);
+        EXPECT_EQ(tags[3], M20::Applications::Application::ETag::TwoPlayers);
+        EXPECT_EQ(tags[4], M20::Applications::Application::ETag::DualMatrix);
+        EXPECT_EQ(tags[5], M20::Applications::Application::ETag::Ball);
+        EXPECT_EQ(tags[6], M20::Applications::Application::ETag::Bounce);
+        EXPECT_EQ(tags[7], M20::Applications::Application::ETag::Famous);
 
         fixture.states.OnJoystickLeft();
         EXPECT_EQ(
@@ -162,7 +168,7 @@ namespace M27::StatesTests
     {
         StatesFixture fixture;
         fixture.nvsMenu.lastSelectedApplicationTypeIndex = static_cast<uint8_t>(
-            M20::Applications::Application::EType::Demo);
+            M20::Applications::Application::EType::Tool);
 
         fixture.GoToTypeSelection();
         fixture.GoToViewModeSelection();
@@ -214,6 +220,69 @@ namespace M27::StatesTests
             M20::Applications::EApplicationId::Pong);
     }
 
+    TEST(StatesTest, QuitWithPendingScoreEntersPlayerIdState)
+    {
+        StatesFixture fixture;
+        fixture.commands.pendingHighscore = 4321U;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            M27::States::ApplicationModesStates::EApplicationMode::Quit);
+        fixture.states.OnJoystickButtonPressed();
+
+        EXPECT_EQ(fixture.commands.stopApplicationCalls, 1);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S903_EnterPlayerId);
+        auto& playerId = fixture.states.GetPlayerIdStates();
+        EXPECT_EQ(playerId.GetApplicationId(),
+            M20::Applications::EApplicationId::Pong);
+        EXPECT_EQ(playerId.GetScore(), 4321U);
+        EXPECT_EQ(playerId.GetName(), "AAA");
+    }
+
+    TEST(StatesTest, PlayerIdNavigationEditsAndConfirmsInitials)
+    {
+        StatesFixture fixture;
+        fixture.commands.pendingHighscore = 4321U;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            M27::States::ApplicationModesStates::EApplicationMode::Quit);
+        fixture.states.OnJoystickButtonPressed();
+
+        fixture.states.OnJoystickDown();
+        fixture.states.OnJoystickRight();
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(
+            fixture.states.GetPlayerIdStates().GetName(), "B A");
+
+        fixture.states.OnJoystickButtonPressed();
+        EXPECT_EQ(fixture.commands.submitHighscoreCalls, 1);
+        EXPECT_EQ(fixture.commands.lastSubmittedHighscoreId,
+            M20::Applications::EApplicationId::Pong);
+        EXPECT_EQ(fixture.commands.lastSubmittedHighscoreName, "B A");
+        EXPECT_EQ(fixture.commands.lastSubmittedHighscoreValue, 4321U);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+    }
+
+    TEST(StatesTest, SystemButtonCancelsPlayerIdWithoutSubmit)
+    {
+        StatesFixture fixture;
+        fixture.commands.pendingHighscore = 4321U;
+        fixture.GoToApplicationModes();
+        fixture.states.GetApplicationModesStates().SetSelectedApplicationMode(
+            M27::States::ApplicationModesStates::EApplicationMode::Quit);
+        fixture.states.OnJoystickButtonPressed();
+
+        fixture.states.OnSystemButtonPressed();
+
+        EXPECT_EQ(fixture.commands.submitHighscoreCalls, 0);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S040_ApplicationMode);
+    }
+
     TEST(StatesTest, ApplicationSelectionIndexStaysClampedWithOneApplication)
     {
         StatesFixture fixture;
@@ -237,5 +306,96 @@ namespace M27::StatesTests
             fixture.states.GetApplicationSelectionStates()
                 .GetSelectedApplicationIndex(),
             0);
+    }
+
+    TEST(StatesTest, TypeSelectionHasSettingsRowAfterUtility)
+    {
+        StatesFixture fixture;
+        fixture.GoToTypeSelection();
+        ASSERT_FALSE(fixture.states.IsSystemSettingsSelected());
+
+        fixture.states.OnJoystickUp();
+        EXPECT_TRUE(fixture.states.IsSystemSettingsSelected());
+
+        fixture.states.OnJoystickUp();
+        EXPECT_FALSE(fixture.states.IsSystemSettingsSelected());
+        EXPECT_TRUE(
+            fixture.states.GetApplicationSelectionStates()
+                .GetSelectedApplicationType() ==
+            M20::Applications::Application::EType::Utility);
+
+        fixture.states.OnJoystickDown();
+        EXPECT_TRUE(fixture.states.IsSystemSettingsSelected());
+
+        fixture.states.OnJoystickDown();
+        EXPECT_FALSE(fixture.states.IsSystemSettingsSelected());
+        EXPECT_TRUE(
+            fixture.states.GetApplicationSelectionStates()
+                .GetSelectedApplicationType() ==
+            M20::Applications::Application::EType::Game);
+    }
+
+    TEST(StatesTest, SettingsRowOpensSystemSettingsAndLeftSaves)
+    {
+        StatesFixture fixture;
+        fixture.GoToSystemSettings();
+
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S070_SystemSettings);
+        EXPECT_EQ(
+            fixture.states.GetSystemSettingsStates()
+                .GetSelectedSettingIndex(),
+            0);
+
+        fixture.states.OnJoystickLeft();
+
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S010_SelectApplicationType);
+        EXPECT_EQ(fixture.commands.syncNvsSettingsCalls, 1);
+        EXPECT_FALSE(fixture.states.IsSystemSettingsSelected());
+    }
+
+    TEST(StatesTest, SystemSettingsSystemButtonLeavesAndSaves)
+    {
+        StatesFixture fixture;
+        fixture.GoToSystemSettings();
+
+        fixture.states.OnSystemButtonPressed();
+
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S010_SelectApplicationType);
+        EXPECT_EQ(fixture.commands.syncNvsSettingsCalls, 1);
+    }
+
+    TEST(StatesTest, SystemSettingsEditAcceptsAndCancels)
+    {
+        StatesFixture fixture;
+        fixture.GoToSystemSettings();
+        fixture.states.OnJoystickButtonPressed();
+
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S071_EditGeneralSetting);
+
+        fixture.states.OnJoystickDown();
+        EXPECT_EQ(fixture.commands.sevenSegmentBrightness, 6);
+
+        fixture.states.OnJoystickButtonPressed();
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S070_SystemSettings);
+        EXPECT_EQ(fixture.commands.sevenSegmentBrightness, 6);
+
+        fixture.states.OnJoystickButtonPressed();
+        fixture.states.OnJoystickUp();
+        EXPECT_EQ(fixture.commands.sevenSegmentBrightness, 7);
+        fixture.states.OnSystemButtonPressed();
+        EXPECT_EQ(fixture.commands.sevenSegmentBrightness, 6);
+        EXPECT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S070_SystemSettings);
     }
 }

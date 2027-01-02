@@ -105,7 +105,7 @@ namespace M10::CompositionTests
         M30::LedStrips::LedStripsQueue* queuePtr = queue.get();
         context.SetQueue(std::move(queue));
         context.SetRtosQueue(
-            std::make_unique<M81::RtosQueue::WindowsRtosQueue>(
+            std::make_unique<M81::RtosQueue::HostRtosQueue>(
                 env.assertion, 2, sizeof(uint32_t)));
 
         std::array<M50::Ws28xx::IWs28xxDeviceModel*, numberOfPanels>

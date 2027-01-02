@@ -148,6 +148,96 @@ namespace M40::UnitTests
 
         void ClearCursorDirty() override {}
 
+        void ClearScreen() override { ++clearScreenCalls; }
+
+        [[nodiscard]] bool IsClearScreenDirty() const override { return false; }
+
+        void ClearClearScreenDirty() override {}
+
+        void ReturnHome() override { ++returnHomeCalls; }
+
+        [[nodiscard]] bool IsReturnHomeDirty() const override { return false; }
+
+        void ClearReturnHomeDirty() override {}
+
+        [[nodiscard]] bool IsDisplayEnabled() const override
+        {
+            return displayEnabled;
+        }
+
+        void SetDisplayEnabled(bool enabled) override
+        {
+            displayEnabled = enabled;
+            ++setDisplayEnabledCalls;
+        }
+
+        [[nodiscard]] bool IsDisplayEnabledDirty() const override
+        {
+            return false;
+        }
+
+        void ClearDisplayEnabledDirty() override {}
+
+        [[nodiscard]] bool IsBacklightEnabled() const override
+        {
+            return backlightEnabled;
+        }
+
+        void SetBacklightEnabled(bool enabled) override
+        {
+            backlightEnabled = enabled;
+            ++setBacklightEnabledCalls;
+        }
+
+        [[nodiscard]] bool IsBacklightEnabledDirty() const override
+        {
+            return false;
+        }
+
+        void ClearBacklightEnabledDirty() override {}
+
+        [[nodiscard]] uint8_t GetCursorRow() const override
+        {
+            return cursorRow;
+        }
+
+        [[nodiscard]] uint8_t GetCursorColumn() const override
+        {
+            return cursorColumn;
+        }
+
+        void SetCursorPosition(uint8_t row, uint8_t column) override
+        {
+            cursorRow = row;
+            cursorColumn = column;
+            ++setCursorPositionCalls;
+        }
+
+        [[nodiscard]] bool IsCursorPositionDirty() const override
+        {
+            return false;
+        }
+
+        void ClearCursorPositionDirty() override {}
+
+        [[nodiscard]] bool IsCursorEnabled() const override
+        {
+            return cursorEnabled;
+        }
+
+        void SetCursorEnabled(bool enabled) override
+        {
+            cursorEnabled = enabled;
+            ++setCursorEnabledCalls;
+        }
+
+        [[nodiscard]] bool IsCursorEnabledDirty() const override
+        {
+            return false;
+        }
+
+        void ClearCursorEnabledDirty() override {}
+
         [[nodiscard]] int8_t GetDirtyLineNumber() const override { return -1; }
 
         void UpdateLine(uint8_t) override {}
@@ -163,6 +253,17 @@ namespace M40::UnitTests
         uint8_t lastLineNumber = 0;
         std::string lastLine;
         std::string previousLine;
+        int clearScreenCalls = 0;
+        int returnHomeCalls = 0;
+        bool displayEnabled = true;
+        int setDisplayEnabledCalls = 0;
+        bool backlightEnabled = true;
+        int setBacklightEnabledCalls = 0;
+        uint8_t cursorRow = 0;
+        uint8_t cursorColumn = 0;
+        int setCursorPositionCalls = 0;
+        bool cursorEnabled = false;
+        int setCursorEnabledCalls = 0;
     };
 
     class TestTm1637DeviceModel : public M50::SevenSegmentsDisplays::ITm1637DeviceModel
@@ -260,6 +361,8 @@ namespace M40::UnitTests
     class TestMicroSdCardDeviceModel : public M50::SpiService::IMicroSdCardDeviceModel
     {
     public:
+        [[nodiscard]] bool IsMounted() const override { return mounted; }
+
         [[nodiscard]] uint8_t GetSpiPort() const override { return spiPort; }
 
         void SetSpiPort(uint8_t value) override { spiPort = value; }
@@ -267,6 +370,22 @@ namespace M40::UnitTests
         [[nodiscard]] uint8_t GetCsPin() const override { return csPin; }
 
         void SetCsPin(uint8_t value) override { csPin = value; }
+
+        [[nodiscard]] uint8_t GetMosiPin() const override { return mosiPin; }
+
+        void SetMosiPin(uint8_t value) override { mosiPin = value; }
+
+        [[nodiscard]] uint8_t GetMisoPin() const override { return misoPin; }
+
+        void SetMisoPin(uint8_t value) override { misoPin = value; }
+
+        [[nodiscard]] uint8_t GetSclkPin() const override { return sclkPin; }
+
+        void SetSclkPin(uint8_t value) override { sclkPin = value; }
+
+        [[nodiscard]] uint32_t GetFrequency() const override { return frequency; }
+
+        void SetFrequency(uint32_t value) override { frequency = value; }
 
         bool OpenFile(std::string_view filePath) override
         {
@@ -329,8 +448,13 @@ namespace M40::UnitTests
             return listFilesResult;
         }
 
+        bool mounted = true;
         uint8_t spiPort = 0;
         uint8_t csPin = 0;
+        uint8_t mosiPin = 0;
+        uint8_t misoPin = 0;
+        uint8_t sclkPin = 0;
+        uint32_t frequency = 0;
         bool openFileResult = false;
         bool closeFileResult = false;
         bool readFileResult = false;
@@ -361,8 +485,19 @@ namespace M40::UnitTests
 
         void SetPlaying(bool value) override { playing = value; }
 
+        [[nodiscard]] uint8_t GetDutyCyclePercentage() const override
+        {
+            return dutyCyclePercentage;
+        }
+
+        void SetDutyCyclePercentage(uint8_t value) override
+        {
+            dutyCyclePercentage = value;
+        }
+
         uint32_t frequency = 0;
         bool playing = false;
+        uint8_t dutyCyclePercentage = 50;
     };
 
     class TestI2sDeviceModel : public M50::I2s::II2sDeviceModel

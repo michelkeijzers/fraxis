@@ -19,6 +19,11 @@ namespace M30::PassiveBuzzer
     class PassiveBuzzerQueue;
 }
 
+namespace M80::PwmService
+{
+    class IPwmService;
+}
+
 namespace M81::RtosService
 {
     class IRtosService;
@@ -51,6 +56,7 @@ using M00::DiagnosticsManager;
 
         void Build(
             M81::RtosService::IRtosService& rtosService,
+            M80::PwmService::IPwmService& pwmService,
             PassiveBuzzerContext& context, 
             WatchDog& watchDog,
             M90::Assert::IAssert& assert, 

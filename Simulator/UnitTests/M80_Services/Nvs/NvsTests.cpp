@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/NvsService/NvsService.hpp"
 #include "../../../../main/M80_Services/NvsService/INvsService.hpp"
-#include "../../../../main/M80_Services/NvsService/WindowsNvsService.hpp"
+#include "../../../../main/M80_Services/NvsService/HostNvsService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <algorithm>
 #include <array>
@@ -158,11 +158,11 @@ namespace M80::NvsTests
         M80::NvsService::INvsService& service = nvs;
     };
 
-    class TestWindowsNvs : public M80::NvsService::WindowsNvsService
+    class TestHostNvs : public M80::NvsService::HostNvsService
     {
     public:
-        using M80::NvsService::WindowsNvsService::WindowsNvsService;
-        using M80::NvsService::WindowsNvsService::FlashErase;
+        using M80::NvsService::HostNvsService::HostNvsService;
+        using M80::NvsService::HostNvsService::FlashErase;
     };
 
     // Test initial default state
@@ -316,10 +316,10 @@ namespace M80::NvsTests
         EXPECT_EQ(service.CommitAndClose(), ESP_OK);
     }
 
-    TEST(WindowsNvsTest, PersistsTypedValuesAndReportsBlobLengthErrors)
+    TEST(HostNvsTest, PersistsTypedValuesAndReportsBlobLengthErrors)
     {
         M90::UnitTests::TestAssert assertion;
-        TestWindowsNvs implementation{ assertion };
+        TestHostNvs implementation{ assertion };
         M80::NvsService::INvsService& nvs = implementation;
         const std::string partition = "UnitTests";
         const std::string nameSpace = "case_" + std::to_string(
@@ -390,5 +390,28 @@ namespace M80::NvsTests
         EXPECT_EQ(nvs.CommitAndClose(), ESP_OK);
         std::error_code error;
         std::filesystem::remove(std::filesystem::path("Storage") / partition, error);
+    }
+
+    TEST(HostNvsTest, UsesConfiguredBasePath)
+    {
+        M90::UnitTests::TestAssert assertion;
+        TestHostNvs implementation{ assertion };
+        M80::NvsService::INvsService& nvs = implementation;
+        const std::filesystem::path basePath =
+            std::filesystem::temp_directory_path() /
+            ("fraxis_host_nvs_" + std::to_string(
+                std::chrono::steady_clock::now().time_since_epoch().count()));
+        implementation.SetBasePath(basePath);
+        nvs.SetPartition("partition");
+        nvs.SetNamespace("settings");
+
+        ASSERT_EQ(nvs.Initialize(), ESP_OK);
+        ASSERT_EQ(nvs.WriteString("key", "value"), ESP_OK);
+        EXPECT_TRUE(std::filesystem::exists(
+            basePath / "partition" / "settings" / "key"));
+        EXPECT_EQ(nvs.EraseNamespace(), ESP_OK);
+        EXPECT_FALSE(std::filesystem::exists(basePath / "partition" / "settings"));
+        std::error_code error;
+        std::filesystem::remove_all(basePath, error);
     }
 }

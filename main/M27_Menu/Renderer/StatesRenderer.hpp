@@ -74,14 +74,18 @@ namespace M27::Renderer
         //void RenderS045() override;
     
         void RenderS050() override;
+
+        void RenderS903() override;
     
-        //void RenderS060() override; // NOSONAR VCR001 TODO menu
+        void RenderS060() override;
+
+        void RenderS061() override;
+
+        void RenderS062() override;
     
-        //void RenderS061() override;
-    
-        //void RenderS070() override;
-    
-        //void RenderS071() override;
+        void RenderS070() override;
+
+        void RenderS071() override;
     
         //void RenderS072() override;
     
@@ -111,6 +115,8 @@ namespace M27::Renderer
             _renderedLines;
 
         std::vector<std::string_view> _itemsToRender;
+
+        std::vector<std::string> _formattedItems;
 
         uint16_t _renderedSelectedIndex;
 

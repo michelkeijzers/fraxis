@@ -61,6 +61,18 @@ namespace M20::Applications
 
         void Line(uint8_t lineNumber, std::string_view line);
 
+        void ClearScreen();
+
+        void ReturnHome();
+
+        void DisplayEnabled(bool enabled);
+
+        void BacklightEnabled(bool enabled);
+
+        void CursorPosition(uint8_t row, uint8_t column);
+
+        void CursorEnabled(bool enabled);
+
         ///   @} LCD2004
         /// @} I2C
 
@@ -90,6 +102,22 @@ namespace M20::Applications
         void FrameReady(M30::Types::ELedPanelId panelId);
 
         /// @} LedStrips
+
+        /// @defgroup PassiveBuzzer @{
+
+        void BuzzerPlay(M30::Types::EPassiveBuzzerId passiveBuzzerId);
+
+        void BuzzerStop(M30::Types::EPassiveBuzzerId passiveBuzzerId);
+
+        void BuzzerFrequency(
+            M30::Types::EPassiveBuzzerId passiveBuzzerId,
+            uint32_t frequency);
+
+        void BuzzerDutyCycle(
+            M30::Types::EPassiveBuzzerId passiveBuzzerId,
+            uint8_t dutyCyclePercentage);
+
+        /// @} PassiveBuzzer
 
         /// @defgroup MicroSdCard @{
 

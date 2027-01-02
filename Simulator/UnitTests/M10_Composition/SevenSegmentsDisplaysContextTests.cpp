@@ -28,7 +28,7 @@ namespace M10::CompositionTests
             env.rtosQueue);
         context.SetQueue(std::move(queue));
         context.SetRtosQueue(
-            std::make_unique<M81::RtosQueue::WindowsRtosQueue>(
+            std::make_unique<M81::RtosQueue::HostRtosQueue>(
                 env.assertion, 2, sizeof(uint32_t)));
 
         constexpr std::size_t numberOfIds =

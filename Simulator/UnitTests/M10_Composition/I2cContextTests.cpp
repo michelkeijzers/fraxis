@@ -183,11 +183,11 @@ namespace M10::CompositionTests
         M10::I2c::I2cContext context;
         context.SetInputQueue(std::move(inputQueue));
         context.SetRtosInputQueue(
-            std::make_unique<M81::RtosQueue::WindowsRtosQueue>(
+            std::make_unique<M81::RtosQueue::HostRtosQueue>(
                 env.assertion, 2, sizeof(uint32_t)));
         context.SetOutputQueue(std::move(outputQueue));
         context.SetRtosOutputQueue(
-            std::make_unique<M81::RtosQueue::WindowsRtosQueue>(
+            std::make_unique<M81::RtosQueue::HostRtosQueue>(
                 env.assertion, 2, sizeof(uint32_t)));
         context.SetInputQueueWriter(std::move(inputQueueWriter));
         context.SetOutputQueueReader(std::move(outputQueueReader));

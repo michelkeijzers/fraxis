@@ -58,6 +58,36 @@ namespace M27::RendererTests
             ++renderS050Calls;
         }
 
+        void RenderS060() override
+        {
+            ++renderS060Calls;
+        }
+
+        void RenderS061() override
+        {
+            ++renderS061Calls;
+        }
+
+        void RenderS062() override
+        {
+            ++renderS062Calls;
+        }
+
+        void RenderS070() override
+        {
+            ++renderS070Calls;
+        }
+
+        void RenderS071() override
+        {
+            ++renderS071Calls;
+        }
+
+        void RenderS903() override
+        {
+            ++renderS903Calls;
+        }
+
         void RenderDefault() override
         {
             ++renderDefaultCalls;
@@ -107,6 +137,12 @@ namespace M27::RendererTests
         int renderS030Calls = 0;
         int renderS040Calls = 0;
         int renderS050Calls = 0;
+        int renderS060Calls = 0;
+        int renderS061Calls = 0;
+        int renderS062Calls = 0;
+        int renderS070Calls = 0;
+        int renderS071Calls = 0;
+        int renderS903Calls = 0;
         int renderDefaultCalls = 0;
     };
 
@@ -345,6 +381,50 @@ namespace M27::RendererTests
         EXPECT_EQ(result[1], "12345678901234567890");
         EXPECT_EQ(result[0].size(), 20U);
         EXPECT_EQ(result[1].size(), 20U);
+    }
+
+    TEST(RendererTest, RenderResetsLine0SubstitutionAfterApplicationModes)
+    {
+        StatesFixture baseFixture;
+        M90::Container::ContainerUtilities containerUtilities;
+        M27::Renderer::StatesRenderer statesRenderer{
+            baseFixture.states, baseFixture.assertion, containerUtilities };
+        M90::String::StringUtilities stringUtilities{ baseFixture.assertion };
+        M27::Renderer::Renderer renderer{
+            statesRenderer, baseFixture.assertion, stringUtilities, baseFixture.states };
+
+        baseFixture.GoToApplicationModes();
+        auto result = renderer.Render();
+        EXPECT_EQ(result[0], "        Pong        ");
+
+        baseFixture.states.OnSystemButtonPressed();
+        result = renderer.Render();
+        EXPECT_EQ(result[0], Padded("Select Type"));
+        EXPECT_EQ(result[1], Padded("> Game"));
+        EXPECT_EQ(result[2], Padded("  Demo"));
+        EXPECT_EQ(result[3], Padded("v Tool"));
+    }
+
+    TEST(RendererTest, RenderDispatchesSystemSettingsStates)
+    {
+        RendererFixture fixture;
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickUp();
+        fixture.states.OnJoystickButtonPressed();
+        ASSERT_EQ(
+            fixture.states.GetCurrentState(),
+            M27::States::States::EState::S070_SystemSettings);
+
+        fixture.statesRenderer.lines[0] = "System settings";
+        auto result = fixture.renderer.Render();
+        EXPECT_EQ(fixture.statesRenderer.renderS070Calls, 1);
+        EXPECT_EQ(result[0], Padded("System settings"));
+
+        fixture.states.OnJoystickButtonPressed();
+        fixture.statesRenderer.lines[0] = "7Seg Bright";
+        result = fixture.renderer.Render();
+        EXPECT_EQ(fixture.statesRenderer.renderS071Calls, 1);
+        EXPECT_EQ(result[0], Padded("7Seg Bright"));
     }
 
     TEST(RendererTest, IsDirtyTracksChangesInRenderedOutput)

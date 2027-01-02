@@ -18,7 +18,8 @@ namespace M27::States
     :
         _states(states),
         _applicationCommandsResolver(applicationCommandsResolver),
-        _selectedApplicationMode(EApplicationMode::Start)
+        _selectedApplicationMode(EApplicationMode::Start),
+        _confirmResetHighscores(false)
     {
         // No functionality required.
     }
@@ -29,14 +30,21 @@ namespace M27::States
         return _selectedApplicationMode;
     }
 
+    bool ApplicationModesStates::IsConfirmResetHighscores() const
+    {
+        return _confirmResetHighscores;
+    }
+
     void ApplicationModesStates::SetSelectedApplicationMode(
         EApplicationMode applicationMode)
     {
         _selectedApplicationMode = applicationMode;
+        _confirmResetHighscores = false;
     }
 
     void ApplicationModesStates::ExecuteS040State()
     {
+        _confirmResetHighscores = false;
         FilterSelectableApplicationModes();
         _selectedApplicationMode = _selectableApplicationModes.empty()
             ? EApplicationMode::Start
@@ -119,6 +127,7 @@ namespace M27::States
     void ApplicationModesStates::OnJoystickUp()
     {
         using enum EApplicationMode;
+        _confirmResetHighscores = false;
         switch (_selectedApplicationMode)
         {
         case Start:
@@ -179,6 +188,7 @@ namespace M27::States
     void ApplicationModesStates::OnJoystickDown()
     {
         using enum EApplicationMode;
+        _confirmResetHighscores = false;
         switch (_selectedApplicationMode)
         {
         case Start:
@@ -234,6 +244,10 @@ namespace M27::States
     void ApplicationModesStates::ProcessApplicationMode()
     {
         using enum EApplicationMode;
+        if (GetSelectedApplicationMode() != ResetHighscores)
+        {
+            _confirmResetHighscores = false;
+        }
         switch (GetSelectedApplicationMode())
         {
         case Start: 
@@ -267,9 +281,27 @@ namespace M27::States
         break;
 
         case EApplicationMode::Highscores:
-            // NOSONAR TODO highscores
-            // _selectedHighscoreIndex = 0;
-            // SetState(States::EState::S050_Highscores);
+            _states.ShowHighscores();
+            break;
+
+        case EApplicationMode::Settings:
+            _states.ShowSettings();
+            break;
+
+        case EApplicationMode::ResetSettings:
+            _states.ResetSettings();
+            break;
+
+        case EApplicationMode::ResetHighscores:
+            if (_confirmResetHighscores)
+            {
+                _confirmResetHighscores = false;
+                _states.ResetHighscores();
+            }
+            else
+            {
+                _confirmResetHighscores = true;
+            }
             break;
 
         default:

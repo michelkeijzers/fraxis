@@ -65,6 +65,10 @@ namespace M27::States
 
         [[nodiscard]] std::vector<EApplicationMode> GetSelectableApplicationModes() const;
 
+        /// @brief True after the first Reset Highscores press, while the menu
+        /// waits for the confirmation press.
+        [[nodiscard]] bool IsConfirmResetHighscores() const;
+
         void ExecuteS040State();
 
         void FilterSelectableApplicationModes();
@@ -82,5 +86,7 @@ namespace M27::States
 
         std::vector<EApplicationMode> _selectableApplicationModes;
         EApplicationMode _selectedApplicationMode;
+
+        bool _confirmResetHighscores;
     };
 }

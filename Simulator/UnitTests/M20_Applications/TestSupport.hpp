@@ -13,6 +13,7 @@
 #include "../../../main/M20_Applications/Queues/QueueWriters.hpp"
 #include "../../../main/M20_Applications/Queues/SevenSegmentsDisplaysQueueWriter.hpp"
 #include "../../../main/M20_Applications/Queues/SpiOutputQueueWriter.hpp"
+#include "../../../main/M20_Applications/Games/HighscoresRepository.hpp"
 #include "../../../main/M30_Messages/I2c/I2cOutputQueue.hpp"
 #include "../../../main/M30_Messages/LedStrips/LedStripsQueue.hpp"
 #include "../../../main/M30_Messages/PassiveBuzzer/PassiveBuzzerQueue.hpp"
@@ -361,6 +362,7 @@ namespace M20::UnitTests
             passiveBuzzerWriter(
                 assertion, log, strings, passiveBuzzerQueue,
                 UnusedApplicationsManager()),
+            highscoresRepository(spiOutputWriter),
             queueWriters(
                 i2cOutputWriter,
                 ledStripsWriter,
@@ -394,6 +396,8 @@ namespace M20::UnitTests
         M20::Queues::SevenSegmentsDisplaysQueueWriter sevenSegmentsWriter;
         M20::Queues::SpiOutputQueueWriter spiOutputWriter;
         M20::Queues::PassiveBuzzerQueueWriter passiveBuzzerWriter;
+
+        M20::Games::HighscoresRepository highscoresRepository;
 
         M20::Queues::QueueWriters queueWriters;
         M20::Applications::Send send;

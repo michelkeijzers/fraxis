@@ -46,7 +46,7 @@ jobs:
         run: >-
           cmake -S UnitTests -B UnitTests/build-sanitizers
           -DCMAKE_BUILD_TYPE=Debug
-          -DFRAXIS_BUILD_M20_M27_TESTS=ON
+          -DFRAXIS_BUILD_SIMULATOR_TESTS=ON
           -DFRAXIS_ENABLE_SANITIZERS=ON
 
       - name: Build host sanitizer tests

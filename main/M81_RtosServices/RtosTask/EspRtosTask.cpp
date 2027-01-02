@@ -76,7 +76,12 @@ namespace M81::RtosTask
     bool EspRtosTask::DelayTask(
         uint32_t ms)
     {
-        vTaskDelay(pdMS_TO_TICKS(ms));
+        TickType_t ticks = pdMS_TO_TICKS(ms);
+        if ((ms > 0U) && (ticks == 0U))
+        {
+            ticks = 1U;
+        }
+        vTaskDelay(ticks);
         return true;
     }
 

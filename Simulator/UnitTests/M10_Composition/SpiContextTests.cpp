@@ -50,7 +50,7 @@ namespace M10::CompositionTests
             *deviceModel, *deviceModel, env.assertion, env.log);
         auto inputQueueWriter = std::make_unique<
             M40::SpiService::SpiInputQueueWriter>(
-            *inputQueue, *model, env.assertion, env.log,
+            *inputQueue, env.assertion, env.log,
             env.stringUtilities);
         auto outputQueueReader = std::make_unique<
             M40::SpiService::SpiOutputQueueReader>(
@@ -58,7 +58,7 @@ namespace M10::CompositionTests
             env.stringUtilities);
         auto delegate = std::make_unique<
             M60::SpiService::SpiTaskDeviceDriversDelegate>(
-            *inputQueueWriter, env.assertion, env.log);
+            *outputQueueReader, *inputQueueWriter, env.assertion, env.log);
         auto task = std::make_unique<M00::Tasks::SpiTask>(
             *outputQueueReader, *delegate, env.watchDog, env.assertion,
             env.log);
@@ -83,11 +83,11 @@ namespace M10::CompositionTests
         M10::Spi::SpiContext context;
         context.SetInputQueue(std::move(inputQueue));
         context.SetRtosInputQueue(
-            std::make_unique<M81::RtosQueue::WindowsRtosQueue>(
+            std::make_unique<M81::RtosQueue::HostRtosQueue>(
                 env.assertion, 2, sizeof(uint32_t)));
         context.SetOutputQueue(std::move(outputQueue));
         context.SetRtosOutputQueue(
-            std::make_unique<M81::RtosQueue::WindowsRtosQueue>(
+            std::make_unique<M81::RtosQueue::HostRtosQueue>(
                 env.assertion, 2, sizeof(uint32_t)));
         context.SetSpiDeviceDriver(std::move(spiDeviceDriver));
         context.SetDeviceModel(std::move(deviceModel));

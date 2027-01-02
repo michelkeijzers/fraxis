@@ -1,0 +1,65 @@
+@startuml
+
+title M72 SHARED SIMULATOR LAYER
+
+skinparam packageStyle rectangle
+skinparam lineThickness 2
+
+interface ISimulatorCanvas
+interface IAudioOutput
+interface ISimulatorMcp23017Injector
+interface ISimulatorMouseInput
+
+class SimulatorScreen
+{
+    + SetAudioOutput(IAudioOutput&)
+    + SetDeviceModels(...)
+    + SetDeviceDrivers(...)
+    + SetPwmService(IPwmService&)
+    + Update(ISimulatorCanvas&)
+    + OnMouseDown/OnMouseMove/OnMouseUp()
+    + TriggerSystemButton(bool)
+    + TriggerJoystickSwitch(...)
+}
+
+class SimulatorTouchRouter
+class SimulatorDimensions <<constants>>
+
+package "Components" #LightSkyBlue
+{
+    class SimAtariJoystick
+    class SimButton
+    class SimLcd2004
+    class SimTm1637
+    class SimLedStrips
+    class SimPassiveBuzzer
+    class SimBuzzerAudio
+    class SimLed
+}
+
+class PassiveBuzzerWaveform
+
+SimulatorScreen *-- SimulatorTouchRouter
+SimulatorScreen *-- SimAtariJoystick
+SimulatorScreen *-- SimButton
+SimulatorScreen *-- SimLcd2004
+SimulatorScreen *-- SimTm1637
+SimulatorScreen *-- SimLedStrips
+SimulatorScreen *-- SimPassiveBuzzer
+SimulatorScreen *-- SimBuzzerAudio
+SimulatorScreen *-- SimLed
+SimulatorScreen --> ISimulatorCanvas : draws
+SimulatorTouchRouter --> ISimulatorMouseInput
+SimAtariJoystick ..|> ISimulatorMouseInput
+SimButton ..|> ISimulatorMouseInput
+SimAtariJoystick --> ISimulatorMcp23017Injector
+SimButton --> ISimulatorMcp23017Injector
+SimBuzzerAudio --> IAudioOutput
+SimBuzzerAudio --> PassiveBuzzerWaveform
+
+note bottom of SimulatorScreen
+  Reads the device models and draws all components.
+  Both simulator backends own one SimulatorScreen.
+end note
+
+@enduml

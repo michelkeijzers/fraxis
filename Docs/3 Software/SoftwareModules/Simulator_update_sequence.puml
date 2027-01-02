@@ -1,0 +1,47 @@
+@startuml
+
+title SIMULATOR UPDATE SEQUENCE
+
+skinparam sequenceMessageAlign center
+
+participant M60_I2cTaskDeviceDriversDelegate
+participant M60_Lcd2004DeviceDriver
+participant M50_Lcd2004DeviceModel
+participant M60_I2cDeviceDriver
+participant M80_HostI2cService
+participant "M70 GdiSimulator /\nM71 AndroidSimulator" as Simulator
+participant M72_SimulatorScreen
+participant M72_SimLcd2004
+participant "GdiCanvas /\nAndroidCanvas" as Canvas
+
+group Update LCD2004 model
+    M60_I2cTaskDeviceDriversDelegate --> M60_Lcd2004DeviceDriver : SendToDisplay()
+    M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : GetDirtyLineNumber()
+    alt Control command is dirty
+        M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : Get control state and clear dirty
+        M60_Lcd2004DeviceDriver --> M60_I2cDeviceDriver : Write(address, data)
+        M60_I2cDeviceDriver --> M80_HostI2cService : MasterWriteToDevice(...)
+    end
+    alt Dirty line exists
+        M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : SendFullLine(line)
+        M60_Lcd2004DeviceDriver --> M50_Lcd2004DeviceModel : GetCursorRow/GetCursorColumn()
+        M60_Lcd2004DeviceDriver --> M60_I2cDeviceDriver : Write(address, data)
+        M60_I2cDeviceDriver --> M80_HostI2cService : MasterWriteToDevice(...)
+    end
+end
+
+group Redraw screen
+    note over Simulator
+        Windows: timer every 17 ms
+        Android: Choreographer every frame
+    end note
+    Simulator --> M72_SimulatorScreen : Update(canvas)
+    M72_SimulatorScreen --> M72_SimLcd2004 : Update(canvas)
+    M72_SimLcd2004 --> M50_Lcd2004DeviceModel : GetLine()
+    M72_SimLcd2004 --> M50_Lcd2004DeviceModel : IsDisplayEnabled/IsBacklightEnabled/IsCursorEnabled()
+    M72_SimLcd2004 --> M50_Lcd2004DeviceModel : GetCursorRow/GetCursorColumn()
+    M72_SimLcd2004 --> Canvas : DrawText(...)
+    Canvas --> Simulator : present frame
+end
+
+@enduml

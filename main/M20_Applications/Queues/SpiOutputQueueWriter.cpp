@@ -6,17 +6,47 @@
 #include "SpiOutputQueueWriter.hpp"
 #include "../../M30_Messages/Spi/SpiOutputQueue.hpp"
 #include "../../M30_Messages/Types.hpp"
-#include "../../M40_DomainModels/Spi/MicroSdCard/MicroSdCardDomainModel.hpp"
-#include "../../M90_Utilities/String/StringUtilities.hpp"
+#include <algorithm>
+#include <array>
 
 namespace M20::Queues
 {
+    namespace
+    {
+        void CopyPath(
+            std::array<char, M30::Spi::MAX_FILE_PATH_LENGTH + 1>& destination,
+            std::string_view filePath)
+        {
+            destination.fill('\0');
+            const size_t length = std::min(
+                filePath.size(),
+                static_cast<size_t>(M30::Spi::MAX_FILE_PATH_LENGTH));
+            for (size_t index = 0; index < length; index++)
+            {
+                destination[index] = filePath[index];
+            }
+        }
+
+        M30::Spi::SpiOutputQueue::Message MakeMessage(
+            M30::Spi::SpiOutputQueue::Message::EType type,
+            uint8_t requestId,
+            std::string_view filePath)
+        {
+            M30::Spi::SpiOutputQueue::Message message{};
+            message.type = type;
+            message.requestId = requestId;
+            CopyPath(message.fileName, filePath);
+            return message;
+        }
+    }
+
     SpiOutputQueueWriter::SpiOutputQueueWriter(
         M90::Assert::IAssert& assert, M90::Log::ILog& log,
         M90::String::IStringUtilities& stringUtilities,
         M30::Spi::SpiOutputQueue& spiOutputQueue)
     :
-        M30::QueueProcessor(assert, log, stringUtilities)
+        M30::QueueProcessor(assert, log, stringUtilities),
+        _nextRequestId(1)
     {
         SetQueue(spiOutputQueue);
     }
@@ -26,15 +56,78 @@ namespace M20::Queues
         return static_cast<M30::Spi::SpiOutputQueue& >(GetQueue());
     }
 
-    // NOSONAR TODO SPI
-    // void I2cOutputQueueWriter::SendLed(
-    //     M30::Types::ELedId ledId,
-    //     bool state)
-    // {
-    //     M30::I2c::I2cOutputQueue::Message message;
-    //     message.type = M30::I2c::I2cOutputQueue::Message::EType::Led;
-    //     message.led.id = ledId;
-    //     message.led.state = state;
-    //     GetI2cOutputQueue().GetRtosQueue().Send(&message, 0);
-    // }
+    uint8_t SpiOutputQueueWriter::NextRequestId()
+    {
+        const uint8_t requestId = _nextRequestId;
+        ++_nextRequestId;
+        if (_nextRequestId == 0)
+        {
+            _nextRequestId = 1U;
+        }
+        return requestId;
+    }
+
+    uint8_t SpiOutputQueueWriter::SendRead(
+        std::string_view filePath,
+        uint32_t offset,
+        uint32_t length)
+    {
+        const uint8_t requestId = NextRequestId();
+        M30::Spi::SpiOutputQueue::Message message = MakeMessage(
+            M30::Spi::SpiOutputQueue::Message::EType::Read,
+            requestId, filePath);
+        message.offset = offset;
+        message.length = length;
+        SendMessageOrCountDrop(&message);
+        return requestId;
+    }
+
+    uint8_t SpiOutputQueueWriter::SendWriteChunk(
+        std::string_view filePath,
+        uint32_t offset,
+        const uint8_t* data,
+        size_t length,
+        bool lastChunk)
+    {
+        const uint8_t requestId = NextRequestId();
+        const size_t chunkLength = std::min<size_t>(
+            length, M30::Spi::SpiOutputQueue::SPI_BUFFER_SIZE);
+        M30::Spi::SpiOutputQueue::Message message = MakeMessage(
+            M30::Spi::SpiOutputQueue::Message::EType::Write,
+            requestId, filePath);
+        message.offset = offset;
+        message.dataLength = static_cast<uint16_t>(chunkLength);
+        message.lastChunk = lastChunk;
+        if (data != nullptr)
+        {
+            for (size_t index = 0; index < chunkLength; index++)
+            {
+                message.data[index] = data[index];
+            }
+        }
+        SendMessageOrCountDrop(&message);
+        return requestId;
+    }
+
+    uint8_t SpiOutputQueueWriter::SendExists(
+        std::string_view filePath)
+    {
+        const uint8_t requestId = NextRequestId();
+        M30::Spi::SpiOutputQueue::Message message = MakeMessage(
+            M30::Spi::SpiOutputQueue::Message::EType::Exists,
+            requestId, filePath);
+        SendMessageOrCountDrop(&message);
+        return requestId;
+    }
+
+    uint8_t SpiOutputQueueWriter::SendDelete(
+        std::string_view filePath)
+    {
+        const uint8_t requestId = NextRequestId();
+        M30::Spi::SpiOutputQueue::Message message = MakeMessage(
+            M30::Spi::SpiOutputQueue::Message::EType::Delete,
+            requestId, filePath);
+        SendMessageOrCountDrop(&message);
+        return requestId;
+    }
 } // namespace M20::Queues

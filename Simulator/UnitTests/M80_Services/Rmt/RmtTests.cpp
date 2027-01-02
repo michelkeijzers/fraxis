@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/RmtService/WindowsRmtService.hpp"
+#include "../../../../main/M80_Services/RmtService/HostRmtService.hpp"
 #include "../../../../main/M80_Services/RmtService/IRmtService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <array>
@@ -13,7 +13,7 @@ namespace M80::RmtTests
     TEST(RmtServiceTest, WindowsImplementationSupportsFullLifecycle)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::RmtService::WindowsRmtService implementation{ assertion };
+        M80::RmtService::HostRmtService implementation{ assertion };
         M80::RmtService::IRmtService& rmt = implementation;
         const std::array<uint32_t, 2> payload{ 0x12345678, 0xABCDEF01 };
         constexpr uint8_t channel = 0;
@@ -31,7 +31,7 @@ namespace M80::RmtTests
     TEST(RmtServiceTest, WindowsImplementationSupportsEveryTxChannel)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::RmtService::WindowsRmtService implementation{ assertion };
+        M80::RmtService::HostRmtService implementation{ assertion };
         M80::RmtService::IRmtService& rmt = implementation;
         const uint8_t payload[] = { 0xAB };
 

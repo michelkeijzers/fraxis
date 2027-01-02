@@ -71,6 +71,21 @@ namespace
         CHECK_EQ(message.setFrequency.frequency, 440);
     }
 
+    TEST(M30QueueMessages, PassiveBuzzerQueueSetDutyCycleMessageRoundTrip)
+    {
+        using Message = M30::PassiveBuzzer::PassiveBuzzerQueue::Message;
+        Message message;
+        message.type = Message::EType::SetDutyCycle;
+        message.setDutyCycle.passiveBuzzerId =
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer;
+        message.setDutyCycle.dutyCyclePercentage = 25;
+
+        CHECK(message.type == Message::EType::SetDutyCycle);
+        CHECK(message.setDutyCycle.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        CHECK_EQ(message.setDutyCycle.dutyCyclePercentage, 25);
+    }
+
     TEST(M30QueueMessages, SevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip)
     {
         using Message = M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue::Message;
@@ -145,7 +160,7 @@ namespace
         CHECK(message.lcd2004Line.content[1] == 'i');
     }
 
-    TEST(M30QueueMessages, SpiInputQueueMicroSdCardReadMessageRoundTrip)
+    TEST(M30QueueMessages, SpiInputQueueFileDataChunkMessageRoundTrip)
     {
         using Message = M30::Spi::SpiInputQueue::Message;
         CHECK_EQ(M30::Spi::SpiInputQueue::SPI_BUFFER_SIZE, 512);
@@ -153,28 +168,41 @@ namespace
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::MicroSdCardRead;
-        message.microSdCardRead.length = 512;
-        message.microSdCardRead.data[0] = 0xAB;
-        message.microSdCardRead.data[511] = 0xCD;
+        message.type = Message::EType::FileDataChunk;
+        message.requestId = 7;
+        message.status = M30::Spi::EFileStatus::Ok;
+        message.lastChunk = true;
+        message.bytesUsed = 398;
+        message.data[0] = 0xAB;
+        message.data[511] = 0xCD;
 
-        CHECK_EQ(message.microSdCardRead.length, 512);
-        CHECK_EQ(message.microSdCardRead.data[0], 0xAB);
-        CHECK_EQ(message.microSdCardRead.data[511], 0xCD);
+        CHECK(message.type == Message::EType::FileDataChunk);
+        CHECK_EQ(message.requestId, 7);
+        CHECK(message.status == M30::Spi::EFileStatus::Ok);
+        CHECK_EQ(message.bytesUsed, 398);
+        CHECK_EQ(message.data[0], 0xAB);
+        CHECK_EQ(message.data[511], 0xCD);
     }
 
-    TEST(M30QueueMessages, SpiOutputQueueMicroSdCardWriteMessageRoundTrip)
+    TEST(M30QueueMessages, SpiOutputQueueWriteMessageRoundTrip)
     {
         using Message = M30::Spi::SpiOutputQueue::Message;
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::MicroSdCardWrite;
-        message.microSdCardWrite.length = 10;
-        message.microSdCardWrite.data[9] = 0x42;
+        message.type = Message::EType::Write;
+        message.requestId = 3;
+        message.length = 10;
+        message.dataLength = 10;
+        message.lastChunk = true;
+        message.fileName[0] = 'a';
+        message.data[9] = 0x42;
 
-        CHECK_EQ(message.microSdCardWrite.length, 10);
-        CHECK_EQ(message.microSdCardWrite.data[9], 0x42);
+        CHECK(message.type == Message::EType::Write);
+        CHECK_EQ(message.requestId, 3);
+        CHECK_EQ(message.length, 10);
+        CHECK_EQ(message.fileName[0], 'a');
+        CHECK_EQ(message.data[9], 0x42);
     }
 
     TEST(M30QueueMessages, DiagnosticsQueueStackDataMessageRoundTrip)

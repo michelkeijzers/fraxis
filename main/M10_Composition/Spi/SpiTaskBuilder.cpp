@@ -67,6 +67,14 @@ namespace M10::Spi
             DeviceSettings::SPI_PORT);
         context.GetMicroSdCardDeviceModel().SetCsPin(
             DeviceSettings::SPI_CS_PIN);
+        context.GetMicroSdCardDeviceModel().SetMosiPin(
+            DeviceSettings::SPI_MOSI_PIN);
+        context.GetMicroSdCardDeviceModel().SetMisoPin(
+            DeviceSettings::SPI_MISO_PIN);
+        context.GetMicroSdCardDeviceModel().SetSclkPin(
+            DeviceSettings::SPI_SCLK_PIN);
+        context.GetMicroSdCardDeviceModel().SetFrequency(
+            DeviceSettings::SPI_FREQUENCY);
 
         context.SetDeviceDriver(
             std::make_unique<M60::SpiService::MicroSdCardDeviceDriver>(
@@ -80,8 +88,7 @@ namespace M10::Spi
 
         context.SetInputQueueWriter(
             std::make_unique<M40::SpiService::SpiInputQueueWriter>(
-                context.GetInputQueue(), context.GetModel(), assert, log,
-                stringUtilities));
+                context.GetInputQueue(), assert, log, stringUtilities));
 
         context.SetOutputQueueReader(
             std::make_unique<M40::SpiService::SpiOutputQueueReader>(
@@ -90,7 +97,8 @@ namespace M10::Spi
 
         context.SetTaskDeviceDriversDelegate(
             std::make_unique<M60::SpiService::SpiTaskDeviceDriversDelegate>(
-                context.GetInputQueueWriter(), assert, log));
+                context.GetOutputQueueReader(), context.GetInputQueueWriter(),
+                assert, log));
 
         CreateTask(context, watchDog, rtosService, assert, log);
     }
@@ -102,7 +110,7 @@ namespace M10::Spi
         M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "SPI Task";
-        constexpr uint16_t TASK_STACK_SIZE = 4096;
+        constexpr uint16_t TASK_STACK_SIZE = 8192;
         constexpr uint8_t TASK_PRIORITY = 3;
         constexpr uint8_t TASK_CORE = 1;
 

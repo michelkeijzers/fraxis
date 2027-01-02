@@ -253,6 +253,56 @@ namespace M20::ApplicationsTaskTests
         EXPECT_EQ(rtosTaskPtr->lastDelayUs, 1U);
     }
 
+    TEST(ApplicationsTaskTest, RunLoadsSystemSettingsIntoManagerAndAppliesThem)
+    {
+        using NvsSettings = M20::Nvs::NvsSettings;
+
+        ApplicationsTaskFixture fixture;
+        auto& nvs = fixture.applications.nvsService;
+        nvs.uint8Values[NvsSettings::SEVEN_SEGMENT_BRIGHTNESS_KEY] = 6;
+        nvs.uint8Values[NvsSettings::LED_STRIPS_BRIGHTNESS_KEY] = 65;
+        nvs.uint8Values[NvsSettings::BUZZER_VOLUME_KEY] = 15;
+        nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 0;
+
+        auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
+        fixture.task.SetRtosTask(std::move(rtosTask));
+
+        EXPECT_THROW(fixture.task.Run(), StopRunLoop);
+
+        EXPECT_EQ(fixture.applications.manager.Get7SegmentsBrightness(), 6);
+        EXPECT_EQ(fixture.applications.manager.GetLedStripsBrightness(), 65);
+        EXPECT_EQ(fixture.applications.manager.GetBuzzerVolume(), 15);
+        EXPECT_TRUE(fixture.applications.manager.GetSoundEnabled());
+        EXPECT_FALSE(fixture.applications.manager.GetLcdBacklightEnabled());
+
+        bool foundBacklight = false;
+        for (const auto& message : fixture.i2cOutputMessages.sent)
+        {
+            if (message.type ==
+                M30::I2c::I2cOutputQueue::Message::EType::Lcd2004BacklightEnabled)
+            {
+                foundBacklight = true;
+                EXPECT_FALSE(message.lcd2004BacklightEnabled.enabled);
+            }
+        }
+        EXPECT_TRUE(foundBacklight);
+
+        const auto& sevenMessages = fixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(sevenMessages.size(), 3U);
+        for (const auto& message : sevenMessages)
+        {
+            EXPECT_TRUE(message.type == M30::SevenSegmentsDisplays::
+                SevenSegmentsDisplaysQueue::Message::EType::Tm1637Brightness);
+            EXPECT_EQ(message.tm1637Brightness.brightness, 6);
+        }
+        ASSERT_EQ(fixture.ledStripsMessages.sent.size(), 1U);
+        EXPECT_EQ(fixture.ledStripsMessages.sent[0]
+            .brightness.percentage, 65);
+        ASSERT_EQ(fixture.passiveBuzzerMessages.sent.size(), 1U);
+        EXPECT_EQ(fixture.passiveBuzzerMessages.sent[0]
+            .setDutyCycle.dutyCyclePercentage, 15);
+    }
+
     TEST(ApplicationsTaskTest, RunUpdatesInputTimersEachLoop)
     {
         ApplicationsTaskFixture fixture;
@@ -356,7 +406,7 @@ namespace M20::ApplicationsTaskTests
         nvs.uint8Values[
             NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
             static_cast<uint8_t>(Application::EType::Game);
-        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 2;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 8;
 
         auto rtosTask = std::make_unique<StopOnDelayRtosTask>();
         fixture.task.SetRtosTask(std::move(rtosTask));
@@ -365,7 +415,7 @@ namespace M20::ApplicationsTaskTests
 
         auto& selection = fixture.applications.menu.GetStates()
             .GetApplicationSelectionStates();
-        ASSERT_EQ(selection.GetSelectableTags().size(), 2U);
+        ASSERT_EQ(selection.GetSelectableTags().size(), 8U);
         EXPECT_EQ(selection.GetSelectedTagIndex(), 0);
         EXPECT_TRUE(selection.GetSelectedViewMode() ==
             ApplicationSelectionStates::EViewMode::Tag);
@@ -389,7 +439,7 @@ namespace M20::ApplicationsTaskTests
                 ApplicationSelectionStates::EViewMode::All);
         nvs.uint8Values[
             NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
-            static_cast<uint8_t>(Application::EType::Demo);
+            static_cast<uint8_t>(Application::EType::Tool);
         nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 1;
 
         auto rtosTask = std::make_unique<StopOnDelayRtosTask>();

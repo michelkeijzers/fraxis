@@ -7,8 +7,9 @@
 
 #include "../../M30_Messages/QueueProcessor.hpp"
 #include "../../M30_Messages/Types.hpp"
+#include <cstddef>
 #include <cstdint>
-#include <string>
+#include <string_view>
 
 namespace M30::Spi
 {
@@ -17,11 +18,12 @@ namespace M30::Spi
 
 namespace M20::Queues
 {
+    /// @brief Sends micro SD card commands to the SPI task.
     class SpiOutputQueueWriter : public M30::QueueProcessor
     {
     public:
         SpiOutputQueueWriter(
-            M90::Assert::IAssert& assert, 
+            M90::Assert::IAssert& assert,
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
             M30::Spi::SpiOutputQueue& spiOutputQueue);
@@ -40,13 +42,38 @@ namespace M20::Queues
 
         ~SpiOutputQueueWriter() override = default;
 
-        // void SendReadFile( // NOSONAR VCR001: TODO SPI
-        //     std::string fileName);
+        /// @brief Sends a Read command.
+        /// @return Request id used in the response.
+        uint8_t SendRead(
+            std::string_view filePath,
+            uint32_t offset,
+            uint32_t length);
 
-        // void SendSaveFile( // NOSONAR VCR001: TODO SPI
-        //     std::string fileName);
+        /// @brief Sends one chunk of a file write at a byte offset.
+        /// The data length must be at most SPI_BUFFER_SIZE.
+        /// @return Request id used in the status response.
+        uint8_t SendWriteChunk(
+            std::string_view filePath,
+            uint32_t offset,
+            const uint8_t* data,
+            size_t length,
+            bool lastChunk);
+
+        /// @brief Sends an Exists command.
+        /// @return Request id used in the response.
+        uint8_t SendExists(
+            std::string_view filePath);
+
+        /// @brief Sends a Delete command.
+        /// @return Request id used in the response.
+        uint8_t SendDelete(
+            std::string_view filePath);
 
     private:
         M30::Spi::SpiOutputQueue& GetSpiOutputQueue();
+
+        uint8_t NextRequestId();
+
+        uint8_t _nextRequestId;
     };
-} // namespace M20::Queues
+}

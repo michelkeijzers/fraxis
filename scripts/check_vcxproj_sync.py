@@ -83,13 +83,21 @@ def check_project(
                 )
 
     # All production sources and headers must be listed. Projects that use
-    # only part of main/ pass a subdirectory.
+    # only part of main/ pass a subdirectory. The Android simulator (M71) is
+    # built with the Android NDK, not with Visual Studio.
     production_root = ROOT / "main"
     if production_subdir is not None:
         production_root = production_root / production_subdir
+    android_dir = (ROOT / "main" / "M71_AndroidSimulator").resolve()
     expected = {
-        "ClCompile": {rel(path) for path in production_root.glob("**/*.cpp")},
-        "ClInclude": {rel(path) for path in production_root.glob("**/*.hpp")},
+        "ClCompile": {
+            rel(path) for path in production_root.glob("**/*.cpp")
+            if android_dir not in path.resolve().parents
+        },
+        "ClInclude": {
+            rel(path) for path in production_root.glob("**/*.hpp")
+            if android_dir not in path.resolve().parents
+        },
     }
     if check_unit_tests:
         expected["ClCompile"] |= {

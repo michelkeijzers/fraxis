@@ -25,7 +25,10 @@ namespace M20::Applications
         _state(IApplication::EState::Idle), 
         _isFavorite(false),
         _numberOfStarts(0), 
-        _lastStartTime(0)
+        _lastStartTime(0),
+        _volumeFactorPercentage(100),
+        _brightnessFactorPercentage(100),
+        _soundEnabled(true)
     {
         // No functionality required.
     }
@@ -33,6 +36,11 @@ namespace M20::Applications
     M80::RandomService::IRandomService& Application::GetRandom()
     {
         return _randomService;
+    }
+
+    std::optional<uint32_t> Application::GetPendingHighscore() const
+    {
+        return std::nullopt;
     }
 
     Send& Application::GetSend()
@@ -43,6 +51,36 @@ namespace M20::Applications
     void Application::SetInputManager(Inputs::InputManager* inputManager)
     {
         _inputManager = inputManager;
+    }
+
+    uint8_t Application::GetVolumeFactorPercentage() const
+    {
+        return _volumeFactorPercentage;
+    }
+
+    uint8_t Application::GetBrightnessFactorPercentage() const
+    {
+        return _brightnessFactorPercentage;
+    }
+
+    bool Application::IsSoundEnabled() const
+    {
+        return _soundEnabled;
+    }
+
+    void Application::SetVolumeFactorPercentage(uint8_t percentage)
+    {
+        _volumeFactorPercentage = (percentage > 200U) ? 200U : percentage;
+    }
+
+    void Application::SetBrightnessFactorPercentage(uint8_t percentage)
+    {
+        _brightnessFactorPercentage = (percentage > 200U) ? 200U : percentage;
+    }
+
+    void Application::SetSoundEnabled(bool enabled)
+    {
+        _soundEnabled = enabled;
     }
 
     bool Application::SetInput(

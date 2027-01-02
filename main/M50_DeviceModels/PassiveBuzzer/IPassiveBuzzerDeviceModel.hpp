@@ -22,5 +22,10 @@ namespace M50::PassiveBuzzer
         [[nodiscard]] virtual bool IsPlaying() const = 0;
 
         virtual void SetPlaying(bool playing) = 0;
+
+        [[nodiscard]] virtual uint8_t GetDutyCyclePercentage() const = 0;
+
+        virtual void SetDutyCyclePercentage(
+            uint8_t dutyCyclePercentage) = 0;
     };
 } // namespace M50::PassiveBuzzer

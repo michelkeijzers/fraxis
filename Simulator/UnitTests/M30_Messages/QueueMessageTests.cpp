@@ -101,6 +101,16 @@ namespace M30::QueueMessageTests
         EXPECT_TRUE(frequencyMessage.setFrequency.passiveBuzzerId ==
             M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
         EXPECT_EQ(frequencyMessage.setFrequency.frequency, 440u);
+
+        Message dutyCycleMessage;
+        dutyCycleMessage.type = Message::EType::SetDutyCycle;
+        dutyCycleMessage.setDutyCycle.passiveBuzzerId =
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer;
+        dutyCycleMessage.setDutyCycle.dutyCyclePercentage = 25;
+        EXPECT_TRUE(dutyCycleMessage.type == Message::EType::SetDutyCycle);
+        EXPECT_TRUE(dutyCycleMessage.setDutyCycle.passiveBuzzerId ==
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+        EXPECT_EQ(dutyCycleMessage.setDutyCycle.dutyCyclePercentage, 25);
     }
 
     TEST(QueueMessageTest, SevenSegmentsDisplaysQueueTm1637ValueMessageRoundTrip)
@@ -224,7 +234,48 @@ namespace M30::QueueMessageTests
         EXPECT_EQ(customMessage.lcd2004CustomCharacter.data[7], 0x11);
     }
 
-    TEST(QueueMessageTest, SpiInputQueueMicroSdCardReadMessageRoundTrip)
+    TEST(QueueMessageTest, I2cOutputQueueLcd2004ControlMessages)
+    {
+        using Message = M30::I2c::I2cOutputQueue::Message;
+        std::vector<uint8_t> storage;
+
+        Message& clearScreen = MakeMessage<Message>(storage);
+        clearScreen.type = Message::EType::Lcd2004ClearScreen;
+        EXPECT_TRUE(clearScreen.type == Message::EType::Lcd2004ClearScreen);
+
+        Message& returnHome = MakeMessage<Message>(storage);
+        returnHome.type = Message::EType::Lcd2004ReturnHome;
+        EXPECT_TRUE(returnHome.type == Message::EType::Lcd2004ReturnHome);
+
+        Message& displayEnabled = MakeMessage<Message>(storage);
+        displayEnabled.type = Message::EType::Lcd2004DisplayEnabled;
+        displayEnabled.lcd2004DisplayEnabled.enabled = false;
+        EXPECT_TRUE(displayEnabled.type == Message::EType::Lcd2004DisplayEnabled);
+        EXPECT_FALSE(displayEnabled.lcd2004DisplayEnabled.enabled);
+
+        Message& backlightEnabled = MakeMessage<Message>(storage);
+        backlightEnabled.type = Message::EType::Lcd2004BacklightEnabled;
+        backlightEnabled.lcd2004BacklightEnabled.enabled = false;
+        EXPECT_TRUE(backlightEnabled.type ==
+            Message::EType::Lcd2004BacklightEnabled);
+        EXPECT_FALSE(backlightEnabled.lcd2004BacklightEnabled.enabled);
+
+        Message& cursorPosition = MakeMessage<Message>(storage);
+        cursorPosition.type = Message::EType::Lcd2004CursorPosition;
+        cursorPosition.lcd2004CursorPosition.row = 2;
+        cursorPosition.lcd2004CursorPosition.column = 7;
+        EXPECT_TRUE(cursorPosition.type == Message::EType::Lcd2004CursorPosition);
+        EXPECT_EQ(cursorPosition.lcd2004CursorPosition.row, 2);
+        EXPECT_EQ(cursorPosition.lcd2004CursorPosition.column, 7);
+
+        Message& cursorEnabled = MakeMessage<Message>(storage);
+        cursorEnabled.type = Message::EType::Lcd2004CursorEnabled;
+        cursorEnabled.lcd2004CursorEnabled.enabled = true;
+        EXPECT_TRUE(cursorEnabled.type == Message::EType::Lcd2004CursorEnabled);
+        EXPECT_TRUE(cursorEnabled.lcd2004CursorEnabled.enabled);
+    }
+
+    TEST(QueueMessageTest, SpiInputQueueFileDataChunkMessageRoundTrip)
     {
         using Message = M30::Spi::SpiInputQueue::Message;
         EXPECT_EQ(M30::Spi::SpiInputQueue::SPI_BUFFER_SIZE, 512);
@@ -232,18 +283,24 @@ namespace M30::QueueMessageTests
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::MicroSdCardRead;
-        message.microSdCardRead.length = 512;
-        message.microSdCardRead.data[0] = 0xAB;
-        message.microSdCardRead.data[511] = 0xCD;
+        message.type = Message::EType::FileDataChunk;
+        message.requestId = 7;
+        message.status = M30::Spi::EFileStatus::Ok;
+        message.lastChunk = true;
+        message.bytesUsed = 398;
+        message.data[0] = 0xAB;
+        message.data[511] = 0xCD;
 
-        EXPECT_TRUE(message.type == Message::EType::MicroSdCardRead);
-        EXPECT_EQ(message.microSdCardRead.length, 512);
-        EXPECT_EQ(message.microSdCardRead.data[0], 0xAB);
-        EXPECT_EQ(message.microSdCardRead.data[511], 0xCD);
+        EXPECT_TRUE(message.type == Message::EType::FileDataChunk);
+        EXPECT_EQ(message.requestId, 7);
+        EXPECT_TRUE(message.status == M30::Spi::EFileStatus::Ok);
+        EXPECT_TRUE(message.lastChunk);
+        EXPECT_EQ(message.bytesUsed, 398);
+        EXPECT_EQ(message.data[0], 0xAB);
+        EXPECT_EQ(message.data[511], 0xCD);
     }
 
-    TEST(QueueMessageTest, SpiOutputQueueMicroSdCardWriteMessageRoundTrip)
+    TEST(QueueMessageTest, SpiOutputQueueWriteMessageRoundTrip)
     {
         using Message = M30::Spi::SpiOutputQueue::Message;
         EXPECT_EQ(M30::Spi::SpiOutputQueue::SPI_BUFFER_SIZE, 512);
@@ -251,13 +308,20 @@ namespace M30::QueueMessageTests
         std::vector<uint8_t> storage;
         Message& message = MakeMessage<Message>(storage);
 
-        message.type = Message::EType::MicroSdCardWrite;
-        message.microSdCardWrite.length = 10;
-        message.microSdCardWrite.data[9] = 0x42;
+        message.type = Message::EType::Write;
+        message.requestId = 3;
+        message.offset = 0;
+        message.length = 10;
+        message.dataLength = 10;
+        message.lastChunk = true;
+        message.fileName[0] = 'a';
+        message.data[9] = 0x42;
 
-        EXPECT_TRUE(message.type == Message::EType::MicroSdCardWrite);
-        EXPECT_EQ(message.microSdCardWrite.length, 10);
-        EXPECT_EQ(message.microSdCardWrite.data[9], 0x42);
+        EXPECT_TRUE(message.type == Message::EType::Write);
+        EXPECT_EQ(message.requestId, 3);
+        EXPECT_EQ(message.length, 10);
+        EXPECT_EQ(message.fileName[0], 'a');
+        EXPECT_EQ(message.data[9], 0x42);
     }
 
     TEST(QueueMessageTest, DiagnosticsQueueStackDataMessageRoundTrip)

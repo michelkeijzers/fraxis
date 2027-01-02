@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/I2cService/WindowsI2cService.hpp"
+#include "../../../../main/M80_Services/I2cService/HostI2cService.hpp"
 #include "../../../../main/M80_Services/I2cService/II2cService.hpp"
 #include "../../../../main/M00_System/DeviceSettings.hpp"
 #include "../../../../main/M60_DeviceDrivers/I2c/Mcp23017/Mcp23017Registers.hpp"
@@ -14,7 +14,7 @@ namespace M80::I2cTests
     TEST(I2cServiceTest, WindowsImplementationIsUsableThroughInterface)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2cService::WindowsI2cService implementation{ assertion };
+        M80::I2cService::HostI2cService implementation{ assertion };
         M80::I2cService::II2cService& i2c = implementation;
 
         EXPECT_TRUE(i2c.IsValidPort(0));
@@ -42,10 +42,10 @@ namespace M80::I2cTests
         i2c.CmdLinkDelete(command);
     }
 
-    TEST(I2cServiceTest, Mcp23017IntCapReturnsHighAndLowBytesByRegister)
+    TEST(I2cServiceTest, Mcp23017RegistersReturnHighAndLowBytes)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2cService::WindowsI2cService implementation{ assertion };
+        M80::I2cService::HostI2cService implementation{ assertion };
         M80::I2cService::II2cService& i2c = implementation;
         void* command = i2c.CmdLinkCreate();
         ASSERT_NE(command, nullptr);
@@ -69,9 +69,15 @@ namespace M80::I2cTests
 
         EXPECT_EQ(i2c.MasterWriteRegisterAddress(
             command, M60::I2c::MCP23017_GPIOA), ESP_OK);
-        uint8_t otherRegister = 0;
-        EXPECT_EQ(i2c.MasterReadByte(command, &otherRegister), ESP_OK);
-        EXPECT_EQ(otherRegister, 0xC3);
+        uint8_t gpioHigh = 0;
+        EXPECT_EQ(i2c.MasterReadByte(command, &gpioHigh), ESP_OK);
+        EXPECT_EQ(gpioHigh, 0xA5);
+
+        EXPECT_EQ(i2c.MasterWriteRegisterAddress(
+            command, M60::I2c::MCP23017_GPIOB), ESP_OK);
+        uint8_t gpioLow = 0;
+        EXPECT_EQ(i2c.MasterReadByte(command, &gpioLow), ESP_OK);
+        EXPECT_EQ(gpioLow, 0xC3);
 
         EXPECT_EQ(i2c.MasterWriteDeviceAddress(
             command, M00::DeviceSettings::I2C_ADDRESS_DS3231), ESP_OK);
@@ -86,7 +92,7 @@ namespace M80::I2cTests
     TEST(I2cServiceTest, WindowsImplementationHandlesLcdAndMcpWriteAddresses)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::I2cService::WindowsI2cService implementation{ assertion };
+        M80::I2cService::HostI2cService implementation{ assertion };
         M80::I2cService::II2cService& i2c = implementation;
 
         const uint8_t bytes[] = { 0x01 };

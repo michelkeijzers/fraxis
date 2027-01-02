@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include <gtest/gtest.h>
-#include "../../../../main/M80_Services/SpiService/WindowsSpiService.hpp"
+#include "../../../../main/M80_Services/SpiService/HostSpiService.hpp"
 #include "../../../../main/M80_Services/SpiService/ISpiService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 #include <array>
@@ -13,7 +13,7 @@ namespace M80::SpiTests
     TEST(SpiServiceTest, WindowsImplementationCoversTransferAndTransactionOperations)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::SpiService::WindowsSpiService implementation{ assertion };
+        M80::SpiService::HostSpiService implementation{ assertion };
         M80::SpiService::ISpiService& spi = implementation;
 
         EXPECT_TRUE(spi.IsValidPort(0));
@@ -49,7 +49,7 @@ namespace M80::SpiTests
     TEST(SpiServiceTest, WindowsImplementationSupportsSecondPortAndEmptyTransfers)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::SpiService::WindowsSpiService implementation{ assertion };
+        M80::SpiService::HostSpiService implementation{ assertion };
         M80::SpiService::ISpiService& spi = implementation;
 
         EXPECT_TRUE(spi.IsValidPort(1));

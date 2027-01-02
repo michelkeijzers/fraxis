@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/PwmService/PwmService.hpp"
 #include "../../../../main/M80_Services/PwmService/IPwmService.hpp"
-#include "../../../../main/M80_Services/PwmService/WindowsPwmService.hpp"
+#include "../../../../main/M80_Services/PwmService/HostPwmService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::PwmTests
@@ -127,10 +127,10 @@ namespace M80::PwmTests
         EXPECT_FALSE(pwm.GetStarted());
     }
 
-    TEST(WindowsPwmTest, ImplementsInterfaceAndHardwareHooks)
+    TEST(HostPwmTest, ImplementsInterfaceAndHardwareHooks)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::PwmService::WindowsPwmService implementation{ assertion };
+        M80::PwmService::HostPwmService implementation{ assertion };
         M80::PwmService::IPwmService& pwm = implementation;
 
         pwm.Config(18, 1000, 25.0f);

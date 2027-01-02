@@ -20,11 +20,15 @@
 #include "../M90_Utilities/String/IStringUtilities.hpp"
 #include "ApplicationArena.hpp"
 #include "Applications/ApplicationIds.hpp"
+#include "Games/HighscoresRepository.hpp"
 #include "Applications/Send.hpp"
 #include "ApplicationsFactory.hpp"
 #include "ApplicationsTask.hpp"
 #include "Inputs/InputProfiles.hpp"
 #include "Queues/QueueWriters.hpp"
+#include "Queues/LedStripsQueueWriter.hpp"
+#include "Queues/PassiveBuzzerQueueWriter.hpp"
+#include "Queues/SevenSegmentsDisplaysQueueWriter.hpp"
 #include <cstdint>
 
 namespace M20
@@ -33,6 +37,7 @@ namespace M20
     {
         using EInputId = M30::Types::EInputId;
         using EJoystickId = M30::Types::EJoystickId;
+        constexpr uint32_t BUZZER_PREVIEW_FREQUENCY_HZ = 1000U;
 
         bool TryGetJoystickButton(
             EInputId inputId,
@@ -52,6 +57,17 @@ namespace M20
                 return false;
             }
         }
+
+        uint8_t ScalePercentage(
+            uint8_t value,
+            uint8_t factorPercentage,
+            uint8_t maximum)
+        {
+            const uint32_t scaled =
+                (static_cast<uint32_t>(value) * factorPercentage + 50U) / 100U;
+            return static_cast<uint8_t>(
+                (scaled > maximum) ? maximum : scaled);
+        }
     }
 
     ApplicationsManager::ApplicationsManager(
@@ -67,6 +83,7 @@ namespace M20
         _queueWriters(nullptr),
         _nvsSettings(nvsSettings),
         _nvsApplicationsInfo(nullptr),
+        _highscoresRepository(nullptr),
         _ioStates(),
         _inputManager(*this),
         _directionResolver(),
@@ -104,7 +121,8 @@ namespace M20
         M20::Applications::EApplicationId applicationId)
     {
         return ApplicationsFactory::Create(
-            applicationId, _send, _applicationArena, _randomService, _assert, _stringUtilities);
+            applicationId, _send, _applicationArena, _randomService, _assert,
+            _stringUtilities, GetHighscoresRepository());
     }
 
     void ApplicationsManager::SetQueueWriters(M20::Queues::QueueWriters& queueWriters)
@@ -307,6 +325,7 @@ namespace M20
         _activeApplication = &application;
         _activeApplication->SetInputManager(&_inputManager);
         _activeApplication->GetSend().SetQueueWriters(*_queueWriters);
+        ApplySystemSettings();
     }
 
     bool ApplicationsManager::IsPaused() const
@@ -332,6 +351,7 @@ namespace M20
         {
             _activeApplication->Resume();
         }
+        ApplySystemSettings();
     }
 
     void ApplicationsManager::StartApplication(
@@ -364,6 +384,7 @@ namespace M20
             _activeApplication->Start();
         }
 
+        ApplySystemSettings();
         _isPaused = false;
     }
 
@@ -456,6 +477,12 @@ namespace M20
             M40::LedStrips::LedStripsDomainModel::LED_MATRIX_SIZE);
     }
 
+    void ApplicationsManager::ReadNvsSettings()
+    {
+        _nvsSettings.Read();
+        ApplySystemSettings();
+    }
+
     void ApplicationsManager::SyncNvsSettings()
     {
         _nvsSettings.Sync();
@@ -464,6 +491,176 @@ namespace M20
     M20::Nvs::NvsSettings& ApplicationsManager::GetNvsSettings()
     {
         return _nvsSettings;
+    }
+
+    uint8_t ApplicationsManager::Get7SegmentsBrightness() const
+    {
+        return _nvsSettings.Get7SegmentsBrightness();
+    }
+
+    void ApplicationsManager::Set7SegmentsBrightness(uint8_t brightness)
+    {
+        _nvsSettings.Set7SegmentsBrightness(brightness);
+        Apply7SegmentsBrightness();
+    }
+
+    uint8_t ApplicationsManager::GetLedStripsBrightness() const
+    {
+        return _nvsSettings.GetLedStripsBrightness();
+    }
+
+    void ApplicationsManager::SetLedStripsBrightness(uint8_t brightness)
+    {
+        _nvsSettings.SetLedStripsBrightness(brightness);
+        ApplyLedStripsBrightness();
+    }
+
+    uint8_t ApplicationsManager::GetBuzzerVolume() const
+    {
+        return _nvsSettings.GetBuzzerVolume();
+    }
+
+    void ApplicationsManager::SetBuzzerVolume(uint8_t volume)
+    {
+        _nvsSettings.SetBuzzerVolume(volume);
+        ApplyBuzzerVolume();
+    }
+
+    bool ApplicationsManager::GetSoundEnabled() const
+    {
+        return _nvsSettings.GetSoundEnabled();
+    }
+
+    void ApplicationsManager::SetSoundEnabled(bool enabled)
+    {
+        _nvsSettings.SetSoundEnabled(enabled);
+        ApplyBuzzerVolume();
+    }
+
+    bool ApplicationsManager::GetLcdBacklightEnabled() const
+    {
+        return _nvsSettings.GetLcdBacklightEnabled();
+    }
+
+    void ApplicationsManager::SetLcdBacklightEnabled(bool enabled)
+    {
+        _nvsSettings.SetLcdBacklightEnabled(enabled);
+        ApplyLcdBacklight();
+    }
+
+    void ApplicationsManager::ResetSystemSettings()
+    {
+        _nvsSettings.ResetSystemSettings();
+        ApplySystemSettings();
+        SyncNvsSettings();
+    }
+
+    void ApplicationsManager::ApplySystemSettings()
+    {
+        Apply7SegmentsBrightness();
+        ApplyLedStripsBrightness();
+        ApplyBuzzerVolume();
+        ApplyLcdBacklight();
+    }
+
+    void ApplicationsManager::Apply7SegmentsBrightness()
+    {
+        if (_queueWriters == nullptr)
+        {
+            return;
+        }
+        auto& writer = _queueWriters->GetSevenSegmentsDisplaysQueueWriter();
+        const uint8_t factor = (_activeApplication != nullptr)
+            ? _activeApplication->GetBrightnessFactorPercentage()
+            : 100U;
+        const uint8_t brightness = ScalePercentage(
+            _nvsSettings.Get7SegmentsBrightness(), factor, 7U);
+        for (uint8_t index = 0;
+             index < static_cast<uint8_t>(M30::Types::ETm1637Id::Last);
+             ++index)
+        {
+            writer.SendTm1637Brightness(
+                static_cast<M30::Types::ETm1637Id>(index), brightness);
+        }
+    }
+
+    void ApplicationsManager::ApplyLedStripsBrightness()
+    {
+        if (_queueWriters != nullptr)
+        {
+            const uint8_t factor = (_activeApplication != nullptr)
+                ? _activeApplication->GetBrightnessFactorPercentage()
+                : 100U;
+            _queueWriters->GetLedStripsQueueWriter().SendLedStripsBrightness(
+                ScalePercentage(
+                    _nvsSettings.GetLedStripsBrightness(), factor, 100U));
+        }
+    }
+
+    void ApplicationsManager::ApplyBuzzerVolume()
+    {
+        if (_queueWriters != nullptr)
+        {
+            uint8_t dutyCycle = 0;
+            const bool soundEnabled = _nvsSettings.GetSoundEnabled() &&
+                ((_activeApplication == nullptr) ||
+                 _activeApplication->IsSoundEnabled());
+            if (soundEnabled)
+            {
+                const uint8_t factor = (_activeApplication != nullptr)
+                    ? _activeApplication->GetVolumeFactorPercentage()
+                    : 100U;
+                dutyCycle = ScalePercentage(
+                    _nvsSettings.GetBuzzerVolume(), factor,
+                    M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE);
+            }
+            _queueWriters->GetPassiveBuzzerQueueWriter().SendDutyCycle(
+                M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer,
+                dutyCycle);
+        }
+    }
+
+    void ApplicationsManager::ApplyLcdBacklight()
+    {
+        if (_queueWriters != nullptr)
+        {
+            _queueWriters->GetI2cOutputQueueWriter()
+                .SendLcd2004BacklightEnabled(
+                    _nvsSettings.GetLcdBacklightEnabled());
+        }
+    }
+
+    void ApplicationsManager::PlayBuzzerPreview(uint8_t volume)
+    {
+        if (_queueWriters == nullptr)
+        {
+            return;
+        }
+        if (volume > M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE)
+        {
+            volume = M30::Types::PASSIVE_BUZZER_MAX_DUTY_CYCLE_PERCENTAGE;
+        }
+        if (!_nvsSettings.GetSoundEnabled())
+        {
+            volume = 0;
+        }
+        auto& writer = _queueWriters->GetPassiveBuzzerQueueWriter();
+        writer.SendFrequency(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer,
+            BUZZER_PREVIEW_FREQUENCY_HZ);
+        writer.SendDutyCycle(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer, volume);
+        writer.SendPlay(M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
+    }
+
+    void ApplicationsManager::StopBuzzerPreview()
+    {
+        if (_queueWriters == nullptr)
+        {
+            return;
+        }
+        _queueWriters->GetPassiveBuzzerQueueWriter().SendStop(
+            M30::Types::EPassiveBuzzerId::SystemPassiveBuzzer);
     }
 
     M20::Nvs::NvsApplicationsInfo& ApplicationsManager::GetNvsApplicationsInfo()
@@ -484,6 +681,95 @@ namespace M20
         M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo)
     {
         _nvsApplicationsInfo = &nvsApplicationsInfo;
+    }
+
+    void ApplicationsManager::SetHighscoresRepository(
+        M20::Games::HighscoresRepository& highscoresRepository)
+    {
+        _highscoresRepository = &highscoresRepository;
+    }
+
+    M20::Games::HighscoresRepository& ApplicationsManager::GetHighscoresRepository()
+    {
+        _assert.IsNotNullptr(
+            M30::Types::ETaskId::ApplicationsTask,
+            _highscoresRepository, "_highscoresRepository");
+        return *_highscoresRepository;
+    }
+
+    void ApplicationsManager::RequestHighscores(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().RequestLoad(applicationId);
+    }
+
+    M20::Games::EHighscoresStatus ApplicationsManager::GetHighscoresStatus(
+        M20::Applications::EApplicationId applicationId) const
+    {
+        if (_highscoresRepository == nullptr)
+        {
+            return M20::Games::EHighscoresStatus::NotLoaded;
+        }
+        return _highscoresRepository->GetStatus(applicationId);
+    }
+
+    const M20::Games::Highscores& ApplicationsManager::GetHighscores(
+        M20::Applications::EApplicationId applicationId) const
+    {
+        _assert.IsNotNullptr(
+            M30::Types::ETaskId::ApplicationsTask,
+            _highscoresRepository, "_highscoresRepository");
+        return _highscoresRepository->Get(applicationId);
+    }
+
+    void ApplicationsManager::ResetHighscores(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().Reset(applicationId);
+    }
+
+    void ApplicationsManager::ResetSettings(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().ResetSettings(applicationId);
+    }
+
+    std::optional<uint32_t> ApplicationsManager::GetPendingHighscore() const
+    {
+        return (_activeApplication != nullptr)
+            ? _activeApplication->GetPendingHighscore()
+            : std::nullopt;
+    }
+
+    void ApplicationsManager::SubmitHighscore(
+        M20::Applications::EApplicationId applicationId,
+        std::string_view name,
+        uint32_t score)
+    {
+        GetHighscoresRepository().Submit(applicationId, name, score);
+    }
+
+    const M20::Settings::Presets& ApplicationsManager::GetPresets(
+        M20::Applications::EApplicationId applicationId) const
+    {
+        static const M20::Settings::Presets emptyPresets{};
+        if (_highscoresRepository == nullptr)
+        {
+            return emptyPresets;
+        }
+        return _highscoresRepository->GetPresets(applicationId);
+    }
+
+    M20::Settings::Presets& ApplicationsManager::EditPresets(
+        M20::Applications::EApplicationId applicationId)
+    {
+        return GetHighscoresRepository().EditPresets(applicationId);
+    }
+
+    void ApplicationsManager::StorePresets(
+        M20::Applications::EApplicationId applicationId)
+    {
+        GetHighscoresRepository().Store(applicationId);
     }
 
     M27::MenuApplication& ApplicationsManager::GetMenuApplication()

@@ -551,7 +551,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(property "ki_fp_filters" "Connector*:*_1x??_* EdgePad*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1103,24 +1103,6 @@
 			)
 			(symbol "10k_4x0603_Array_3_1"
 				(pin passive line
-					(at -2.54 0 0)
-					(length 1.016)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
 					(at 2.54 0 180)
 					(length 1.016)
 					(name ""
@@ -1138,8 +1120,6 @@
 						)
 					)
 				)
-			)
-			(symbol "10k_4x0603_Array_4_1"
 				(pin passive line
 					(at -2.54 0 0)
 					(length 1.016)
@@ -1150,7 +1130,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1158,6 +1138,8 @@
 						)
 					)
 				)
+			)
+			(symbol "10k_4x0603_Array_4_1"
 				(pin passive line
 					(at 2.54 0 180)
 					(length 1.016)
@@ -1169,6 +1151,24 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5439,7 +5439,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Dsub:DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm"
 			(at 165.1 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -6656,7 +6656,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Dsub:DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm"
 			(at 71.12 182.88 0)
 			(hide yes)
 			(show_name no)

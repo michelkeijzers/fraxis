@@ -6,6 +6,7 @@
 #include "PassiveBuzzerContext.hpp"
 #include "../../M00_System/Tasks/PassiveBuzzerTask.hpp"
 #include "../../M50_DeviceModels/PassiveBuzzer/PassiveBuzzerDeviceModel.hpp"
+#include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerTaskDeviceDriversDelegate.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 
@@ -28,6 +29,8 @@ namespace M10::PassiveBuzzer
     void PassiveBuzzerContext::Initialize()
     {
         GetDeviceModel().Initialize();
+        GetDeviceDriver().Initialize();
+        GetTaskDeviceDriversDelegate().Initialize();
     }
 
     PassiveBuzzerContext::~PassiveBuzzerContext() = default;

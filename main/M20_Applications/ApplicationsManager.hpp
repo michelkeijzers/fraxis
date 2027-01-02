@@ -19,6 +19,7 @@
 #include "Inputs/JoystickDirectionResolver.hpp"
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <vector>
 
@@ -67,6 +68,11 @@ namespace M20::Nvs
     class NvsSettings;
     class NvsApplicationsInfo;
 } // namespace M20::Nvs
+
+namespace M20::Games
+{
+    class HighscoresRepository;
+}
 
 namespace M20
 {
@@ -117,6 +123,68 @@ namespace M20
 
         void SetNvsApplicationsInfo(
             M20::Nvs::NvsApplicationsInfo& nvsApplicationsInfo);
+
+        void SetHighscoresRepository(
+            M20::Games::HighscoresRepository& highscoresRepository);
+
+        M20::Games::HighscoresRepository& GetHighscoresRepository();
+
+        void RequestHighscores(
+            M20::Applications::EApplicationId applicationId) override;
+
+        [[nodiscard]] M20::Games::EHighscoresStatus GetHighscoresStatus(
+            M20::Applications::EApplicationId applicationId) const override;
+
+        [[nodiscard]] const M20::Games::Highscores& GetHighscores(
+            M20::Applications::EApplicationId applicationId) const override;
+
+        void ResetHighscores(
+            M20::Applications::EApplicationId applicationId) override;
+
+        void ResetSettings(
+            M20::Applications::EApplicationId applicationId) override;
+
+        [[nodiscard]] std::optional<uint32_t> GetPendingHighscore() const override;
+
+        void SubmitHighscore(
+            M20::Applications::EApplicationId applicationId,
+            std::string_view name,
+            uint32_t score) override;
+
+        [[nodiscard]] const M20::Settings::Presets& GetPresets(
+            M20::Applications::EApplicationId applicationId) const override;
+
+        [[nodiscard]] M20::Settings::Presets& EditPresets(
+            M20::Applications::EApplicationId applicationId) override;
+
+        void StorePresets(
+            M20::Applications::EApplicationId applicationId) override;
+
+        [[nodiscard]] uint8_t Get7SegmentsBrightness() const override;
+
+        void Set7SegmentsBrightness(uint8_t brightness) override;
+
+        [[nodiscard]] uint8_t GetLedStripsBrightness() const override;
+
+        void SetLedStripsBrightness(uint8_t brightness) override;
+
+        [[nodiscard]] uint8_t GetBuzzerVolume() const override;
+
+        void SetBuzzerVolume(uint8_t volume) override;
+
+        [[nodiscard]] bool GetSoundEnabled() const override;
+
+        void SetSoundEnabled(bool enabled) override;
+
+        [[nodiscard]] bool GetLcdBacklightEnabled() const override;
+
+        void SetLcdBacklightEnabled(bool enabled) override;
+
+        void ResetSystemSettings() override;
+
+        void PlayBuzzerPreview(uint8_t volume) override;
+
+        void StopBuzzerPreview() override;
 
         void OnJoystickDirectionChanged(
             M30::Types::EJoystickId joystickId,
@@ -178,6 +246,10 @@ namespace M20
 
         void SyncNvsSettings() override;
 
+        /// @brief Reads the system settings from NVS and applies them to the
+        /// device.
+        void ReadNvsSettings();
+
         M20::Nvs::NvsApplicationsInfo& GetNvsApplicationsInfo();
 
         void SyncNvsApplicationsInfo() override;
@@ -196,6 +268,8 @@ namespace M20
         M20::Nvs::NvsSettings& _nvsSettings;
 
         M20::Nvs::NvsApplicationsInfo *_nvsApplicationsInfo = nullptr;
+
+        M20::Games::HighscoresRepository *_highscoresRepository = nullptr;
 
         M20::IoStates::IoStates _ioStates;
 
@@ -224,5 +298,15 @@ namespace M20
         void ClearLedStrips();
 
         void SyncIoDirectionsFromResolver();
+
+        void ApplySystemSettings();
+
+        void Apply7SegmentsBrightness();
+
+        void ApplyLedStripsBrightness();
+
+        void ApplyBuzzerVolume();
+
+        void ApplyLcdBacklight();
     };
 } // namespace M20

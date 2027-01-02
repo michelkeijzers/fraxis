@@ -8,6 +8,7 @@
 #include "../../DomainModel.hpp"
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 #include "../../../M90_Utilities/Dirty/Dirty.hpp"
 
@@ -50,6 +51,9 @@ namespace M40::SpiService
 
         void Initialize();
         [[nodiscard]] bool IsInitialized() const;
+
+        /// @brief True when a card is mounted and file access is possible.
+        [[nodiscard]] bool IsMounted() const;
 
         M90::Dirty::Dirty& GetDirty();
 

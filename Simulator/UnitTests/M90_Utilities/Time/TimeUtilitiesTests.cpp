@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M90_Utilities/Time/TimeUtilities.hpp"
+#ifdef _MSC_VER
 #include "../../../../main/M90_Utilities/Time/WindowsHighResolutionTimer.hpp"
+#endif
 #include <thread>
 
 namespace M90::TimeTests
@@ -33,6 +35,7 @@ namespace M90::TimeTests
         EXPECT_EQ(time.FrequencyToIntervalUs(3).count(), 333333);
     }
 
+#ifdef _MSC_VER
     TEST(TimeUtilitiesTest, WindowsHighResolutionTimerRestoresResolutionOnDestruction)
     {
         {
@@ -40,4 +43,5 @@ namespace M90::TimeTests
             SUCCEED();
         }
     }
+#endif
 }

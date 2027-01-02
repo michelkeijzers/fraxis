@@ -30,7 +30,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         EXPECT_EQ(
             autoRun.GetState(),
@@ -60,7 +61,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Start();
 
@@ -92,7 +94,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Tick();
 
@@ -117,7 +120,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Start();
         ClearQueues(fixture);
@@ -193,7 +197,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Start();
 
@@ -286,7 +291,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Start();
 
@@ -332,7 +338,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Start();
 
@@ -357,7 +364,8 @@ namespace M24::AutoRunTests
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Start();
 
@@ -380,13 +388,141 @@ namespace M24::AutoRunTests
         EXPECT_EQ(displayMessages[5].tm1637Time.second, 1);
     }
 
+    TEST(AutoRunTest, StartAndResumeKeepDeviceBrightness)
+    {
+        SendFixture fixture;
+        M24::AutoRun::AutoRun autoRun(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
+        autoRun.Start();
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+
+        autoRun.Pause();
+        autoRun.Resume();
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+    }
+
+    TEST(AutoRunTest, AppliesOutputFactorSettings)
+    {
+        SendFixture fixture;
+        auto& presets = fixture.highscoresRepository.EditPresets(
+            M20::Applications::EApplicationId::AutoRun);
+        auto& settings = presets.GetSelectedPreset().GetSettings();
+        settings.GetValue("Sound Enabled")->SetBool(false);
+        settings.GetValue("Volume")->SetInt(150);
+        settings.GetValue("Brightness")->SetInt(50);
+        M24::AutoRun::AutoRun autoRun(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+
+        autoRun.Start();
+
+        EXPECT_FALSE(autoRun.IsSoundEnabled());
+        EXPECT_EQ(autoRun.GetVolumeFactorPercentage(), 150);
+        EXPECT_EQ(autoRun.GetBrightnessFactorPercentage(), 50);
+        EXPECT_TRUE(fixture.ledStripsMessages.sent.empty());
+        EXPECT_TRUE(fixture.sevenSegmentsMessages.sent.empty());
+    }
+
+    TEST(AutoRunTest, SpeedChangesSimulationRate)
+    {
+        SendFixture fixture;
+        auto& presets = fixture.highscoresRepository.EditPresets(
+            M20::Applications::EApplicationId::AutoRun);
+        presets.GetSelectedPreset().GetSettings()
+            .GetValue("Speed")->SetFloat(2.0F);
+
+        M24::AutoRun::AutoRun autoRun(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        autoRun.Start();
+        ClearQueues(fixture);
+
+        autoRun.Tick();
+
+        const auto& displayMessages = fixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(displayMessages.size(), 6U);
+        EXPECT_EQ(displayMessages[3].tm1637Value.value, 2U);
+        EXPECT_EQ(displayMessages[4].tm1637Value.value, 100026U);
+    }
+
+    TEST(AutoRunTest, ShowClockFalseSkipsClockMessage)
+    {
+        SendFixture fixture;
+        auto& presets = fixture.highscoresRepository.EditPresets(
+            M20::Applications::EApplicationId::AutoRun);
+        presets.GetSelectedPreset().GetSettings()
+            .GetValue("Show Clock")->SetBool(false);
+
+        M24::AutoRun::AutoRun autoRun(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        autoRun.Start();
+        ClearQueues(fixture);
+
+        autoRun.Tick();
+
+        const auto& displayMessages = fixture.sevenSegmentsMessages.sent;
+        ASSERT_EQ(displayMessages.size(), 5U);
+        for (const auto& message : displayMessages)
+        {
+            EXPECT_NE(message.type, SevenSegmentsMessage::EType::Tm1637Time);
+        }
+    }
+
+    TEST(AutoRunTest, SequencedDemoModeFillsDeterministicPixels)
+    {
+        SendFixture fixture;
+        auto& presets = fixture.highscoresRepository.EditPresets(
+            M20::Applications::EApplicationId::AutoRun);
+        presets.GetSelectedPreset().GetSettings()
+            .GetValue("Demo Mode")->SetEnumIndex(1);
+
+        M24::AutoRun::AutoRun autoRun(
+            fixture.send,
+            fixture.randomService,
+            fixture.strings,
+            fixture.highscoresRepository);
+        autoRun.Start();
+
+        for (int tick = 0; tick < 15; tick++)
+        {
+            autoRun.Tick();
+            ClearQueues(fixture);
+        }
+        ClearQueues(fixture);
+        autoRun.Tick();
+
+        const auto& messages = fixture.ledStripsMessages.sent;
+        ASSERT_EQ(messages.size(), 875U);
+        EXPECT_EQ(messages[0].type, LedStripsMessage::EType::Pixel);
+        EXPECT_EQ(messages[0].pixel.xPosition, 0U);
+        EXPECT_EQ(messages[0].pixel.yPosition, 0U);
+        // Sequenced at step 16 uses x, y and the step value.
+        EXPECT_EQ(messages[0].pixel.red, 16U);
+        EXPECT_EQ(messages[0].pixel.green, 16U);
+        EXPECT_EQ(messages[0].pixel.blue, 16U);
+    }
+
     TEST(AutoRunTest, InputEventsDoNotChangeStateOrSendMessages)
     {
         SendFixture fixture;
         M24::AutoRun::AutoRun autoRun(
             fixture.send,
             fixture.randomService,
-            fixture.strings);
+            fixture.strings,
+            fixture.highscoresRepository);
 
         autoRun.Start();
         ClearQueues(fixture);

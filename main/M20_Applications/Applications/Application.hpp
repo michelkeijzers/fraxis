@@ -10,6 +10,7 @@
 #include "ApplicationIds.hpp"
 #include "IApplication.hpp"
 #include "Send.hpp"
+#include <optional>
 #include <span>
 #include <string>
 
@@ -51,6 +52,9 @@ namespace M20::Applications
 
         M80::RandomService::IRandomService& GetRandom();
 
+        /// @brief Score handed over to the menu when the application quits.
+        [[nodiscard]] virtual std::optional<uint32_t> GetPendingHighscore() const;
+
         [[nodiscard]] bool IsFavorite() const;
 
         void SetFavorite(bool isFavorite);
@@ -79,7 +83,19 @@ namespace M20::Applications
 
         void SetInputManager(Inputs::InputManager* inputManager);
 
+        [[nodiscard]] uint8_t GetVolumeFactorPercentage() const;
+
+        [[nodiscard]] uint8_t GetBrightnessFactorPercentage() const;
+
+        [[nodiscard]] bool IsSoundEnabled() const;
+
     protected:
+        void SetVolumeFactorPercentage(uint8_t percentage);
+
+        void SetBrightnessFactorPercentage(uint8_t percentage);
+
+        void SetSoundEnabled(bool enabled);
+
         bool SetInput(
             M30::Types::EInputId inputId,
             const Inputs::InputSettings& settings);
@@ -104,6 +120,12 @@ namespace M20::Applications
         uint32_t _lastStartTime;
 
         Inputs::InputManager* _inputManager{ nullptr };
+
+        uint8_t _volumeFactorPercentage;
+
+        uint8_t _brightnessFactorPercentage;
+
+        bool _soundEnabled;
 
         void DisplayName();
     };

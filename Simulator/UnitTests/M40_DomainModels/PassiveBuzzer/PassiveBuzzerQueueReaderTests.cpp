@@ -108,6 +108,18 @@ namespace M40::PassiveBuzzerQueueTests
         EXPECT_EQ(fixture.domainModel.GetFrequency(), 880U);
     }
 
+    TEST(PassiveBuzzerQueueReaderTest, HandlesSetDutyCycleMessage)
+    {
+        Fixture fixture;
+        fixture.rtosQueue.message = {};
+        fixture.rtosQueue.message.type = Message::EType::SetDutyCycle;
+        fixture.rtosQueue.message.setDutyCycle.dutyCyclePercentage = 25;
+        fixture.rtosQueue.hasMessage = true;
+
+        EXPECT_TRUE(fixture.reader.HandleMessage());
+        EXPECT_EQ(fixture.domainModel.GetDutyCyclePercentage(), 25U);
+    }
+
     TEST(PassiveBuzzerQueueReaderTest, IgnoresUnknownMessageType)
     {
         Fixture fixture;

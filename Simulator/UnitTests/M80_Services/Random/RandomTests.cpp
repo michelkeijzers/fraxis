@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../../../../main/M80_Services/RandomService/RandomService.hpp"
 #include "../../../../main/M80_Services/RandomService/IRandomService.hpp"
-#include "../../../../main/M80_Services/RandomService/WindowsRandomService.hpp"
+#include "../../../../main/M80_Services/RandomService/HostRandomService.hpp"
 #include "../../M90_Utilities/TestDoubles.hpp"
 
 namespace M80::RandomTests
@@ -66,10 +66,10 @@ namespace M80::RandomTests
         EXPECT_EQ(random.GetNext(1), 0);
     }
 
-    TEST(WindowsRandomTest, GeneratesValuesWithinRequestedBounds)
+    TEST(HostRandomTest, GeneratesValuesWithinRequestedBounds)
     {
         M90::UnitTests::TestAssert assertion;
-        M80::RandomService::WindowsRandomService implementation{ assertion };
+        M80::RandomService::HostRandomService implementation{ assertion };
         M80::RandomService::IRandomService& random = implementation;
 
         static_cast<void>(random.GetRandom());

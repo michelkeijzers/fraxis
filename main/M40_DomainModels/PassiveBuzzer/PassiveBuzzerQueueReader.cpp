@@ -47,6 +47,12 @@ namespace M40::PassiveBuzzer
                 _passiveBuzzer.SetFrequency(message.setFrequency.frequency);
                 break;
             }
+            case M30::PassiveBuzzer::PassiveBuzzerQueue::Message::EType::SetDutyCycle:
+            {
+                _passiveBuzzer.SetDutyCyclePercentage(
+                    message.setDutyCycle.dutyCyclePercentage);
+                break;
+            }
             default:
                 break;
         }

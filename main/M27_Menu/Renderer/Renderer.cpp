@@ -74,6 +74,30 @@ namespace M27::Renderer
             _statesRenderer.RenderS050(); 
             break;
 
+        case S060_SelectPreset:
+            _statesRenderer.RenderS060();
+            break;
+
+        case S061_SelectSetting:
+            _statesRenderer.RenderS061();
+            break;
+
+        case S062_EditSetting:
+            _statesRenderer.RenderS062();
+            break;
+
+        case S070_SystemSettings:
+            _statesRenderer.RenderS070();
+            break;
+
+        case S071_EditGeneralSetting:
+            _statesRenderer.RenderS071();
+            break;
+
+        case S903_EnterPlayerId:
+            _statesRenderer.RenderS903();
+            break;
+
         default:            
             _statesRenderer.RenderDefault();
             break;
@@ -170,45 +194,6 @@ namespace M27::Renderer
 
         return ' ';
     };
-
-    std::string Renderer::GetHighscoreName(
-        uint8_t index) const
-    {
-        // Implement your logic to get the highscore name based on the index
-        const char* name;
-        switch (index)
-        {
-        case 0: 
-            name = "PM10"; 
-            break;
-
-        case 1: 
-            name = "PM20"; 
-            break;
-
-        case 2: 
-            name = "PM30"; 
-            break;
-
-        case 3:
-            name = "PM40";
-            break;
-
-        default: name = 
-            "UNKNOWN"; 
-            break;
-        }
-
-        return name;
-    }
-
-    uint32_t Renderer::GetHighscoreValue(
-        uint8_t index) const
-    {
-        // NOSONAR TODO: highscore. Implement your logic to get the highscore value based on the
-        // index.
-        return 100'000U - 1000U * static_cast<uint32_t>(index + 1U);
-    }
 
     bool Renderer::IsDirty() const
     {

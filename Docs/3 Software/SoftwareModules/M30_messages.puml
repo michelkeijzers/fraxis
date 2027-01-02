@@ -167,7 +167,7 @@ package "I2c" as I2cPackage
 
         struct message
         {
-            + enum class EType { Led, Lcd2004PredefinedCharacter, ... }
+            + enum class EType { Led, Lcd2004PredefinedCharacter, \nLcd2004CustomCharacter, Lcd2004Line, \nLcd2004ClearScreen, Lcd2004ReturnHome, \nLcd2004DisplayEnabled, Lcd2004BacklightEnabled, \nLcd2004CursorPosition, Lcd2004CursorEnabled, ... }
             + EType type
         }
 
@@ -193,6 +193,35 @@ package "I2c" as I2cPackage
         {
             + uint8_t lineNumber
             + lineContent : char[Lcd2004::LINE_WIDTH]
+        }
+
+        struct lcd2004ClearScreen
+        {
+        }
+
+        struct lcd2004ReturnHome
+        {
+        }
+
+        struct lcd2004DisplayEnabled
+        {
+            + enabled : bool
+        }
+
+        struct lcd2004BacklightEnabled
+        {
+            + enabled : bool
+        }
+
+        struct lcd2004CursorPosition
+        {
+            + row : uint8_t
+            + column : uint8_t
+        }
+
+        struct lcd2004CursorEnabled
+        {
+            + enabled : bool
         }
 
         struct tm1637Enable
@@ -224,6 +253,12 @@ package "I2c" as I2cPackage
         message *-- lcd2004PredefinedCharacter : union
         message *-- lcd2004CustomCharacter : union
         message *-- lcd2004Line : union
+        message *-- lcd2004ClearScreen : union
+        message *-- lcd2004ReturnHome : union
+        message *-- lcd2004DisplayEnabled : union
+        message *-- lcd2004BacklightEnabled : union
+        message *-- lcd2004CursorPosition : union
+        message *-- lcd2004CursorEnabled : union
         message *--- tm1637Enable : union
         message *--- tm1637Brightness : union
         message *--- tm1637Value : union

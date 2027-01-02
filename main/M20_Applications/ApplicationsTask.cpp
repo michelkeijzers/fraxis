@@ -84,17 +84,19 @@ namespace M20
             sevenSegmentsDisplaysQueue),
         _spiInputQueue(
             spiInputQueue),
-        _spiInputQueueReader(
-            assert, 
-            log, 
-            stringUtilities, 
-            spiInputQueue),
         _spiOutputQueue(spiOutputQueue),
         _spiOutputQueueWriter(
             assert, 
             log, 
             stringUtilities, 
             spiOutputQueue),
+        _highscoresRepository(_spiOutputQueueWriter),
+        _spiInputQueueReader(
+            assert,
+            log,
+            stringUtilities,
+            spiInputQueue,
+            _highscoresRepository),
         _ledStripsQueue(
             ledStripsQueue),
         _ledStripsQueueWriter(
@@ -108,19 +110,13 @@ namespace M20
             _passiveBuzzerQueueWriter,
             _sevenSegmentsDisplaysQueueWriter,
             _spiOutputQueueWriter),
-        _nvsSettings(
-            nvsService,
-            assert,
-            log,
-            _i2cOutputQueueWriter, 
-            _ledStripsQueueWriter,
-            _sevenSegmentsDisplaysQueueWriter),
         _nvsApplicationsInfo(
             nvsService, 
             assert)
     {
         _applicationsManager.SetQueueWriters(_queueWriters); // TODO: HANDLE BETTER
         _applicationsManager.SetNvsApplicationsInfo(_nvsApplicationsInfo); // TODO: HANDLE BETTER
+        _applicationsManager.SetHighscoresRepository(_highscoresRepository);
         M20::Applications::ApplicationsInfo::SetAssert(assert);
         M20::Applications::ApplicationsInfo::SetNvsApplicationsInfo(_nvsApplicationsInfo);
     }
@@ -135,7 +131,9 @@ namespace M20
         M20::Applications::ApplicationsInfo::SetAssert(_assert);
         M20::Applications::ApplicationsInfo::SetNvsApplicationsInfo(
             _nvsApplicationsInfo);
-        _nvsSettings.Read();
+        _applicationsManager.ReadNvsSettings();
+        M20::Nvs::NvsSettings& nvsSettings =
+            _applicationsManager.GetNvsSettings();
         _nvsApplicationsInfo.Read();
 
         using M20::Applications::Application;
@@ -147,14 +145,14 @@ namespace M20
             menuApplication.GetStates().GetApplicationSelectionStates();
 
         const uint8_t applicationTypeIndex =
-            _nvsSettings.GetLastSelectedApplicationTypeIndex();
+            nvsSettings.GetLastSelectedApplicationTypeIndex();
         selectionStates.SetSelectedApplicationType(
             (applicationTypeIndex < IApplication::NUMBER_OF_TYPES)
                 ? static_cast<Application::EType>(applicationTypeIndex)
                 : Application::EType::Game);
 
         selectionStates.FilterSelectableTags();
-        const uint8_t tagIndex = _nvsSettings.GetLastSelectedTagIndex();
+        const uint8_t tagIndex = nvsSettings.GetLastSelectedTagIndex();
         const std::size_t selectableTagCount =
             selectionStates.GetSelectableTags().size();
         selectionStates.SetSelectedTagIndex(
@@ -163,7 +161,7 @@ namespace M20
                 : 0);
 
         const uint8_t viewModeIndex =
-            _nvsSettings.GetLastSelectedViewModeIndex();
+            nvsSettings.GetLastSelectedViewModeIndex();
         selectionStates.SetSelectedViewMode(
             (viewModeIndex < ApplicationSelectionStates::NUMBER_OF_VIEW_MODES)
                 ? static_cast<ApplicationSelectionStates::EViewMode>(
@@ -172,7 +170,7 @@ namespace M20
 
         selectionStates.FilterSelectableApplications();
         const uint16_t applicationIndex =
-            _nvsSettings.GetLastSelectedApplicationIndex();
+            nvsSettings.GetLastSelectedApplicationIndex();
         const std::size_t selectableApplicationCount =
             selectionStates.GetSelectableApplicationIndices().size();
         selectionStates.SetSelectedApplicationIndex(

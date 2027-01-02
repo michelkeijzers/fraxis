@@ -933,7 +933,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* TerminalBlock*")
 			)
 			(sheetpath
 				(names "/MainBoardPower/")
@@ -1098,7 +1098,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/Led Strips/")
@@ -1149,7 +1149,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/Led Strips/")
@@ -1200,7 +1200,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/Led Strips/")
@@ -1251,7 +1251,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/Led Strips/")
@@ -1302,7 +1302,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/Led Strips/")
@@ -1353,7 +1353,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/Led Strips/")
@@ -2784,7 +2784,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -2835,7 +2835,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -2886,7 +2886,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -2937,7 +2937,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -2988,7 +2988,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -3039,7 +3039,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -3090,7 +3090,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -3141,7 +3141,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -3192,7 +3192,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -3243,7 +3243,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -3294,7 +3294,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C MCP23017 INPUTS/")
@@ -4462,7 +4462,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/ESP32 & SPI & UART/")
@@ -4513,7 +4513,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/ESP32 & SPI & UART/")
@@ -4564,7 +4564,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/ESP32 & SPI & UART/")
@@ -5089,7 +5089,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C Modules/")
@@ -5140,7 +5140,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C Modules/")
@@ -5191,7 +5191,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2C Modules/")
@@ -5473,7 +5473,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2S/")
@@ -5524,7 +5524,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2S/")
@@ -5575,7 +5575,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2S/")
@@ -5626,7 +5626,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/I2S/")
@@ -5893,7 +5893,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -5944,7 +5944,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -5995,7 +5995,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -6046,7 +6046,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -6097,7 +6097,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -6148,7 +6148,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -6199,7 +6199,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -6250,7 +6250,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -6301,7 +6301,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/TM1637/")
@@ -6676,7 +6676,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -6727,7 +6727,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -6778,7 +6778,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -6829,7 +6829,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -6880,7 +6880,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -6931,7 +6931,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -6982,7 +6982,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -7033,7 +7033,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -7084,7 +7084,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -7135,7 +7135,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -7186,7 +7186,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -7237,7 +7237,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/HCSR-04/")
@@ -7573,7 +7573,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/3mm LEDs (pagina 13)/")
@@ -7624,7 +7624,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/3mm LEDs (pagina 13)/")
@@ -7675,7 +7675,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/3mm LEDs (pagina 13)/")
@@ -7726,7 +7726,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/3mm LEDs (pagina 13)/")
@@ -7777,7 +7777,7 @@
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "Connector*:*_1x??_* EdgePad*")
 			)
 			(sheetpath
 				(names "/3mm LEDs (pagina 13)/")
@@ -8242,6 +8242,7 @@
 			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(footprints
 				(fp "Connector*:*_1x??_*")
+				(fp "EdgePad*")
 			)
 			(fields
 				(field
@@ -8271,6 +8272,7 @@
 			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(footprints
 				(fp "Connector*:*_1x??_*")
+				(fp "TerminalBlock*")
 			)
 			(fields
 				(field
@@ -8310,6 +8312,7 @@
 			(description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
 			(footprints
 				(fp "Connector*:*_1x??_*")
+				(fp "TerminalBlock*")
 			)
 			(fields
 				(field
@@ -9099,6 +9102,7 @@
 				(fp "Pin?Header?Angled?1X*")
 				(fp "Socket?Strip?Straight?1X*")
 				(fp "Socket?Strip?Angled?1X*")
+				(fp "TerminalBlock*")
 			)
 			(fields
 				(field
@@ -9280,7 +9284,7 @@
 				(field
 					(name "Value") "HC-SR04_Ultrasonic_Sensor")
 				(field
-					(name "Footprint") "PCM_SL_Breakout_Boards:HC-SR04_Ultrasonic_Sensor")
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -9600,8 +9604,8 @@
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "11")
-				(pinfunction "Pin_11_11")
+				(pin "13")
+				(pinfunction "Pin_13_13")
 				(pintype "passive")
 			)
 			(node
@@ -9632,8 +9636,8 @@
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "9")
-				(pinfunction "Pin_9_9")
+				(pin "17")
+				(pinfunction "Pin_17_17")
 				(pintype "passive")
 			)
 			(node
@@ -9664,8 +9668,8 @@
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "17")
-				(pinfunction "Pin_17_17")
+				(pin "20")
+				(pinfunction "Pin_20_20")
 				(pintype "passive")
 			)
 			(node
@@ -9696,8 +9700,8 @@
 			(class "Default")
 			(node
 				(ref "J22")
-				(pin "10")
-				(pinfunction "Pin_10_10")
+				(pin "15")
+				(pinfunction "Pin_15_15")
 				(pintype "passive")
 			)
 			(node
@@ -10524,8 +10528,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "20")
-				(pinfunction "Pin_20_20")
+				(pin "18")
+				(pinfunction "Pin_18_18")
 				(pintype "passive")
 			)
 			(node
@@ -10566,8 +10570,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "16")
-				(pinfunction "Pin_16_16")
+				(pin "14")
+				(pinfunction "Pin_14_14")
 				(pintype "passive")
 			)
 			(node
@@ -10608,8 +10612,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "18")
-				(pinfunction "Pin_18_18")
+				(pin "16")
+				(pinfunction "Pin_16_16")
 				(pintype "passive")
 			)
 			(node
@@ -10650,8 +10654,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "14")
-				(pinfunction "Pin_14_14")
+				(pin "12")
+				(pinfunction "Pin_12_12")
 				(pintype "passive")
 			)
 			(node
@@ -10692,8 +10696,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "12")
-				(pinfunction "Pin_12_12")
+				(pin "10")
+				(pinfunction "Pin_10_10")
 				(pintype "passive")
 			)
 			(node
@@ -10734,8 +10738,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "13")
-				(pinfunction "Pin_13_13")
+				(pin "8")
+				(pinfunction "Pin_8_8")
 				(pintype "passive")
 			)
 			(node
@@ -10776,8 +10780,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "6")
-				(pinfunction "Pin_6_6")
+				(pin "5")
+				(pinfunction "Pin_5_5")
 				(pintype "passive")
 			)
 			(node
@@ -10818,8 +10822,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "8")
-				(pinfunction "Pin_8_8")
+				(pin "6")
+				(pinfunction "Pin_6_6")
 				(pintype "passive")
 			)
 			(node
@@ -10860,8 +10864,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "5")
-				(pinfunction "Pin_5_5")
+				(pin "7")
+				(pinfunction "Pin_7_7")
 				(pintype "passive")
 			)
 			(node
@@ -10902,8 +10906,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "7")
-				(pinfunction "Pin_7_7")
+				(pin "9")
+				(pinfunction "Pin_9_9")
 				(pintype "passive")
 			)
 			(node
@@ -10944,8 +10948,8 @@
 			)
 			(node
 				(ref "J22")
-				(pin "15")
-				(pinfunction "Pin_15_15")
+				(pin "11")
+				(pinfunction "Pin_11_11")
 				(pintype "passive")
 			)
 			(node

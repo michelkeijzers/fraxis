@@ -6,7 +6,6 @@
 #pragma once
 
 #include "IPassiveBuzzerDeviceModel.hpp"
-#include "../../M60_DeviceDrivers/PassiveBuzzer/PassiveBuzzerDeviceDriver.hpp"
 #include "../DeviceModel.hpp"
 #include <cstdint>
 
@@ -63,9 +62,16 @@ namespace M50::PassiveBuzzer
         void SetPlaying(
             bool playing) override;
 
+        [[nodiscard]] uint8_t GetDutyCyclePercentage() const override;
+
+        void SetDutyCyclePercentage(
+            uint8_t dutyCyclePercentage) override;
+
     private:
         uint32_t _frequency;
 
         bool _isPlaying;
+
+        uint8_t _dutyCyclePercentage;
     };
 }

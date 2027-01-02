@@ -34,7 +34,6 @@ Core 1: Logic, UI, I/O, System
 |               |              |              | SetTime          | first, second              |                                    |
 | System        | System       | Applications         | RunApplication           | applicationId                      |                                    |
 |               | Applications         | System       | ChangeSettings   | Settings                   |                                    |
-|               |              |              | UpdateHighscores | Highscores                 |                                    |
 | Logging       | Any          | System       | Log              | Source, type, logging text | Type = Error, warning, info, debug |
 
 ## See also

@@ -12,6 +12,11 @@ namespace M30::Spi
     class SpiInputQueue;
 }
 
+namespace M20::Games
+{
+    class HighscoresRepository;
+}
+
 namespace M90::Log
 {
     class ILog;
@@ -26,7 +31,8 @@ namespace M20::Queues
             M90::Assert::IAssert& assert, 
             M90::Log::ILog& log,
             M90::String::IStringUtilities& stringUtilities,
-            M30::Spi::SpiInputQueue& spiInputQueue);
+            M30::Spi::SpiInputQueue& spiInputQueue,
+            M20::Games::HighscoresRepository& highscoresRepository);
 
         SpiInputQueueReader(
             const SpiInputQueueReader& ) = delete;
@@ -46,5 +52,7 @@ namespace M20::Queues
 
     private:
         M30::Spi::SpiInputQueue& GetSpiInputQueue();
+
+        M20::Games::HighscoresRepository& _highscoresRepository;
     };
-} // namespace M20::Queues
+}

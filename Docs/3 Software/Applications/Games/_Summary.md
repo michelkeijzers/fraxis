@@ -5,7 +5,7 @@
 | Name | Description | Tags | 1P | 2P | Displays | Orientation |
 | -- | -- | -- | -- | -- | -- | -- |
 | Flood | Fill the entire screen with one color | 1 Player, 2 Players, Puzzle, Strategy, Timed, Versus | Yes | Yes | Both | Both |
-| Pong | Tennis like game | 1 Player, 2 Players, Action, Arcade, Bouncing, Reflex, Timed, Versus | Yes | Yes | Both | Horizontal |
+| Pong | Tennis like game | Arcade, Interactive, Time Based, Two Players, Dual Matrix, Ball, Bounce, Famous | No | Yes | Both | Square |
 | Simon Memory | Remember colors | 1 Player, 2 Players, Puzzle, Memory, Reflex, Timed, Versus | Yes | Yes | Both | Both |
 | Reaction Speed | - | Arcade, Speed | Yes | Yes | Both | Both |
 | Tunnel Runner | - | 1 Player, Arcade, Action, Endless, Reflex, Timed, Highscore | Yes | No | Both | Horizontal |
@@ -117,6 +117,7 @@
 | **Pac Man Dots Chase** | *See Ideas below* |
 | **Particle Physics Simulator** | *See Ideas below* |
 | **Patrol Guard Stealth** | *See Ideas below* |
+| **Pattern Generator** | Color Patterns |
 | **Pente** | *See Ideas below* |
 | **Pinball Bouncer** | *See Ideas below* |
 | **Pipe Connect Water** | *See Ideas below* |
