@@ -119,13 +119,17 @@ It does not check the whole repository again.
 ### 5. Diagnostics monitor build (`diagnostics-monitor-build.yml`)
 
 Triggers: `push`, `pull_request`, manual.
-Has two jobs. The jobs run in parallel.
+Has three jobs. The jobs run in parallel.
 
-**Job `diagnostics-monitor-build`** (Windows, matrix Debug + Release, x64):
+**Job `diagnostics-monitor-build-debug`** (Windows, Debug, x64) and
+**job `diagnostics-monitor-build-release`** (Windows, Release, x64):
 
 1. Check out the repository.
 2. Set up MSBuild.
 3. Build `Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj`.
+
+These are two separate jobs, not a matrix.
+A skipped matrix job reports no check, so a required matrix check stays pending.
 
 **Job `diagnostics-monitor-test`** (Windows):
 
@@ -333,8 +337,8 @@ These status checks are required before a merge to `main`:
 - `simulator-windows`
 - `visual-studio-build`
 - `project-sync`
-- `diagnostics-monitor-build (Debug, x64)`
-- `diagnostics-monitor-build (Release, x64)`
+- `diagnostics-monitor-build-debug`
+- `diagnostics-monitor-build-release`
 - `diagnostics-monitor-test`
 - `esp32-build`
 - `android-build`
@@ -342,6 +346,8 @@ These status checks are required before a merge to `main`:
 - `design-rules`
 
 A skipped job counts as success. So a docs-only pull request passes even when the build jobs do not run.
+Do not put a required job in a matrix. When a matrix job is skipped, its checks do not appear,
+so the required checks stay pending and the pull request cannot merge.
 The required checks use unique job names. Jobs named `build` or `test` were renamed so each check has one name.
 The `publish`, `doxygen-deploy`, `trailing-whitespace` and `changes` checks are not required.
 

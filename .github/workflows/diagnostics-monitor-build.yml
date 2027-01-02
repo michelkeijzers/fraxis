@@ -29,16 +29,11 @@ jobs:
         shell: bash
         run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
 
-  diagnostics-monitor-build:
+  diagnostics-monitor-build-debug:
     needs: changes
     if: needs.changes.outputs.diagnostics_monitor == 'true'
     runs-on: windows-2025
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        configuration: [Debug, Release]
-        platform: [x64]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -46,8 +41,23 @@ jobs:
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Build diagnostics monitor
-        run: msbuild Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj /t:Build /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /m
+      - name: Build diagnostics monitor (Debug, x64)
+        run: msbuild Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m
+
+  diagnostics-monitor-build-release:
+    needs: changes
+    if: needs.changes.outputs.diagnostics_monitor == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build diagnostics monitor (Release, x64)
+        run: msbuild Simulator/DiagnosticsMonitor/DiagnosticsMonitor.vcxproj /t:Build /p:Configuration=Release /p:Platform=x64 /m
 
   diagnostics-monitor-test:
     needs: changes
