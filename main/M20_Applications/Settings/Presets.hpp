@@ -31,6 +31,22 @@ namespace M20::Settings
             // No functionality required.
         }
 
+        void Clear()
+        {
+            _name.fill('\0');
+            _settings.Clear();
+            _highscores.Clear();
+            _applicationVersion = 1;
+        }
+
+        void Reset(const SettingsSchema &schema)
+        {
+            _name.fill('\0');
+            _settings.Reset(schema);
+            _highscores.Clear();
+            _applicationVersion = 1;
+        }
+
         [[nodiscard]] std::string_view GetName() const
         {
             size_t length = 0;
@@ -220,7 +236,7 @@ namespace M20::Settings
             ClearPresets();
             for (uint8_t index = 0; index < _count; index++)
             {
-                _presets[index] = Preset(schema);
+                GetPreset(index).Reset(schema);
             }
         }
 

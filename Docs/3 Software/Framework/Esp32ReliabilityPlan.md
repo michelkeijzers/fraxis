@@ -173,6 +173,8 @@ Purpose: stop heap fragmentation and allocation failure from causing restarts.
       reserve the buffers once at start-up.
 - [x] Remove `new` and vector growth from each SPI transaction. Use a fixed
       pool or preallocated transaction buffers.
+- [x] Replace the per-panel RMT symbol buffers with the RMT bytes encoder,
+      so LED frames do not store a full RMT symbol array in the heap.
 - [x] Replace `_lastApplicationName` in `WatchDog` with a fixed character array.
 - [x] Keep NVS string reads for start-up or user changes only.
 - [x] Check all failure paths free their memory. Add a limit to pending SPI

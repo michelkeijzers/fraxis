@@ -12,13 +12,14 @@ namespace M60::Ws28xxTests
     class MockRmt : public M80::RmtService::IRmtService
     {
     public:
+      using BytesEncoderConfig = M80::RmtService::BytesEncoderConfig;
 
-        esp_err_t DelEncoder(uint8_t channel) override
-        {
-            DelEncoderCallCount++;
-            LastChannel = channel;
-            return DelEncoderResult;
-        }
+      esp_err_t DelEncoder(uint8_t channel) override
+      {
+          DelEncoderCallCount++;
+          LastChannel = channel;
+          return DelEncoderResult;
+      }
 
         esp_err_t DelChannel(uint8_t channel) override
         {
@@ -42,22 +43,22 @@ namespace M60::Ws28xxTests
             return EnableResult;
         }
 
-        esp_err_t NewSimpleEncoder(uint8_t channel) override
+        esp_err_t NewBytesEncoder(uint8_t channel,
+                                  const BytesEncoderConfig &config) override
         {
-            NewSimpleEncoderCallCount++;
+            NewBytesEncoderCallCount++;
             LastChannel = channel;
-            return NewSimpleEncoderResult;
+            LastEncoderConfig = config;
+            return NewBytesEncoderResult;
         }
 
-        esp_err_t Transmit(uint8_t channel, const void* symbol_buffer, size_t buffer_size) override
+        esp_err_t Transmit(uint8_t channel, const void *payload,
+                           size_t buffer_size) override
         {
             TransmitCallCount++;
             TransmitChannel = channel;
             LastBufferSize = buffer_size;
-            if (symbol_buffer && buffer_size > 0)
-            {
-                // Optionally copy or inspect transmitted symbols if needed
-            }
+            LastPayload = payload;
             return TransmitResult;
         }
 
@@ -74,7 +75,7 @@ namespace M60::Ws28xxTests
     public:
         size_t NewTxChannelCallCount = 0;
         size_t EnableCallCount = 0;
-        size_t NewSimpleEncoderCallCount = 0;
+        size_t NewBytesEncoderCallCount = 0;
         size_t DelEncoderCallCount = 0;
         size_t DelChannelCallCount = 0;
         size_t TransmitCallCount = 0;
@@ -84,11 +85,13 @@ namespace M60::Ws28xxTests
         uint8_t TransmitChannel = 0;
         uint8_t LastPin = 0;
         size_t LastBufferSize = 0;
+        const void *LastPayload = nullptr;
+        BytesEncoderConfig LastEncoderConfig{};
         uint32_t LastWaitTimeoutMs = 0;
 
         esp_err_t NewTxChannelResult = ESP_OK;
         esp_err_t EnableResult = ESP_OK;
-        esp_err_t NewSimpleEncoderResult = ESP_OK;
+        esp_err_t NewBytesEncoderResult = ESP_OK;
         esp_err_t DelEncoderResult = ESP_OK;
         esp_err_t DelChannelResult = ESP_OK;
         esp_err_t TransmitResult = ESP_OK;
@@ -112,23 +115,17 @@ namespace M60::Ws28xxTests
             EXPECT_EQ(mockRmt.LastChannel, 2U);
             EXPECT_EQ(mockRmt.LastPin, 4U);
             EXPECT_EQ(mockRmt.EnableCallCount, 1U);
-            EXPECT_EQ(mockRmt.NewSimpleEncoderCallCount, 1U);
+            EXPECT_EQ(mockRmt.NewBytesEncoderCallCount, 1U);
+            EXPECT_EQ(mockRmt.LastEncoderConfig.bit0HighTicks, 4U);
+            EXPECT_EQ(mockRmt.LastEncoderConfig.bit0LowTicks, 9U);
+            EXPECT_EQ(mockRmt.LastEncoderConfig.bit1HighTicks, 8U);
+            EXPECT_EQ(mockRmt.LastEncoderConfig.bit1LowTicks, 5U);
         }
 
         EXPECT_EQ(mockRmt.DelEncoderCallCount, 1U);
         EXPECT_EQ(mockRmt.DelChannelCallCount, 1U);
         EXPECT_EQ(mockRmt.LastChannel, 2U);
     }
-
-#ifndef ESP_PLATFORM
-    // Windows simulation stub for ESP-IDF rmt_symbol_word_t
-    typedef struct {
-        uint32_t duration0 : 15;
-        uint32_t level0 : 1;
-        uint32_t duration1 : 15;
-        uint32_t level1 : 1;
-    } rmt_symbol_word_t;
-#endif
 
     TEST_F(Ws2812RmtTest, FailedInitializeDoesNotAssertOrDeleteMissingResources)
     {
@@ -161,9 +158,8 @@ namespace M60::Ws28xxTests
         EXPECT_EQ(mockRmt.TransmitCallCount, 1U);
         EXPECT_EQ(mockRmt.TransmitChannel, 2U);
         EXPECT_EQ(mockRmt.TxWaitAllDoneCallCount, 0U);
-        // Expected buffer size: (2 LEDs * 24 bits + 1 reset symbol) * sizeof(rmt_symbol_word_t)
-        size_t expectedSymbols = (2 * 24 + 1);
-        EXPECT_EQ(mockRmt.LastBufferSize, expectedSymbols * sizeof(rmt_symbol_word_t));
+        EXPECT_EQ(mockRmt.LastBufferSize, 6U);
+        EXPECT_EQ(mockRmt.LastPayload, grbData);
 
         ledStrip.WaitUntilDone();
 
@@ -194,7 +190,7 @@ namespace M60::Ws28xxTests
 
         EXPECT_FALSE(ledStrip.Transmit(grbData));
         EXPECT_EQ(mockRmt.TransmitCallCount, 3U);
-        EXPECT_EQ(log.lastText, "Failed to transmit RMT symbols");
+        EXPECT_EQ(log.lastText, "Failed to transmit RMT data");
         EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
 
         mockRmt.TransmitResult = ESP_OK;

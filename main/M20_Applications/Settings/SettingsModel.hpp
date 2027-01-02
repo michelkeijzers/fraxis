@@ -470,6 +470,16 @@ namespace M20::Settings
             Reset(schema);
         }
 
+        void Clear()
+        {
+            _schema = nullptr;
+            _count = 0;
+            for (SettingValue &value : _values)
+            {
+                value = SettingValue{};
+            }
+        }
+
         void Reset(const SettingsSchema& schema)
         {
             _schema = &schema;

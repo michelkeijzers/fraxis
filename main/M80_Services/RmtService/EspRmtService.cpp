@@ -96,14 +96,28 @@ namespace M80::RmtService
         return rmt_enable(_channels[channel]);
     }
 
-    esp_err_t EspRmtService::NewSimpleEncoder(uint8_t channel)
+    esp_err_t EspRmtService::NewBytesEncoder(uint8_t channel,
+                                             const BytesEncoderConfig &config)
     {
         if (!IsValidChannel(channel) || _channels[channel] == nullptr)
         {
             return ESP_ERR_INVALID_ARG;
         }
-        rmt_simple_encoder_config_t enc_cfg = {};
-        return rmt_new_simple_encoder(&enc_cfg, &_encoders[channel]);
+        rmt_bytes_encoder_config_t encoder_config = {};
+        encoder_config.bit0.duration0 =
+            static_cast<uint16_t>(config.bit0HighTicks & 0x7FFFU);
+        encoder_config.bit0.level0 = 1;
+        encoder_config.bit0.duration1 =
+            static_cast<uint16_t>(config.bit0LowTicks & 0x7FFFU);
+        encoder_config.bit0.level1 = 0;
+        encoder_config.bit1.duration0 =
+            static_cast<uint16_t>(config.bit1HighTicks & 0x7FFFU);
+        encoder_config.bit1.level0 = 1;
+        encoder_config.bit1.duration1 =
+            static_cast<uint16_t>(config.bit1LowTicks & 0x7FFFU);
+        encoder_config.bit1.level1 = 0;
+        encoder_config.flags.msb_first = 1;
+        return rmt_new_bytes_encoder(&encoder_config, &_encoders[channel]);
     }
 
     esp_err_t EspRmtService::Transmit(
