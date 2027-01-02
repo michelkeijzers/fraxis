@@ -469,6 +469,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\main\M50_DeviceModels\PassiveBuzzer\IPassiveBuzzerDeviceModel.hpp" />
+    <ClInclude Include="..\..\main\M00_System\BuildFlags.hpp" />
     <ClInclude Include="..\..\main\M00_System\DeviceSettings.hpp" />
     <ClInclude Include="..\..\main\M00_System\DeviceSettingsValidator.hpp" />
     <ClInclude Include="..\..\main\M00_System\DiagnosticsManager.hpp" />

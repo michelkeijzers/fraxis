@@ -637,6 +637,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\main\M00_System\BuildFlags.hpp">
+      <Filter>main\M00_System</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\main\M00_System\DeviceSettings.hpp">
       <Filter>main\M00_System</Filter>
     </ClInclude>
