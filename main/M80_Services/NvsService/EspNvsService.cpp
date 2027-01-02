@@ -33,6 +33,19 @@ namespace M80::NvsService
         return nvs_flash_erase();
     }
 
+    bool EspNvsService::GetStats(NvsStats &stats)
+    {
+        nvs_stats_t nvsStats{};
+        if (nvs_get_stats(GetPartition().data(), &nvsStats) != ESP_OK)
+        {
+            return false;
+        }
+        stats.usedEntries = static_cast<uint32_t>(nvsStats.used_entries);
+        stats.freeEntries = static_cast<uint32_t>(nvsStats.free_entries);
+        stats.totalEntries = static_cast<uint32_t>(nvsStats.total_entries);
+        return true;
+    }
+
     esp_err_t EspNvsService::Open(
         EReadWriteMode mode)
     {

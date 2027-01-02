@@ -4,18 +4,37 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "DiagnosticsTask.hpp"
-#include "../DeviceSettings.hpp"
-#include "../Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../../M30_Messages/Types.hpp"
+#include "../../M80_Services/NvsService/INvsService.hpp"
 #include "../../M80_Services/UartService/IUartService.hpp"
 #include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/Log.hpp"
 #include "../../M90_Utilities/Time/ITimeUtilities.hpp"
+#include "../DeviceSettings.hpp"
+#include "../Queues/DiagnosticsQueueWriter.hpp"
 #include <array>
+#include <charconv>
 #include <cstddef>
 #include <cstdio>
+
+namespace
+{
+constexpr size_t NVS_ENTRY_TEXT_SIZE = 12U;
+
+void FormatNvsEntryCount(uint32_t value,
+                         std::array<char, NVS_ENTRY_TEXT_SIZE> &text)
+{
+    text.fill('\0');
+    const auto result =
+        std::to_chars(text.data(), text.data() + text.size() - 1U, value);
+    if (result.ec == std::errc())
+    {
+        *result.ptr = '\0';
+    }
+}
+} // namespace
 
 namespace M00::Tasks
 {
@@ -23,23 +42,20 @@ namespace M00::Tasks
         std::chrono::microseconds(1'000'000); // 1 second
 
     DiagnosticsTask::DiagnosticsTask(
-        M00::WatchDog& watchDog,
-        M00::Queues::DiagnosticsQueueReader& diagnosticsQueueReader,
-        M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Time::ITimeUtilities& timeUtilities,
-        M80::UartService::IUartService& uartService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log)
-    :   
-        Task(assert, log),
-        _diagnosticsQueueReader(diagnosticsQueueReader),
-        _diagnosticsQueueWriter(diagnosticsQueueWriter),
-        _watchDog(watchDog),
-        _rtosService(rtosService),
-        _timeUtilities(timeUtilities),
-        _uartService(uartService),
-        _lastMemoryDataTimeStamp(timeUtilities.GetCurrentTimeInUs())
+        M00::WatchDog &watchDog,
+        M00::Queues::DiagnosticsQueueReader &diagnosticsQueueReader,
+        M00::Queues::DiagnosticsQueueWriter &diagnosticsQueueWriter,
+        M81::RtosService::IRtosService &rtosService,
+        M90::Time::ITimeUtilities &timeUtilities,
+        M80::UartService::IUartService &uartService,
+        M90::Assert::IAssert &assert, M90::Log::ILog &log,
+        M80::NvsService::INvsService *nvsService)
+        : Task(assert, log), _diagnosticsQueueReader(diagnosticsQueueReader),
+          _diagnosticsQueueWriter(diagnosticsQueueWriter), _watchDog(watchDog),
+          _rtosService(rtosService), _timeUtilities(timeUtilities),
+          _uartService(uartService),
+          _lastMemoryDataTimeStamp(timeUtilities.GetCurrentTimeInUs()),
+          _nvsService(nvsService)
     {
         // No actions required.
     }
@@ -100,6 +116,30 @@ namespace M00::Tasks
             M30::Types::ETaskId::System, now, "commit", info.commit);
         _diagnosticsQueueWriter.SendInfo(
             M30::Types::ETaskId::System, now, "idf", info.idfVersion);
+        SendNvsInfo();
+    }
+
+    void DiagnosticsTask::SendNvsInfo()
+    {
+        if (_nvsService == nullptr)
+        {
+            return;
+        }
+        M80::NvsService::NvsStats stats{};
+        if (!_nvsService->GetStats(stats))
+        {
+            return;
+        }
+        const std::chrono::microseconds now =
+            _timeUtilities.GetCurrentTimeInUs();
+        std::array<char, NVS_ENTRY_TEXT_SIZE> freeEntries{};
+        std::array<char, NVS_ENTRY_TEXT_SIZE> totalEntries{};
+        FormatNvsEntryCount(stats.freeEntries, freeEntries);
+        FormatNvsEntryCount(stats.totalEntries, totalEntries);
+        _diagnosticsQueueWriter.SendInfo(M30::Types::ETaskId::System, now,
+                                         "nvsFree", freeEntries.data());
+        _diagnosticsQueueWriter.SendInfo(M30::Types::ETaskId::System, now,
+                                         "nvsTotal", totalEntries.data());
     }
 
     void DiagnosticsTask::DrainQueue()

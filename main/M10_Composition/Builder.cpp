@@ -200,7 +200,8 @@ namespace M10
             GetContext().GetServices().GetRtos(),
             GetContext().GetDiagnosticsContext(), assert, log, stringUtilities,
             timeUtilities, GetContext().GetServices().GetUart(),
-            GetWatchDogRecoveryAction(), GetWatchDogRestartAction());
+            GetContext().GetServices().GetNvs(), GetWatchDogRecoveryAction(),
+            GetWatchDogRestartAction());
 
         I2cTaskBuilder i2cTaskBuilder;
         i2cTaskBuilder.Build(

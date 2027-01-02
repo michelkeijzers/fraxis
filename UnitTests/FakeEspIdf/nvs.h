@@ -10,6 +10,15 @@
 
 using nvs_handle_t = uint32_t;
 
+struct nvs_stats_t
+{
+    size_t used_entries;
+    size_t free_entries;
+    size_t available_entries;
+    size_t total_entries;
+    size_t namespace_count;
+};
+
 enum nvs_open_mode_t
 {
     NVS_READONLY = 0,
@@ -84,6 +93,8 @@ esp_err_t nvs_erase_all(
 
 esp_err_t nvs_commit(
     nvs_handle_t handle);
+
+esp_err_t nvs_get_stats(const char *part_name, nvs_stats_t *nvs_stats);
 
 void nvs_close(
     nvs_handle_t handle);

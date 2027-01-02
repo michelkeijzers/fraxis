@@ -39,7 +39,9 @@ namespace M80::NvsService
 
         ~EspNvsService() override = default;
 
-    private:
+        bool GetStats(NvsStats &stats) override;
+
+      private:
         esp_err_t FlashInit();
 
         esp_err_t FlashErase();

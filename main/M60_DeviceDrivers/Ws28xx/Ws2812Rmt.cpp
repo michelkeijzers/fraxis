@@ -7,6 +7,7 @@
 #include "../../M80_Services/RmtService/IRmtService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M90_Utilities/Log/ILog.hpp"
+#include "../../M90_Utilities/Retry/Retry.hpp"
 
 namespace M60::Ws28xx
 {
@@ -135,10 +136,19 @@ bool Ws2812Rmt::Transmit(const uint8_t *grb_data)
     symbols[idx].duration1 = 0;
     symbols[idx].level1 = 0;
 
-    if (_rmtService.Transmit(_rmtChannel, symbols,
-                             symbolCount * sizeof(rmt_symbol_word_t)) != ESP_OK)
+    constexpr uint8_t MAX_TRANSFER_ATTEMPTS = 3;
+    const bool transmitted = M90::Retry::Run(
+        _errorLogged ? nullptr : _log, M30::Types::ETaskId::LedStripsTask,
+        "Failed to transmit RMT symbols", MAX_TRANSFER_ATTEMPTS,
+        [&](uint8_t)
+        {
+            return _rmtService.Transmit(
+                       _rmtChannel, symbols,
+                       symbolCount * sizeof(rmt_symbol_word_t)) == ESP_OK;
+        });
+    if (!transmitted)
     {
-        LogError("Failed to transmit RMT symbols");
+        _errorLogged = true;
         return false;
     }
 
@@ -149,9 +159,18 @@ bool Ws2812Rmt::Transmit(const uint8_t *grb_data)
 bool Ws2812Rmt::WaitUntilDone()
 {
     constexpr uint32_t RMT_TX_TIMEOUT_MS = 100;
-    if (_rmtService.TxWaitAllDone(_rmtChannel, RMT_TX_TIMEOUT_MS) != ESP_OK)
+    constexpr uint8_t MAX_WAIT_ATTEMPTS = 3;
+    const bool completed = M90::Retry::Run(
+        _errorLogged ? nullptr : _log, M30::Types::ETaskId::LedStripsTask,
+        "Failed to wait for RMT transmission", MAX_WAIT_ATTEMPTS,
+        [&](uint8_t)
+        {
+            return _rmtService.TxWaitAllDone(_rmtChannel, RMT_TX_TIMEOUT_MS) ==
+                   ESP_OK;
+        });
+    if (!completed)
     {
-        LogError("Failed to wait for RMT transmission");
+        _errorLogged = true;
         return false;
     }
 

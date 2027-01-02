@@ -17,6 +17,7 @@
 #include "../M80_Services/UartService/EspUartService.hpp"
 #include "../M81_RtosServices/RtosQueue/EspRtosQueue.hpp"
 #include "../M81_RtosServices/RtosService/EspRtosService.hpp"
+#include "../M90_Utilities/Log/ILog.hpp"
 
 namespace M10
 {
@@ -31,8 +32,8 @@ namespace M10
             std::make_unique<M80::GpioService::EspGpioService>(assert));
         services.SetI2c(
             std::make_unique<M80::I2cService::EspI2cService>(assert));
-        services.SetSpi(
-            std::make_unique<M80::SpiService::EspSpiService>(assert));
+        services.SetSpi(std::make_unique<M80::SpiService::EspSpiService>(
+            assert, &GetContext().GetUtilities().GetLog()));
         services.SetRmt(
             std::make_unique<M80::RmtService::EspRmtService>(assert));
         services.SetRandom(

@@ -21,6 +21,8 @@ namespace M80::NvsTests
             : M80::NvsService::NvsService(assertion)
         {}
 
+        bool GetStats(M80::NvsService::NvsStats &) override { return false; }
+
         // Expose the protected enum for unit testing
         using ReadWriteMode = M80::NvsService::NvsService::EReadWriteMode;
 

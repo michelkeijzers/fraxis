@@ -19,6 +19,13 @@
 
 namespace M80::NvsService
 {
+struct NvsStats
+{
+    uint32_t usedEntries{0};
+    uint32_t freeEntries{0};
+    uint32_t totalEntries{0};
+};
+
     class INvsService : public IService
     {
     public:
@@ -27,6 +34,8 @@ namespace M80::NvsService
         virtual ~INvsService() = default;
 
         virtual esp_err_t Initialize() = 0;
+
+        virtual bool GetStats(NvsStats &stats) = 0;
 
         virtual void SetPartition(
             std::string_view partition) = 0;

@@ -5,11 +5,12 @@
 
 #include "DiagnosticsTaskBuilder.hpp"
 #include "../../M00_System/DeviceSettings.hpp"
-#include "../../M80_Services/UartService/IUartService.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueReader.hpp"
 #include "../../M00_System/Queues/DiagnosticsQueueWriter.hpp"
 #include "../../M00_System/Tasks/DiagnosticsTask.hpp"
 #include "../../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
+#include "../../M80_Services/NvsService/INvsService.hpp"
+#include "../../M80_Services/UartService/IUartService.hpp"
 #include "../../M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "../../M81_RtosServices/RtosService/IRtosService.hpp"
 #include "../../M90_Utilities/Log/ILog.hpp"
@@ -34,6 +35,7 @@ void DiagnosticsTaskBuilder::Build(
     M90::String::IStringUtilities &stringUtilities,
     M90::Time::ITimeUtilities &timeUtilities,
     M80::UartService::IUartService &uart,
+    M80::NvsService::INvsService &nvsService,
     M00::WatchDog::RecoveryAction recoveryAction,
     M00::WatchDog::RestartAction restartAction)
 {
@@ -69,37 +71,35 @@ void DiagnosticsTaskBuilder::Build(
 
     log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
 
-    CreateTask(context, rtosService, timeUtilities, assert, log, uart);
+    CreateTask(context, rtosService, timeUtilities, assert, log, uart,
+               nvsService);
 }
 
-    void DiagnosticsTaskBuilder::CreateTask(
-        DiagnosticsContext& context,
-        M81::RtosService::IRtosService& rtosService,
-        M90::Time::ITimeUtilities& timeUtilities,
-        M90::Assert::IAssert& assert, M90::Log::ILog& log,
-        M80::UartService::IUartService& uart)
-    {
-        constexpr const char *TASK_NAME = "Diagnostics Task";
-        constexpr uint16_t TASK_STACK_SIZE = 8192;
-        // Run above the other tasks so the watchdog check still runs when a
-        // lower-priority task is busy.
-        constexpr uint8_t TASK_PRIORITY = 4;
-        constexpr uint8_t TASK_CORE = 1;
+void DiagnosticsTaskBuilder::CreateTask(
+    DiagnosticsContext &context, M81::RtosService::IRtosService &rtosService,
+    M90::Time::ITimeUtilities &timeUtilities, M90::Assert::IAssert &assert,
+    M90::Log::ILog &log, M80::UartService::IUartService &uart,
+    M80::NvsService::INvsService &nvsService)
+{
+    constexpr const char *TASK_NAME = "Diagnostics Task";
+    constexpr uint16_t TASK_STACK_SIZE = 8192;
+    // Run above the other tasks so the watchdog check still runs when a
+    // lower-priority task is busy.
+    constexpr uint8_t TASK_PRIORITY = 4;
+    constexpr uint8_t TASK_CORE = 1;
 
-        context.SetTask(std::make_unique<DiagnosticsTask>(
-            context.GetWatchDog(), context.GetQueueReader(),
-            context.GetQueueWriter(), rtosService, timeUtilities, uart,
-            assert, log));
+    context.SetTask(std::make_unique<DiagnosticsTask>(
+        context.GetWatchDog(), context.GetQueueReader(),
+        context.GetQueueWriter(), rtosService, timeUtilities, uart, assert, log,
+        &nvsService));
 
-        std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask =
-            rtosService.CreateTask(
-                DiagnosticsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE,
-                TASK_PRIORITY, TASK_CORE, &(context.GetTask()));
+    std::unique_ptr<M81::RtosTask::IRtosTask> rtosTask = rtosService.CreateTask(
+        DiagnosticsTask::TaskEntry, TASK_NAME, TASK_STACK_SIZE, TASK_PRIORITY,
+        TASK_CORE, &(context.GetTask()));
 
-        context.GetTask().SetRtosTask(std::move(rtosTask));
-        context.GetWatchDog().RegisterTaskInfo(
-            M30::Types::ETaskId::DiagnosticsTask,
-            TASK_PRIORITY, TASK_CORE, TASK_STACK_SIZE,
-            DiagnosticsTask::TASK_QUEUES);
-    }
+    context.GetTask().SetRtosTask(std::move(rtosTask));
+    context.GetWatchDog().RegisterTaskInfo(
+        M30::Types::ETaskId::DiagnosticsTask, TASK_PRIORITY, TASK_CORE,
+        TASK_STACK_SIZE, DiagnosticsTask::TASK_QUEUES);
+}
 } // namespace M10::Diagnostics

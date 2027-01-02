@@ -2,18 +2,19 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "TestFramework.hpp"
-#include "Mocks.hpp"
-#include "M00_System/M00TestDoubles.hpp"
 #include "M00_System/DiagnosticsManager.hpp"
-#include "M00_System/Tasks/DiagnosticsTask.hpp"
-#include "M00_System/WatchDog.hpp"
+#include "M00_System/M00TestDoubles.hpp"
 #include "M00_System/Queues/DiagnosticsQueueReader.hpp"
 #include "M00_System/Queues/DiagnosticsQueueWriter.hpp"
+#include "M00_System/Tasks/DiagnosticsTask.hpp"
+#include "M00_System/WatchDog.hpp"
 #include "M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
+#include "M80_Services/NvsService/HostNvsService.hpp"
 #include "M81_RtosServices/RtosQueue/RtosQueue.hpp"
 #include "M81_RtosServices/RtosService/IRtosService.hpp"
 #include "M81_RtosServices/RtosTask/IRtosTask.hpp"
+#include "Mocks.hpp"
+#include "TestFramework.hpp"
 
 #include <chrono>
 #include <cstdint>
@@ -248,6 +249,27 @@ namespace
         }
     };
 
+    class StubNvsStatsService final : public M80::NvsService::HostNvsService
+    {
+      public:
+        explicit StubNvsStatsService(M90::Assert::IAssert &assert)
+            : HostNvsService(assert)
+        {
+        }
+
+        static constexpr uint32_t USED_ENTRIES = 3U;
+        static constexpr uint32_t FREE_ENTRIES = 4U;
+        static constexpr uint32_t TOTAL_ENTRIES = 7U;
+
+        bool GetStats(M80::NvsService::NvsStats &stats) override
+        {
+            stats.usedEntries = USED_ENTRIES;
+            stats.freeEntries = FREE_ENTRIES;
+            stats.totalEntries = TOTAL_ENTRIES;
+            return true;
+        }
+    };
+
     struct DiagnosticsTaskFixture
     {
         ut::MockAssert assertMock;
@@ -266,16 +288,10 @@ namespace
         FakeRtosService rtosService;
         M00::Tasks::DiagnosticsTask task;
 
-        DiagnosticsTaskFixture()
-        : task(
-            watchDog,
-            reader,
-            writer,
-            rtosService,
-            time,
-            uart,
-            assertMock,
-            logMock)
+        explicit DiagnosticsTaskFixture(
+            M80::NvsService::INvsService *nvsService = nullptr)
+            : task(watchDog, reader, writer, rtosService, time, uart,
+                   assertMock, logMock, nvsService)
         {
         }
     };
@@ -366,6 +382,32 @@ namespace
         CHECK(facts[5] == std::make_pair(std::string("buildTime"), std::string("12:00:00")));
         CHECK(facts[6] == std::make_pair(std::string("commit"), std::string("abc1234")));
         CHECK(facts[7] == std::make_pair(std::string("idf"), std::string("v5.4.1")));
+    }
+
+    TEST(M00DiagnosticsTask, RunSendsNvsInfoWhenAvailable)
+    {
+        ut::MockAssert nvsAssert;
+        StubNvsStatsService nvsService{nvsAssert};
+        DiagnosticsTaskFixture fixture(&nvsService);
+        RunTaskUntilStop(fixture, 1);
+
+        std::vector<std::pair<std::string, std::string>> facts;
+        for (const Message &message : fixture.rtosQueue.sent)
+        {
+            if (message.type != Message::EType::Info)
+            {
+                continue;
+            }
+            // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
+            facts.emplace_back(message.info.key.data(),
+                               message.info.value.data());
+            // NOLINTEND(cppcoreguidelines-pro-type-union-access)
+        }
+        CHECK_EQ(facts.size(), 10U);
+        CHECK(facts[8] ==
+              std::make_pair(std::string("nvsFree"), std::string("4")));
+        CHECK(facts[9] ==
+              std::make_pair(std::string("nvsTotal"), std::string("7")));
     }
 
     TEST(M00DiagnosticsTask, RunSendsRegisteredTaskInfoAtBoot)
