@@ -119,9 +119,11 @@ bool Ws2812Rmt::Transmit(const uint8_t *grb_data)
         {
             bool one = bits & (1 << bit);
 
-            symbols[idx].duration0 = one ? T1H : T0H;
+            symbols[idx].duration0 =
+                static_cast<uint16_t>((one ? T1H : T0H) & 0x7FFFU);
             symbols[idx].level0 = 1;
-            symbols[idx].duration1 = one ? T1L : T0L;
+            symbols[idx].duration1 =
+                static_cast<uint16_t>((one ? T1L : T0L) & 0x7FFFU);
             symbols[idx].level1 = 0;
             idx++;
         }

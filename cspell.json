@@ -43,6 +43,7 @@
         "GPIOS",
         "HFONT",
         "Highscore",
+        "highscores",
         "HINSTANCE",
         "HPEN",
         "HREDRAW",

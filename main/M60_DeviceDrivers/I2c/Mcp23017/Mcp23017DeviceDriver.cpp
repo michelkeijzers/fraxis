@@ -39,7 +39,7 @@ Mcp23017DeviceDriver::Mcp23017DeviceDriver(
       _mcp23017DeviceModel(mcp23017DeviceModel),
       _i2cDeviceDriver(i2cDeviceDriver), _gpioService(gpioService),
       _enableInterrupt(enableInterrupt), _interruptPin(interruptPin), _log(log),
-      _lastGpioStates(mcp23017DeviceModel.GetInputPinsMask()), _available(false)
+      _lastGpioStates(mcp23017DeviceModel.GetInputPinsMask())
 {
     // No functionality required.
 }

@@ -67,8 +67,7 @@ namespace M00
           _lastApplicationName(),
           _lastApplicationState(M30::Types::EApplicationState::Idle),
           _applicationStateSince(timeUtilities.GetCurrentTimeInUs()),
-          _lastApplicationDataTimeStamp(timeUtilities.GetCurrentTimeInUs()),
-          _consecutiveMissCounts{}, _lastTimeoutTimeStamps{}
+          _lastApplicationDataTimeStamp(timeUtilities.GetCurrentTimeInUs())
     {
         _lastStackDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
         _lastQueueDataTimeStamps.fill(timeUtilities.GetCurrentTimeInUs());
@@ -93,7 +92,7 @@ namespace M00
         _lastApplicationDataTimeStamp = now;
         _hasApplicationData = false;
 
-        _consecutiveMissCounts.fill(0u);
+        _consecutiveMissCounts.fill(0U);
         _lastTimeoutTimeStamps.fill(std::chrono::microseconds{0});
     }
 
@@ -358,10 +357,12 @@ namespace M00
             default:
                 break;
             }
-            const std::size_t taskIndex = static_cast<std::size_t>(taskId);
+            const auto taskIndex = static_cast<std::size_t>(taskId);
             if (taskIndex < _consecutiveMissCounts.size())
             {
-                _consecutiveMissCounts[taskIndex] = 0u;
+                // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-constant-array-index)
+                _consecutiveMissCounts[taskIndex] = 0U;
+                // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-constant-array-index)
                 _lastTimeoutTimeStamps[taskIndex] =
                     std::chrono::microseconds{0};
             }

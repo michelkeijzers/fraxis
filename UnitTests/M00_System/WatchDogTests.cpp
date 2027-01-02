@@ -32,6 +32,10 @@ namespace
     constexpr auto NINE_SECONDS = microseconds{9'000'000};
     constexpr auto TEN_SECONDS = microseconds{10'000'000};
     constexpr auto ELEVEN_SECONDS = microseconds{11'000'001};
+    constexpr auto HALF_SECOND = microseconds{500'000};
+    constexpr auto HALF_SECOND_PLUS_ONE = microseconds{500'001};
+    constexpr auto ONE_SECOND_PLUS_TWO = microseconds{1'000'002};
+    constexpr auto TEN_SECONDS_PLUS_HALF = microseconds{10'500'001};
 
     void RecordRecovery(ETaskId taskId)
     {
@@ -151,11 +155,11 @@ namespace
     {
         WatchDogFixture fixture;
 
-        fixture.time.now = microseconds{500'000};
+        fixture.time.now = HALF_SECOND;
         fixture.watchDog.CheckTimeouts();
         CHECK_EQ(SentLogTexts(fixture.uart).size(), 0u);
 
-        fixture.time.now = microseconds{500'001};
+        fixture.time.now = HALF_SECOND_PLUS_ONE;
         fixture.watchDog.CheckTimeouts();
         const std::vector<std::string> texts = SentLogTexts(fixture.uart);
         CHECK_EQ(texts.size(), 1U);
@@ -180,7 +184,7 @@ namespace
         CHECK(SentLogTexts(fixture.uart) == expectedMessages);
         CHECK_EQ(fixture.assertMock.isNotNullptrCalls, 7);
 
-        fixture.time.now = microseconds{1'000'002};
+        fixture.time.now = ONE_SECOND_PLUS_TWO;
         fixture.watchDog.CheckTimeouts();
         CHECK_EQ(SentLogTexts(fixture.uart).size(), 7u);
     }
@@ -235,7 +239,7 @@ namespace
         fixture.time.now = microseconds{ 10'000'000 };
         fixture.watchDog.Reset();
 
-        fixture.time.now = microseconds{10'500'001};
+        fixture.time.now = TEN_SECONDS_PLUS_HALF;
         fixture.watchDog.CheckTimeouts();
         std::vector<std::string> texts = SentLogTexts(fixture.uart);
         CHECK_EQ(texts.size(), 1U);

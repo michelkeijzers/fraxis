@@ -358,7 +358,7 @@ Lcd2004DeviceDriver::Lcd2004DeviceDriver(
 
     void Lcd2004DeviceDriver::PrintChar(char characterToPrint)
     {
-        Data(characterToPrint);
+        Data(static_cast<uint8_t>(characterToPrint));
     }
 
     void Lcd2004DeviceDriver::PrintLine(

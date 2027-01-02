@@ -110,7 +110,7 @@ namespace M60::I2c
 
         uint16_t _lastGpioStates;
 
-        bool _available;
+        bool _available{false};
 
         bool _errorLogged{false};
 

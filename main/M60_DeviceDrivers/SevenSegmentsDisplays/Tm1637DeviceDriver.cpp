@@ -111,7 +111,8 @@ Tm1637DeviceDriver::Tm1637DeviceDriver(
             {
                 Start();
                 WriteByte(0xC0 | index); // Address
-                WriteByte(tm1637DeviceModel.GetCharacter(index));
+                WriteByte(static_cast<uint8_t>(
+                    tm1637DeviceModel.GetCharacter(index)));
                 Stop();
             }
         }
