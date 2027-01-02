@@ -356,6 +356,44 @@ You can add path filters to other workflows in the same way if needed
 (for example, `visual-studio-project-sync` only when source files or `.vcxproj` files change).
 But be careful: a skipped required check can block a merge. Keep path filters only where they are safe.
 
+## Sourcery code review on request
+
+Sourcery is an AI code review app on GitHub.
+It is not a workflow in this repository, and it has no settings files in the repository.
+Its settings are in the Sourcery web dashboard.
+
+By default Sourcery reviews every pull request when it opens and again after every push.
+That costs review lines. The Open Source plan has a monthly allowance of 10,000 lines
+(lines added plus lines removed).
+With the many AI-assisted merges, this allowance runs out fast.
+To keep it for reviews you ask for, use a label allowlist.
+
+### One-time setup (Sourcery dashboard)
+
+1. Open https://app.sourcery.ai/dashboard/repo-settings and select `fraxis`.
+2. Turn off **Use Organization Settings** for that repo, so the form unlocks.
+3. Go to the review settings and set the **Labels** filter to `sourcery-review`.
+   This is an allowlist: Sourcery reviews only pull requests that have this label.
+4. Apply the settings.
+
+Do not turn off **Enable Sourcery on pull requests**.
+That stops automatic reviews, but it also stops on-demand reviews on pull requests.
+
+### Run Sourcery on request
+
+The repository has the label `sourcery-review`.
+If it is missing, create it again in the repository labels.
+
+- **With the label:** add `sourcery-review` to the pull request.
+  Sourcery starts the review. It removes the label when the review is done.
+- **With a comment:** comment `@sourcery-ai review` on the pull request.
+
+A new push does not start a review while the pull request does not have the label.
+To run another review, add the label again.
+The label resets the re-review counter for that pull request.
+A manual review is a full review, so the whole pull request counts against the monthly allowance.
+On the Open Source plan, Sourcery skips pull requests with more than 2,500 changed lines.
+
 ## Recommendations
 
 1. Keep all workflows. Merge the two simulator test checks into one workflow if you want less files.
