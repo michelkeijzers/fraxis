@@ -53,6 +53,7 @@ All workflows cancel an old run on the same branch when a new run starts (`concu
 | 10 | `kicad-image.yml` | KiCad container image | Linux | Build the KiCad 10 container image and push it to GHCR |
 | 11 | `codeql.yml` | CodeQL | Linux | CodeQL security analysis of the C/C++ code |
 | 12 | `style-check.yml` | Style checks | Linux | cspell, clang-format and clang-tidy checks on changed lines |
+| 13 | `actionlint.yml` | Actionlint | Linux | Check the workflow YAML and shell with actionlint |
 
 ## Workflow descriptions
 
@@ -324,6 +325,22 @@ These jobs check only lines that changed in this push or pull request.
 Existing files still have old spelling and style findings.
 Do not reformat the whole repository in one change. Fix the changed lines as you work on them.
 
+### 13. Actionlint (`actionlint.yml`)
+
+Triggers: `push`, `pull_request`, manual.
+
+1. Check out the repository.
+2. Download the actionlint release `1.7.12` for Linux amd64 and check its SHA256.
+   The version and the SHA256 are in the workflow file.
+   Change both values to update actionlint.
+3. Run `./actionlint` on all workflows in `.github/workflows`.
+
+Actionlint finds common mistakes in workflow YAML, such as bad expressions, unknown
+contexts, wrong runner labels and bad shell syntax.
+When `shellcheck` is installed, actionlint also runs shellcheck on the `run:` scripts.
+The runner image `ubuntu-24.04` includes `shellcheck`.
+The workflow is fast and has no path filter.
+
 ## Order of the workflows
 
 The workflows have no order between each other. This is normal and correct.
@@ -391,8 +408,8 @@ A software change runs the build and test jobs that use the changed files.
 | `docs` | `doxygen.yml` | `Docs/**`, `main/**`, `README.md`, `Manuals.md`, `Doxyfile`, the workflow |
 | `kicad` | `kicad-design-rules.yml` | `Hardware/Kicad/**`, `.github/docker/kicad/**`, the workflow |
 
-The `whitespace-check.yml` and `style-check.yml` workflows have no filter.
-They only check lines that changed and are fast.
+The `whitespace-check.yml`, `style-check.yml` and `actionlint.yml` workflows have no filter.
+They are fast.
 The `kicad-image.yml` workflow keeps a `paths` filter on purpose: it publishes an image, it is not a required check.
 
 ## Main branch protection
@@ -419,6 +436,7 @@ These status checks are required before a merge to `main`:
 - `spelling`
 - `format`
 - `clang-tidy`
+- `actionlint`
 
 A skipped job counts as success. So a docs-only pull request passes even when the build jobs do not run.
 Do not put a required job in a matrix. When a matrix job is skipped, its checks do not appear,
@@ -433,7 +451,7 @@ To change the ruleset: open the repository on GitHub, go to Settings, Rules, Rul
 
 ## Are all workflows needed?
 
-All twelve workflows have a clear purpose. None is empty or out of date.
+All thirteen workflows have a clear purpose. None is empty or out of date.
 
 | # | Workflow | Verdict | Remark |
 | -: | -- | -- | -- |
@@ -449,6 +467,7 @@ All twelve workflows have a clear purpose. None is empty or out of date.
 | 10 | KiCad container image | Needed | Builds the KiCad 10 image once per KiCad version. |
 | 11 | CodeQL | Needed | Free security scan of the C/C++ code on pull requests, `main` pushes and each week. |
 | 12 | Style checks | Needed | Makes `cspell.json`, `.clang-format` and `.clang-tidy` active for changed lines. |
+| 13 | Actionlint | Needed | Cheap check of the workflow YAML and shell scripts. |
 
 Points to consider:
 
@@ -598,6 +617,7 @@ ecosystem per week, not one pull request per package. Merged updates stop the ol
 11. Style checks: done. `style-check.yml` runs cspell, clang-format and clang-tidy on changed lines with the existing configs.
 12. Action pinning: done. All `uses:` lines use a full commit SHA with a version comment; Dependabot keeps them current.
 13. Android releases: done. `publish` runs only on a manual `workflow_dispatch` run from `main`, not on every push to `main`.
+14. Actionlint: done. `actionlint.yml` checks all workflow files with actionlint and shellcheck.
 
 ## See also
 
