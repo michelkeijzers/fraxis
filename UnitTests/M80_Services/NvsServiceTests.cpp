@@ -2,9 +2,10 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "TestFramework.hpp"
-#include "Mocks.hpp"
 #include "M80_Services/NvsService/NvsService.hpp"
+#include "Mocks.hpp"
+#include "TestFramework.hpp"
+#include <array>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -216,39 +217,73 @@ namespace
         CHECK_EQ(nvs.flashEraseCalls, 1);
     }
 
-    TEST(NvsService, WrappersReturnReadAndWriteErrors)
+    TEST(NvsService, StringWrappersReturnReadAndWriteErrors)
     {
         ut::MockAssert assertMock;
         FakeNvs nvs(assertMock);
         nvs.readResult = ESP_FAIL;
         nvs.writeResult = ESP_FAIL;
-
         std::string stringValue;
-        uint8_t uint8Value = 0;
-        uint16_t uint16Value = 0;
-        uint32_t uint32Value = 0;
-        uint8_t blob[4] = {};
-        size_t blobLength = sizeof(blob);
 
         CHECK_EQ(nvs.ReadString("key", stringValue), ESP_FAIL);
         CHECK_EQ(nvs.WriteString("key", "value"), ESP_FAIL);
-        CHECK_EQ(nvs.ReadUint8("key", uint8Value), ESP_FAIL);
-        CHECK_EQ(nvs.WriteUint8("key", 1), ESP_FAIL);
-        CHECK_EQ(nvs.ReadUint16("key", uint16Value), ESP_FAIL);
-        CHECK_EQ(nvs.WriteUint16("key", 1), ESP_FAIL);
-        CHECK_EQ(nvs.ReadUint32("key", uint32Value), ESP_FAIL);
-        CHECK_EQ(nvs.WriteUint32("key", 1), ESP_FAIL);
-        CHECK_EQ(nvs.ReadBlob("key", blob, blobLength), ESP_FAIL);
-        CHECK_EQ(nvs.WriteBlob("key", blob, sizeof(blob)), ESP_FAIL);
-
         CHECK_EQ(nvs.readStringCalls, 1);
         CHECK_EQ(nvs.writeStringCalls, 1);
+    }
+
+    TEST(NvsService, Uint8WrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        uint8_t uint8Value = 0;
+
+        CHECK_EQ(nvs.ReadUint8("key", uint8Value), ESP_FAIL);
+        CHECK_EQ(nvs.WriteUint8("key", 1), ESP_FAIL);
         CHECK_EQ(nvs.readUint8Calls, 1);
         CHECK_EQ(nvs.writeUint8Calls, 1);
+    }
+
+    TEST(NvsService, Uint16WrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        uint16_t uint16Value = 0;
+
+        CHECK_EQ(nvs.ReadUint16("key", uint16Value), ESP_FAIL);
+        CHECK_EQ(nvs.WriteUint16("key", 1), ESP_FAIL);
         CHECK_EQ(nvs.readUint16Calls, 1);
         CHECK_EQ(nvs.writeUint16Calls, 1);
+    }
+
+    TEST(NvsService, Uint32WrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        uint32_t uint32Value = 0;
+
+        CHECK_EQ(nvs.ReadUint32("key", uint32Value), ESP_FAIL);
+        CHECK_EQ(nvs.WriteUint32("key", 1), ESP_FAIL);
         CHECK_EQ(nvs.readUint32Calls, 1);
         CHECK_EQ(nvs.writeUint32Calls, 1);
+    }
+
+    TEST(NvsService, BlobWrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        std::array<uint8_t, 4> blob{};
+        size_t blobLength = blob.size();
+
+        CHECK_EQ(nvs.ReadBlob("key", blob.data(), blobLength), ESP_FAIL);
+        CHECK_EQ(nvs.WriteBlob("key", blob.data(), blob.size()), ESP_FAIL);
         CHECK_EQ(nvs.readBlobCalls, 1);
         CHECK_EQ(nvs.writeBlobCalls, 1);
     }

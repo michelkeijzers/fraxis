@@ -47,12 +47,9 @@ namespace M80::I2cService
             uint8_t port) = 0;
 
         /// @brief Tries to clear a stuck bus after a timeout.
-        /// @remarks The default implementation does nothing so test doubles stay simple.
-        virtual esp_err_t RecoverBus(
-            uint8_t /*port*/)
-        {
-            return ESP_OK;
-        }
+        /// @remarks The default implementation does nothing so test doubles
+        /// stay simple.
+        virtual esp_err_t RecoverBus(uint8_t /*port*/) { return ESP_OK; }
 
         virtual esp_err_t MasterWriteToDevice(
             uint8_t port,

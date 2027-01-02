@@ -21,11 +21,7 @@ namespace M50::SpiService
         [[nodiscard]] virtual bool IsMounted() const = 0;
 
         /// @brief Marks the card as mounted or unavailable.
-        virtual void SetMounted(
-            bool mounted)
-        {
-            (void)mounted;
-        }
+        virtual void SetMounted(bool mounted) { (void)mounted; }
 
         [[nodiscard]] virtual uint8_t GetSpiPort() const = 0;
 

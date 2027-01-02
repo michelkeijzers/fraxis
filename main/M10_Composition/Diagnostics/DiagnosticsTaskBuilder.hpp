@@ -53,17 +53,16 @@ namespace M10::Diagnostics
     public:
         DiagnosticsTaskBuilder() = default;
 
-        void Build(
-            M81::RtosService::IRtosService& rtosService,
-            DiagnosticsContext& context,
-            M90::Assert::IAssert& assert, M90::Log::ILog& log,
-            M90::String::IStringUtilities& stringUtilities,
-            M90::Time::ITimeUtilities& timeUtilities,
-            M80::UartService::IUartService& uart,
-            M00::WatchDog::RecoveryAction recoveryAction,
-            M00::WatchDog::RestartAction restartAction = nullptr);
+        void Build(M81::RtosService::IRtosService &rtosService,
+                   DiagnosticsContext &context, M90::Assert::IAssert &assert,
+                   M90::Log::ILog &log,
+                   M90::String::IStringUtilities &stringUtilities,
+                   M90::Time::ITimeUtilities &timeUtilities,
+                   M80::UartService::IUartService &uart,
+                   M00::WatchDog::RecoveryAction recoveryAction,
+                   M00::WatchDog::RestartAction restartAction = nullptr);
 
-    private:
+      private:
         void CreateTask(
             DiagnosticsContext& context,
             M81::RtosService::IRtosService& rtosService,

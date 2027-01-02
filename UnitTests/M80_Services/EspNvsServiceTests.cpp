@@ -560,7 +560,7 @@ namespace
         Fake().Reset();
         ut::MockAssert assertMock;
         M80::NvsService::EspNvsService service(assertMock);
-        M80::NvsService::INvsService& api = service;
+        M80::NvsService::INvsService &api = service;
         api.SetNamespace("settings");
 
         Fake().nextWriteError = ESP_FAIL;

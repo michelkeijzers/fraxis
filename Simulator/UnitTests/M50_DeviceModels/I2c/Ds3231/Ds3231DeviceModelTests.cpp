@@ -45,10 +45,14 @@ namespace M50::Ds3231Tests
         explicit TestI2cDeviceDriver(M80::I2cService::II2cService& i2c) : i2cService(i2c) {}
         M80::I2cService::II2cService& GetI2c() override { return i2cService; }
         bool Initialize() override { return true; }
-        bool Read(uint8_t, uint8_t*, size_t) override { return false; }
-        bool Write(uint8_t, const uint8_t*, size_t) override { return false; }
-        bool ReadRegister(uint8_t, uint8_t, uint8_t&) override { return false; }
-        bool ReadRegister(uint8_t address, uint8_t registerAddress, uint8_t* data, size_t length) override
+        bool Read(uint8_t, uint8_t *, size_t) override { return false; }
+        bool Write(uint8_t, const uint8_t *, size_t) override { return false; }
+        bool ReadRegister(uint8_t, uint8_t, uint8_t &) override
+        {
+            return false;
+        }
+        bool ReadRegister(uint8_t address, uint8_t registerAddress,
+                          uint8_t *data, size_t length) override
         {
             lastReadAddress = address;
             lastReadRegister = registerAddress;
@@ -68,7 +72,8 @@ namespace M50::Ds3231Tests
             return true;
         }
         bool WriteRegister(uint8_t, uint8_t, uint8_t) override { return false; }
-        bool WriteRegister(uint8_t address, uint8_t registerAddress, const uint8_t* data, size_t length) override
+        bool WriteRegister(uint8_t address, uint8_t registerAddress,
+                           const uint8_t *data, size_t length) override
         {
             lastWriteAddress = address;
             lastWriteRegister = registerAddress;

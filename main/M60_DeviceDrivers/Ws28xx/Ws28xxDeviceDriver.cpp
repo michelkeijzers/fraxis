@@ -9,22 +9,17 @@
 
 namespace M60::Ws28xx
 {
-    Ws28xxDeviceDriver::Ws28xxDeviceDriver(
-        M50::IDeviceModel& deviceModel,
-        M50::Ws28xx::IWs28xxDeviceModel& ws28xxDeviceModel,
-        uint16_t numberOfLeds,
-        IWs2812Rmt& ws2812Rmt,
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
-    :
-        DeviceDriver(deviceModel, assert, stringUtilities),
-        _ws28xxDeviceModel(ws28xxDeviceModel),
-        _ws2812Rmt(ws2812Rmt),
-        _grbBuffer(numberOfLeds),
-        _framePending(false)
-    {
-        // No actions required.
-    }
+Ws28xxDeviceDriver::Ws28xxDeviceDriver(
+    M50::IDeviceModel &deviceModel,
+    M50::Ws28xx::IWs28xxDeviceModel &ws28xxDeviceModel, uint16_t numberOfLeds,
+    IWs2812Rmt &ws2812Rmt, M90::Assert::IAssert &assert,
+    M90::String::IStringUtilities &stringUtilities)
+    : DeviceDriver(deviceModel, assert, stringUtilities),
+      _ws28xxDeviceModel(ws28xxDeviceModel), _ws2812Rmt(ws2812Rmt),
+      _grbBuffer(numberOfLeds), _framePending(false)
+{
+    // No actions required.
+}
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Ws28xxDeviceDriver::~Ws28xxDeviceDriver() = default;
@@ -56,7 +51,8 @@ namespace M60::Ws28xx
         }
 
         if (!_ws2812Rmt.Transmit(
-                reinterpret_cast<const uint8_t*>( // NOSONAR ESP32 prefers char*
+                reinterpret_cast<const uint8_t *>( // NOSONAR ESP32 prefers
+                                                   // char*
                     _grbBuffer.data())))
         {
             return false;

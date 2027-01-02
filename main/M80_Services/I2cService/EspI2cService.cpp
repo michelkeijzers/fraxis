@@ -46,8 +46,7 @@ namespace M80::I2cService
         return i2c_driver_install(static_cast<i2c_port_t>(port), I2C_MODE_MASTER, 0, 0, 0);
     }
 
-    esp_err_t EspI2cService::RecoverBus(
-        uint8_t port)
+    esp_err_t EspI2cService::RecoverBus(uint8_t port)
     {
         if (!IsValidPort(port))
         {
@@ -58,7 +57,7 @@ namespace M80::I2cService
         (void)i2c_reset_tx_fifo(i2cPort);
         (void)i2c_reset_rx_fifo(i2cPort);
 
-        void* cmd = CmdLinkCreate();
+        void *cmd = CmdLinkCreate();
         if (cmd == nullptr)
         {
             return ESP_ERR_NO_MEM;

@@ -270,7 +270,7 @@ namespace M20::NvsTests
     TEST_F(NvsApplicationsInfoTest, ReadWithFailedBlobReadLogsAndWritesDefaults)
     {
         M90::UnitTests::TestLog log;
-        M20::Nvs::NvsApplicationsInfo loggedInfo{ nvs, assertion, &log };
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
         nvs.readError = ESP_FAIL;
 
         loggedInfo.Read();
@@ -286,7 +286,7 @@ namespace M20::NvsTests
     TEST_F(NvsApplicationsInfoTest, ReadWithFailedWriteKeepsDirtyAndSyncRetries)
     {
         M90::UnitTests::TestLog log;
-        M20::Nvs::NvsApplicationsInfo loggedInfo{ nvs, assertion, &log };
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
         nvs.writeError = ESP_FAIL;
 
         loggedInfo.Read();
@@ -308,7 +308,7 @@ namespace M20::NvsTests
     TEST_F(NvsApplicationsInfoTest, SyncLogsErrorWhenBlobWriteFails)
     {
         M90::UnitTests::TestLog log;
-        M20::Nvs::NvsApplicationsInfo loggedInfo{ nvs, assertion, &log };
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
         loggedInfo.SetFavorite(1, true);
         nvs.writeError = ESP_FAIL;
 
@@ -328,7 +328,7 @@ namespace M20::NvsTests
     TEST_F(NvsApplicationsInfoTest, SyncLogsErrorWhenCommitFails)
     {
         M90::UnitTests::TestLog log;
-        M20::Nvs::NvsApplicationsInfo loggedInfo{ nvs, assertion, &log };
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
         nvs.commitAndCloseError = ESP_FAIL;
 
         loggedInfo.Sync();

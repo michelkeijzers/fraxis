@@ -4,14 +4,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Mcp23017DeviceDriver.hpp"
-#include "Mcp23017InterruptHandler.hpp"
-#include "Mcp23017Registers.hpp"
-#include "../../../M50_DeviceModels/IDeviceModel.hpp"
-#include "../../I2c/I2cDeviceDriver.hpp"
 #include "../../../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
+#include "../../../M50_DeviceModels/IDeviceModel.hpp"
 #include "../../../M80_Services/GpioService/GpioService.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../../M90_Utilities/Log/ILog.hpp"
+#include "../../I2c/I2cDeviceDriver.hpp"
+#include "Mcp23017InterruptHandler.hpp"
+#include "Mcp23017Registers.hpp"
 #include <atomic>
 
 #ifdef ESP_PLATFORM
@@ -22,33 +22,27 @@
 
 namespace M60::I2c
 {
-    static std::atomic<bool> g_mcpInterruptTriggered{ false }; // NOSONAR: not const
+constexpr uint8_t MCP_PORT_BIT_SHIFT = 8U;
+constexpr uint8_t MCP_PORT_MASK = 0xFFU;
 
-    Mcp23017DeviceDriver::Mcp23017DeviceDriver(
-        M50::IDeviceModel& deviceModel,
-        M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
-        I2c::II2cDeviceDriver& i2cDeviceDriver,
-        bool enableInterrupt,
-        uint8_t interruptPin,
-        M80::GpioService::IGpioService& gpioService,
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Log::ILog* log)
-    :
-        DeviceDriver(deviceModel,assert, stringUtilities),
-        _mcp23017DeviceModel(mcp23017DeviceModel),
-        _i2cDeviceDriver(i2cDeviceDriver),
-        _gpioService(gpioService),
-        _enableInterrupt(enableInterrupt),
-        _interruptPin(interruptPin),
-        _log(log),
-        _lastGpioStates(mcp23017DeviceModel.GetInputPinsMask()),
-        _available(false),
-        _errorLogged(false),
-        _retryCount(0)
-    {
-        // No functionality required.
-    }
+// NOLINTNEXTLINE(cppcoreguidelines-avoid-non-const-global-variables)
+static std::atomic<bool> g_mcpInterruptTriggered{false}; // NOSONAR: not const
+
+Mcp23017DeviceDriver::Mcp23017DeviceDriver(
+    M50::IDeviceModel &deviceModel,
+    M50::I2c::IMcp23017DeviceModel &mcp23017DeviceModel,
+    I2c::II2cDeviceDriver &i2cDeviceDriver, bool enableInterrupt,
+    uint8_t interruptPin, M80::GpioService::IGpioService &gpioService,
+    M90::Assert::IAssert &assert,
+    M90::String::IStringUtilities &stringUtilities, M90::Log::ILog *log)
+    : DeviceDriver(deviceModel, assert, stringUtilities),
+      _mcp23017DeviceModel(mcp23017DeviceModel),
+      _i2cDeviceDriver(i2cDeviceDriver), _gpioService(gpioService),
+      _enableInterrupt(enableInterrupt), _interruptPin(interruptPin), _log(log),
+      _lastGpioStates(mcp23017DeviceModel.GetInputPinsMask()), _available(false)
+{
+    // No functionality required.
+}
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Mcp23017DeviceDriver::~Mcp23017DeviceDriver() = default;
@@ -69,10 +63,8 @@ namespace M60::I2c
         _retryCount = 0;
         if (!_errorLogged && (_log != nullptr))
         {
-            _log->Text(
-                M30::Types::ETaskId::I2cTask,
-                "MCP23017 unavailable",
-                M30::Types::ELogLevel::Error);
+            _log->Text(M30::Types::ETaskId::I2cTask, "MCP23017 unavailable",
+                       M30::Types::ELogLevel::Error);
             _errorLogged = true;
         }
     }
@@ -81,15 +73,18 @@ namespace M60::I2c
     {
         uint16_t inputPinsMask = _mcp23017DeviceModel.GetInputPinsMask();
 
-        auto directionPortA = static_cast<uint8_t>(inputPinsMask >> 8);
-        auto directionPortB = static_cast<uint8_t>(inputPinsMask&  0xFF);
+        auto directionPortA =
+            static_cast<uint8_t>(inputPinsMask >> MCP_PORT_BIT_SHIFT);
+        auto directionPortB =
+            static_cast<uint8_t>(inputPinsMask & MCP_PORT_MASK);
 
         auto& deviceDriver = GetI2cDeviceDriver();
         const uint8_t i2cAddress = _mcp23017DeviceModel.GetI2cAddress();
-        bool success = deviceDriver.WriteRegister(
-            i2cAddress, MCP23017_IODIRA, &directionPortA, 1);
-        success = success && deviceDriver.WriteRegister(
-            i2cAddress, MCP23017_IODIRB, &directionPortB, 1);
+        bool success = deviceDriver.WriteRegister(i2cAddress, MCP23017_IODIRA,
+                                                  &directionPortA, 1);
+        success =
+            success && deviceDriver.WriteRegister(i2cAddress, MCP23017_IODIRB,
+                                                  &directionPortB, 1);
         return success;
     }
 
@@ -105,10 +100,9 @@ namespace M60::I2c
         {
             if (_log != nullptr)
             {
-                _log->Text(
-                    M30::Types::ETaskId::I2cTask,
-                    "MCP23017 interrupt setup failed",
-                    M30::Types::ELogLevel::Error);
+                _log->Text(M30::Types::ETaskId::I2cTask,
+                           "MCP23017 interrupt setup failed",
+                           M30::Types::ELogLevel::Error);
             }
         }
 
@@ -126,8 +120,7 @@ namespace M60::I2c
         return InitializeInterruptOnEsp(_interruptPin);
     }
 
-    bool Mcp23017DeviceDriver::InitializeInterruptOnEsp(
-        uint8_t interruptPin)
+    bool Mcp23017DeviceDriver::InitializeInterruptOnEsp(uint8_t interruptPin)
     {
         if (GetGpio().ConfigAsInterruptInput(interruptPin) != ESP_OK)
         {
@@ -138,7 +131,7 @@ namespace M60::I2c
             return false;
         }
         return GetGpio().AddMcp23017InterruptHandler(
-            interruptPin, Mcp23017InterruptHandler, nullptr) == ESP_OK;
+                   interruptPin, Mcp23017InterruptHandler, nullptr) == ESP_OK;
     }
 
     bool Mcp23017DeviceDriver::InitializeInterruptOnMcp23017()
@@ -149,27 +142,30 @@ namespace M60::I2c
         uint16_t inputPinsMask = mcp23017DeviceModel.GetInputPinsMask();
 
         bool success = deviceDriver.WriteRegister(
-            i2cAddress,
-            MCP23017_GPINTENA,
-            static_cast<uint8_t>(inputPinsMask >> 8)); // Port A
+            i2cAddress, MCP23017_GPINTENA,
+            static_cast<uint8_t>(inputPinsMask >>
+                                 MCP_PORT_BIT_SHIFT)); // Port A
 
-        success = success && deviceDriver.WriteRegister(
-            i2cAddress,
-            MCP23017_GPINTENB,
-            static_cast<uint8_t>(inputPinsMask&  0xFF)); // Port B
+        success =
+            success &&
+            deviceDriver.WriteRegister(
+                i2cAddress, MCP23017_GPINTENB,
+                static_cast<uint8_t>(inputPinsMask & MCP_PORT_MASK)); // Port B
 
         // Compare against previous value (default).
-        success = success &&
-            deviceDriver.WriteRegister(i2cAddress, MCP23017_INTCONA, 0x00);
-        success = success &&
-            deviceDriver.WriteRegister(i2cAddress, MCP23017_INTCONB, 0x00);
+        success = success && deviceDriver.WriteRegister(i2cAddress,
+                                                        MCP23017_INTCONA, 0x00);
+        success = success && deviceDriver.WriteRegister(i2cAddress,
+                                                        MCP23017_INTCONB, 0x00);
 
         // Clear interrupt flags.
         uint8_t interruptCapture = 0;
-        success = success && deviceDriver.ReadRegister(
-            i2cAddress, MCP23017_INTCAPA, interruptCapture);
-        success = success && deviceDriver.ReadRegister(
-            i2cAddress, MCP23017_INTCAPB, interruptCapture);
+        success =
+            success && deviceDriver.ReadRegister(i2cAddress, MCP23017_INTCAPA,
+                                                 interruptCapture);
+        success =
+            success && deviceDriver.ReadRegister(i2cAddress, MCP23017_INTCAPB,
+                                                 interruptCapture);
         return success;
     }
 
@@ -184,8 +180,7 @@ namespace M60::I2c
     /// @return 
     uint16_t Mcp23017DeviceDriver::ReadLastInterrupGpioStates()
     {
-        if (!g_mcpInterruptTriggered.exchange(
-                false, std::memory_order_acq_rel))
+        if (!g_mcpInterruptTriggered.exchange(false, std::memory_order_acq_rel))
         {
             return _lastGpioStates;
         }
@@ -206,7 +201,8 @@ namespace M60::I2c
         }
 
         auto combined = static_cast<uint16_t>(
-            (static_cast<uint16_t>(capA) << 8) | static_cast<uint16_t>(capB));
+            (static_cast<uint16_t>(capA) << MCP_PORT_BIT_SHIFT) |
+            static_cast<uint16_t>(capB));
         _lastGpioStates = combined;
         return combined;
     }
@@ -242,7 +238,8 @@ namespace M60::I2c
         }
 
         auto combined = static_cast<uint16_t>(
-            (static_cast<uint16_t>(gpioA) << 8) | static_cast<uint16_t>(gpioB));
+            (static_cast<uint16_t>(gpioA) << MCP_PORT_BIT_SHIFT) |
+            static_cast<uint16_t>(gpioB));
         _lastGpioStates = combined;
         _errorLogged = false;
         return combined;
@@ -278,18 +275,18 @@ namespace M60::I2c
         }
     }
 
-    bool Mcp23017DeviceDriver::WriteGpios(
-        uint16_t gpioStates)
+    bool Mcp23017DeviceDriver::WriteGpios(uint16_t gpioStates)
     {
-        auto portA = static_cast<uint8_t>((gpioStates >> 8)&  0xFF);
-        auto portB = static_cast<uint8_t>(gpioStates&  0xFF);
+        auto portA = static_cast<uint8_t>((gpioStates >> MCP_PORT_BIT_SHIFT) &
+                                          MCP_PORT_MASK);
+        auto portB = static_cast<uint8_t>(gpioStates & MCP_PORT_MASK);
 
         auto& deviceDriver = GetI2cDeviceDriver();
         uint8_t i2cAddress = GetI2cAddress();
-        bool success = deviceDriver.WriteRegister(
-            i2cAddress, MCP23017_OLATA, &portA, 1);
+        bool success =
+            deviceDriver.WriteRegister(i2cAddress, MCP23017_OLATA, &portA, 1);
         success = success && deviceDriver.WriteRegister(
-            i2cAddress, MCP23017_OLATB, &portB, 1);
+                                 i2cAddress, MCP23017_OLATB, &portB, 1);
         return success;
     }
 }

@@ -16,8 +16,7 @@ namespace M60::Ws28xx
 
         virtual bool Initialize() = 0;
 
-        virtual bool Transmit(
-            const uint8_t* grb_data) = 0;
+        virtual bool Transmit(const uint8_t *grb_data) = 0;
 
         virtual bool WaitUntilDone() = 0;
     };

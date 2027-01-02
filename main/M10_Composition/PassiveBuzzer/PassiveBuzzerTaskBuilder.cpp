@@ -53,9 +53,8 @@ namespace M10::PassiveBuzzer
         context.SetDeviceDriver(
             std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
                 DeviceSettings::PIN_PASSIVE_BUZZER, pwmService,
-                context.GetDeviceModel(),
-                context.GetPassiveBuzzerDeviceModel(), assert,
-                stringUtilities, &log));
+                context.GetDeviceModel(), context.GetPassiveBuzzerDeviceModel(),
+                assert, stringUtilities, &log));
 
         context.SetQueueReader(
             std::make_unique<M40::PassiveBuzzer::PassiveBuzzerQueueReader>(

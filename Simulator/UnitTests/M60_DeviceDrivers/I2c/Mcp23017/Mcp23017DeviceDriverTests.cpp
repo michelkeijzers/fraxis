@@ -368,7 +368,8 @@ namespace M60::I2c::Tests
     {
         M90::UnitTests::TestLog deviceLog;
         M60::I2c::Mcp23017DeviceDriver loggedDriver{
-            model, model, i2cDriver, false, 0, gpio, assertion, stringUtilities, &deviceLog };
+            model, model,     i2cDriver,       false,     0,
+            gpio,  assertion, stringUtilities, &deviceLog};
         const uint16_t initialGpioStates = model.GetInputPinsMask();
         i2c.failTransactions = true;
 
@@ -388,7 +389,8 @@ namespace M60::I2c::Tests
     {
         M90::UnitTests::TestLog deviceLog;
         M60::I2c::Mcp23017DeviceDriver loggedDriver{
-            model, model, i2cDriver, false, 0, gpio, assertion, stringUtilities, &deviceLog };
+            model, model,     i2cDriver,       false,     0,
+            gpio,  assertion, stringUtilities, &deviceLog};
         const uint16_t initialGpioStates = model.GetInputPinsMask();
         i2c.failTransactions = true;
         loggedDriver.Initialize();

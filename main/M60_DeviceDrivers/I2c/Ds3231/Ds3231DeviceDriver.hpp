@@ -94,11 +94,9 @@ namespace M60::I2c
 
         M90::Log::ILog& _log;
 
-        bool ReadDateTimeRegisters(
-            uint8_t* data);
+        bool ReadDateTimeRegisters(uint8_t *data);
 
-        bool WriteDateTimeRegisters(
-            const uint8_t* data);
+        bool WriteDateTimeRegisters(const uint8_t *data);
 
         uint8_t DecimalToBcd(
             uint8_t value);

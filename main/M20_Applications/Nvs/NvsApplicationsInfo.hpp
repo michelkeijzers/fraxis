@@ -23,7 +23,7 @@ namespace M90::Assert
 
 namespace M90::Log
 {
-    class ILog;
+class ILog;
 }
 
 namespace M20
@@ -42,10 +42,9 @@ namespace M20::Nvs
         static const std::string NUMBER_OF_TIMES_STARTED_KEY;
         static const std::string LAST_START_TIMES_KEY;
 
-        explicit NvsApplicationsInfo(
-            M80::NvsService::INvsService& nvsService,
-            M90::Assert::IAssert& assert,
-            M90::Log::ILog* log = nullptr);
+        explicit NvsApplicationsInfo(M80::NvsService::INvsService &nvsService,
+                                     M90::Assert::IAssert &assert,
+                                     M90::Log::ILog *log = nullptr);
 
         ~NvsApplicationsInfo() = default;
 
@@ -78,10 +77,9 @@ namespace M20::Nvs
 
         M90::Assert::IAssert& _assert;
 
-        M90::Log::ILog* _log;
+        M90::Log::ILog *_log;
 
-        void LogError(
-            const char* message);
+        void LogError(const char *message);
 
         void ReadFavorites();
 

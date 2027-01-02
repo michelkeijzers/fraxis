@@ -65,13 +65,10 @@ namespace M20::Nvs
         // No functionality required
     }
 
-    void NvsSettings::LogError(
-        const char* message)
+    void NvsSettings::LogError(const char *message)
     {
-        _log.Text(
-            M30::Types::ETaskId::System,
-            message,
-            M30::Types::ELogLevel::Error);
+        _log.Text(M30::Types::ETaskId::System, message,
+                  M30::Types::ELogLevel::Error);
     }
 
     void NvsSettings::Read()
@@ -103,7 +100,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadNvsVersion()
     {
-        const esp_err_t result = _nvsService.ReadUint8(NVS_VERSION_KEY, _nvsVersion);
+        const esp_err_t result =
+            _nvsService.ReadUint8(NVS_VERSION_KEY, _nvsVersion);
         if (result == ESP_OK)
         {
             // For future use, we can check the NVS version and perform
@@ -125,7 +123,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLogLevels()
     {
-        const esp_err_t result = _nvsService.ReadUint32(LOG_LEVELS_KEY, _logLevels);
+        const esp_err_t result =
+            _nvsService.ReadUint32(LOG_LEVELS_KEY, _logLevels);
         if (result == ESP_OK)
         {
             _log.SetLogLevels(_logLevels);
@@ -161,9 +160,10 @@ namespace M20::Nvs
         {
             LogError("Failed to read 7 segments brightness.");
         }
-        _sevenSegmentsBrightness = DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT;
-        if (_nvsService.WriteUint8(
-                SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness) != ESP_OK)
+        _sevenSegmentsBrightness =
+            DeviceSettings::NVS_7_SEGMENTS_BRIGHTNESS_DEFAULT;
+        if (_nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY,
+                                   _sevenSegmentsBrightness) != ESP_OK)
         {
             LogError("Failed to write 7 segments brightness.");
         }
@@ -187,9 +187,10 @@ namespace M20::Nvs
         {
             LogError("Failed to read led strips brightness.");
         }
-        _ledStripsBrightness = DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT;
-        if (_nvsService.WriteUint8(
-                LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness) != ESP_OK)
+        _ledStripsBrightness =
+            DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT;
+        if (_nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY,
+                                   _ledStripsBrightness) != ESP_OK)
         {
             LogError("Failed to write led strips brightness.");
         }
@@ -198,8 +199,8 @@ namespace M20::Nvs
 
     void NvsSettings::ReadBuzzerVolume()
     {
-        const esp_err_t result = _nvsService.ReadUint8(
-            BUZZER_VOLUME_KEY, _buzzerVolume);
+        const esp_err_t result =
+            _nvsService.ReadUint8(BUZZER_VOLUME_KEY, _buzzerVolume);
         if (result == ESP_OK)
         {
             if (_buzzerVolume >
@@ -226,8 +227,8 @@ namespace M20::Nvs
     void NvsSettings::ReadSoundEnabled()
     {
         uint8_t soundEnabled = 0;
-        const esp_err_t result = _nvsService.ReadUint8(
-            SOUND_ENABLED_KEY, soundEnabled);
+        const esp_err_t result =
+            _nvsService.ReadUint8(SOUND_ENABLED_KEY, soundEnabled);
         if (result == ESP_OK)
         {
             _soundEnabled = (soundEnabled != 0);
@@ -239,8 +240,8 @@ namespace M20::Nvs
             LogError("Failed to read sound enabled.");
         }
         _soundEnabled = (DeviceSettings::NVS_SOUND_ENABLED_DEFAULT != 0);
-        if (_nvsService.WriteUint8(
-                SOUND_ENABLED_KEY, _soundEnabled ? 1U : 0U) != ESP_OK)
+        if (_nvsService.WriteUint8(SOUND_ENABLED_KEY,
+                                   _soundEnabled ? 1U : 0U) != ESP_OK)
         {
             LogError("Failed to write sound enabled.");
         }
@@ -250,8 +251,8 @@ namespace M20::Nvs
     void NvsSettings::ReadLcdBacklightEnabled()
     {
         uint8_t lcdBacklight = 0;
-        const esp_err_t result = _nvsService.ReadUint8(
-            LCD_BACKLIGHT_KEY, lcdBacklight);
+        const esp_err_t result =
+            _nvsService.ReadUint8(LCD_BACKLIGHT_KEY, lcdBacklight);
         if (result == ESP_OK)
         {
             _lcdBacklightEnabled = (lcdBacklight != 0);
@@ -262,10 +263,9 @@ namespace M20::Nvs
         {
             LogError("Failed to read LCD backlight enabled.");
         }
-        _lcdBacklightEnabled =
-            (DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT != 0);
-        if (_nvsService.WriteUint8(
-                LCD_BACKLIGHT_KEY, _lcdBacklightEnabled ? 1U : 0U) != ESP_OK)
+        _lcdBacklightEnabled = (DeviceSettings::NVS_LCD_BACKLIGHT_DEFAULT != 0);
+        if (_nvsService.WriteUint8(LCD_BACKLIGHT_KEY,
+                                   _lcdBacklightEnabled ? 1U : 0U) != ESP_OK)
         {
             LogError("Failed to write LCD backlight enabled.");
         }
@@ -294,9 +294,8 @@ namespace M20::Nvs
             LogError("Failed to read last selected application index.");
         }
         _lastSelectedApplicationIndex = 0;
-        if (_nvsService.WriteUint16(
-                LAST_SELECTED_APPLICATION_INDEX_KEY,
-                _lastSelectedApplicationIndex) != ESP_OK)
+        if (_nvsService.WriteUint16(LAST_SELECTED_APPLICATION_INDEX_KEY,
+                                    _lastSelectedApplicationIndex) != ESP_OK)
         {
             LogError("Failed to write last selected application index.");
         }
@@ -317,9 +316,8 @@ namespace M20::Nvs
             LogError("Failed to read last selected view mode index.");
         }
         _lastSelectedViewModeIndex = 0;
-        if (_nvsService.WriteUint8(
-                LAST_SELECTED_VIEW_MODE_INDEX_KEY,
-                _lastSelectedViewModeIndex) != ESP_OK)
+        if (_nvsService.WriteUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY,
+                                   _lastSelectedViewModeIndex) != ESP_OK)
         {
             LogError("Failed to write last selected view mode index.");
         }
@@ -328,9 +326,9 @@ namespace M20::Nvs
 
     void NvsSettings::ReadLastSelectedApplicationTypeIndex()
     {
-        const esp_err_t result = _nvsService.ReadUint8(
-            LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
-            _lastSelectedApplicationTypeIndex);
+        const esp_err_t result =
+            _nvsService.ReadUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
+                                  _lastSelectedApplicationTypeIndex);
         if (result == ESP_OK)
         {
             return;
@@ -341,9 +339,8 @@ namespace M20::Nvs
             LogError("Failed to read last selected application type index.");
         }
         _lastSelectedApplicationTypeIndex = 0;
-        if (_nvsService.WriteUint8(
-                LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
-                _lastSelectedApplicationTypeIndex) != ESP_OK)
+        if (_nvsService.WriteUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
+                                   _lastSelectedApplicationTypeIndex) != ESP_OK)
         {
             LogError("Failed to write last selected application type index.");
         }
@@ -364,8 +361,8 @@ namespace M20::Nvs
             LogError("Failed to read last selected tag index.");
         }
         _lastSelectedTagIndex = 0;
-        if (_nvsService.WriteUint8(
-                LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex) != ESP_OK)
+        if (_nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY,
+                                   _lastSelectedTagIndex) != ESP_OK)
         {
             LogError("Failed to write last selected tag index.");
         }
@@ -540,8 +537,8 @@ namespace M20::Nvs
         if ((_nvsService.ReadUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY, nvsBrightness) != ESP_OK) ||
             (nvsBrightness != _sevenSegmentsBrightness))
         {
-            if (_nvsService.WriteUint8(
-                    SEVEN_SEGMENT_BRIGHTNESS_KEY, _sevenSegmentsBrightness) != ESP_OK)
+            if (_nvsService.WriteUint8(SEVEN_SEGMENT_BRIGHTNESS_KEY,
+                                       _sevenSegmentsBrightness) != ESP_OK)
             {
                 LogError("Failed to sync 7 segments brightness.");
             }
@@ -556,8 +553,8 @@ namespace M20::Nvs
         if ((_nvsService.ReadUint8(LED_STRIPS_BRIGHTNESS_KEY, nvsBrightness) != ESP_OK) ||
             (nvsBrightness != _ledStripsBrightness))
         {
-            if (_nvsService.WriteUint8(
-                    LED_STRIPS_BRIGHTNESS_KEY, _ledStripsBrightness) != ESP_OK)
+            if (_nvsService.WriteUint8(LED_STRIPS_BRIGHTNESS_KEY,
+                                       _ledStripsBrightness) != ESP_OK)
             {
                 LogError("Failed to sync led strips brightness.");
             }
@@ -572,8 +569,8 @@ namespace M20::Nvs
         if ((_nvsService.ReadUint8(BUZZER_VOLUME_KEY, nvsBuzzerVolume) != ESP_OK) ||
             (nvsBuzzerVolume != _buzzerVolume))
         {
-            if (_nvsService.WriteUint8(
-                    BUZZER_VOLUME_KEY, _buzzerVolume) != ESP_OK)
+            if (_nvsService.WriteUint8(BUZZER_VOLUME_KEY, _buzzerVolume) !=
+                ESP_OK)
             {
                 LogError("Failed to sync buzzer volume.");
             }
@@ -589,8 +586,8 @@ namespace M20::Nvs
         if ((_nvsService.ReadUint8(SOUND_ENABLED_KEY, nvsSoundEnabled) != ESP_OK) ||
             (nvsSoundEnabled != soundEnabled))
         {
-            if (_nvsService.WriteUint8(
-                    SOUND_ENABLED_KEY, soundEnabled) != ESP_OK)
+            if (_nvsService.WriteUint8(SOUND_ENABLED_KEY, soundEnabled) !=
+                ESP_OK)
             {
                 LogError("Failed to sync sound enabled.");
             }
@@ -606,8 +603,8 @@ namespace M20::Nvs
         if ((_nvsService.ReadUint8(LCD_BACKLIGHT_KEY, nvsLcdBacklight) != ESP_OK) ||
             (nvsLcdBacklight != lcdBacklight))
         {
-            if (_nvsService.WriteUint8(
-                    LCD_BACKLIGHT_KEY, lcdBacklight) != ESP_OK)
+            if (_nvsService.WriteUint8(LCD_BACKLIGHT_KEY, lcdBacklight) !=
+                ESP_OK)
             {
                 LogError("Failed to sync LCD backlight enabled.");
             }
@@ -632,9 +629,9 @@ namespace M20::Nvs
                 nvsLastSelectedApplicationIndex) != ESP_OK) ||
             (nvsLastSelectedApplicationIndex != _lastSelectedApplicationIndex))
         {
-            if (_nvsService.WriteUint16(
-                    LAST_SELECTED_APPLICATION_INDEX_KEY,
-                    _lastSelectedApplicationIndex) != ESP_OK)
+            if (_nvsService.WriteUint16(LAST_SELECTED_APPLICATION_INDEX_KEY,
+                                        _lastSelectedApplicationIndex) !=
+                ESP_OK)
             {
                 LogError("Failed to sync last selected application index.");
             }
@@ -651,9 +648,8 @@ namespace M20::Nvs
                 nvsLastSelectedViewModeIndex) != ESP_OK) ||
             (nvsLastSelectedViewModeIndex != _lastSelectedViewModeIndex))
         {
-            if (_nvsService.WriteUint8(
-                    LAST_SELECTED_VIEW_MODE_INDEX_KEY,
-                    _lastSelectedViewModeIndex) != ESP_OK)
+            if (_nvsService.WriteUint8(LAST_SELECTED_VIEW_MODE_INDEX_KEY,
+                                       _lastSelectedViewModeIndex) != ESP_OK)
             {
                 LogError("Failed to sync last selected view mode index.");
             }
@@ -671,11 +667,12 @@ namespace M20::Nvs
             (nvsLastSelectedApplicationTypeIndex !=
                 _lastSelectedApplicationTypeIndex))
         {
-            if (_nvsService.WriteUint8(
-                    LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
-                    _lastSelectedApplicationTypeIndex) != ESP_OK)
+            if (_nvsService.WriteUint8(LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY,
+                                       _lastSelectedApplicationTypeIndex) !=
+                ESP_OK)
             {
-                LogError("Failed to sync last selected application type index.");
+                LogError(
+                    "Failed to sync last selected application type index.");
             }
         }
     }
@@ -690,11 +687,11 @@ namespace M20::Nvs
                 nvsLastSelectedTag) != ESP_OK) ||
             (nvsLastSelectedTag != _lastSelectedTagIndex))
         {
-            if (_nvsService.WriteUint8(
-                    LAST_SELECTED_TAG_INDEX_KEY, _lastSelectedTagIndex) != ESP_OK)
+            if (_nvsService.WriteUint8(LAST_SELECTED_TAG_INDEX_KEY,
+                                       _lastSelectedTagIndex) != ESP_OK)
             {
                 LogError("Failed to sync last selected tag index.");
             }
         }
     }
-} // namespace M20::Nvs
+    } // namespace M20::Nvs

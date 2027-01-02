@@ -60,8 +60,7 @@ namespace M50::SpiService
 
         [[nodiscard]] bool IsMounted() const override;
 
-        void SetMounted(
-            bool mounted) override;
+        void SetMounted(bool mounted) override;
 
         [[nodiscard]] uint8_t GetSpiPort() const override;
 

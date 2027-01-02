@@ -67,13 +67,13 @@ namespace M10::SevenSegmentsDisplays
                     context.GetDeviceModel(tm1637Id), assert, log));
 
             context.SetDeviceDriver(
-                tm1637Id, std::make_unique<
-                              M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
-                              context.GetDeviceModel(tm1637Id),
-                              context.GetTm1637DeviceModel(tm1637Id),
-                              GetDataPin(assert, tm1637Id),
-                              GetClockPin(assert, tm1637Id), gpioService,
-                              assert, stringUtilities, &log));
+                tm1637Id,
+                std::make_unique<
+                    M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
+                    context.GetDeviceModel(tm1637Id),
+                    context.GetTm1637DeviceModel(tm1637Id),
+                    GetDataPin(assert, tm1637Id), GetClockPin(assert, tm1637Id),
+                    gpioService, assert, stringUtilities, &log));
         }
 
         context.SetQueueReader(

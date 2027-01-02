@@ -4,35 +4,25 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Ds3231DeviceDriver.hpp"
-#include "../../I2c/I2cDeviceDriver.hpp"
 #include "../../../M40_DomainModels/I2c/DateTime/IDateTimeDomainModel.hpp"
 #include "../../../M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../../../M90_Utilities/Log/ILog.hpp"
+#include "../../I2c/I2cDeviceDriver.hpp"
 
 namespace M60::I2c
 {
-    Ds3231DeviceDriver::Ds3231DeviceDriver(
-        uint8_t i2cAddress,
-        M50::IDeviceModel& deviceModel,
-        M50::I2c::IDs3231DeviceModel& ds3231DeviceModel,
-        M60::I2c::II2cDeviceDriver& i2cDeviceDriver,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities)
-    : 
-        DeviceDriver(deviceModel, assert, stringUtilities),
-        _ds3231DeviceModel(ds3231DeviceModel),
-        _i2cAddress(i2cAddress),
-        _i2cDeviceDriver(i2cDeviceDriver),
-        _dateTimeStamp(),
-        _temperature(0.0f),
-        _errorLogged(false),
-        _rtosTask(nullptr),
-        _assert(assert),
-        _log(log)
-    {
-        // No functionality required.
-    }
+Ds3231DeviceDriver::Ds3231DeviceDriver(
+    uint8_t i2cAddress, M50::IDeviceModel &deviceModel,
+    M50::I2c::IDs3231DeviceModel &ds3231DeviceModel,
+    M60::I2c::II2cDeviceDriver &i2cDeviceDriver, M90::Assert::IAssert &assert,
+    M90::Log::ILog &log, M90::String::IStringUtilities &stringUtilities)
+    : DeviceDriver(deviceModel, assert, stringUtilities),
+      _ds3231DeviceModel(ds3231DeviceModel), _i2cAddress(i2cAddress),
+      _i2cDeviceDriver(i2cDeviceDriver), _dateTimeStamp(), _temperature(0.0f),
+      _errorLogged(false), _rtosTask(nullptr), _assert(assert), _log(log)
+{
+    // No functionality required.
+}
 
     void Ds3231DeviceDriver::SetRtosTask(
         M81::RtosTask::IRtosTask& rtosTask)
@@ -53,10 +43,8 @@ namespace M60::I2c
         {
             if (!_errorLogged)
             {
-                _log.Text(
-                    M30::Types::ETaskId::I2cTask,
-                    "DS3231 read failed",
-                    M30::Types::ELogLevel::Error);
+                _log.Text(M30::Types::ETaskId::I2cTask, "DS3231 read failed",
+                          M30::Types::ELogLevel::Error);
                 _errorLogged = true;
             }
             return _dateTimeStamp;
@@ -87,10 +75,8 @@ namespace M60::I2c
 
         if (!WriteDateTimeRegisters(data))
         {
-            _log.Text(
-                M30::Types::ETaskId::I2cTask,
-                "DS3231 write failed",
-                M30::Types::ELogLevel::Error);
+            _log.Text(M30::Types::ETaskId::I2cTask, "DS3231 write failed",
+                      M30::Types::ELogLevel::Error);
         }
     }
 
@@ -101,10 +87,9 @@ namespace M60::I2c
         {
             if (!_errorLogged)
             {
-                _log.Text(
-                    M30::Types::ETaskId::I2cTask,
-                    "DS3231 temperature read failed",
-                    M30::Types::ELogLevel::Error);
+                _log.Text(M30::Types::ETaskId::I2cTask,
+                          "DS3231 temperature read failed",
+                          M30::Types::ELogLevel::Error);
                 _errorLogged = true;
             }
             return _temperature;
@@ -117,14 +102,12 @@ namespace M60::I2c
         return _temperature;
     }
 
-    bool Ds3231DeviceDriver::ReadDateTimeRegisters(
-        uint8_t* data)
+    bool Ds3231DeviceDriver::ReadDateTimeRegisters(uint8_t *data)
     {
         return _i2cDeviceDriver.ReadRegister(_i2cAddress, 0x00, data, 7);
     }
 
-    bool Ds3231DeviceDriver::WriteDateTimeRegisters(
-        const uint8_t* data)
+    bool Ds3231DeviceDriver::WriteDateTimeRegisters(const uint8_t *data)
     {
         return _i2cDeviceDriver.WriteRegister(_i2cAddress, 0x00, data, 7);
     }

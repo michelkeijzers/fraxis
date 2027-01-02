@@ -135,8 +135,7 @@ namespace M60::Ws28xxTests
         M90::UnitTests::TestLog log;
         mockRmt.NewTxChannelResult = ESP_FAIL;
         {
-            M60::Ws28xx::Ws2812Rmt ledStrip(
-                assertion, 4, 2, 8, mockRmt, &log);
+            M60::Ws28xx::Ws2812Rmt ledStrip(assertion, 4, 2, 8, mockRmt, &log);
             EXPECT_FALSE(ledStrip.Initialize());
         }
 

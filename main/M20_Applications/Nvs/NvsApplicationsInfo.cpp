@@ -21,33 +21,22 @@ namespace M20::Nvs
     const std::string NvsApplicationsInfo::LAST_START_TIMES_KEY = "last_start_tims";
 
     NvsApplicationsInfo::NvsApplicationsInfo(
-        M80::NvsService::INvsService& nvsService,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog* log)
-    :
-        _nvsService(nvsService), 
-        _assert(assert), 
-        _log(log),
-        _favorites(),
-        _numberOfTimesStarted(), 
-        _lastStartTimes(), 
-        _favoritesDirty(false),
-        _numberOfTimesStartedDirty(false), 
-        _lastStartTimesDirty(false),
-        _defaultsWritten(false)
+        M80::NvsService::INvsService &nvsService, M90::Assert::IAssert &assert,
+        M90::Log::ILog *log)
+        : _nvsService(nvsService), _assert(assert), _log(log), _favorites(),
+          _numberOfTimesStarted(), _lastStartTimes(), _favoritesDirty(false),
+          _numberOfTimesStartedDirty(false), _lastStartTimesDirty(false),
+          _defaultsWritten(false)
     {
         // No functionality required.
     }
 
-    void NvsApplicationsInfo::LogError(
-        const char* message)
+    void NvsApplicationsInfo::LogError(const char *message)
     {
         if (_log != nullptr)
         {
-            _log->Text(
-                M30::Types::ETaskId::System,
-                message,
-                M30::Types::ELogLevel::Error);
+            _log->Text(M30::Types::ETaskId::System, message,
+                       M30::Types::ELogLevel::Error);
         }
     }
 
@@ -77,8 +66,8 @@ namespace M20::Nvs
     {
         size_t size = sizeof(_favorites);
         const esp_err_t result = _nvsService.ReadBlob(
-            FAVORITES_KEY,
-            reinterpret_cast<uint8_t*>(_favorites.data()), size);
+            FAVORITES_KEY, reinterpret_cast<uint8_t *>(_favorites.data()),
+            size);
         if ((result == ESP_OK) && (size == sizeof(_favorites)))
         {
             _favoritesDirty = false;
@@ -92,8 +81,7 @@ namespace M20::Nvs
         _favorites.fill(false);
         _favoritesDirty =
             _nvsService.WriteBlob(
-                FAVORITES_KEY,
-                reinterpret_cast<uint8_t*>(_favorites.data()),
+                FAVORITES_KEY, reinterpret_cast<uint8_t *>(_favorites.data()),
                 sizeof(_favorites)) != ESP_OK;
         if (_favoritesDirty)
         {
@@ -109,8 +97,7 @@ namespace M20::Nvs
         size_t size = sizeof(_numberOfTimesStarted);
         const esp_err_t result = _nvsService.ReadBlob(
             NUMBER_OF_TIMES_STARTED_KEY,
-            reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()),
-            size);
+            reinterpret_cast<uint8_t *>(_numberOfTimesStarted.data()), size);
         if ((result == ESP_OK) && (size == sizeof(_numberOfTimesStarted)))
         {
             _numberOfTimesStartedDirty = false;
@@ -125,7 +112,7 @@ namespace M20::Nvs
         _numberOfTimesStartedDirty =
             _nvsService.WriteBlob(
                 NUMBER_OF_TIMES_STARTED_KEY,
-                reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()),
+                reinterpret_cast<uint8_t *>(_numberOfTimesStarted.data()),
                 sizeof(_numberOfTimesStarted)) != ESP_OK;
         if (_numberOfTimesStartedDirty)
         {
@@ -141,7 +128,7 @@ namespace M20::Nvs
         size_t size = sizeof(_lastStartTimes);
         const esp_err_t result = _nvsService.ReadBlob(
             LAST_START_TIMES_KEY,
-            reinterpret_cast<uint8_t*>(_lastStartTimes.data()), size);
+            reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size);
         if ((result == ESP_OK) && (size == sizeof(_lastStartTimes)))
         {
             _lastStartTimesDirty = false;
@@ -156,7 +143,7 @@ namespace M20::Nvs
         _lastStartTimesDirty =
             _nvsService.WriteBlob(
                 LAST_START_TIMES_KEY,
-                reinterpret_cast<uint8_t*>(_lastStartTimes.data()),
+                reinterpret_cast<uint8_t *>(_lastStartTimes.data()),
                 sizeof(_lastStartTimes)) != ESP_OK;
         if (_lastStartTimesDirty)
         {
@@ -171,7 +158,7 @@ namespace M20::Nvs
         _assert.IsTrue(M30::Types::ETaskId::System,
             applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
             "applicationIndex not in range");
-        
+
         return _favorites[applicationIndex]; // NOSONAR S6385: overflowing index
     }
 
@@ -267,7 +254,7 @@ namespace M20::Nvs
         {
             if (_nvsService.WriteBlob(
                     FAVORITES_KEY,
-                    reinterpret_cast<uint8_t*>(_favorites.data()),
+                    reinterpret_cast<uint8_t *>(_favorites.data()),
                     sizeof(_favorites)) != ESP_OK)
             {
                 LogError("Failed to sync favorites.");
@@ -283,7 +270,7 @@ namespace M20::Nvs
         {
             if (_nvsService.WriteBlob(
                     NUMBER_OF_TIMES_STARTED_KEY,
-                    reinterpret_cast<uint8_t*>(_numberOfTimesStarted.data()),
+                    reinterpret_cast<uint8_t *>(_numberOfTimesStarted.data()),
                     sizeof(_numberOfTimesStarted)) != ESP_OK)
             {
                 LogError("Failed to sync NumberOfTimesStarted.");
@@ -299,7 +286,7 @@ namespace M20::Nvs
         {
             if (_nvsService.WriteBlob(
                     LAST_START_TIMES_KEY,
-                    reinterpret_cast<uint8_t*>(_lastStartTimes.data()),
+                    reinterpret_cast<uint8_t *>(_lastStartTimes.data()),
                     sizeof(_lastStartTimes)) != ESP_OK)
             {
                 LogError("Failed to sync LastStartTimes.");

@@ -58,17 +58,26 @@ namespace M60::Lcd2004Tests
         explicit MockI2cDeviceDriver(M80::I2cService::II2cService& i2c) : i2cService(i2c) {}
         M80::I2cService::II2cService& GetI2c() override { return i2cService; }
         bool Initialize() override { return true; }
-        bool Read(uint8_t, uint8_t*, size_t) override { return false; }
-        bool Write(uint8_t address, const uint8_t* data, size_t length) override
+        bool Read(uint8_t, uint8_t *, size_t) override { return false; }
+        bool Write(uint8_t address, const uint8_t *data, size_t length) override
         {
             addresses.push_back(address);
             writes.emplace_back(data, data + length);
             return writeResult;
         }
-        bool ReadRegister(uint8_t, uint8_t, uint8_t&) override { return false; }
-        bool ReadRegister(uint8_t, uint8_t, uint8_t*, size_t) override { return false; }
+        bool ReadRegister(uint8_t, uint8_t, uint8_t &) override
+        {
+            return false;
+        }
+        bool ReadRegister(uint8_t, uint8_t, uint8_t *, size_t) override
+        {
+            return false;
+        }
         bool WriteRegister(uint8_t, uint8_t, uint8_t) override { return false; }
-        bool WriteRegister(uint8_t, uint8_t, const uint8_t*, size_t) override { return false; }
+        bool WriteRegister(uint8_t, uint8_t, const uint8_t *, size_t) override
+        {
+            return false;
+        }
 
         bool writeResult = true;
 

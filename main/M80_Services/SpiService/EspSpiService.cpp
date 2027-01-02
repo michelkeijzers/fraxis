@@ -12,23 +12,24 @@
 
 namespace
 {
-    TickType_t ToTicks(uint32_t timeoutInMs)
+TickType_t ToTicks(uint32_t timeoutInMs)
+{
+    constexpr TickType_t MAX_FINITE_TICKS =
+        static_cast<TickType_t>(portMAX_DELAY - 1);
+    uint64_t ticks = (static_cast<uint64_t>(timeoutInMs) *
+                      static_cast<uint64_t>(configTICK_RATE_HZ)) /
+                     1000U;
+    if (ticks > MAX_FINITE_TICKS)
     {
-        constexpr TickType_t MAX_FINITE_TICKS =
-            static_cast<TickType_t>(portMAX_DELAY - 1);
-        uint64_t ticks = (static_cast<uint64_t>(timeoutInMs) *
-            static_cast<uint64_t>(configTICK_RATE_HZ)) / 1000U;
-        if (ticks > MAX_FINITE_TICKS)
-        {
-            ticks = MAX_FINITE_TICKS;
-        }
-        if ((timeoutInMs > 0U) && (ticks == 0U))
-        {
-            ticks = 1U;
-        }
-        return static_cast<TickType_t>(ticks);
+        ticks = MAX_FINITE_TICKS;
     }
+    if ((timeoutInMs > 0U) && (ticks == 0U))
+    {
+        ticks = 1U;
+    }
+    return static_cast<TickType_t>(ticks);
 }
+} // namespace
 
 namespace M80::SpiService
 {
@@ -137,8 +138,8 @@ namespace M80::SpiService
 
         ReapCompletedTransactions(deviceHandle);
 
-        PendingTransaction* queued = nullptr;
-        for (PendingTransaction& pending : _pendingTransactions)
+        PendingTransaction *queued = nullptr;
+        for (PendingTransaction &pending : _pendingTransactions)
         {
             if (!pending.inUse)
             {
@@ -155,8 +156,8 @@ namespace M80::SpiService
 
         const size_t txBytes = (transaction.length + 7U) / 8U;
         const size_t rxBits = (transaction.rxlength != 0U)
-            ? transaction.rxlength
-            : transaction.length;
+                                  ? transaction.rxlength
+                                  : transaction.length;
         const size_t rxBytes = (rxBits + 7U) / 8U;
         if ((txBytes > MAX_TRANSACTION_BYTES) ||
             (rxBytes > MAX_TRANSACTION_BYTES))
@@ -209,9 +210,8 @@ namespace M80::SpiService
         if ((completed == &queued->transaction) &&
             (queued->callerRxBuffer != nullptr) && (queued->rxLength > 0U))
         {
-            std::memcpy(
-                queued->callerRxBuffer, queued->rxBuffer.data(),
-                queued->rxLength);
+            std::memcpy(queued->callerRxBuffer, queued->rxBuffer.data(),
+                        queued->rxLength);
         }
         queued->inUse = false;
         queued->callerRxBuffer = nullptr;
@@ -227,12 +227,11 @@ namespace M80::SpiService
             return;
         }
 
-        for (size_t attempt = 0U;
-            attempt < _pendingTransactions.size();
-            ++attempt)
+        for (size_t attempt = 0U; attempt < _pendingTransactions.size();
+             ++attempt)
         {
             bool hasPending = false;
-            for (const PendingTransaction& pending : _pendingTransactions)
+            for (const PendingTransaction &pending : _pendingTransactions)
             {
                 if (pending.inUse)
                 {
@@ -251,7 +250,7 @@ namespace M80::SpiService
                 return;
             }
 
-            for (PendingTransaction& pending : _pendingTransactions)
+            for (PendingTransaction &pending : _pendingTransactions)
             {
                 if (pending.inUse && (&pending.transaction == completed))
                 {
@@ -336,13 +335,13 @@ namespace M80::SpiService
             return nullptr;
         }
 
-        for (EspSpiTransaction& wrapper : _transactions)
+        for (EspSpiTransaction &wrapper : _transactions)
         {
             if (!wrapper.inUse)
             {
                 wrapper.inUse = true;
-                std::memset(
-                    &wrapper.transaction, 0, sizeof(wrapper.transaction));
+                std::memset(&wrapper.transaction, 0,
+                            sizeof(wrapper.transaction));
                 wrapper.transaction.length = length * 8U;
                 wrapper.deviceHandle = deviceHandle;
                 return &wrapper;
@@ -358,7 +357,7 @@ namespace M80::SpiService
         {
             return;
         }
-        EspSpiTransaction* wrapper = FindTransaction(transaction);
+        EspSpiTransaction *wrapper = FindTransaction(transaction);
         if ((wrapper == nullptr) || !wrapper->inUse)
         {
             return;
@@ -385,7 +384,7 @@ namespace M80::SpiService
         size_t length,
         bool isRead)
     {
-        EspSpiTransaction* wrapper = FindTransaction(transaction);
+        EspSpiTransaction *wrapper = FindTransaction(transaction);
         if ((wrapper == nullptr) || !wrapper->inUse)
         {
             return false;
@@ -408,7 +407,7 @@ namespace M80::SpiService
         void* transaction,
         uint32_t timeoutInMs)
     {
-        EspSpiTransaction* wrapper = FindTransaction(transaction);
+        EspSpiTransaction *wrapper = FindTransaction(transaction);
         if ((wrapper == nullptr) || !wrapper->inUse ||
             (wrapper->deviceHandle == nullptr))
         {
@@ -418,12 +417,12 @@ namespace M80::SpiService
             wrapper->deviceHandle, wrapper->transaction, timeoutInMs);
     }
 
-    EspSpiService::EspSpiTransaction* EspSpiService::FindTransaction(
-        void* transaction)
+    EspSpiService::EspSpiTransaction *
+    EspSpiService::FindTransaction(void *transaction)
     {
-        for (EspSpiTransaction& wrapper : _transactions)
+        for (EspSpiTransaction &wrapper : _transactions)
         {
-            if (static_cast<void*>(&wrapper) == transaction)
+            if (static_cast<void *>(&wrapper) == transaction)
             {
                 return &wrapper;
             }

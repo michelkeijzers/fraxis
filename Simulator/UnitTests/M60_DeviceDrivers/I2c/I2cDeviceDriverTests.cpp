@@ -213,14 +213,16 @@ namespace M60::I2cTests
     {
         EXPECT_TRUE(driver.Initialize());
         uint8_t readBuffer[3] = {};
-        EXPECT_TRUE(driver.ReadRegister(0x20, 0x09, readBuffer, sizeof(readBuffer)));
+        EXPECT_TRUE(
+            driver.ReadRegister(0x20, 0x09, readBuffer, sizeof(readBuffer)));
         EXPECT_EQ(readBuffer[0], 0xAA);
         EXPECT_EQ(mockI2c.MasterReadCmdCallCount, 1U);
         EXPECT_EQ(mockI2c.MasterCmdBeginCallCount, 1U);
         EXPECT_EQ(mockI2c.CmdLinkDeleteCallCount, 1U);
 
         const uint8_t writeBuffer[] = { 0x12, 0x34, 0x56 };
-        EXPECT_TRUE(driver.WriteRegister(0x20, 0x0A, writeBuffer, sizeof(writeBuffer)));
+        EXPECT_TRUE(
+            driver.WriteRegister(0x20, 0x0A, writeBuffer, sizeof(writeBuffer)));
         EXPECT_EQ(mockI2c.MasterWriteCmdCallCount, 1U);
         EXPECT_EQ(mockI2c.MasterCmdBeginCallCount, 2U);
         EXPECT_EQ(mockI2c.CmdLinkDeleteCallCount, 2U);
@@ -230,7 +232,7 @@ namespace M60::I2cTests
     {
         EXPECT_TRUE(driver.Initialize());
         mockI2c.MasterWriteFailuresRemaining = 2;
-        const uint8_t data[] = { 0x01 };
+        const uint8_t data[] = {0x01};
 
         EXPECT_TRUE(driver.Write(0x38, data, sizeof(data)));
         EXPECT_EQ(mockI2c.MasterWriteCallCount, 3U);
@@ -240,11 +242,11 @@ namespace M60::I2cTests
     TEST_F(StandaloneI2cDeviceDriverTest, RecoversBusAfterTimeoutAndLogs)
     {
         M90::UnitTests::TestLog log;
-        M60::I2c::I2cDeviceDriver loggedDriver{
-            0, 21, 22, 100'000, mockI2c, assertion, &log };
+        M60::I2c::I2cDeviceDriver loggedDriver{0,       21,        22,  100'000,
+                                               mockI2c, assertion, &log};
         EXPECT_TRUE(loggedDriver.Initialize());
         mockI2c.MasterWriteResult = ESP_ERR_TIMEOUT;
-        const uint8_t data[] = { 0x01 };
+        const uint8_t data[] = {0x01};
 
         EXPECT_FALSE(loggedDriver.Write(0x38, data, sizeof(data)));
         EXPECT_EQ(mockI2c.MasterWriteCallCount, 3U);
@@ -268,11 +270,12 @@ namespace M60::I2cTests
         EXPECT_FALSE(assertion.lastIsTrueCondition);
     }
 
-    TEST_F(StandaloneI2cDeviceDriverTest, RecoversBusAfterReadTimeoutAndLogsRecoveryFailure)
+    TEST_F(StandaloneI2cDeviceDriverTest,
+           RecoversBusAfterReadTimeoutAndLogsRecoveryFailure)
     {
         M90::UnitTests::TestLog log;
-        M60::I2c::I2cDeviceDriver loggedDriver{
-            0, 21, 22, 100'000, mockI2c, assertion, &log };
+        M60::I2c::I2cDeviceDriver loggedDriver{0,       21,        22,  100'000,
+                                               mockI2c, assertion, &log};
         EXPECT_TRUE(loggedDriver.Initialize());
         mockI2c.MasterReadResult = ESP_ERR_TIMEOUT;
         mockI2c.RecoverBusResult = ESP_FAIL;
@@ -289,18 +292,19 @@ namespace M60::I2cTests
     {
         EXPECT_TRUE(driver.Initialize());
         mockI2c.MasterWriteResult = ESP_FAIL;
-        const uint8_t data[] = { 0x01 };
+        const uint8_t data[] = {0x01};
 
         EXPECT_FALSE(driver.Write(0x38, data, sizeof(data)));
         EXPECT_EQ(mockI2c.MasterWriteCallCount, 3U);
         EXPECT_EQ(mockI2c.RecoverBusCallCount, 0U);
     }
 
-    TEST_F(StandaloneI2cDeviceDriverTest, RegisterFailureDeletesCommandLinkEachAttempt)
+    TEST_F(StandaloneI2cDeviceDriverTest,
+           RegisterFailureDeletesCommandLinkEachAttempt)
     {
         M90::UnitTests::TestLog log;
-        M60::I2c::I2cDeviceDriver loggedDriver{
-            0, 21, 22, 100'000, mockI2c, assertion, &log };
+        M60::I2c::I2cDeviceDriver loggedDriver{0,       21,        22,  100'000,
+                                               mockI2c, assertion, &log};
         EXPECT_TRUE(loggedDriver.Initialize());
         mockI2c.MasterCmdBeginResult = ESP_FAIL;
         uint8_t value = 0;
@@ -315,7 +319,7 @@ namespace M60::I2cTests
 
     TEST_F(StandaloneI2cDeviceDriverTest, NotInitializedTransfersReturnFalse)
     {
-        const uint8_t data[] = { 0x01 };
+        const uint8_t data[] = {0x01};
         uint8_t value = 0;
         uint8_t buffer[2] = {};
 

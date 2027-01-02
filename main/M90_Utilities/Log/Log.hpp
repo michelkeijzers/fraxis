@@ -4,8 +4,8 @@
 
 #pragma once
 
-#include "ILog.hpp"
 #include "../../M30_Messages/Types.hpp"
+#include "ILog.hpp"
 #include <array>
 #include <atomic>
 
@@ -83,10 +83,8 @@ namespace M90::Log
     private:
         static constexpr uint8_t BUFFER_SIZE = 255;
 
-        void OutputBuffer(
-            M30::Types::ETaskId taskId,
-            M30::Types::ELogLevel logLevel,
-            const char* text);
+        void OutputBuffer(M30::Types::ETaskId taskId,
+                          M30::Types::ELogLevel logLevel, const char *text);
 
         uint32_t _logLevels;
 
@@ -94,7 +92,6 @@ namespace M90::Log
         
         M00::Queues::DiagnosticsQueueWriter* _diagnosticsQueueWriter;
 
-        
         std::atomic<uint8_t> _indentation;
 
         M90::Time::ITimeUtilities& _timeUtilities;

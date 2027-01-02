@@ -101,8 +101,7 @@ namespace M00
         if (result != ESP_OK)
         {
             contextRef.GetUtilities().GetLog().Text(
-                M30::Types::ETaskId::System,
-                "NVS initialization failed",
+                M30::Types::ETaskId::System, "NVS initialization failed",
                 M30::Types::ELogLevel::Error);
             return false;
         }

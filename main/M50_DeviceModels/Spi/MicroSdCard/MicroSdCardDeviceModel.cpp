@@ -88,8 +88,7 @@ namespace M50::SpiService
         return _isMounted;
     }
 
-    void MicroSdCardDeviceModel::SetMounted(
-        bool mounted)
+    void MicroSdCardDeviceModel::SetMounted(bool mounted)
     {
         _isMounted = mounted;
     }

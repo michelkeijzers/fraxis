@@ -368,7 +368,8 @@ namespace M00::OrchestratorTests
                 return RecordRecovery;
             }
 
-            M00::WatchDog::RestartAction GetWatchDogRestartAction() const override
+            M00::WatchDog::RestartAction
+            GetWatchDogRestartAction() const override
             {
                 return RecordRestart;
             }
@@ -481,7 +482,7 @@ namespace M00::OrchestratorTests
         ASSERT_EQ(builder.log->exitNames.size(), exitsBefore + 1);
         EXPECT_EQ(builder.log->exitNames.back(), "Orchestrator::StartTasks()");
 
-        builder.timeUtilities->now = std::chrono::microseconds{ 5'500'001 };
+        builder.timeUtilities->now = std::chrono::microseconds{5'500'001};
         watchDog.CheckTimeouts();
         ASSERT_EQ(builder.uart->sentData.size(), 1U);
         std::string timeoutLine;
@@ -496,7 +497,7 @@ namespace M00::OrchestratorTests
         EXPECT_TRUE(restartedTasks.empty());
 
         builder.uart->sentData.clear();
-        builder.timeUtilities->now = std::chrono::microseconds{ 6'500'001 };
+        builder.timeUtilities->now = std::chrono::microseconds{6'500'001};
         watchDog.CheckTimeouts();
         ASSERT_EQ(recoveredTasks.size(), 1U);
         EXPECT_EQ(recoveredTasks[0], M30::Types::ETaskId::LedStripsTask);

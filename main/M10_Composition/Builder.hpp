@@ -119,7 +119,7 @@ namespace M10
 
         void RecoverTimedOutTask(M30::Types::ETaskId taskId);
 
-    private:
+      private:
         std::unique_ptr<Context> _context;
     };
 } // namespace M10

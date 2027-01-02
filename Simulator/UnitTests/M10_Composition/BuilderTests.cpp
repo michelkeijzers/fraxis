@@ -114,14 +114,13 @@ namespace M10::CompositionTests
                 message.info.key.data()].push_back(message.info.value.data());
         }
 
-        auto expectTask = [&facts](
-            M30::Types::ETaskId taskId,
-            const std::string& stackTotal,
-            const std::vector<std::string>& queues,
-            const std::string& priority = "3")
+        auto expectTask = [&facts](M30::Types::ETaskId taskId,
+                                   const std::string &stackTotal,
+                                   const std::vector<std::string> &queues,
+                                   const std::string &priority = "3")
         {
             const auto& task = facts[static_cast<int>(taskId)];
-            ASSERT_EQ(task.at("priority"), std::vector<std::string>{ priority });
+            ASSERT_EQ(task.at("priority"), std::vector<std::string>{priority});
             ASSERT_EQ(task.at("core"), std::vector<std::string>{ "1" });
             ASSERT_EQ(task.at("stackTotal"),
                 std::vector<std::string>{ stackTotal });
@@ -131,18 +130,13 @@ namespace M10::CompositionTests
         expectTask(
             M30::Types::ETaskId::ApplicationsTask, "16384",
             { "I2CI,25", "SPII,4" });
-        expectTask(
-            M30::Types::ETaskId::DiagnosticsTask, "8192", { "DIAG,64" },
-            "4");
-        expectTask(
-            M30::Types::ETaskId::I2cTask, "8192", { "I2CO,100" });
-        expectTask(
-            M30::Types::ETaskId::LedStripsTask, "8192", { "LED,1000" });
-        expectTask(
-            M30::Types::ETaskId::PassiveBuzzerTask, "8192", { "BUZ,10" });
-        expectTask(
-            M30::Types::ETaskId::SevenSegmentsDisplaysTask, "8192",
-            { "SEG,100" });
+        expectTask(M30::Types::ETaskId::DiagnosticsTask, "8192", {"DIAG,64"},
+                   "4");
+        expectTask(M30::Types::ETaskId::I2cTask, "8192", {"I2CO,100"});
+        expectTask(M30::Types::ETaskId::LedStripsTask, "8192", {"LED,1000"});
+        expectTask(M30::Types::ETaskId::PassiveBuzzerTask, "8192", {"BUZ,10"});
+        expectTask(M30::Types::ETaskId::SevenSegmentsDisplaysTask, "8192",
+                   {"SEG,100"});
         expectTask(
             M30::Types::ETaskId::SpiTask, "8192", { "SPIO,4" });
         EXPECT_EQ(infoCount, 29);

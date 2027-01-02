@@ -16,14 +16,10 @@ namespace M90::Log
 {
     static constexpr bool Log_ENABLED = true; // NOSONAR: needs to before the include
 
-    Log::Log(
-        M90::Time::ITimeUtilities& timeUtilities)
-    :
-        _logLevels(0xFFFFFFFF),
-        _diagnosticsQueue(nullptr),
-        _diagnosticsQueueWriter(nullptr),
-        _indentation(0),
-        _timeUtilities(timeUtilities)
+    Log::Log(M90::Time::ITimeUtilities &timeUtilities)
+        : _logLevels(0xFFFFFFFF), _diagnosticsQueue(nullptr),
+          _diagnosticsQueueWriter(nullptr), _indentation(0),
+          _timeUtilities(timeUtilities)
     {
         // No actions required.
     }
@@ -57,8 +53,8 @@ namespace M90::Log
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
                 buffer.data(), buffer.size(), "%*s>%s\n",
-                _indentation.load(std::memory_order_relaxed) * 2,
-                "", name.data());
+                _indentation.load(std::memory_order_relaxed) * 2, "",
+                name.data());
             OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
             _indentation.fetch_add(1u, std::memory_order_relaxed);
         }
@@ -75,8 +71,8 @@ namespace M90::Log
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
                 buffer.data(), buffer.size(), "%*s<%s\n",
-                _indentation.load(std::memory_order_relaxed) * 2,
-                "", name.data());
+                _indentation.load(std::memory_order_relaxed) * 2, "",
+                name.data());
             OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
@@ -90,9 +86,9 @@ namespace M90::Log
             std::array<char, BUFFER_SIZE> buffer{};
             // NOLINTNEXTLINE(modernize-use-std-format)
             snprintf( // NOSONAR S6494: std::format not usable on ESP32
-                buffer.data(), buffer.size(),
-                "%s: %*sPointer: %p\n", name.data(),
-                _indentation.load(std::memory_order_relaxed) * 2, "", pointer);
+                buffer.data(), buffer.size(), "%s: %*sPointer: %p\n",
+                name.data(), _indentation.load(std::memory_order_relaxed) * 2,
+                "", pointer);
             OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
@@ -183,7 +179,8 @@ namespace M90::Log
         {
             std::array<char, BUFFER_SIZE> buffer{};
             snprintf( // NOSONAR S6494 sprintf not on ESP32
-                buffer.data(), buffer.size(), "%s: %s\n", name.data(), value.data());
+                buffer.data(), buffer.size(), "%s: %s\n", name.data(),
+                value.data());
             OutputBuffer(taskId, M30::Types::ELogLevel::Debug, buffer.data());
         }
     }
@@ -202,10 +199,9 @@ namespace M90::Log
         }
     }
 
-    void Log::OutputBuffer(
-        [[maybe_unused]] M30::Types::ETaskId taskId,
-        [[maybe_unused]] M30::Types::ELogLevel logLevel,
-        [[maybe_unused]] const char* text)
+    void Log::OutputBuffer([[maybe_unused]] M30::Types::ETaskId taskId,
+                           [[maybe_unused]] M30::Types::ELogLevel logLevel,
+                           [[maybe_unused]] const char *text)
     {
         if (Log_ENABLED)
         {
@@ -214,8 +210,8 @@ namespace M90::Log
                 auto timeStamp =
                     std::chrono::duration_cast<std::chrono::milliseconds>(
                         _timeUtilities.GetCurrentTimeInUs());
-                _diagnosticsQueueWriter->SendLogEntry(
-                    taskId, timeStamp, logLevel, text);
+                _diagnosticsQueueWriter->SendLogEntry(taskId, timeStamp,
+                                                      logLevel, text);
             }
 
 #ifdef ESP_PLATFORM
@@ -223,7 +219,7 @@ namespace M90::Log
             // always write critical messages (for example, a boot-time assert).
             if ((text != nullptr) &&
                 ((_diagnosticsQueueWriter == nullptr) ||
-                    (logLevel == M30::Types::ELogLevel::Critical)))
+                 (logLevel == M30::Types::ELogLevel::Critical)))
             {
                 std::fputs(text, stdout);
                 std::fflush(stdout);

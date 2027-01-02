@@ -47,9 +47,9 @@
 
 namespace
 {
-    void RestartTimedOutTask(M30::Types::ETaskId taskId)
-    {
-        (void)taskId;
+void RestartTimedOutTask(M30::Types::ETaskId taskId)
+{
+    (void)taskId;
 #ifdef ESP_PLATFORM
         // Restart the device so a stuck task cannot block the system.
         esp_restart();
@@ -58,7 +58,7 @@ namespace
         // block it.
         std::abort();
 #endif
-    }
+}
 }
 
 namespace M80::RandomService
@@ -114,9 +114,7 @@ namespace M10
     M00::WatchDog::RecoveryAction Builder::GetWatchDogRecoveryAction()
     {
         return [this](M30::Types::ETaskId taskId)
-        {
-            RecoverTimedOutTask(taskId);
-        };
+        { RecoverTimedOutTask(taskId); };
     }
 
     M00::WatchDog::RestartAction Builder::GetWatchDogRestartAction() const
@@ -126,7 +124,7 @@ namespace M10
 
     void Builder::RecoverTimedOutTask(M30::Types::ETaskId taskId)
     {
-        M10::Context& context = GetContext();
+        M10::Context &context = GetContext();
         using enum M30::Types::ETaskId;
         switch (taskId)
         {
@@ -137,11 +135,12 @@ namespace M10
 
         case LedStripsTask:
             for (uint8_t panelIndex = 0u;
-                panelIndex < M00::DeviceSettings::NUMBER_OF_LED_PANELS;
-                ++panelIndex)
+                 panelIndex < M00::DeviceSettings::NUMBER_OF_LED_PANELS;
+                 ++panelIndex)
             {
                 (void)context.GetLedStripsContext()
-                    .GetWs2812Rmt(panelIndex).Initialize();
+                    .GetWs2812Rmt(panelIndex)
+                    .Initialize();
             }
             break;
 
@@ -199,14 +198,9 @@ namespace M10
         DiagnosticsTaskBuilder diagnosticsTaskBuilder;
         diagnosticsTaskBuilder.Build(
             GetContext().GetServices().GetRtos(),
-            GetContext().GetDiagnosticsContext(),
-            assert, 
-            log,
-            stringUtilities, 
-            timeUtilities,
-            GetContext().GetServices().GetUart(),
-            GetWatchDogRecoveryAction(),
-            GetWatchDogRestartAction());
+            GetContext().GetDiagnosticsContext(), assert, log, stringUtilities,
+            timeUtilities, GetContext().GetServices().GetUart(),
+            GetWatchDogRecoveryAction(), GetWatchDogRestartAction());
 
         I2cTaskBuilder i2cTaskBuilder;
         i2cTaskBuilder.Build(

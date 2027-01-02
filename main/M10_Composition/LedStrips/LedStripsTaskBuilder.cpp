@@ -59,11 +59,10 @@ namespace M10::LedStrips
                     panel.numberOfLeds, panel.maxCurrentConsumptionInMa,
                     assert, log, stringUtilities));
 
-            context.SetWs2812Rmt(
-                panelIndex,
-                std::make_unique<M60::Ws28xx::Ws2812Rmt>(
-                    assert, panel.dataPin, panel.rmtChannel, panel.numberOfLeds,
-                    rmtService, &log));
+            context.SetWs2812Rmt(panelIndex,
+                                 std::make_unique<M60::Ws28xx::Ws2812Rmt>(
+                                     assert, panel.dataPin, panel.rmtChannel,
+                                     panel.numberOfLeds, rmtService, &log));
 
             context.SetDeviceDriver(
                 panelIndex,

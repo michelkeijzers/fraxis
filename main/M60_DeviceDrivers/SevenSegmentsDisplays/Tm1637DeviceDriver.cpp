@@ -11,30 +11,23 @@
 
 namespace M60::SevenSegmentsDisplays
 {
-    Tm1637DeviceDriver::Tm1637DeviceDriver(
-        M50::IDeviceModel& deviceModel,
-        M50::SevenSegmentsDisplays::ITm1637DeviceModel& tm1637DeviceModel,
-        uint8_t dataPin,
-        uint8_t clockPin,
-        M80::GpioService::IGpioService& gpioService,
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Log::ILog* log)
-    :
-        DeviceDriver(deviceModel, assert, stringUtilities),
-        _tm1637DeviceModel(tm1637DeviceModel),
-        _dataPin(dataPin),
-        _clockPin(clockPin),
-        _gpioService(gpioService),
-        _log(log),
-        _available(false),
-        _errorLogged(false),
-        _writeFailed(false),
-        _retryCount(0)
-    {
-        assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(clockPin), "Clock pin");
-        assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(dataPin), "Data pin");
-    }
+Tm1637DeviceDriver::Tm1637DeviceDriver(
+    M50::IDeviceModel &deviceModel,
+    M50::SevenSegmentsDisplays::ITm1637DeviceModel &tm1637DeviceModel,
+    uint8_t dataPin, uint8_t clockPin,
+    M80::GpioService::IGpioService &gpioService, M90::Assert::IAssert &assert,
+    M90::String::IStringUtilities &stringUtilities, M90::Log::ILog *log)
+    : DeviceDriver(deviceModel, assert, stringUtilities),
+      _tm1637DeviceModel(tm1637DeviceModel), _dataPin(dataPin),
+      _clockPin(clockPin), _gpioService(gpioService), _log(log),
+      _available(false), _errorLogged(false), _writeFailed(false),
+      _retryCount(0)
+{
+    assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(clockPin),
+                      "Clock pin");
+    assert.IsEsp32Pin(M30::Types::ETaskId::I2cTask, uint8_t(dataPin),
+                      "Data pin");
+}
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Tm1637DeviceDriver::~Tm1637DeviceDriver() = default;
@@ -45,10 +38,8 @@ namespace M60::SevenSegmentsDisplays
         _retryCount = 0;
         if (!_errorLogged && (_log != nullptr))
         {
-            _log->Text(
-                M30::Types::ETaskId::I2cTask,
-                "TM1637 unavailable",
-                M30::Types::ELogLevel::Error);
+            _log->Text(M30::Types::ETaskId::I2cTask, "TM1637 unavailable",
+                       M30::Types::ELogLevel::Error);
             _errorLogged = true;
         }
     }
@@ -80,9 +71,7 @@ namespace M60::SevenSegmentsDisplays
         _retryCount = 0;
     }
 
-    void Tm1637DeviceDriver::SetPin(
-        uint8_t pin,
-        bool level)
+    void Tm1637DeviceDriver::SetPin(uint8_t pin, bool level)
     {
         if (!_writeFailed && (GetGpio().SetLevel(pin, level) != ESP_OK))
         {

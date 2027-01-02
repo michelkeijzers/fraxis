@@ -94,11 +94,11 @@ namespace M60::SpiTests
     {
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
-        M90::String::StringUtilities stringUtilities{ assertion };
+        M90::String::StringUtilities stringUtilities{assertion};
         TestSpi spi;
         spi.paramConfigResult = false;
         M60::SpiService::SpiDeviceDriver implementation{
-            1, 23, 19, 18, 10, 4'000'000, spi, assertion, &log };
+            1, 23, 19, 18, 10, 4'000'000, spi, assertion, &log};
 
         EXPECT_FALSE(implementation.Initialize());
         EXPECT_FALSE(implementation.IsInitialized());

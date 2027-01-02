@@ -22,7 +22,7 @@ namespace M80::GpioService
 
 namespace M90::Log
 {
-    class ILog;
+class ILog;
 }
 
 namespace M90::String
@@ -42,46 +42,41 @@ namespace M60::I2c
     class Mcp23017DeviceDriver : public DeviceDriver, public IMcp23017DeviceDriver
     {
     public:
-        Mcp23017DeviceDriver(
-            M50::IDeviceModel& deviceModel,
-            M50::I2c::IMcp23017DeviceModel& mcp23017DeviceModel,
-            I2c::II2cDeviceDriver& i2cDeviceDriver,
-            bool enableInterrupt,
-            uint8_t interruptPin,
-            M80::GpioService::IGpioService& gpioService,
-            M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities,
-            M90::Log::ILog* log = nullptr);
+      Mcp23017DeviceDriver(M50::IDeviceModel &deviceModel,
+                           M50::I2c::IMcp23017DeviceModel &mcp23017DeviceModel,
+                           I2c::II2cDeviceDriver &i2cDeviceDriver,
+                           bool enableInterrupt, uint8_t interruptPin,
+                           M80::GpioService::IGpioService &gpioService,
+                           M90::Assert::IAssert &assert,
+                           M90::String::IStringUtilities &stringUtilities,
+                           M90::Log::ILog *log = nullptr);
 
-        Mcp23017DeviceDriver(
-            const Mcp23017DeviceDriver&) = delete;
-        
-        Mcp23017DeviceDriver& operator=(
-            const Mcp23017DeviceDriver&) = delete;
-        
-        Mcp23017DeviceDriver(
-            Mcp23017DeviceDriver&&) = delete;
-        
-        Mcp23017DeviceDriver& operator=(
-            Mcp23017DeviceDriver&&) = delete;
+      Mcp23017DeviceDriver(const Mcp23017DeviceDriver &) = delete;
 
-        // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
-        ~Mcp23017DeviceDriver() override;
+      Mcp23017DeviceDriver &operator=(const Mcp23017DeviceDriver &) = delete;
 
-        II2cDeviceDriver& GetI2cDeviceDriver() override;
-        
-        void Initialize() override;
+      Mcp23017DeviceDriver(Mcp23017DeviceDriver &&) = delete;
 
-        [[nodiscard]] bool HasInterruptTriggered() const override;
-        
-        /// @remarks static method cannot be overridden.
-        static void SetInterruptTriggered();
-        
-        uint16_t ReadLastInterrupGpioStates() override;
+      Mcp23017DeviceDriver &operator=(Mcp23017DeviceDriver &&) = delete;
 
-        uint16_t ReadGpioStates() override;
+      // Do not make =default in .hpp file because of unique_ptr needing
+      // complete (sub) types.
+      ~Mcp23017DeviceDriver() override;
 
-        void WriteToDriver() override;
+      II2cDeviceDriver &GetI2cDeviceDriver() override;
+
+      void Initialize() override;
+
+      [[nodiscard]] bool HasInterruptTriggered() const override;
+
+      /// @remarks static method cannot be overridden.
+      static void SetInterruptTriggered();
+
+      uint16_t ReadLastInterrupGpioStates() override;
+
+      uint16_t ReadGpioStates() override;
+
+      void WriteToDriver() override;
 
     private:
 
@@ -90,16 +85,14 @@ namespace M60::I2c
         bool SendInputPinsMask();
 
         bool InitializeInterrupts();
-        
-        bool InitializeInterruptOnEsp(
-            uint8_t interruptPin);
-        
+
+        bool InitializeInterruptOnEsp(uint8_t interruptPin);
+
         bool InitializeInterruptOnMcp23017();
 
         [[nodiscard]] uint8_t GetI2cAddress();
 
-        bool WriteGpios(
-            uint16_t gpioStates);
+        bool WriteGpios(uint16_t gpioStates);
 
         void MarkUnavailable();
 
@@ -113,14 +106,14 @@ namespace M60::I2c
 
         uint8_t _interruptPin;
 
-        M90::Log::ILog* _log;
+        M90::Log::ILog *_log;
 
         uint16_t _lastGpioStates;
 
         bool _available;
 
-        bool _errorLogged;
+        bool _errorLogged{false};
 
-        uint8_t _retryCount;
+        uint8_t _retryCount{0};
     };
 }

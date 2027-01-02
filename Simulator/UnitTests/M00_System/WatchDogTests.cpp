@@ -30,10 +30,7 @@ namespace M00::WatchDogTests
             recoveredTasks.push_back(taskId);
         }
 
-        void RecordRestart(ETaskId taskId)
-        {
-            restartedTasks.push_back(taskId);
-        }
+        void RecordRestart(ETaskId taskId) { restartedTasks.push_back(taskId); }
 
         struct WatchDogFixture
         {
@@ -52,9 +49,8 @@ namespace M00::WatchDogTests
             explicit WatchDogFixture(
                 M00::WatchDog::RecoveryAction recoveryAction = nullptr,
                 M00::WatchDog::RestartAction restartAction = nullptr)
-                : watchDog(
-                    manager, writer, time, assertion,
-                    recoveryAction, restartAction)
+                : watchDog(manager, writer, time, assertion, recoveryAction,
+                           restartAction)
             {
             }
         };
@@ -143,7 +139,8 @@ namespace M00::WatchDogTests
         EXPECT_EQ(M00::WatchDog::APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US.count(), 1'000'000);
         EXPECT_EQ(M00::WatchDog::DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US.count(), 1'000'000);
         EXPECT_EQ(M00::WatchDog::I2C_TASK_HEARTBEAT_TIMEOUT_US.count(), 1'000'000);
-        EXPECT_EQ(M00::WatchDog::LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US.count(), 500'000);
+        EXPECT_EQ(M00::WatchDog::LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US.count(),
+                  500'000);
         EXPECT_EQ(M00::WatchDog::PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US.count(), 1'000'000);
         EXPECT_EQ(M00::WatchDog::SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US.count(),
             1'000'000);
@@ -154,11 +151,11 @@ namespace M00::WatchDogTests
     {
         WatchDogFixture fixture;
 
-        fixture.time.now = microseconds{ 500'000 };
+        fixture.time.now = microseconds{500'000};
         fixture.watchDog.CheckTimeouts();
         EXPECT_EQ(SentLogTexts(fixture.uart).size(), 0U);
 
-        fixture.time.now = microseconds{ 500'001 };
+        fixture.time.now = microseconds{500'001};
         fixture.watchDog.CheckTimeouts();
         const std::vector<std::string> texts = SentLogTexts(fixture.uart);
         ASSERT_EQ(texts.size(), 1U);
@@ -182,7 +179,7 @@ namespace M00::WatchDogTests
         EXPECT_EQ(SentLogTexts(fixture.uart), expectedMessages);
         EXPECT_EQ(fixture.assertion.isNotNullptrCalls, 7);
 
-        fixture.time.now = microseconds{ 1'000'002 };
+        fixture.time.now = microseconds{1'000'002};
         fixture.watchDog.CheckTimeouts();
         EXPECT_EQ(SentLogTexts(fixture.uart).size(), 7U);
     }
@@ -203,7 +200,7 @@ namespace M00::WatchDogTests
             fixture.time.now = microseconds{ 10'000'000 } + timeout.timeout;
             fixture.watchDog.CheckTimeouts();
             std::vector<std::string> targetTexts;
-            for (const std::string& text : SentLogTexts(fixture.uart))
+            for (const std::string &text : SentLogTexts(fixture.uart))
             {
                 if (text.rfind(timeout.message, 0) == 0u)
                 {
@@ -232,7 +229,7 @@ namespace M00::WatchDogTests
         fixture.time.now = microseconds{ 10'000'000 };
         fixture.watchDog.Reset();
 
-        fixture.time.now = microseconds{ 10'500'001 };
+        fixture.time.now = microseconds{10'500'001};
         fixture.watchDog.CheckTimeouts();
         std::vector<std::string> texts = SentLogTexts(fixture.uart);
         ASSERT_EQ(texts.size(), 1U);
@@ -261,7 +258,7 @@ namespace M00::WatchDogTests
     {
         recoveredTasks.clear();
         restartedTasks.clear();
-        WatchDogFixture fixture{ RecordRecovery, RecordRestart };
+        WatchDogFixture fixture{RecordRecovery, RecordRestart};
 
         fixture.time.now = microseconds{ 5'000'000 };
         fixture.watchDog.CheckTimeouts();
@@ -275,7 +272,7 @@ namespace M00::WatchDogTests
     {
         recoveredTasks.clear();
         restartedTasks.clear();
-        WatchDogFixture fixture{ RecordRecovery, RecordRestart };
+        WatchDogFixture fixture{RecordRecovery, RecordRestart};
         const std::vector<ETaskId> expected =
         {
             ETaskId::ApplicationsTask,
@@ -287,23 +284,23 @@ namespace M00::WatchDogTests
             ETaskId::SpiTask
         };
 
-        fixture.time.now = microseconds{ 5'000'000 };
+        fixture.time.now = microseconds{5'000'000};
         fixture.watchDog.CheckTimeouts();
         fixture.uart.sentData.clear();
 
-        fixture.time.now = microseconds{ 7'000'000 };
+        fixture.time.now = microseconds{7'000'000};
         fixture.watchDog.CheckTimeouts();
 
         const std::vector<std::string> texts = SentLogTexts(fixture.uart);
         ASSERT_EQ(texts.size(), 7U);
-        for (const std::string& text : texts)
+        for (const std::string &text : texts)
         {
             EXPECT_NE(text.find("recovery attempt"), std::string::npos);
         }
         EXPECT_EQ(recoveredTasks, expected);
         EXPECT_TRUE(restartedTasks.empty());
 
-        fixture.time.now = microseconds{ 9'000'000 };
+        fixture.time.now = microseconds{9'000'000};
         fixture.watchDog.CheckTimeouts();
         EXPECT_EQ(recoveredTasks, expected);
     }
@@ -312,50 +309,47 @@ namespace M00::WatchDogTests
     {
         recoveredTasks.clear();
         restartedTasks.clear();
-        WatchDogFixture fixture{ RecordRecovery, RecordRestart };
-        const std::vector<ETaskId> expected =
-        {
+        WatchDogFixture fixture{RecordRecovery, RecordRestart};
+        const std::vector<ETaskId> expected = {
             ETaskId::ApplicationsTask,
             ETaskId::DiagnosticsTask,
             ETaskId::I2cTask,
             ETaskId::LedStripsTask,
             ETaskId::PassiveBuzzerTask,
             ETaskId::SevenSegmentsDisplaysTask,
-            ETaskId::SpiTask
-        };
+            ETaskId::SpiTask};
 
         for (const microseconds now :
-            { microseconds{ 5'000'000 }, microseconds{ 7'000'000 } })
+             {microseconds{5'000'000}, microseconds{7'000'000}})
         {
             fixture.time.now = now;
             fixture.watchDog.CheckTimeouts();
         }
         fixture.uart.sentData.clear();
 
-        fixture.time.now = microseconds{ 9'000'000 };
+        fixture.time.now = microseconds{9'000'000};
         fixture.watchDog.CheckTimeouts();
 
         const std::vector<std::string> texts = SentLogTexts(fixture.uart);
         ASSERT_EQ(texts.size(), 7U);
         EXPECT_NE(texts[0].find("ApplicationsTask heartbeat timeout"),
-            std::string::npos);
-        EXPECT_NE(texts[0].find("restart after 3 misses"),
-            std::string::npos);
+                  std::string::npos);
+        EXPECT_NE(texts[0].find("restart after 3 misses"), std::string::npos);
         EXPECT_EQ(recoveredTasks, expected);
         EXPECT_EQ(restartedTasks, expected);
 
         fixture.watchDog.CheckTimeouts();
         EXPECT_EQ(restartedTasks, expected);
 
-        fixture.time.now = microseconds{ 10'000'000 };
-        fixture.watchDog.OnHeartBeat(
-            ETaskId::ApplicationsTask, fixture.time.now);
+        fixture.time.now = microseconds{10'000'000};
+        fixture.watchDog.OnHeartBeat(ETaskId::ApplicationsTask,
+                                     fixture.time.now);
         fixture.uart.sentData.clear();
-        fixture.time.now = microseconds{ 11'000'001 };
+        fixture.time.now = microseconds{11'000'001};
         fixture.watchDog.CheckTimeouts();
         ASSERT_FALSE(SentLogTexts(fixture.uart).empty());
         EXPECT_EQ(SentLogTexts(fixture.uart)[0],
-            "ApplicationsTask heartbeat timeout");
+                  "ApplicationsTask heartbeat timeout");
     }
 
     TEST(WatchDogTest, SendHeartBeatWritesCurrentTimeToDiagnosticsQueue)

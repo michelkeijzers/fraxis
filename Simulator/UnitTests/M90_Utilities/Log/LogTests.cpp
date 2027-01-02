@@ -158,11 +158,11 @@ namespace M90::LogTests
     TEST(LogSafetyTest, DoesNotUseMissingDiagnosticsWriter)
     {
         M90::Time::TimeUtilities timeUtilities;
-        M90::Log::Log log{ timeUtilities };
+        M90::Log::Log log{timeUtilities};
         log.Entry(M30::Types::ETaskId::System, "Work");
         log.Int(M30::Types::ETaskId::System, "Value", 42);
         log.Exit(M30::Types::ETaskId::System, "Work");
         log.Text(M30::Types::ETaskId::System, "before diagnostics",
-            M30::Types::ELogLevel::Critical);
+                 M30::Types::ELogLevel::Critical);
     }
 }

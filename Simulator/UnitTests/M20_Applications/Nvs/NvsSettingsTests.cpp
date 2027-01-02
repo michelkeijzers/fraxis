@@ -424,7 +424,7 @@ namespace M20::NvsTests
         EXPECT_EQ(log.lastText, "Failed to read last selected tag index.");
         EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
         EXPECT_EQ(settings.GetLedStripsBrightness(),
-            M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
+                  M00::DeviceSettings::NVS_LED_STRIPS_BRIGHTNESS_DEFAULT);
         EXPECT_EQ(settings.GetLastSelectedTagIndex(), 0);
     }
 
@@ -462,7 +462,8 @@ namespace M20::NvsTests
         nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 1;
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 0;
-        nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
+            0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 0;
         log.logLevels = 0;
         settings.SetLedStripsBrightness(50);
@@ -487,7 +488,8 @@ namespace M20::NvsTests
         nvs.uint8Values[NvsSettings::LCD_BACKLIGHT_KEY] = 1;
         nvs.uint16Values[NvsSettings::LAST_SELECTED_APPLICATION_INDEX_KEY] = 0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_VIEW_MODE_INDEX_KEY] = 0;
-        nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] = 0;
+        nvs.uint8Values[NvsSettings::LAST_SELECTED_APPLICATION_TYPE_INDEX_KEY] =
+            0;
         nvs.uint8Values[NvsSettings::LAST_SELECTED_TAG_INDEX_KEY] = 0;
         log.logLevels = 0;
         nvs.commitAndCloseError = ESP_FAIL;

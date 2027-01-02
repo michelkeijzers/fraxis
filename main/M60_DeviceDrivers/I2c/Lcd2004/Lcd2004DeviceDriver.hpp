@@ -18,7 +18,7 @@ namespace M81::RtosTask
 
 namespace M90::Log
 {
-    class ILog;
+class ILog;
 }
 
 namespace M60::I2c
@@ -36,13 +36,12 @@ namespace M60::I2c
         };
 
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
-        Lcd2004DeviceDriver(
-            M50::IDeviceModel& deviceModel,
-            M50::I2c::ILcd2004DeviceModel& _lcd2004DeviceModel,
-            II2cDeviceDriver& i2cDeviceDriver,
-            M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities,
-            M90::Log::ILog* log = nullptr);
+        Lcd2004DeviceDriver(M50::IDeviceModel &deviceModel,
+                            M50::I2c::ILcd2004DeviceModel &_lcd2004DeviceModel,
+                            II2cDeviceDriver &i2cDeviceDriver,
+                            M90::Assert::IAssert &assert,
+                            M90::String::IStringUtilities &stringUtilities,
+                            M90::Log::ILog *log = nullptr);
 
         Lcd2004DeviceDriver(
             const Lcd2004DeviceDriver&) = delete;
@@ -140,7 +139,7 @@ namespace M60::I2c
 
         uint8_t _retryCount;
 
-        M90::Log::ILog* _log;
+        M90::Log::ILog *_log;
 
         static std::array<std::array<uint8_t, 
             LCD2004_CUSTOM_CHARACTER_DATA_LENGTH>,

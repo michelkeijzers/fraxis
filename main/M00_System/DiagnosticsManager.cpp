@@ -275,8 +275,9 @@ namespace M00
         {
             const size_t chunkLength =
                 std::min(TEXT_CHUNK_SIZE, textLength - offset);
-            line.length = 0u;
+            line.length = 0U;
             AppendPrefix(line, 'U', taskId, timeStamp);
+            // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
             AppendSanitized(line, text + offset, chunkLength);
             SendLine(_uart, line);
             offset += chunkLength;

@@ -45,10 +45,14 @@ namespace M60::Ds3231Tests
         explicit TestI2cDeviceDriver(M80::I2cService::II2cService& i2c) : i2cService(i2c) {}
         M80::I2cService::II2cService& GetI2c() override { return i2cService; }
         bool Initialize() override { return true; }
-        bool Read(uint8_t, uint8_t*, size_t) override { return false; }
-        bool Write(uint8_t, const uint8_t*, size_t) override { return false; }
-        bool ReadRegister(uint8_t, uint8_t, uint8_t&) override { return false; }
-        bool ReadRegister(uint8_t address, uint8_t registerAddress, uint8_t* data, size_t length) override
+        bool Read(uint8_t, uint8_t *, size_t) override { return false; }
+        bool Write(uint8_t, const uint8_t *, size_t) override { return false; }
+        bool ReadRegister(uint8_t, uint8_t, uint8_t &) override
+        {
+            return false;
+        }
+        bool ReadRegister(uint8_t address, uint8_t registerAddress,
+                          uint8_t *data, size_t length) override
         {
             lastReadAddress = address;
             lastReadRegister = registerAddress;
@@ -73,7 +77,8 @@ namespace M60::Ds3231Tests
             return true;
         }
         bool WriteRegister(uint8_t, uint8_t, uint8_t) override { return false; }
-        bool WriteRegister(uint8_t address, uint8_t registerAddress, const uint8_t* data, size_t length) override
+        bool WriteRegister(uint8_t address, uint8_t registerAddress,
+                           const uint8_t *data, size_t length) override
         {
             lastWriteAddress = address;
             lastWriteRegister = registerAddress;
@@ -146,12 +151,12 @@ namespace M60::Ds3231Tests
     {
         M90::UnitTests::TestAssert assertion;
         M90::UnitTests::TestLog log;
-        M90::String::StringUtilities strings{ assertion };
+        M90::String::StringUtilities strings{assertion};
         MockI2cService i2cService;
-        TestI2cDeviceDriver i2cDriver{ i2cService };
-        M50::I2c::Ds3231DeviceModel model{ assertion, log, strings };
-        M60::I2c::Ds3231DeviceDriver driver{
-            0x68, model, model, i2cDriver, assertion, log, strings };
+        TestI2cDeviceDriver i2cDriver{i2cService};
+        M50::I2c::Ds3231DeviceModel model{assertion, log, strings};
+        M60::I2c::Ds3231DeviceDriver driver{0x68,      model, model,  i2cDriver,
+                                            assertion, log,   strings};
         driver.Initialize();
 
         const M30::Types::DateTimeStamp dateTime = driver.GetDateTime();

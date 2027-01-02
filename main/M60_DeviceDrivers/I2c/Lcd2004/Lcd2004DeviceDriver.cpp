@@ -43,29 +43,19 @@ namespace M60::I2c
         }
     };
 
-    Lcd2004DeviceDriver::Lcd2004DeviceDriver(
-        M50::IDeviceModel& deviceModel,
-        M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
-        I2c::II2cDeviceDriver& i2cDeviceDriver,
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Log::ILog* log)
-    : 
-        DeviceDriver(deviceModel, assert, stringUtilities),
-        _lcd2004DeviceModel(lcd2004DeviceModel),
-        _rtosTask(nullptr),
-        _i2cDeviceDriver(i2cDeviceDriver),
-        _displayEnabled(true),
-        _cursorEnabled(false),
-        _backlightEnabled(true),
-        _available(false),
-        _errorLogged(false),
-        _writeFailed(false),
-        _retryCount(0),
-        _log(log)
-    {
-        // No actions required.
-    }
+Lcd2004DeviceDriver::Lcd2004DeviceDriver(
+    M50::IDeviceModel &deviceModel,
+    M50::I2c::ILcd2004DeviceModel &lcd2004DeviceModel,
+    I2c::II2cDeviceDriver &i2cDeviceDriver, M90::Assert::IAssert &assert,
+    M90::String::IStringUtilities &stringUtilities, M90::Log::ILog *log)
+    : DeviceDriver(deviceModel, assert, stringUtilities),
+      _lcd2004DeviceModel(lcd2004DeviceModel), _rtosTask(nullptr),
+      _i2cDeviceDriver(i2cDeviceDriver), _displayEnabled(true),
+      _cursorEnabled(false), _backlightEnabled(true), _available(false),
+      _errorLogged(false), _writeFailed(false), _retryCount(0), _log(log)
+{
+    // No actions required.
+}
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Lcd2004DeviceDriver::~Lcd2004DeviceDriver() = default;
@@ -105,7 +95,7 @@ namespace M60::I2c
 
         WriteNibble(0x20, 0);
 
-        Command(0x28); // 4-bit, 4 lines
+        Command(0x28);        // 4-bit, 4 lines
         SendDisplayControl(); // display control from device model
         Command(0x06); // entry mode
         Command(0x01); // clear
@@ -129,10 +119,8 @@ namespace M60::I2c
         _retryCount = 0;
         if (!_errorLogged && (_log != nullptr))
         {
-            _log->Text(
-                M30::Types::ETaskId::I2cTask,
-                "LCD2004 unavailable",
-                M30::Types::ELogLevel::Error);
+            _log->Text(M30::Types::ETaskId::I2cTask, "LCD2004 unavailable",
+                       M30::Types::ELogLevel::Error);
             _errorLogged = true;
         }
     }
@@ -418,8 +406,8 @@ namespace M60::I2c
             nibble | backlight | (registerSelect ? LCD_RS : 0); // NOSONAR ESP32, keep uint8_t
         std::array<std::uint8_t, 3> buf =
         { data, static_cast<uint8_t>(data | LCD_ENABLE), data }; // NOSONAR S602, keep uint8_t
-        if (!GetI2cDeviceDriver().Write(
-                GetI2cAddress(), buf.data(), sizeof(buf)))
+        if (!GetI2cDeviceDriver().Write(GetI2cAddress(), buf.data(),
+                                        sizeof(buf)))
         {
             _writeFailed = true;
         }

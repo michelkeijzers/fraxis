@@ -55,7 +55,7 @@ namespace M00
     #endif // ASSERTS_ENABLED
 
         bool InitializeServices();
-    
+
         void InitializeTasks();
     };
 }
