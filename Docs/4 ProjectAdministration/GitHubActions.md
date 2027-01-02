@@ -212,7 +212,7 @@ Has two jobs.
 2. Set up JDK 17 (Temurin).
 3. Restore the cached Gradle folder (`~/.gradle/caches` and `~/.gradle/wrapper`).
    The cache key uses the hash of the Gradle build files and the wrapper properties.
-4. Restore the cached Android SDK packages: platform 34, build tools 34.0.0, NDK 26.1.10909125, CMake 3.22.1.
+4. Restore the cached Android SDK packages: platform 34, build tools 36.0.0, NDK 26.1.10909125, CMake 3.22.1.
    The cache key contains these versions. Make a new key when a version changes.
 5. Install Android SDK packages only when one of the package folders is missing.
    When the cache hit restores all packages, `sdkmanager` does not run.
