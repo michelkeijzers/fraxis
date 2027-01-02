@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       simulator_tests: ${{ steps.areas.outputs.simulator_tests }}
     steps:
@@ -31,7 +31,7 @@ jobs:
   simulator-tests:
     needs: changes
     if: needs.changes.outputs.simulator_tests == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
