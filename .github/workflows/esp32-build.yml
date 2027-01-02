@@ -60,3 +60,22 @@ jobs:
           source "$IDF_PATH/export.sh"
           idf.py set-target esp32s3
           idf.py build
+
+      - name: Print ESP32-S3 size report
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          idf.py size
+
+      - name: Create merged firmware image
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          idf.py merge-bin -o build/merged-binary.bin
+
+      - name: Upload ESP32-S3 firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: fraxis-esp32s3-firmware
+          path: build/merged-binary.bin
+          if-no-files-found: error

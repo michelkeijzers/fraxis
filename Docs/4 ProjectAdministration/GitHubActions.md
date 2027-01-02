@@ -151,8 +151,14 @@ The image has ccache installed and sets `IDF_CCACHE_ENABLE=1`, so the compiler c
 3. Source `$IDF_PATH/export.sh`.
 4. Run `idf.py set-target esp32s3`.
 5. Run `idf.py build`.
+6. Print the size report with `idf.py size`.
+   The report shows the image size and the DRAM and IRAM use, so growth is visible.
+7. Merge the bootloader, partition table and application into one file with
+   `idf.py merge-bin -o build/merged-binary.bin`.
+8. Upload `build/merged-binary.bin` as the artifact `fraxis-esp32s3-firmware`.
+   Flash this file at offset 0.
 
-This workflow only compiles. It does not upload a firmware file or run tests.
+This workflow does not run tests.
 
 ### 7. KiCad design rules (`kicad-design-rules.yml`)
 
@@ -354,7 +360,7 @@ All ten workflows have a clear purpose. None is empty or out of date.
 | 3 | Visual Studio project sync | Needed | Cheap. Keeps `.vcxproj` lists correct. |
 | 4 | Whitespace check | Useful | Cheap style check on changed files only. |
 | 5 | Diagnostics monitor build + test | Needed | Tests the serial diagnostics monitor tool. |
-| 6 | ESP32-S3 build | Needed | Main firmware compile check. |
+| 6 | ESP32-S3 build | Needed | Main firmware compile check. Prints the size report and uploads the merged firmware image. |
 | 7 | KiCad design rules | Needed | Correctly limited to hardware changes. Uses the KiCad 10 container image, with a local build as fallback. |
 | 8 | Android build | Needed | Builds the APK and publishes releases from `main`. |
 | 9 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
