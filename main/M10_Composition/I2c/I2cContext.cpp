@@ -58,7 +58,7 @@ namespace M10::I2c
 
     void I2cContext::Initialize()
     {
-        GetI2cDeviceDriver().Initialize();
+        (void)GetI2cDeviceDriver().Initialize();
 
         GetDs3231BaseDeviceModel().Initialize();
         _ds3231DeviceDriver->Initialize();

@@ -9,6 +9,7 @@
 #include "../../../M60_DeviceDrivers/I2c/I2cDeviceDriver.hpp"
 #include "../../../M81_RtosServices/RtosTask/IRtosTask.hpp"
 #include "../../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../../M90_Utilities/Log/ILog.hpp"
 #include <array>
 
 namespace M60::I2c
@@ -42,23 +43,19 @@ namespace M60::I2c
         }
     };
 
-    Lcd2004DeviceDriver::Lcd2004DeviceDriver(
-        M50::IDeviceModel& deviceModel,
-        M50::I2c::ILcd2004DeviceModel& lcd2004DeviceModel,
-        I2c::II2cDeviceDriver& i2cDeviceDriver,
-        M90::Assert::IAssert& assert,
-        M90::String::IStringUtilities& stringUtilities)
-    : 
-        DeviceDriver(deviceModel, assert, stringUtilities),
-        _lcd2004DeviceModel(lcd2004DeviceModel),
-        _rtosTask(nullptr),
-        _i2cDeviceDriver(i2cDeviceDriver),
-        _displayEnabled(true),
-        _cursorEnabled(false),
-        _backlightEnabled(true)
-    {
-        // No actions required.
-    }
+Lcd2004DeviceDriver::Lcd2004DeviceDriver(
+    M50::IDeviceModel &deviceModel,
+    M50::I2c::ILcd2004DeviceModel &lcd2004DeviceModel,
+    I2c::II2cDeviceDriver &i2cDeviceDriver, M90::Assert::IAssert &assert,
+    M90::String::IStringUtilities &stringUtilities, M90::Log::ILog *log)
+    : DeviceDriver(deviceModel, assert, stringUtilities),
+      _lcd2004DeviceModel(lcd2004DeviceModel), _rtosTask(nullptr),
+      _i2cDeviceDriver(i2cDeviceDriver), _displayEnabled(true),
+      _cursorEnabled(false), _backlightEnabled(true), _available(false),
+      _errorLogged(false), _writeFailed(false), _retryCount(0), _log(log)
+{
+    // No actions required.
+}
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     Lcd2004DeviceDriver::~Lcd2004DeviceDriver() = default;
@@ -87,8 +84,9 @@ namespace M60::I2c
         _displayEnabled = _lcd2004DeviceModel.IsDisplayEnabled();
         _cursorEnabled = _lcd2004DeviceModel.IsCursorEnabled();
         _backlightEnabled = _lcd2004DeviceModel.IsBacklightEnabled();
+        _writeFailed = false;
 
-        // 4‑bit init sequence
+        // 4-bit init sequence
         WriteNibble(0x30, 0);
         GetRtosTask().DelayTask(5);
 
@@ -97,13 +95,34 @@ namespace M60::I2c
 
         WriteNibble(0x20, 0);
 
-        Command(0x28); // 4‑bit, 4 lines
+        Command(0x28);        // 4-bit, 4 lines
         SendDisplayControl(); // display control from device model
         Command(0x06); // entry mode
         Command(0x01); // clear
         GetRtosTask().DelayTask(2);
 
+        if (_writeFailed)
+        {
+            MarkUnavailable();
+            return;
+        }
+
         MarkInitialized();
+        _available = true;
+        _errorLogged = false;
+        _retryCount = 0;
+    }
+
+    void Lcd2004DeviceDriver::MarkUnavailable()
+    {
+        _available = false;
+        _retryCount = 0;
+        if (!_errorLogged && (_log != nullptr))
+        {
+            _log->Text(M30::Types::ETaskId::I2cTask, "LCD2004 unavailable",
+                       M30::Types::ELogLevel::Error);
+            _errorLogged = true;
+        }
     }
 
     uint8_t Lcd2004DeviceDriver::GetI2cAddress() const
@@ -113,12 +132,28 @@ namespace M60::I2c
 
     void Lcd2004DeviceDriver::Update()
     {
-        GetAssert().IsTrue(M30::Types::ETaskId::I2cTask, IsInitialized());
+        constexpr uint8_t RETRY_UPDATE_INTERVAL = 10;
+        if (!_available || !IsInitialized())
+        {
+            if (++_retryCount >= RETRY_UPDATE_INTERVAL)
+            {
+                _retryCount = 0;
+                Initialize();
+            }
+            return;
+        }
+
+        _writeFailed = false;
 
         if (_lcd2004DeviceModel.IsClearScreenDirty())
         {
             Command(0x01);
             GetRtosTask().DelayTask(2);
+            if (_writeFailed)
+            {
+                MarkUnavailable();
+                return;
+            }
             _lcd2004DeviceModel.ClearClearScreenDirty();
         }
 
@@ -126,6 +161,11 @@ namespace M60::I2c
         {
             Command(0x02);
             GetRtosTask().DelayTask(2);
+            if (_writeFailed)
+            {
+                MarkUnavailable();
+                return;
+            }
             _lcd2004DeviceModel.ClearReturnHomeDirty();
         }
 
@@ -143,6 +183,11 @@ namespace M60::I2c
         if (displayControlDirty)
         {
             SendDisplayControl();
+            if (_writeFailed)
+            {
+                MarkUnavailable();
+                return;
+            }
             if (_lcd2004DeviceModel.IsDisplayEnabledDirty())
             {
                 _lcd2004DeviceModel.ClearDisplayEnabledDirty();
@@ -157,10 +202,19 @@ namespace M60::I2c
         {
             _backlightEnabled = _lcd2004DeviceModel.IsBacklightEnabled();
             SendBacklight();
+            if (_writeFailed)
+            {
+                MarkUnavailable();
+                return;
+            }
             _lcd2004DeviceModel.ClearBacklightEnabledDirty();
         }
 
         bool displayDataChanged = UpdateCustomCharacters();
+        if (!_available)
+        {
+            return;
+        }
 
         int8_t dirtyLineIndex = _lcd2004DeviceModel.GetDirtyLineNumber();
         if (dirtyLineIndex != -1)
@@ -175,6 +229,11 @@ namespace M60::I2c
                 SendFullLine(unsignedDirtyLineIndex);
             }
 
+            if (_writeFailed)
+            {
+                MarkUnavailable();
+                return;
+            }
             _lcd2004DeviceModel.UpdateLine(unsignedDirtyLineIndex);
             displayDataChanged = true;
         }
@@ -184,6 +243,11 @@ namespace M60::I2c
             SetCursor(
                 _lcd2004DeviceModel.GetCursorRow(),
                 _lcd2004DeviceModel.GetCursorColumn());
+            if (_writeFailed)
+            {
+                MarkUnavailable();
+                return;
+            }
             if (_lcd2004DeviceModel.IsCursorPositionDirty())
             {
                 _lcd2004DeviceModel.ClearCursorPositionDirty();
@@ -208,7 +272,10 @@ namespace M60::I2c
     void Lcd2004DeviceDriver::SendBacklight()
     {
         const uint8_t data = _backlightEnabled ? LCD_BACKLIGHT : 0U;
-        GetI2cDeviceDriver().Write(GetI2cAddress(), &data, sizeof(data));
+        if (!GetI2cDeviceDriver().Write(GetI2cAddress(), &data, sizeof(data)))
+        {
+            _writeFailed = true;
+        }
     }
 
     bool Lcd2004DeviceDriver::UpdateCustomCharacters()
@@ -219,6 +286,11 @@ namespace M60::I2c
             if (_lcd2004DeviceModel.IsCharacterDirty(slotIndex))
             {
                 UpdateCustomCharacter(slotIndex);
+                if (_writeFailed)
+                {
+                    MarkUnavailable();
+                    return updated;
+                }
                 _lcd2004DeviceModel.ClearCharacterDirty(slotIndex);
                 updated = true;
             }
@@ -286,7 +358,7 @@ namespace M60::I2c
 
     void Lcd2004DeviceDriver::PrintChar(char characterToPrint)
     {
-        Data(characterToPrint);
+        Data(static_cast<uint8_t>(characterToPrint));
     }
 
     void Lcd2004DeviceDriver::PrintLine(
@@ -324,12 +396,21 @@ namespace M60::I2c
         uint8_t nibble,
         uint8_t registerSelect)
     {
+        if (_writeFailed)
+        {
+            return;
+        }
+
         const uint8_t backlight = _backlightEnabled ? LCD_BACKLIGHT : 0U;
         uint8_t data =
             nibble | backlight | (registerSelect ? LCD_RS : 0); // NOSONAR ESP32, keep uint8_t
         std::array<std::uint8_t, 3> buf =
         { data, static_cast<uint8_t>(data | LCD_ENABLE), data }; // NOSONAR S602, keep uint8_t
-        GetI2cDeviceDriver().Write(GetI2cAddress(), buf.data(), sizeof(buf));
+        if (!GetI2cDeviceDriver().Write(GetI2cAddress(), buf.data(),
+                                        sizeof(buf)))
+        {
+            _writeFailed = true;
+        }
     }
 
     void Lcd2004DeviceDriver::WriteByte(

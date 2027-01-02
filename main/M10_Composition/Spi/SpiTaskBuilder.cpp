@@ -57,7 +57,7 @@ namespace M10::Spi
                 DeviceSettings::SPI_PORT, DeviceSettings::SPI_MOSI_PIN,
                 DeviceSettings::SPI_MISO_PIN, DeviceSettings::SPI_SCLK_PIN,
                 DeviceSettings::SPI_CS_PIN, DeviceSettings::SPI_FREQUENCY,
-                spiService, assert));
+                spiService, assert, &log));
 
         context.SetDeviceModel(
             std::make_unique<M50::SpiService::MicroSdCardDeviceModel>(

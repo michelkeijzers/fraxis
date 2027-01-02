@@ -32,87 +32,44 @@ namespace M20
     using M20::Queues::SpiOutputQueueWriter;
 
     ApplicationsTask::ApplicationsTask(
-        M20::ApplicationsManager& applicationsManager,
-        M30::I2c::I2cInputQueue& i2cInputQueue,
-        M30::I2c::I2cOutputQueue& i2cOutputQueue,
-        M30::LedStrips::LedStripsQueue& ledStripsQueue,
-        M30::PassiveBuzzer::PassiveBuzzerQueue& passiveBuzzerQueue,
-        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue& sevenSegmentsDisplaysQueue,
-        M30::Spi::SpiInputQueue& spiInputQueue,
-        M30::Spi::SpiOutputQueue& spiOutputQueue,
-        M80::NvsService::INvsService& nvsService,
-        M00::WatchDog& watchDog,
-        M90::Assert::IAssert& assert,
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities)
-    : 
-        Task(
-            assert, 
-            log), 
-        _assert(assert),
-        _watchDog(watchDog),
-        _applicationsManager(applicationsManager),
-        _i2cInputQueue(i2cInputQueue),
-        _i2cInputQueueReader(
-            assert, 
-            log, 
-            stringUtilities, 
-            i2cInputQueue,
-            _applicationsManager,
-            timeUtilities),
-        _i2cOutputQueue(i2cOutputQueue),
-        _i2cOutputQueueWriter(
-            assert, 
-            log, 
-            stringUtilities, 
-            i2cOutputQueue),
-        _passiveBuzzerQueue(
-            passiveBuzzerQueue),
-        _passiveBuzzerQueueWriter(
-            assert, 
-            log, 
-            stringUtilities,
-            passiveBuzzerQueue, 
-            _applicationsManager),
-        _sevenSegmentsDisplaysQueue(
-            sevenSegmentsDisplaysQueue),
-        _sevenSegmentsDisplaysQueueWriter(
-            assert, 
-            log, 
-            stringUtilities,
-            sevenSegmentsDisplaysQueue),
-        _spiInputQueue(
-            spiInputQueue),
-        _spiOutputQueue(spiOutputQueue),
-        _spiOutputQueueWriter(
-            assert, 
-            log, 
-            stringUtilities, 
-            spiOutputQueue),
-        _highscoresRepository(_spiOutputQueueWriter),
-        _spiInputQueueReader(
-            assert,
-            log,
-            stringUtilities,
-            spiInputQueue,
-            _highscoresRepository),
-        _ledStripsQueue(
-            ledStripsQueue),
-        _ledStripsQueueWriter(
-            assert, 
-            log, 
-            stringUtilities,
-            ledStripsQueue),
-        _queueWriters(
-            _i2cOutputQueueWriter, 
-            _ledStripsQueueWriter,
-            _passiveBuzzerQueueWriter,
-            _sevenSegmentsDisplaysQueueWriter,
-            _spiOutputQueueWriter),
-        _nvsApplicationsInfo(
-            nvsService, 
-            assert)
+        M20::ApplicationsManager &applicationsManager,
+        M30::I2c::I2cInputQueue &i2cInputQueue,
+        M30::I2c::I2cOutputQueue &i2cOutputQueue,
+        M30::LedStrips::LedStripsQueue &ledStripsQueue,
+        M30::PassiveBuzzer::PassiveBuzzerQueue &passiveBuzzerQueue,
+        M30::SevenSegmentsDisplays::SevenSegmentsDisplaysQueue
+            &sevenSegmentsDisplaysQueue,
+        M30::Spi::SpiInputQueue &spiInputQueue,
+        M30::Spi::SpiOutputQueue &spiOutputQueue,
+        M80::NvsService::INvsService &nvsService, M00::WatchDog &watchDog,
+        M90::Assert::IAssert &assert, M90::Log::ILog &log,
+        M90::String::IStringUtilities &stringUtilities,
+        M90::Time::ITimeUtilities &timeUtilities)
+        : Task(assert, log), _assert(assert), _watchDog(watchDog),
+          _applicationsManager(applicationsManager),
+          _i2cInputQueue(i2cInputQueue),
+          _i2cInputQueueReader(assert, log, stringUtilities, i2cInputQueue,
+                               _applicationsManager, timeUtilities),
+          _i2cOutputQueue(i2cOutputQueue),
+          _i2cOutputQueueWriter(assert, log, stringUtilities, i2cOutputQueue),
+          _passiveBuzzerQueue(passiveBuzzerQueue),
+          _passiveBuzzerQueueWriter(assert, log, stringUtilities,
+                                    passiveBuzzerQueue, _applicationsManager),
+          _sevenSegmentsDisplaysQueue(sevenSegmentsDisplaysQueue),
+          _sevenSegmentsDisplaysQueueWriter(assert, log, stringUtilities,
+                                            sevenSegmentsDisplaysQueue),
+          _spiInputQueue(spiInputQueue), _spiOutputQueue(spiOutputQueue),
+          _spiOutputQueueWriter(assert, log, stringUtilities, spiOutputQueue),
+          _highscoresRepository(_spiOutputQueueWriter),
+          _spiInputQueueReader(assert, log, stringUtilities, spiInputQueue,
+                               _highscoresRepository),
+          _ledStripsQueue(ledStripsQueue),
+          _ledStripsQueueWriter(assert, log, stringUtilities, ledStripsQueue),
+          _queueWriters(_i2cOutputQueueWriter, _ledStripsQueueWriter,
+                        _passiveBuzzerQueueWriter,
+                        _sevenSegmentsDisplaysQueueWriter,
+                        _spiOutputQueueWriter),
+          _nvsApplicationsInfo(nvsService, assert, &log)
     {
         _applicationsManager.SetQueueWriters(_queueWriters); // TODO: HANDLE BETTER
         _applicationsManager.SetNvsApplicationsInfo(_nvsApplicationsInfo); // TODO: HANDLE BETTER

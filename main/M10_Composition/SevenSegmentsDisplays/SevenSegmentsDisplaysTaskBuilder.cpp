@@ -67,13 +67,13 @@ namespace M10::SevenSegmentsDisplays
                     context.GetDeviceModel(tm1637Id), assert, log));
 
             context.SetDeviceDriver(
-                tm1637Id, std::make_unique<
-                              M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
-                              context.GetDeviceModel(tm1637Id),
-                              context.GetTm1637DeviceModel(tm1637Id),
-                              GetDataPin(assert, tm1637Id),
-                              GetClockPin(assert, tm1637Id), gpioService,
-                              assert, stringUtilities));
+                tm1637Id,
+                std::make_unique<
+                    M60::SevenSegmentsDisplays::Tm1637DeviceDriver>(
+                    context.GetDeviceModel(tm1637Id),
+                    context.GetTm1637DeviceModel(tm1637Id),
+                    GetDataPin(assert, tm1637Id), GetClockPin(assert, tm1637Id),
+                    gpioService, assert, stringUtilities, &log));
         }
 
         context.SetQueueReader(
@@ -98,7 +98,7 @@ namespace M10::SevenSegmentsDisplays
         M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Seven Segments Displays Task";
-        constexpr uint16_t TASK_STACK_SIZE = 4096;
+        constexpr uint16_t TASK_STACK_SIZE = 8192;
         constexpr uint8_t TASK_PRIORITY = 3;
         constexpr uint8_t TASK_CORE = 1;
 

@@ -14,11 +14,10 @@ namespace M60::Ws28xx
     public:
         virtual ~IWs2812Rmt() = default;
 
-        virtual void Initialize() = 0;
+        virtual bool Initialize() = 0;
 
-        virtual void Transmit(
-            const uint8_t* grb_data) = 0;
+        virtual bool Transmit(const uint8_t *grb_data) = 0;
 
-        virtual void WaitUntilDone() = 0;
+        virtual bool WaitUntilDone() = 0;
     };
 }

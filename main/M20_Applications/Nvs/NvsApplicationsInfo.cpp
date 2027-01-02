@@ -7,6 +7,7 @@
 #include "../../M27_Menu/MenuApplication.hpp"
 #include "../../M80_Services/NvsService/INvsService.hpp"
 #include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../M90_Utilities/Log/ILog.hpp"
 #include "../ApplicationsManager.hpp"
 
 namespace M20::Nvs
@@ -20,19 +21,23 @@ namespace M20::Nvs
     const std::string NvsApplicationsInfo::LAST_START_TIMES_KEY = "last_start_tims";
 
     NvsApplicationsInfo::NvsApplicationsInfo(
-        M80::NvsService::INvsService& nvsService, M90::Assert::IAssert& assert)
-    :
-        _nvsService(nvsService), 
-        _assert(assert), 
-        _favorites(),
-        _numberOfTimesStarted(), 
-        _lastStartTimes(), 
-        _favoritesDirty(false),
-        _numberOfTimesStartedDirty(false), 
-        _lastStartTimesDirty(false),
-        _defaultsWritten(false)
+        M80::NvsService::INvsService &nvsService, M90::Assert::IAssert &assert,
+        M90::Log::ILog *log)
+        : _nvsService(nvsService), _assert(assert), _log(log), _favorites(),
+          _numberOfTimesStarted(), _lastStartTimes(), _favoritesDirty(false),
+          _numberOfTimesStartedDirty(false), _lastStartTimesDirty(false),
+          _defaultsWritten(false)
     {
-        // No functioality required.
+        // No functionality required.
+    }
+
+    void NvsApplicationsInfo::LogError(const char *message)
+    {
+        if (_log != nullptr)
+        {
+            _log->Text(M30::Types::ETaskId::System, message,
+                       M30::Types::ELogLevel::Error);
+        }
     }
 
     void NvsApplicationsInfo::Read()
@@ -44,15 +49,14 @@ namespace M20::Nvs
         ReadLastStartTimes();
         if (_defaultsWritten)
         {
-            _assert.Equals(
-                M30::Types::ETaskId::System,
-                _nvsService.CommitAndClose(),
-                ESP_OK,
-                "Failed to commit ApplicationsInfo defaults.");
+            if (_nvsService.CommitAndClose() != ESP_OK)
+            {
+                LogError("Failed to commit ApplicationsInfo defaults.");
+            }
         }
-        else
+        else if (_nvsService.Close() != ESP_OK)
         {
-            _nvsService.Close();
+            LogError("Failed to close ApplicationsInfo.");
         }
     }
 
@@ -60,88 +64,92 @@ namespace M20::Nvs
     /// values.
     void NvsApplicationsInfo::ReadFavorites()
     {
-        if (size_t size = sizeof(_favorites);
-            (_nvsService.ReadBlob(
-                FAVORITES_KEY,
-                reinterpret_cast<uint8_t *>(_favorites.data()), size) == ESP_OK) &&
-            (size == sizeof(_favorites))) // NOSONAR: std::byte
+        size_t size = sizeof(_favorites);
+        const esp_err_t result = _nvsService.ReadBlob(
+            FAVORITES_KEY, reinterpret_cast<uint8_t *>(_favorites.data()),
+            size);
+        if ((result == ESP_OK) && (size == sizeof(_favorites)))
         {
-            // No action needed.
-        }
-        else
-        {
-            _assert.Equals(
-                M30::Types::ETaskId::System,
-                _nvsService.WriteBlob(
-                    FAVORITES_KEY,
-                    reinterpret_cast<uint8_t *>(_favorites.data()),
-                    sizeof(_favorites)), // NOSONAR: std::byte
-                ESP_OK, 
-                "Failed to write favorites.");
-            _defaultsWritten = true;
+            _favoritesDirty = false;
+            return;
         }
 
-        _favoritesDirty = false;
+        if (result != ESP_ERR_NVS_NOT_FOUND)
+        {
+            LogError("Failed to read favorites.");
+        }
+        _favorites.fill(false);
+        _favoritesDirty =
+            _nvsService.WriteBlob(
+                FAVORITES_KEY, reinterpret_cast<uint8_t *>(_favorites.data()),
+                sizeof(_favorites)) != ESP_OK;
+        if (_favoritesDirty)
+        {
+            LogError("Failed to write favorites.");
+        }
+        _defaultsWritten = true;
     }
 
     /// @brief Reads the number of times the application has been started. If
     /// there is a size mismatch, write all values.
     void NvsApplicationsInfo::ReadNumberOfTimesStarted()
     {
-        if (size_t size = sizeof(_numberOfTimesStarted);
-            (_nvsService.ReadBlob(
-                NUMBER_OF_TIMES_STARTED_KEY,
-                reinterpret_cast<uint8_t *>(
-                    _numberOfTimesStarted.data()), // NOSONAR: std::byte
-                size) == ESP_OK) &&
-            (size == sizeof(_numberOfTimesStarted)))
+        size_t size = sizeof(_numberOfTimesStarted);
+        const esp_err_t result = _nvsService.ReadBlob(
+            NUMBER_OF_TIMES_STARTED_KEY,
+            reinterpret_cast<uint8_t *>(_numberOfTimesStarted.data()), size);
+        if ((result == ESP_OK) && (size == sizeof(_numberOfTimesStarted)))
         {
-            // No action needed.
-        }
-        else
-        {
-            _assert.Equals(
-                M30::Types::ETaskId::System,
-                _nvsService.WriteBlob(
-                    NUMBER_OF_TIMES_STARTED_KEY,
-                    reinterpret_cast<uint8_t *>(
-                        _numberOfTimesStarted.data()), // NOSONAR: std::byte
-                    sizeof(_numberOfTimesStarted)),
-                ESP_OK, 
-                "Failed to write NumberOfTimesStarted.");
-            _defaultsWritten = true;
+            _numberOfTimesStartedDirty = false;
+            return;
         }
 
-        _numberOfTimesStartedDirty = false;
+        if (result != ESP_ERR_NVS_NOT_FOUND)
+        {
+            LogError("Failed to read NumberOfTimesStarted.");
+        }
+        _numberOfTimesStarted.fill(0);
+        _numberOfTimesStartedDirty =
+            _nvsService.WriteBlob(
+                NUMBER_OF_TIMES_STARTED_KEY,
+                reinterpret_cast<uint8_t *>(_numberOfTimesStarted.data()),
+                sizeof(_numberOfTimesStarted)) != ESP_OK;
+        if (_numberOfTimesStartedDirty)
+        {
+            LogError("Failed to write NumberOfTimesStarted.");
+        }
+        _defaultsWritten = true;
     }
 
     /// @brief Reads the last start times of the applications. If there is a
     /// size mismatch, write all values.
     void NvsApplicationsInfo::ReadLastStartTimes()
     {
-        if (size_t size = sizeof(_lastStartTimes);
-            (_nvsService.ReadBlob(
-                LAST_START_TIMES_KEY,
-                reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size) == ESP_OK) &&
-            (size == sizeof(_lastStartTimes))) // NOSONAR S9545: std::byte
+        size_t size = sizeof(_lastStartTimes);
+        const esp_err_t result = _nvsService.ReadBlob(
+            LAST_START_TIMES_KEY,
+            reinterpret_cast<uint8_t *>(_lastStartTimes.data()), size);
+        if ((result == ESP_OK) && (size == sizeof(_lastStartTimes)))
         {
-            // No action needed.
-        }
-        else
-        {
-            _assert.Equals(
-                M30::Types::ETaskId::System,
-                _nvsService.WriteBlob(
-                    LAST_START_TIMES_KEY,
-                    reinterpret_cast<uint8_t *>(
-                        _lastStartTimes.data()),
-                    sizeof(_lastStartTimes)), // NOSONAR S9545: std::byte
-                ESP_OK, 
-                "Failed to write LastStartTimes.");
-            _defaultsWritten = true;
+            _lastStartTimesDirty = false;
+            return;
         }
 
-        _lastStartTimesDirty = false;
+        if (result != ESP_ERR_NVS_NOT_FOUND)
+        {
+            LogError("Failed to read LastStartTimes.");
+        }
+        _lastStartTimes.fill(0);
+        _lastStartTimesDirty =
+            _nvsService.WriteBlob(
+                LAST_START_TIMES_KEY,
+                reinterpret_cast<uint8_t *>(_lastStartTimes.data()),
+                sizeof(_lastStartTimes)) != ESP_OK;
+        if (_lastStartTimesDirty)
+        {
+            LogError("Failed to write LastStartTimes.");
+        }
+        _defaultsWritten = true;
     }
 
     bool NvsApplicationsInfo::GetFavorite(
@@ -150,8 +158,8 @@ namespace M20::Nvs
         _assert.IsTrue(M30::Types::ETaskId::System,
             applicationIndex < ApplicationsInfo::NUMBER_OF_APPLICATIONS,
             "applicationIndex not in range");
-        
-        return _favorites[applicationIndex]; // NOSONAR S6385: overflowing indes
+
+        return _favorites[applicationIndex]; // NOSONAR S6385: overflowing index
     }
 
     void NvsApplicationsInfo::SetFavorite(
@@ -234,24 +242,24 @@ namespace M20::Nvs
         SyncNumberOfTimesStarted();
         SyncLastStartTimes();
 
-        _assert.Equals(
-            M30::Types::ETaskId::System,
-            _nvsService.CommitAndClose(), 
-            ESP_OK,
-            "Failed to commit ApplicationsInfo.");
+        if (_nvsService.CommitAndClose() != ESP_OK)
+        {
+            LogError("Failed to commit ApplicationsInfo.");
+        }
     }
 
     void NvsApplicationsInfo::SyncFavorites()
     {
         if (_favoritesDirty)
         {
-            _assert.Equals(
-                M30::Types::ETaskId::System,
-                _nvsService.WriteBlob(
+            if (_nvsService.WriteBlob(
                     FAVORITES_KEY,
-                    reinterpret_cast<uint8_t *>(_favorites.data()), // NOSONAR S6022: std::byte
-                    sizeof(_favorites)),
-                ESP_OK, "Failed to sync favorites.");
+                    reinterpret_cast<uint8_t *>(_favorites.data()),
+                    sizeof(_favorites)) != ESP_OK)
+            {
+                LogError("Failed to sync favorites.");
+                return;
+            }
             _favoritesDirty = false;
         }
     }
@@ -260,15 +268,14 @@ namespace M20::Nvs
     {
         if (_numberOfTimesStartedDirty)
         {
-            _assert.Equals(
-                M30::Types::ETaskId::System,
-                _nvsService.WriteBlob(
+            if (_nvsService.WriteBlob(
                     NUMBER_OF_TIMES_STARTED_KEY,
-                    reinterpret_cast<uint8_t *>( // NOSONAR S6022: std::byte
-                        _numberOfTimesStarted.data()),
-                    sizeof(_numberOfTimesStarted)),
-                ESP_OK,
-                "Failed to sync NumberOfTimesStarted.");
+                    reinterpret_cast<uint8_t *>(_numberOfTimesStarted.data()),
+                    sizeof(_numberOfTimesStarted)) != ESP_OK)
+            {
+                LogError("Failed to sync NumberOfTimesStarted.");
+                return;
+            }
             _numberOfTimesStartedDirty = false;
         }
     }
@@ -277,14 +284,14 @@ namespace M20::Nvs
     {
         if (_lastStartTimesDirty)
         {
-            _assert.Equals(
-                M30::Types::ETaskId::System,
-                _nvsService.WriteBlob(
+            if (_nvsService.WriteBlob(
                     LAST_START_TIMES_KEY,
-                    reinterpret_cast<uint8_t *>(_lastStartTimes.data()), // NOSONAR: std::byte
-                    sizeof(_lastStartTimes)),
-                ESP_OK, 
-                "Failed to sync LastStartTimes.");
+                    reinterpret_cast<uint8_t *>(_lastStartTimes.data()),
+                    sizeof(_lastStartTimes)) != ESP_OK)
+            {
+                LogError("Failed to sync LastStartTimes.");
+                return;
+            }
             _lastStartTimesDirty = false;
         }
     }

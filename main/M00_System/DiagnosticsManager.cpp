@@ -261,24 +261,25 @@ namespace M00
         const size_t textLength = TextLength(text, MAX_TEXT_LENGTH);
         const size_t firstLength = std::min(TEXT_CHUNK_SIZE, textLength);
 
-        Line firstLine{};
-        AppendPrefix(firstLine, 'T', taskId, timeStamp);
-        AppendChar(firstLine, GetLevelLetter(logLevel));
-        AppendChar(firstLine, '|');
-        AppendUnsigned(firstLine, static_cast<uint64_t>(textLength));
-        AppendChar(firstLine, '|');
-        AppendSanitized(firstLine, text, firstLength);
-        SendLine(_uart, firstLine);
+        Line line{};
+        AppendPrefix(line, 'T', taskId, timeStamp);
+        AppendChar(line, GetLevelLetter(logLevel));
+        AppendChar(line, '|');
+        AppendUnsigned(line, static_cast<uint64_t>(textLength));
+        AppendChar(line, '|');
+        AppendSanitized(line, text, firstLength);
+        SendLine(_uart, line);
 
         size_t offset = firstLength;
         while (offset < textLength)
         {
             const size_t chunkLength =
                 std::min(TEXT_CHUNK_SIZE, textLength - offset);
-            Line continuation{};
-            AppendPrefix(continuation, 'U', taskId, timeStamp);
-            AppendSanitized(continuation, text + offset, chunkLength);
-            SendLine(_uart, continuation);
+            line.length = 0U;
+            AppendPrefix(line, 'U', taskId, timeStamp);
+            // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+            AppendSanitized(line, text + offset, chunkLength);
+            SendLine(_uart, line);
             offset += chunkLength;
         }
     }

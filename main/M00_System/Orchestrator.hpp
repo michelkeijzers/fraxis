@@ -54,8 +54,8 @@ namespace M00
             M90::Assert::IAssert& assert) const;
     #endif // ASSERTS_ENABLED
 
-        void InitializeServices();
-    
+        bool InitializeServices();
+
         void InitializeTasks();
     };
 }

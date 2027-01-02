@@ -143,88 +143,91 @@ namespace M20::Nvs
         void Sync();
 
     private:
-        void ReadNvsVersion();
+      void LogError(const char *message);
 
-        void ReadLogLevels();
+      void ReadNvsVersion();
 
-        void Read7SegmentsBrightness();
+      void ReadLogLevels();
 
-        void ReadLedStripsBrightness();
+      void Read7SegmentsBrightness();
 
-        void ReadBuzzerVolume();
+      void ReadLedStripsBrightness();
 
-        void ReadSoundEnabled();
+      void ReadBuzzerVolume();
 
-        void ReadLcdBacklightEnabled();
+      void ReadSoundEnabled();
 
-        void ReadApplicationSettings();
+      void ReadLcdBacklightEnabled();
 
-        void ReadLastSelectedApplicationIndex();
+      void ReadApplicationSettings();
 
-        void ReadLastSelectedViewModeIndex();
+      void ReadLastSelectedApplicationIndex();
 
-        void ReadLastSelectedApplicationTypeIndex();
+      void ReadLastSelectedViewModeIndex();
 
-        void ReadLastSelectedTagIndex();
+      void ReadLastSelectedApplicationTypeIndex();
 
-        void SyncLogLevelsToNvs();
+      void ReadLastSelectedTagIndex();
 
-        void Sync7SegmentsBrightnessToNvs();
+      void SyncLogLevelsToNvs();
 
-        void SyncLedStripsBrightnessToNvs();
+      void Sync7SegmentsBrightnessToNvs();
 
-        void SyncBuzzerVolumeToNvs();
+      void SyncLedStripsBrightnessToNvs();
 
-        void SyncSoundEnabledToNvs();
+      void SyncBuzzerVolumeToNvs();
 
-        void SyncLcdBacklightEnabledToNvs();
+      void SyncSoundEnabledToNvs();
 
-        void SyncApplicationSettingsToNvs();
+      void SyncLcdBacklightEnabledToNvs();
 
-        void SyncLastSelectedApplicationIndexToNvs();
+      void SyncApplicationSettingsToNvs();
 
-        void SyncLastSelectedViewModeIndexToNvs();
+      void SyncLastSelectedApplicationIndexToNvs();
 
-        void SyncLastSelectedApplicationTypeIndexToNvs();
+      void SyncLastSelectedViewModeIndexToNvs();
 
-        void SyncLastSelectedTagIndexToNvs();
+      void SyncLastSelectedApplicationTypeIndexToNvs();
 
-        M80::NvsService::INvsService& _nvsService;
+      void SyncLastSelectedTagIndexToNvs();
 
-        M90::Assert::IAssert& _assert;
+      M80::NvsService::INvsService &_nvsService;
 
-        M90::Log::ILog& _log;
+      M90::Assert::IAssert &_assert;
 
-        M20::Queues::I2cOutputQueueWriter& _i2cOutputQueueWriter;
+      M90::Log::ILog &_log;
 
-        M20::Queues::LedStripsQueueWriter& _ledStripsQueueWriter;
+      M20::Queues::I2cOutputQueueWriter &_i2cOutputQueueWriter;
 
-        M20::Queues::SevenSegmentsDisplaysQueueWriter& _sevenSegmentsDisplaysQueueWriter;
+      M20::Queues::LedStripsQueueWriter &_ledStripsQueueWriter;
 
-        M27::MenuApplication *GetMenuApplication();
+      M20::Queues::SevenSegmentsDisplaysQueueWriter
+          &_sevenSegmentsDisplaysQueueWriter;
 
-        uint8_t _nvsVersion;
+      M27::MenuApplication *GetMenuApplication();
 
-        uint32_t _logLevels;
+      uint8_t _nvsVersion;
 
-        uint8_t _sevenSegmentsBrightness;
+      uint32_t _logLevels;
 
-        uint8_t _ledStripsBrightness;
+      uint8_t _sevenSegmentsBrightness;
 
-        uint8_t _buzzerVolume;
+      uint8_t _ledStripsBrightness;
 
-        bool _soundEnabled;
+      uint8_t _buzzerVolume;
 
-        bool _lcdBacklightEnabled;
+      bool _soundEnabled;
 
-        uint16_t _lastSelectedApplicationIndex;
+      bool _lcdBacklightEnabled;
 
-        uint8_t _lastSelectedViewModeIndex;
+      uint16_t _lastSelectedApplicationIndex;
 
-        uint8_t _lastSelectedApplicationTypeIndex;
+      uint8_t _lastSelectedViewModeIndex;
 
-        uint8_t _lastSelectedTagIndex;
+      uint8_t _lastSelectedApplicationTypeIndex;
 
-        bool _defaultsWritten;
+      uint8_t _lastSelectedTagIndex;
+
+      bool _defaultsWritten;
     };
 } // namespace M20::Nvs

@@ -5,11 +5,13 @@
 
 #pragma once
 
+#include "../M30_Messages/Diagnostics/DiagnosticsQueue.hpp"
 #include "../M30_Messages/Types.hpp"
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
-#include <chrono>
+#include <functional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -44,35 +46,44 @@ namespace M00
     class WatchDog
     {
     public:
-        using RecoveryAction = void (*)(M30::Types::ETaskId);
+      using RecoveryAction = std::function<void(M30::Types::ETaskId)>;
 
-        const static std::chrono::microseconds APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US;
-    
-        const static std::chrono::microseconds DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US;
+      using RestartAction = std::function<void(M30::Types::ETaskId)>;
 
-        const static std::chrono::microseconds I2C_TASK_HEARTBEAT_TIMEOUT_US;
+      static constexpr uint8_t RESTART_AFTER_MISSES = 3;
 
-        const static std::chrono::microseconds LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US;
+      const static std::chrono::microseconds
+          APPLICATIONS_TASK_HEARTBEAT_TIMEOUT_US;
 
-        const static std::chrono::microseconds PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US;
+      const static std::chrono::microseconds
+          DIAGNOSTICS_TASK_HEARTBEAT_TIMEOUT_US;
 
-        const static std::chrono::microseconds SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US;
+      const static std::chrono::microseconds I2C_TASK_HEARTBEAT_TIMEOUT_US;
 
-        const static std::chrono::microseconds SPI_TASK_HEARTBEAT_TIMEOUT_US;
+      const static std::chrono::microseconds
+          LED_STRIPS_TASK_HEARTBEAT_TIMEOUT_US;
 
-        const static std::chrono::microseconds STACK_DATA_INTERVAL_US;
+      const static std::chrono::microseconds
+          PASSIVE_BUZZER_TASK_HEARTBEAT_TIMEOUT_US;
 
-        const static std::chrono::microseconds QUEUE_DATA_INTERVAL_US;
+      const static std::chrono::microseconds
+          SEVEN_SEGMENTS_DISPLAYS_TASK_HEARTBEAT_TIMEOUT_US;
 
-        const static std::chrono::microseconds APPLICATION_DATA_INTERVAL_US;
+      const static std::chrono::microseconds SPI_TASK_HEARTBEAT_TIMEOUT_US;
 
-        struct QueueData
-        {
-            const char* queueName;
-            uint16_t filled;
-            uint16_t capacity;
-            uint32_t dropped;
-        };
+      const static std::chrono::microseconds STACK_DATA_INTERVAL_US;
+
+      const static std::chrono::microseconds QUEUE_DATA_INTERVAL_US;
+
+      const static std::chrono::microseconds APPLICATION_DATA_INTERVAL_US;
+
+      struct QueueData
+      {
+          const char *queueName;
+          uint16_t filled;
+          uint16_t capacity;
+          uint32_t dropped;
+      };
 
         struct TaskQueueInfo
         {
@@ -80,12 +91,12 @@ namespace M00
             uint16_t capacity;
         };
 
-        WatchDog(
-            DiagnosticsManager& diagnosticsManager,
-            M00::Queues::DiagnosticsQueueWriter& diagnosticsQueueWriter,
-            M90::Time::ITimeUtilities& timeUtilities,
-            M90::Assert::IAssert& assert,
-            RecoveryAction recoveryAction = nullptr);
+        WatchDog(DiagnosticsManager &diagnosticsManager,
+                 M00::Queues::DiagnosticsQueueWriter &diagnosticsQueueWriter,
+                 M90::Time::ITimeUtilities &timeUtilities,
+                 M90::Assert::IAssert &assert,
+                 RecoveryAction recoveryAction = nullptr,
+                 RestartAction restartAction = nullptr);
 
         WatchDog(
             const WatchDog&) = delete;
@@ -161,10 +172,9 @@ namespace M00
             std::array<RegisteredTaskQueue, MAX_TASK_QUEUE_COUNT> queues{};
         };
 
-        void ReportTimeout(
-            M30::Types::ETaskId taskId,
-            std::chrono::microseconds currentTime,
-            const char* message);
+        void ReportTimeout(M30::Types::ETaskId taskId,
+                           std::chrono::microseconds currentTime,
+                           uint8_t missCount, const char *message);
 
         DiagnosticsManager& _diagnosticsManager;   
 
@@ -175,6 +185,8 @@ namespace M00
         M90::Assert::IAssert& _assert;
 
         RecoveryAction _recoveryAction;
+
+        RestartAction _restartAction;
 
         std::chrono::microseconds _lastApplicationsTaskHeartBeatTimeStamp;
     
@@ -198,7 +210,9 @@ namespace M00
             static_cast<std::size_t>(M30::Types::ETaskId::I2sTask) + 1u>
             _lastQueueDataTimeStamps;
 
-        std::string _lastApplicationName;
+        std::array<char,
+                   M30::Diagnostics::DiagnosticsQueue::MAX_APP_NAME_LENGTH>
+            _lastApplicationName{};
 
         M30::Types::EApplicationState _lastApplicationState;
 
@@ -206,21 +220,12 @@ namespace M00
 
         std::chrono::microseconds _lastApplicationDataTimeStamp;
 
-        bool _hasApplicationData;
+        bool _hasApplicationData{false};
 
-        bool _applicationsTaskTimeoutReported;
+        std::array<uint8_t, MAX_TASK_INFO_COUNT> _consecutiveMissCounts{};
 
-        bool _diagnosticsTaskTimeoutReported;
-
-        bool _i2cTaskTimeoutReported;
-
-        bool _ledStripsTaskTimeoutReported;
-
-        bool _passiveBuzzerTaskTimeoutReported;
-
-        bool _sevenSegmentsDisplaysTaskTimeoutReported;
-
-        bool _spiTaskTimeoutReported;
+        std::array<std::chrono::microseconds, MAX_TASK_INFO_COUNT>
+            _lastTimeoutTimeStamps{};
 
         std::array<RegisteredTaskInfo, MAX_TASK_INFO_COUNT> _registeredTaskInfos{};
 

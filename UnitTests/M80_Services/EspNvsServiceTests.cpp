@@ -90,6 +90,8 @@ namespace
         uint32_t nextHandle = 1;
         esp_err_t nextOpenError = ESP_OK;
         esp_err_t nextCommitError = ESP_OK;
+        esp_err_t nextWriteError = ESP_OK;
+        esp_err_t nextReadError = ESP_OK;
         int closeCalls = 0;
         int commitCalls = 0;
         int getStrNullBufferCalls = 0;
@@ -118,6 +120,10 @@ namespace
         {
             return ESP_ERR_NVS_READ_ONLY;
         }
+        if (Fake().nextWriteError != ESP_OK)
+        {
+            return Fake().nextWriteError;
+        }
         const uint8_t* bytes = static_cast<const uint8_t*>(value);
         Fake().data[info->partition][info->nameSpace][key].bytes.assign(
             bytes, bytes + length);
@@ -134,6 +140,10 @@ namespace
         if (info == nullptr)
         {
             return ESP_ERR_NVS_INVALID_HANDLE;
+        }
+        if (Fake().nextReadError != ESP_OK)
+        {
+            return Fake().nextReadError;
         }
         const Entry* entry = Fake().Find(*info, key);
         if (entry == nullptr)
@@ -543,5 +553,28 @@ namespace
 
         CHECK_EQ(api.EraseKey("key"), ESP_ERR_NVS_PART_NOT_FOUND);
         CHECK_EQ(Fake().handles.size(), 0U);
+    }
+
+    TEST(EspNvsService, WriteAndReadFailuresAreReturned)
+    {
+        Fake().Reset();
+        ut::MockAssert assertMock;
+        M80::NvsService::EspNvsService service(assertMock);
+        M80::NvsService::INvsService &api = service;
+        api.SetNamespace("settings");
+
+        Fake().nextWriteError = ESP_FAIL;
+        CHECK_EQ(api.WriteUint8("key", 1), ESP_FAIL);
+
+        Fake().nextWriteError = ESP_OK;
+        CHECK_EQ(api.WriteUint8("key", 1), ESP_OK);
+
+        uint8_t value = 0;
+        Fake().nextReadError = ESP_FAIL;
+        CHECK_EQ(api.ReadUint8("key", value), ESP_FAIL);
+
+        Fake().nextReadError = ESP_OK;
+        CHECK_EQ(api.ReadUint8("key", value), ESP_OK);
+        CHECK_EQ(value, 1);
     }
 }

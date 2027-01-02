@@ -154,6 +154,11 @@ namespace M20::UnitTests
             std::string_view key,
             std::string& value) override
         {
+            if (readError != ESP_OK)
+            {
+                value.clear();
+                return readError;
+            }
             const auto it = stringValues.find(std::string(key));
             if (it == stringValues.end())
             {
@@ -169,6 +174,10 @@ namespace M20::UnitTests
             std::string_view value) override
         {
             ++writeStringCalls;
+            if (writeError != ESP_OK)
+            {
+                return writeError;
+            }
             stringValues[std::string(key)] = std::string(value);
             return ESP_OK;
         }
@@ -177,6 +186,10 @@ namespace M20::UnitTests
             std::string_view key,
             uint8_t& value) override
         {
+            if (readError != ESP_OK)
+            {
+                return readError;
+            }
             const auto it = uint8Values.find(std::string(key));
             if (it == uint8Values.end())
             {
@@ -191,6 +204,10 @@ namespace M20::UnitTests
             uint8_t value) override
         {
             ++writeUint8Calls;
+            if (writeError != ESP_OK)
+            {
+                return writeError;
+            }
             uint8Values[std::string(key)] = value;
             return ESP_OK;
         }
@@ -199,6 +216,10 @@ namespace M20::UnitTests
             std::string_view key,
             uint16_t& value) override
         {
+            if (readError != ESP_OK)
+            {
+                return readError;
+            }
             const auto it = uint16Values.find(std::string(key));
             if (it == uint16Values.end())
             {
@@ -213,6 +234,10 @@ namespace M20::UnitTests
             uint16_t value) override
         {
             ++writeUint16Calls;
+            if (writeError != ESP_OK)
+            {
+                return writeError;
+            }
             uint16Values[std::string(key)] = value;
             return ESP_OK;
         }
@@ -221,6 +246,10 @@ namespace M20::UnitTests
             std::string_view key,
             uint32_t& value) override
         {
+            if (readError != ESP_OK)
+            {
+                return readError;
+            }
             const auto it = uint32Values.find(std::string(key));
             if (it == uint32Values.end())
             {
@@ -235,6 +264,10 @@ namespace M20::UnitTests
             uint32_t value) override
         {
             ++writeUint32Calls;
+            if (writeError != ESP_OK)
+            {
+                return writeError;
+            }
             uint32Values[std::string(key)] = value;
             return ESP_OK;
         }
@@ -245,6 +278,10 @@ namespace M20::UnitTests
             size_t& length) override
         {
             ++readBlobCalls;
+            if (readError != ESP_OK)
+            {
+                return readError;
+            }
             const auto it = blobValues.find(std::string(key));
             if (it == blobValues.end())
             {
@@ -269,6 +306,10 @@ namespace M20::UnitTests
             ++writeBlobCalls;
             writtenBlobKeys.push_back(std::string(key));
             writtenBlobLengths.push_back(length);
+            if (writeError != ESP_OK)
+            {
+                return writeError;
+            }
             return ESP_OK;
         }
 
@@ -301,7 +342,7 @@ namespace M20::UnitTests
         esp_err_t CommitAndClose() override
         {
             ++commitAndCloseCalls;
-            return ESP_OK;
+            return commitAndCloseError;
         }
 
         template <typename T, size_t N>
@@ -332,6 +373,9 @@ namespace M20::UnitTests
         int writeBlobCalls = 0;
         int closeCalls = 0;
         int commitAndCloseCalls = 0;
+        esp_err_t readError = ESP_OK;
+        esp_err_t writeError = ESP_OK;
+        esp_err_t commitAndCloseError = ESP_OK;
     };
 
     /// @brief Returns an ApplicationsManager reference for constructors that

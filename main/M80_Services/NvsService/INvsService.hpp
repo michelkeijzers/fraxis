@@ -6,6 +6,7 @@
 
 #ifdef ESP_PLATFORM
 #include "esp_err.h"
+#include "nvs.h"
 #else
 #include  "../WindowsEspErr.hpp"
 #endif

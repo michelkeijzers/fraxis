@@ -50,7 +50,7 @@ namespace M10::I2c
         context.SetI2cDeviceDriver(std::make_unique<M60::I2c::I2cDeviceDriver>(
             DeviceSettings::I2C_PORT, DeviceSettings::PIN_I2C_SDA,
             DeviceSettings::PIN_I2C_SCL, DeviceSettings::I2C_FREQUENCY,
-            i2cService, assert));
+            i2cService, assert, &log));
 
         std::unique_ptr<M81::RtosQueue::RtosQueue> rtosInputQueue =
             rtosService.CreateQueue(
@@ -111,14 +111,14 @@ namespace M10::I2c
             std::make_unique<M60::I2c::Lcd2004DeviceDriver>(
                 context.GetLcd2004BaseDeviceModel(),
                 context.GetLcd2004DeviceModel(), context.GetI2cDeviceDriver(),
-                assert, stringUtilities));
+                assert, stringUtilities, &log));
 
         context.SetMcp23017DeviceDriver(
             std::make_unique<M60::I2c::Mcp23017DeviceDriver>(
                 context.GetMcp23017BaseDeviceModel(),
                 context.GetMcp23017DeviceModel(), context.GetI2cDeviceDriver(),
                 true, DeviceSettings::PIN_MCP23017_INTERRUPT, gpioService,
-                assert, stringUtilities));
+                assert, stringUtilities, &log));
 
         context.SetDateTimeDomainModel(
             std::make_unique<M40::I2c::DateTimeDomainModel>(
@@ -201,7 +201,7 @@ namespace M10::I2c
         M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "I2C Task";
-        constexpr uint16_t TASK_STACK_SIZE = 4096;
+        constexpr uint16_t TASK_STACK_SIZE = 8192;
         constexpr uint8_t TASK_PRIORITY = 3;
         constexpr uint8_t TASK_CORE = 1;
 

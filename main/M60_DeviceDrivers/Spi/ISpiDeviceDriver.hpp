@@ -21,6 +21,8 @@ namespace M60::SpiService
 
         virtual M80::SpiService::ISpiService& GetSpi() = 0;
 
-        virtual void Initialize() = 0;
+        virtual bool Initialize() = 0;
+
+        [[nodiscard]] virtual bool IsInitialized() const = 0;
     };
 }

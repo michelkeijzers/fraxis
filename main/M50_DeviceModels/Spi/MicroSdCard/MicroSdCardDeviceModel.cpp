@@ -88,23 +88,15 @@ namespace M50::SpiService
         return _isMounted;
     }
 
+    void MicroSdCardDeviceModel::SetMounted(bool mounted)
+    {
+        _isMounted = mounted;
+    }
+
     bool MicroSdCardDeviceModel::MountCard()
     {
 #ifdef ESP_PLATFORM
-        spi_bus_config_t busConfig{};
-        busConfig.mosi_io_num = _mosiPin;
-        busConfig.miso_io_num = _misoPin;
-        busConfig.sclk_io_num = _sclkPin;
-        busConfig.quadwp_io_num = -1;
-        busConfig.quadhd_io_num = -1;
-        busConfig.max_transfer_sz = 4000;
-
-        // The SD-SPI driver is the owner of the SPI bus for the card.
-        const esp_err_t busResult = spi_bus_initialize(
-            static_cast<spi_host_device_t>(_spiPort), &busConfig, SPI_DMA_CH_AUTO);
-        // The bus may already be initialized; the mount result decides below.
-        (void)busResult;
-
+        // The SPI device driver owns the SPI bus.
         sdmmc_host_t host = SDSPI_HOST_DEFAULT();
         host.slot = static_cast<int>(_spiPort);
         if (_frequency > 0U)

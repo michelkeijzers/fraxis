@@ -5,7 +5,6 @@
 
 #pragma once
 
-#include "../../M90_Utilities/Initializable/Initializable.hpp"
 #include "ISpiDeviceDriver.hpp"
 #include "../DeviceDriver.hpp"
 #include <cstdint>
@@ -15,61 +14,67 @@ namespace M90::Assert
     class IAssert;
 }
 
+namespace M90::Log
+{
+class ILog;
+}
+
 namespace M60::SpiService
 {
     /// @brief SPI device driver.
     /// @remark This class not inheriting from DeviceDriver because it does not have a device model.
-    class SpiDeviceDriver : public ISpiDeviceDriver, public M90::Initializable::Initializable
-    {
-    public:
-        // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
-        SpiDeviceDriver(
-            uint8_t port,
-            uint8_t mosiPin,
-            uint8_t misoPin,
-            uint8_t sclkPin,
-            uint8_t csPin,
-            uint32_t frequency,
-            M80::SpiService::ISpiService& spiService,
-            M90::Assert::IAssert& assert);
+class SpiDeviceDriver : public ISpiDeviceDriver
+{
+  public:
+    // Do not make =default in .hpp file because of unique_ptr needing complete
+    // (sub) types.
+    SpiDeviceDriver(uint8_t port, uint8_t mosiPin, uint8_t misoPin,
+                    uint8_t sclkPin, uint8_t csPin, uint32_t frequency,
+                    M80::SpiService::ISpiService &spiService,
+                    M90::Assert::IAssert &assert,
+                    M90::Log::ILog *log = nullptr);
 
-        SpiDeviceDriver(
-            const SpiDeviceDriver&) = delete;
-        
-        SpiDeviceDriver& operator=(
-            const SpiDeviceDriver&) = delete;
-        
-        SpiDeviceDriver(
-            SpiDeviceDriver&&) = delete;
-        
-        SpiDeviceDriver& operator=(
-            SpiDeviceDriver&&) = delete;
+    SpiDeviceDriver(const SpiDeviceDriver &) = delete;
 
-        // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
-        ~SpiDeviceDriver() override;
+    SpiDeviceDriver &operator=(const SpiDeviceDriver &) = delete;
 
-        M80::SpiService::ISpiService& GetSpi() override;
-        
-        void Initialize() override;
+    SpiDeviceDriver(SpiDeviceDriver &&) = delete;
 
-    private:
-        void AssertValidPort(
-            uint8_t port);
+    SpiDeviceDriver &operator=(SpiDeviceDriver &&) = delete;
 
-        uint8_t _port;
-        
-        uint8_t _mosiPin;
-        
-        uint8_t _misoPin;
-        
-        uint8_t _sclkPin;
-        
-        uint8_t _csPin;
-        
-        uint32_t _frequency;
+    // Do not make =default in .hpp file because of unique_ptr needing complete
+    // (sub) types.
+    ~SpiDeviceDriver() override;
 
-        M80::SpiService::ISpiService& _spiService;
+    M80::SpiService::ISpiService &GetSpi() override;
 
-        M90::Assert::IAssert& _assert;
-    };
+    bool Initialize() override;
+
+    [[nodiscard]] bool IsInitialized() const override;
+
+  private:
+    void AssertValidPort(uint8_t port);
+
+    uint8_t _port;
+
+    uint8_t _mosiPin;
+
+    uint8_t _misoPin;
+
+    uint8_t _sclkPin;
+
+    uint8_t _csPin;
+
+    uint32_t _frequency;
+
+    M80::SpiService::ISpiService &_spiService;
+
+    M90::Assert::IAssert &_assert;
+
+    M90::Log::ILog *_log;
+
+    bool _errorLogged;
+
+    bool _initialized;
+};
 }

@@ -84,17 +84,19 @@ namespace M60::I2c
 
         M30::Types::DateTimeStamp _dateTimeStamp;
 
+        float _temperature;
+
+        bool _errorLogged;
+
         M81::RtosTask::IRtosTask* _rtosTask;
 
         M90::Assert::IAssert& _assert;
 
         M90::Log::ILog& _log;
 
-        void ReadDateTimeRegisters(
-            uint8_t* data);
+        bool ReadDateTimeRegisters(uint8_t *data);
 
-        void WriteDateTimeRegisters(
-            const uint8_t* data);
+        bool WriteDateTimeRegisters(const uint8_t *data);
 
         uint8_t DecimalToBcd(
             uint8_t value);

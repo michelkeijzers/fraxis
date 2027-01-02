@@ -407,6 +407,7 @@
     <ClInclude Include="..\..\main\M90_Utilities\Math\BitUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Math\IMathUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Math\MathUtilities.hpp" />
+    <ClInclude Include="..\..\main\M90_Utilities\Retry\Retry.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\String\IStringUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\String\StringUtilities.hpp" />
     <ClInclude Include="..\..\main\M90_Utilities\Task\Task.hpp" />

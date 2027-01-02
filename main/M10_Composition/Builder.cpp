@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "Builder.hpp"
+#include "../M00_System/DeviceSettings.hpp"
 #include "../M00_System/Tasks/I2cTask.hpp"
 #include "../M20_Applications/ApplicationsTask.hpp"
 #include "../M30_Messages/I2c/I2cInputQueue.hpp"
@@ -19,6 +20,8 @@
 #include "../M50_DeviceModels/I2c/Lcd2004/Lcd2004DeviceModel.hpp"
 #include "../M50_DeviceModels/I2c/Mcp23017/Mcp23017DeviceModel.hpp"
 #include "../M60_DeviceDrivers/I2c/Ds3231/Ds3231DeviceDriver.hpp"
+#include "../M60_DeviceDrivers/Ws28xx/Ws2812Rmt.hpp"
+#include "../M80_Services/I2cService/II2cService.hpp"
 #include "../M81_RtosServices/RtosService/RtosService.hpp"
 #include "../M81_RtosServices/RtosTask/RtosTask.hpp"
 #include "../M90_Utilities/Algorithm/Algorithm.hpp"
@@ -44,9 +47,9 @@
 
 namespace
 {
-    void RecoverTimedOutTask(M30::Types::ETaskId taskId)
-    {
-        (void)taskId;
+void RestartTimedOutTask(M30::Types::ETaskId taskId)
+{
+    (void)taskId;
 #ifdef ESP_PLATFORM
         // Restart the device so a stuck task cannot block the system.
         esp_restart();
@@ -55,7 +58,7 @@ namespace
         // block it.
         std::abort();
 #endif
-    }
+}
 }
 
 namespace M80::RandomService
@@ -108,9 +111,49 @@ namespace M10
         return *_context;
     }
 
-    M00::WatchDog::RecoveryAction Builder::GetWatchDogRecoveryAction() const
+    M00::WatchDog::RecoveryAction Builder::GetWatchDogRecoveryAction()
     {
-        return RecoverTimedOutTask;
+        return [this](M30::Types::ETaskId taskId)
+        { RecoverTimedOutTask(taskId); };
+    }
+
+    M00::WatchDog::RestartAction Builder::GetWatchDogRestartAction() const
+    {
+        return RestartTimedOutTask;
+    }
+
+    void Builder::RecoverTimedOutTask(M30::Types::ETaskId taskId)
+    {
+        M10::Context &context = GetContext();
+        using enum M30::Types::ETaskId;
+        switch (taskId)
+        {
+        case I2cTask:
+            (void)context.GetServices().GetI2c().RecoverBus(
+                M00::DeviceSettings::I2C_PORT);
+            break;
+
+        case LedStripsTask:
+            for (uint8_t panelIndex = 0u;
+                 panelIndex < M00::DeviceSettings::NUMBER_OF_LED_PANELS;
+                 ++panelIndex)
+            {
+                (void)context.GetLedStripsContext()
+                    .GetWs2812Rmt(panelIndex)
+                    .Initialize();
+            }
+            break;
+
+        case SpiTask:
+            if (!context.GetSpiContext().GetSpiDeviceDriver().IsInitialized())
+            {
+                (void)context.GetSpiContext().GetSpiDeviceDriver().Initialize();
+            }
+            break;
+
+        default:
+            break;
+        }
     }
 
     /// @brief Builds all (most) instances used.
@@ -155,13 +198,9 @@ namespace M10
         DiagnosticsTaskBuilder diagnosticsTaskBuilder;
         diagnosticsTaskBuilder.Build(
             GetContext().GetServices().GetRtos(),
-            GetContext().GetDiagnosticsContext(),
-            assert, 
-            log,
-            stringUtilities, 
-            timeUtilities,
-            GetContext().GetServices().GetUart(),
-            GetWatchDogRecoveryAction());
+            GetContext().GetDiagnosticsContext(), assert, log, stringUtilities,
+            timeUtilities, GetContext().GetServices().GetUart(),
+            GetWatchDogRecoveryAction(), GetWatchDogRestartAction());
 
         I2cTaskBuilder i2cTaskBuilder;
         i2cTaskBuilder.Build(

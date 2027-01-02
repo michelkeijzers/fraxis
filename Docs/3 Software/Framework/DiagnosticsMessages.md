@@ -254,13 +254,13 @@ Each task builder registers these task facts at boot with the task as `taskId`, 
 
 | Task | `taskId` context | `priority` | `core` | `stackTotal` | `queue` |
 | --- | --- | ---: | ---: | ---: | --- |
-| `ApplicationsTask` | `APP` | 3 | 1 | 16384 | `I2CI,25`, `SPII,25` |
-| `DiagnosticsTask` | `DIAG` | 3 | 1 | 4096 | `DIAG,64` |
-| `I2cTask` | `I2C` | 3 | 1 | 4096 | `I2CO,100` |
-| `LedStripsTask` | `LED` | 3 | 1 | 4096 | `LED,1000` |
-| `PassiveBuzzerTask` | `BUZ` | 3 | 1 | 4096 | `BUZ,10` |
-| `SevenSegmentsDisplaysTask` | `SEG` | 3 | 1 | 4096 | `SEG,100` |
-| `SpiTask` | `SPI` | 3 | 1 | 4096 | `SPIO,100` |
+| `ApplicationsTask` | `APP` | 3 | 1 | 16384 | `I2CI,25`, `SPII,4` |
+| `DiagnosticsTask` | `DIAG` | 4 | 1 | 8192 | `DIAG,64` |
+| `I2cTask` | `I2C` | 3 | 1 | 8192 | `I2CO,100` |
+| `LedStripsTask` | `LED` | 3 | 1 | 8192 | `LED,1000` |
+| `PassiveBuzzerTask` | `BUZ` | 3 | 1 | 8192 | `BUZ,10` |
+| `SevenSegmentsDisplaysTask` | `SEG` | 3 | 1 | 8192 | `SEG,100` |
+| `SpiTask` | `SPI` | 3 | 1 | 8192 | `SPIO,4` |
 
 `ApplicationsTask` sends one `queue` message for each input queue it owns. Values are decimal text. A key longer than 15 characters or a value longer than 64 characters reports an assert error.
 

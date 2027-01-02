@@ -10,3 +10,14 @@ CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600
 # ApplicationsTask and the other tasks rely on about 1 ms loops; Pong timing
 # counts application ticks as milliseconds.
 CONFIG_FREERTOS_HZ=1000
+
+# ESP-IDF task watchdog: watch the idle tasks on both cores, print a panic
+# backtrace and reboot after 10 seconds. Keep the brownout detector enabled.
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=y
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+CONFIG_ESP_BROWNOUT_DET=y

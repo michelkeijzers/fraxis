@@ -129,7 +129,7 @@ namespace
                 LastWrittenBytes.push_back(byteToWrite);
             }
             MasterWriteByteCallCount++;
-            return ESP_OK;
+            return failTransactions ? ESP_FAIL : ESP_OK;
         }
 
         esp_err_t MasterReadByte(void* /*cmd*/, uint8_t* byteToRead) override
@@ -146,7 +146,7 @@ namespace
                 }
             }
             MasterReadByteCallCount++;
-            return ESP_OK;
+            return failTransactions ? ESP_FAIL : ESP_OK;
         }
 
         esp_err_t MasterWrite(void* cmd, const uint8_t* data, size_t length) override
@@ -159,7 +159,7 @@ namespace
                 WrittenDataHistory.emplace_back(data, data + length);
             }
             MasterWriteCallCount++;
-            return ESP_OK;
+            return failTransactions ? ESP_FAIL : ESP_OK;
         }
 
         esp_err_t MasterRead(void* /*cmd*/, uint8_t* data, size_t length) override
@@ -183,7 +183,7 @@ namespace
             LastPort = port;
             TimeoutMs = timeoutInMs;
             MasterCmdBeginCallCount++;
-            return ESP_OK;
+            return failTransactions ? ESP_FAIL : ESP_OK;
         }
 
         // Tracking fields
@@ -220,6 +220,7 @@ namespace
         size_t MasterReadCallCount = 0;
         size_t MasterStopCallCount = 0;
         size_t MasterCmdBeginCallCount = 0;
+        bool failTransactions = false;
     };
 
     class TestGpio : public M80::GpioService::IGpioService
@@ -283,6 +284,7 @@ namespace M60::I2c::Tests
 
     TEST_F(Mcp23017DeviceDriverTest, ReadsInterruptCaptureThroughInterface)
     {
+        implementation.Initialize();
         EXPECT_FALSE(driver.HasInterruptTriggered());
         M60::I2c::Mcp23017InterruptHandler(nullptr);
         EXPECT_TRUE(driver.HasInterruptTriggered());
@@ -312,6 +314,7 @@ namespace M60::I2c::Tests
 
     TEST_F(Mcp23017DeviceDriverTest, ReadsLiveGpioStatesAndClearsInterruptFlag)
     {
+        implementation.Initialize();
         M60::I2c::Mcp23017InterruptHandler(nullptr);
         EXPECT_TRUE(driver.HasInterruptTriggered());
         const size_t registerCountBefore = i2c.RegisterAddresses.size();
@@ -359,5 +362,49 @@ namespace M60::I2c::Tests
             (std::vector<uint8_t>{ 0x80 }));
         EXPECT_EQ(i2c.WrittenDataHistory[historyCountAfterInitialize + 3],
             (std::vector<uint8_t>{ 0x80 }));
+    }
+
+    TEST_F(Mcp23017DeviceDriverTest, AbsentDeviceLogsOnceAndKeepsLastGpioStates)
+    {
+        M90::UnitTests::TestLog deviceLog;
+        M60::I2c::Mcp23017DeviceDriver loggedDriver{
+            model, model,     i2cDriver,       false,     0,
+            gpio,  assertion, stringUtilities, &deviceLog};
+        const uint16_t initialGpioStates = model.GetInputPinsMask();
+        i2c.failTransactions = true;
+
+        loggedDriver.Initialize();
+
+        EXPECT_EQ(deviceLog.textCalls, 1);
+        EXPECT_EQ(deviceLog.lastText, "MCP23017 unavailable");
+        EXPECT_EQ(deviceLog.lastLogLevel, M30::Types::ELogLevel::Error);
+        for (int poll = 0; poll < 49; ++poll)
+        {
+            EXPECT_EQ(loggedDriver.ReadGpioStates(), initialGpioStates);
+        }
+        EXPECT_EQ(deviceLog.textCalls, 1);
+    }
+
+    TEST_F(Mcp23017DeviceDriverTest, UnavailableDeviceRetriesAfterFiftyPolls)
+    {
+        M90::UnitTests::TestLog deviceLog;
+        M60::I2c::Mcp23017DeviceDriver loggedDriver{
+            model, model,     i2cDriver,       false,     0,
+            gpio,  assertion, stringUtilities, &deviceLog};
+        const uint16_t initialGpioStates = model.GetInputPinsMask();
+        i2c.failTransactions = true;
+        loggedDriver.Initialize();
+        const size_t writeCallsAfterFailedInitialize = i2c.MasterWriteCallCount;
+        i2c.failTransactions = false;
+        i2c.MockReadReturnValue = 0x5A;
+
+        for (int poll = 0; poll < 49; ++poll)
+        {
+            EXPECT_EQ(loggedDriver.ReadGpioStates(), initialGpioStates);
+        }
+        EXPECT_EQ(i2c.MasterWriteCallCount, writeCallsAfterFailedInitialize);
+
+        EXPECT_EQ(loggedDriver.ReadGpioStates(), 0x5A5A);
+        EXPECT_GT(i2c.MasterWriteCallCount, writeCallsAfterFailedInitialize);
     }
 }

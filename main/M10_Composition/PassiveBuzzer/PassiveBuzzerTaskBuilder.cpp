@@ -53,9 +53,8 @@ namespace M10::PassiveBuzzer
         context.SetDeviceDriver(
             std::make_unique<M60::PassiveBuzzer::PassiveBuzzerDeviceDriver>(
                 DeviceSettings::PIN_PASSIVE_BUZZER, pwmService,
-                context.GetDeviceModel(),
-                context.GetPassiveBuzzerDeviceModel(), assert,
-                stringUtilities));
+                context.GetDeviceModel(), context.GetPassiveBuzzerDeviceModel(),
+                assert, stringUtilities, &log));
 
         context.SetQueueReader(
             std::make_unique<M40::PassiveBuzzer::PassiveBuzzerQueueReader>(
@@ -79,7 +78,7 @@ namespace M10::PassiveBuzzer
         M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Passive Buzzer Task";
-        constexpr uint16_t TASK_STACK_SIZE = 4096;
+        constexpr uint16_t TASK_STACK_SIZE = 8192;
         constexpr uint8_t TASK_PRIORITY = 3;
         constexpr uint8_t TASK_CORE = 1;
 

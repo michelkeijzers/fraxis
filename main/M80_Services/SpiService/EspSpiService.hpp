@@ -8,7 +8,8 @@
 
 #include "SpiService.hpp"
 #include "driver/spi_master.h"
-#include <vector>
+#include <array>
+#include <cstddef>
 
 namespace M90::Assert
 {
@@ -93,13 +94,26 @@ namespace M80::SpiService
             uint32_t timeoutInMs) override;
 
     private:
-        struct PendingTransaction
-        {
-            spi_transaction_t transaction{};
-            std::vector<uint8_t> txBuffer;
-            std::vector<uint8_t> rxBuffer;
-            uint8_t* callerRxBuffer = nullptr;
-        };
+      static constexpr size_t MAX_TRANSACTION_BYTES = 512;
+      static constexpr size_t MAX_PENDING_TRANSACTIONS = 1;
+      static constexpr size_t MAX_TRANSACTION_COUNT = 4;
+
+      struct PendingTransaction
+      {
+          spi_transaction_t transaction{};
+          std::array<uint8_t, MAX_TRANSACTION_BYTES> txBuffer{};
+          std::array<uint8_t, MAX_TRANSACTION_BYTES> rxBuffer{};
+          size_t rxLength = 0;
+          uint8_t *callerRxBuffer = nullptr;
+          bool inUse = false;
+      };
+
+      struct EspSpiTransaction
+      {
+          spi_transaction_t transaction{};
+          spi_device_handle_t deviceHandle = nullptr;
+          bool inUse = false;
+      };
 
         static constexpr size_t SPI_PORT_COUNT = 3;
 
@@ -114,9 +128,14 @@ namespace M80::SpiService
         void ReapCompletedTransactions(
             spi_device_handle_t deviceHandle);
 
+        EspSpiTransaction *FindTransaction(void *transaction);
+
         spi_device_handle_t _deviceHandles[SPI_PORT_COUNT] = {};
 
-        std::vector<PendingTransaction*> _pendingTransactions;
+        std::array<PendingTransaction, MAX_PENDING_TRANSACTIONS>
+            _pendingTransactions{};
+
+        std::array<EspSpiTransaction, MAX_TRANSACTION_COUNT> _transactions{};
     };
 }
 

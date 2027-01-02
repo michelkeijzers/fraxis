@@ -100,7 +100,7 @@ namespace M20::NvsTests
         EXPECT_EQ(nvs.writtenBlobLengths[0], sizeof(std::array<bool, 4>));
         EXPECT_EQ(nvs.writtenBlobLengths[1], sizeof(std::array<uint16_t, 4>));
         EXPECT_EQ(nvs.writtenBlobLengths[2], sizeof(std::array<uint32_t, 4>));
-        EXPECT_TRUE(assertion.lastEqualsPassed);
+        EXPECT_EQ(assertion.equalsCalls, 0);
 
         for (uint16_t index = 0; index < 4; ++index)
         {
@@ -132,7 +132,7 @@ namespace M20::NvsTests
         EXPECT_EQ(nvs.writtenBlobLengths[0], sizeof(std::array<bool, 4>));
         EXPECT_EQ(nvs.writtenBlobLengths[1], sizeof(std::array<uint16_t, 4>));
         EXPECT_EQ(nvs.writtenBlobLengths[2], sizeof(std::array<uint32_t, 4>));
-        EXPECT_TRUE(assertion.lastEqualsPassed);
+        EXPECT_EQ(assertion.equalsCalls, 0);
 
         nvs.writtenBlobKeys.clear();
         info.Sync();
@@ -160,7 +160,7 @@ namespace M20::NvsTests
         EXPECT_EQ(nvs.writtenBlobLengths[0], sizeof(std::array<bool, 4>));
         EXPECT_EQ(nvs.writtenBlobLengths[1], sizeof(std::array<uint16_t, 4>));
         EXPECT_EQ(nvs.writtenBlobLengths[2], sizeof(std::array<uint32_t, 4>));
-        EXPECT_TRUE(assertion.lastEqualsPassed);
+        EXPECT_EQ(assertion.equalsCalls, 0);
     }
 
     TEST_F(NvsApplicationsInfoTest, SetFavoriteWritesOnlyOnChange)
@@ -265,5 +265,75 @@ namespace M20::NvsTests
             M20::Nvs::NvsApplicationsInfo::NAMESPACE);
         EXPECT_EQ(nvs.writeBlobCalls, 0);
         EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+    }
+
+    TEST_F(NvsApplicationsInfoTest, ReadWithFailedBlobReadLogsAndWritesDefaults)
+    {
+        M90::UnitTests::TestLog log;
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
+        nvs.readError = ESP_FAIL;
+
+        loggedInfo.Read();
+
+        EXPECT_EQ(nvs.readBlobCalls, 3);
+        EXPECT_EQ(nvs.writeBlobCalls, 3);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(log.lastText, "Failed to read LastStartTimes.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+        EXPECT_EQ(loggedInfo.GetNumberOfTimesStarted(0), 0);
+    }
+
+    TEST_F(NvsApplicationsInfoTest, ReadWithFailedWriteKeepsDirtyAndSyncRetries)
+    {
+        M90::UnitTests::TestLog log;
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
+        nvs.writeError = ESP_FAIL;
+
+        loggedInfo.Read();
+
+        EXPECT_EQ(nvs.readBlobCalls, 3);
+        EXPECT_EQ(nvs.writeBlobCalls, 3);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 1);
+        EXPECT_EQ(log.lastText, "Failed to write LastStartTimes.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+
+        nvs.writtenBlobKeys.clear();
+        nvs.writeError = ESP_OK;
+        loggedInfo.Sync();
+
+        EXPECT_EQ(nvs.writtenBlobKeys.size(), 3U);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 2);
+    }
+
+    TEST_F(NvsApplicationsInfoTest, SyncLogsErrorWhenBlobWriteFails)
+    {
+        M90::UnitTests::TestLog log;
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
+        loggedInfo.SetFavorite(1, true);
+        nvs.writeError = ESP_FAIL;
+
+        loggedInfo.Sync();
+
+        EXPECT_EQ(nvs.writeBlobCalls, 1);
+        EXPECT_EQ(log.lastText, "Failed to sync favorites.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
+
+        nvs.writeError = ESP_OK;
+        loggedInfo.Sync();
+
+        EXPECT_EQ(nvs.writeBlobCalls, 2);
+        EXPECT_EQ(nvs.commitAndCloseCalls, 2);
+    }
+
+    TEST_F(NvsApplicationsInfoTest, SyncLogsErrorWhenCommitFails)
+    {
+        M90::UnitTests::TestLog log;
+        M20::Nvs::NvsApplicationsInfo loggedInfo{nvs, assertion, &log};
+        nvs.commitAndCloseError = ESP_FAIL;
+
+        loggedInfo.Sync();
+
+        EXPECT_EQ(log.lastText, "Failed to commit ApplicationsInfo.");
+        EXPECT_EQ(log.lastLogLevel, M30::Types::ELogLevel::Error);
     }
 }

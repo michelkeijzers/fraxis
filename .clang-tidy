@@ -7,6 +7,7 @@ Checks: 'readability-*, modernize-*, performance-*, bugprone-*, cppcoreguideline
 WarningsAsErrors: "*"
 
 CheckOptions:
+    cppcoreguidelines-avoid-do-while.IgnoreMacros: true
     readability-function-size.line-threshold: 50
     readability-function-size.statement-threshold: 30
     readability-function-size.parameter-threshold: 4

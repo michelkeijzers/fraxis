@@ -23,57 +23,59 @@ namespace M81::RtosTask
     class IRtosTask;
 }
 
+namespace M90::Log
+{
+class ILog;
+}
+
 namespace M60::PassiveBuzzer
 {
     class PassiveBuzzerDeviceDriver : public DeviceDriver, public IPassiveBuzzerDeviceDriver
     {
     public:
         // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
-        PassiveBuzzerDeviceDriver(
-            uint8_t pwmPin,
-            M80::PwmService::IPwmService& pwmService,
-            M50::IDeviceModel& deviceModel,
-            M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& passiveBuzzerDeviceModel,
-            M90::Assert::IAssert& assert,
-            M90::String::IStringUtilities& stringUtilities);
+      PassiveBuzzerDeviceDriver(uint8_t pwmPin,
+                                M80::PwmService::IPwmService &pwmService,
+                                M50::IDeviceModel &deviceModel,
+                                M50::PassiveBuzzer::IPassiveBuzzerDeviceModel
+                                    &passiveBuzzerDeviceModel,
+                                M90::Assert::IAssert &assert,
+                                M90::String::IStringUtilities &stringUtilities,
+                                M90::Log::ILog *log = nullptr);
 
-        PassiveBuzzerDeviceDriver(
-            const PassiveBuzzerDeviceDriver&) = delete;
-        
-        PassiveBuzzerDeviceDriver& operator=(
-            const PassiveBuzzerDeviceDriver&) = delete;
-        
-        PassiveBuzzerDeviceDriver(
-            PassiveBuzzerDeviceDriver&&) = delete;
-        
-        PassiveBuzzerDeviceDriver& operator=(
-            PassiveBuzzerDeviceDriver&&) = delete;
+      PassiveBuzzerDeviceDriver(const PassiveBuzzerDeviceDriver &) = delete;
 
-        ~PassiveBuzzerDeviceDriver() override;
+      PassiveBuzzerDeviceDriver &
+      operator=(const PassiveBuzzerDeviceDriver &) = delete;
 
-        [[nodiscard]] bool IsInitialized() const override;
-        void Initialize() override;
+      PassiveBuzzerDeviceDriver(PassiveBuzzerDeviceDriver &&) = delete;
 
-        [[nodiscard]] M80::PwmService::IPwmService& GetPwm() override;
+      PassiveBuzzerDeviceDriver &
+      operator=(PassiveBuzzerDeviceDriver &&) = delete;
 
-        void SetConfiguration(
-            uint8_t pwmPin) override;
+      ~PassiveBuzzerDeviceDriver() override;
 
-        void SetRtosTask(
-            M81::RtosTask::IRtosTask& rtosTask) override;
+      [[nodiscard]] bool IsInitialized() const override;
+      void Initialize() override;
 
-        void SetFrequency(
-            uint32_t frequency) override;
+      [[nodiscard]] M80::PwmService::IPwmService &GetPwm() override;
 
-        void SetDutyCyclePercentage(
-            uint8_t dutyCyclePercentage) override;
+      void SetConfiguration(uint8_t pwmPin) override;
 
-        void Start() override;
+      void SetRtosTask(M81::RtosTask::IRtosTask &rtosTask) override;
 
-        void Stop() override;
+      void SetFrequency(uint32_t frequency) override;
+
+      void SetDutyCyclePercentage(uint8_t dutyCyclePercentage) override;
+
+      void Start() override;
+
+      void Stop() override;
 
     private:
         [[nodiscard]] float GetDutyCycle() const;
+
+        void LogError(const char *message);
 
         M50::PassiveBuzzer::IPassiveBuzzerDeviceModel& _passiveBuzzerDeviceModel;
 
@@ -86,5 +88,9 @@ namespace M60::PassiveBuzzer
         M80::PwmService::IPwmService& _pwmService;
 
         M81::RtosTask::IRtosTask* _rtosTask;
+
+        M90::Log::ILog *_log;
+
+        bool _errorLogged;
     };
 }

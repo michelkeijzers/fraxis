@@ -154,6 +154,8 @@ namespace M60::Tm1637::Tests
         M60::SevenSegmentsDisplays::Tm1637DeviceDriver implementation{
             model, model, 4, 5, gpio, assertion, stringUtilities };
         M60::SevenSegmentsDisplays::ITm1637DeviceDriver& display = implementation;
+        M60::IDeviceDriver &deviceDriver = implementation;
+        deviceDriver.Initialize();
         display.SendToDisplay();
 
         EXPECT_FALSE(model.IsCharacterDirty(0));

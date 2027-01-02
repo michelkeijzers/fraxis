@@ -59,11 +59,10 @@ namespace M10::LedStrips
                     panel.numberOfLeds, panel.maxCurrentConsumptionInMa,
                     assert, log, stringUtilities));
 
-            context.SetWs2812Rmt(
-                panelIndex,
-                std::make_unique<M60::Ws28xx::Ws2812Rmt>(
-                    assert, panel.dataPin, panel.rmtChannel, panel.numberOfLeds,
-                    rmtService));
+            context.SetWs2812Rmt(panelIndex,
+                                 std::make_unique<M60::Ws28xx::Ws2812Rmt>(
+                                     assert, panel.dataPin, panel.rmtChannel,
+                                     panel.numberOfLeds, rmtService, &log));
 
             context.SetDeviceDriver(
                 panelIndex,
@@ -116,7 +115,7 @@ namespace M10::LedStrips
         M90::Assert::IAssert& assert, M90::Log::ILog& log)
     {
         constexpr const char *TASK_NAME = "Led Strips Task";
-        constexpr uint16_t TASK_STACK_SIZE = 4096;
+        constexpr uint16_t TASK_STACK_SIZE = 8192;
         constexpr uint8_t TASK_PRIORITY = 3;
         constexpr uint8_t TASK_CORE = 1;
 

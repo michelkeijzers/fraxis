@@ -4,32 +4,24 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "SpiDeviceDriver.hpp"
-#include "../../M90_Utilities/Assert/IAssert.hpp"
 #include "../../M80_Services/SpiService/ISpiService.hpp"
+#include "../../M90_Utilities/Assert/IAssert.hpp"
+#include "../../M90_Utilities/Log/ILog.hpp"
 
 namespace M60::SpiService
 {
-    SpiDeviceDriver::SpiDeviceDriver(
-        uint8_t port,
-        uint8_t mosiPin,
-        uint8_t misoPin,
-        uint8_t sclkPin,
-        uint8_t csPin,
-        uint32_t frequency,
-        M80::SpiService::ISpiService& spiService,
-        M90::Assert::IAssert& assert)
-    :
-        _port(port),
-        _mosiPin(mosiPin),
-        _misoPin(misoPin),
-        _sclkPin(sclkPin),
-        _csPin(csPin),
-        _frequency(frequency),
-        _spiService(spiService),
-        _assert(assert)
-    {
-        AssertValidPort(port);
-    }
+SpiDeviceDriver::SpiDeviceDriver(uint8_t port, uint8_t mosiPin, uint8_t misoPin,
+                                 uint8_t sclkPin, uint8_t csPin,
+                                 uint32_t frequency,
+                                 M80::SpiService::ISpiService &spiService,
+                                 M90::Assert::IAssert &assert,
+                                 M90::Log::ILog *log)
+    : _port(port), _mosiPin(mosiPin), _misoPin(misoPin), _sclkPin(sclkPin),
+      _csPin(csPin), _frequency(frequency), _spiService(spiService),
+      _assert(assert), _log(log), _errorLogged(false), _initialized(false)
+{
+    AssertValidPort(port);
+}
 
     // Do not make =default in .hpp file because of unique_ptr needing complete (sub) types.
     SpiDeviceDriver::~SpiDeviceDriver() = default;
@@ -47,19 +39,27 @@ namespace M60::SpiService
         // NOSONAR TODO SPI
     }
 
-    void SpiDeviceDriver::Initialize()
-    {
-        _assert.IsTrue(
-            M30::Types::ETaskId::SpiTask,
-            GetSpi().ParamConfig(
-                _port, _mosiPin, _misoPin, _sclkPin, _csPin, _frequency),
-            "Failed to param config");
-        _assert.IsTrue(
-            M30::Types::ETaskId::SpiTask,
-            GetSpi().DriverInstall(_port),
-            "Failed to install SPI driver");
+    bool SpiDeviceDriver::IsInitialized() const { return _initialized; }
 
-        MarkInitialized();
+    bool SpiDeviceDriver::Initialize()
+    {
+        if (!GetSpi().ParamConfig(_port, _mosiPin, _misoPin, _sclkPin, _csPin,
+                                  _frequency) ||
+            !GetSpi().DriverInstall(_port))
+        {
+            if (!_errorLogged && (_log != nullptr))
+            {
+                _log->Text(M30::Types::ETaskId::SpiTask,
+                           "SPI initialization failed",
+                           M30::Types::ELogLevel::Error);
+                _errorLogged = true;
+            }
+            return false;
+        }
+
+        _errorLogged = false;
+        _initialized = true;
+        return true;
     }
 
     // NOSONAR TODO SPI

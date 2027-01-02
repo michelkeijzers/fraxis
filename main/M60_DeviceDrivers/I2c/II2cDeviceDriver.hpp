@@ -27,37 +27,26 @@ namespace M60::I2c
 
         virtual M80::I2cService::II2cService& GetI2c() = 0;
 
-        virtual void Initialize() = 0;
+        virtual bool Initialize() = 0;
 
-        virtual void Read(
-            uint8_t deviceAddress,
-            uint8_t* data,
-            size_t length) = 0;
+        virtual bool Read(uint8_t deviceAddress, uint8_t *data,
+                          size_t length) = 0;
 
-        virtual void Write(
-            uint8_t deviceAddress,
-            const uint8_t* data,
-            size_t length) = 0;
+        virtual bool Write(uint8_t deviceAddress, const uint8_t *data,
+                           size_t length) = 0;
 
-        virtual uint8_t ReadRegister(
-            uint8_t deviceAddress,
-            uint8_t registerAddress) = 0;
+        virtual bool ReadRegister(uint8_t deviceAddress,
+                                  uint8_t registerAddress, uint8_t &data) = 0;
 
-        virtual void ReadRegister(
-            uint8_t deviceAddress,
-            uint8_t registerAddress,
-            uint8_t* data,
-            size_t length) = 0;
+        virtual bool ReadRegister(uint8_t deviceAddress,
+                                  uint8_t registerAddress, uint8_t *data,
+                                  size_t length) = 0;
 
-        virtual void WriteRegister(
-            uint8_t deviceAddress,
-            uint8_t registerAddress,
-            uint8_t data) = 0;
+        virtual bool WriteRegister(uint8_t deviceAddress,
+                                   uint8_t registerAddress, uint8_t data) = 0;
 
-        virtual void WriteRegister(
-            uint8_t deviceAddress,
-            uint8_t registerAddress,
-            const uint8_t* data,
-            size_t length) = 0;
+        virtual bool WriteRegister(uint8_t deviceAddress,
+                                   uint8_t registerAddress, const uint8_t *data,
+                                   size_t length) = 0;
     };
 }

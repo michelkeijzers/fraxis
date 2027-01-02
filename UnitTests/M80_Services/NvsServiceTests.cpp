@@ -2,9 +2,10 @@
 // Copyright (c) 2026 Michel Keijzers
 // SPDX-License-Identifier: GPL-3.0-only
 
-#include "TestFramework.hpp"
-#include "Mocks.hpp"
 #include "M80_Services/NvsService/NvsService.hpp"
+#include "Mocks.hpp"
+#include "TestFramework.hpp"
+#include <array>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -67,7 +68,7 @@ namespace
             std::string&) override
         {
             ++readStringCalls;
-            return ESP_OK;
+            return readResult;
         }
 
         esp_err_t WriteStringWhileInReadWriteMode(
@@ -75,7 +76,7 @@ namespace
             std::string_view) override
         {
             ++writeStringCalls;
-            return ESP_OK;
+            return writeResult;
         }
 
         esp_err_t ReadUint8WhileInReadOnlyMode(
@@ -83,7 +84,7 @@ namespace
             uint8_t&) override
         {
             ++readUint8Calls;
-            return ESP_OK;
+            return readResult;
         }
 
         esp_err_t WriteUint8WhileInReadWriteMode(
@@ -91,7 +92,7 @@ namespace
             uint8_t) override
         {
             ++writeUint8Calls;
-            return ESP_OK;
+            return writeResult;
         }
 
         esp_err_t ReadUint16WhileInReadOnlyMode(
@@ -99,7 +100,7 @@ namespace
             uint16_t&) override
         {
             ++readUint16Calls;
-            return ESP_OK;
+            return readResult;
         }
 
         esp_err_t WriteUint16WhileInReadWriteMode(
@@ -107,7 +108,7 @@ namespace
             uint16_t) override
         {
             ++writeUint16Calls;
-            return ESP_OK;
+            return writeResult;
         }
 
         esp_err_t ReadUint32WhileInReadOnlyMode(
@@ -115,7 +116,7 @@ namespace
             uint32_t&) override
         {
             ++readUint32Calls;
-            return ESP_OK;
+            return readResult;
         }
 
         esp_err_t WriteUint32WhileInReadWriteMode(
@@ -123,7 +124,7 @@ namespace
             uint32_t) override
         {
             ++writeUint32Calls;
-            return ESP_OK;
+            return writeResult;
         }
 
         esp_err_t ReadBlobWhileInReadOnlyMode(
@@ -132,7 +133,7 @@ namespace
             size_t&) override
         {
             ++readBlobCalls;
-            return ESP_OK;
+            return readResult;
         }
 
         esp_err_t WriteBlobWhileInReadWriteMode(
@@ -141,10 +142,12 @@ namespace
             size_t) override
         {
             ++writeBlobCalls;
-            return ESP_OK;
+            return writeResult;
         }
 
         esp_err_t openResult = ESP_OK;
+        esp_err_t readResult = ESP_OK;
+        esp_err_t writeResult = ESP_OK;
         esp_err_t flashInitResult = ESP_OK;
         esp_err_t flashEraseResult = ESP_OK;
         int flashInitCalls = 0;
@@ -212,5 +215,76 @@ namespace
         CHECK_EQ(nvs.Initialize(), ESP_OK);
         CHECK_EQ(nvs.flashInitCalls, 2);
         CHECK_EQ(nvs.flashEraseCalls, 1);
+    }
+
+    TEST(NvsService, StringWrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        std::string stringValue;
+
+        CHECK_EQ(nvs.ReadString("key", stringValue), ESP_FAIL);
+        CHECK_EQ(nvs.WriteString("key", "value"), ESP_FAIL);
+        CHECK_EQ(nvs.readStringCalls, 1);
+        CHECK_EQ(nvs.writeStringCalls, 1);
+    }
+
+    TEST(NvsService, Uint8WrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        uint8_t uint8Value = 0;
+
+        CHECK_EQ(nvs.ReadUint8("key", uint8Value), ESP_FAIL);
+        CHECK_EQ(nvs.WriteUint8("key", 1), ESP_FAIL);
+        CHECK_EQ(nvs.readUint8Calls, 1);
+        CHECK_EQ(nvs.writeUint8Calls, 1);
+    }
+
+    TEST(NvsService, Uint16WrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        uint16_t uint16Value = 0;
+
+        CHECK_EQ(nvs.ReadUint16("key", uint16Value), ESP_FAIL);
+        CHECK_EQ(nvs.WriteUint16("key", 1), ESP_FAIL);
+        CHECK_EQ(nvs.readUint16Calls, 1);
+        CHECK_EQ(nvs.writeUint16Calls, 1);
+    }
+
+    TEST(NvsService, Uint32WrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        uint32_t uint32Value = 0;
+
+        CHECK_EQ(nvs.ReadUint32("key", uint32Value), ESP_FAIL);
+        CHECK_EQ(nvs.WriteUint32("key", 1), ESP_FAIL);
+        CHECK_EQ(nvs.readUint32Calls, 1);
+        CHECK_EQ(nvs.writeUint32Calls, 1);
+    }
+
+    TEST(NvsService, BlobWrappersReturnReadAndWriteErrors)
+    {
+        ut::MockAssert assertMock;
+        FakeNvs nvs(assertMock);
+        nvs.readResult = ESP_FAIL;
+        nvs.writeResult = ESP_FAIL;
+        std::array<uint8_t, 4> blob{};
+        size_t blobLength = blob.size();
+
+        CHECK_EQ(nvs.ReadBlob("key", blob.data(), blobLength), ESP_FAIL);
+        CHECK_EQ(nvs.WriteBlob("key", blob.data(), blob.size()), ESP_FAIL);
+        CHECK_EQ(nvs.readBlobCalls, 1);
+        CHECK_EQ(nvs.writeBlobCalls, 1);
     }
 }

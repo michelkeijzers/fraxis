@@ -28,52 +28,49 @@ using M00::WatchDog;
 
 namespace M10::Diagnostics
 {
-    void DiagnosticsTaskBuilder::Build(
-        M81::RtosService::IRtosService& rtosService,
-        DiagnosticsContext& context, 
-        M90::Assert::IAssert& assert, 
-        M90::Log::ILog& log,
-        M90::String::IStringUtilities& stringUtilities,
-        M90::Time::ITimeUtilities& timeUtilities,
-        M80::UartService::IUartService& uart,
-        M00::WatchDog::RecoveryAction recoveryAction)
-    {
-        uart.Initialize(
-            M00::DeviceSettings::UART_PC_PORT,
-            M00::DeviceSettings::PIN_UART_PC_TX,
-            M00::DeviceSettings::PIN_UART_PC_RX,
-            M00::DeviceSettings::UART_BAUD_RATE,
-            M00::DeviceSettings::UART_RX_BUFFER_SIZE,
-            M00::DeviceSettings::UART_TX_BUFFER_SIZE);
+void DiagnosticsTaskBuilder::Build(
+    M81::RtosService::IRtosService &rtosService, DiagnosticsContext &context,
+    M90::Assert::IAssert &assert, M90::Log::ILog &log,
+    M90::String::IStringUtilities &stringUtilities,
+    M90::Time::ITimeUtilities &timeUtilities,
+    M80::UartService::IUartService &uart,
+    M00::WatchDog::RecoveryAction recoveryAction,
+    M00::WatchDog::RestartAction restartAction)
+{
+    uart.Initialize(M00::DeviceSettings::UART_PC_PORT,
+                    M00::DeviceSettings::PIN_UART_PC_TX,
+                    M00::DeviceSettings::PIN_UART_PC_RX,
+                    M00::DeviceSettings::UART_BAUD_RATE,
+                    M00::DeviceSettings::UART_RX_BUFFER_SIZE,
+                    M00::DeviceSettings::UART_TX_BUFFER_SIZE);
 
-        std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
-            rtosService.CreateQueue(
-                M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
-                M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
-        context.SetQueue(
-            std::make_unique<M30::Diagnostics::DiagnosticsQueue>(*rtosQueue));
-        context.SetRtosQueue(std::move(rtosQueue));
+    std::unique_ptr<M81::RtosQueue::RtosQueue> rtosQueue =
+        rtosService.CreateQueue(
+            M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_LENGTH,
+            M30::Diagnostics::DiagnosticsQueue::MESSAGE_QUEUE_ITEM_SIZE);
+    context.SetQueue(
+        std::make_unique<M30::Diagnostics::DiagnosticsQueue>(*rtosQueue));
+    context.SetRtosQueue(std::move(rtosQueue));
 
-        context.SetDiagnosticsManager(
-            std::make_unique<DiagnosticsManager>(
-                assert, stringUtilities, uart));
+    context.SetDiagnosticsManager(
+        std::make_unique<DiagnosticsManager>(assert, stringUtilities, uart));
 
-        context.SetQueueWriter(std::make_unique<DiagnosticsQueueWriter>(
-            context.GetQueue(), assert, log, stringUtilities));
+    context.SetQueueWriter(std::make_unique<DiagnosticsQueueWriter>(
+        context.GetQueue(), assert, log, stringUtilities));
 
-        // Create the watchdog before the queue reader that references it.
-        context.SetWatchDog(std::make_unique<WatchDog>(
-            context.GetDiagnosticsManager(), context.GetQueueWriter(),
-            timeUtilities, assert, recoveryAction));
+    // Create the watchdog before the queue reader that references it.
+    context.SetWatchDog(std::make_unique<WatchDog>(
+        context.GetDiagnosticsManager(), context.GetQueueWriter(),
+        timeUtilities, assert, recoveryAction, restartAction));
 
-        context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
-            context.GetQueue(), context.GetWatchDog(),
-            context.GetDiagnosticsManager(), assert, log, stringUtilities));
+    context.SetQueueReader(std::make_unique<DiagnosticsQueueReader>(
+        context.GetQueue(), context.GetWatchDog(),
+        context.GetDiagnosticsManager(), assert, log, stringUtilities));
 
-        log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
+    log.SetDiagnostics(context.GetQueue(), context.GetQueueWriter());
 
-        CreateTask(context, rtosService, timeUtilities, assert, log, uart);
-    }
+    CreateTask(context, rtosService, timeUtilities, assert, log, uart);
+}
 
     void DiagnosticsTaskBuilder::CreateTask(
         DiagnosticsContext& context,
@@ -83,8 +80,10 @@ namespace M10::Diagnostics
         M80::UartService::IUartService& uart)
     {
         constexpr const char *TASK_NAME = "Diagnostics Task";
-        constexpr uint16_t TASK_STACK_SIZE = 4096;
-        constexpr uint8_t TASK_PRIORITY = 3;
+        constexpr uint16_t TASK_STACK_SIZE = 8192;
+        // Run above the other tasks so the watchdog check still runs when a
+        // lower-priority task is busy.
+        constexpr uint8_t TASK_PRIORITY = 4;
         constexpr uint8_t TASK_CORE = 1;
 
         context.SetTask(std::make_unique<DiagnosticsTask>(

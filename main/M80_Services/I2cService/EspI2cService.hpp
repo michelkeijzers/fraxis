@@ -48,6 +48,8 @@ namespace M80::I2cService
         esp_err_t DriverInstall(
             uint8_t port) override;
 
+        esp_err_t RecoverBus(uint8_t port) override;
+
         esp_err_t MasterWriteToDevice(
             uint8_t port,
             uint8_t deviceAddress,

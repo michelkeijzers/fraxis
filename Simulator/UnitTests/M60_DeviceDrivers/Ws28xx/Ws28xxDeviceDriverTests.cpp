@@ -15,24 +15,36 @@ namespace M60::Ws28xxTests
     class TestRmt : public M60::Ws28xx::IWs2812Rmt
     {
     public:
-        void Initialize() override { ++initializeCalls; }
-        void Transmit(const uint8_t* data) override
-        {
-            ++transmitCalls;
-            lastData = data;
-            if (data != nullptr && copyLength > 0)
-            {
-                sentData.assign(data, data + copyLength);
-            }
-        }
-        void WaitUntilDone() override { ++waitCalls; }
+      bool Initialize() override
+      {
+          ++initializeCalls;
+          return initializeResult;
+      }
+      bool Transmit(const uint8_t *data) override
+      {
+          ++transmitCalls;
+          lastData = data;
+          if (data != nullptr && copyLength > 0)
+          {
+              sentData.assign(data, data + copyLength);
+          }
+          return transmitResult;
+      }
+      bool WaitUntilDone() override
+      {
+          ++waitCalls;
+          return waitResult;
+      }
 
-        int initializeCalls = 0;
-        int transmitCalls = 0;
-        int waitCalls = 0;
-        const uint8_t* lastData = nullptr;
-        size_t copyLength = 0;
-        std::vector<uint8_t> sentData;
+      bool initializeResult = true;
+      bool transmitResult = true;
+      bool waitResult = true;
+      int initializeCalls = 0;
+      int transmitCalls = 0;
+      int waitCalls = 0;
+      const uint8_t *lastData = nullptr;
+      size_t copyLength = 0;
+      std::vector<uint8_t> sentData;
     };
 
     class TestWs28xxModel : public M50::Ws28xx::IWs28xxDeviceModel
@@ -44,6 +56,7 @@ namespace M60::Ws28xxTests
 
         bool FillGrbBufferToSend(std::vector<RgbStruct>& rgbBuffer) override
         {
+            ++fillCalls;
             lastBufferSize = rgbBuffer.size();
             if (!frameReady)
             {
@@ -61,6 +74,7 @@ namespace M60::Ws28xxTests
         RgbStruct* GetLeds() override { return nullptr; }
 
         size_t lastBufferSize = 0;
+        int fillCalls = 0;
         bool frameReady = true;
     };
 
@@ -136,5 +150,34 @@ namespace M60::Ws28xxTests
 
         EXPECT_FALSE(strip.WriteToLedStrip());
         EXPECT_EQ(rmt.transmitCalls, 1);
+    }
+
+    TEST(Ws28xxDeviceDriverTest, KeepsPendingFrameUntilTransmitSucceeds)
+    {
+        M90::UnitTests::TestAssert assertion;
+        M90::UnitTests::TestLog log;
+        M90::String::StringUtilities stringUtilities{assertion};
+        M50::Ws28xx::Ws28xxDeviceModel deviceModel{2, 60, assertion, log,
+                                                   stringUtilities};
+        deviceModel.Initialize();
+        TestWs28xxModel ws28xxModel;
+        TestRmt rmt;
+        rmt.transmitResult = false;
+        rmt.copyLength = 6;
+        M60::Ws28xx::Ws28xxDeviceDriver implementation{
+            deviceModel, ws28xxModel, 2, rmt, assertion, stringUtilities};
+        M60::Ws28xx::IWs28xxDeviceDriver &strip = implementation;
+
+        implementation.Initialize();
+        EXPECT_FALSE(strip.WriteToLedStrip());
+        EXPECT_EQ(ws28xxModel.fillCalls, 1);
+        EXPECT_EQ(rmt.transmitCalls, 1);
+
+        rmt.transmitResult = true;
+        EXPECT_TRUE(strip.WriteToLedStrip());
+        EXPECT_EQ(ws28xxModel.fillCalls, 1);
+        EXPECT_EQ(rmt.transmitCalls, 2);
+        EXPECT_EQ(rmt.sentData,
+                  (std::vector<uint8_t>{0x11, 0x22, 0x33, 0x44, 0x55, 0x66}));
     }
 }
