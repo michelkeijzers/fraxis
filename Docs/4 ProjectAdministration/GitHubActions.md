@@ -20,6 +20,11 @@ Do not use `windows-2022`. The Visual Studio projects use platform toolset `v145
 The `windows-2025` image is Windows Server 2025 with Visual Studio 2026.
 Nothing that is installed in one job is still there in the next job.
 
+All `uses:` lines pin the action to a full commit SHA, with a comment that shows the release tag.
+For example: `actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0`.
+A tag can be moved to another commit. A commit SHA cannot change.
+Dependabot updates the pinned actions each week (see Dependabot).
+
 Every job has `timeout-minutes`, so a hung build or test cannot run for up to 6 hours.
 The `changes` job stops after 10 minutes.
 Test jobs stop after 20 to 45 minutes; `host-sanitizers` is 45 minutes.
@@ -566,7 +571,7 @@ These pull requests go through the same ruleset and required checks as other pul
 
 | Ecosystem | Folder | What it updates |
 | -- | -- | -- |
-| `github-actions` | `/` | `uses:` versions in `.github/workflows` |
+| `github-actions` | `/` | `uses:` versions in `.github/workflows` (pinned by commit SHA) |
 | `gradle` | `/Simulator/Android` | Gradle plugins and Android dependencies |
 | `nuget` | `/Simulator/UnitTests` | NuGet packages in `packages.config` |
 
@@ -587,6 +592,7 @@ ecosystem per week, not one pull request per package. Merged updates stop the ol
 9. Job timeouts: done. Every job has `timeout-minutes` (10 to 60 minutes).
 10. CodeQL and Dependabot: done. `codeql.yml` scans the C/C++ code and `.github/dependabot.yml` updates GitHub Actions, Gradle and NuGet versions.
 11. Style checks: done. `style-check.yml` runs cspell, clang-format and clang-tidy on changed lines with the existing configs.
+12. Action pinning: done. All `uses:` lines use a full commit SHA with a version comment; Dependabot keeps them current.
 
 ## See also
 

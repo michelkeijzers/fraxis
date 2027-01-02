@@ -20,7 +20,7 @@ jobs:
       kicad: ${{ steps.areas.outputs.kicad }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Get KiCad image
         shell: bash
@@ -118,7 +118,7 @@ jobs:
 
       - name: Upload design rule reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: kicad-design-rule-reports
           path: ${{ runner.temp }}/kicad-reports/
