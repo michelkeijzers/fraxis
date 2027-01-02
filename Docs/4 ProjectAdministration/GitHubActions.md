@@ -177,9 +177,12 @@ Has two jobs.
 2. Set up JDK 17 (Temurin).
 3. Restore the cached Gradle folder (`~/.gradle/caches` and `~/.gradle/wrapper`).
    The cache key uses the hash of the Gradle build files and the wrapper properties.
-4. Install Android SDK packages: platform 34, build tools 34.0.0, NDK 26.1.10909125, CMake 3.22.1.
-5. Build the debug APK with Gradle in `Simulator/Android`.
-6. Upload the APK as an artifact.
+4. Restore the cached Android SDK packages: platform 34, build tools 34.0.0, NDK 26.1.10909125, CMake 3.22.1.
+   The cache key contains these versions. Make a new key when a version changes.
+5. Install Android SDK packages only when one of the package folders is missing.
+   When the cache hit restores all packages, `sdkmanager` does not run.
+6. Build the debug APK with Gradle in `Simulator/Android`.
+7. Upload the APK as an artifact.
 
 **Job `publish`** (Linux, only on push to `main`, needs `build`):
 
@@ -403,7 +406,7 @@ On the Open Source plan, Sourcery skips pull requests with more than 2,500 chang
 1. Keep all workflows. Merge the two simulator test checks into one workflow if you want less files.
 2. Add the Release simulator check on push to `main`, or accept that pull requests cover it.
 3. KiCad container image: done. `kicad-image.yml` builds it and `kicad-design-rules.yml` uses it.
-4. Gradle cache: done. `android-build.yml` uses `actions/cache` for `~/.gradle/caches` and `~/.gradle/wrapper`.
+4. Gradle and Android SDK cache: done. `android-build.yml` uses `actions/cache` for `~/.gradle/caches`, `~/.gradle/wrapper` and the installed Android SDK packages.
 5. NuGet cache: done. `unit-tests.yml` job `simulator-windows` uses `actions/cache` for `Simulator/packages`.
 6. Keep the ESP-IDF container image as it is.
 7. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
