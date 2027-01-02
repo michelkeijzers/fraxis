@@ -48,7 +48,7 @@ All workflows cancel an old run on the same branch when a new run starts (`concu
 | 5 | `diagnostics-monitor-build.yml` | Diagnostics monitor build | Windows | Build the diagnostics monitor and run its test |
 | 6 | `esp32-build.yml` | ESP32-S3 build | Linux + container | Build the ESP32-S3 firmware |
 | 7 | `kicad-design-rules.yml` | KiCad design rules | Linux | Schematic ERC and PCB DRC checks |
-| 8 | `android-build.yml` | Android simulator build | Linux | Build the debug APK; publish a release on `main` |
+| 8 | `android-build.yml` | Android simulator build | Linux | Build the debug APK; publish a release on a manual run from `main` |
 | 9 | `doxygen.yml` | Doxygen documentation | Linux | Generate HTML docs; deploy to GitHub Pages on `main` |
 | 10 | `kicad-image.yml` | KiCad container image | Linux | Build the KiCad 10 container image and push it to GHCR |
 | 11 | `codeql.yml` | CodeQL | Linux | CodeQL security analysis of the C/C++ code |
@@ -217,11 +217,15 @@ Has two jobs.
 6. Build the debug APK with Gradle in `Simulator/Android`.
 7. Upload the APK as an artifact.
 
-**Job `publish`** (Linux, only on push to `main`, needs `android-build`):
+**Job `publish`** (Linux, only on a manual run from `main`, needs `android-build`):
 
 1. Download the APK artifact.
 2. Create or update the GitHub release `v1.0.<run number>` with the APK.
 3. Write the download link to the GitHub step summary.
+
+A push to `main` builds and tests the APK but does not publish a release.
+Doc and test commits no longer create new releases.
+To publish, open the workflow in the Actions tab, select `main`, and run `workflow_dispatch` manually.
 
 ### 9. Doxygen documentation (`doxygen.yml`)
 
@@ -440,7 +444,7 @@ All twelve workflows have a clear purpose. None is empty or out of date.
 | 5 | Diagnostics monitor build + test | Needed | Tests the serial diagnostics monitor tool. |
 | 6 | ESP32-S3 build | Needed | Main firmware compile check. Prints the size report and uploads the merged firmware image. |
 | 7 | KiCad design rules | Needed | Correctly limited to hardware changes. Uses the KiCad 10 container image, with a local build as fallback. |
-| 8 | Android build | Needed | Builds the APK and publishes releases from `main`. |
+| 8 | Android build | Needed | Builds the APK and publishes a release on a manual run from `main`. |
 | 9 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
 | 10 | KiCad container image | Needed | Builds the KiCad 10 image once per KiCad version. |
 | 11 | CodeQL | Needed | Free security scan of the C/C++ code on pull requests, `main` pushes and each week. |
@@ -593,6 +597,7 @@ ecosystem per week, not one pull request per package. Merged updates stop the ol
 10. CodeQL and Dependabot: done. `codeql.yml` scans the C/C++ code and `.github/dependabot.yml` updates GitHub Actions, Gradle and NuGet versions.
 11. Style checks: done. `style-check.yml` runs cspell, clang-format and clang-tidy on changed lines with the existing configs.
 12. Action pinning: done. All `uses:` lines use a full commit SHA with a version comment; Dependabot keeps them current.
+13. Android releases: done. `publish` runs only on a manual `workflow_dispatch` run from `main`, not on every push to `main`.
 
 ## See also
 
