@@ -20,6 +20,12 @@ Do not use `windows-2022`. The Visual Studio projects use platform toolset `v145
 The `windows-2025` image is Windows Server 2025 with Visual Studio 2026.
 Nothing that is installed in one job is still there in the next job.
 
+Every job has `timeout-minutes`, so a hung build or test cannot run for up to 6 hours.
+The `changes` job stops after 10 minutes.
+Test jobs stop after 20 to 45 minutes; `host-sanitizers` is 45 minutes.
+Build jobs stop after 30 to 45 minutes; `kicad-image` is 60 minutes.
+If a job times out, the job fails. A slow job that needs more time gets a higher value in its workflow file.
+
 ## Overview
 
 All workflows have these triggers unless noted: `push`, `pull_request`, `workflow_dispatch` (manual start).
@@ -477,6 +483,7 @@ On the Open Source plan, Sourcery skips pull requests with more than 2,500 chang
 6. NuGet cache: done. `unit-tests.yml` job `simulator-windows` uses `actions/cache` for `Simulator/packages`.
 7. ESP-IDF cache: done. `esp32-build.yml` caches ccache. Keep the ESP-IDF container image as it is.
 8. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
+9. Job timeouts: done. Every job has `timeout-minutes` (10 to 60 minutes).
 
 ## See also
 

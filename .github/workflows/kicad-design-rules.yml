@@ -15,6 +15,7 @@ concurrency:
 jobs:
   changes:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       kicad: ${{ steps.areas.outputs.kicad }}
     steps:
@@ -32,6 +33,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.kicad == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
