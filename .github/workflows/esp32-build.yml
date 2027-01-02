@@ -15,6 +15,7 @@ concurrency:
 jobs:
   changes:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       esp32: ${{ steps.areas.outputs.esp32 }}
     steps:
@@ -32,6 +33,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.esp32 == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     container:
       image: espressif/idf:v5.4.1
     env:

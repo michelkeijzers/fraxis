@@ -15,6 +15,7 @@ concurrency:
 jobs:
   changes:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       diagnostics_monitor: ${{ steps.areas.outputs.diagnostics_monitor }}
     steps:
@@ -32,6 +33,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.diagnostics_monitor == 'true'
     runs-on: windows-2025
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
