@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       project_sync: ${{ steps.areas.outputs.project_sync }}
     steps:
@@ -31,7 +31,7 @@ jobs:
   project-sync:
     needs: changes
     if: needs.changes.outputs.project_sync == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

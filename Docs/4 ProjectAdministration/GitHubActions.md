@@ -11,6 +11,9 @@ It also answers three questions:
 
 GitHub Actions runs on GitHub-hosted machines.
 Each job starts on a new, empty machine.
+All jobs pin the runner image: `ubuntu-24.04` for Linux and `windows-2022` for Windows.
+Do not use `-latest`. A new `-latest` image can change SDK paths, packages or tools without warning.
+Change a pinned image only when you choose to update the workflows.
 Nothing that is installed in one job is still there in the next job.
 
 ## Overview

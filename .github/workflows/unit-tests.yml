@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       unit_tests: ${{ steps.areas.outputs.unit_tests }}
     steps:
@@ -31,7 +31,7 @@ jobs:
   unit-tests:
     needs: changes
     if: needs.changes.outputs.unit_tests == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -48,7 +48,7 @@ jobs:
   host-sanitizers:
     needs: changes
     if: needs.changes.outputs.unit_tests == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
       UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
@@ -82,7 +82,7 @@ jobs:
   simulator-windows:
     needs: changes
     if: needs.changes.outputs.unit_tests == 'true'
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

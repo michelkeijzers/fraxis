@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       diagnostics_monitor: ${{ steps.areas.outputs.diagnostics_monitor }}
     steps:
@@ -31,7 +31,7 @@ jobs:
   diagnostics-monitor-build:
     needs: changes
     if: needs.changes.outputs.diagnostics_monitor == 'true'
-    runs-on: windows-latest
+    runs-on: windows-2022
     strategy:
       fail-fast: false
       matrix:
@@ -50,7 +50,7 @@ jobs:
   diagnostics-monitor-test:
     needs: changes
     if: needs.changes.outputs.diagnostics_monitor == 'true'
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 20
     steps:
       - name: Check out repository
