@@ -69,10 +69,19 @@ jobs:
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: Simulator/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('Simulator/**/packages.config') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
       - name: Restore NuGet packages
-        run: |
-          Remove-Item -Recurse -Force Simulator\packages -ErrorAction SilentlyContinue
-          nuget restore Simulator\UnitTests\packages.config -PackagesDirectory "$env:GITHUB_WORKSPACE\Simulator\packages" -NonInteractive
+        run: >-
+          nuget restore Simulator\UnitTests\packages.config
+          -PackagesDirectory "$env:GITHUB_WORKSPACE\Simulator\packages"
+          -NonInteractive
 
       - name: Build simulator unit tests
         run: msbuild Simulator\UnitTests\UnitTests.vcxproj /t:Build /p:Configuration=Debug /p:Platform=x64 /m

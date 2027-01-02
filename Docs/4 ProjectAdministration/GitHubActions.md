@@ -59,10 +59,12 @@ Has three jobs. The jobs run in parallel.
 
 1. Check out the repository.
 2. Set up MSBuild.
-3. Restore the NuGet packages of `Simulator\UnitTests`.
-4. Build `Simulator\UnitTests\UnitTests.vcxproj`.
-5. Run `UnitTests.exe`.
-6. Run `UnitTests.exe` again with `--gtest_shuffle` (fixed seed 0).
+3. Restore the cached NuGet packages for `Simulator/packages`.
+   The cache key uses the hash of the `packages.config` files.
+4. Restore the NuGet packages of `Simulator\UnitTests`.
+5. Build `Simulator\UnitTests\UnitTests.vcxproj`.
+6. Run `UnitTests.exe`.
+7. Run `UnitTests.exe` again with `--gtest_shuffle` (fixed seed 0).
 
 ### 2. Simulator tests (`simulator-tests.yml`)
 
@@ -173,9 +175,11 @@ Has two jobs.
 
 1. Check out the repository.
 2. Set up JDK 17 (Temurin).
-3. Install Android SDK packages: platform 34, build tools 34.0.0, NDK 26.1.10909125, CMake 3.22.1.
-4. Build the debug APK with Gradle in `Simulator/Android`.
-5. Upload the APK as an artifact.
+3. Restore the cached Gradle folder (`~/.gradle/caches` and `~/.gradle/wrapper`).
+   The cache key uses the hash of the Gradle build files and the wrapper properties.
+4. Install Android SDK packages: platform 34, build tools 34.0.0, NDK 26.1.10909125, CMake 3.22.1.
+5. Build the debug APK with Gradle in `Simulator/Android`.
+6. Upload the APK as an artifact.
 
 **Job `publish`** (Linux, only on push to `main`, needs `build`):
 
@@ -399,8 +403,8 @@ On the Open Source plan, Sourcery skips pull requests with more than 2,500 chang
 1. Keep all workflows. Merge the two simulator test checks into one workflow if you want less files.
 2. Add the Release simulator check on push to `main`, or accept that pull requests cover it.
 3. KiCad container image: done. `kicad-image.yml` builds it and `kicad-design-rules.yml` uses it.
-4. Add `actions/cache` for the Gradle cache and Android SDK in `android-build.yml`.
-5. Add `actions/cache` for NuGet packages in `unit-tests.yml` job `simulator-windows`.
+4. Gradle cache: done. `android-build.yml` uses `actions/cache` for `~/.gradle/caches` and `~/.gradle/wrapper`.
+5. NuGet cache: done. `unit-tests.yml` job `simulator-windows` uses `actions/cache` for `Simulator/packages`.
 6. Keep the ESP-IDF container image as it is.
 7. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
 
