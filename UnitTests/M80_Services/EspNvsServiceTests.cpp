@@ -393,6 +393,15 @@ namespace
 {
     using Mode = nvs_open_mode_t;
 
+    constexpr size_t USED_ENTRIES = 12U;
+    constexpr size_t FREE_ENTRIES = 34U;
+    constexpr size_t TOTAL_ENTRIES = 46U;
+    constexpr size_t AVAILABLE_ENTRIES = 46U;
+    constexpr size_t NAMESPACE_COUNT = 1U;
+    constexpr uint32_t INITIAL_USED_ENTRIES = 1U;
+    constexpr uint32_t INITIAL_FREE_ENTRIES = 2U;
+    constexpr uint32_t INITIAL_TOTAL_ENTRIES = 3U;
+
     TEST(EspNvsService, UsesNvsPartitionAndReadOnlyModeForReads)
     {
         Fake().Reset();
@@ -578,16 +587,18 @@ namespace
     TEST(EspNvsService, GetStatsReturnsCountsForPartition)
     {
         Fake().Reset();
-        Fake().nvsStats = nvs_stats_t{12u, 34u, 46u, 46u, 1u};
+        Fake().nvsStats =
+            nvs_stats_t{USED_ENTRIES, FREE_ENTRIES, AVAILABLE_ENTRIES,
+                        TOTAL_ENTRIES, NAMESPACE_COUNT};
         ut::MockAssert assertMock;
         M80::NvsService::EspNvsService service(assertMock);
         M80::NvsService::INvsService &api = service;
 
         M80::NvsService::NvsStats stats{};
         CHECK(api.GetStats(stats));
-        CHECK_EQ(stats.usedEntries, 12u);
-        CHECK_EQ(stats.freeEntries, 34u);
-        CHECK_EQ(stats.totalEntries, 46u);
+        CHECK_EQ(stats.usedEntries, USED_ENTRIES);
+        CHECK_EQ(stats.freeEntries, FREE_ENTRIES);
+        CHECK_EQ(stats.totalEntries, TOTAL_ENTRIES);
         CHECK_EQ(Fake().statsCalls, 1);
         CHECK(Fake().statsPartition == "nvs");
     }
@@ -600,11 +611,12 @@ namespace
         M80::NvsService::EspNvsService service(assertMock);
         M80::NvsService::INvsService &api = service;
 
-        M80::NvsService::NvsStats stats{1u, 2u, 3u};
+        M80::NvsService::NvsStats stats{
+            INITIAL_USED_ENTRIES, INITIAL_FREE_ENTRIES, INITIAL_TOTAL_ENTRIES};
         CHECK(!api.GetStats(stats));
-        CHECK_EQ(stats.usedEntries, 1u);
-        CHECK_EQ(stats.freeEntries, 2u);
-        CHECK_EQ(stats.totalEntries, 3u);
+        CHECK_EQ(stats.usedEntries, INITIAL_USED_ENTRIES);
+        CHECK_EQ(stats.freeEntries, INITIAL_FREE_ENTRIES);
+        CHECK_EQ(stats.totalEntries, INITIAL_TOTAL_ENTRIES);
     }
 
     TEST(EspNvsService, WriteAndReadFailuresAreReturned)

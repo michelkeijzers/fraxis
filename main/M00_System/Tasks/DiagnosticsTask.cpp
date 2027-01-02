@@ -15,8 +15,26 @@
 #include "../DeviceSettings.hpp"
 #include "../Queues/DiagnosticsQueueWriter.hpp"
 #include <array>
+#include <charconv>
 #include <cstddef>
 #include <cstdio>
+
+namespace
+{
+constexpr size_t NVS_ENTRY_TEXT_SIZE = 12U;
+
+void FormatNvsEntryCount(uint32_t value,
+                         std::array<char, NVS_ENTRY_TEXT_SIZE> &text)
+{
+    text.fill('\0');
+    const auto result =
+        std::to_chars(text.data(), text.data() + text.size() - 1U, value);
+    if (result.ec == std::errc())
+    {
+        *result.ptr = '\0';
+    }
+}
+} // namespace
 
 namespace M00::Tasks
 {
@@ -114,16 +132,14 @@ namespace M00::Tasks
         }
         const std::chrono::microseconds now =
             _timeUtilities.GetCurrentTimeInUs();
-        char freeEntries[12]{};
-        char totalEntries[12]{};
-        std::snprintf(freeEntries, sizeof(freeEntries), "%lu",
-                      static_cast<unsigned long>(stats.freeEntries));
-        std::snprintf(totalEntries, sizeof(totalEntries), "%lu",
-                      static_cast<unsigned long>(stats.totalEntries));
+        std::array<char, NVS_ENTRY_TEXT_SIZE> freeEntries{};
+        std::array<char, NVS_ENTRY_TEXT_SIZE> totalEntries{};
+        FormatNvsEntryCount(stats.freeEntries, freeEntries);
+        FormatNvsEntryCount(stats.totalEntries, totalEntries);
         _diagnosticsQueueWriter.SendInfo(M30::Types::ETaskId::System, now,
-                                         "nvsFree", freeEntries);
+                                         "nvsFree", freeEntries.data());
         _diagnosticsQueueWriter.SendInfo(M30::Types::ETaskId::System, now,
-                                         "nvsTotal", totalEntries);
+                                         "nvsTotal", totalEntries.data());
     }
 
     void DiagnosticsTask::DrainQueue()

@@ -682,7 +682,8 @@ namespace
             { "Q3", 3 },
             { "Q4", 4 }
         };
-        for (int index = 0; index < 7; ++index)
+        constexpr int TASK_COUNT_THAT_FITS = 7;
+        for (int index = 0; index < TASK_COUNT_THAT_FITS; ++index)
         {
             fixture.watchDog.RegisterTaskInfo(
                 ETaskId::I2cTask, 3, 1, 4096, queues);
@@ -707,7 +708,7 @@ namespace
             "Too many info facts for the diagnostics queue");
 
         fixture.watchDog.SendRegisteredTaskInfo();
-        CHECK_EQ(fixture.rtosQueue.sent.size(), 49u);
+        CHECK_EQ(fixture.rtosQueue.sent.size(), 49U);
     }
 
     TEST(M00WatchDog, RegisterTaskInfoReportsErrorForFifthQueue)

@@ -257,11 +257,15 @@ namespace
         {
         }
 
+        static constexpr uint32_t USED_ENTRIES = 3U;
+        static constexpr uint32_t FREE_ENTRIES = 4U;
+        static constexpr uint32_t TOTAL_ENTRIES = 7U;
+
         bool GetStats(M80::NvsService::NvsStats &stats) override
         {
-            stats.usedEntries = 3u;
-            stats.freeEntries = 4u;
-            stats.totalEntries = 7u;
+            stats.usedEntries = USED_ENTRIES;
+            stats.freeEntries = FREE_ENTRIES;
+            stats.totalEntries = TOTAL_ENTRIES;
             return true;
         }
     };
@@ -394,10 +398,12 @@ namespace
             {
                 continue;
             }
+            // NOLINTBEGIN(cppcoreguidelines-pro-type-union-access)
             facts.emplace_back(message.info.key.data(),
                                message.info.value.data());
+            // NOLINTEND(cppcoreguidelines-pro-type-union-access)
         }
-        CHECK_EQ(facts.size(), 10u);
+        CHECK_EQ(facts.size(), 10U);
         CHECK(facts[8] ==
               std::make_pair(std::string("nvsFree"), std::string("4")));
         CHECK(facts[9] ==
