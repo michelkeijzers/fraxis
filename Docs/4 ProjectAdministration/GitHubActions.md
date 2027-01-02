@@ -29,6 +29,7 @@ If a job times out, the job fails. A slow job that needs more time gets a higher
 ## Overview
 
 All workflows have these triggers unless noted: `push`, `pull_request`, `workflow_dispatch` (manual start).
+The CodeQL workflow runs on `main` pushes and pull requests, a weekly schedule, and manual start.
 All workflows have `contents: read` permission unless noted.
 All workflows cancel an old run on the same branch when a new run starts (`concurrency`).
 
@@ -44,6 +45,7 @@ All workflows cancel an old run on the same branch when a new run starts (`concu
 | 8 | `android-build.yml` | Android simulator build | Linux | Build the debug APK; publish a release on `main` |
 | 9 | `doxygen.yml` | Doxygen documentation | Linux | Generate HTML docs; deploy to GitHub Pages on `main` |
 | 10 | `kicad-image.yml` | KiCad container image | Linux | Build the KiCad 10 container image and push it to GHCR |
+| 11 | `codeql.yml` | CodeQL | Linux | CodeQL security analysis of the C/C++ code |
 
 ## Workflow descriptions
 
@@ -255,6 +257,22 @@ Note: the package `fraxis-kicad` is public, so the design rules job pulls the im
 A new package starts private. If you create a new image name later, make it public in the package
 settings, or add a GHCR login to the design rules workflow again.
 
+### 11. CodeQL (`codeql.yml`)
+
+Triggers: `push` on `main`, `pull_request` on `main`, weekly schedule (Tuesday 04:27 UTC), manual.
+This workflow does not use the `changes` job. It always scans the C/C++ code.
+
+1. Check out the repository.
+2. Initialize CodeQL for the language `c-cpp` with `build-mode: none`.
+   No compile is needed. CodeQL reads the source files directly.
+3. Run the CodeQL analysis and upload the results to GitHub code scanning.
+
+Results appear under the repository Security tab and on pull requests.
+The job needs `security-events: write` to upload the results.
+The analysis also runs each week, so new CodeQL queries find new issues.
+
+The `analyze` check is not a required check for `main`.
+
 ## Order of the workflows
 
 The workflows have no order between each other. This is normal and correct.
@@ -294,7 +312,9 @@ There is nothing to wait for.
 
 ## Path filters
 
-Every workflow starts on each push and pull request, but most builds and tests do not run.
+Every CI workflow starts on each push and pull request, but most builds and tests do not run.
+The CodeQL workflow is the exception: it runs on pushes to `main`, pull requests to `main`, a weekly schedule,
+and manual start. It does not use the `changes` job.
 Workflow-level `paths` filters would leave required checks pending when skipped.
 So each CI workflow starts with a small `changes` job on Ubuntu instead.
 
@@ -349,7 +369,7 @@ A skipped job counts as success. So a docs-only pull request passes even when th
 Do not put a required job in a matrix. When a matrix job is skipped, its checks do not appear,
 so the required checks stay pending and the pull request cannot merge.
 The required checks use unique job names. Jobs named `build` or `test` were renamed so each check has one name.
-The `publish`, `doxygen-deploy`, `trailing-whitespace` and `changes` checks are not required.
+The `publish`, `doxygen-deploy`, `trailing-whitespace`, `changes` and CodeQL `analyze` checks are not required.
 
 The ruleset has no bypass actors. A direct push to `main` fails for everyone, including administrators.
 Use a pull request for each change, and let the checks finish before you merge.
@@ -358,7 +378,7 @@ To change the ruleset: open the repository on GitHub, go to Settings, Rules, Rul
 
 ## Are all workflows needed?
 
-All ten workflows have a clear purpose. None is empty or out of date.
+All eleven workflows have a clear purpose. None is empty or out of date.
 
 | # | Workflow | Verdict | Remark |
 | -: | -- | -- | -- |
@@ -372,6 +392,7 @@ All ten workflows have a clear purpose. None is empty or out of date.
 | 8 | Android build | Needed | Builds the APK and publishes releases from `main`. |
 | 9 | Doxygen documentation | Needed | Builds the docs site and publishes it from `main`. |
 | 10 | KiCad container image | Needed | Builds the KiCad 10 image once per KiCad version. |
+| 11 | CodeQL | Needed | Free security scan of the C/C++ code on pull requests, `main` pushes and each week. |
 
 Points to consider:
 
@@ -485,6 +506,21 @@ The label resets the re-review counter for that pull request.
 A manual review is a full review, so the whole pull request counts against the monthly allowance.
 On the Open Source plan, Sourcery skips pull requests with more than 2,500 changed lines.
 
+## Dependabot
+
+Dependabot runs from `.github/dependabot.yml`. It is not a workflow file.
+It checks for new versions each week and opens pull requests with the updates.
+These pull requests go through the same ruleset and required checks as other pull requests.
+
+| Ecosystem | Folder | What it updates |
+| -- | -- | -- |
+| `github-actions` | `/` | `uses:` versions in `.github/workflows` |
+| `gradle` | `/Simulator/Android` | Gradle plugins and Android dependencies |
+| `nuget` | `/Simulator/UnitTests` | NuGet packages in `packages.config` |
+
+Each ecosystem puts its updates in one group. So Dependabot opens about one pull request per
+ecosystem per week, not one pull request per package. Merged updates stop the old alerts.
+
 ## Recommendations
 
 1. Path filters: done with the shared `changes` job and `scripts/changed_areas.py` (see Path filters).
@@ -497,6 +533,7 @@ On the Open Source plan, Sourcery skips pull requests with more than 2,500 chang
 7. ESP-IDF cache: done. `esp32-build.yml` caches ccache. Keep the ESP-IDF container image as it is.
 8. Do not chain workflows. Parallel runs are faster. Order only steps in a job, and jobs with `needs:`.
 9. Job timeouts: done. Every job has `timeout-minutes` (10 to 60 minutes).
+10. CodeQL and Dependabot: done. `codeql.yml` scans the C/C++ code and `.github/dependabot.yml` updates GitHub Actions, Gradle and NuGet versions.
 
 ## See also
 
