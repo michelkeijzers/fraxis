@@ -2,7 +2,12 @@ name: Doxygen documentation
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    paths:
+      - 'Docs/**'
+      - '.github/workflows/doxygen.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,34 +20,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  changes:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    outputs:
-      docs: ${{ steps.areas.outputs.docs }}
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Detect changed areas
-        id: areas
-        shell: bash
-        run: python3 scripts/changed_areas.py >> "$GITHUB_OUTPUT"
-
   doxygen-generate:
-    needs: changes
-    if: needs.changes.outputs.docs == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Pages
         if: github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Install Doxygen and Graphviz
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends doxygen graphviz
@@ -51,7 +38,7 @@ jobs:
         run: mkdir -p build/doxygen && doxygen Doxyfile
 
       - name: Upload generated documentation
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: doxygen-html
           path: build/doxygen/html
@@ -60,7 +47,7 @@ jobs:
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: build/doxygen/html
 
@@ -75,4 +62,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
